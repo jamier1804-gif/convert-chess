@@ -1,0 +1,15 @@
+[project]
+name = "chess-coach"
+version = "0.1.0"
+description = "Engine-backed AI chess coach — verified analysis foundation (backend)."
+requires-python = ">=3.11"
+
+# Runtime deps live in requirements.txt so `pip install -r` stays the primary
+# workflow for the MVP. This section is kept minimal on purpose.
+
+[tool.pytest.ini_options]
+# Put the project root on sys.path so tests can `from app.main import app`
+# without an editable install.
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

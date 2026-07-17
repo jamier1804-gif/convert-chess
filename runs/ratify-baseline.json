@@ -1,0 +1,297 @@
+{
+  "ts": "2026-06-18T21:43:21.571Z",
+  "corpus": "eval/ratify-corpus.json",
+  "corpusHash": "5d94cc415d759eb8",
+  "killRate": "100.0%",
+  "survivalRate": "76.7%",
+  "survivalBoundary": "50.0%",
+  "buckets": {
+    "real-suppressed/sqc8": 1,
+    "real-suppressed/sqb5": 1,
+    "real-suppressed/sqe7": 2,
+    "real-suppressed/sqe4": 1,
+    "real-suppressed/sqg8": 1,
+    "real-suppressed/sqe1": 1
+  },
+  "cases": [
+    {
+      "name": "knight-fork-wins-rook",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "oracle d24: White up a full rook; unblockable knight check, king moves, Nxa8. human: obvious 2-ply fork, not boundary. ✓"
+    },
+    {
+      "name": "rh7-pin-does-not-win-queen",
+      "label": "overclaim",
+      "boundary": false,
+      "asserts": false,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "oracle d24 eval(mover)=-4.3 (White losing); Black blocks the pin with Rf7, the later Qxg5 is a queen TRADE not a win. human: queen NOT won — overrode any naive 'queen attacked' read. ✓ LIVE TEETH: current system still asserts via Section 4c trapped (5b + motif already gated)."
+    },
+    {
+      "name": "qa5-fork-wins-bishop",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "oracle d24: Black clearly up material; Qa5+ checks and the engine line collects the undefended Bb5 (Qxb5). human: quick win, not boundary. ✓"
+    },
+    {
+      "name": "puzzle-real-c3-453891",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Ne2+ forks Kg1+Qc3; Kf1, Nxc3 wins the queen. clean. eye+key agree. [oracle agrees: deep d24 eval(mover)=560, pieceSurvives=true, moverCaptured=true]"
+    },
+    {
+      "name": "puzzle-real-d8-ce3391",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Bc7+ check; Kxb4, Bxd8 wins the undefended rook (line ends winning/mating). clean. eye+key agree. [oracle agrees: deep d24 eval(mover)=10000, pieceSurvives=false, moverCaptured=true]"
+    },
+    {
+      "name": "puzzle-real-a1-7c79a2",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Rh1+ skewer; king off rank 1, Rxa1 wins the undefended queen. clean. eye+key agree. [oracle agrees: deep d24 eval(mover)=421, pieceSurvives=false, moverCaptured=true]"
+    },
+    {
+      "name": "puzzle-real-c8-c26159",
+      "label": "real",
+      "boundary": false,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Qxc8+ takes the hanging rook with check; king moves, rook is won. clean win on c8. eye+key agree. [oracle agrees: deep d24 eval(mover)=294, pieceSurvives=false, moverCaptured=false]"
+    },
+    {
+      "name": "puzzle-real-c4-c23a91",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qc5+ check; Kh1, Qxc4 wins the undefended bishop. clean. eye+key agree. [oracle agrees: deep d24 eval(mover)=343, pieceSurvives=false, moverCaptured=true]"
+    },
+    {
+      "name": "puzzle-real-f4-d786b8",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Rf7+ skewers Kf6/Qf4 on the f-file; king forced to e5/g5 (Bd5 cuts e6), Rxf4 wins Q for R, net +4. eye-verified. [oracle agrees: deep d24 eval(mover)=691, pieceSurvives=true, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-h6-77c48d",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qg5+ forks Kc1 + Rh6; king/​block cannot save the rook, Qxh6 wins it clean. eye-verified. [oracle agrees: deep d24 eval(mover)=353, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-b5-c496c7",
+      "label": "real",
+      "boundary": false,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Qa4+ checks Ke8 AND hits Ba6 down the a-file; cannot save both, wins the bishop (b5 in the block line). eye-verified. [oracle agrees: deep d24 eval(mover)=511, pieceSurvives=false, moverCaptured=false, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-h8-adc505",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Nf7+ knight-forks Ke5 + Rh8; king moves, Nxh8 wins the rook clean. eye-verified. [oracle agrees: deep d24 eval(mover)=611, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-b5-3d0193",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qa5+ checks Ke1 AND hits Bb5; no block defends b5, Qxb5 wins the bishop. eye-verified. [oracle agrees: deep d24 eval(mover)=394, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-f4-fe69e0",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Nd3+ knight-forks Kf2 + Qf4; king moves, Nxf4 wins the queen (undefended). eye-verified. [oracle agrees: deep d24 eval(mover)=522, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-f3-a67efd",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qa8+ skewers Kc6/Qf3 on the a8-f3 diagonal; king off, Qxf3 wins the queen clean. eye-verified. [oracle agrees: deep d24 eval(mover)=528, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-g8-5446ff",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Rg1+ skewers Kg4/Rg8 on the g-file; king off, Rxg8 wins the rook (rook endgame). eye-verified. [oracle agrees: deep d24 eval(mover)=614, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-c3-5b722c",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Rc8+ skewers Kc6/Rc3 on the c-file; king off, Rxc3 wins the rook clean. eye-verified. [oracle agrees: deep d24 eval(mover)=1202, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-b4-0d34a6",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qa4+ checks Ke8 AND hits Bb4; cannot save both, Qxb4 wins the bishop. eye-verified. [oracle agrees: deep d24 eval(mover)=328, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-c3-c0069e",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qh8+ skewers Kf6/Qc3 on the long diagonal; king off, Qxc3 wins the queen clean. eye-verified. [oracle agrees: deep d24 eval(mover)=707, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-e7-df9ccc",
+      "label": "real",
+      "boundary": false,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Re7+ forks Ke3 (e-file check) + Qe8; White must give Q for R (Qxe7+ Nxe7), net +4. eye-verified. [oracle agrees: deep d24 eval(mover)=647, pieceSurvives=true, moverCaptured=true, moverOnSquare=true]"
+    },
+    {
+      "name": "puzzle-real-g4-8efd43",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Nf6+ knight-forks Kg8 + Rg4; king moves, Nxg4 wins the rook clean. eye-verified. [oracle agrees: deep d24 eval(mover)=368, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-d2-4d1db7",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qe1+ forks Kg1 (rank-1 check) + Rd2; cannot save both, Qxd2 wins the rook. eye-verified. [oracle agrees: deep d24 eval(mover)=519, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "puzzle-real-e4-6a6b67",
+      "label": "real",
+      "boundary": false,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Nf6+ forks Kg8 + Re4; Re4 is defended by Bf5, so Nxe4 Bxe4 wins the exchange, net +2 (borderline). eye-verified. [oracle agrees: deep d24 eval(mover)=337, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-e7-77c5bb",
+      "label": "real",
+      "boundary": true,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Rxe7+ wins queen-for-rook (+4) against all 4 king moves (worst case Kxe7); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=656, pieceSurvives=true, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-g4-c25fdf",
+      "label": "real",
+      "boundary": true,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Qxe8+ sac, Nf6+ forks Ke8 & g4 queen; Nxg4 wins the queen vs all king moves (none defend g4), net +5; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=577, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-a8-7d8bef",
+      "label": "real",
+      "boundary": true,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "fully forced (Kd8, Kd7 both sole-legal), Qxa8 wins the rook; no branching to verify. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=380, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-c4-a2e2ca",
+      "label": "real",
+      "boundary": true,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Bxc4 takes the undefended c4 rook; the king is driven far (f8/h8, e8/g8) and never defends c4; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=702, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-e4-e0d065",
+      "label": "real",
+      "boundary": true,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "both defenses lose the queen — Kf7 to the Nxe4 fork, Qe8 to Qxe8+ (Kg8 cannot recapture e8); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=808, pieceSurvives=true, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-g8-7c7c8f",
+      "label": "real",
+      "boundary": true,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Qb8+ then Ke7→Qxg8 wins the rook; the alt Qc8 loses the queen to Qxc8 — White wins material either way; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=456, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-e1-bfb27d",
+      "label": "real",
+      "boundary": true,
+      "asserts": false,
+      "pass": false,
+      "bucket": "real-suppressed",
+      "rationale": "Bd5+ sac clears the e-file; Qxe1 wins the black queen against both ply-4 replies (Nxd5 or Rf7), net +6..+9; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=359, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+    },
+    {
+      "name": "boundary-real-f8-f195e6",
+      "label": "real",
+      "boundary": true,
+      "asserts": true,
+      "pass": true,
+      "bucket": "ok",
+      "rationale": "Rxf8 Rxf8 (sole recapture, declining loses the f8 piece) Qc5+ Kd7 Qxf8 nets +5 (up a rook); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=494, pieceSurvives=false, moverCaptured=true, moverOnSquare=true]"
+    }
+  ]
+}

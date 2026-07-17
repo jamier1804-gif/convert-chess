@@ -1,0 +1,122 @@
+{
+  "646b5ce457e7": {
+    "verdict": "safe",
+    "evalCp": -497,
+    "note": "deep d24 eval(mover)=-497, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "0435931f3387": {
+    "verdict": "safe",
+    "evalCp": -530,
+    "note": "deep d24 eval(mover)=-530, pieceSurvives=false, moverCaptured=true, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "81f71f8d8c8b": {
+    "verdict": "safe",
+    "evalCp": -159,
+    "note": "deep d24 eval(mover)=-159, pieceSurvives=false, moverCaptured=true, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "25e4a428a772": {
+    "verdict": "safe",
+    "evalCp": -162,
+    "note": "deep d24 eval(mover)=-162, pieceSurvives=false, moverCaptured=true, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "d938614ba8bc": {
+    "verdict": "won",
+    "evalCp": 404,
+    "note": "deep d24 eval(mover)=404, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "e5091b6b7b63": {
+    "verdict": "won",
+    "evalCp": 406,
+    "note": "deep d24 eval(mover)=406, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "da0f52bc9046": {
+    "verdict": "safe",
+    "evalCp": -1217,
+    "note": "deep d24 eval(mover)=-1217, pieceSurvives=true, moverCaptured=false, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "f3666fcf15c3": {
+    "verdict": "safe",
+    "evalCp": -1074,
+    "note": "deep d24 eval(mover)=-1074, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "3293bca7ee84": {
+    "verdict": "safe",
+    "evalCp": -563,
+    "note": "deep d24 eval(mover)=-563, pieceSurvives=false, moverCaptured=false, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "4d7ec4c841ca": {
+    "verdict": "safe",
+    "evalCp": -634,
+    "note": "deep d24 eval(mover)=-634, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "10f9fd88cd09": {
+    "verdict": "safe",
+    "evalCp": -645,
+    "note": "deep d24 eval(mover)=-645, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "f94bb41e4c69": {
+    "verdict": "safe",
+    "evalCp": -658,
+    "note": "deep d24 eval(mover)=-658, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "88463127b766": {
+    "verdict": "safe",
+    "evalCp": -311,
+    "note": "deep d24 eval(mover)=-311, pieceSurvives=false, moverCaptured=false, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "b344ea460bdf": {
+    "verdict": "safe",
+    "evalCp": -297,
+    "note": "deep d24 eval(mover)=-297, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "562761b8b05e": {
+    "verdict": "safe",
+    "evalCp": -10000,
+    "note": "deep d24 eval(mover)=-10000, pieceSurvives=true, moverCaptured=false, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "6102b6b8bbb2": {
+    "verdict": "safe",
+    "evalCp": -10000,
+    "note": "deep d24 eval(mover)=-10000, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "0404569a3bed": {
+    "verdict": "safe",
+    "evalCp": -197,
+    "note": "deep d24 eval(mover)=-197, pieceSurvives=false, moverCaptured=true, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "677fd6e059fa": {
+    "verdict": "safe",
+    "evalCp": -178,
+    "note": "deep d24 eval(mover)=-178, pieceSurvives=false, moverCaptured=false, moverOnSquare=true",
+    "source": "blunder"
+  },
+  "571b03377938": {
+    "verdict": "safe",
+    "evalCp": -306,
+    "note": "deep d24 eval(mover)=-306, pieceSurvives=false, moverCaptured=false, moverOnSquare=false",
+    "source": "blunder"
+  },
+  "c6c50ecde646": {
+    "verdict": "safe",
+    "evalCp": -323,
+    "note": "deep d24 eval(mover)=-323, pieceSurvives=true, moverCaptured=true, moverOnSquare=false",
+    "source": "blunder"
+  }
+}

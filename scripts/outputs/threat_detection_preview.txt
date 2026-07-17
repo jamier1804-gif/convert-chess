@@ -1,0 +1,110 @@
+THREAT DETECTION — DRILL PREVIEW  (7 threat + 3 no-threat)
+=================================================================
+
+Drill 01  [THREAT]
+  Source:    001m3
+  FEN:       7r/6k1/2b1pp2/8/P1N3p1/5nP1/4RP2/Q4K2 w - - 2 38
+  Opp Move:  Rxe6 (e2e6)
+  Threatened:bishop on c6
+  Correct:   Your bishop is under attack
+  Wrong 1:   Your rook is under attack
+  Wrong 2:   Your knight is under attack
+  Difficulty:1459
+-----------------------------------------------------------------
+
+Drill 02  [THREAT]
+  Source:    001xl
+  FEN:       8/4R1k1/p5pp/3B4/5q2/8/5P1P/6K1 b - - 5 40
+  Opp Move:  Kf6 (g7f6)
+  Threatened:rook on e7
+  Correct:   Your rook is under attack
+  Wrong 1:   Your bishop is under attack
+  Wrong 2:   Your bishop is under attack
+  Difficulty:1088
+-----------------------------------------------------------------
+
+Drill 03  [THREAT]
+  Source:    002GQ
+  FEN:       5rk1/5ppp/4p3/4N3/8/1Pn5/5PPP/5RK1 w - - 0 28
+  Opp Move:  Rc1 (f1c1)
+  Threatened:knight on c3
+  Correct:   Your knight is under attack
+  Wrong 1:   Your rook is under attack
+  Wrong 2:   Your rook is under attack
+  Difficulty:654
+-----------------------------------------------------------------
+
+Drill 04  [THREAT]
+  Source:    003S3
+  FEN:       r4k1r/pNqnppb1/6pn/2p3Np/7P/2P2Q2/PP3PP1/R1B1K2R b KQ - 2 15
+  Opp Move:  Rb8 (a8b8)
+  Threatened:knight on b7
+  Correct:   Your knight is under attack
+  Wrong 1:   Your queen is under attack
+  Wrong 2:   Your bishop is under attack
+  Difficulty:1380
+-----------------------------------------------------------------
+
+Drill 05  [THREAT]
+  Source:    003mh
+  FEN:       r4k1r/1pp2p2/p2p3p/3N4/3P2q1/8/PPP5/1K2Q1NR b - - 1 23
+  Opp Move:  Re8 (a8e8)
+  Threatened:queen on e1
+  Correct:   Your queen is under attack
+  Wrong 1:   Your rook is under attack
+  Wrong 2:   Your knight is under attack
+  Difficulty:1331
+-----------------------------------------------------------------
+
+Drill 06  [THREAT]
+  Source:    004kB
+  FEN:       4rr1k/pQpn2pp/3p1q2/8/8/2P5/PP3PPP/RN3RK1 w - - 1 16
+  Opp Move:  Qxc7 (b7c7)
+  Threatened:knight on d7
+  Correct:   Your knight is under attack
+  Wrong 1:   Your queen is under attack
+  Wrong 2:   Your rook is under attack
+  Difficulty:1209
+-----------------------------------------------------------------
+
+Drill 07  [THREAT]
+  Source:    005Bm
+  FEN:       4rk2/p1q5/1p3Q1b/8/1p5N/2P1p3/P3P3/2K5 b - - 0 43
+  Opp Move:  Qf7 (c7f7)
+  Threatened:queen on f6
+  Correct:   Your queen is under attack
+  Wrong 1:   Your knight is under attack
+  Wrong 2:   Your knight is under attack
+  Difficulty:1394
+-----------------------------------------------------------------
+
+Drill 08  [NO THREAT]
+  Source:    002Mm
+  FEN:       rn1qr1k1/ppp3pQ/3p1pP1/3Pp3/2P1P3/8/PP3PP1/R1B1K3 b Q - 2 16
+  Opp Move:  Kf8 (g8f8)
+  Correct:   No immediate threat
+  Wrong 1:   Your rook is under attack
+  Wrong 2:   Your queen is under attack
+  Difficulty:908
+-----------------------------------------------------------------
+
+Drill 09  [NO THREAT]
+  Source:    006pe
+  FEN:       r4r2/2q1NN2/4bQpk/2n4p/pp5P/8/1PP2PP1/2KR3R b - - 0 28
+  Opp Move:  Bxf7 (e6f7)
+  Correct:   No immediate threat
+  Wrong 1:   Your rook is under attack
+  Wrong 2:   Your knight is under attack
+  Difficulty:1513
+-----------------------------------------------------------------
+
+Drill 10  [NO THREAT]
+  Source:    00PUc
+  FEN:       3r3k/pp4bp/3Bn1p1/7n/8/8/PP3P1K/R4RN1 w - - 1 27
+  Opp Move:  Rad1 (a1d1)
+  Correct:   No immediate threat
+  Wrong 1:   Your knight is under attack
+  Wrong 2:   Your bishop is under attack
+  Difficulty:1458
+-----------------------------------------------------------------
+

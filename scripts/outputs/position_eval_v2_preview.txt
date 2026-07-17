@@ -1,0 +1,112 @@
+POSITION EVALUATION v2 — PREVIEW
+============================================================
+
+── Drill 1 ─────────────────────────────────────────
+FEN          : r6k/pp1b2p1/3p2rp/6q1/2Q2p2/1P3P1P/PBP1R1P1/4R1K1 b - - 1 24
+Eval         : BLACK / slight  (-118 cp)
+Reason       : piece activity
+CORRECT      : Black is slightly better — piece activity
+Wrong 1      : Black is clearly better — pawn structure
+Wrong 2      : White is slightly better — pawn structure
+Wrong 3      : Equal — balanced material
+Difficulty   : 907
+Source       : 00hgt
+
+── Drill 2 ─────────────────────────────────────────
+FEN          : kr6/1pR4p/p4R2/n2r4/P3p3/4B3/6PP/6K1 b - - 0 38
+Eval         : WHITE / slight  (+88 cp)
+Reason       : king safety
+CORRECT      : White is slightly better — king safety
+Wrong 1      : Equal — symmetric position
+Wrong 2      : Black is slightly better — development lead
+Wrong 3      : White is clearly better — space advantage
+Difficulty   : 1127
+Source       : 00LNB
+
+── Drill 3 ─────────────────────────────────────────
+FEN          : r2qr1k1/ppp2ppp/2nbp3/5b2/3P4/2P1BN2/P1PQBPPP/3R1RK1 b - - 7 11
+Eval         : EQUAL / equal  (-23 cp)
+Reason       : balanced material
+CORRECT      : Equal — balanced material
+Wrong 1      : Black is clearly better — space advantage
+Wrong 2      : White is winning — king safety
+Wrong 3      : Black is winning — development lead
+Difficulty   : 1394
+Source       : 00YeV
+
+── Drill 4 ─────────────────────────────────────────
+FEN          : 1k2r3/1p3ppp/3p4/2n5/1rPN4/1P3P2/P5PP/2KR1R2 w - - 1 23
+Eval         : WHITE / clear  (+468 cp)
+Reason       : pawn structure
+CORRECT      : White is clearly better — pawn structure
+Wrong 1      : Black is clearly better — passed pawn
+Wrong 2      : White is slightly better — material advantage
+Wrong 3      : Equal — drawn endgame
+Difficulty   : 1343
+Source       : 01IX7
+
+── Drill 5 ─────────────────────────────────────────
+FEN          : 1r6/6p1/5p1p/r1kp4/Pp3q2/2pR3P/2Q2PP1/3R2K1 b - - 4 39
+Eval         : BLACK / clear  (-253 cp)
+Reason       : piece activity
+CORRECT      : Black is clearly better — piece activity
+Wrong 1      : Equal — symmetric position
+Wrong 2      : Black is winning — pawn structure
+Wrong 3      : White is clearly better — pawn structure
+Difficulty   : 1692
+Source       : 00fJC
+
+── Drill 6 ─────────────────────────────────────────
+FEN          : 6k1/4qpp1/3p3p/8/2BP4/1Pn5/2Qn1PPP/6K1 w - - 0 29
+Eval         : WHITE / slight  (+196 cp)
+Reason       : passed pawn
+CORRECT      : White is slightly better — passed pawn
+Wrong 1      : White is clearly better — king safety
+Wrong 2      : Equal — mutual chances
+Wrong 3      : Black is slightly better — space advantage
+Difficulty   : 978
+Source       : 00F2o
+
+── Drill 7 ─────────────────────────────────────────
+FEN          : r5k1/pp1qrppp/2nb1n2/6N1/3P1p2/2P5/PPQN2PP/R1B2RK1 w - - 4 15
+Eval         : BLACK / slight  (-80 cp)
+Reason       : piece activity
+CORRECT      : Black is slightly better — piece activity
+Wrong 1      : Black is clearly better — space advantage
+Wrong 2      : White is slightly better — development lead
+Wrong 3      : Equal — symmetric position
+Difficulty   : 1146
+Source       : 00nQp
+
+── Drill 8 ─────────────────────────────────────────
+FEN          : 8/8/b1k5/p1N5/2p5/1P4P1/P6P/6K1 w - - 1 51
+Eval         : EQUAL / equal  (+61 cp)
+Reason       : mutual chances
+CORRECT      : Equal — mutual chances
+Wrong 1      : Black is winning — development lead
+Wrong 2      : White is clearly better — king safety
+Wrong 3      : White is slightly better — material advantage
+Difficulty   : 1589
+Source       : 00Rep
+
+── Drill 9 ─────────────────────────────────────────
+FEN          : r3r3/2p2pkp/p1p3pb/8/1PPp1P1q/PN1P4/3QPP1P/1R3RK1 w - - 1 19
+Eval         : BLACK / slight  (-96 cp)
+Reason       : piece activity
+CORRECT      : Black is slightly better — piece activity
+Wrong 1      : White is slightly better — material advantage
+Wrong 2      : Equal — symmetric position
+Wrong 3      : Black is winning — passed pawn
+Difficulty   : 1067
+Source       : 01ebl
+
+── Drill 10 ─────────────────────────────────────────
+FEN          : 1r2n3/p1p3bk/Pp1p2pp/1PqP1p2/5P2/1Q1P1N2/6BP/5R1K b - - 0 29
+Eval         : EQUAL / equal  (-70 cp)
+Reason       : mutual chances
+CORRECT      : Equal — mutual chances
+Wrong 1      : Black is winning — pawn structure
+Wrong 2      : Black is slightly better — piece activity
+Wrong 3      : White is clearly better — passed pawn
+Difficulty   : 1626
+Source       : 00UB0

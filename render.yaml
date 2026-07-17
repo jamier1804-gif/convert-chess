@@ -1,0 +1,48 @@
+# Render Blueprint — one-file infrastructure for deploying this app.
+# In Render: New + → "Blueprint" → connect this repo → it reads this file.
+# Set the `sync: false` secrets in the dashboard before the first deploy.
+#
+# Why native Node (not Docker): SvelteKit's $env/static/* vars are inlined at
+# BUILD time, and Render's native runtime exposes env vars at both build and
+# runtime — so secrets "just work" without Docker build-args. The native
+# Stockfish binary is fetched during the build by scripts/fetch-stockfish.sh.
+services:
+  - type: web
+    name: convert-chess
+    runtime: node
+    plan: free            # free tier: ~0.1 CPU, 512MB, sleeps after 15min idle
+    buildCommand: npm ci && npm run build && bash scripts/fetch-stockfish.sh
+    startCommand: node build
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Tell the engine pool where the fetched binary lives.
+      - key: STOCKFISH_PATH
+        value: ./bin/stockfish
+      # Free tier has little CPU/RAM — one engine instance is plenty.
+      - key: STOCKFISH_POOL_SIZE
+        value: "1"
+      # adapter-node needs its public URL to accept POSTs (CSRF). After the first
+      # deploy, set this to your real URL, e.g. https://convert-chess.onrender.com
+      - key: ORIGIN
+        sync: false
+      # ── Secrets / project config — set these in the Render dashboard ──
+      # (these are the keys in your local .env; copy each value across)
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PUBLIC_SUPABASE_URL
+        sync: false
+      - key: PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: PUBLIC_SENTRY_DSN
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: SCORE_SESSION_SECRET
+        sync: false

@@ -1,0 +1,264 @@
+<script lang="ts">
+  import { signInWithGoogle, signInWithEmail, continueAsGuest } from '$lib/stores/auth';
+
+  let email = $state('');
+  let emailSent = $state(false);
+  let emailError = $state('');
+  let emailLoading = $state(false);
+
+  async function handleEmail() {
+    const trimmed = email.trim();
+    if (!trimmed || !trimmed.includes('@')) {
+      emailError = 'Please enter a valid email address.';
+      return;
+    }
+    emailLoading = true;
+    emailError = '';
+    const { error } = await signInWithEmail(trimmed);
+    emailLoading = false;
+    if (error) {
+      emailError = error;
+    } else {
+      emailSent = true;
+    }
+  }
+</script>
+
+<div class="backdrop" role="dialog" aria-modal="true" aria-label="Sign in">
+  <div class="modal">
+    <div class="modal-logo">
+      <span class="logo-cw">Convert</span><span class="logo-cg">Chess</span>
+    </div>
+
+    <h2 class="modal-title">Save your progress</h2>
+    <p class="modal-sub">Sign in to sync your drills and scores across devices.</p>
+
+    {#if emailSent}
+      <div class="email-sent">
+        <div class="email-sent-icon">✉</div>
+        <p>Check your inbox — we sent a magic link to <strong>{email}</strong>.</p>
+        <button class="btn-ghost" onclick={() => { emailSent = false; email = ''; }}>
+          Use a different email
+        </button>
+      </div>
+    {:else}
+      <button class="btn-google" onclick={signInWithGoogle}>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M17.64 9.205c0-.639-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615Z" fill="#4285F4"/>
+          <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18Z" fill="#34A853"/>
+          <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z" fill="#FBBC05"/>
+          <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z" fill="#EA4335"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="divider"><span>or</span></div>
+
+      <div class="email-group">
+        <input
+          type="email"
+          placeholder="your@email.com"
+          bind:value={email}
+          class="email-input"
+          class:input-error={!!emailError}
+          onkeydown={(e) => e.key === 'Enter' && handleEmail()}
+          disabled={emailLoading}
+        />
+        {#if emailError}
+          <p class="error-msg">{emailError}</p>
+        {/if}
+        <button class="btn-email" onclick={handleEmail} disabled={emailLoading}>
+          {emailLoading ? 'Sending…' : 'Send magic link'}
+        </button>
+      </div>
+
+      <button class="btn-skip" onclick={continueAsGuest}>
+        Skip for now
+      </button>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+
+  .modal {
+    background: #161512;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 40px 32px 32px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .modal-logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .logo-cw { color: #fff; }
+  .logo-cg { color: #44cc44; }
+
+  .modal-title {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+  }
+
+  .modal-sub {
+    margin: 0 0 28px;
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .btn-google {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: #111;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 20px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    margin-bottom: 20px;
+  }
+  .btn-google:hover { opacity: 0.9; }
+
+  .divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #444;
+    font-size: 0.8rem;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2a2a2a;
+  }
+  .divider span { white-space: nowrap; }
+
+  .email-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .email-input {
+    width: 100%;
+    background: #0f0f0f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.15s;
+    box-sizing: border-box;
+  }
+  .email-input:focus { border-color: #44cc44; }
+  .email-input.input-error { border-color: #e55; }
+  .email-input::placeholder { color: #555; }
+  .email-input:disabled { opacity: 0.5; }
+
+  .error-msg {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #e55;
+  }
+
+  .btn-email {
+    width: 100%;
+    background: #44cc44;
+    color: #0f0f0f;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-email:hover:not(:disabled) { opacity: 0.85; }
+  .btn-email:disabled { opacity: 0.5; cursor: default; }
+
+  .btn-skip {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 8px;
+    margin-top: 4px;
+    transition: color 0.15s;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .btn-skip:hover { color: #888; }
+
+  .email-sent {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .email-sent-icon {
+    font-size: 2.5rem;
+    margin-bottom: 4px;
+  }
+  .email-sent p {
+    margin: 0;
+    color: #ccc;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .email-sent strong { color: #44cc44; }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid #333;
+    color: #888;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { border-color: #555; color: #aaa; }
+
+  @media (max-width: 440px) {
+    .modal { padding: 32px 20px 24px; }
+  }
+</style>

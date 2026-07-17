@@ -1,0 +1,98 @@
+[
+  {
+    "name": "boundary-real-e7-77c5bb",
+    "fen": "6k1/r1b1q3/2p3p1/2Pp4/1P2p1n1/2B1P3/NQ6/2K4R w - - 2 37",
+    "move": "Rh8+",
+    "player": "user",
+    "claimSquare": "e7",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Rxe7+ wins queen-for-rook (+4) against all 4 king moves (worst case Kxe7); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=656, pieceSurvives=true, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-g4-c25fdf",
+    "fen": "4rk1r/1pp2p2/p2p3p/3N4/3P2q1/8/PPP5/1K2Q1NR w - - 2 24",
+    "move": "Qxe8+",
+    "player": "user",
+    "claimSquare": "g4",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Qxe8+ sac, Nf6+ forks Ke8 & g4 queen; Nxg4 wins the queen vs all king moves (none defend g4), net +5; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=577, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-a8-7d8bef",
+    "fen": "r3k1nr/1pp2ppp/1pnp4/4p1q1/2B1P3/3P1Q1P/PPP2PP1/R4RK1 w kq - 0 12",
+    "move": "Qxf7+",
+    "player": "user",
+    "claimSquare": "a8",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "fully forced (Kd8, Kd7 both sole-legal), Qxa8 wins the rook; no branching to verify. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=380, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-c4-a2e2ca",
+    "fen": "6k1/pp2R3/6pp/8/2r5/P4BbP/1P4P1/6K1 w - - 4 39",
+    "move": "Bd5+",
+    "player": "user",
+    "claimSquare": "c4",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Bxc4 takes the undefended c4 rook; the king is driven far (f8/h8, e8/g8) and never defends c4; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=702, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-e4-e0d065",
+    "fen": "6k1/6pp/1p6/p1n5/4q3/1P2pN2/P4PPP/3Q2K1 w - - 0 29",
+    "move": "Qd8+",
+    "player": "user",
+    "claimSquare": "e4",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "both defenses lose the queen — Kf7 to the Nxe4 fork, Qe8 to Qxe8+ (Kg8 cannot recapture e8); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=808, pieceSurvives=true, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-g8-7c7c8f",
+    "fen": "2k3r1/1p1q3p/1p2p3/1NbpQr2/P1p2P2/6P1/6KP/R4R2 w - - 1 32",
+    "move": "Na7+",
+    "player": "user",
+    "claimSquare": "g8",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Qb8+ then Ke7→Qxg8 wins the rook; the alt Qc8 loses the queen to Qxc8 — White wins material either way; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=456, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-e1-bfb27d",
+    "fen": "5r1k/4n2p/1p4p1/pP5Q/P2pB2K/6P1/2P4P/4q3 w - - 0 38",
+    "move": "Qe5+",
+    "player": "user",
+    "claimSquare": "e1",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Bd5+ sac clears the e-file; Qxe1 wins the black queen against both ply-4 replies (Nxd5 or Rf7), net +6..+9; robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=359, pieceSurvives=false, moverCaptured=true, moverOnSquare=false]"
+  },
+  {
+    "name": "boundary-real-f8-f195e6",
+    "fen": "3r1b1R/1pq3p1/p1k3P1/3p4/1P1Q4/4PP2/P1P5/2K5 w - - 0 27",
+    "move": "Rxf8",
+    "player": "user",
+    "claimSquare": "f8",
+    "claimant": "mover",
+    "material": "opponent",
+    "label": "real",
+    "boundary": true,
+    "rationale": "Rxf8 Rxf8 (sole recapture, declining loses the f8 piece) Qc5+ Kd7 Qxf8 nets +5 (up a rook); robust. [boundary, forcing+robustness verified] [oracle agrees: deep d24 eval(mover)=494, pieceSurvives=false, moverCaptured=true, moverOnSquare=true]"
+  }
+]

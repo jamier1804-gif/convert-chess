@@ -1,0 +1,303 @@
+<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { currentUser } from '$lib/stores/auth';
+  import { authedFetch } from '$lib/authedFetch';
+  import Navbar from '$lib/components/Navbar.svelte';
+
+  let billing      = $state<'monthly' | 'yearly'>('yearly');
+  let loading      = $state(false);
+  let errorMessage = $state('');
+
+  async function startTrial(variant: 'monthly' | 'yearly') {
+    errorMessage = '';
+    if (!$currentUser) {
+      // Bounce to sign-in flow first. AuthModal in +layout will pop.
+      await goto('/?signin=1');
+      return;
+    }
+    loading = true;
+    try {
+      const res = await authedFetch('/api/checkout/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ variant }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        errorMessage = body?.message ?? `Checkout failed (${res.status})`;
+        loading = false;
+        return;
+      }
+      const { url } = await res.json();
+      window.location.href = url;
+    } catch (e: any) {
+      errorMessage = e?.message ?? 'Could not start checkout';
+      loading = false;
+    }
+  }
+
+  const FEATURES = [
+    'Unlimited AI chat — coaching that understands your specific position',
+    'Unlimited diagnoses across all time controls',
+    'Unlimited game reviews with personality coaching',
+    'Unlimited drill explanations & "Show me why"',
+    'Full Stockfish engine quality on every analysis',
+    'Game imports from Lichess & Chess.com',
+    'Cancel anytime — no charge in the first 7 days',
+  ];
+
+  // Side-by-side comparison rows. Keep in sync with src/lib/server/quotas.ts.
+  const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
+    { feature: 'Daily Puzzle',     free: '✓',                       premium: '✓' },
+    { feature: 'Minigames',        free: '✓',                       premium: '✓' },
+    { feature: 'Curriculum',       free: 'King/Pawn & Queen endgames', premium: 'All courses unlocked' },
+    { feature: 'AI chat (coach)',  free: '5 messages',              premium: 'Unlimited' },
+    { feature: 'AI diagnosis',     free: '1 lifetime',              premium: 'Unlimited' },
+    { feature: 'AI game review',   free: '3 per month',             premium: 'Unlimited' },
+    { feature: 'Game imports',     free: '1 batch (100 games)',     premium: 'Unlimited' },
+    { feature: 'Drill attempts',   free: '20 per day',              premium: 'Unlimited' },
+  ];
+</script>
+
+<Navbar />
+
+<div class="page">
+  <header class="header">
+    <h1>One plan. Everything unlocked.</h1>
+    <p class="sub">7 days free, then £6.99/month or £69/year. Cancel anytime.</p>
+
+    <div class="toggle" role="tablist">
+      <button
+        role="tab"
+        aria-selected={billing === 'monthly'}
+        class="toggle-btn"
+        class:active={billing === 'monthly'}
+        onclick={() => (billing = 'monthly')}
+      >Monthly</button>
+      <button
+        role="tab"
+        aria-selected={billing === 'yearly'}
+        class="toggle-btn"
+        class:active={billing === 'yearly'}
+        onclick={() => (billing = 'yearly')}
+      >Yearly <span class="save-pill">save 17%</span></button>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Premium</h2>
+      {#if billing === 'monthly'}
+        <p class="price"><span class="amount">£6.99</span><span class="cadence">/month</span></p>
+      {:else}
+        <p class="price"><span class="amount">£69</span><span class="cadence">/year</span></p>
+        <p class="effective">£5.75/month, billed annually</p>
+      {/if}
+    </div>
+
+    <ul class="features">
+      {#each FEATURES as f}
+        <li>{f}</li>
+      {/each}
+    </ul>
+
+    {#if errorMessage}
+      <p class="error">{errorMessage}</p>
+    {/if}
+
+    <button
+      class="cta"
+      disabled={loading}
+      onclick={() => startTrial(billing)}
+    >{loading ? 'Starting…' : 'Start free trial'}</button>
+
+    <p class="fineprint">
+      Card required for trial. You won't be charged until day 7 — cancel any time before then for free.
+    </p>
+  </section>
+
+  <section class="compare">
+    <h3>Free vs Premium</h3>
+    <div class="cmp-table">
+      <div class="cmp-row cmp-head">
+        <div class="cmp-cell cmp-cell-feature">Feature</div>
+        <div class="cmp-cell">Free</div>
+        <div class="cmp-cell cmp-cell-prem">Premium</div>
+      </div>
+      {#each COMPARISON as row}
+        <div class="cmp-row">
+          <div class="cmp-cell cmp-cell-feature">{row.feature}</div>
+          <div class="cmp-cell">{row.free}</div>
+          <div class="cmp-cell cmp-cell-prem">{row.premium}</div>
+        </div>
+      {/each}
+    </div>
+  </section>
+
+  <section class="why">
+    <h3>Why we charge for Premium</h3>
+    <p>
+      ConvertChess uses real AI — Anthropic's Claude — to actually understand your moves
+      and explain them. Every chat message, every diagnosis, every game review is a paid call to
+      a frontier-grade language model. Combined with our Stockfish analysis servers, the
+      compute behind a single engaged user costs us real money every month.
+    </p>
+    <p>
+      A subscription is the only way to keep the product running honestly. No ads.
+      No selling your data. No squeezing accuracy by switching to cheaper, worse models.
+      You pay a fair price, we cover our costs and keep building, and the AI stays as good
+      as we can make it.
+    </p>
+    <p>
+      The free tier exists so you can try the product properly before committing — not as a
+      forever-free trick that ends up worse than paying.
+    </p>
+  </section>
+
+  <section class="faq">
+    <h3>Frequently asked</h3>
+    <dl>
+      <dt>What happens after the 7 days?</dt>
+      <dd>You'll be charged £6.99 (monthly) or £69 (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
+
+      <dt>Can I cancel after I'm charged?</dt>
+      <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>
+    </dl>
+  </section>
+</div>
+
+<style>
+  .page {
+    max-width: 720px; margin: 0 auto; padding: 40px 24px 80px;
+    color: #e8e8e6;
+  }
+  .header { text-align: center; margin-bottom: 32px; }
+  .header h1 {
+    font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .sub { color: #9a9a93; margin: 0 0 24px; font-size: 1rem; }
+  .toggle {
+    display: inline-flex; background: #141412;
+    border: 1px solid #2a2a26; border-radius: 999px; padding: 4px;
+  }
+  .toggle-btn {
+    background: none; border: none; color: #8a8a83;
+    padding: 8px 18px; border-radius: 999px;
+    font-size: 0.92rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 120ms;
+  }
+  .toggle-btn.active { background: #1c2a10; color: #c8d8a0; }
+  .save-pill {
+    background: #44cc44; color: #0a0a09;
+    font-size: 0.7rem; font-weight: 800; padding: 2px 7px;
+    border-radius: 999px; letter-spacing: 0.4px;
+  }
+  .card {
+    background: #141412; border: 1px solid #2a2a26;
+    border-radius: 16px; padding: 32px 28px;
+    margin-bottom: 32px;
+  }
+  .card-head { text-align: center; margin-bottom: 24px; }
+  .card-head h2 {
+    font-size: 1.3rem; font-weight: 700; color: #c8d8a0;
+    letter-spacing: 0.5px; margin: 0 0 12px;
+  }
+  .price { margin: 0; }
+  .price .amount {
+    font-size: 3.2rem; font-weight: 800; color: #f0f0ec;
+    letter-spacing: -0.02em;
+  }
+  .price .cadence {
+    font-size: 1rem; color: #9a9a93; margin-left: 4px;
+  }
+  .effective { color: #6a7d4d; font-size: 0.88rem; margin: 4px 0 0; }
+  .features {
+    list-style: none; padding: 0; margin: 0 0 28px;
+    font-size: 0.98rem; line-height: 1.7; color: #d0d0c8;
+  }
+  .features li {
+    padding: 4px 0 4px 26px; position: relative;
+  }
+  .features li::before {
+    content: '✓'; position: absolute; left: 0; color: #6a8d3d; font-weight: 800;
+  }
+  .error {
+    background: #2a1818; border: 1px solid #5a3030;
+    color: #f0c8c8; padding: 10px 14px; border-radius: 8px;
+    margin: 0 0 16px; font-size: 0.92rem;
+  }
+  .cta {
+    display: block; width: 100%;
+    background: #44cc44; color: #0a0a09;
+    border: none; border-radius: 10px;
+    padding: 16px;
+    font-size: 1.02rem; font-weight: 800; letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background 120ms;
+  }
+  .cta:hover:not(:disabled) { background: #5ad95a; }
+  .cta:disabled { opacity: 0.7; cursor: wait; }
+  .fineprint {
+    text-align: center; color: #6a7d4d;
+    font-size: 0.82rem; margin: 14px 0 0;
+  }
+
+  .compare { margin: 0 0 40px; }
+  .compare h3, .why h3, .faq h3 {
+    font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
+    color: #c8d8a0; letter-spacing: 0.4px;
+  }
+  .cmp-table {
+    background: #141412; border: 1px solid #2a2a26;
+    border-radius: 12px; overflow: hidden;
+  }
+  .cmp-row {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+    border-bottom: 1px solid #1f1f1c;
+  }
+  .cmp-row:last-child { border-bottom: none; }
+  .cmp-row.cmp-head {
+    background: #1a1a17;
+    font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase;
+    color: #8a8a83; font-weight: 700;
+  }
+  .cmp-cell {
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #d0d0c8;
+    border-left: 1px solid #1f1f1c;
+  }
+  .cmp-cell:first-child { border-left: none; }
+  .cmp-cell-feature { color: #e8e8e6; font-weight: 600; }
+  .cmp-cell-prem {
+    color: #44cc44;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(68, 204, 68, 0.35);
+  }
+  .cmp-row.cmp-head .cmp-cell { color: #8a8a83; }
+  .cmp-row.cmp-head .cmp-cell-prem {
+    color: #44cc44;
+    text-shadow: 0 0 10px rgba(68, 204, 68, 0.4);
+  }
+
+  .why { margin: 0 0 40px; padding: 0 4px; }
+  .why p {
+    color: #b0b0a8; font-size: 0.95rem; line-height: 1.65;
+    margin: 0 0 14px;
+  }
+
+  .faq { padding: 0 8px; }
+  .faq h3 {
+    font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
+    color: #c8d8a0; letter-spacing: 0.4px;
+  }
+  .faq dt {
+    font-weight: 700; color: #e8e8e6; margin: 18px 0 6px;
+    font-size: 0.98rem;
+  }
+  .faq dd {
+    margin: 0; color: #b0b0a8; font-size: 0.94rem; line-height: 1.6;
+  }
+</style>

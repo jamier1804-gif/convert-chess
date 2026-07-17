@@ -1,0 +1,159 @@
+<script lang="ts">
+  // Account / credentials page. Lives separately from /profile so that
+  // identifying info (email) doesn't leak into screenshots of the
+  // gamified profile. Auth-gated — bounces guests to home.
+
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
+  import { currentUser, authLoading, signOut } from '$lib/stores/auth';
+  import '$lib/styles/theme.css';
+
+  // Bounce non-signed-in users back to home — there's nothing on this page
+  // they can use. Wait until auth has resolved so we don't bounce mid-load.
+  onMount(() => {
+    const unsub = currentUser.subscribe(u => {
+      if (!$authLoading && u === null) goto('/');
+    });
+    return unsub;
+  });
+
+  async function handleSignOut() {
+    await signOut();
+    goto('/');
+  }
+</script>
+
+<svelte:head>
+  <title>Account · ConvertChess</title>
+</svelte:head>
+
+<div class="page">
+  <Navbar backHref="/profile" backLabel="Profile" centerBrand={true} sticky={true} />
+
+  <main class="content">
+    {#if $currentUser}
+      <header class="page-head">
+        <h1>Account</h1>
+        <p class="page-sub">Sign-in details, subscription, and account actions. Nothing here is shown to other players.</p>
+      </header>
+
+      <!-- Subscription block — compact strip for premium, upgrade pitch
+           for free. The component branches internally on tier. -->
+      <SubscriptionSection />
+
+      <section class="card">
+        <div class="row">
+          <div class="row-label">Signed in as</div>
+          <div class="row-value">{$currentUser.email ?? '—'}</div>
+        </div>
+        <div class="row">
+          <div class="row-label">Sign-in method</div>
+          <div class="row-value">{$currentUser.app_metadata?.provider === 'google' ? 'Google' : 'Magic link (email)'}</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="action-row">
+          <div>
+            <div class="action-title">Sign out</div>
+            <div class="action-desc">End this session on this device. Your progress and subscription are unaffected.</div>
+          </div>
+          <button class="btn-secondary" on:click={handleSignOut}>Sign out</button>
+        </div>
+      </section>
+
+      <section class="card danger-zone">
+        <div class="danger-header">Danger zone</div>
+        <div class="action-row">
+          <div>
+            <div class="action-title">Delete account</div>
+            <div class="action-desc">Permanently delete your account, progress, and personal data. This cannot be undone.</div>
+          </div>
+          <button class="btn-danger" disabled title="Coming soon">Delete account</button>
+        </div>
+      </section>
+    {:else}
+      <p class="muted">Loading…</p>
+    {/if}
+  </main>
+</div>
+
+<style>
+  .page { min-height: 100vh; background: #050505; color: #e8e8e6; }
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .page-head { margin-bottom: 8px; }
+  .page-head h1 {
+    font-size: 1.8rem; font-weight: 900; color: #fff;
+    margin: 0 0 6px; letter-spacing: -0.5px;
+  }
+  .page-sub { color: #666; font-size: 0.92rem; margin: 0; line-height: 1.5; }
+
+  .card {
+    background: #0d0d0c;
+    border: 1px solid #1e1e1c;
+    border-radius: 16px;
+    padding: 20px 22px;
+  }
+
+  .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #161614;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .row:last-child { border-bottom: none; }
+  .row-label {
+    font-size: 0.78rem; font-weight: 800; color: #888;
+    letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .row-value {
+    font-size: 0.95rem; color: #e8e8e6;
+    word-break: break-all;
+  }
+
+  .action-row {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .action-title { font-size: 0.98rem; font-weight: 700; color: #fff; }
+  .action-desc { font-size: 0.85rem; color: #777; margin-top: 4px; line-height: 1.5; max-width: 420px; }
+
+  .btn-secondary {
+    background: none; border: 1px solid #2a2a28;
+    color: #ccc; padding: 9px 18px;
+    border-radius: 8px; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    flex-shrink: 0;
+  }
+  .btn-secondary:hover { border-color: #555; background: #131311; color: #fff; }
+
+  .danger-zone { border-color: #3a1f1f; background: #150c0c; }
+  .danger-header {
+    font-size: 0.72rem; font-weight: 800; color: #f87171;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .btn-danger {
+    background: transparent; border: 1px solid rgba(248,113,113,0.35);
+    color: #f87171; padding: 9px 18px;
+    border-radius: 8px; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+  .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.6); }
+  .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .muted { color: #555; font-size: 0.88rem; }
+</style>

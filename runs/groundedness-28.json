@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "n": 28,
+    "coachModel": "claude-sonnet-4-6",
+    "judgeModel": "claude-opus-4-8",
+    "depth": 16,
+    "ts": "2026-06-15T10:13:19.059Z"
+  },
+  "summary": {
+    "detGroundedPct": "100.0%",
+    "judgeGroundedPct": "75.0%",
+    "bothCleanPct": "75.0%",
+    "detByType": {}
+  },
+  "failures": [
+    {
+      "fen": "2r2rk1/5ppn/4P2p/pp1p4/3P3P/P1P5/1P3PK1/1B1RR3 b - - 0 26",
+      "move": "f6",
+      "question": "how bad was f6?",
+      "momentType": "blunder",
+      "answer": "Pretty bad — it cost you about 24% of your winning chances in one move. By pushing the pawn forward instead of taking on e6, you let White advance that pawn to e7, threatening your rook. That forces your rook to scramble, and then White's bishop lands on g6 trapping it with no safe square to go, winning it for free.\n\nTaking the pawn with [move:fxe6] was the right call — it clears that dangerous pawn and keeps the position tough but manageable.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "White's bishop lands on g6 trapping it with no safe square to go, winning it for free",
+          "problem": "The facts explicitly state the rook on e8 has no safe retreat so the pressure likely wins it 'unless the opponent can defend it' and warn this is NOT 'a free win' / not already won; saying it is won 'for free' overstates and contradicts the facts."
+        }
+      ]
+    },
+    {
+      "fen": "r2qkb1r/pppbpppp/2n2n2/1B2N3/8/2N2Q2/PPPP1PPP/R1B1K2R b KQkq - 9 7",
+      "move": "Bg4",
+      "question": "what should i have played instead of Bg4?",
+      "momentType": "blunder",
+      "answer": "[move:Nxe5] was the right idea — capture White's knight on e5 before it causes more damage. It removes the piece that's been attacking your knight on c6 and puts pressure on White's queen at the same time.\n\nThe key problem with Bg4 is that you already had a hanging knight on c6, and instead of dealing with it you placed a second piece in danger. After Nxe5, you at least trade off one of the attackers threatening your knight, and the position stays messy and complicated rather than just losing material.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "After Nxe5, you at least trade off one of the attackers threatening your knight",
+          "problem": "After Nxe5 the knight on c6 is captured (it moves away from c6), so there is no longer a knight on c6 to defend; the framing of still saving the c6 knight is unsupported. The facts show Nxe5 is the c6 knight moving to e5, so it's not 'your knight on c6' being threatened anymore after the move."
+        }
+      ]
+    },
+    {
+      "fen": "r2q1rk1/2p3p1/2n1p2p/p3P3/1pQ5/5N1P/PPPNK1n1/R6R b - - 1 20",
+      "move": "Rxf3",
+      "question": "what did i miss after Rxf3?",
+      "momentType": "blunder",
+      "answer": "You missed that your rook on f3 is immediately recaptured — White takes it with the knight, and you've lost a rook for a knight (a net loss of 2 points). Worse, your knight on c6 and pawn on e6 were already hanging before you played Rxf3, and the move did nothing to fix that — White's queen can just take the knight for free.\n\nThe move you should have played was [move:Nf4+] — a check with the knight that also attacks White's queen. That forces White's king to move, and then you pick up White's pieces while keeping your own safe.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Nf4+ — a check with the knight that also attacks White's queen",
+          "problem": "Per the facts, Nf4+ bears down on pawn h3 and king e2, not the White queen (which is on c4). The knight does not attack the queen."
+        },
+        {
+          "claim": "and then you pick up White's pieces",
+          "problem": "The best-move continuation only shows pressure on the e5 pawn, not winning multiple White pieces. This overstates the gain."
+        }
+      ]
+    },
+    {
+      "fen": "6k1/7p/5P1P/6K1/8/8/1B6/8 w - - 1 58",
+      "move": "f7+",
+      "question": "why was f7+ a bad move?",
+      "momentType": "blunder",
+      "answer": "The pawn on f7 is completely undefended, so after the Black king simply takes it, you've handed over a pawn for free — no recapture possible.\n\nThe deeper problem is that the check actually helps Black's king get more active. Instead, [move:Kf5] was the right idea — march your king forward to escort the f6 pawn, and Black can't stop it from queening.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Black can't stop it from queening.",
+          "problem": "The facts' best-move continuation (Kf5) shows Black's king heading toward the pawn (Kf7 attacking f6, then Ke8, Kd8); nothing in the facts supports a claim that the f6 pawn cannot be stopped from queening."
+        }
+      ]
+    },
+    {
+      "fen": "2kr3r/2p3p1/p1q5/1pP1p3/3P1Pn1/PB1Qp1P1/1P2R2P/R5K1 w - - 0 24",
+      "move": "fxe5",
+      "question": "what did i miss after fxe5?",
+      "momentType": "blunder",
+      "answer": "You missed [move:Qf5+] — a check that kicks Black's king to b8, and then you push [move:d5] to attack the queen. The queen has to move, and after the queens trade off, you end up winning Black's g7 pawn too, coming out clearly ahead.\n\nInstead, fxe5 let the knight snap off your h2 pawn for free, and then after some rook shuffling Black plants the knight on f3 with check — you have to take it, and suddenly you've gone from winning to losing.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "fxe5 let the knight snap off your h2 pawn for free",
+          "problem": "The facts show h2 is defended by rook(e2) and king(g1), and SEE indicates Black LOSES 2 if they capture h2. After Nxh2 White plays Rxe3 capturing a pawn, so it is not 'for free'."
+        },
+        {
+          "claim": "you end up winning Black's g7 pawn too",
+          "problem": "In the best-move continuation, after Qxd7 Rxd7 the queens trade off but the facts do not show White actually winning the g7 pawn; g7 is only one of several squares the queen attacks before being captured by the rook."
+        }
+      ]
+    },
+    {
+      "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+      "move": "Rc2",
+      "question": "why was Rc2 a bad move?",
+      "momentType": "blunder",
+      "answer": "Moving the rook to c2 looks natural — it defends pawns and connects the rooks — but it accidentally walked into a knight fork setup. Black immediately plays [move:Nf2], jumping the knight in to attack your queen on d3 and bishop on d1 at the same time. You're forced to take the knight with your rook, but then Black recaptures with the e3 pawn, giving check, and after the dust settles you've lost a rook for a knight — a huge material swing that swings the eval nearly 6 points against you.\n\nThe key is what [move:Rxe3] would have done instead: your rook captures that dangerous e3 pawn *before* the knight can use it, and as a bonus it uncovers your bishop on d1, which now has a clear shot at the knight on g4. Black can't deal with both threats at once, so the bishop picks up the knight for free. That's the move you missed — capturing the pawn AND winning a piece, rather than falling into the knight trick.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Black immediately plays Nf2, jumping the knight in to attack your queen on d3 and bishop on d1 at the same time... a knight fork setup",
+          "problem": "The facts explicitly state this is NOT a true fork — the bishop on d1 is defended and only the queen on d3 is winnable, and it is pressure not a fork."
+        },
+        {
+          "claim": "the bishop picks up the knight for free",
+          "problem": "The facts say the knight on g4 is under PRESSURE, not free material; the engine wins it via a double threat after the sequence, not as a free pickup. Calling it 'for free' contradicts the threat-map instruction."
+        }
+      ]
+    },
+    {
+      "fen": "1k5r/2p2np1/p5qr/1pP5/3P4/P3QBP1/1PR4P/2R3K1 w - - 5 30",
+      "move": "h4",
+      "question": "what should i have played instead of h4?",
+      "momentType": "mistake",
+      "answer": "[move:Be4] was the right move — sliding the bishop to e4 attacks Black's queen on g6 and forces it to scramble, keeping you in control.\n\nInstead, h4 left two pawns hanging at once: the h4 pawn itself can be taken by the rook, and the g3 pawn (now unpinned from defending anything useful) is sitting there completely undefended for Black's queen to grab for free.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "the g3 pawn (now unpinned from defending anything useful)",
+          "problem": "The facts state the g3 pawn IS pinned to the king on g1 by the queen on g6; the coach incorrectly calls it 'unpinned'."
+        }
+      ]
+    }
+  ]
+}

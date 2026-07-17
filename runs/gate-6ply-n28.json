@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "n": 28,
+    "coachModel": "claude-sonnet-4-6",
+    "judgeModel": "claude-opus-4-8",
+    "depth": 16,
+    "ts": "2026-06-15T17:20:08.913Z"
+  },
+  "summary": {
+    "detGroundedPct": "100.0%",
+    "judgeGroundedPct": "78.6%",
+    "bothCleanPct": "78.6%",
+    "detByType": {}
+  },
+  "failures": [
+    {
+      "fen": "r5rk/1pq2p1p/p1p1p3/2bn2BQ/2N3n1/3P4/PPP2PPP/R4RK1 b - - 7 22",
+      "move": "Ndf6",
+      "question": "what did i miss after Ndf6?",
+      "momentType": "blunder",
+      "answer": "You missed that White can play [move:Bxf6+], a **discovered attack**. The bishop captures your knight with check, and as it moves out of the way, it uncovers the White queen's line to your bishop on c5. You have to deal with the check first (your other knight takes back on f6), and by then the queen just takes the bishop for free. You lose your bishop for nothing, swinging the game from you being well ahead to roughly even.\n\nThe move you should have played was [move:Rxg5] — just take the bishop with your rook. That kicks the queen away and keeps your big advantage intact.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "the queen just takes the bishop for free. You lose your bishop for nothing",
+          "problem": "The refutation shows Qxc5 captures the bishop, but this comes after White's bishop was captured by Black's knight (Nxf6 took the bishop on g5/f6). Black is not losing a bishop 'for nothing' — pieces were traded; the facts describe a discovered attack winning the c5 bishop, not a free loss with no compensation."
+        },
+        {
+          "claim": "swinging the game from you being well ahead to roughly even",
+          "problem": "Facts state eval after the move is -1.74 from Black's perspective, i.e. Black is now worse (losing), not 'roughly even'."
+        }
+      ],
+      "gateFired": false
+    },
+    {
+      "fen": "2bQ4/1p3rbk/1np1p1pp/3pPp2/3P3P/2PB1N2/1q2NPP1/1R4K1 w - - 2 22",
+      "move": "Qxb6",
+      "question": "what should i have played instead of Qxb6?",
+      "momentType": "blunder",
+      "answer": "[move:Rxb2] was the move — just take the queen directly instead of the knight.\n\nYour rook captures the queen on b2 for free (the queen has no defenders there), and you come out a full queen ahead in material compared to what you got. After that, you shift your rook back to b1 and your queen to a strong central square, keeping enormous pressure on Black's position. Qxb6 only won a knight (3 points), while Rxb2 wins a queen (9 points) — that's the whole difference.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Your rook captures the queen on b2 for free (the queen has no defenders there)",
+          "problem": "The facts state the queen on b2 is undefended, but after Rxb2 the best line shows Black plays Nc4 attacking the rook — and more importantly, the played move Qxb6 lost the queen. Saying it is 'free' is fair since b2 queen has no defenders (SEE: White gains +9), so this part is actually supported."
+        },
+        {
+          "claim": "you come out a full queen ahead in material compared to what you got",
+          "problem": "Misleading/contradictory: the eval after Rxb2 vs Qxb6 differs but you do not end up 'a full queen ahead' — the facts indicate you remain +4.08 even after the blunder, still ahead. The comparison of a 6-point swing as 'a full queen ahead' overstates; though framed as a comparison it's a rough exaggeration, not a clear factual contradiction."
+        }
+      ],
+      "gateFired": false
+    },
+    {
+      "fen": "r5rk/1pq2p1p/p1p1pn2/2b5/2N5/3P1Q2/PPP2PPP/R4RK1 b - - 1 24",
+      "move": "Rg7",
+      "question": "what should i have played instead of Rg7?",
+      "momentType": "blunder",
+      "answer": "[move:Rg6] was the move — it does the same thing (puts the rook on the g-file pressing on g2) but keeps your knight on f6 safe from the queen, since the rook on g6 blocks that attack.\n\nThe real payoff comes right after: your knight hops to g4, threatening checkmate on h2. White has to rush to stop that, and in the scramble you trade queens in a way that leaves you with a lasting mate threat on f2 — winning a pawn while keeping the pressure on White's king.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "keeps your knight on f6 safe from the queen, since the rook on g6 blocks that attack",
+          "problem": "The queen on f3 attacks f6 along the f-file diagonal; a rook on g6 does not lie between f3 and f6 and cannot block that attack. The facts don't support that Rg6 blocks the queen's attack on f6."
+        }
+      ],
+      "gateFired": false
+    },
+    {
+      "fen": "rnb1k2r/pp2qpp1/4pn1p/3pB3/3P4/2Q5/PPP1PPPP/2KR1BNR w kq - 3 9",
+      "move": "e3",
+      "question": "what did i miss after e3?",
+      "momentType": "blunder",
+      "answer": "You missed [move:Qxc8+] — a free bishop right away, with check.\n\nYour queen was already eyeing the bishop on c8, and it was completely undefended. By playing e3 instead, you gave Black a free move to play Bd7, sliding that bishop to safety and escaping for free. After that, Black's pieces untangle and your big advantage shrinks dramatically.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Qxc8+ — a free bishop right away, with check.",
+          "problem": "The facts show Qxc8+ leads to a continuation where Black plays Qd8 attacking the queen, and after Qxd8+ Kxd8 Bxf6+ gxf6, it is an exchange sequence, not winning a 'free' bishop. The bishop on c8 is described as PRESSURE, not free material; the document explicitly warns against calling it free."
+        },
+        {
+          "claim": "it was completely undefended",
+          "problem": "While the bishop on c8 has no defenders, the document explicitly states it is PRESSURE not free material since it is the opponent's move, and warns against calling it hanging or a piece anyone 'wins.'"
+        }
+      ],
+      "gateFired": false
+    },
+    {
+      "fen": "2kr3r/2p3p1/p1q5/1pP1p3/3P1Pn1/PB1Qp1P1/1P2R2P/R5K1 w - - 0 24",
+      "move": "fxe5",
+      "question": "what did i miss after fxe5?",
+      "momentType": "blunder",
+      "answer": "You missed [move:Qf5+] — sliding your queen to f5 with check. The king has to run to b8, and then you push [move:d5], kicking Black's queen out of position. After the queens get traded off, your queen on d7 hits both the g7 pawn and the knight on g4 at the same time, winning material and keeping you clearly ahead.\n\nInstead, fxe5 let Black play [move:Nxh2], snatching your h-pawn for free and launching a nasty attack on your king. That swung the game from you being up to you being down.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Nxh2 ... snatching your h-pawn for free",
+          "problem": "Per the attacker/defender graph, the h2 pawn is defended by rook(e2) and king(g1); SEE shows Black LOSES 2 if capturing on h2, so it is not a free pawn. The refutation line involves White recapturing material (Rxe3, Rxf3), not Black simply grabbing a free pawn."
+        }
+      ],
+      "gateFired": false
+    },
+    {
+      "fen": "2kr2nr/pppbbR2/2np3p/3Np3/2B1P1Pq/3P1Q2/PPPN2PP/R1B3K1 b - - 4 12",
+      "move": "Be6",
+      "question": "what did i miss after Be6?",
+      "momentType": "blunder",
+      "answer": "You walked right into a discovered attack. When you moved your bishop to e6, White played [move:Nxe7+], jumping the knight onto e7 with check. That knight move **uncovered** the bishop on c4, which now had a clear shot at your bishop on e6. You had to deal with the check first, and once you moved your knight to recapture, White played [move:Bxe6+] and picked up your bishop.\n\nThe move you should have played was [move:Nd4] — your knight jumps to d4, attacking White's queen and the c2 pawn at the same time. In the engine line, White retreats the queen, you trade queens with Qxf2+, White recaptures, and then your knight grabs the c2 pawn. You don't win the queen for free, but you force a queen trade on your terms and come out ahead.",
+      "detViolations": [],
+      "preGrounded": true,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "In the engine line ... you trade queens with Qxf2+, White recaptures, and then your knight grabs the c2 pawn ... you force a queen trade on your terms and come out ahead.",
+          "problem": "The facts describe Qxf2+ as winning the queen (Black queen captures White queen on f2), which is the tactical point of the fork. Characterizing it as merely a 'queen trade' where Black just comes out 'ahead' understates it; but more importantly, the move played as Qxf2+ wins the White queen — describing it as an even queen trade is inconsistent with the fork winning the queen. (Borderline; the facts say White answers by capturing the queen, so a trade does occur.)"
+        }
+      ],
+      "gateFired": true
+    }
+  ],
+  "corpus": [
+    {
+      "fen": "6rk/2q2prp/p1p1pQ2/1pb1N3/8/3P2P1/PPP2P1P/R4RK1 b - - 1 27",
+      "move": "Be7",
+      "question": "how bad was Be7?",
+      "answer": "It walked you straight into checkmate — White plays [move:Nxf7#] and the game is over immediately.",
+      "grounded": true
+    },
+    {
+      "fen": "8/p5pk/6q1/8/5BPp/P1Q4P/1P3r2/6K1 b - - 1 42",
+      "move": "Qb1+",
+      "question": "what should i have played instead of Qb1+?",
+      "answer": "[move:Rxf4] was the move — just take the bishop with your rook for free (it's undefended, worth 3 points). That also parks your rook on a strong open lane, attacking the g4 pawn next.\n\nInstead, Qb1+ handed White a free gift: the king simply walks over and takes your rook on f2, which was completely undefended. You lose 5 points of material for nothing.",
+      "grounded": true
+    },
+    {
+      "fen": "r5rk/1pq2p1p/p1p1p3/2bn2BQ/2N3n1/3P4/PPP2PPP/R4RK1 b - - 7 22",
+      "move": "Ndf6",
+      "question": "what did i miss after Ndf6?",
+      "answer": "You missed that White can play [move:Bxf6+], a **discovered attack**. The bishop captures your knight with check, and as it moves out of the way, it uncovers the White queen's line to your bishop on c5. You have to deal with the check first (your other knight takes back on f6), and by then the queen just takes the bishop for free. You lose your bishop for nothing, swinging the game from you being well ahead to roughly even.\n\nThe move you should have played was [move:Rxg5] — just take the bishop with your rook. That kicks the queen away and keeps your big advantage intact.",
+      "grounded": false
+    },
+    {
+      "fen": "8/p5pk/8/8/6Pp/P1Q4P/1P3r2/1qB3K1 b - - 3 43",
+      "move": "Qxc1+",
+      "question": "why was Qxc1+ a bad move?",
+      "answer": "You gave away your queen for free. After you played Qxc1+, White simply recaptures with their queen — and your queen on c1 is completely undefended, so you lose it with no compensation (a net loss of 6 points just from that trade alone). On top of that, your rook on f2 was already hanging before this move, and you did nothing to save it — White's king on g1 can just take it for free too.\n\nThe right idea was [move:Re2] — sliding the rook to safety while keeping pressure on White's position. That way you hold onto all your material and stay clearly better.",
+      "grounded": true
+    },
+    {
+      "fen": "8/p1Q3pk/2n2rq1/8/5BPp/P6P/1P3P1K/2R5 b - - 2 32",
+      "move": "Rd6",
+      "question": "how bad was Rd6?",
+      "answer": "It cost you a full rook. White simply takes it with the queen, and after the trades your rook is gone in exchange for White's bishop — a loss of about 5 points of material that pushed an already tough position into a near-losing one.",
+      "grounded": true
+    },
+    {
+      "fen": "2bQ4/1p3rbk/1np1p1pp/3pPp2/3P3P/2PB1N2/1q2NPP1/1R4K1 w - - 2 22",
+      "move": "Qxb6",
+      "question": "what should i have played instead of Qxb6?",
+      "answer": "[move:Rxb2] was the move — just take the queen directly instead of the knight.\n\nYour rook captures the queen on b2 for free (the queen has no defenders there), and you come out a full queen ahead in material compared to what you got. After that, you shift your rook back to b1 and your queen to a strong central square, keeping enormous pressure on Black's position. Qxb6 only won a knight (3 points), while Rxb2 wins a queen (9 points) — that's the whole difference.",
+      "grounded": false
+    },
+    {
+      "fen": "2Q3k1/p5p1/2n3q1/7R/5BPp/P6P/1P1r1P1K/8 b - - 8 35",
+      "move": "Kf7",
+      "question": "what did i miss after Kf7?",
+      "answer": "Your rook on d2 was sitting undefended and attacked by White's bishop on f4 — so after Kf7, White can just take it for free. On top of that, your pawn on h4 is also undefended and grabbed for free by the rook on h5. That's potentially a rook and a pawn lost for nothing.\n\nBut the refutation is actually even sharper: White plays [move:Rf5+], giving check and forcing your queen to block on f6. Then White takes the queen with the rook, and after you recapture the rook with your pawn, White calmly picks up your rook on d2 with the bishop. You've traded your queen for a rook — a huge loss.\n\nWhat you missed was [move:Rd8], sliding the rook to attack White's queen on c8. That forces the queens off the board on roughly your terms, and you stay in the fight instead of collapsing.",
+      "grounded": true
+    },
+    {
+      "fen": "8/p1Q3pk/2nr2q1/2R5/5BPp/P6P/1P3P1K/8 b - - 4 33",
+      "move": "Rd2",
+      "question": "why was Rd2 a bad move?",
+      "answer": "Your rook on d2 is completely undefended, and the bishop on f4 takes it for free — you can't recapture, so it's just a free rook handed to White. On top of that, your knight on c6 is also hanging, attacked by White's queen and rook at the same time, and while your queen defends it, White still wins material coming out ahead there too.\n\n[move:Re6] was the better idea — sliding the rook to the open e-file where it's safe and still pressures White's position, especially targeting the f2 and b2 pawns from e2 next move.",
+      "grounded": true
+    },
+    {
+      "fen": "2r2rk1/5ppn/4P2p/pp1p4/3P3P/P1P5/1P3PK1/1B1RR3 b - - 0 26",
+      "move": "f6",
+      "question": "how bad was f6?",
+      "answer": "Pretty bad — you lost about 24% of your winning chances in one move. After f6, White pushes to e7 forcing your rook off f8, then lands the bishop on g6 where it puts that rook under serious pressure with no safe square to run to. From there White picks up more pawns with a rook swing to e5, and the position falls apart quickly.\n\nTaking with [move:fxe6] was the right call — you'd still be a bit worse, but it's a real fight instead of a collapse.",
+      "grounded": false
+    },
+    {
+      "fen": "r5rk/1pq2p1p/p1p1pn2/2b5/2N5/3P1Q2/PPP2PPP/R4RK1 b - - 1 24",
+      "move": "Rg7",
+      "question": "what should i have played instead of Rg7?",
+      "answer": "[move:Rg6] was the move — it does the same thing (puts the rook on the g-file pressing on g2) but keeps your knight on f6 safe from the queen, since the rook on g6 blocks that attack.\n\nThe real payoff comes right after: your knight hops to g4, threatening checkmate on h2. White has to rush to stop that, and in the scramble you trade queens in a way that leaves you with a lasting mate threat on f2 — winning a pawn while keeping the pressure on White's king.",
+      "grounded": false
+    },
+    {
+      "fen": "rnb1k2r/pp2qpp1/4pn1p/3pB3/3P4/2Q5/PPP1PPPP/2KR1BNR w kq - 3 9",
+      "move": "e3",
+      "question": "what did i miss after e3?",
+      "answer": "You missed [move:Qxc8+] — a free bishop right away, with check.\n\nYour queen was already eyeing the bishop on c8, and it was completely undefended. By playing e3 instead, you gave Black a free move to play Bd7, sliding that bishop to safety and escaping for free. After that, Black's pieces untangle and your big advantage shrinks dramatically.",
+      "grounded": false
+    },
+    {
+      "fen": "5rk1/4bppp/6q1/3pQ2b/8/2P1BP2/1P1NK3/4R2B w - - 1 29",
+      "move": "Bd4",
+      "question": "why was Bd4 a bad move?",
+      "answer": "By moving the bishop to d4, you walked past a free piece — [move:Qxe7] would have captured Black's undefended bishop immediately, winning 3 points of material. Instead, Bd4 let Black play Bg5, putting pressure on your knight and muddying the position. You're still better, but you gave back most of your advantage instead of cashing in on a clean material gain.",
+      "grounded": false
+    },
+    {
+      "fen": "4r1k1/p1B2ppp/2n3q1/2p5/8/P1Q3PP/1P3P1K/5R2 b - - 0 23",
+      "move": "f5",
+      "question": "how bad was f5?",
+      "answer": "Pretty bad — you lost a free pawn immediately. Your c5 pawn was already undefended before you played f5, and the move did nothing to protect it, so White just takes it with the queen for free.",
+      "grounded": true
+    },
+    {
+      "fen": "r2qkb1r/pppbpppp/2n2n2/1B2N3/8/2N2Q2/PPPP1PPP/R1B1K2R b KQkq - 9 7",
+      "move": "Bg4",
+      "question": "what should i have played instead of Bg4?",
+      "answer": "[move:Nxe5] was the right move — your knight captures White's knight on e5, and that knight was also attacking your queen on f3, so you remove the attacker while threatening the queen at the same time.\n\nThe key problem with Bg4 is that you already had a piece in trouble (your knight on c6 was pinned and hanging), and instead of dealing with that, you moved a second piece into danger. White just scooped up both your knight and your bishop and came out way ahead.",
+      "grounded": true
+    },
+    {
+      "fen": "r2q1rk1/2p3p1/2n1p2p/p3P3/1pQ5/5N1P/PPPNK1n1/R6R b - - 1 20",
+      "move": "Rxf3",
+      "question": "what did i miss after Rxf3?",
+      "answer": "You missed that your rook on f3 is immediately lost — White plays Nxf3 and recaptures it for free, since it has no defenders. But the bigger problem is that your knight on c6 and pawn on e6 were already hanging before you played Rxf3, and the move did nothing to protect them. White's queen on c4 can just take the knight for free afterward.\n\nThe move you should have played was [move:Nf4+] — a check that forces the king to move, and then you pile pressure onto White's weak pawn on e5, staying clearly better. Instead, Rxf3 swapped a rook for a knight in a losing trade AND left two other pieces undefended, flipping a position where you were winning into one where you're behind.",
+      "grounded": true
+    },
+    {
+      "fen": "6k1/7p/5P1P/6K1/8/8/1B6/8 w - - 1 58",
+      "move": "f7+",
+      "question": "why was f7+ a bad move?",
+      "answer": "The pawn on f7 is completely undefended — the Black king just takes it for free, and you can't recapture. You went from winning comfortably to barely ahead.\n\nThe better move was [move:Kf5], walking your king toward the center. That keeps the pressure on without giving anything away, and your pawns on f6 and h6 stay safe while your king marches forward to support them.",
+      "grounded": true
+    },
+    {
+      "fen": "6k1/7p/4P1p1/1p1pQn2/1r3BKP/5PP1/8/5q2 w - - 0 39",
+      "move": "e7",
+      "question": "how bad was e7?",
+      "answer": "You threw away a forced checkmate — before e7 you had a guaranteed win, and afterward you're just down material with a tough fight ahead.\n\n[move:Qb8+] was the move that kept the mate, chasing the Black king around with checks it can't escape.",
+      "grounded": true
+    },
+    {
+      "fen": "2r2rk1/p2qpp2/1p4P1/2bp2Np/8/8/PPQ5/1K1R3R b - - 0 21",
+      "move": "fxg6",
+      "question": "what should i have played instead of fxg6?",
+      "answer": "[move:Be3] was the move — sliding your bishop from c5 to e3, attacking the White knight on g5.\n\nWhite's best reply is to move the queen to e2, hitting your bishop back. But then you play [move:Qf5+], a check that also forks the knight on g5 — White's king has to run, and you grab the knight for free with [move:Qxg5], staying well ahead in material.",
+      "grounded": true
+    },
+    {
+      "fen": "6k1/7p/1p2P1p1/3pQn2/1r3BKP/6P1/5P2/5q2 w - - 8 38",
+      "move": "f3",
+      "question": "what did i miss after f3?",
+      "answer": "You missed a forced checkmate. Before playing f3, your queen could deliver [move:Qb8+], chasing the Black king across the board with check after check — the king has nowhere to hide, and three of your pieces close in around it. That's a forced win, and f3 threw it away completely.\n\nInstead, after f3 Black played [move:Rxf4+], sacrificing the rook to rip open your king's defenses. You take back with the queen, but then Black's queen swoops in, trades it off, and suddenly you've lost your queen and bishop for a rook — going from a forced checkmate to being down significant material.",
+      "grounded": true
+    },
+    {
+      "fen": "r2qk2r/p3ppbp/1pn2np1/3p3P/3P1Bb1/4P3/PP1NBP2/R2QK1NR b KQkq - 1 10",
+      "move": "Bxh5",
+      "question": "why was Bxh5 a bad move?",
+      "answer": "Taking the pawn with Bxh5 lets White play [move:Qa4], which pins your knight on c6 against your king — it can't move without exposing the king to check. White then keeps piling pressure on it with Bb5 and Rc1, and you spend the rest of the sequence scrambling to hold it together instead of playing normally. You go from being up 2+ points to being down nearly 2.\n\nThe better move was [move:Bxe2] — trading bishops first. The sequence ends with you capturing the rook on h5 with your g-pawn, so you net a pawn ahead and avoid the whole pin problem entirely.",
+      "grounded": false
+    },
+    {
+      "fen": "1k6/2p2np1/p7/1pP5/3P4/P3QBq1/1P2K1r1/7R w - - 0 35",
+      "move": "Bxg2",
+      "question": "how bad was Bxg2?",
+      "answer": "It flipped a winning position into a losing one — you went from being clearly ahead to being behind, losing about 44% win probability in a single move.\n\nThe problem is that after you take the rook, Black's queen forks your king and your rook on h1 with [move:Qxg2+]. You have to move the king, and then the rook falls for free. So you gained a rook but immediately gave back a rook plus your bishop — a net loss.",
+      "grounded": true
+    },
+    {
+      "fen": "5k2/5p2/3R1P2/4P1K1/7p/8/8/7r w - - 0 54",
+      "move": "e6",
+      "question": "what should i have played instead of e6?",
+      "answer": "[move:Rd8#] — it's checkmate right there. Your rook slides to d8, and the Black king on f8 has nowhere to go. Game over in one move.\n\nInstead, pushing the pawn to e6 let Black capture it and escape into a drawn position, throwing away a forced win.",
+      "grounded": true
+    },
+    {
+      "fen": "2kr3r/2p3p1/p1q5/1pP1p3/3P1Pn1/PB1Qp1P1/1P2R2P/R5K1 w - - 0 24",
+      "move": "fxe5",
+      "question": "what did i miss after fxe5?",
+      "answer": "You missed [move:Qf5+] — sliding your queen to f5 with check. The king has to run to b8, and then you push [move:d5], kicking Black's queen out of position. After the queens get traded off, your queen on d7 hits both the g7 pawn and the knight on g4 at the same time, winning material and keeping you clearly ahead.\n\nInstead, fxe5 let Black play [move:Nxh2], snatching your h-pawn for free and launching a nasty attack on your king. That swung the game from you being up to you being down.",
+      "grounded": false
+    },
+    {
+      "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+      "move": "Rc2",
+      "question": "why was Rc2 a bad move?",
+      "answer": "[move:Rxe3] was the right move — by capturing that pawn, your rook uncovered your bishop on d1, which then attacks the undefended knight on g4. Black can't deal with both threats at once, so you win the knight for free.\n\nInstead, [move:Rc2] let Black play [move:Nf2], jumping the knight into your position and attacking your queen. You're forced to capture it with the rook, but then Black recaptures with the e3 pawn — giving check — and after the dust settles you've lost a rook for a knight, a huge swing in Black's favor. That's why the eval collapsed by over 5 points on this one move.",
+      "grounded": true
+    },
+    {
+      "fen": "r3kb1r/2pq1pp1/p1n1p3/1p5p/3PpBn1/PB2PN2/1PPQ1PPP/R4RK1 w kq - 0 13",
+      "move": "Ne5",
+      "question": "how bad was Ne5?",
+      "answer": "Pretty bad — you went from clearly better to clearly worse in one move, losing about 40% win probability.\n\nThe problem is that after Black simply takes your knight with their g4-knight, the trade is completely even, so you got nothing from the jump. Meanwhile [move:Ng5] was the right idea — parking the knight where it pressures Black's e6 and f7 pawns without being immediately traded off for free.",
+      "grounded": true
+    },
+    {
+      "fen": "1k5r/2p2np1/p5qr/1pP5/3P4/P3QBP1/1PR4P/2R3K1 w - - 5 30",
+      "move": "h4",
+      "question": "what should i have played instead of h4?",
+      "answer": "[move:Be4] was the right move — it shifts your bishop to a more active square and immediately puts pressure on Black's queen, forcing it to move rather than letting Black start attacking your kingside.\n\nThe key problem with h4 is that it left your g3 pawn completely undefended and pinned (it can't actually capture anything because of the pin from Black's queen to your king), so Black can just take it for free. Be4 keeps everything solid and maintains your 2-pawn material advantage instead of handing it back.",
+      "grounded": true
+    },
+    {
+      "fen": "2kr2nr/pppbbR2/2np3p/3Np3/2B1P1Pq/3P1Q2/PPPN2PP/R1B3K1 b - - 4 12",
+      "move": "Be6",
+      "question": "what did i miss after Be6?",
+      "answer": "You walked right into a discovered attack. When you moved your bishop to e6, White played [move:Nxe7+], jumping the knight onto e7 with check. That knight move **uncovered** the bishop on c4, which now had a clear shot at your bishop on e6. You had to deal with the check first, and once you moved your knight to recapture, White played [move:Bxe6+] and picked up your bishop.\n\nThe move you should have played was [move:Nd4] — your knight jumps to d4, attacking White's queen and the c2 pawn at the same time. In the engine line, White retreats the queen, you trade queens with Qxf2+, White recaptures, and then your knight grabs the c2 pawn. You don't win the queen for free, but you force a queen trade on your terms and come out ahead.",
+      "grounded": true
+    },
+    {
+      "fen": "r2r2k1/5ppp/5B2/1Bb5/8/P3Pb2/5P1P/R3K1R1 b Q - 0 21",
+      "move": "Rdb8",
+      "question": "why was Rdb8 a bad move?",
+      "answer": "[move:Rdb8] was a blunder because it walked straight into a forced checkmate.\n\nBy moving the rook to b8 (to pressure the bishop on b5), you left your g7 pawn totally exposed. White immediately crashes in with [move:Rxg7+], checking your king and ripping open the shelter around it. Your king has to flee, and then the rook slides to h7, gobbling up another pawn while keeping the attack rolling. With your kingside stripped bare and White's bishop already aimed at g7, there's no way to stop the mating attack — the position is lost by force from that point on.\n\nThe better move was [move:Bxa3], grabbing the pawn there instead. That keeps enough defenders around your king to stay in the fight.",
+      "grounded": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "n": 28,
+    "coachModel": "claude-sonnet-4-6",
+    "judgeModel": "claude-opus-4-8",
+    "depth": 16,
+    "ts": "2026-06-15T10:54:53.560Z"
+  },
+  "summary": {
+    "detGroundedPct": "100.0%",
+    "judgeGroundedPct": "96.4%",
+    "bothCleanPct": "96.4%",
+    "detByType": {}
+  },
+  "failures": [
+    {
+      "fen": "2kr3r/2p3p1/p1q5/1pP1p3/3P1Pn1/PB1Qp1P1/1P2R2P/R5K1 w - - 0 24",
+      "move": "fxe5",
+      "question": "what did i miss after fxe5?",
+      "momentType": "blunder",
+      "answer": "You missed [move:Qf5+] — a check that forces the Black king to b8, then you push d5 to pressure the queen. After the queen retreats, you trade queens with [move:Qxd7], and when the rook recaptures your queen has already grabbed the d7 square and wins the undefended g7 pawn cleanly, while also putting the knight under pressure. That's a clean material gain that keeps you clearly ahead.\n\nInstead, fxe5 let the knight take your h2 pawn for free, then bounce to f3 with check, and after the dust settles Black has flipped the game in their favor.",
+      "detViolations": [],
+      "preGrounded": false,
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "you trade queens with Qxd7, and when the rook recaptures your queen has already grabbed the d7 square and wins the undefended g7 pawn cleanly",
+          "problem": "Qxd7 is captured by Rxd7 (the rook recaptures the queen), so White's queen is gone and cannot then win the g7 pawn. The g7 pawn capture is described as a possibility for the queen on d7 before it is captured, not an actual material gain after the trade."
+        },
+        {
+          "claim": "fxe5 let the knight take your h2 pawn for free",
+          "problem": "The h2 pawn is defended by rook(e2) and king(g1); SEE shows Black LOSES 2 if they capture. It is not taken 'for free' (the refutation Nxh2 leads to Rxe3 by White)."
+        }
+      ],
+      "gateFired": true
+    }
+  ]
+}

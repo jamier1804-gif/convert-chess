@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "n": 6,
+    "coachModel": "claude-sonnet-4-6",
+    "judgeModel": "claude-opus-4-8",
+    "depth": 16,
+    "ts": "2026-06-15T10:31:06.265Z"
+  },
+  "summary": {
+    "detGroundedPct": "100.0%",
+    "judgeGroundedPct": "100.0%",
+    "bothCleanPct": "100.0%",
+    "detByType": {}
+  },
+  "failures": []
+}

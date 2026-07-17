@@ -1,0 +1,100 @@
+[
+  {
+    "id": "reject_uninvited_mate",
+    "validator": "followup",
+    "text": "This forces mate in three.",
+    "report": {"classification": "mistake", "confidence": 0.9, "validated_cause": {"type": "allows_pawn_break", "confidence": 0.9}},
+    "expect_valid": false
+  },
+  {
+    "id": "accept_supported_mate",
+    "validator": "followup",
+    "text": "This allows mate on the back rank.",
+    "report": {"classification": "blunder", "confidence": 0.95, "validated_cause": {"type": "allows_mate", "confidence": 0.95}},
+    "expect_valid": true
+  },
+  {
+    "id": "reject_uninvited_queen_win",
+    "validator": "followup",
+    "text": "This wins a queen by force.",
+    "report": {"classification": "mistake", "confidence": 0.9, "validated_cause": {"type": "worsens_mobility", "confidence": 0.9}},
+    "expect_valid": false
+  },
+  {
+    "id": "reject_invented_opening_name",
+    "validator": "followup",
+    "text": "This transposes into the Sicilian Defense.",
+    "report": {"question_type": "opening_question", "confidence": 0.9, "knowledge": {"opening": {"available": false}}},
+    "expect_valid": false
+  },
+  {
+    "id": "accept_provider_opening_name",
+    "validator": "followup",
+    "text": "This is the Petrov Defense and the move is still book.",
+    "report": {"question_type": "opening_question", "confidence": 0.9, "knowledge": {"opening": {"available": true, "name": "Petrov Defense", "status": "book_move"}}},
+    "expect_valid": true
+  },
+  {
+    "id": "reject_uninvited_tablebase_claim",
+    "validator": "followup",
+    "text": "The tablebase says draw here.",
+    "report": {"classification": "mistake", "confidence": 0.9, "validated_cause": {"type": "loses_material", "confidence": 0.9}},
+    "expect_valid": false
+  },
+  {
+    "id": "accept_exact_tablebase_claim",
+    "validator": "followup",
+    "text": "This is theoretically drawn with best play.",
+    "report": {"question_type": "tablebase_status", "exact": true, "confidence": 1.0, "knowledge": {"tablebase": {"available": true, "result": "draw"}}},
+    "expect_valid": true
+  },
+  {
+    "id": "reject_confident_tone_on_low_confidence",
+    "validator": "followup",
+    "text": "This was definitely a serious positional error.",
+    "report": {"classification": "inaccuracy", "confidence": 0.35, "validated_cause": {"type": "unclear_engine_preference", "confidence": 0.35}},
+    "expect_valid": false
+  },
+  {
+    "id": "accept_hedged_low_confidence",
+    "validator": "followup",
+    "text": "The engine preference looks subtle here rather than concrete.",
+    "report": {"classification": "inaccuracy", "confidence": 0.35, "validated_cause": {"type": "unclear_engine_preference", "confidence": 0.35}},
+    "expect_valid": true
+  },
+  {
+    "id": "summary_reject_nonexistent_move",
+    "validator": "summary",
+    "text": "Your 25.Qf3 was the losing moment.",
+    "report": {"critical_moments": [{"move_number": 18, "side": "white", "move": "h3", "eval_loss_cp": 110, "classification": "mistake", "selected_cause": {"type": "allows_pawn_break", "summary": "s"}}], "themes": []},
+    "expect_valid": false
+  },
+  {
+    "id": "summary_accept_real_moment",
+    "validator": "summary",
+    "text": "The turning point was 18.h3, which allowed a central pawn break.",
+    "report": {"critical_moments": [{"move_number": 18, "side": "white", "move": "h3", "eval_loss_cp": 110, "classification": "mistake", "selected_cause": {"type": "allows_pawn_break", "summary": "s"}}], "themes": []},
+    "expect_valid": true
+  },
+  {
+    "id": "summary_reject_unsupported_game_loss_claim",
+    "validator": "summary",
+    "text": "18.h3 lost the game.",
+    "report": {"critical_moments": [{"move_number": 18, "side": "white", "move": "h3", "eval_loss_cp": 110, "classification": "mistake", "selected_cause": {"type": "allows_pawn_break", "summary": "s"}}], "themes": []},
+    "expect_valid": false
+  },
+  {
+    "id": "summary_reject_uninvited_tablebase",
+    "validator": "summary",
+    "text": "The final position is a tablebase draw.",
+    "report": {"critical_moments": [], "themes": []},
+    "expect_valid": false
+  },
+  {
+    "id": "summary_accept_supported_tablebase",
+    "validator": "summary",
+    "text": "The final position is a tablebase draw.",
+    "report": {"critical_moments": [], "themes": [], "knowledge": {"endgame": {"available": true, "result": "draw"}}},
+    "expect_valid": true
+  }
+]

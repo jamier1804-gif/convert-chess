@@ -1,0 +1,55 @@
+{
+  "course": "bishop-endgames",
+  "levels": [
+    {
+      "id": "level-1",
+      "name": "OCB Drawing Technique",
+      "concepts": [
+        "Finding the right diagonal to stop a passed pawn with an opposite-colored bishop",
+        "Bishop skewer or fork to eliminate a passed pawn",
+        "Shuffling the bishop back and forth on a key diagonal",
+        "Stalemate defense using opposite-colored bishops"
+      ]
+    },
+    {
+      "id": "level-2",
+      "name": "OCB Winning Technique",
+      "concepts": [
+        "Winning with two separated pawns against an opposite-colored bishop",
+        "Sacrificing one pawn as a decoy to queen the other",
+        "Three-file rule — pawns too far apart to blockade",
+        "Avoiding stalemate while converting a winning OCB position"
+      ]
+    },
+    {
+      "id": "level-3",
+      "name": "Same-Colored Bishops",
+      "concepts": [
+        "Good bishop vs bad bishop — restricting the enemy bishop with pawns",
+        "Converting a pawn advantage with same-colored bishops",
+        "King and bishop coordination to reach key squares",
+        "Bishop outpost technique in same-colored bishop endings"
+      ]
+    },
+    {
+      "id": "level-4",
+      "name": "The Rook Pawn Exception",
+      "concepts": [
+        "Wrong-colored bishop draw — bishop cannot cover the promotion square",
+        "Corner fortress — king shuffles in the corner to force stalemate",
+        "Defending with bishop sacrifice to draw against rook pawn",
+        "Winning side must avoid the fortress trap"
+      ]
+    },
+    {
+      "id": "level-5",
+      "name": "Bishop vs Knight",
+      "concepts": [
+        "Bishop dominates in open positions with pawns on both wings",
+        "Knight better in closed positions with fixed pawn structures",
+        "Converting bishop advantage by opening the position",
+        "Drawing with knight in a positionally inferior ending"
+      ]
+    }
+  ]
+}

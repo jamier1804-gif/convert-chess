@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "n": 15,
+    "coachModel": "claude-opus-4-8",
+    "judgeModel": "claude-opus-4-8",
+    "depth": 16,
+    "ts": "2026-06-15T10:16:29.356Z"
+  },
+  "summary": {
+    "detGroundedPct": "100.0%",
+    "judgeGroundedPct": "86.7%",
+    "bothCleanPct": "86.7%",
+    "detByType": {}
+  },
+  "failures": [
+    {
+      "fen": "8/p1Q3pk/2n2rq1/8/5BPp/P6P/1P3P1K/2R5 b - - 2 32",
+      "move": "Rd6",
+      "question": "how bad was Rd6?",
+      "momentType": "blunder",
+      "answer": "Pretty bad — it dropped your rook for nothing real and turned a position where you were better into one where you're clearly losing.\n\nThe rook on d6 can just be taken, and even after the dust settles you come out about a rook's worth of material behind.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "turned a position where you were better into one where you're clearly losing",
+          "problem": "Contradicts the facts: before the move the eval was -2.38 from Black's perspective, meaning Black was already worse, not better."
+        }
+      ]
+    },
+    {
+      "fen": "r2qkb1r/pppbpppp/2n2n2/1B2N3/8/2N2Q2/PPPP1PPP/R1B1K2R b KQkq - 9 7",
+      "move": "Bg4",
+      "question": "what should i have played instead of Bg4?",
+      "momentType": "blunder",
+      "answer": "You should have played [move:Nxe5], grabbing the knight in the center while your own knight was still pinned and in trouble.\n\nThe problem with Bg4 is your knight on c6 was already stuck (pinned and trapped), and you left it hanging *and* hung the bishop too — so White wins material. Taking on e5 at least solves part of your problem and keeps the position much closer to even.",
+      "detViolations": [],
+      "judgeGrounded": false,
+      "judgeViolations": [
+        {
+          "claim": "Taking on e5 at least solves part of your problem and keeps the position much closer to even.",
+          "problem": "After Nxe5, the engine line continues Qxb7 winning a pawn, but the eval before the actual blunder was +3.73 (Black better). Nxe5 keeps Black better, not 'close to even'; this understates/contradicts the favorable evaluation. Minor, but the characterization of the resulting position contradicts the facts."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+POSITION EVALUATION DRILL PREVIEW
+============================================================
+
+── Drill 1 ──────────────────────────────────────────────
+FEN          : 2r3k1/2qR1ppp/p7/2p2Q2/P7/7P/5PP1/6K1 b - - 3 26
+Evaluation   : WHITE  (+526 cp)
+Reason       : Piece activity advantage
+Wrong 1      : Space advantage
+Wrong 2      : Passed pawn advantage
+Wrong 3      : King safety advantage
+Difficulty   : 991
+Puzzle ID    : 0092z
+
+── Drill 2 ──────────────────────────────────────────────
+FEN          : 4r2k/pQ5p/1p3p2/8/2p2P2/P6q/8/3R1RK1 w - - 0 37
+Evaluation   : WHITE  (+240 cp)
+Reason       : King safety advantage
+Wrong 1      : Piece activity advantage
+Wrong 2      : Passed pawn advantage
+Wrong 3      : Space advantage
+Difficulty   : 1520
+Puzzle ID    : 00Sr6
+
+── Drill 3 ──────────────────────────────────────────────
+FEN          : 8/8/2p5/7R/2B4P/KP2knp1/P1P5/8 w - - 0 45
+Evaluation   : WHITE  (+490 cp)
+Reason       : Material advantage
+Wrong 1      : Piece activity advantage
+Wrong 2      : Development advantage
+Wrong 3      : Passed pawn advantage
+Difficulty   : 1279
+Puzzle ID    : 00l1z
+
+── Drill 4 ──────────────────────────────────────────────
+FEN          : r4rk1/2p1q1p1/b2pP2p/p2P1p2/Pp1B1Pn1/3Q2R1/BP4PP/4R1K1 w - - 2 25
+Evaluation   : WHITE  (+285 cp)
+Reason       : Passed pawn advantage
+Wrong 1      : Pawn structure advantage
+Wrong 2      : King safety advantage
+Wrong 3      : Space advantage
+Difficulty   : 1319
+Puzzle ID    : 01q9o
+
+── Drill 5 ──────────────────────────────────────────────
+FEN          : 2kr1b1r/pbp5/1pn1q1pp/3p1p2/3P4/P1P1BQ1B/1P3P1P/R3K1R1 b Q - 1 18
+Evaluation   : BLACK  (-518 cp)
+Reason       : Material advantage
+Wrong 1      : Development advantage
+Wrong 2      : King safety advantage
+Wrong 3      : Piece activity advantage
+Difficulty   : 908
+Puzzle ID    : 01gQ1
+
+── Drill 6 ──────────────────────────────────────────────
+FEN          : 2r2rk1/pp1b1pq1/4p1p1/6Q1/3p4/1P3R1P/P4PPB/R5K1 b - - 3 27
+Evaluation   : BLACK  (-238 cp)
+Reason       : Passed pawn advantage
+Wrong 1      : Piece activity advantage
+Wrong 2      : Material advantage
+Wrong 3      : King safety advantage
+Difficulty   : 1308
+Puzzle ID    : 01OAI
+
+── Drill 7 ──────────────────────────────────────────────
+FEN          : rnb2r2/ppp2B1k/3p3p/2b4Q/4P3/3P4/PP1NKPPP/q7 b - - 0 14
+Evaluation   : BLACK  (-726 cp)
+Reason       : Material advantage
+Wrong 1      : King safety advantage
+Wrong 2      : Passed pawn advantage
+Wrong 3      : Piece activity advantage
+Difficulty   : 1159
+Puzzle ID    : 01q3y
+
+── Drill 8 ──────────────────────────────────────────────
+FEN          : r3r1k1/1bqp1pbp/p1n3p1/1pNpP3/3p1B2/P4N2/1PP1QPPP/4RRK1 b - - 5 16
+Evaluation   : BLACK  (-153 cp)
+Reason       : Positional advantage
+Wrong 1      : Material advantage
+Wrong 2      : King safety advantage
+Wrong 3      : Pawn structure advantage
+Difficulty   : 1267
+Puzzle ID    : 02VAg
+
+── Drill 9 ──────────────────────────────────────────────
+FEN          : 8/p1p4p/6p1/2p2k2/2Pb4/1P3P1K/P2RN2P/6r1 b - - 9 35
+Evaluation   : EQUAL  (+18 cp)
+Reason       : Position is balanced
+Wrong 1      : Space advantage
+Wrong 2      : Material advantage
+Wrong 3      : Pawn structure advantage
+Difficulty   : 1104
+Puzzle ID    : 00rYo
+
+── Drill 10 ──────────────────────────────────────────────
+FEN          : 8/1b3pp1/1k4Pp/4K2P/4PP2/8/8/8 b - - 0 46
+Evaluation   : EQUAL  (-10 cp)
+Reason       : Position is balanced
+Wrong 1      : King safety advantage
+Wrong 2      : Material advantage
+Wrong 3      : Space advantage
+Difficulty   : 1134
+Puzzle ID    : 00Gvr

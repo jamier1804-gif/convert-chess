@@ -1,0 +1,222 @@
+[
+  {
+    "id": "646b5ce457e7",
+    "fen": "8/p5pk/6q1/8/5BPp/P1Q4P/1P3r2/6K1 b - - 1 42",
+    "move": "Qb1+",
+    "player": "user",
+    "claimSquare": "b6",
+    "claimType": "double-attack",
+    "claimLine": "4. Black plays Qf2 (queen b6\u2192f2); the queen on f2 now attacks pawn on b2, queen on e1 (exhaustive \u2014 nothing else) \u2014 a genuine doub",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "0435931f3387",
+    "fen": "8/p5pk/6q1/8/5BPp/P1Q4P/1P3r2/6K1 b - - 1 42",
+    "move": "Qb1+",
+    "player": "user",
+    "claimSquare": "f2",
+    "claimType": "double-attack",
+    "claimLine": "4. Black plays Qf2 (queen b6\u2192f2); the queen on f2 now attacks pawn on b2, queen on e1 (exhaustive \u2014 nothing else) \u2014 a genuine doub",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "48fe416b41ae",
+    "fen": "8/p5pk/8/8/6Pp/P1Q4P/1P3r2/1qB3K1 b - - 3 43",
+    "move": "Qxc1+",
+    "player": "user",
+    "claimSquare": "c1",
+    "claimType": "double-attack",
+    "claimLine": "3. White plays Qc5 (queen c1\u2192c5); the queen on c5 now attacks rook on f8, pawn on a7 (exhaustive \u2014 nothing else) \u2014 a genuine doubl",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "5cf29e42c4ba",
+    "fen": "8/p5pk/8/8/6Pp/P1Q4P/1P3r2/1qB3K1 b - - 3 43",
+    "move": "Qxc1+",
+    "player": "user",
+    "claimSquare": "c5",
+    "claimType": "double-attack",
+    "claimLine": "3. White plays Qc5 (queen c1\u2192c5); the queen on c5 now attacks rook on f8, pawn on a7 (exhaustive \u2014 nothing else) \u2014 a genuine doubl",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "198f21ba3c66",
+    "fen": "2r2rk1/5ppn/4P2p/pp1p4/3P3P/P1P5/1P3PK1/1B1RR3 b - - 0 26",
+    "move": "f6",
+    "player": "user",
+    "claimSquare": "e1",
+    "claimType": "double-attack",
+    "claimLine": "5. White plays Re5 (rook e1\u2192e5); the rook on e5 now attacks pawn on d5, pawn on f5 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "e9cc626357c1",
+    "fen": "2r2rk1/5ppn/4P2p/pp1p4/3P3P/P1P5/1P3PK1/1B1RR3 b - - 0 26",
+    "move": "f6",
+    "player": "user",
+    "claimSquare": "e5",
+    "claimType": "double-attack",
+    "claimLine": "5. White plays Re5 (rook e1\u2192e5); the rook on e5 now attacks pawn on d5, pawn on f5 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "3375ada3453e",
+    "fen": "2r2rk1/p2qpp2/1p4P1/2bp2Np/8/8/PPQ5/1K1R3R b - - 0 21",
+    "move": "fxg6",
+    "player": "user",
+    "claimSquare": "c2",
+    "claimType": "double-attack",
+    "claimLine": "1. White plays Qe2 (queen c2\u2192e2); the queen on e2 now attacks pawn on h5, bishop on e3 (exhaustive \u2014 nothing else) \u2014 a genuine dou",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "0a636d3a2a81",
+    "fen": "2r2rk1/p2qpp2/1p4P1/2bp2Np/8/8/PPQ5/1K1R3R b - - 0 21",
+    "move": "fxg6",
+    "player": "user",
+    "claimSquare": "e2",
+    "claimType": "double-attack",
+    "claimLine": "1. White plays Qe2 (queen c2\u2192e2); the queen on e2 now attacks pawn on h5, bishop on e3 (exhaustive \u2014 nothing else) \u2014 a genuine dou",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "3d4a62e197dd",
+    "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+    "move": "Rc2",
+    "player": "user",
+    "claimSquare": "d4",
+    "claimType": "double-attack",
+    "claimLine": "9. Black plays Rd2 (rook d4\u2192d2); the rook on d2 now attacks pawn on b2, pawn on h2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "4777c6b6a969",
+    "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+    "move": "Rc2",
+    "player": "user",
+    "claimSquare": "d2",
+    "claimType": "double-attack",
+    "claimLine": "9. Black plays Rd2 (rook d4\u2192d2); the rook on d2 now attacks pawn on b2, pawn on h2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "571b03377938",
+    "fen": "r3kb1r/2pq1pp1/p1n1p3/1p5p/3PpBn1/PB2PN2/1PPQ1PPP/R4RK1 w kq - 0 13",
+    "move": "Ne5",
+    "player": "user",
+    "claimSquare": "a4",
+    "claimType": "double-attack",
+    "claimLine": "4. White plays axb5 (pawn a4\u2192b5), capturing the pawn; the pawn on b5 now attacks pawn on a6, knight on c6 (exhaustive \u2014 nothing el",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "c6c50ecde646",
+    "fen": "r3kb1r/2pq1pp1/p1n1p3/1p5p/3PpBn1/PB2PN2/1PPQ1PPP/R4RK1 w kq - 0 13",
+    "move": "Ne5",
+    "player": "user",
+    "claimSquare": "b5",
+    "claimType": "double-attack",
+    "claimLine": "4. White plays axb5 (pawn a4\u2192b5), capturing the pawn; the pawn on b5 now attacks pawn on a6, knight on c6 (exhaustive \u2014 nothing el",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "ca89b2900da9",
+    "fen": "8/p5pk/6q1/8/5BPp/P1Q4P/1P3r2/6K1 b - - 1 42",
+    "move": "Rxf4",
+    "player": "user",
+    "claimSquare": "b6",
+    "claimType": "double-attack",
+    "claimLine": "4. Black plays Qf2 (queen b6\u2192f2); the queen on f2 now attacks pawn on b2, queen on e1 (exhaustive \u2014 nothing else) \u2014 a genuine doub",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "34a247d188df",
+    "fen": "8/p5pk/6q1/8/5BPp/P1Q4P/1P3r2/6K1 b - - 1 42",
+    "move": "Rxf4",
+    "player": "user",
+    "claimSquare": "f2",
+    "claimType": "double-attack",
+    "claimLine": "4. Black plays Qf2 (queen b6\u2192f2); the queen on f2 now attacks pawn on b2, queen on e1 (exhaustive \u2014 nothing else) \u2014 a genuine doub",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "d137fff78a0f",
+    "fen": "8/p1Q3pk/2nr2q1/2R5/5BPp/P6P/1P3P1K/8 b - - 4 33",
+    "move": "Re6",
+    "player": "user",
+    "claimSquare": "e6",
+    "claimType": "double-attack",
+    "claimLine": "8. Black plays Re2 (rook e6\u2192e2); the rook on e2 now attacks pawn on b2, pawn on f2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "8a7d4f7de076",
+    "fen": "8/p1Q3pk/2nr2q1/2R5/5BPp/P6P/1P3P1K/8 b - - 4 33",
+    "move": "Re6",
+    "player": "user",
+    "claimSquare": "e2",
+    "claimType": "double-attack",
+    "claimLine": "8. Black plays Re2 (rook e6\u2192e2); the rook on e2 now attacks pawn on b2, pawn on f2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "395489258285",
+    "fen": "2r2rk1/p2qpp2/1p4P1/2bp2Np/8/8/PPQ5/1K1R3R b - - 0 21",
+    "move": "Be3",
+    "player": "user",
+    "claimSquare": "c2",
+    "claimType": "double-attack",
+    "claimLine": "1. White plays Qd3 (queen c2\u2192d3); the queen on d3 now attacks pawn on d5, bishop on e3 (exhaustive \u2014 nothing else) \u2014 a genuine dou",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "dd5a759d85e5",
+    "fen": "2r2rk1/p2qpp2/1p4P1/2bp2Np/8/8/PPQ5/1K1R3R b - - 0 21",
+    "move": "Be3",
+    "player": "user",
+    "claimSquare": "d3",
+    "claimType": "double-attack",
+    "claimLine": "1. White plays Qd3 (queen c2\u2192d3); the queen on d3 now attacks pawn on d5, bishop on e3 (exhaustive \u2014 nothing else) \u2014 a genuine dou",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "a139298d1ad1",
+    "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+    "move": "Rxe3",
+    "player": "user",
+    "claimSquare": "d4",
+    "claimType": "double-attack",
+    "claimLine": "9. Black plays Rd2 (rook d4\u2192d2); the rook on d2 now attacks pawn on b2, pawn on h2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "324c1e57b1d9",
+    "fen": "1k1r4/2p3p1/p1q4r/1pP1P3/3P2n1/P2Qp1P1/1P2R2P/R2B2K1 w - - 3 26",
+    "move": "Rxe3",
+    "player": "user",
+    "claimSquare": "d2",
+    "claimType": "double-attack",
+    "claimLine": "9. Black plays Rd2 (rook d4\u2192d2); the rook on d2 now attacks pawn on b2, pawn on h2 (exhaustive \u2014 nothing else) \u2014 a genuine double ",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "3eddb2638168",
+    "fen": "r3kb1r/2pq1pp1/p1n1p3/1p5p/3PpBn1/PB2PN2/1PPQ1PPP/R4RK1 w kq - 0 13",
+    "move": "Ng5",
+    "player": "user",
+    "claimSquare": "b4",
+    "claimType": "double-attack",
+    "claimLine": "7. Black plays bxc3 (pawn b4\u2192c3), capturing the pawn; the pawn on c3 now attacks pawn on b2, queen on d2 (exhaustive \u2014 nothing els",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  },
+  {
+    "id": "f32f23135096",
+    "fen": "r3kb1r/2pq1pp1/p1n1p3/1p5p/3PpBn1/PB2PN2/1PPQ1PPP/R4RK1 w kq - 0 13",
+    "move": "Ng5",
+    "player": "user",
+    "claimSquare": "c3",
+    "claimType": "double-attack",
+    "claimLine": "7. Black plays bxc3 (pawn b4\u2192c3), capturing the pawn; the pawn on c3 now attacks pawn on b2, queen on d2 (exhaustive \u2014 nothing els",
+    "note": "deep-PV consequence forecast \u2014 not hand-labelable; replay target for Phase-1 replayForCashIn netting"
+  }
+]

@@ -1,0 +1,30 @@
+node_modules
+
+# Native binaries downloaded per-environment (Stockfish etc).
+# Local dev finds the Homebrew binary automatically; prod sets STOCKFISH_PATH.
+/bin/
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Stage 4.5 causal eval harness output (dev-only)
+eval/causal/

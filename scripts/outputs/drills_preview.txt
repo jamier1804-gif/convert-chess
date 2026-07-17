@@ -1,0 +1,98 @@
+SAFE OR BLUNDER? — DRILL PREVIEW  (5 blunders + 5 safe)
+=================================================================
+
+Drill 01  [BLUNDER]
+  Source:    000Pw
+  FEN:       6k1/5p1p/4p3/4q3/3nN3/2Q3P1/PP3P1P/6K1 w - - 2 37
+  Proposed:  Nd2 (e4d2)
+  Punished:  Ne2+ (d4e2)
+  Pattern:   fork
+  Difficulty:1550
+  Explain:   After Nd2, Black plays Ne2+ forking your king and queen, forcing Kf1 Nxc3 and you lose your queen.
+-----------------------------------------------------------------
+
+Drill 02  [BLUNDER]
+  Source:    000lC
+  FEN:       3r3r/pQNk1ppp/1qnb1n2/1B6/8/8/PPP3PP/3R1R1K w - - 5 19
+  Proposed:  Rxd6+ (d1d6)
+  Punished:  Kxd6 (d7d6)
+  Pattern:   hangingPiece
+  Difficulty:1437
+  Explain:   After Rxd6+ Kxd6, your queen on b7 is undefended and falls to Qxb6 axb6, losing your most valuable piece.
+-----------------------------------------------------------------
+
+Drill 03  [BLUNDER]
+  Source:    000rO
+  FEN:       3R4/8/K7/pB2b3/1p6/1P2k3/3p4/8 w - - 4 58
+  Proposed:  Kxa5 (a6a5)
+  Punished:  Bc7+ (e5c7)
+  Pattern:   fork
+  Difficulty:1110
+  Explain:   After Kxa5 Bc7+, your king gets forked with the rook, and Black wins the rook with Bxd8.
+-----------------------------------------------------------------
+
+Drill 04  [BLUNDER]
+  Source:    0017R
+  FEN:       r2qk2r/pp2ppbp/1n1p2p1/3Pn3/2P5/2NBBP1P/PP3P2/R2QK2R b KQkq - 0 12
+  Proposed:  Nexc4 (e5c4)
+  Punished:  Bxc4 (d3c4)
+  Pattern:   fork
+  Difficulty:1506
+  Explain:   After Nexc4 Bxc4 Nxc4 Qa4+, your knight on c4 gets forked with your king and you lose it.
+-----------------------------------------------------------------
+
+Drill 05  [BLUNDER]
+  Source:    001m3
+  FEN:       7r/6k1/2b1pp2/8/P1N3p1/5nP1/4RP2/Q4K2 w - - 2 38
+  Proposed:  Rxe6 (e2e6)
+  Punished:  Rh1+ (h8h1)
+  Pattern:   skewer
+  Difficulty:1459
+  Explain:   After Rxe6, Black plays Rh1+ forcing your king to e2, then Rxa1 wins your queen via skewer.
+-----------------------------------------------------------------
+
+Drill 06  [SAFE]
+  Source:    000Pw_safe
+  FEN:       6k1/5p1p/4p3/4q3/3nN3/2Q3P1/PP3P1P/6K1 w - - 2 37
+  Proposed:  Qd3 (c3d3)
+  Pattern:   fork
+  Difficulty:1550
+  Explain:   Your queen remains safe on d3 because the knight attacks are easily parried and your king has adequate escape squares from the checks.
+-----------------------------------------------------------------
+
+Drill 07  [SAFE]
+  Source:    000lC_safe
+  FEN:       3r3r/pQNk1ppp/1qnb1n2/1B6/8/8/PPP3PP/3R1R1K w - - 5 19
+  Proposed:  Bxc6+ (b5c6)
+  Pattern:   hangingPiece
+  Difficulty:1437
+  Explain:   Capturing on c6 with check is structurally safe because your knight on c7 already attacks the black queen, forcing material exchange.
+-----------------------------------------------------------------
+
+Drill 08  [SAFE]
+  Source:    000rO_safe
+  FEN:       3R4/8/K7/pB2b3/1p6/1P2k3/3p4/8 w - - 4 58
+  Proposed:  Rd3+ (d8d3)
+  Pattern:   fork
+  Difficulty:1110
+  Explain:   The check forces the king to move but creates no immediate tactical threats since your rook remains safely positioned afterward.
+-----------------------------------------------------------------
+
+Drill 09  [SAFE]
+  Source:    0017R_safe
+  FEN:       r2qk2r/pp2ppbp/1n1p2p1/3Pn3/2P5/2NBBP1P/PP3P2/R2QK2R b KQkq - 0 12
+  Proposed:  O-O (e8g8)
+  Pattern:   fork
+  Difficulty:1506
+  Explain:   Castling is structurally safe because your king reaches a well-protected position while the opponent's pieces lack coordination for any immediate threats.
+-----------------------------------------------------------------
+
+Drill 10  [SAFE]
+  Source:    001m3_safe
+  FEN:       7r/6k1/2b1pp2/8/P1N3p1/5nP1/4RP2/Q4K2 w - - 2 38
+  Proposed:  Ra2 (e2a2)
+  Pattern:   skewer
+  Difficulty:1459
+  Explain:   Your king has adequate escape squares on the second rank, so the opponent's checks lack the forcing power needed for a decisive attack.
+-----------------------------------------------------------------
+
