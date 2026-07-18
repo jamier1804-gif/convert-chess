@@ -102,7 +102,7 @@
     <div class="hero-left">
       <h1 class="hero-title">Don't Draw.<br/><span class="cg">Convert.</span></h1>
       <p class="hero-subtitle">
-        Diagnose the patterns costing you rating, drill 11 training courses, race the clock in countdown mode and sharpen your eye with minigames — all powered by Stockfish and an AI coach.
+        Drill 11 training courses, race the clock in countdown mode and sharpen your eye with minigames — all powered by Stockfish and an AI coach.
       </p>
       <div class="hero-pills">
         <!-- AI ANALYSIS — purple sparkles -->
@@ -120,10 +120,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" class="pill-icon"><polyline points="20 6 9 17 4 12"/></svg>
           Free to Start
         </div>
-      </div>
-      <div class="hero-ctas">
-        <a href="/my-blunders" class="cta-blunder">Analyse My Games →</a>
-        <a href="/diagnosis" class="cta-secondary-btn">Diagnose My Chess →</a>
       </div>
     </div>
 
@@ -190,43 +186,6 @@
 
     <div class="hero-glow"></div>
   </section>
-
-  <section class="mg-section">
-    <div class="mg-header">
-      <div class="mg-eyebrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
-        BLUNDER COACH
-      </div>
-      <h2 class="mg-title">Turn your games into training</h2>
-      <p class="mg-subtitle">Review a game move by move, get a diagnosis across all of them, then drill the exact mistakes you made.</p>
-    </div>
-
-    <div class="coach-cards">
-      <a class="mg-card" href="/my-blunders">
-        <div class="mg-icon-wrap">
-          <!-- replay / history icon — step back through past games -->
-          <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2" width="30" height="30" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-            <path d="M3 3v5h5"/>
-            <path d="M12 7v5l4 2"/>
-          </svg>
-        </div>
-        <div class="mg-name">Review my games</div>
-        <div class="mg-desc">Pull your last 50 games and let the AI coach walk you through every blunder.</div>
-        <div class="mg-cta">Review →</div>
-      </a>
-
-      <a href="/diagnosis" class="dx-card">
-        <div class="dx-icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </div>
-        <div class="dx-name">Diagnose &amp; drill</div>
-        <div class="dx-desc">Find the pattern costing you rating — then train it away with daily drills from your own games.</div>
-        <div class="dx-play">Start →</div>
-      </a>
-    </div>
-  </section>
-
 
   <section class="practice-tools-section">
     <div class="pt-header">
@@ -362,12 +321,6 @@
   .hero-pills { display: flex; gap: 12px; margin-bottom: 2.5rem; flex-wrap: wrap; }
   .pill { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 9px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; color: #ccc; height: 38px; box-sizing: border-box; }
   .pill-icon { width: 15px; height: 15px; flex-shrink: 0; }
-  .hero-ctas { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .cta-blunder { background: #44cc44; color: #0a0a09; border: none; padding: 16px 32px; font-size: 1.1rem; font-weight: 900; border-radius: 14px; cursor: pointer; transition: all 0.3s cubic-bezier(0.175,0.885,0.32,1.275); box-shadow: 0 0 12px rgba(68,204,68,0.35); text-decoration: none; display: inline-block; animation: breathe-green 4s infinite ease-in-out; }
-  .cta-blunder:hover { transform: scale(1.05) translateY(-4px); box-shadow: 0 8px 24px rgba(68,204,68,0.5); background: #33bb33; }
-  @keyframes breathe-green { 0%,100%{box-shadow:0 0 10px rgba(68,204,68,0.25)} 50%{box-shadow:0 0 22px rgba(68,204,68,0.55)} }
-  .cta-secondary-btn { background: rgba(96,165,250,0.06); color: #60a5fa; border: 1px solid rgba(96,165,250,0.35); padding: 16px 28px; font-size: 1rem; font-weight: 800; border-radius: 14px; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; text-decoration: none; display: inline-block; }
-  .cta-secondary-btn:hover { background: rgba(96,165,250,0.14); border-color: #60a5fa; color: #93c5fd; box-shadow: 0 0 18px rgba(96,165,250,0.25); }
   .hero-glow { position: absolute; top: 10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(68,204,68,0.07) 0%, transparent 70%); pointer-events: none; z-index: 0; }
 
   /* MOCKUP */
@@ -498,87 +451,6 @@
   .cat-count { font-size: 1.5rem; font-weight: 900; color: #44cc44; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; }
 
-  /* ── My Games section ── */
-  .mg-section { padding: 80px 0 0; }
-  .mg-header { margin-bottom: 36px; }
-  .mg-eyebrow {
-    display: flex; align-items: center; gap: 7px;
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 2px;
-    color: #44cc44; text-transform: uppercase; margin-bottom: 10px;
-  }
-  .mg-title { font-size: 2.5rem; font-weight: 900; color: #fff; margin: 0 0 8px; letter-spacing: -1px; }
-  .mg-subtitle { font-size: 0.95rem; color: #666; margin: 0; max-width: 560px; }
-
-  .mg-card {
-    display: flex; flex-direction: column;
-    background: linear-gradient(145deg, #1c1b18, #161512);
-    border: 1px solid #2a2928; border-radius: 16px;
-    padding: 24px 22px 20px;
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-    /* Whole card is now a link — kill anchor defaults so the inner
-       elements keep their existing typography. */
-    text-decoration: none;
-    color: inherit;
-  }
-  .mg-card:hover {
-    border-color: rgba(68,204,68,0.35);
-    transform: translateY(-4px);
-    box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(68,204,68,0.08);
-  }
-  .mg-card:hover .mg-cta { color: #55dd55; }
-  .mg-icon-wrap {
-    width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-    background: rgba(68,204,68,0.1); border: 1px solid rgba(68,204,68,0.25); box-shadow: 0 0 24px rgba(68,204,68,0.12);
-  }
-  .mg-name { font-size: 1.05rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; margin-bottom: 4px; }
-  .mg-desc { font-size: 0.83rem; color: #888; line-height: 1.5; margin-bottom: 16px; }
-  .mg-cta {
-    align-self: flex-start;
-    color: #44cc44; font-size: 0.9rem; font-weight: 800;
-    letter-spacing: 0.2px;
-    transition: color 0.15s;
-  }
-
-  /* ── Blunder coach cards (review + diagnose side by side) ── */
-  .coach-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .dx-card {
-    display: flex; flex-direction: column;
-    background: linear-gradient(145deg, #1c1b18, #161512);
-    border: 1px solid #2a2928; border-radius: 16px;
-    padding: 24px 22px 20px;
-    text-decoration: none; color: inherit;
-    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-  }
-  .dx-card:hover {
-    border-color: rgba(96,165,250,0.35);
-    transform: translateY(-4px);
-    box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(96,165,250,0.08);
-  }
-  .dx-icon-wrap {
-    width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-    background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.25);
-    box-shadow: 0 0 24px rgba(96,165,250,0.12);
-  }
-  .dx-name { font-size: 1.05rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; margin-bottom: 4px; }
-  .dx-desc { font-size: 0.83rem; color: #888; line-height: 1.5; }
-  .dx-play {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 16px; align-self: flex-start;
-    padding: 6px 12px; border-radius: 20px;
-    background: rgba(96,165,250,0.06); border: 1px solid rgba(96,165,250,0.2);
-    font-size: 0.78rem; font-weight: 700; color: #60a5fa;
-    transition: background 0.2s;
-  }
-  .dx-card:hover .dx-play { background: rgba(96,165,250,0.14); }
-
   /* FOOTER */
   .empty-progress { padding: 48px 0; text-align: center; color: #555; font-size: 0.95rem; }
   .link-btn { background: none; border: none; color: #44cc44; font-weight: 700; cursor: pointer; font-size: inherit; padding: 0; }
@@ -603,7 +475,6 @@
     .filter-tabs { gap: 20px; }
     .app-footer { flex-direction: column; gap: 20px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
-    .cta-blunder, .cta-secondary-btn { padding: 14px 24px; font-size: 0.95rem; }
     .categories { gap: 36px; padding-bottom: 60px; }
     .category-label { margin-bottom: 16px; }
     .cat-name, .cat-count { font-size: 1.2rem; }

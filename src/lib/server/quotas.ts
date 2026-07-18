@@ -22,8 +22,6 @@ export type Tier = 'free' | 'premium';
 
 export type Endpoint =
   | 'chat'
-  | 'narrative'
-  | 'explain'
   | 'game-report'
   | 'import'
   | 'drill_attempt';
@@ -68,18 +66,14 @@ export interface QuotaBlockedResult {
 const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     chat:             { kind: 'daily',    limit: 5    },  // one real exchange per day
-    narrative:        { kind: 'lifetime', limit: 1    },  // 1 diagnosis ever — upgrade to redo
     'game-report':    { kind: 'monthly',  limit: 3    },  // 3/month — the "wow" feature
-    explain:          { kind: 'daily',    limit: 5    },  // taste, not unlimited browsing
     import:           { kind: 'lifetime', limit: 1    },  // 1 batch, 100 games
     drill_attempt:    { kind: 'daily',    limit: 20   },
   },
   premium: {
     // Soft caps — invisible to normal users, abuse circuit-breakers only.
     chat:             { kind: 'monthly',  limit: 500  },
-    narrative:        { kind: 'monthly',  limit: 100  },
     'game-report':    { kind: 'monthly',  limit: 200  },
-    explain:          { kind: 'monthly',  limit: 5000 },
     import:           { kind: 'monthly',  limit: 30   },
     drill_attempt:    { kind: 'daily',    limit: 500  },
   },

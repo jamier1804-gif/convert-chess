@@ -75,8 +75,6 @@ export function progressForXp(totalXp: number): LevelProgress {
 
 export interface UserStats {
   // Server-derivable
-  diagnosesRun:         number;   // count of diagnosis_games rows
-  gameReviewsDone:      number;   // count of analyzed_games rows
   dailyPuzzleSolves:    number;   // count of daily_puzzle_solves rows
   dailyPuzzleStreak:    number;   // current streak length
 
@@ -143,8 +141,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     check: s => s.chessAccountLinked ? { earned: true } : { earned: false, progress: 0, goal: 1 } },
   { id: 'first_puzzle', name: 'First Steps',      description: 'Solve your first daily puzzle.',      xp: 300,
     check: s => s.dailyPuzzleSolves >= 1 ? { earned: true } : { earned: false, progress: s.dailyPuzzleSolves, goal: 1 } },
-  { id: 'first_review', name: 'First Review',     description: 'Run your first AI game review.',      xp: 800,
-    check: s => s.gameReviewsDone >= 1 ? { earned: true } : { earned: false, progress: s.gameReviewsDone, goal: 1 } },
 
   // ── Course curriculum (volume) ───
   { id: 'practitioner', name: 'Practitioner',     description: 'Complete 25 course drills.',          xp: 1500,
@@ -195,14 +191,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'mixed_master', name: 'Mixed Master',     description: 'Score 20+ on the Mixed Countdown.',    xp: 4500,
     check: s => s.mixedCountdownBest >= 20 ? { earned: true } : { earned: false, progress: s.mixedCountdownBest, goal: 20 } },
 
-  // ── Diagnostics + reviews ───
-  { id: 'self_aware',   name: 'Self-Aware',       description: 'Run a full diagnosis.',                xp: 1000,
-    check: s => s.diagnosesRun >= 1 ? { earned: true } : { earned: false, progress: s.diagnosesRun, goal: 1 } },
-  { id: 'analyst',      name: 'Analyst',          description: 'Review 5 of your games.',              xp: 3000,
-    check: s => s.gameReviewsDone >= 5 ? { earned: true } : { earned: false, progress: s.gameReviewsDone, goal: 5 } },
-  { id: 'deep_diver',   name: 'Deep Diver',       description: 'Review 20 of your games.',             xp: 6500,
-    check: s => s.gameReviewsDone >= 20 ? { earned: true } : { earned: false, progress: s.gameReviewsDone, goal: 20 } },
-
   // ── Habit ───
   { id: 'streak_week',  name: 'Week Strong',      description: '7-day login streak.',                  xp: 1500,
     check: s => s.loginStreak >= 7 ? { earned: true } : { earned: false, progress: s.loginStreak, goal: 7 } },
@@ -220,8 +208,6 @@ const XP_PER = {
   sobCorrect:            8,
   tdCorrect:             8,
   peFullyCorrect:        12,
-  diagnosisRun:          200,
-  gameReview:            300,
   dailyPuzzleSolve:      100,
   dailyPuzzleStreakDay:  25,
   loginStreakDay:        25,
@@ -243,8 +229,6 @@ export function computeXp(stats: UserStats): ComputedXp {
     + stats.sobCorrect          * XP_PER.sobCorrect
     + stats.tdCorrect           * XP_PER.tdCorrect
     + stats.peFullyCorrect      * XP_PER.peFullyCorrect
-    + stats.diagnosesRun        * XP_PER.diagnosisRun
-    + stats.gameReviewsDone     * XP_PER.gameReview
     + stats.dailyPuzzleSolves   * XP_PER.dailyPuzzleSolve
     + stats.dailyPuzzleStreak   * XP_PER.dailyPuzzleStreakDay
     + stats.loginStreak         * XP_PER.loginStreakDay;

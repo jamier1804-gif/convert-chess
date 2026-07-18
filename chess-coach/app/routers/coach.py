@@ -18,7 +18,6 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from ..analysis import AnalysisPipeline
-from ..analysis.contrast import generate_contrast
 from ..analysis.game_review import (
     GAME_REVIEW_VERSION,
     build_game_review,
@@ -125,92 +124,6 @@ def explain_move(
         "narration": coach.last_narration,
     }
     return payload
-
-
-# --------------------------------------------------------------------------- #
-# Facts-only diagnosis (no LLM call) — feeds the diagnosis-mode pattern layer  #
-# --------------------------------------------------------------------------- #
-
-
-class DiagnoseMoveRequest(BaseModel):
-    fen_before: str = Field(..., description="FEN of the position before the move.")
-    played_uci: str = Field(..., description="UCI of the move actually played.")
-    depth: int = Field(15, ge=1, le=30)
-    multipv: int = Field(3, ge=1, le=10)
-    mover: str = Field("user", pattern="^(user|opponent)$")
-
-
-class DiagnoseMoveResponse(BaseModel):
-    analysis_report: dict
-
-
-@router.post("/diagnose-move", response_model=DiagnoseMoveResponse)
-def diagnose_move(
-    req: DiagnoseMoveRequest,
-    engine: EngineService = Depends(get_engine_service),
-) -> dict:
-    """Deterministic board-event + thinking-error facts for one move.
-
-    Runs the same pipeline as /explain-move but skips the LLM narration step
-    entirely — diagnosis mode's pattern aggregation needs the structured
-    ``validated_cause`` / ``thinking_error`` / ``severity`` fields, not prose,
-    and shouldn't pay an LLM call (or budget) to get them.
-    """
-    try:
-        report = AnalysisPipeline(engine).analyse_move(
-            req.fen_before,
-            req.played_uci,
-            depth=req.depth,
-            multipv=req.multipv,
-            mover=req.mover,
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {"analysis_report": report.to_dict()}
-
-
-class ContrastPositionRequest(BaseModel):
-    fen_before: str = Field(..., description="FEN of the position before the move.")
-    played_uci: str = Field(..., description="UCI of the move actually played.")
-    depth: int = Field(14, ge=1, le=24)
-    multipv: int = Field(3, ge=1, le=10)
-
-
-class ContrastPositionResponse(BaseModel):
-    contrast: dict | None
-    thinking_error: str | None
-
-
-@router.post("/contrast-position", response_model=ContrastPositionResponse)
-def contrast_position(
-    req: ContrastPositionRequest,
-    engine: EngineService = Depends(get_engine_service),
-) -> dict:
-    """A minimal, Stockfish-verified variant of this position where the SAME
-    move the player played is now safe — see app/analysis/contrast.py. Only
-    a handful of thinking-error categories have a deterministic recipe; for
-    everything else (or when no candidate mutation validates) ``contrast`` is
-    null rather than a guessed position.
-    """
-    try:
-        report = AnalysisPipeline(engine).analyse_move(
-            req.fen_before, req.played_uci, depth=req.depth, multipv=req.multipv
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-
-    thinking_error_type = report.thinking_error.type if report.thinking_error else None
-    contrast = None
-    if thinking_error_type:
-        contrast = generate_contrast(
-            fen_before=req.fen_before,
-            played_uci=req.played_uci,
-            thinking_error_type=thinking_error_type,
-            material_tactic=report.material_tactic,
-            engine=engine,
-            depth=req.depth,
-        )
-    return {"contrast": contrast, "thinking_error": thinking_error_type}
 
 
 # --------------------------------------------------------------------------- #

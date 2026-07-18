@@ -17,8 +17,7 @@
 		"eval:coach:bulk": "vitest run scripts/eval-modern-bulk.test.ts --reporter verbose",
 		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose",
 		"coach-eval": "cd chess-coach && .venv/bin/python -m app.analysis.eval_harness",
-		"coach-eval:engine": "cd chess-coach && .venv/bin/python -m evals.run",
-		"diagnosis-backfill": "npx tsx scripts/diagnosis-backfill-facts.ts"
+		"coach-eval:engine": "cd chess-coach && .venv/bin/python -m evals.run"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-node": "^5.5.4",

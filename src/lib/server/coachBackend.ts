@@ -102,40 +102,6 @@ export function coachExplainMove(payload: {
 	return post<ExplainMoveResult>('/coach/explain-move', payload);
 }
 
-export function coachDiagnoseMove(payload: {
-	fen_before: string;
-	played_uci: string;
-	depth?: number;
-	multipv?: number;
-	mover?: 'user' | 'opponent';
-}): Promise<{ analysis_report: Record<string, unknown> }> {
-	return post<{ analysis_report: Record<string, unknown> }>('/coach/diagnose-move', payload);
-}
-
-export interface ContrastPositionResult {
-	contrast: {
-		contrast_fen: string;
-		candidate_move_uci: string;
-		candidate_move_san: string;
-		refutation_san: string[];
-		changed_fact: string;
-		original_answer: string;
-		contrast_answer: string;
-		teaching_rule: string;
-		pieces_changed: number;
-	} | null;
-	thinking_error: string | null;
-}
-
-export function coachContrastPosition(payload: {
-	fen_before: string;
-	played_uci: string;
-	depth?: number;
-	multipv?: number;
-}): Promise<ContrastPositionResult> {
-	return post<ContrastPositionResult>('/coach/contrast-position', payload);
-}
-
 export interface CoachQuestionResult {
 	question_type: string;
 	answer: string;

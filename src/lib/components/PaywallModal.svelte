@@ -14,8 +14,6 @@
   // so the server stays UI-agnostic.
   const ENDPOINT_LABEL: Record<string, string> = {
     chat:             'AI chat messages',
-    narrative:        'AI diagnoses',
-    explain:          'move explanations',
     'game-report':    'AI game reviews',
     import:           'game imports',
     drill_attempt:    'drill attempts',
@@ -80,7 +78,7 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Unlimited AI chat, diagnoses, and game reviews</li>
+            <li>Unlimited AI chat and game reviews</li>
             <li>Unlimited imports &amp; drills</li>
             <li>Full engine quality on every analysis</li>
             <li>Cancel anytime — no charge if you cancel before day 7</li>

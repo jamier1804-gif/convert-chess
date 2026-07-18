@@ -69,54 +69,6 @@ def test_explain_move_rejects_bad_input(client):
     )
 
 
-def test_diagnose_move_returns_facts_without_narration(client):
-    resp = client.post(
-        "/coach/diagnose-move",
-        json={"fen_before": START, "played_uci": "e2e4", "depth": 6},
-    )
-    assert resp.status_code == 200
-    body = resp.json()
-    assert set(body) == {"analysis_report"}
-    report = body["analysis_report"]
-    assert report["played_move"] == "e4"
-    assert "thinking_error" in report
-    assert set(report["severity"]) == {"tactical_clarity", "trainability", "position_relevance"}
-    # No LLM narration was invoked for this endpoint.
-    assert client.coach_service.explain_calls == 0
-
-
-def test_contrast_position_contract_with_fake_engine(client):
-    # FakeEngine's synthetic scores never produce a real material_tactic, so
-    # this exercises the "no recipe / nothing to contrast" branch — the real
-    # flip-a-poisoned-pawn behaviour is covered by tests/test_contrast.py's
-    # real-engine integration test.
-    resp = client.post(
-        "/coach/contrast-position",
-        json={"fen_before": START, "played_uci": "e2e4", "depth": 6},
-    )
-    assert resp.status_code == 200
-    body = resp.json()
-    assert set(body) == {"contrast", "thinking_error"}
-
-
-def test_contrast_position_rejects_bad_input(client):
-    assert (
-        client.post(
-            "/coach/contrast-position", json={"fen_before": "junk", "played_uci": "e2e4"}
-        ).status_code
-        == 400
-    )
-
-
-def test_diagnose_move_rejects_bad_input(client):
-    assert (
-        client.post(
-            "/coach/diagnose-move", json={"fen_before": "junk", "played_uci": "e2e4"}
-        ).status_code
-        == 400
-    )
-
-
 def test_explain_move_is_not_cached_while_explanations_are_iterating(client):
     body = {"fen_before": START, "played_uci": "e2e4", "depth": 6}
     r1 = client.post("/coach/explain-move", json=body)

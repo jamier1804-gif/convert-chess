@@ -5,9 +5,9 @@
 //
 // The client sends a snapshot of localStorage-derived stats in the body
 // (drills, mode counts, login streak, etc.). The server queries DB-side
-// state (diagnoses, game reviews, daily puzzle solves) and combines both
-// to produce a single XP total. Recomputation is idempotent — same state
-// always yields the same XP — so we don't need an event log.
+// state (daily puzzle solves) and combines both to produce a single XP
+// total. Recomputation is idempotent — same state always yields the same
+// XP — so we don't need an event log.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -49,11 +49,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
   // Server-side counts. Each query is small (count head) so this fans out
   // cheaply.
-  const [diagRes, reviewRes, puzzleRes, profRes] = await Promise.all([
-    supabase.from('diagnosis_games').select('id', { count: 'exact', head: true })
-      .eq('user_id', user.id).not('analysed_at', 'is', null),
-    supabase.from('analyzed_games').select('user_id', { count: 'exact', head: true })
-      .eq('user_id', user.id),
+  const [puzzleRes, profRes] = await Promise.all([
     supabase.from('daily_puzzle_solves').select('user_id', { count: 'exact', head: true })
       .eq('user_id', user.id),
     supabase.from('profiles').select('linked_username').eq('user_id', user.id).maybeSingle(),
@@ -71,8 +67,6 @@ export const POST: RequestHandler = async ({ request }) => {
   const puzzleStreak = computePuzzleStreak((recentSolves ?? []).map(r => r.puzzle_date as string));
 
   const stats: UserStats = {
-    diagnosesRun:          diagRes.count ?? 0,
-    gameReviewsDone:       reviewRes.count ?? 0,
     dailyPuzzleSolves:     puzzleRes.count ?? 0,
     dailyPuzzleStreak:     puzzleStreak,
     completedDrills:       asNumber(body.completedDrills),
