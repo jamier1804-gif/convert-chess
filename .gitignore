@@ -28,3 +28,8 @@ vite.config.ts.timestamp-*
 
 # Stage 4.5 causal eval harness output (dev-only)
 eval/causal/
+
+# Large local data inputs (re-downloadable; not needed on GitHub or in prod)
+lichess_db_puzzle.csv
+lichess_db_puzzle.csv.zst
+*.jsonl
