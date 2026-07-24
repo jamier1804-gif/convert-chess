@@ -1,240 +1,386 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, onDestroy } from 'svelte';
+  import { Chess } from 'chess.js';
   import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
   import { courses } from '$lib/data/courses';
   import { goto } from '$app/navigation';
-  import { completedDrills, lastVisited, userId } from '$lib/stores/progress';
+  import { completedDrills, userId, pieceSet, boardTheme } from '$lib/stores/progress';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { homeIntro } from '$lib/stores/homeIntro';
+  import { createTrainerEngine } from '$lib/trainer/engine';
+  import { INTRO_TEST, type IntroCategory } from '$lib/data/introTest';
+  import { track } from '$lib/analytics';
   import { get } from 'svelte/store';
   import '$lib/styles/theme.css';
+  import '$lib/chessground.base.css';
+  import '$lib/chessground.cburnett.css';
+  import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
-  // Mixed countdown personal best (120s) and its leaderboard percentile, if any.
+  /* ─────────────────────────── Cold-open Safe-or-Blunder test ─────────────── */
+
+  interface Answer {
+    index: number;
+    category: IntroCategory;
+    isSafe: boolean;
+    guessedSafe: boolean;
+    correct: boolean;
+    responseMs: number;
+  }
+
+  type Phase = 'question' | 'revealed' | 'result';
+
+  let boardEl: HTMLDivElement | null = null;
+  const engine = createTrainerEngine();
+
+  let phase: Phase = 'question';
+  let qIndex = 0;
+  let answers: Answer[] = [];
+  let lastCorrect: boolean | null = null;
+  let boardSuccess = false;
+  let boardFailed = false;
+  let questionStart = 0;
+  let revealing = false;
+
+  $: pos = INTRO_TEST[qIndex];
+  $: sideToMove = pos ? (new Chess(pos.fen).turn() === 'w' ? 'White' : 'Black') : 'White';
+  $: score = answers.filter((a) => a.correct).length;
+  $: buckets = (['tactical-safety', 'threat-awareness'] as IntroCategory[]).map((cat) => {
+    const rows = answers.filter((a) => a.category === cat);
+    return {
+      cat,
+      label: cat === 'tactical-safety' ? 'Tactical safety' : 'Threat awareness',
+      correct: rows.filter((a) => a.correct).length,
+      total: rows.length
+    };
+  });
+
+  const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function showQuestion(i: number) {
+    const p = INTRO_TEST[i];
+    if (!p) return;
+    phase = 'question';
+    lastCorrect = null;
+    boardSuccess = false;
+    boardFailed = false;
+
+    const chess = new Chess(p.fen);
+    const side = chess.turn() === 'w' ? 'white' : 'black';
+    engine.setOrientation(side);
+    engine.loadFen(p.fen);
+    engine.setAutoArrowsAndSquares(
+      [{ orig: p.proposedUci.slice(0, 2), dest: p.proposedUci.slice(2, 4), brush: 'y' }],
+      []
+    );
+    engine.disableUserMoves();
+    engine.syncBoard();
+    questionStart = Date.now();
+  }
+
+  async function playReveal(p: (typeof INTRO_TEST)[number]) {
+    revealing = true;
+    boardSuccess = lastCorrect === true;
+    boardFailed = lastCorrect === false;
+    const chess = new Chess(p.fen);
+    await delay(450);
+    for (const uci of p.reveal) {
+      engine.loadFen(chess.fen());
+      engine.setAutoArrowsAndSquares([], []);
+      engine.syncBoard();
+      const mv = chess.move({
+        from: uci.slice(0, 2),
+        to: uci.slice(2, 4),
+        promotion: uci.length > 4 ? uci[4] : undefined
+      });
+      if (!mv) break;
+      engine.playStep({ move: mv.san, uci });
+      await delay(760);
+    }
+    engine.lockBoard();
+    revealing = false;
+  }
+
+  function onAnswer(guessedSafe: boolean) {
+    if (phase !== 'question') return;
+    const p = pos;
+    const responseMs = Date.now() - questionStart;
+    const correct = guessedSafe === p.isSafe;
+    answers = [
+      ...answers,
+      { index: qIndex, category: p.category, isSafe: p.isSafe, guessedSafe, correct, responseMs }
+    ];
+
+    if (answers.length === 1) track('first_answer_submitted');
+    track('intro_answer', {
+      index: qIndex,
+      source_id: p.id,
+      category: p.category,
+      class: p.isSafe ? 'safe' : 'blunder',
+      guessed: guessedSafe ? 'safe' : 'blunder',
+      correct,
+      response_ms: responseMs
+    });
+
+    lastCorrect = correct;
+    phase = 'revealed';
+    void playReveal(p);
+  }
+
+  function next() {
+    if (revealing) return;
+    if (qIndex < INTRO_TEST.length - 1) {
+      qIndex += 1;
+      showQuestion(qIndex);
+    } else {
+      phase = 'result';
+      track('intro_test_completed', {
+        score,
+        total: INTRO_TEST.length,
+        by_category: buckets.map((b) => ({ category: b.cat, correct: b.correct, total: b.total }))
+      });
+      track('intro_result_viewed');
+      track('signup_prompt_shown');
+    }
+  }
+
+  function onSaveResults() {
+    track('signup_prompt_clicked');
+    homeIntro.complete(); // let the global auth modal show on the homepage
+    showSignInModal();
+  }
+
+  function keepTraining() {
+    track('another_session_started', { destination: '/safe-or-blunder' });
+    homeIntro.complete();
+    goto('/safe-or-blunder');
+  }
+
+  /* ─────────────────────────── Curriculum (unchanged) ────────────────────── */
+
+  const categoryOrder = ['Endgames', 'Tactics', 'Checkmates'];
+
+  function getCourseProgress(course: (typeof courses)[0]): number {
+    const learnDrillIds = (course.levels ?? [])
+      .filter((l) => !l.id.endsWith('-practice'))
+      .flatMap((l) => l.drills.map((d: any) => d.id));
+    return learnDrillIds.filter((id) => $completedDrills.includes(id)).length;
+  }
+
+  $: enrichedCourses = courses.map((c) => ({ ...c, progress: getCourseProgress(c) }));
+  $: grouped = categoryOrder.reduce((acc: Record<string, typeof enrichedCourses>, cat) => {
+    acc[cat] = enrichedCourses.filter((c) => c.category === cat);
+    return acc;
+  }, {});
+
+  let activeTab: 'all' | 'inProgress' = 'all';
+  $: filteredGrouped = categoryOrder.reduce((acc: Record<string, typeof enrichedCourses>, cat) => {
+    const list = grouped[cat] ?? [];
+    acc[cat] = activeTab === 'inProgress' ? list.filter((c) => c.progress > 0) : list;
+    return acc;
+  }, {});
+
+  /* Mixed-countdown personal best + percentile (kept from before). */
   let mixedPb: number | null = null;
   let mixedPercentile: string | null = null;
-
   function formatTopPercent(rank: number, total: number): string {
     const pct = Math.ceil((rank / total) * 100);
-    if (pct <= 1)  return 'top 1%';
-    if (pct <= 5)  return 'top 5%';
+    if (pct <= 1) return 'top 1%';
+    if (pct <= 5) return 'top 5%';
     if (pct <= 10) return 'top 10%';
     if (pct <= 25) return 'top 25%';
     return 'top 50%';
   }
 
   onMount(async () => {
+    track('home_viewed');
+    engine.mount(boardEl!);
+    showQuestion(0);
+
     const val = localStorage.getItem('countdown-best-mixed--120');
     mixedPb = val ? parseInt(val) : null;
-
-    // Fetch the real percentile from the leaderboard if the user has a Mixed PB
     const uid = get(userId);
     if (uid && mixedPb != null) {
       try {
-        const res = await fetch(`/api/leaderboard?courseId=mixed&userId=${encodeURIComponent(uid)}&period=alltime`);
+        const res = await fetch(
+          `/api/leaderboard?courseId=mixed&userId=${encodeURIComponent(uid)}&period=alltime`
+        );
         if (res.ok) {
           const data = await res.json();
-          if (data?.userRank && data?.total) {
-            mixedPercentile = formatTopPercent(data.userRank, data.total);
-          }
+          if (data?.userRank && data?.total) mixedPercentile = formatTopPercent(data.userRank, data.total);
         }
-      } catch { /* offline / guest → keep null */ }
+      } catch {
+        /* offline / guest → keep null */
+      }
     }
   });
 
-  function startTraining() {
-    goto($lastVisited || '/train/king-pawn/level-1');
-  }
-
-  $: ctaLabel = $lastVisited ? 'Resume Training →' : 'Start Training →';
-
-  const categoryOrder = ['Endgames', 'Tactics', 'Checkmates'];
-
-  function getCourseProgress(course: typeof courses[0]): number {
-    const learnDrillIds = (course.levels ?? [])
-      .filter(l => !l.id.endsWith('-practice'))
-      .flatMap(l => l.drills.map((d: any) => d.id));
-    return learnDrillIds.filter(id => $completedDrills.includes(id)).length;
-  }
-
-  $: enrichedCourses = courses.map(c => ({ ...c, progress: getCourseProgress(c) }));
-
-  $: grouped = categoryOrder.reduce((acc: Record<string, typeof enrichedCourses>, cat) => {
-    acc[cat] = enrichedCourses.filter(c => c.category === cat);
-    return acc;
-  }, {});
-
-  let activeTab: 'all' | 'inProgress' = 'all';
-
-  function courseHasProgress(course: typeof enrichedCourses[0]): boolean {
-    return course.progress > 0;
-  }
-
-  $: filteredGrouped = categoryOrder.reduce((acc: Record<string, typeof enrichedCourses>, cat) => {
-    const list = grouped[cat] ?? [];
-    acc[cat] = activeTab === 'inProgress' ? list.filter(courseHasProgress) : list;
-    return acc;
-  }, {});
-
-  // Piece map for hero mockup: 'row-col' → symbol (row 0 = rank 8, col 0 = file a)
-  // Position: white Qf3 just blundered into black Be4 — the coach explains why
-  const pieces: Record<string, { sym: string; white: boolean }> = {
-    '0-3': { sym: '♜', white: false }, // Rd8
-    '0-4': { sym: '♚', white: false }, // Ke8
-    '1-5': { sym: '♟', white: false }, // f7 pawn
-    '1-6': { sym: '♟', white: false }, // g7 pawn
-    '2-5': { sym: '♞', white: false }, // Nf6 (the setup piece)
-    '3-3': { sym: '♟', white: false }, // d5 pawn (engine wanted Rxd5)
-    '4-4': { sym: '♝', white: false }, // Be4 — eyes the f3 square
-    '5-5': { sym: '♕', white: true  }, // Qf3 — the blunder
-    '6-4': { sym: '♙', white: true  }, // e2 pawn
-    '6-6': { sym: '♙', white: true  }, // g2 pawn
-    '6-7': { sym: '♙', white: true  }, // h2 pawn
-    '7-3': { sym: '♖', white: true  }, // Rd1
-    '7-6': { sym: '♔', white: true  }, // Kg1
-  };
+  onDestroy(() => engine.destroy());
 </script>
 
 <Navbar showStreakAndProfile={true} />
 
 <div class="page-root">
-
+  <!-- ───────────────────────── HERO: cold-open judgment test ─────────────── -->
   <section class="hero">
-    <div class="hero-left">
-      <h1 class="hero-title">Don't Draw.<br/><span class="cg">Convert.</span></h1>
+    <div class="hero-copy">
+      <h1 class="hero-title">Stop making the moves that lose your games.</h1>
       <p class="hero-subtitle">
-        Drill 11 training courses, race the clock in countdown mode and sharpen your eye with minigames — all powered by Stockfish and an AI coach.
+        Judge a real move before you see the answer — is it safe, or does it hang to something?
+        Guess, then watch the exact punishment play out. No sign-up to start.
       </p>
-      <div class="hero-pills">
-        <!-- AI ANALYSIS — purple sparkles -->
-        <div class="pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="pill-icon"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
-          AI Analysis
-        </div>
-        <!-- TROPHY / COURSES — yellow -->
-        <div class="pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2.5" class="pill-icon"><path d="M8 21h8M12 17v4M7 4h10c0 5-1 7-5 7S7 9 7 4zM6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/></svg>
-          {courses.length} Training Courses
-        </div>
-        <!-- CHECKMARK — green (unchanged) -->
-        <div class="pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" class="pill-icon"><polyline points="20 6 9 17 4 12"/></svg>
-          Free to Start
-        </div>
-      </div>
     </div>
 
-    <div class="hero-right">
-      <div class="product-mockup">
-        <div class="mockup-header">
-          <div class="mockup-logo">
-            <img src="/logo1.png" alt="" class="mockup-logo-img"/>
-            <span class="mockup-logo-text">Convert<span class="cg">Chess</span></span>
-          </div>
-          <div class="mockup-review-badge">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="11" height="11" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
-            GAME REVIEW
+    <div class="arena">
+      <!-- Board -->
+      <div class="board-col">
+        <div class="cold-board">
+          <div
+            class="board-square"
+            class:pieces-custom={$pieceSet === 'custom'}
+            class:board-brown={$boardTheme === 'brown'}
+            class:board-blue={$boardTheme === 'blue'}
+            class:board-pink={$boardTheme === 'pink'}
+          >
+            <Board bind:el={boardEl} success={boardSuccess} failed={boardFailed} />
           </div>
         </div>
-        <div class="mockup-body">
-          <div class="mini-board">
-            {#each Array(64) as _, i}
-              {@const row = Math.floor(i / 8)}
-              {@const col = i % 8}
-              {@const p = pieces[`${row}-${col}`]}
-              <div class="sq {(row + col) % 2 === 0 ? 'sq-l' : 'sq-d'}">
-                {#if p}
-                  <span class="piece {p.white ? 'wp' : 'bp'}">{p.sym}</span>
-                {/if}
-              </div>
+      </div>
+
+      <!-- Panel -->
+      <div class="panel">
+        {#if phase !== 'result'}
+          <div class="panel-progress">
+            <span class="panel-eyebrow">Blunder test</span>
+            <span class="panel-count">{Math.min(qIndex + 1, INTRO_TEST.length)} / {INTRO_TEST.length}</span>
+          </div>
+          <div class="dots">
+            {#each INTRO_TEST as _, i}
+              <span
+                class="dot"
+                class:done={i < answers.length}
+                class:right={answers[i]?.correct === true}
+                class:wrong={answers[i]?.correct === false}
+                class:current={i === qIndex}
+              ></span>
             {/each}
           </div>
+        {/if}
 
-          <div class="coach-panel">
-            <div class="game-meta">
-              <span class="game-meta-vs">vs <strong>Magnus_24</strong></span>
+        {#if phase === 'question'}
+          <p class="panel-q">
+            {sideToMove} wants to play <strong>{pos.proposedSan}</strong> (shown by the arrow).
+          </p>
+          <p class="panel-ask">Is it safe — or a blunder?</p>
+          <div class="answer-row">
+            <button class="ans ans-safe" on:click={() => onAnswer(true)}>Safe</button>
+            <button class="ans ans-blunder" on:click={() => onAnswer(false)}>Blunder</button>
+          </div>
+
+        {:else if phase === 'revealed'}
+          <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>
+            <div class="verdict-head">
+              {#if lastCorrect}✓ Correct{:else}✗ Not this time{/if}
+              <span class="verdict-truth">— {pos.isSafe ? 'this move is safe' : `${pos.proposedSan} is a blunder`}</span>
             </div>
-            <div class="drill-label">MOVE 24</div>
-            <div class="drill-title mockup-blunder-title">Qf3?? — Walks into the bishop</div>
-            <div class="coach-row">
-              <div class="coach-avatar coach-avatar-red">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2" class="coach-icon">
-                  <circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.31 2.69-6 6-6s6 2.69 6 6"/>
-                  <circle cx="12" cy="12" r="10" stroke-width="1.5"/>
-                </svg>
-              </div>
-              <span class="coach-name coach-name-red">AI Coach</span>
+            <p class="verdict-body">{pos.verdict}</p>
+          </div>
+          <button class="next-btn" on:click={next} disabled={revealing}>
+            {revealing ? 'Showing…' : qIndex < INTRO_TEST.length - 1 ? 'Next position →' : 'See your result →'}
+          </button>
+
+        {:else}
+          <!-- RESULT -->
+          <div class="result">
+            <div class="result-score">
+              <span class="result-score-num">{score}<span class="result-score-den">/{INTRO_TEST.length}</span></span>
+              <span class="result-score-label">calls correct</span>
             </div>
-            <div class="coach-bubble">
-              <p>You played <strong>Qf3</strong> trying to pressure the knight on f6. But the bishop on e4 was already pointing at that exact square.</p>
-              <p><strong>Bxf3</strong> just takes the queen. Even after exf3 recapture, you've traded a queen for a bishop — down 6 points.</p>
-              <p>Be4 is defended by the d5 pawn — you can't take it. Address the bishop first (kick it, block it, trade it) before any active move.</p>
-            </div>
-            <div class="mockup-actions">
-              <div class="action-nav">
-                <div class="action-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><polyline points="15 18 9 12 15 6"/></svg>
+
+            <div class="result-buckets">
+              {#each buckets as b}
+                <div class="bucket">
+                  <div class="bucket-top">
+                    <span class="bucket-label">{b.label}</span>
+                    <span class="bucket-frac">{b.correct}/{b.total}</span>
+                  </div>
+                  <div class="bucket-bar">
+                    <span
+                      class="bucket-fill"
+                      style="width: {b.total ? (b.correct / b.total) * 100 : 0}%"
+                    ></span>
+                  </div>
                 </div>
-                <div class="action-btn nav-next">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" width="13" height="13"><polyline points="9 18 15 12 9 6"/></svg>
-                </div>
-              </div>
+              {/each}
+            </div>
+
+            <p class="result-caution">
+              Early signal only — five positions isn't enough to know your real weaknesses yet.
+              Keep playing and we'll learn which mistakes actually cost you games.
+            </p>
+
+            <div class="result-cta">
+              {#if $currentUser}
+                <button class="cta-primary" on:click={keepTraining}>Continue training →</button>
+              {:else}
+                <p class="cta-pitch">Save your results and track which mistakes keep costing you games.</p>
+                <button class="cta-primary" on:click={onSaveResults}>Create a free account →</button>
+                <button class="cta-secondary" on:click={keepTraining}>Keep training without an account</button>
+              {/if}
             </div>
           </div>
-        </div>
+        {/if}
       </div>
     </div>
-
-    <div class="hero-glow"></div>
   </section>
 
-  <section class="practice-tools-section">
-    <div class="pt-header">
-      <span class="pt-eyebrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
-        MINIGAMES
-      </span>
-      <h2 class="pt-title">Practice Tools</h2>
-      <p class="pt-subtitle">Bite-sized drills that train the habits behind every good move — pattern recognition, threat awareness, position sense.</p>
+  <!-- ───────────────────────── CORE: judgment training ───────────────────── -->
+  <section class="games-section">
+    <div class="sec-head">
+      <span class="sec-eyebrow sec-eyebrow-amber">Train your judgment</span>
+      <h2>The two calls that decide most games</h2>
+      <p class="sec-sub">Is this move safe, and who's actually better? Drill the decisions, not just the tactics.</p>
     </div>
-    <div class="pt-grid">
+    <div class="pt-grid pt-grid-2">
       <a href="/safe-or-blunder" class="pt-card pt-card-amber">
         <div class="pt-icon-wrap pt-icon-amber">
           <svg viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         </div>
         <div class="pt-name">Safe or Blunder?</div>
-        <div class="pt-desc">See a position and a proposed move — call it safe or a blunder, then prove it with the refutation. Tartakower said "the blunders are all there on the board, waiting to be made"; the trained eye spots them before you commit.</div>
-        <div class="pt-play">Play →</div>
-      </a>
-      <a href="/survive" class="pt-card pt-card-red">
-        <div class="pt-icon-wrap pt-icon-red">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="pt-name">Survive</div>
-        <div class="pt-desc">You're under fire — find the one precise move that holds the position. Defence wins games too: Petrosian built a world title on it. Rapid-fire defensive puzzles that train the save you'd otherwise miss under pressure.</div>
-        <div class="pt-play">Play →</div>
+        <div class="pt-desc">Call a proposed move safe or a blunder, then prove it by finding the refutation yourself.</div>
       </a>
       <a href="/position-evaluation" class="pt-card pt-card-blue">
         <div class="pt-icon-wrap pt-icon-blue">
           <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         </div>
         <div class="pt-name">Position Evaluation</div>
-        <div class="pt-desc">See a fresh position — call white, black, or equal, then justify it with the right reason. Capablanca said you should know the verdict in seconds before calculating a single line; the static skill behind every confident move.</div>
-        <div class="pt-play">Play →</div>
+        <div class="pt-desc">See a fresh position — call white, black, or equal, then justify it with the right reason.</div>
       </a>
-      <a href="/pattern-hunter" class="pt-card pt-card-purple">
-        <div class="pt-icon-wrap pt-icon-purple">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── PLAY & SHARE ──────────────────────────────── -->
+  <section class="games-section">
+    <div class="sec-head">
+      <span class="sec-eyebrow sec-eyebrow-orange">Play &amp; share</span>
+      <h2>Test your eye, then challenge a friend</h2>
+    </div>
+    <div class="pt-grid pt-grid-2">
+      <a href="/guess-the-elo" class="pt-card pt-card-orange pt-card-feature">
+        <div class="pt-icon-wrap pt-icon-orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3"/><path d="M4 12H2M6.3 6.3 4.9 4.9"/><circle cx="12" cy="12" r="1.4" fill="#fb923c" stroke="none"/></svg>
         </div>
-        <div class="pt-name">Pattern Hunter</div>
-        <div class="pt-desc">Memorise a scatter of pieces on the board, then rebuild it from a tray after it's wiped clean. Koltanowski carried entire boards in his head; this is the raw recall behind that trick.</div>
-        <div class="pt-play">Play →</div>
+        <div class="pt-name">Guess the Elo</div>
+        <div class="pt-desc">Watch a real game and guess the players' rating. The closer you land, the more you score — and the more you learn what every level actually looks like.</div>
       </a>
       <a href="/countdown/mixed?time=120" class="pt-card pt-card-green">
         <div class="pt-icon-wrap pt-icon-green">
           <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2" width="32" height="32" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div class="pt-name">Countdown</div>
-        <div class="pt-desc">Every endgame type, mixed and randomised, against the clock. No hints, no coaching — just you, the position, and the timer, sharpening the speed behind your technique.</div>
+        <div class="pt-desc">Every endgame type, mixed and randomised, against the clock. Race the global leaderboard.</div>
         {#if mixedPb != null}
           <div class="pt-stats">
             <div class="pt-stat">
@@ -249,11 +395,33 @@
             {/if}
           </div>
         {/if}
-        <div class="pt-play">Play →</div>
       </a>
     </div>
   </section>
 
+  <!-- ───────────────────────── MORE GAMES (secondary) ────────────────────── -->
+  <section class="games-section more-games">
+    <div class="sec-head sec-head-sm">
+      <span class="sec-eyebrow sec-eyebrow-muted">More games</span>
+      <p class="sec-sub">Quick board-vision warm-ups.</p>
+    </div>
+    <div class="more-grid">
+      <a href="/pattern-hunter" class="more-card">
+        <span class="more-name">Pattern Hunter</span>
+        <span class="more-desc">Memorise a piece layout, then rebuild it from memory.</span>
+      </a>
+      <a href="/coordinate-trainer" class="more-card">
+        <span class="more-name">Coordinate Trainer</span>
+        <span class="more-desc">A square is called — find it before the clock runs out.</span>
+      </a>
+      <a href="/solitaire-chess" class="more-card">
+        <span class="more-name">Solitaire Chess</span>
+        <span class="more-desc">Every move a capture — whittle the cluster to one piece.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── CURRICULUM ────────────────────────────────── -->
   <section class="courses-section">
     <div class="section-header">
       <div class="section-header-left">
@@ -265,8 +433,8 @@
         <p class="cs-subtitle">Structured courses on endgames, tactics and checkmating patterns — work through them at your own pace.</p>
       </div>
       <div class="filter-tabs">
-        <button class="tab-btn" class:active={activeTab === 'all'} on:click={() => activeTab = 'all'}>All Courses</button>
-        <button class="tab-btn" class:active={activeTab === 'inProgress'} on:click={() => activeTab = 'inProgress'}>In Progress</button>
+        <button class="tab-btn" class:active={activeTab === 'all'} on:click={() => (activeTab = 'all')}>All Courses</button>
+        <button class="tab-btn" class:active={activeTab === 'inProgress'} on:click={() => (activeTab = 'inProgress')}>In Progress</button>
       </div>
     </div>
 
@@ -285,13 +453,11 @@
               {/each}
             </div>
           </div>
-        {:else if activeTab === 'inProgress'}
-          <!-- empty state for in-progress filter -->
         {/if}
       {/each}
-      {#if activeTab === 'inProgress' && categoryOrder.every(cat => (filteredGrouped[cat] ?? []).length === 0)}
+      {#if activeTab === 'inProgress' && categoryOrder.every((cat) => (filteredGrouped[cat] ?? []).length === 0)}
         <div class="empty-progress">
-          <p>No courses started yet. <button class="link-btn" on:click={() => activeTab = 'all'}>Browse all courses →</button></p>
+          <p>No courses started yet. <button class="link-btn" on:click={() => (activeTab = 'all')}>Browse all courses →</button></p>
         </div>
       {/if}
     </div>
@@ -303,136 +469,120 @@
       <span>Terms of Service</span>
       <span>Support</span>
     </div>
-    <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
+    <div class="footer-copy">© 2026 Chesscade. All rights reserved.</div>
   </footer>
-
 </div>
 
 <style>
   .page-root { max-width: 1400px; margin: 0 auto; padding: 0 40px; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-  .cg { color: #44cc44; }
 
   /* HERO */
-  .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 60px 0 40px; }
-  .hero-left { position: relative; z-index: 10; }
-  .hero-title { font-size: 5rem; font-weight: 900; line-height: 1; margin: 0 0 1.2rem; letter-spacing: -3px; color: #fff; }
-  .hero-subtitle { color: #888; font-size: 1.1rem; margin: 0 0 2rem; line-height: 1.7; max-width: 480px; }
+  .hero { padding: 44px 0 40px; border-bottom: 1px solid #1a1917; }
+  .hero-copy { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+  .hero-title { font-size: 2.7rem; font-weight: 900; line-height: 1.08; margin: 0 0 14px; letter-spacing: -1.2px; color: #fff; }
+  .hero-subtitle { color: #999; font-size: 1.02rem; margin: 0; line-height: 1.6; }
 
-  .hero-pills { display: flex; gap: 12px; margin-bottom: 2.5rem; flex-wrap: wrap; }
-  .pill { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 9px 20px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; color: #ccc; height: 38px; box-sizing: border-box; }
-  .pill-icon { width: 15px; height: 15px; flex-shrink: 0; }
-  .hero-glow { position: absolute; top: 10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(68,204,68,0.07) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+  .arena { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 32px; align-items: center; max-width: 980px; margin: 0 auto; }
+  .board-col { width: 100%; }
+  .cold-board { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+  .board-square { width: 100%; height: 100%; }
 
-  /* MOCKUP */
-  .hero-right { position: relative; z-index: 10; display: flex; justify-content: center; align-items: center; }
-  .product-mockup { background: #111110; border: 1px solid #2a2a28; border-radius: 20px; overflow: hidden; width: 100%; max-width: 520px; box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(68,204,68,0.08); transform: perspective(1200px) rotateY(-5deg) rotateX(2deg); transition: transform 0.5s ease; }
-  .product-mockup:hover { transform: perspective(1200px) rotateY(-1deg) rotateX(0deg); }
-  .mockup-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; background: #0d0d0c; border-bottom: 1px solid #222; }
-  .mockup-logo { display: flex; align-items: center; gap: 8px; }
-  .mockup-logo-img { width: 22px; height: 22px; object-fit: contain; }
-  .mockup-logo-text { font-size: 0.9rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
-  .mockup-review-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(68,204,68,0.08); border: 1px solid rgba(68,204,68,0.22); font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px; color: #44cc44; text-transform: uppercase; }
-  .mockup-blunder-title { color: #e05252 !important; }
-  /* game-meta strip */
-  .game-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.7rem; color: #888; }
-  .game-meta strong { color: #ddd; font-weight: 800; }
-  .coach-avatar-red { background: rgba(68,204,68,0.12) !important; border-color: rgba(68,204,68,0.3) !important; }
-  .coach-name-red { color: #44cc44 !important; }
-  .mockup-body { display: grid; grid-template-columns: auto 1fr; }
+  /* PANEL */
+  .panel {
+    background: linear-gradient(145deg, #1c1b18, #161512);
+    border: 1px solid #2a2928; border-radius: 18px; padding: 26px 26px 24px;
+    min-height: 320px; display: flex; flex-direction: column;
+  }
+  .panel-progress { display: flex; justify-content: space-between; align-items: baseline; }
+  .panel-eyebrow { font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #f5c542; }
+  .panel-count { font-size: 0.8rem; font-weight: 800; color: #666; }
+  .dots { display: flex; gap: 7px; margin: 14px 0 20px; }
+  .dot { width: 100%; height: 4px; border-radius: 4px; background: #2c2b28; transition: background 0.2s; }
+  .dot.current { background: #4b4a45; }
+  .dot.right { background: #44cc44; }
+  .dot.wrong { background: #ef4444; }
 
-  /* MINI BOARD */
-  .mini-board { display: grid; grid-template-columns: repeat(8, 27.5px); grid-template-rows: repeat(8, 27.5px); width: 220px; height: 220px; flex-shrink: 0; border-right: 1px solid #1a1a18; }
-  .sq { display: flex; align-items: center; justify-content: center; }
-  .sq-l { background: #d4c9a8; }
-  .sq-d { background: #5a7a4a; }
-  .piece { font-size: 24px; line-height: 1; user-select: none; }
-  .wp { color: #fff; text-shadow: 0 0 3px #000; }
-  .bp { color: #111; }
+  .panel-q { font-size: 1.05rem; color: #ddd; line-height: 1.5; margin: 8px 0 4px; }
+  .panel-q strong { color: #fff; }
+  .panel-ask { font-size: 0.9rem; color: #888; margin: 0 0 auto; }
+  .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  .ans { padding: 16px 0; border-radius: 12px; font-size: 1.05rem; font-weight: 800; cursor: pointer; border: 1px solid transparent; transition: transform 0.12s, filter 0.15s; }
+  .ans:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .ans-safe { background: rgba(68,204,68,0.14); border-color: rgba(68,204,68,0.4); color: #6ee66e; }
+  .ans-blunder { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #ff7b7b; }
 
-  /* COACH PANEL */
-  .coach-panel { padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; background: #111110; overflow: hidden; }
-  .drill-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; color: #44cc44; text-transform: uppercase; }
-  .drill-title { font-size: 0.95rem; font-weight: 900; color: #fff; line-height: 1.2; }
-  .coach-row { display: flex; align-items: center; gap: 8px; }
-  .coach-avatar { width: 28px; height: 28px; border-radius: 50%; background: rgba(68,204,68,0.12); border: 1px solid rgba(68,204,68,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .coach-icon { width: 16px; height: 16px; }
-  .coach-name { font-size: 0.72rem; font-weight: 700; color: #44cc44; }
-  .coach-bubble { background: #1a1917; border: 1px solid #2a2a28; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-  .coach-bubble p { margin: 0; color: #aaa; font-size: 0.74rem; line-height: 1.5; }
-  .coach-bubble strong { color: #fff; }
-  .mockup-actions { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-  .action-btn { width: 30px; height: 30px; border-radius: 8px; background: #1a1917; border: 1px solid #2a2a28; display: flex; align-items: center; justify-content: center; color: #555; cursor: pointer; flex-shrink: 0; }
-  .nav-next { background: #44cc44; border-color: #44cc44; }
-  .action-nav { display: flex; gap: 5px; margin-left: auto; }
+  .verdict { margin: 4px 0 auto; padding: 16px 18px; border-radius: 12px; border: 1px solid; }
+  .verdict.ok { background: rgba(68,204,68,0.08); border-color: rgba(68,204,68,0.25); }
+  .verdict.bad { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.25); }
+  .verdict-head { font-size: 1rem; font-weight: 900; color: #fff; margin-bottom: 8px; }
+  .verdict-truth { font-weight: 600; color: #aaa; }
+  .verdict-body { font-size: 0.92rem; color: #cfcfcf; line-height: 1.55; margin: 0; }
+  .next-btn { margin-top: 22px; padding: 14px 0; border-radius: 12px; border: none; background: #44cc44; color: #0a0a0a; font-size: 1rem; font-weight: 800; cursor: pointer; transition: background 0.15s; }
+  .next-btn:hover:not(:disabled) { background: #5ad95a; }
+  .next-btn:disabled { opacity: 0.5; cursor: default; }
 
+  /* RESULT */
+  .result { display: flex; flex-direction: column; height: 100%; }
+  .result-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
+  .result-score-num { font-size: 2.6rem; font-weight: 900; color: #fff; line-height: 1; }
+  .result-score-den { font-size: 1.4rem; color: #666; }
+  .result-score-label { font-size: 0.85rem; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.06em; }
+  .result-buckets { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+  .bucket-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 5px; }
+  .bucket-label { color: #bbb; font-weight: 700; }
+  .bucket-frac { color: #888; font-weight: 800; }
+  .bucket-bar { height: 6px; background: #2c2b28; border-radius: 6px; overflow: hidden; }
+  .bucket-fill { display: block; height: 100%; background: #f5c542; border-radius: 6px; }
+  .result-caution { font-size: 0.82rem; color: #7d7d7d; line-height: 1.55; margin: 0 0 auto; padding-bottom: 18px; border-bottom: 1px solid #242320; }
+  .result-cta { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .cta-pitch { font-size: 0.9rem; color: #ddd; margin: 0 0 2px; line-height: 1.45; }
+  .cta-primary { padding: 14px 0; border-radius: 12px; border: none; background: #44cc44; color: #0a0a0a; font-size: 1rem; font-weight: 800; cursor: pointer; transition: background 0.15s; }
+  .cta-primary:hover { background: #5ad95a; }
+  .cta-secondary { background: none; border: none; color: #888; font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 4px; }
+  .cta-secondary:hover { color: #bbb; text-decoration: underline; }
 
-  /* PRACTICE TOOLS */
-  .practice-tools-section { padding: 80px 0 0; }
-  .pt-header { margin-bottom: 36px; }
-  .pt-eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; color: #a78bfa; text-transform: uppercase; margin-bottom: 10px; }
-  .pt-title { font-size: 2.5rem; font-weight: 900; color: #fff; margin: 0 0 8px; letter-spacing: -1px; }
-  .pt-subtitle { font-size: 0.95rem; color: #666; margin: 0; max-width: 560px; }
-  .pt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  /* GAME SECTIONS */
+  .games-section { padding: 72px 0 0; }
+  .sec-head { margin-bottom: 28px; }
+  .sec-head-sm { margin-bottom: 18px; }
+  .sec-eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .sec-eyebrow-amber { color: #f5c542; }
+  .sec-eyebrow-orange { color: #fb923c; }
+  .sec-eyebrow-muted { color: #666; }
+  .sec-head h2 { font-size: 2rem; font-weight: 900; color: #fff; margin: 0 0 8px; letter-spacing: -0.8px; }
+  .sec-sub { font-size: 0.95rem; color: #666; margin: 0; max-width: 620px; }
+
+  .pt-grid { display: grid; gap: 14px; }
+  .pt-grid-2 { grid-template-columns: repeat(2, 1fr); }
   .pt-card {
     display: flex; flex-direction: column;
     background: linear-gradient(145deg, #1c1b18, #161512);
-    border: 1px solid #2a2928;
-    border-radius: 16px; padding: 24px 22px 20px; text-decoration: none;
+    border: 1px solid #2a2928; border-radius: 16px; padding: 24px 22px 20px; text-decoration: none;
     transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
   }
-  .pt-icon-wrap {
-    width: 60px; height: 60px; border-radius: 14px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 16px;
-  }
-  .pt-icon-amber { background: rgba(245,197,66,0.1);  border: 1px solid rgba(245,197,66,0.25);  box-shadow: 0 0 24px rgba(245,197,66,0.12); }
-  .pt-icon-red   { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25); box-shadow: 0 0 24px rgba(248,113,113,0.12); }
-  .pt-icon-blue  { background: rgba(96,165,250,0.1);  border: 1px solid rgba(96,165,250,0.25);  box-shadow: 0 0 24px rgba(96,165,250,0.12); }
-  .pt-icon-green { background: rgba(68,204,68,0.1);   border: 1px solid rgba(68,204,68,0.25);   box-shadow: 0 0 24px rgba(68,204,68,0.12); }
-  .pt-icon-purple { background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.25); box-shadow: 0 0 24px rgba(167,139,250,0.12); }
-  .pt-name { font-size: 1.05rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; margin-bottom: 4px; }
-  .pt-desc { font-size: 0.83rem; color: #888; line-height: 1.5; }
-  .pt-stats {
-    display: flex; gap: 10px; margin-top: 14px;
-  }
-  .pt-stat {
-    flex: 1;
-    display: flex; flex-direction: column; gap: 2px;
-    padding: 8px 10px; border-radius: 10px;
-    background: rgba(68,204,68,0.06);
-    border: 1px solid rgba(68,204,68,0.16);
-  }
+  .pt-icon-wrap { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .pt-icon-amber { background: rgba(245,197,66,0.1); border: 1px solid rgba(245,197,66,0.25); box-shadow: 0 0 24px rgba(245,197,66,0.12); }
+  .pt-icon-blue { background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.25); box-shadow: 0 0 24px rgba(96,165,250,0.12); }
+  .pt-icon-green { background: rgba(68,204,68,0.1); border: 1px solid rgba(68,204,68,0.25); box-shadow: 0 0 24px rgba(68,204,68,0.12); }
+  .pt-icon-orange { background: rgba(251,146,60,0.1); border: 1px solid rgba(251,146,60,0.25); box-shadow: 0 0 24px rgba(251,146,60,0.12); }
+  .pt-name { font-size: 1.1rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .pt-desc { font-size: 0.86rem; color: #8c8c8c; line-height: 1.5; }
+  .pt-stats { display: flex; gap: 10px; margin-top: 14px; }
+  .pt-stat { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgba(68,204,68,0.06); border: 1px solid rgba(68,204,68,0.16); }
   .pt-stat-val { font-size: 1.25rem; font-weight: 900; color: #44cc44; line-height: 1; }
-  .pt-stat-label {
-    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em;
-    text-transform: uppercase; color: #7a8a7a;
-  }
-  .pt-play {
-    display: inline-flex; align-items: center; gap: 6px;
-    margin-top: 16px; align-self: flex-start;
-    padding: 6px 12px; border-radius: 20px;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-    font-size: 0.78rem; font-weight: 700; color: #555;
-    transition: all 0.2s;
-  }
+  .pt-stat-label { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #7a8a7a; }
+  .pt-card-amber:hover { border-color: rgba(245,197,66,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+  .pt-card-blue:hover { border-color: rgba(96,165,250,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+  .pt-card-green:hover { border-color: rgba(68,204,68,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+  .pt-card-orange:hover { border-color: rgba(251,146,60,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
 
-  /* Per-card accent hover */
-  .pt-card-amber:hover { border-color: rgba(245,197,66,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,197,66,0.08); }
-  .pt-card-amber:hover .pt-play { color: #f5c542; background: rgba(245,197,66,0.08); border-color: rgba(245,197,66,0.2); }
-
-  .pt-card-red:hover { border-color: rgba(248,113,113,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(248,113,113,0.08); }
-  .pt-card-red:hover .pt-play { color: #f87171; background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.2); }
-
-  .pt-card-blue:hover { border-color: rgba(96,165,250,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(96,165,250,0.08); }
-  .pt-card-blue:hover .pt-play { color: #60a5fa; background: rgba(96,165,250,0.08); border-color: rgba(96,165,250,0.2); }
-
-  .pt-card-green:hover { border-color: rgba(68,204,68,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(68,204,68,0.08); }
-  .pt-card-green:hover .pt-play { color: #44cc44; background: rgba(68,204,68,0.08); border-color: rgba(68,204,68,0.2); }
-
-  .pt-card-purple:hover { border-color: rgba(167,139,250,0.35); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(167,139,250,0.08); }
-  .pt-card-purple:hover .pt-play { color: #a78bfa; background: rgba(167,139,250,0.08); border-color: rgba(167,139,250,0.2); }
-
-  @media (max-width: 640px) { .pt-grid { grid-template-columns: 1fr; } }
+  /* MORE GAMES (de-emphasised) */
+  .more-games { padding-top: 56px; }
+  .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .more-card { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 12px; border: 1px solid #232220; background: #131210; text-decoration: none; transition: border-color 0.2s; }
+  .more-card:hover { border-color: #34332f; }
+  .more-name { font-size: 0.95rem; font-weight: 800; color: #cfcfcf; }
+  .more-desc { font-size: 0.78rem; color: #6f6f6f; line-height: 1.45; }
 
   /* CURRICULUM */
   .courses-section { flex-grow: 1; padding: 80px 0 0; }
@@ -451,7 +601,6 @@
   .cat-count { font-size: 1.5rem; font-weight: 900; color: #44cc44; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; }
 
-  /* FOOTER */
   .empty-progress { padding: 48px 0; text-align: center; color: #555; font-size: 0.95rem; }
   .link-btn { background: none; border: none; color: #44cc44; font-weight: 700; cursor: pointer; font-size: inherit; padding: 0; }
   .link-btn:hover { text-decoration: underline; }
@@ -459,24 +608,26 @@
   .footer-links { display: flex; gap: 30px; }
 
   /* MOBILE */
-  @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; padding: 40px 0 60px; }
-    .hero-right { display: none; }
-    .hero-title { font-size: 3.5rem; }
+  @media (max-width: 900px) {
+    .pt-grid-2 { grid-template-columns: 1fr; }
+    .more-grid { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
   }
-
+  @media (max-width: 820px) {
+    .arena { grid-template-columns: 1fr; gap: 22px; }
+    .cold-board { max-width: 420px; margin: 0 auto; }
+    .panel { min-height: 0; }
+  }
   @media (max-width: 640px) {
     .page-root { padding: 0 16px; }
-    .hero-title { font-size: 2.6rem; letter-spacing: -2px; }
-    .hero-subtitle { font-size: 1rem; }
+    .hero { padding: 32px 0; }
+    .hero-title { font-size: 1.95rem; }
     .section-header { flex-direction: column; gap: 12px; align-items: flex-start; }
     .section-header h2 { font-size: 1.8rem; }
-    .filter-tabs { gap: 20px; }
+    .sec-head h2 { font-size: 1.6rem; }
     .app-footer { flex-direction: column; gap: 20px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
     .categories { gap: 36px; padding-bottom: 60px; }
-    .category-label { margin-bottom: 16px; }
     .cat-name, .cat-count { font-size: 1.2rem; }
   }
 </style>
