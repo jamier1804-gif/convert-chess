@@ -33,3 +33,9 @@ eval/causal/
 lichess_db_puzzle.csv
 lichess_db_puzzle.csv.zst
 *.jsonl
+
+# Hold the Draw miner scratch state (resumable checkpoint + tablebase cache +
+# pid). The generated pool itself (static/pools/) IS committed.
+scripts/.hold-the-draw-checkpoint.json
+scripts/.hold-the-draw-tbcache.json
+scripts/.hold-the-draw.pid

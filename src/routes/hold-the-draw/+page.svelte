@@ -1,0 +1,878 @@
+<script lang="ts">
+  import { onMount, onDestroy, tick } from 'svelte';
+  import { get } from 'svelte/store';
+  import { Chess } from 'chess.js';
+  import { createTrainerEngine } from '$lib/trainer/engine';
+  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
+  import type { StockfishClient } from '$lib/engine/stockfishClient';
+  import { evalPosition } from '$lib/engine/convertDefense';
+  import { getTablebaseAll } from '$lib/engine/tablebase';
+  import { chooseAttackerMove } from '$lib/engine/holdAttack';
+  import { playSound, unlockAudio } from '$lib/sound';
+  import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { recordModeScore } from '$lib/skill/history';
+  import { celebratePersonalBest } from '$lib/confetti';
+  import { popScore } from '$lib/juice';
+  import GameIntro from '$lib/components/GameIntro.svelte';
+  import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import { GAME_BY_KEY } from '$lib/data/skills';
+  import {
+    HOLD_CONFIGS,
+    pickRoundOrder,
+    pickFromPool,
+    availableTypes,
+    computeHoldRoundScore,
+    computeRatingDelta,
+    type HoldType,
+    type HoldPoolEntry,
+    type HoldOutcome,
+  } from '$lib/endgame/holdTheDraw';
+  import '$lib/chessground.base.css';
+  import '$lib/chessground.cburnett.css';
+  import '$lib/styles/board-theme.css';
+
+  const htdGame = GAME_BY_KEY['hold-the-draw'];
+
+  const ROUNDS = 5;
+  // The player (defender) is always White. A tablebase-exact eval below
+  // zero for White means the defence has genuinely collapsed — the round
+  // is over. For the (not-yet-shipped) >7-piece archetypes there's no
+  // exact verdict, so fall back to a centipawn bound: worse than -1.4 for
+  // the defender is "the draw is gone".
+  const DEEP_LOSE_CP = -140;
+  // A tablebase-drawn position with this few pieces (or fewer) is a
+  // trivial, settled draw — surviving to here is a hold.
+  const TRIVIAL_PIECE_COUNT = 4;
+  // Or: this many defender replies now hold the draw — it's no longer a
+  // real test, count it held.
+  const TRIVIAL_SAVER_COUNT = 6;
+
+  let roundOrder: HoldType[] = [];
+
+  type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
+  let phase: Phase = 'lobby';
+
+  interface RoundResult { type: HoldType; outcome: HoldOutcome; score: number; inaccuracies: number; }
+
+  const engine = createTrainerEngine();
+  let boardEl: HTMLDivElement | null = null;
+  let stockfish: StockfishClient | null = null;
+  let engineReady = false;
+  let engineFailed = false;
+  let pool: HoldPoolEntry[] = [];
+  let poolReady = false;
+  let poolFailed = false;
+  $: readyToPlay = engineReady && poolReady;
+  $: loadFailed = engineFailed || poolFailed;
+
+  let roundIdx = 0;
+  let roundResults: RoundResult[] = [];
+  let totalScore = 0;
+  let bestScore = 0;
+  let sessionToken: string | null = null;
+  let reloadKey = 0;
+
+  let currentType: HoldType | null = null;
+  let currentTimeLimitSecs = 0;
+  let currentMoveCap = 0;
+  let moveCount = 0;
+  let inaccuracies = 0;
+  let roundStartMs = 0;
+  let elapsedMs = 0;
+  let boardLocked = false;
+  let roundOutcome: HoldOutcome | null = null;
+  let lastRoundScore = 0;
+  let shallowEvalCp: number | null = null;
+  let currentSavingMoves: string[] = [];
+  // The saving moves for the exact position the player is about to move
+  // from — refreshed each turn from the tablebase so the "what held
+  // instead" hint on a crack is accurate, not just the pool's opening set.
+  let liveSavingMoves: string[] = [];
+  // The player's move that lost the draw, plus what would have held — for
+  // the round-end explanation.
+  let crackMoveSan: string | null = null;
+  let crackHeldSans: string[] = [];
+
+  interface HistoryMove { san: string; uci: string; }
+  let roundHistory: HistoryMove[] = [];
+  let roundHistoryFens: string[] = [];
+
+  // ── analysis sandbox (ported from Convert It — engine-agnostic) ────────
+  let analysisMode = false;
+  let analysisFens: string[] = [];
+  let analysisSans: string[] = [];
+  let analysisIndex = 0;
+  let analysisEvalCp: number | null = null;
+  let analysisMateInN: number | null = null;
+  let analysisEvalPending = false;
+  let analysisEvalToken = 0;
+  interface AnalysisLine { cp: number | null; mateInN: number | null; label: string; uciMoves: string[]; }
+  let analysisLines: AnalysisLine[] = [];
+  const ANALYSIS_MULTIPV = 3;
+
+  let liveTimer: ReturnType<typeof setInterval> | undefined;
+  let awaitingOpeningMove = false;
+
+  $: currentConfig = currentType ? HOLD_CONFIGS[currentType] : null;
+  $: timeRemainingSecs = currentConfig ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
+  $: clockPct = currentConfig && currentTimeLimitSecs > 0
+    ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
+
+  $: evalBarBlackHeightPct = analysisEvalCp === null ? 50 : Math.max(5, Math.min(95, 50 - analysisEvalCp / 20));
+  $: evalBarLabel = analysisEvalCp === null ? (analysisEvalPending ? '…' : '—') : formatEval(analysisEvalCp, analysisMateInN);
+
+  const SENTINEL_CP_FLOOR = 20000;
+  function formatEvalBarCp(cp: number): string {
+    if (Math.abs(cp) >= SENTINEL_CP_FLOOR) return cp > 0 ? '+M' : '-M';
+    const pawns = (Math.abs(cp) / 100).toFixed(1);
+    return cp > 0 ? `+${pawns}` : cp < 0 ? `-${pawns}` : '0.0';
+  }
+  function formatEval(cp: number | null, mateInN: number | null): string {
+    if (mateInN !== null) return mateInN > 0 ? `M${mateInN}` : `-M${Math.abs(mateInN)}`;
+    if (cp === null) return '—';
+    return formatEvalBarCp(cp);
+  }
+
+  onMount(async () => {
+    try {
+      const raw = localStorage.getItem('hold-the-draw-stats');
+      if (raw) bestScore = JSON.parse(raw).bestScore ?? 0;
+    } catch { /* ignore */ }
+
+    const shared = getSharedStockfish();
+    stockfish = shared.client;
+    shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
+
+    fetch('/pools/hold-the-draw-pool.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch failed: ${r.status}`))))
+      .then((data: HoldPoolEntry[]) => {
+        if (!Array.isArray(data) || !data.length) throw new Error('pool empty');
+        pool = data;
+        poolReady = true;
+      })
+      .catch(() => { poolFailed = true; });
+
+    await tick();
+    if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
+  });
+
+  onDestroy(() => {
+    clearLiveTimer();
+    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    engine.destroy();
+  });
+
+  function clearLiveTimer() { if (liveTimer) clearInterval(liveTimer); liveTimer = undefined; }
+
+  function playUciOnScratch(fen: string, uci: string): { san: string; fen: string } | null {
+    try {
+      const scratch = new Chess(fen);
+      const mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
+      if (!mv) return null;
+      return { san: mv.san, fen: scratch.fen() };
+    } catch { return null; }
+  }
+
+  function sansForUcis(fen: string, ucis: string[]): string[] {
+    const out: string[] = [];
+    for (const u of ucis) {
+      const r = playUciOnScratch(fen, u);
+      if (r) out.push(r.san);
+    }
+    return out;
+  }
+
+  async function startRun() {
+    if (!readyToPlay) return;
+    unlockAudio();
+    roundIdx = 0;
+    roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
+    roundResults = [];
+    totalScore = 0;
+    sessionToken = null;
+
+    import('$lib/authedFetch').then(({ authedFetch }) =>
+      authedFetch('/api/arcade/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'hold-the-draw' }),
+      })
+    )
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.token) sessionToken = d.token; })
+      .catch(() => {});
+
+    phase = 'playing';
+    await tick();
+    startRound();
+  }
+
+  async function startRound() {
+    clearLiveTimer();
+    currentType = roundOrder[roundIdx];
+    const roundToken = currentType;
+
+    const picked = pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
+    if (!picked) return;
+    if (currentType !== roundToken) return;
+    const { fen, preFen, savingMoves } = picked;
+    shallowEvalCp = picked.shallowEval;
+    currentSavingMoves = savingMoves;
+    liveSavingMoves = savingMoves;
+    currentTimeLimitSecs = picked.timeLimitSecs;
+    currentMoveCap = picked.moveCap;
+
+    engine.cancelPremove();
+    exitAnalysisMode();
+    moveCount = 0;
+    inaccuracies = 0;
+    roundOutcome = null;
+    crackMoveSan = null;
+    crackHeldSans = [];
+    elapsedMs = 0;
+
+    engine.setOrientation('white');
+
+    // When the entry carries a real one-ply-earlier position, open with
+    // the attacker's move already on the board so the player lands on a
+    // position where the winning side has just pressed — the threat is
+    // legible instead of static. Entries without a predecessor (seed grid
+    // / study positions) start the player defending from `fen` directly.
+    let openingApplied = false;
+    if (preFen) {
+      engine.loadFen(preFen);
+      engine.syncBoard();
+      engine.lockBoard();
+      boardLocked = true;
+      awaitingOpeningMove = true;
+      if (stockfish) {
+        try {
+          const opening = await chooseAttackerMove(preFen, stockfish, { movetimeMs: 500, probeMovetimeMs: 200 });
+          if (opening.uci) {
+            const from = opening.uci.slice(0, 2);
+            const to = opening.uci.slice(2, 4);
+            const promotion = opening.uci.length >= 5 ? opening.uci[4] : 'q';
+            if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
+              engine.syncBoard([from as any, to as any]);
+              openingApplied = true;
+              await new Promise((resolve) => setTimeout(resolve, 600));
+            }
+          }
+        } catch { /* fall through */ }
+      }
+      if (currentType !== roundToken) return;
+    }
+
+    if (!openingApplied) {
+      engine.loadFen(fen);
+      engine.syncBoard();
+    }
+
+    roundHistory = [];
+    roundHistoryFens = [engine.getFen()];
+
+    awaitingOpeningMove = false;
+    boardLocked = false;
+    engine.enableUserMoves();
+    roundStartMs = Date.now();
+    liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
+  }
+
+  // How many legal defender moves hold the draw, from a defender-to-move
+  // FEN. -1 when the tablebase can't say (position over 7 pieces / API
+  // failure) — callers treat that as "unknown, don't grade on it".
+  async function countSavers(fen: string): Promise<number> {
+    try {
+      const tb = await getTablebaseAll(fen);
+      if (!tb || tb.category == null) return -1;
+      return tb.moves.filter((m) => m.category === 'draw').length;
+    } catch {
+      return -1;
+    }
+  }
+
+  function enterAnalysisMode() {
+    analysisMode = true;
+    analysisFens = [...roundHistoryFens];
+    analysisSans = roundHistory.map((m) => m.san);
+    analysisIndex = analysisFens.length - 1;
+    engine.setAnalysisMode(true);
+    engine.cancelPremove();
+    loadAnalysisPosition(analysisIndex);
+  }
+  function exitAnalysisMode() {
+    analysisMode = false;
+    analysisEvalToken += 1;
+    analysisEvalPending = false;
+    analysisLines = [];
+    engine.setAnalysisMode(false);
+  }
+  function loadAnalysisPosition(index: number) {
+    analysisIndex = Math.max(0, Math.min(index, analysisFens.length - 1));
+    const fen = analysisFens[analysisIndex];
+    engine.loadFen(fen);
+    engine.syncBoard();
+    refreshAnalysis(fen);
+  }
+  function pvToSans(fen: string, uciMoves: string[], maxPlies = 6): string[] {
+    const scratch = new Chess(fen);
+    const sans: string[] = [];
+    for (const uci of uciMoves.slice(0, maxPlies)) {
+      let mv;
+      try {
+        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
+      } catch { break; }
+      if (!mv) break;
+      sans.push(mv.san);
+    }
+    return sans;
+  }
+  function formatPvLabel(fen: string, sans: string[]): string {
+    const parts = fen.split(' ');
+    let moveNum = parseInt(parts[5] || '1', 10);
+    let whiteToMove = parts[1] === 'w';
+    const tokens: string[] = [];
+    sans.forEach((san, i) => {
+      if (whiteToMove) tokens.push(`${moveNum}. ${san}`);
+      else { tokens.push(i === 0 ? `${moveNum}...${san}` : san); moveNum += 1; }
+      whiteToMove = !whiteToMove;
+    });
+    return tokens.join(' ');
+  }
+  async function refreshAnalysis(fen: string) {
+    const token = ++analysisEvalToken;
+    analysisEvalPending = true;
+    if (!stockfish) {
+      analysisEvalCp = null; analysisMateInN = null; analysisLines = []; analysisEvalPending = false; return;
+    }
+    stockfish.stop();
+    try {
+      const ev = await evalPosition(fen, stockfish, { movetimeMs: 500 });
+      if (token !== analysisEvalToken) return;
+      analysisEvalCp = ev.whiteCp;
+      analysisMateInN = ev.mateInN;
+    } catch {
+      if (token !== analysisEvalToken) return;
+      analysisEvalCp = null; analysisMateInN = null;
+    }
+    if (token !== analysisEvalToken) return;
+    try {
+      const lines = await stockfish.analyze(fen, { movetimeMs: 700, multipv: ANALYSIS_MULTIPV });
+      if (token !== analysisEvalToken) return;
+      analysisLines = lines.map((line) => {
+        const pv = line.pv ?? [line.uci];
+        return { cp: line.cp, mateInN: line.mate, label: formatPvLabel(fen, pvToSans(fen, pv)), uciMoves: pv };
+      });
+    } catch {
+      if (token === analysisEvalToken) analysisLines = [];
+    }
+    if (token === analysisEvalToken) analysisEvalPending = false;
+  }
+  function analysisStepBackward() { if (analysisIndex > 0) loadAnalysisPosition(analysisIndex - 1); }
+  function analysisStepForward() { if (analysisIndex < analysisFens.length - 1) loadAnalysisPosition(analysisIndex + 1); }
+  function playAnalysisLine(uciMoves: string[]) {
+    const scratch = new Chess(analysisFens[analysisIndex]);
+    const newFens: string[] = [];
+    const newSans: string[] = [];
+    for (const uci of uciMoves) {
+      let mv;
+      try {
+        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
+      } catch { break; }
+      if (!mv) break;
+      newSans.push(mv.san);
+      newFens.push(scratch.fen());
+    }
+    if (newFens.length === 0) return;
+    analysisFens = [...analysisFens.slice(0, analysisIndex + 1), ...newFens];
+    analysisSans = [...analysisSans.slice(0, analysisIndex), ...newSans];
+    analysisIndex += newFens.length;
+    engine.loadFen(analysisFens[analysisIndex]);
+    engine.syncBoard();
+    refreshAnalysis(analysisFens[analysisIndex]);
+  }
+  function onAnalysisMove(orig: string, dest: string) {
+    const fenBefore = engine.getFen();
+    let mv;
+    try {
+      const scratch = new Chess(fenBefore);
+      mv = scratch.move({ from: orig, to: dest, promotion: 'q' });
+    } catch { return; }
+    if (!mv) return;
+    const ok = engine.applyMoveToGame(orig, dest, mv.promotion);
+    if (!ok) return;
+    engine.syncBoard([orig as any, dest as any]);
+    const newFen = engine.getFen();
+    analysisFens = [...analysisFens.slice(0, analysisIndex + 1), newFen];
+    analysisSans = [...analysisSans.slice(0, analysisIndex), mv.san];
+    analysisIndex += 1;
+    refreshAnalysis(newFen);
+  }
+
+  function onUserMove(orig: string, dest: string) {
+    if (analysisMode) { onAnalysisMove(orig, dest); return; }
+    if (phase !== 'playing' || boardLocked || !currentConfig) return;
+
+    const fenBeforeMove = engine.getFen();
+    let san = '';
+    let promotion: string | undefined;
+    try {
+      const scratch = new Chess(fenBeforeMove);
+      const mv = scratch.move({ from: orig, to: dest, promotion: 'q' });
+      san = mv?.san ?? '';
+      promotion = mv?.promotion;
+    } catch { /* keep going */ }
+
+    const ok = engine.applyMoveToGame(orig, dest);
+    if (!ok) return;
+    engine.syncBoard([orig as any, dest as any]);
+    moveCount += 1;
+    const uci = orig + dest + (promotion ?? '');
+    roundHistory = [...roundHistory, { san, uci }];
+    roundHistoryFens = [...roundHistoryFens, engine.getFen()];
+
+    // Player's move ended the game outright (mate against the attacker, or
+    // a chess.js draw — stalemate / threefold / 50-move / insufficient
+    // material): the draw is held, no engine reply needed.
+    if (engine.isCheckmate()) { finishRound('held'); return; }
+    if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
+
+    boardLocked = true;
+    engine.lockBoard();
+    clearLiveTimer();
+    judgeAndReply(fenBeforeMove, san);
+  }
+
+  function resumeClock() {
+    liveTimer = setInterval(() => {
+      elapsedMs = Date.now() - roundStartMs;
+      if (currentConfig && elapsedMs >= currentTimeLimitSecs * 1000) {
+        clearLiveTimer();
+        // Ran out the clock with the draw still intact — that's a hold.
+        finishRound('timeout');
+      }
+    }, 100);
+  }
+
+  async function judgeAndReply(fenBeforePlayerMove: string, playerSan: string) {
+    if (!stockfish || !currentConfig) return;
+    const fenAfterPlayer = engine.getFen(); // attacker to move
+    const playerUci = roundHistory[roundHistory.length - 1]?.uci ?? '';
+
+    // chess.js terminal draws are an immediate hold.
+    if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
+
+    // Judge the player's move at the position it was made from (defender to
+    // move): the tablebase lists every legal move's verdict. A move that
+    // isn't one of the drawing moves lost the draw; a drawing move that
+    // isn't the tablebase's first-listed (best) defence is an inaccuracy.
+    const tbBefore = await getTablebaseAll(fenBeforePlayerMove).catch(() => null);
+    if (tbBefore && tbBefore.category === 'draw' && tbBefore.moves.length) {
+      const savers = tbBefore.moves.filter((m) => m.category === 'draw');
+      liveSavingMoves = savers.map((m) => m.uci);
+      const playedSaver = savers.some((m) => m.uci === playerUci);
+      if (!playedSaver) {
+        recordCrack(fenBeforePlayerMove, playerSan);
+        finishRound('cracked');
+        return;
+      }
+      if (savers.length >= 2 && savers[0].uci !== playerUci) inaccuracies += 1;
+      // Trivial-draw hold: nothing left to test.
+      if (pieceCount(fenAfterPlayer) <= TRIVIAL_PIECE_COUNT || savers.length >= TRIVIAL_SAVER_COUNT) {
+        finishRound('held');
+        return;
+      }
+    } else {
+      // No tablebase verdict for the pre-move position — fall back to a
+      // deep-ish engine eval of the resulting position.
+      const ev = await evalPosition(fenAfterPlayer, stockfish, { movetimeMs: 700 }).catch(() => null);
+      const cp = ev?.whiteCp ?? null;
+      const lost = ev?.exact ? (cp !== null && cp < 0) : (cp !== null && cp < DEEP_LOSE_CP);
+      if (lost) { recordCrack(fenBeforePlayerMove, playerSan); finishRound('cracked'); return; }
+    }
+
+    if (moveCount >= currentMoveCap) { finishRound('moveCap'); return; }
+
+    // Attacker replies — actively steering toward the defender's hardest task.
+    let reply;
+    try {
+      reply = await chooseAttackerMove(fenAfterPlayer, stockfish, { movetimeMs: 650, probeMovetimeMs: 240 });
+    } catch {
+      if (phase === 'playing') { unlockForPlayer(); }
+      return;
+    }
+    if (phase !== 'playing' || engine.getFen() !== fenAfterPlayer) return;
+
+    if (reply.uci) {
+      const from = reply.uci.slice(0, 2);
+      const to = reply.uci.slice(2, 4);
+      const promotion = reply.uci.length >= 5 ? reply.uci[4] : 'q';
+      const replySan = playUciOnScratch(fenAfterPlayer, reply.uci)?.san ?? '';
+      if (engine.applyMoveToGame(from, to, promotion)) {
+        engine.syncBoard([from as any, to as any]);
+        roundHistory = [...roundHistory, { san: replySan, uci: reply.uci }];
+        roundHistoryFens = [...roundHistoryFens, engine.getFen()];
+        if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan); finishRound('cracked'); return; }
+        if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
+      }
+    }
+
+    // Player is to move again. If the engine's reply has left a bare,
+    // settled draw, bank the hold now rather than grinding on.
+    const fenForPlayer = engine.getFen();
+    if (pieceCount(fenForPlayer) <= TRIVIAL_PIECE_COUNT) {
+      const saversNow = await countSavers(fenForPlayer);
+      if (saversNow < 0 || saversNow >= TRIVIAL_SAVER_COUNT) { finishRound('held'); return; }
+    }
+
+    unlockForPlayer();
+  }
+
+  function unlockForPlayer() {
+    boardLocked = false;
+    engine.enableUserMoves();
+    resumeClock();
+  }
+
+  function recordCrack(fenBeforePlayerMove: string, playerSan: string) {
+    crackMoveSan = playerSan || null;
+    const held = liveSavingMoves.length ? liveSavingMoves : currentSavingMoves;
+    crackHeldSans = sansForUcis(fenBeforePlayerMove, held).slice(0, 3);
+  }
+
+  function pieceCount(fen: string): number {
+    return (fen.split(' ')[0].match(/[a-zA-Z]/g) || []).length;
+  }
+
+  function finishRound(outcome: HoldOutcome) {
+    clearLiveTimer();
+    const score = computeHoldRoundScore(outcome, inaccuracies);
+    roundOutcome = outcome;
+    lastRoundScore = score;
+    roundResults = [...roundResults, { type: currentType!, outcome, score, inaccuracies }];
+    totalScore += score;
+
+    const held = outcome !== 'cracked';
+    playSound(held ? 'success' : 'fail');
+    if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
+
+    phase = 'round-end';
+    if (held) {
+      engine.lockBoard();
+    } else {
+      enterAnalysisMode();
+    }
+  }
+
+  function nextRound() {
+    if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
+    roundIdx += 1;
+    phase = 'playing';
+    startRound();
+  }
+  function endRun() { finalizeRun(); phase = 'results'; }
+  function finalizeRun() { saveStat(); if (totalScore > 0) submitScore(); }
+
+  function saveStat() {
+    if (typeof localStorage === 'undefined') return;
+    const raw = localStorage.getItem('hold-the-draw-stats');
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0 };
+    st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+    const isBest = totalScore > (st.bestScore ?? 0);
+    if (isBest) st.bestScore = totalScore;
+    localStorage.setItem('hold-the-draw-stats', JSON.stringify(st));
+    bestScore = st.bestScore;
+    recordModeScore('hold-the-draw', totalScore);
+
+    const heldRounds = roundResults.filter((r) => r.outcome !== 'cracked').length;
+    const totalInacc = roundResults.reduce((a, r) => a + r.inaccuracies, 0);
+    const delta = computeRatingDelta(heldRounds, totalInacc);
+    if (delta !== 0) addRatingGain(delta);
+    if (isBest && totalScore > 0) celebratePersonalBest();
+  }
+
+  async function submitScore() {
+    if (!sessionToken) return;
+    try {
+      const { authedFetch } = await import('$lib/authedFetch');
+      await authedFetch('/api/arcade/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'hold-the-draw',
+          username: get(userName),
+          avatarPiece: get(avatarPiece),
+          score: totalScore,
+          accuracy: Math.round((roundResults.filter((r) => r.outcome !== 'cracked').length / ROUNDS) * 100),
+          bestCombo: null,
+          sessionToken,
+        }),
+      });
+      reloadKey += 1;
+    } catch { /* never break the game on a leaderboard error */ }
+  }
+
+  function outcomeLabel(o: HoldOutcome): string {
+    if (o === 'held') return 'Held the draw!';
+    if (o === 'cracked') return 'Draw slipped';
+    if (o === 'timeout') return 'Held on the clock';
+    return 'Held to the move cap';
+  }
+
+  function playAgain() { exitAnalysisMode(); phase = 'lobby'; }
+  function retryLoad() { location.reload(); }
+  function reportUnfair() {
+    if (!currentType) return;
+    window.open(
+      `mailto:support@chesscade.com?subject=${encodeURIComponent('Hold the Draw — unfair round')}&body=${encodeURIComponent(`Type: ${currentType}\nWhat felt unfair:\n`)}`,
+      '_blank',
+    );
+  }
+</script>
+
+<div class="page-container">
+  {#if phase === 'lobby'}
+    <GameIntro
+      game={htdGame}
+      rules={htdGame.rules}
+      bestLabel={bestScore > 0 ? String(bestScore) : null}
+      bestSubLabel="Best score"
+      playLabel={loadFailed ? 'Retry' : readyToPlay ? 'Start' : 'Loading…'}
+      disabled={!readyToPlay && !loadFailed}
+      note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
+      on:start={loadFailed ? retryLoad : startRun}
+    />
+  {/if}
+  <Navbar />
+
+  <div class="arena-grid">
+    <div class="arena-board-container">
+      <div class="ci-board-row">
+        {#if phase === 'round-end' && analysisMode}
+          <div class="ci-eval-bar-wrap">
+            <div class="ci-eval-bar-track">
+              <div class="ci-eval-bar-mid"></div>
+              <div class="ci-eval-bar-fill-black" style="height: {evalBarBlackHeightPct}%"></div>
+            </div>
+            <div class="ci-eval-bar-cp">{evalBarLabel}</div>
+          </div>
+        {/if}
+        <div class="board-wrapper">
+          <div
+            class="board-square"
+            class:pieces-custom={$pieceSet === 'custom'}
+            class:board-brown={$boardTheme === 'brown'}
+            class:board-blue={$boardTheme === 'blue'}
+            class:board-pink={$boardTheme === 'pink'}
+          >
+            <div bind:this={boardEl} class="board-el"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arena-panel">
+      <div class="panel-top">
+        <span class="header-label">Hold the Draw</span>
+        {#if phase === 'playing' || phase === 'round-end'}
+          <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+        {/if}
+      </div>
+
+      {#if phase === 'lobby'}
+        <p class="ci-intro">
+          Every position is objectively a draw — and every one looks lost.
+          You're the defending side against a real Stockfish that isn't just
+          playing "best moves", it's steering for the line where you're most
+          likely to go wrong. Only one to three moves hold each time. Find
+          them.
+        </p>
+
+      {:else if phase === 'playing' || phase === 'round-end'}
+        {#if currentConfig}
+          <div class="ci-tag-row">
+            <div class="ci-type-tag" title={currentConfig.label}>{currentConfig.label}</div>
+            <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
+          </div>
+          <p class="htd-blurb">{currentConfig.blurb}</p>
+          {#if shallowEvalCp !== null && phase === 'playing'}
+            <div class="htd-looks">
+              Engine snap eval: <strong>{formatEvalBarCp(shallowEvalCp)}</strong> — looks lost. It isn't.
+            </div>
+          {/if}
+        {/if}
+
+        {#if phase === 'playing'}
+          <div class="ci-clock-hero">
+            <svg class="ci-clock-icon" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3.2 3.2" />
+            </svg>
+            <div class="ci-clock-time" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8}>
+              {timeRemainingSecs}s
+            </div>
+            <div class="ci-clock-track">
+              <div class="ci-clock-fill" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} style="width: {clockPct}%"></div>
+            </div>
+            {#if inaccuracies > 0}
+              <div class="htd-inacc">{inaccuracies} inaccurac{inaccuracies === 1 ? 'y' : 'ies'}</div>
+            {/if}
+            {#if boardLocked}
+              <div class="ci-thinking">{awaitingOpeningMove ? 'The winning side moves first…' : 'Stockfish is pressing…'}</div>
+            {/if}
+          </div>
+        {:else if phase === 'round-end' && currentConfig}
+          <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
+            {outcomeLabel(roundOutcome!)}
+          </div>
+          {#if roundOutcome === 'cracked'}
+            <p class="ci-slip">
+              {#if crackMoveSan}<strong>{crackMoveSan}</strong> let the win in.{/if}
+              {#if crackHeldSans.length}
+                {' '}Held instead: <strong>{crackHeldSans.join(', ')}</strong>.
+              {/if}
+            </p>
+          {:else if roundOutcome === 'timeout'}
+            <p class="ci-slip">Clock ran out with the draw intact — that counts.</p>
+          {:else if roundOutcome === 'moveCap'}
+            <p class="ci-slip">Survived the whole move budget without cracking.</p>
+          {/if}
+
+          {#if analysisMode}
+            <div class="ci-seq-controls">
+              <div class="ci-seq-nav">
+                <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>
+                <span class="ci-seq-label">
+                  {#if analysisIndex === 0}Starting position
+                  {:else}Move {analysisIndex}/{analysisSans.length}: <strong>{analysisSans[analysisIndex - 1]}</strong>{/if}
+                </span>
+                <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
+              </div>
+              <p class="ci-analysis-hint">Move pieces for either side to try a different line.</p>
+            </div>
+            <div class="ci-lines-panel">
+              {#if analysisLines.length === 0}
+                <p class="ci-lines-status">{analysisEvalPending ? 'Thinking…' : 'No lines available.'}</p>
+              {:else}
+                {#each analysisLines as line, i (i)}
+                  <button type="button" class="ci-line-row" class:ci-line-best={i === 0} on:click={() => playAnalysisLine(line.uciMoves)}>
+                    <span class="ci-line-eval">{formatEval(line.cp, line.mateInN)}</span>
+                    <span class="ci-line-pv">{line.label}</span>
+                  </button>
+                {/each}
+                {#if analysisEvalPending}<p class="ci-lines-status">Updating…</p>{/if}
+              {/if}
+            </div>
+          {/if}
+          <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          <div class="ci-spacer"></div>
+          <button class="ci-primary" on:click={nextRound}>{roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}</button>
+          <button class="ci-report" on:click={reportUnfair}>Report this one as unfair</button>
+        {/if}
+
+      {:else if phase === 'results'}
+        <div class="ci-result-score">{totalScore}</div>
+        <div class="ci-result-score-label">total points</div>
+        <div class="ci-result-table">
+          {#each roundResults as r, i}
+            <div class="ci-result-row">
+              <span class="ci-rr-idx">{i + 1}</span>
+              <span class="ci-rr-type">{HOLD_CONFIGS[r.type].label}</span>
+              <span class="ci-rr-outcome" class:good={r.outcome !== 'cracked'} class:bad={r.outcome === 'cracked'}>
+                {outcomeLabel(r.outcome)}
+              </span>
+              <span class="ci-rr-score">+{r.score}</span>
+            </div>
+          {/each}
+        </div>
+        <ArcadeLeaderboard mode="hold-the-draw" accent={htdGame.accent} {reloadKey} />
+        <button class="ci-primary" on:click={playAgain}>Play again</button>
+      {/if}
+    </div>
+  </div>
+</div>
+
+<style>
+  .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 380px; background: #262421; border-radius: 4px; overflow: hidden; }
+  .arena-board-container { position: relative; background: #161512; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
+  .ci-board-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; width: 100%; height: 100%; }
+  .board-wrapper { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
+  .board-el { width: 100%; height: 100%; }
+
+  .ci-eval-bar-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 42px; padding: 4px 0; }
+  .ci-eval-bar-track { flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #5a574c; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4); }
+  .ci-eval-bar-fill-black { background: #2b2a26; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .ci-eval-bar-mid { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(96,165,250,0.6); z-index: 1; pointer-events: none; }
+  .ci-eval-bar-cp { font-size: 0.72rem; font-weight: 800; color: #d8d6cf; white-space: nowrap; text-align: center; flex-shrink: 0; }
+
+  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 12px; font-family: 'Inter', sans-serif; }
+  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #1e1e1c; }
+  .header-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; }
+  .ci-round-tag { font-size: 0.75rem; color: #888; font-weight: 700; }
+
+  .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
+
+  .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ci-type-tag { display: inline-block; padding: 4px 10px; border-radius: 20px; background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.3); color: #60a5fa; font-size: 0.75rem; font-weight: 800; width: fit-content; }
+  .ci-move-count { font-size: 0.8rem; color: #9a978f; }
+  .htd-blurb { font-size: 0.82rem; color: #9a978f; margin: 0; line-height: 1.45; }
+  .htd-looks { font-size: 0.8rem; color: #c8c6bf; background: #161614; border: 1px solid #232320; border-radius: 8px; padding: 8px 10px; }
+  .htd-looks strong { color: #ef4444; font-variant-numeric: tabular-nums; }
+  .htd-inacc { font-size: 0.78rem; color: #f5c542; font-weight: 700; }
+
+  .ci-clock-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
+  .ci-clock-icon { width: 44px; height: 44px; color: #5a584f; transition: color 0.2s; }
+  .ci-clock-time { font-size: 4.6rem; font-weight: 900; color: #e8e6df; font-variant-numeric: tabular-nums; line-height: 1; transition: color 0.2s; }
+  .ci-clock-track { width: 78%; height: 8px; border-radius: 999px; background: #1e1e1c; overflow: hidden; flex-shrink: 0; }
+  .ci-clock-fill { height: 100%; width: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.2s linear, background 0.2s; }
+  .ci-clock-icon.ci-timer-warning, .ci-clock-time.ci-timer-warning { color: #f5c542; }
+  .ci-clock-icon.ci-timer-critical, .ci-clock-time.ci-timer-critical { color: #ef4444; }
+  .ci-clock-fill.ci-timer-warning { background: #f5c542; }
+  .ci-clock-fill.ci-timer-critical { background: #ef4444; }
+  .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
+
+  .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }
+  .ci-outcome.good { color: #44cc44; }
+  .ci-outcome.bad { color: #ef4444; }
+  .ci-slip { font-size: 0.82rem; color: #c8c6bf; text-align: center; margin: 6px 0 0; line-height: 1.5; }
+  .ci-slip strong { color: #e8e6df; }
+
+  .ci-seq-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+  .ci-seq-nav { display: flex; align-items: center; gap: 10px; background: #161614; border: 1px solid #2a2a28; border-radius: 8px; padding: 8px 12px; }
+  .ci-seq-btn { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; background: #222; border: 1px solid #333; color: #aaa; cursor: pointer; transition: background 0.15s, color 0.15s; flex-shrink: 0; }
+  .ci-seq-btn:hover:not(:disabled) { background: #333; color: #fff; }
+  .ci-seq-btn:disabled { opacity: 0.3; cursor: default; }
+  .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
+  .ci-seq-label strong { color: #ddd; }
+  .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
+
+  .ci-lines-panel { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .ci-line-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #161614; border: 1px solid #232320; width: 100%; text-align: left; font-family: inherit; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+  .ci-line-row:hover { background: #1e1e1a; border-color: #333; }
+  .ci-line-row.ci-line-best { background: rgba(96,165,250,0.08); border-color: rgba(96,165,250,0.3); }
+  .ci-line-row.ci-line-best:hover { background: rgba(96,165,250,0.14); }
+  .ci-line-eval { flex-shrink: 0; width: 48px; font-size: 0.78rem; font-weight: 800; color: #9a978f; font-variant-numeric: tabular-nums; }
+  .ci-line-row.ci-line-best .ci-line-eval { color: #60a5fa; }
+  .ci-line-pv { font-size: 0.78rem; color: #c8c6bf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ci-lines-status { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 4px 0; font-style: italic; }
+
+  .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #60a5fa; margin-top: 8px; }
+  .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
+  .ci-spacer { flex: 1; min-height: 8px; }
+
+  .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #60a5fa; color: #04122b; font-weight: 800; font-size: 0.95rem; }
+  .ci-report { padding: 4px; border: none; background: transparent; color: #666; font-size: 0.72rem; text-decoration: underline; cursor: pointer; align-self: center; }
+
+  .ci-result-score { font-size: 3.4rem; font-weight: 900; color: #fff; text-align: center; line-height: 1; }
+  .ci-result-score-label { font-size: 0.8rem; color: #7a776f; text-align: center; }
+  .ci-result-table { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+  .ci-result-row { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #17160f; font-size: 0.8rem; }
+  .ci-rr-idx { color: #666; }
+  .ci-rr-type { color: #e8e6df; font-weight: 700; }
+  .ci-rr-outcome.good { color: #44cc44; }
+  .ci-rr-outcome.bad { color: #ef4444; }
+  .ci-rr-score { color: #60a5fa; font-weight: 800; }
+</style>

@@ -1,23 +1,20 @@
 {
-	"name": "convert-chess",
+	"name": "chesscade",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
-		"dev": "bash scripts/dev.sh",
-		"dev:app": "vite dev",
-		"dev:coach": "cd chess-coach && .venv/bin/uvicorn app.main:app --port 8000",
+		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"test": "vitest run",
 		"test:watch": "vitest",
+		"generate-endgame-rush-pool": "node scripts/generate-endgame-rush-pool.mjs",
+		"generate-pattern-hunter-pool": "node scripts/generate-pattern-hunter-pool.mjs",
+		"generate-hold-the-draw-pool": "node scripts/generate-hold-the-draw-pool.mjs --seed-grid",
 		"eval:chat": "npx tsx scripts/eval-chat.ts",
-		"eval:coach:modern": "vitest run scripts/eval-modern-coach.test.ts --reporter verbose",
-		"eval:coach:bulk": "vitest run scripts/eval-modern-bulk.test.ts --reporter verbose",
-		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose",
-		"coach-eval": "cd chess-coach && .venv/bin/python -m app.analysis.eval_harness",
-		"coach-eval:engine": "cd chess-coach && .venv/bin/python -m evals.run"
+		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-node": "^5.5.4",
