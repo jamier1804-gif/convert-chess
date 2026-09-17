@@ -797,7 +797,16 @@
     void submitRunScore();
   }
 
-  function startRun() {
+  // Must await the session/quota check before starting: it's also where
+  // the free-tier daily cap is enforced, and starting play first would let
+  // a capped user play indefinitely. This runs on EVERY call, including
+  // "Play again" (on:primary={startRun}) — one allowed run must not grant
+  // unlimited replays, and the session token must not be reused across
+  // separately-gated runs. Returns true if the run actually started.
+  async function startRun(): Promise<boolean> {
+    const blocked = await fetchLeaderboardSession();
+    if (blocked) return false;
+
     clearAutoAdvance();
     runScore = 0;
     lives = MAX_LIVES;
@@ -809,17 +818,14 @@
     runOver = false;
     reviewing = false;
     loadDrills();
+    return true;
   }
 
-  // From the intro screen → hide it and start the first run. Must await
-  // the session/quota check before starting: it's also where the
-  // free-tier daily cap is enforced, and starting play first would let a
-  // capped user play anyway.
+  // From the intro screen → hide it and start the first run. Don't hide the
+  // intro if blocked — otherwise a capped user on their very first attempt
+  // would land on neither the intro nor a results screen.
   async function begin() {
-    const blocked = await fetchLeaderboardSession();
-    if (blocked) return;
-    started = true;
-    startRun();
+    if (await startRun()) started = true;
   }
 
   onMount(async () => {

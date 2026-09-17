@@ -31,24 +31,36 @@ const USER_TABLES = [
   'analytics_events',
   'quota_429s',
   'user_quota_usage',
+  'llm_usage',
 ] as const;
 
 export const DELETE: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
 
-  // Best-effort subscription cancellation — must not block deletion if LS
-  // is unreachable or misconfigured; an orphaned subscription is a support
-  // ticket, but leaving deletion half-done for a billing hiccup is worse.
+  // Subscription cancellation MUST block deletion on failure. Once the
+  // account is deleted, the user has no channel left to manage or cancel
+  // billing themselves — the customer portal needs a login, which is gone,
+  // and they may not even think to email support since deletion looked
+  // like it succeeded. Failing safe here (nothing deleted, clear error) is
+  // better than a silently orphaned subscription that keeps charging them.
   const { data: profile } = await supabase
     .from('profiles')
-    .select('lemonsqueezy_subscription_id')
+    .select('lemonsqueezy_subscription_id, subscription_status')
     .eq('user_id', user.id)
     .maybeSingle();
-  if (profile?.lemonsqueezy_subscription_id) {
+  // Only attempt cancellation when there's actually something active to
+  // cancel — retrying it on an already-cancelled/expired subscription risks
+  // an LS-side error that would wrongly block deletion for the common
+  // "I already cancelled, now let me delete my account" case.
+  const hasActiveSubscription =
+    profile?.lemonsqueezy_subscription_id &&
+    (profile.subscription_status === 'active' || profile.subscription_status === 'past_due');
+  if (hasActiveSubscription) {
     try {
-      await cancelSubscription(profile.lemonsqueezy_subscription_id);
+      await cancelSubscription(profile.lemonsqueezy_subscription_id!);
     } catch (e: any) {
       console.error('[account-delete] subscription cancel failed:', e?.message ?? e);
+      throw error(502, 'Could not cancel your active subscription, so your account was not deleted. Please try again, or contact support if this keeps happening.');
     }
   }
 

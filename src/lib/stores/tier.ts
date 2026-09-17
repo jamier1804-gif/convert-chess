@@ -16,6 +16,7 @@ export interface TierState {
   trial_ends_at:           string | null;
   subscription_renews_at:  string | null;
   subscription_status:     string | null;  // 'active' | 'past_due' | 'cancelled' | 'expired' | null
+  subscription_ends_at:    string | null;  // set on cancellation; Premium holds until this date
 }
 
 const initial: TierState = {
@@ -24,12 +25,16 @@ const initial: TierState = {
   trial_ends_at: null,
   subscription_renews_at: null,
   subscription_status: null,
+  subscription_ends_at: null,
 };
 
 export const tierState = writable<TierState>(initial);
 
 // True iff the user currently has Premium access (paid OR mid-trial).
-// Matches the server's getEffectiveTier() exactly.
+// Matches the server's getEffectiveTier() exactly (quotas.ts) — including
+// the past_due grace period and the cancelled-but-still-paid-through-
+// subscription_ends_at case, so a cancelled user isn't shown Free/upgrade
+// messaging while the server still grants them Premium.
 //
 // DEV OVERRIDE: in `vite dev` builds we always return true so local testing
 // can hit Premium-gated screens without a paid account. Production builds
@@ -37,7 +42,8 @@ export const tierState = writable<TierState>(initial);
 export const isPremium = derived(tierState, ($s): boolean => {
   if (import.meta.env.DEV) return true;
   if (!$s.loaded) return false;
-  if ($s.subscription_status === 'active') return true;
+  if ($s.tier === 'premium' && ($s.subscription_status === 'active' || $s.subscription_status === 'past_due')) return true;
+  if ($s.subscription_status === 'cancelled' && $s.subscription_ends_at && Date.parse($s.subscription_ends_at) > Date.now()) return true;
   if ($s.trial_ends_at && Date.parse($s.trial_ends_at) > Date.now()) return true;
   return false;
 });
@@ -57,15 +63,16 @@ export async function loadUserTier(userId: string | null): Promise<void> {
   }
   const { data } = await supabase
     .from('profiles')
-    .select('tier, trial_ends_at, subscription_renews_at, subscription_status')
+    .select('tier, trial_ends_at, subscription_renews_at, subscription_status, subscription_ends_at')
     .eq('user_id', userId)
-    .maybeSingle<Pick<TierState, 'tier' | 'trial_ends_at' | 'subscription_renews_at' | 'subscription_status'>>();
+    .maybeSingle<Pick<TierState, 'tier' | 'trial_ends_at' | 'subscription_renews_at' | 'subscription_status' | 'subscription_ends_at'>>();
   tierState.set({
     loaded: true,
     tier:                   data?.tier ?? 'free',
     trial_ends_at:          data?.trial_ends_at ?? null,
     subscription_renews_at: data?.subscription_renews_at ?? null,
     subscription_status:    data?.subscription_status ?? null,
+    subscription_ends_at:   data?.subscription_ends_at ?? null,
   });
 }
 

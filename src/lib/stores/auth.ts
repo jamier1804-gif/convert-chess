@@ -8,17 +8,24 @@ export const currentUser = writable<User | null | undefined>(undefined);
 export const authLoading = writable<boolean>(true);
 export const isGuest = writable<boolean>(false);
 
+// Return the user to wherever they triggered sign-in from (e.g. /pricing),
+// not always the homepage — otherwise a signed-out visitor starting a
+// checkout from pricing gets stranded on / after actually completing auth.
+function currentPath(): string {
+  return `${window.location.origin}${window.location.pathname}${window.location.search}`;
+}
+
 export async function signInWithGoogle(): Promise<void> {
   await supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: `${window.location.origin}/` },
+    options: { redirectTo: currentPath() },
   });
 }
 
 export async function signInWithEmail(email: string): Promise<{ error: string | null }> {
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${window.location.origin}/` },
+    options: { emailRedirectTo: currentPath() },
   });
   return { error: error?.message ?? null };
 }
