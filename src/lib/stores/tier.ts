@@ -7,8 +7,9 @@
 
 import { writable, derived } from 'svelte/store';
 import { supabase } from '$lib/supabase';
+import { resolveTier, type Tier } from '$lib/tierLogic';
 
-export type Tier = 'free' | 'premium';
+export type { Tier };
 
 export interface TierState {
   loaded:                  boolean;
@@ -30,11 +31,12 @@ const initial: TierState = {
 
 export const tierState = writable<TierState>(initial);
 
-// True iff the user currently has Premium access (paid OR mid-trial).
-// Matches the server's getEffectiveTier() exactly (quotas.ts) — including
-// the past_due grace period and the cancelled-but-still-paid-through-
-// subscription_ends_at case, so a cancelled user isn't shown Free/upgrade
-// messaging while the server still grants them Premium.
+// True iff the user currently has Premium access (paid OR mid-trial). Uses
+// the SAME resolveTier() the server's getEffectiveTier() calls (quotas.ts)
+// — a shared implementation, not a hand-copied mirror, so this can't drift
+// out of sync the way it previously did (a cancelled-but-still-paid user
+// was shown Free/upgrade UI because this store didn't know about
+// subscription_ends_at or past_due at all).
 //
 // DEV OVERRIDE: in `vite dev` builds we always return true so local testing
 // can hit Premium-gated screens without a paid account. Production builds
@@ -42,10 +44,7 @@ export const tierState = writable<TierState>(initial);
 export const isPremium = derived(tierState, ($s): boolean => {
   if (import.meta.env.DEV) return true;
   if (!$s.loaded) return false;
-  if ($s.tier === 'premium' && ($s.subscription_status === 'active' || $s.subscription_status === 'past_due')) return true;
-  if ($s.subscription_status === 'cancelled' && $s.subscription_ends_at && Date.parse($s.subscription_ends_at) > Date.now()) return true;
-  if ($s.trial_ends_at && Date.parse($s.trial_ends_at) > Date.now()) return true;
-  return false;
+  return resolveTier($s) === 'premium';
 });
 
 // True iff the user is currently in their 7-day trial window. Useful for

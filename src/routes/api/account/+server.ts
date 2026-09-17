@@ -23,7 +23,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 // doesn't exist in a given table is a no-op, so this list is safe to keep
 // even as features come and go — no harm in an extra `.delete()` that
 // matches zero rows.
-const USER_TABLES = [
+export const USER_TABLES = [
   'user_progress',
   'arcade_scores',
   'skill_attempts',

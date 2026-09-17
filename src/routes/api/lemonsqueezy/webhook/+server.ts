@@ -22,7 +22,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 
 // Map LS subscription status → our `subscription_status` column. We collapse
 // LS's longer vocabulary into the four states the rest of the app cares about.
-function mapStatus(s: string | null | undefined): 'active' | 'past_due' | 'cancelled' | 'expired' {
+export function mapStatus(s: string | null | undefined): 'active' | 'past_due' | 'cancelled' | 'expired' {
   switch (s) {
     case 'on_trial':
     case 'active':              return 'active';
@@ -38,7 +38,7 @@ function mapStatus(s: string | null | undefined): 'active' | 'past_due' | 'cance
 // Effective tier — Premium for any non-expired state, free otherwise. The
 // runtime tier resolver in quotas.ts double-checks this against trial dates
 // so we don't need to be perfectly precise here.
-function tierFor(status: 'active' | 'past_due' | 'cancelled' | 'expired'): 'free' | 'premium' {
+export function tierFor(status: 'active' | 'past_due' | 'cancelled' | 'expired'): 'free' | 'premium' {
   return status === 'active' || status === 'past_due' ? 'premium' : 'free';
 }
 
