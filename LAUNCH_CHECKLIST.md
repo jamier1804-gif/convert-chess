@@ -14,8 +14,8 @@ Source: 2026-09-17 site review (checkout, entitlements, security, positioning). 
 
 ## P1 — funnel/UX before beta users
 
-- [ ] **Pricing page blocked by sign-in modal**: every non-home route triggers the sign-in modal (`+layout.svelte:60`), so signed-out visitors can't read pricing before being asked to auth. Let pricing be viewable first.
-- [ ] **Pricing missing shared theme import** — falls back to browser-default spacing/typography under the modal. Add the theme import other routes use.
+- [x] **Pricing page blocked by sign-in modal**: fixed. `+layout.svelte` generalized the homepage-only exemption into a `PUBLIC_ROUTES` set (`/`, `/pricing`, `/privacy`, `/terms`, `/support`) that signed-out visitors can browse without the auth wall; `?signin=1` still force-opens it. Also fixed pricing's "Start trial" to redirect back to `/pricing?signin=1` instead of bouncing to home (previously stranded a signed-out visitor on the homepage after signing in, with no way back to finish checkout except manually re-navigating).
+- [x] **Pricing missing shared theme import**: fixed — added the `$lib/styles/theme.css` import every other route uses. Confirmed via SSR output.
 
 ## P2 — positioning (bigger strategic swing, not a quick fix)
 

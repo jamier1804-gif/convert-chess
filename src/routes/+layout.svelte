@@ -57,14 +57,17 @@
     unsubscribeAuth();
   });
 
-  // The homepage is a fully working signed-out experience (connect an account,
-  // get a diagnosis, train) — auto-popping a sign-in wall over it is hostile,
-  // so it's suppressed there. `?signin=1` (used by the pricing page when a
-  // signed-out visitor starts a trial) forces it open anyway.
-  let onHome = $derived($page.route.id === '/');
+  // Routes a signed-out visitor should be able to read/browse without an
+  // auth wall slamming down over them — the homepage (connect an account,
+  // get a diagnosis, train), pricing (read the offer before being asked to
+  // sign in), and the legal/support pages. `?signin=1` forces the modal
+  // open anyway (used when a signed-out visitor takes an action, like
+  // starting a trial, that actually requires an account).
+  const PUBLIC_ROUTES = new Set(['/', '/pricing', '/privacy', '/terms', '/support']);
+  let onPublicRoute = $derived(PUBLIC_ROUTES.has($page.route.id ?? ''));
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
   let showModal = $derived(
-    !$authLoading && $currentUser === null && !$isGuest && (!onHome || signinRequested)
+    !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested)
   );
 </script>
 

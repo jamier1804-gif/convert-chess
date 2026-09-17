@@ -3,6 +3,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
+  import '$lib/styles/theme.css';
 
   let billing      = $state<'monthly' | 'yearly'>('yearly');
   let loading      = $state(false);
@@ -11,8 +12,9 @@
   async function startTrial(variant: 'monthly' | 'yearly') {
     errorMessage = '';
     if (!$currentUser) {
-      // Bounce to sign-in flow first. AuthModal in +layout will pop.
-      await goto('/?signin=1');
+      // Pop the sign-in modal without leaving the pricing page, so the user
+      // lands right back here (and can click Start trial again) once signed in.
+      await goto('/pricing?signin=1');
       return;
     }
     loading = true;
