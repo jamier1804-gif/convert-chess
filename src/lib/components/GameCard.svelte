@@ -1,0 +1,181 @@
+<script lang="ts">
+  // One training-mode card, rendered from the shared registry (skills.ts).
+  // Vertical layout: accent-tinted icon tile, title, muted description,
+  // "Play now" CTA pinned to the bottom. `game.accent` drives the icon, the
+  // score pill, the CTA colour and the hover glow.
+  import type { GameDef } from '$lib/data/skills';
+  import { track } from '$lib/analytics';
+
+  export let game: GameDef;
+  /** Personal-best pill, e.g. "1005 pts" / "9 solved". null → "Not played". */
+  export let stat: string | null = null;
+
+  function onStart() {
+    track('skill_game_started', {
+      game_key: game.key,
+      game_type: game.gameType,
+      produces_evidence: game.producesReliableEvidence,
+    });
+  }
+</script>
+
+<a
+  href={game.route}
+  class="game-card"
+  style="--accent: {game.accent}"
+  on:click={onStart}
+>
+  <div class="card-top">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {@html game.icon}
+      </svg>
+    </div>
+    {#if stat}
+      <span class="stat">{stat}</span>
+    {:else}
+      <span class="stat stat-empty">Not played</span>
+    {/if}
+  </div>
+
+  <h3 class="name">{game.name}</h3>
+  <p class="desc">{game.description}</p>
+
+  <span class="play">
+    Play now
+    <svg class="play-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  </span>
+</a>
+
+<style>
+  .game-card {
+    /* Lightened accent for text/links so every mode's "Play now" clears
+       WCAG AA on the dark card (raw crimson/blue do not). */
+    --accent-text: color-mix(in srgb, var(--accent) 66%, #fff);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 226px;
+    padding: 26px 26px 28px;
+    border-radius: 20px;
+    text-decoration: none;
+    isolation: isolate;
+    border: 1px solid #2b2925;
+    background:
+      radial-gradient(120% 82% at 0% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 55%),
+      linear-gradient(158deg, #1d1c19, #151310);
+    transition:
+      transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1),
+      border-color 0.28s ease,
+      box-shadow 0.28s ease,
+      background 0.28s ease;
+  }
+
+  .game-card:hover {
+    transform: translateY(-5px) scale(1.012);
+    border-color: color-mix(in srgb, var(--accent) 45%, #2c2a26);
+    background:
+      radial-gradient(120% 82% at 0% 0%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 55%),
+      linear-gradient(158deg, #242219, #191510);
+    box-shadow:
+      0 22px 48px -16px rgba(0, 0, 0, 0.65),
+      0 0 42px -14px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .game-card:focus-visible {
+    outline: none;
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .icon-wrap {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+    transition: background 0.28s ease, transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .game-card:hover .icon-wrap {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    transform: rotate(-4deg);
+  }
+  .icon-wrap svg { width: 26px; height: 26px; }
+
+  .stat {
+    flex-shrink: 0;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--accent) 62%, #fff);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  .stat-empty {
+    color: #8f8c85;
+    background: rgba(255, 255, 255, 0.03);
+    border-color: #35322d;
+    font-weight: 700;
+  }
+
+  .name {
+    margin: 0 0 8px;
+    font-size: 1.26rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: #f4f3f0;
+  }
+
+  .desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.56;
+    color: #aeaaa1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 22px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--accent-text);
+  }
+  .play-arrow {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .game-card:hover .play-arrow { transform: translateX(4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .game-card, .game-card:hover, .icon-wrap, .play-arrow { transition: none; transform: none; }
+  }
+</style>

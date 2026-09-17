@@ -9,7 +9,7 @@ node_modules
 .vercel
 .netlify
 .wrangler
-/.svelte-kit
+.svelte-kit/
 /build
 
 # OS
@@ -33,6 +33,10 @@ eval/causal/
 lichess_db_puzzle.csv
 lichess_db_puzzle.csv.zst
 *.jsonl
+
+# Python bytecode from the generator scripts
+scripts/__pycache__/
+*.pyc
 
 # Hold the Draw miner scratch state (resumable checkpoint + tablebase cache +
 # pid). The generated pool itself (static/pools/) IS committed.

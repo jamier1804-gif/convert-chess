@@ -129,7 +129,17 @@ const TB_CACHE_PATH = 'scripts/.hold-the-draw-tbcache.json';
 
 const SHALLOW_DEPTH = 10;
 const LOOKS_LOST_CP = -100;      // defender-POV depth-10 eval must be below this
-const MAX_SAVERS = 3;            // criterion 3 upper bound
+const MAX_SAVERS = 3;            // criterion 3 upper bound (most archetypes)
+// Rook endings are the exception. The Philidor third-rank defence typically
+// has 4-6 holding moves, not 1-3, so a flat MAX_SAVERS=3 rejected almost every
+// rook position: a 121k-game mine produced 32 wrong-bishop and 34 stalemate
+// entries but only THREE rook ones. Since rook endings are both the most
+// common ending in practice and the most-requested drill, they get a wider
+// ceiling — "5 of 20 legal moves hold" is still a real find-the-defence test.
+const ROOK_ARCHETYPES = new Set(['philidor_rook_defence', 'passive_vs_active_rook']);
+const MAX_SAVERS_ROOK = 5;
+const maxSaversFor = (archetype) =>
+  ROOK_ARCHETYPES.has(archetype) ? MAX_SAVERS_ROOK : MAX_SAVERS;
 const MIN_LOSERS = 1;            // criterion 3: at least one other move must genuinely lose
 const MIN_ACCURATE = 6;          // criterion 4
 const WALK_MAX_PLIES = 40;       // safety bound on the non-triviality walk
@@ -585,12 +595,14 @@ async function verify(engine, fen, preFen, sourceUrl) {
     if (pre.category !== 'draw') return reject('pre-not-drawn');
   }
 
-  // Criterion 3: narrow draw.
+  // Criterion 3: narrow draw. The ceiling is archetype-dependent — see
+  // maxSaversFor / ROOK_ARCHETYPES.
+  const saverCap = maxSaversFor(archetype);
   const savers = root.moves.filter((mv) => mv.category === 'draw').map((mv) => mv.uci);
   const losers = root.moves.filter((mv) => mv.category === 'win' || mv.category === 'cursed-win');
   if (savers.length + losers.length !== root.moves.length) return reject('ambiguous-move-cats');
-  // "1-3 moves hold and the rest lose" — exactly the brief.
-  if (savers.length < 1 || savers.length > MAX_SAVERS) return reject('draw-not-narrow');
+  // "only a few moves hold and the rest lose" — the brief, per archetype.
+  if (savers.length < 1 || savers.length > saverCap) return reject('draw-not-narrow');
   if (losers.length < MIN_LOSERS) return reject('too-many-savers');
 
   // Criterion 2: it has to LOOK lost. Two ways to qualify:
@@ -613,14 +625,14 @@ async function verify(engine, fen, preFen, sourceUrl) {
   // the first saving move, attacker plays the tablebase-best try — and
   // count how many defender turns are still "1-3 moves hold" before the
   // position settles.
-  const accurateRaw = await countAccurateMoves(fen);
+  const accurateRaw = await countAccurateMoves(fen, saverCap);
   if (accurateRaw < MIN_ACCURATE) return reject('too-shallow');
   // Cap what gets stored: past ~16 the difference is noise for a <=5-man
   // ending, and a huge number just inflates the round's time/move budget.
   const accurate = Math.min(accurateRaw, 16);
 
   const difficulty = clamp(
-    0.5 * clamp((accurate - MIN_ACCURATE) / 12) + 0.5 * ((MAX_SAVERS + 1 - savers.length) / MAX_SAVERS),
+    0.5 * clamp((accurate - MIN_ACCURATE) / 12) + 0.5 * ((saverCap + 1 - savers.length) / saverCap),
   );
   const timeLimitSecs = Math.round((70 + difficulty * 90) / 5) * 5;
   const moveCap = Math.max(Math.round(30 + difficulty * 30), accurate + 12);
@@ -644,7 +656,7 @@ async function verify(engine, fen, preFen, sourceUrl) {
   };
 }
 
-async function countAccurateMoves(startFen) {
+async function countAccurateMoves(startFen, saverCap = MAX_SAVERS) {
   let fen = startFen;
   let count = 0;
   let wideStreak = 0;
@@ -667,7 +679,7 @@ async function countAccurateMoves(startFen) {
     // drawing path is still narrow (<= MAX_SAVERS moves hold). A brief
     // widening doesn't end the count — two non-narrow turns in a row
     // means the position has genuinely settled.
-    if (savers.length <= MAX_SAVERS) {
+    if (savers.length <= saverCap) {
       count++;
       wideStreak = 0;
     } else {

@@ -27,7 +27,7 @@
 <div class="backdrop" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="modal">
     <div class="modal-logo">
-      <span class="logo-cw">Convert</span><span class="logo-cg">Chess</span>
+      <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
 
     <h2 class="modal-title">Save your progress</h2>

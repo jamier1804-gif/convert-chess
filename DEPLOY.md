@@ -27,13 +27,13 @@ git commit -m "Initial commit"
 Then create a repo and push. With the GitHub CLI (`gh`):
 
 ```bash
-gh repo create convert-chess --private --source=. --push
+gh repo create convertchess --private --source=. --push
 ```
 
 …or make an empty repo at github.com/new and:
 
 ```bash
-git remote add origin https://github.com/<you>/convert-chess.git
+git remote add origin https://github.com/<you>/convertchess.git
 git branch -M main
 git push -u origin main
 ```
@@ -45,7 +45,7 @@ git push -u origin main
 
 1. Sign up at https://render.com (log in with GitHub).
 2. **New +** → **Blueprint**.
-3. Pick your `convert-chess` repo. Render reads `render.yaml` and proposes one
+3. Pick your `convertchess` repo. Render reads `render.yaml` and proposes one
    web service. Click **Apply**.
 4. It will ask you to fill the `sync: false` env vars — these are the secrets.
    Copy each value from your local `.env`:
@@ -66,7 +66,7 @@ git push -u origin main
 
 ## Step 3 — Set ORIGIN, then open on your phone
 
-1. After the first deploy, copy your URL (e.g. `https://convert-chess.onrender.com`).
+1. After the first deploy, copy your URL (e.g. `https://convertchess.onrender.com`).
 2. In Render: your service → **Environment** → set `ORIGIN` to that exact URL
    (no trailing slash) → **Save** (it redeploys). This lets the coach's POST
    requests through (adapter-node CSRF).

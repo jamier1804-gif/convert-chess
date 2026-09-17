@@ -13,19 +13,26 @@
   // Friendly endpoint labels for the body copy. Kept here (not in the store)
   // so the server stays UI-agnostic.
   const ENDPOINT_LABEL: Record<string, string> = {
-    chat:             'AI chat messages',
-    'game-report':    'AI game reviews',
-    import:           'game imports',
-    drill_attempt:    'drill attempts',
-    curriculum:       'this course',
-    minigame:         'this minigame',
+    arcade_run: 'arcade runs',
   };
 
-  // When the server says used=0 limit=0, we're gating a Premium-only feature
-  // (course / minigame), not exhausting a quota. Different copy reads better.
+  // Per-mode display names for the `arcade_run:<mode>` endpoint key.
+  const MODE_LABEL: Record<string, string> = {
+    'safe-or-blunder': 'Safe or Blunder',
+    countdown:         'Puzzle Rush',
+    'mate-rush':       'Mate Rush',
+    'convert-it':      'Convert It',
+  };
+
+  // When the server says used=0 limit=0, we're gating a Premium-only feature,
+  // not exhausting a quota. Different copy reads better.
   let featureLocked = $derived(!!payload && payload.used === 0 && payload.limit === 0);
 
   function endpointLabel(ep: string): string {
+    if (ep.startsWith('arcade_run:')) {
+      const mode = ep.slice('arcade_run:'.length);
+      return `${MODE_LABEL[mode] ?? mode} runs`;
+    }
     return ENDPOINT_LABEL[ep] ?? ep;
   }
 
@@ -64,7 +71,7 @@
       {#if payload.tier === 'free'}
         {#if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
-          <p class="pw-sub">Upgrade to unlock it — and the rest of the curriculum.</p>
+          <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">
@@ -78,13 +85,13 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Unlimited AI chat and game reviews</li>
-            <li>Unlimited imports &amp; drills</li>
-            <li>Full engine quality on every analysis</li>
+            <li>Unlimited runs on every arcade mode</li>
+            <li>Full score history and skill trends</li>
+            <li>Every leaderboard, every time period</li>
             <li>Cancel anytime — no charge if you cancel before day 7</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
-          <p class="pw-fineprint">£6.99/month or £69/year after the trial.</p>
+          <p class="pw-fineprint">£2.99/month or £29/year after the trial.</p>
         </div>
 
         <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>

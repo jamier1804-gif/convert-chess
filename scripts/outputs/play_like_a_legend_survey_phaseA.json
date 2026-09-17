@@ -1,0 +1,56 @@
+{
+  "Anand": {
+    "games_total": 4311,
+    "phase_a_candidates": 166,
+    "phase_a_yield_pct": 3.9,
+    "elapsed_secs": 4.9
+  },
+  "Carlsen": {
+    "games_total": 7818,
+    "phase_a_candidates": 373,
+    "phase_a_yield_pct": 4.8,
+    "elapsed_secs": 12.1
+  },
+  "Fischer": {
+    "games_total": 827,
+    "phase_a_candidates": 47,
+    "phase_a_yield_pct": 5.7,
+    "elapsed_secs": 1.4
+  },
+  "Kasparov": {
+    "games_total": 2128,
+    "phase_a_candidates": 122,
+    "phase_a_yield_pct": 5.7,
+    "elapsed_secs": 3.1
+  },
+  "Morphy": {
+    "games_total": 211,
+    "phase_a_candidates": 53,
+    "phase_a_yield_pct": 25.1,
+    "elapsed_secs": 0.3
+  },
+  "Nakamura": {
+    "games_total": 10221,
+    "phase_a_candidates": 402,
+    "phase_a_yield_pct": 3.9,
+    "elapsed_secs": 15.7
+  },
+  "PolgarJ": {
+    "games_total": 1825,
+    "phase_a_candidates": 103,
+    "phase_a_yield_pct": 5.6,
+    "elapsed_secs": 3.0
+  },
+  "Shirov": {
+    "games_total": 6069,
+    "phase_a_candidates": 413,
+    "phase_a_yield_pct": 6.8,
+    "elapsed_secs": 9.3
+  },
+  "Tal": {
+    "games_total": 2431,
+    "phase_a_candidates": 152,
+    "phase_a_yield_pct": 6.3,
+    "elapsed_secs": 3.3
+  }
+}

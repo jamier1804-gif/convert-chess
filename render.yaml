@@ -8,7 +8,7 @@
 # Stockfish binary is fetched during the build by scripts/fetch-stockfish.sh.
 services:
   - type: web
-    name: chesscade
+    name: convertchess
     runtime: node
     plan: free            # free tier: ~0.1 CPU, 512MB, sleeps after 15min idle
     buildCommand: npm ci && npm run build && bash scripts/fetch-stockfish.sh
@@ -24,12 +24,8 @@ services:
       # Free tier has little CPU/RAM — one engine instance is plenty.
       - key: STOCKFISH_POOL_SIZE
         value: "1"
-      # Stamp every analytics row as production so prod dashboards can filter
-      # out any dev/preview events (see docs/analytics.md). Not a secret.
-      - key: ANALYTICS_ENV
-        value: "production"
       # adapter-node needs its public URL to accept POSTs (CSRF). After the first
-      # deploy, set this to your real URL, e.g. https://chesscade.onrender.com
+      # deploy, set this to your real URL, e.g. https://convertchess.onrender.com
       - key: ORIGIN
         sync: false
       # ── Secrets / project config — set these in the Render dashboard ──

@@ -37,34 +37,38 @@
   }
 
   const FEATURES = [
-    'Unlimited AI chat — coaching that understands your specific position',
-    'Unlimited diagnoses across all time controls',
-    'Unlimited game reviews with personality coaching',
-    'Unlimited drill explanations & "Show me why"',
-    'Full Stockfish engine quality on every analysis',
-    'Game imports from Lichess & Chess.com',
+    'Unlimited runs on every mode — Safe or Blunder, Puzzle Rush, Mate Rush, Convert It, Hold the Draw',
+    'Every loss explained, not just your weakest category — a deeper game pull, every blunder found',
+    'Free tier is capped at 5 runs per mode each day',
+    'Full leaderboard access on every mode',
+    'XP, streaks, and achievements tracking',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
-  // Side-by-side comparison rows. Keep in sync with src/lib/server/quotas.ts.
+  // Side-by-side comparison rows. Keep in sync with the free run cap in
+  // src/lib/server/quotas.ts (LIMITS.free.arcade_run and ANALYZE_GAME_LIMIT).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Daily Puzzle',     free: '✓',                       premium: '✓' },
-    { feature: 'Minigames',        free: '✓',                       premium: '✓' },
-    { feature: 'Curriculum',       free: 'King/Pawn & Queen endgames', premium: 'All courses unlocked' },
-    { feature: 'AI chat (coach)',  free: '5 messages',              premium: 'Unlimited' },
-    { feature: 'AI diagnosis',     free: '1 lifetime',              premium: 'Unlimited' },
-    { feature: 'AI game review',   free: '3 per month',             premium: 'Unlimited' },
-    { feature: 'Game imports',     free: '1 batch (100 games)',     premium: 'Unlimited' },
-    { feature: 'Drill attempts',   free: '20 per day',              premium: 'Unlimited' },
+    { feature: 'Training modes',       free: 'All 5',   premium: 'All 5' },
+    { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
+    { feature: 'Losses scanned for blunders', free: '24', premium: '100' },
+    { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
+    { feature: 'Leaderboards',         free: '✓',       premium: '✓' },
   ];
 </script>
 
-<Navbar />
+<svelte:head>
+  <title>Pricing — ConvertChess</title>
+  <meta name="description" content="7 days free, then £2.99/month or £29/year. Unlimited runs across every endgame training mode. Cancel anytime." />
+  <meta property="og:title" content="ConvertChess Pricing" />
+  <meta property="og:description" content="7 days free, then £2.99/month or £29/year. Unlimited endgame training." />
+</svelte:head>
+
+<Navbar showStreakAndProfile={true} />
 
 <div class="page">
   <header class="header">
-    <h1>One plan. Everything unlocked.</h1>
-    <p class="sub">7 days free, then £6.99/month or £69/year. Cancel anytime.</p>
+    <h1>Play as much as you want.</h1>
+    <p class="sub">7 days free, then £2.99/month or £29/year. Cancel anytime.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -80,7 +84,7 @@
         class="toggle-btn"
         class:active={billing === 'yearly'}
         onclick={() => (billing = 'yearly')}
-      >Yearly <span class="save-pill">save 17%</span></button>
+      >Yearly <span class="save-pill">save 19%</span></button>
     </div>
   </header>
 
@@ -88,10 +92,10 @@
     <div class="card-head">
       <h2>Premium</h2>
       {#if billing === 'monthly'}
-        <p class="price"><span class="amount">£6.99</span><span class="cadence">/month</span></p>
+        <p class="price"><span class="amount">£2.99</span><span class="cadence">/month</span></p>
       {:else}
-        <p class="price"><span class="amount">£69</span><span class="cadence">/year</span></p>
-        <p class="effective">£5.75/month, billed annually</p>
+        <p class="price"><span class="amount">£29</span><span class="cadence">/year</span></p>
+        <p class="effective">£2.42/month, billed annually</p>
       {/if}
     </div>
 
@@ -137,28 +141,27 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      ConvertChess uses real AI — Anthropic's Claude — to actually understand your moves
-      and explain them. Every chat message, every diagnosis, every game review is a paid call to
-      a frontier-grade language model. Combined with our Stockfish analysis servers, the
-      compute behind a single engaged user costs us real money every month.
+      Every mode runs real positions checked with a real Stockfish engine, and the
+      leaderboards, sync, and analysis all run on servers that cost money.
     </p>
     <p>
-      A subscription is the only way to keep the product running honestly. No ads.
-      No selling your data. No squeezing accuracy by switching to cheaper, worse models.
-      You pay a fair price, we cover our costs and keep building, and the AI stays as good
-      as we can make it.
+      A subscription is what keeps those servers running and new modes coming — without
+      ads and without selling your data. You pay a fair price, we keep building.
     </p>
     <p>
-      The free tier exists so you can try the product properly before committing — not as a
-      forever-free trick that ends up worse than paying.
+      The free tier gives you five runs per mode every day, so you can get a real feel
+      for the training before committing.
     </p>
   </section>
 
   <section class="faq">
     <h3>Frequently asked</h3>
     <dl>
+      <dt>What does the free tier get me?</dt>
+      <dd>Every mode, five runs each per day. The counter resets at midnight UTC. Premium removes the cap.</dd>
+
       <dt>What happens after the 7 days?</dt>
-      <dd>You'll be charged £6.99 (monthly) or £69 (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
+      <dd>You'll be charged £2.99 (monthly) or £29 (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
 
       <dt>Can I cancel after I'm charged?</dt>
       <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>

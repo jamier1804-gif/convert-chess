@@ -1,0 +1,83 @@
+{
+  "Anand": {
+    "games_total": 4311,
+    "phase_a_candidates": 1621,
+    "checked": 300,
+    "accepted": 32,
+    "accept_pct_of_checked": 10.7,
+    "accept_pct_of_games": 0.74,
+    "elapsed_secs": 1012.6
+  },
+  "Carlsen": {
+    "games_total": 7818,
+    "phase_a_candidates": 3837,
+    "checked": 300,
+    "accepted": 19,
+    "accept_pct_of_checked": 6.3,
+    "accept_pct_of_games": 0.24,
+    "elapsed_secs": 1387.6
+  },
+  "Fischer": {
+    "games_total": 827,
+    "phase_a_candidates": 489,
+    "checked": 300,
+    "accepted": 41,
+    "accept_pct_of_checked": 13.7,
+    "accept_pct_of_games": 4.96,
+    "elapsed_secs": 1011.3
+  },
+  "Kasparov": {
+    "games_total": 2128,
+    "phase_a_candidates": 1032,
+    "checked": 300,
+    "accepted": 32,
+    "accept_pct_of_checked": 10.7,
+    "accept_pct_of_games": 1.5,
+    "elapsed_secs": 10964.2
+  },
+  "Morphy": {
+    "games_total": 211,
+    "phase_a_candidates": 159,
+    "checked": 159,
+    "accepted": 22,
+    "accept_pct_of_checked": 13.8,
+    "accept_pct_of_games": 10.43,
+    "elapsed_secs": 722.9
+  },
+  "Nakamura": {
+    "games_total": 10221,
+    "phase_a_candidates": 4691,
+    "checked": 300,
+    "accepted": 19,
+    "accept_pct_of_checked": 6.3,
+    "accept_pct_of_games": 0.19,
+    "elapsed_secs": 715.7
+  },
+  "PolgarJ": {
+    "games_total": 1825,
+    "phase_a_candidates": 788,
+    "checked": 300,
+    "accepted": 35,
+    "accept_pct_of_checked": 11.7,
+    "accept_pct_of_games": 1.92,
+    "elapsed_secs": 938.0
+  },
+  "Shirov": {
+    "games_total": 6069,
+    "phase_a_candidates": 3355,
+    "checked": 300,
+    "accepted": 25,
+    "accept_pct_of_checked": 8.3,
+    "accept_pct_of_games": 0.41,
+    "elapsed_secs": 1156.4
+  },
+  "Tal": {
+    "games_total": 2431,
+    "phase_a_candidates": 1137,
+    "checked": 300,
+    "accepted": 36,
+    "accept_pct_of_checked": 12.0,
+    "accept_pct_of_games": 1.48,
+    "elapsed_secs": 1488.2
+  }
+}

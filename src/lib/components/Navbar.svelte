@@ -1,6 +1,5 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { puzzleStreak } from '$lib/stores/progress';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
 
@@ -33,7 +32,7 @@
           <img src="/logo1.png" alt="Logo" class="nav-logo" />
         </div>
         <span class="brand-text">
-          <span class="cw">Convert</span><span class="cg">Chess</span>
+          <span class="cg">Convert</span><span class="cw">Chess</span>
         </span>
       </a>
     {/if}
@@ -42,7 +41,7 @@
   <!-- Center (only when centerBrand) -->
   {#if centerBrand}
     <div class="nav-brand-center">
-      <span class="cw">Convert</span><span class="cg">Chess</span>
+      <span class="cg">Convert</span><span class="cw">Chess</span>
     </div>
   {/if}
 
@@ -56,6 +55,10 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
+      <a href="/" class="nav-link">Home</a>
+      {#if $currentUser}
+        <a href="/profile" class="nav-link">Progress</a>
+      {/if}
       {#if $currentUser && $tierState.loaded && !$isPremium}
         <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
@@ -64,12 +67,6 @@
           Upgrade
         </a>
       {/if}
-      <div class="streak-pill">
-        <svg class="icon-fire pulsing" viewBox="0 0 24 24" fill="none">
-          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.3 1.2.9 1.9 1.8z" fill="#FF8800" stroke="#FF8800"/>
-        </svg>
-        <span>{$puzzleStreak}</span>
-      </div>
       <a href="/leaderboard" class="lb-btn" aria-label="Leaderboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
           <path d="M8 21h8M12 17v4M7 4h10c0 5-1 7-5 7S7 9 7 4zM6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
@@ -93,7 +90,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 32px;
-    height: 70px;
+    height: 58px;
     background: #161512;
     border-bottom: 1px solid #2a2a2a;
     flex-shrink: 0;
@@ -188,25 +185,16 @@
   }
   .upgrade-pill svg { fill: #0a0a09; }
 
-  /* Streak pill */
-  .streak-pill {
-    background: #1a1917;
-    color: #fff;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 1rem;
-    font-weight: 800;
-    border: 1px solid #333;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  /* Text nav links (Arcade / Learn) */
+  .nav-link {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 6px 4px;
+    transition: color 0.2s;
   }
-  .icon-fire { width: 22px; height: 22px; }
-  .pulsing { animation: pulse 2s infinite ease-in-out; }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); filter: brightness(1.3); }
-  }
+  .nav-link:hover { color: #fff; }
 
   /* Leaderboard button */
   .lb-btn {
@@ -256,8 +244,6 @@
     .navbar { padding: 0 16px; height: 56px; }
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
-    .streak-pill { padding: 6px 12px; font-size: 0.9rem; gap: 7px; }
-    .icon-fire { width: 18px; height: 18px; }
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
   }

@@ -11,9 +11,12 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
+  import { recordSkillAttempt } from '$lib/skill/record';
+  import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
+  import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
@@ -70,12 +73,18 @@
   let roundResults: RoundResult[] = [];
   let totalScore = 0;
   let bestScore = 0;
+  let isNewBest = false;
+  $: heldCount = roundResults.filter((r) => r.outcome !== 'cracked').length;
   let sessionToken: string | null = null;
   let reloadKey = 0;
 
   let currentType: HoldType | null = null;
   let currentTimeLimitSecs = 0;
   let currentMoveCap = 0;
+  // Cross-mode endgame-category stats (see /api/skill-attempts): pool entry id
+  // (dedupe key) + endgame type, captured at round start.
+  let roundContentId: string | null = null;
+  let roundCategory: EndgameCategory | null = null;
   let moveCount = 0;
   let inaccuracies = 0;
   let roundStartMs = 0;
@@ -217,6 +226,8 @@
     if (!picked) return;
     if (currentType !== roundToken) return;
     const { fen, preFen, savingMoves } = picked;
+    roundContentId = picked.id;
+    roundCategory = classifyEndgame(fen);
     shallowEvalCp = picked.shallowEval;
     currentSavingMoves = savingMoves;
     liveSavingMoves = savingMoves;
@@ -557,6 +568,17 @@
     playSound(held ? 'success' : 'fail');
     if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
+    // Cross-mode endgame-category signal: did the player hold this round?
+    // Client-graded — server stamps user_id + dedupes per pool entry.
+    if (roundContentId && roundCategory) {
+      recordSkillAttempt({
+        gameKey: 'hold-the-draw',
+        contentId: roundContentId,
+        answer: held,
+        category: roundCategory,
+      });
+    }
+
     phase = 'round-end';
     if (held) {
       engine.lockBoard();
@@ -571,7 +593,10 @@
     phase = 'playing';
     startRound();
   }
-  function endRun() { finalizeRun(); phase = 'results'; }
+  function endRun() {
+    finalizeRun();
+    phase = 'results';
+  }
   function finalizeRun() { saveStat(); if (totalScore > 0) submitScore(); }
 
   function saveStat() {
@@ -580,6 +605,7 @@
     const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0 };
     st.runsPlayed = (st.runsPlayed ?? 0) + 1;
     const isBest = totalScore > (st.bestScore ?? 0);
+    isNewBest = isBest && totalScore > 0;
     if (isBest) st.bestScore = totalScore;
     localStorage.setItem('hold-the-draw-stats', JSON.stringify(st));
     bestScore = st.bestScore;
@@ -620,16 +646,22 @@
     return 'Held to the move cap';
   }
 
-  function playAgain() { exitAnalysisMode(); phase = 'lobby'; }
   function retryLoad() { location.reload(); }
   function reportUnfair() {
     if (!currentType) return;
     window.open(
-      `mailto:support@chesscade.com?subject=${encodeURIComponent('Hold the Draw — unfair round')}&body=${encodeURIComponent(`Type: ${currentType}\nWhat felt unfair:\n`)}`,
+      `mailto:support@convertchess.com?subject=${encodeURIComponent('Hold the Draw — unfair round')}&body=${encodeURIComponent(`Type: ${currentType}\nWhat felt unfair:\n`)}`,
       '_blank',
     );
   }
 </script>
+
+<svelte:head>
+  <title>Hold the Draw — ConvertChess</title>
+  <meta name="description" content="A tablebase-verified draw that looks lost. Defend it against Stockfish without cracking." />
+  <meta property="og:title" content="Hold the Draw — ConvertChess" />
+  <meta property="og:description" content="A tablebase-verified draw that looks lost. Defend it against Stockfish without cracking." />
+</svelte:head>
 
 <div class="page-container">
   {#if phase === 'lobby'}
@@ -644,7 +676,7 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <Navbar />
+  <Navbar showStreakAndProfile={true} />
 
   <div class="arena-grid">
     <div class="arena-board-container">
@@ -771,9 +803,28 @@
           <button class="ci-report" on:click={reportUnfair}>Report this one as unfair</button>
         {/if}
 
-      {:else if phase === 'results'}
-        <div class="ci-result-score">{totalScore}</div>
-        <div class="ci-result-score-label">total points</div>
+      {/if}
+    </div>
+  </div>
+
+  {#if phase === 'results'}
+    <GameResult
+      game={htdGame}
+      title="{heldCount} of {ROUNDS} held"
+      subtitle="{totalScore} total points"
+      newBest={isNewBest}
+      stats={[
+        { label: 'Score', value: String(totalScore), sub: 'total points' },
+        { label: 'Best', value: String(bestScore), sub: 'personal best' },
+        { label: 'Held', value: `${heldCount}/${ROUNDS}`, sub: 'rounds' },
+        { label: 'Inaccuracies', value: String(roundResults.reduce((a, r) => a + r.inaccuracies, 0)), sub: 'leaked' },
+      ]}
+      primaryLabel="Play again"
+      shareText={`I held ${heldCount}/${ROUNDS} draws in Hold the Draw on ConvertChess. Beat it:`}
+      sharePath="/hold-the-draw"
+      on:primary={startRun}
+    >
+      <svelte:fragment slot="extra">
         <div class="ci-result-table">
           {#each roundResults as r, i}
             <div class="ci-result-row">
@@ -787,10 +838,9 @@
           {/each}
         </div>
         <ArcadeLeaderboard mode="hold-the-draw" accent={htdGame.accent} {reloadKey} />
-        <button class="ci-primary" on:click={playAgain}>Play again</button>
-      {/if}
-    </div>
-  </div>
+      </svelte:fragment>
+    </GameResult>
+  {/if}
 </div>
 
 <style>
@@ -866,9 +916,7 @@
   .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #60a5fa; color: #04122b; font-weight: 800; font-size: 0.95rem; }
   .ci-report { padding: 4px; border: none; background: transparent; color: #666; font-size: 0.72rem; text-decoration: underline; cursor: pointer; align-self: center; }
 
-  .ci-result-score { font-size: 3.4rem; font-weight: 900; color: #fff; text-align: center; line-height: 1; }
-  .ci-result-score-label { font-size: 0.8rem; color: #7a776f; text-align: center; }
-  .ci-result-table { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+  .ci-result-table { display: flex; flex-direction: column; gap: 6px; }
   .ci-result-row { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #17160f; font-size: 0.8rem; }
   .ci-rr-idx { color: #666; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }

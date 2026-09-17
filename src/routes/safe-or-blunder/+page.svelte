@@ -4,10 +4,20 @@
   import { syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
+  import GameIntro from '$lib/components/GameIntro.svelte';
+  import GameResult from '$lib/components/GameResult.svelte';
+  import { GAME_BY_KEY } from '$lib/data/skills';
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
+  import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, playerRating, addRatingGain } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, playerRating, addRatingGain, userName, avatarPiece } from '$lib/stores/progress';
+  import { recordSkillAttempt } from '$lib/skill/record';
+  import { recordModeScore } from '$lib/skill/history';
+  import { get } from 'svelte/store';
+  import { celebratePersonalBest } from '$lib/confetti';
+  import { popScore } from '$lib/juice';
   import '$lib/styles/theme.css';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -26,6 +36,7 @@
     explanation: string;
     difficulty: number;
     continuation_moves_uci: string | null;
+    endgame_category: string | null;
   }
 
   let drills: SobRow[] = [];
@@ -37,14 +48,103 @@
   type Phase = 'question' | 'refutation' | 'result';
   let phase: Phase = 'question';
   let wasCorrect = false;
-  let refutationAttempts = 0;
   let autoFailedRefutation = false;
 
-  // Stats
+  // Full punishing line the player must play out (their moves + auto opponent replies).
+  let refutationLine: { uci: string; san: string; isUser: boolean }[] = [];
+  let refIdx = 0;
+  $: refUserTotal = refutationLine.filter((m) => m.isUser).length;
+  $: refUserDone = refutationLine.slice(0, refIdx).filter((m) => m.isUser).length;
+
+  // Stats (per-run)
   let streak = 0;
   let correctCount = 0;
   let totalCount = 0;
   $: accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+
+  // Per-run log → end-of-run review screen.
+  type RunOutcome = 'correct' | 'wrong' | 'timeout' | 'refutation-missed';
+  interface RunEntry {
+    san: string;
+    isSafe: boolean;
+    patternTag: string;
+    refutationSan: string | null;
+    outcome: RunOutcome;
+    drill: SobRow; // full drill so it can be replayed on the board in review
+  }
+  let runLog: RunEntry[] = [];
+
+  const PATTERN_LABEL: Record<string, string> = {
+    fork: 'Fork', hangingPiece: 'Hanging piece', pin: 'Pin', skewer: 'Skewer',
+    discoveredAttack: 'Discovered attack', trappedPiece: 'Trapped piece', deflection: 'Deflection',
+    attraction: 'Attraction', sacrifice: 'Sacrifice', intermezzo: 'In-between move',
+    overloading: 'Overloading', removeTheDefender: 'Remove the defender',
+    defensiveMove: 'Defensive move', quietMove: 'Quiet move',
+  };
+  const patternLabel = (tag: string, isSafe: boolean) =>
+    isSafe ? 'Safe move' : (PATTERN_LABEL[tag] ?? 'Tactic');
+  const outcomeLabel = (o: RunOutcome) =>
+    o === 'correct' ? 'Solved' : o === 'timeout' ? 'Timed out' : o === 'refutation-missed' ? 'Missed refutation' : 'Wrong call';
+
+  // ── Survival run ────────────────────────────────────────────────
+  const MAX_LIVES = 3;
+  const QUESTION_TIME = 15;    // seconds to make the call
+  // Pool was regenerated at 1200–2200 (scripts/generate_safe_or_blunder.py,
+  // 1500 blunder + 800 safe, median ~1661). 1150 sits just under the floor so
+  // the in-run ramp spans the full new range while excluding nothing meaningful.
+  const DIFFICULTY_FLOOR = 1150;
+  const POOL_SIZE = 60; // total drills fetched per run, split between blunder/safe
+  // The call alone (safe or blunder) only proves you sensed something was
+  // off, not that you saw why — so it's worth little. Actually punishing the
+  // blunder is worth much more, scaled by the same streak multiplier as the
+  // call, so the score mostly reflects "found the refutation," not "guessed
+  // right." A pure coin-flipper's lucky "safe" calls stay cheap either way.
+  const BASE_POINTS = 2;         // per correct call
+  const SPEED_MAX = 3;           // bonus for an instant answer
+  const REFUTATION_BASE = 15;    // nailing the refutation first try, before streak mult
+  // Centipawn eval-delta threshold baked into the drill pool at generation
+  // time (scripts/generate_safe_or_blunder.py SAFE_THRESHOLD_CP) — shown to
+  // the player so "safe" is calibrated against a number, not a vibe.
+  const SAFE_THRESHOLD_CP = 40;
+  // Cap how much of a forcing line the player must play. Hard puzzles can have
+  // very long continuations (up to ~9 of the player's moves); the punishment is
+  // established in the first few, and grinding out a 9-move mop-up (one slip =
+  // fail) feels miserable. 4 covers ~99% of lines untouched.
+  const MAX_REFUTATION_USER_MOVES = 4;
+
+  const sobGame = GAME_BY_KEY['safe-or-blunder'];
+  let started = false;   // show the intro/start screen until the player begins
+
+  let runScore = 0;
+  let lives = MAX_LIVES;
+  let longestCombo = 0;
+  let runOver = false;
+  let isNewBest = false;
+  let bestRunScore = 0;
+  let timeLeft = QUESTION_TIME;
+  let timerId: ReturnType<typeof setInterval> | null = null;
+
+  // Live eval-delta shown on reveal, so "safe" is calibrated against a
+  // number instead of a vibe. Computed client-side (not stored on the
+  // drill) via the shared Stockfish worker — mover's-POV cp before the
+  // proposed move minus mover's-POV cp after it.
+  let stockfish: StockfishClient | null = null;
+  let evalDeltaCp: number | null = null;
+  let evalLoading = false;
+  let evalRequestId = 0;
+
+  // Combo multiplier grows every 3 correct in a row (x1 → x5).
+  $: comboMult = streak >= 1 ? Math.min(5, 1 + Math.floor((streak - 1) / 3)) : 1;
+
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function startTimer() {
+    stopTimer();
+    timeLeft = QUESTION_TIME;
+    timerId = setInterval(() => {
+      timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+      if (timeLeft <= 0) { stopTimer(); onAnswer(null); }
+    }, 100);
+  }
 
   // Rating delta animation
   let ratingDelta: number | null = null;
@@ -65,14 +165,15 @@
     ratingDeltaKey++;
   }
 
-  function saveSobStat(correct: boolean, isSafe: boolean, patternTag: string, newStreak: number) {
+  function saveSobStat(correct: boolean, isSafe: boolean, patternTag: string, newStreak: number, category?: string) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('sob-stats');
     const s = raw ? JSON.parse(raw) : {
       totalPlayed: 0, totalCorrect: 0, bestStreak: 0,
       safeCorrect: 0, safeTotal: 0,
       blunderCorrect: 0, blunderTotal: 0,
-      patternStats: {} as Record<string, { correct: number; total: number }>
+      patternStats: {} as Record<string, { correct: number; total: number }>,
+      categoryStats: {} as Record<string, { correct: number; total: number }>
     };
     s.totalPlayed++;
     if (correct) {
@@ -84,6 +185,12 @@
     if (!s.patternStats[patternTag]) s.patternStats[patternTag] = { correct: 0, total: 0 };
     s.patternStats[patternTag].total++;
     if (correct) s.patternStats[patternTag].correct++;
+    if (category) {
+      s.categoryStats ??= {};
+      if (!s.categoryStats[category]) s.categoryStats[category] = { correct: 0, total: 0 };
+      s.categoryStats[category].total++;
+      if (correct) s.categoryStats[category].correct++;
+    }
     localStorage.setItem('sob-stats', JSON.stringify(s));
     syncXpAndCelebrateThrottled();
   }
@@ -100,23 +207,57 @@
 
   $: drill = drills[currentIndex] ?? null;
 
+  // Lichess "analyse" link → the position currently on the board. For a safe
+  // verdict that's the original FEN; for a blunder it's after the proposed move
+  // and its punishing line. Formatted the way Lichess expects (spaces → "_",
+  // slashes kept), not URL-encoded (which breaks its parser).
+  $: analysisFen = (() => {
+    if (!drill) return '';
+    if (drill.is_safe) return drill.fen;
+    try {
+      const chess = new Chess(drill.fen);
+      const pm: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
+      if (drill.proposed_move_uci.length > 4) pm.promotion = drill.proposed_move_uci[4];
+      if (!chess.move(pm)) return drill.fen;
+      let cont: string[] = [];
+      try { cont = drill.continuation_moves_uci ? JSON.parse(drill.continuation_moves_uci) : []; } catch { cont = []; }
+      for (const uci of cont) {
+        const a: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
+        if (uci.length > 4) a.promotion = uci[4];
+        if (!chess.move(a)) break;
+      }
+      return chess.fen();
+    } catch { return drill.fen; }
+  })();
+  $: analysisUrl = analysisFen
+    ? `https://lichess.org/analysis/${analysisFen.replace(/ /g, '_')}`
+    : 'https://lichess.org/analysis';
+
   async function loadDrills() {
     loading = true;
     loadError = '';
 
     const [blunderCountRes, safeCountRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false),
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true),
+      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR),
+      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR),
     ]);
 
     const blunderTotal = blunderCountRes.count ?? 0;
     const safeTotal = safeCountRes.count ?? 0;
-    const blunderOffset = Math.floor(Math.random() * Math.max(1, blunderTotal - 40));
-    const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - 20));
+
+    // A stable 50/50 split is meta-gameable (players learn to expect it).
+    // Randomize the mix per run within a band that still keeps blunders —
+    // the harder, more valuable half — in the majority.
+    const blunderShare = 0.5 + Math.random() * 0.25; // 50%–75% blunders
+    const blunderCount = Math.round(POOL_SIZE * blunderShare);
+    const safeCount = POOL_SIZE - blunderCount;
+
+    const blunderOffset = Math.floor(Math.random() * Math.max(1, blunderTotal - blunderCount));
+    const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
 
     const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', false).range(blunderOffset, blunderOffset + 39),
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', true).range(safeOffset, safeOffset + 19),
+      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
+      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
     ]);
 
     if (blunderRes.error || safeRes.error) {
@@ -128,7 +269,9 @@
     const combined = [...(blunderRes.data ?? []), ...(safeRes.data ?? [])];
     if (!combined.length) { loadError = 'Failed to load drills.'; loading = false; return; }
 
-    drills = combined.sort(() => Math.random() - 0.5);
+    // Soft difficulty ramp: order by difficulty with jitter so a run climbs
+    // from easier to harder positions without being identical each time.
+    drills = combined.sort((a, b) => (a.difficulty - b.difficulty) + (Math.random() - 0.5) * 80);
     currentIndex = 0;
     loading = false;
     showDrill(0);
@@ -138,15 +281,18 @@
     const d = drills[index];
     if (!d) return;
 
+    clearAutoAdvance();
     phase = 'question';
     wasCorrect = false;
-    refutationAttempts = 0;
     autoFailedRefutation = false;
     isSuccess = false;
     isFailed = false;
     sequenceMoves = [];
     sequenceFens = [];
     sequenceStep = 0;
+    evalDeltaCp = null;
+    evalLoading = false;
+    evalRequestId++;
 
     const chess = new Chess(d.fen);
     blunderSide = chess.turn() === 'w' ? 'white' : 'black';
@@ -160,6 +306,7 @@
     );
     engine.disableUserMoves();
     engine.syncBoard();
+    startTimer();
   }
 
   // Build the move sequence for manual step-through in the result phase.
@@ -249,34 +396,115 @@
     engine.syncBoard();
   }
 
-  function onAnswer(guessedSafe: boolean) {
+  // Award the points/streak for a solved drill. For safe moves this fires on
+  // the correct call; for blunders it's deferred until the refutation is proven
+  // (a missed refutation forfeits it — see onUserMove). timeLeft is frozen at
+  // answer time, so the speed bonus is identical whenever this runs.
+  function scoreSolve() {
+    if (!drill) return;
+    correctCount++;
+    streak++;
+    longestCombo = Math.max(longestCombo, streak);
+    const mult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
+    const speedBonus = Math.round((timeLeft / QUESTION_TIME) * SPEED_MAX);
+    const gained = (BASE_POINTS + speedBonus) * mult;
+    runScore += gained;
+    popScore(`+${gained}`, { color: '#44cc44', big: mult >= 2 });
+    if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
+    saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
+  }
+
+  // Runs the proposed move through the shared engine twice (before/after,
+  // both re-expressed from the mover's POV) so the reveal screen can show a
+  // real number instead of asserting "safe"/"blunder" on vibes. Guarded by
+  // evalRequestId so a drill change mid-search discards the stale result.
+  async function computeRevealEval() {
+    if (!drill || !stockfish) return;
+    const requestId = ++evalRequestId;
+    evalLoading = true;
+    evalDeltaCp = null;
+
+    const moverSign = drill.fen.split(' ')[1] === 'b' ? -1 : 1;
+    let fenAfter: string;
+    try {
+      const chess = new Chess(drill.fen);
+      const args: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
+      if (drill.proposed_move_uci.length > 4) args.promotion = drill.proposed_move_uci[4];
+      const applied = chess.move(args);
+      if (!applied) { evalLoading = false; return; }
+      fenAfter = chess.fen();
+    } catch {
+      evalLoading = false;
+      return;
+    }
+
+    const cpWhitePov = (r: { cp: number | null; mate: number | null }) =>
+      r.mate != null ? (r.mate > 0 ? 100000 : -100000) : (r.cp ?? 0);
+
+    try {
+      // These are often complex middlegame positions (not the sparse
+      // endgames the other games' engine calls deal with) — 500ms was
+      // producing multi-pawn search noise even on genuinely safe moves.
+      // Sequential (not parallel) so both searches get the single-threaded
+      // WASM engine's full attention.
+      const before = await stockfish.getBestMove(drill.fen, { movetimeMs: 1200 });
+      if (requestId !== evalRequestId) return;
+      const after = await stockfish.getBestMove(fenAfter, { movetimeMs: 1200 });
+      if (requestId !== evalRequestId) return; // a new drill loaded while this was in flight
+      const beforeMoverCp = cpWhitePov(before) * moverSign;
+      const afterMoverCp = cpWhitePov(after) * moverSign;
+      evalDeltaCp = afterMoverCp - beforeMoverCp;
+    } catch {
+      evalDeltaCp = null;
+    } finally {
+      if (requestId === evalRequestId) evalLoading = false;
+    }
+  }
+
+  $: if (phase === 'result' && drill) computeRevealEval();
+
+  function onAnswer(guessedSafe: boolean | null) {
     if (!drill || phase !== 'question') return;
+    stopTimer();
     totalCount++;
 
-    if (guessedSafe === drill.is_safe) {
-      correctCount++;
-      streak++;
+    const timedOut = guessedSafe === null;
+    const correct = !timedOut && guessedSafe === drill.is_safe;
+
+    // Authoritative skill evidence (real answers only, not timeouts).
+    if (!timedOut) {
+      recordSkillAttempt({ gameKey: 'safe-or-blunder', contentId: drill.id, answer: guessedSafe });
+    }
+
+    if (correct) {
       wasCorrect = true;
       awardRating(2);
-      saveSobStat(true, drill.is_safe, drill.pattern_tag, streak);
 
       if (!drill.is_safe) {
+        // Blunder spotted — but points/streak are withheld until the refutation
+        // is proven. A missed refutation forfeits them (see onUserMove).
         enterRefutationPhase();
       } else {
+        // Safe move: nothing to prove, so score it on the call.
+        scoreSolve();
         phase = 'result';
         isSuccess = true;
         unlockAudio();
         playSound('success');
+        logRun('correct');
       }
     } else {
+      lives = Math.max(0, lives - 1);
       streak = 0;
       wasCorrect = false;
+      popScore(timedOut ? '⏱ Time!' : '✗ Wrong', { color: '#ef4444' });
       awardRating(-1);
-      saveSobStat(false, drill.is_safe, drill.pattern_tag, 0);
+      saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
       phase = 'result';
       isFailed = true;
       unlockAudio();
       playSound('fail');
+      logRun(timedOut ? 'timeout' : 'wrong');
 
       if (!drill.is_safe) {
         buildSequence();
@@ -289,10 +517,42 @@
 
     const { ok } = engine.playStep({ move: drill.proposed_move_san, uci: drill.proposed_move_uci });
     if (!ok) {
+      scoreSolve();
       phase = 'result';
       isSuccess = true;
+      logRun('correct');
       return;
     }
+
+    // Replay from the position AFTER the blunder to derive the full line's SAN
+    // and split it into the player's moves (even) and opponent replies (odd).
+    const chess = new Chess(drill.fen);
+    const bl: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
+    if (drill.proposed_move_uci.length > 4) bl.promotion = drill.proposed_move_uci[4];
+    chess.move(bl);
+
+    let uciList: string[] = [];
+    try { uciList = drill.continuation_moves_uci ? JSON.parse(drill.continuation_moves_uci) : []; } catch { uciList = []; }
+    if (!uciList.length && drill.refutation_move_uci) uciList = [drill.refutation_move_uci];
+
+    refutationLine = [];
+    for (let i = 0; i < uciList.length; i++) {
+      const uci = uciList[i];
+      const args: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
+      if (uci.length > 4) args.promotion = uci[4];
+      const mv = chess.move(args);
+      if (!mv) break;
+      refutationLine.push({ uci, san: mv.san, isUser: i % 2 === 0 });
+    }
+    // Trim over-long forcing lines, ending on one of the player's moves so the
+    // phase completes cleanly (no dangling opponent auto-reply).
+    const maxPlies = MAX_REFUTATION_USER_MOVES * 2 - 1;
+    if (refutationLine.length > maxPlies) refutationLine = refutationLine.slice(0, maxPlies);
+    while (refutationLine.length && !refutationLine[refutationLine.length - 1].isUser) refutationLine.pop();
+    refIdx = 0;
+
+    // No usable line → treat the correct call as complete and score it.
+    if (!refutationLine.length) { scoreSolve(); phase = 'result'; isSuccess = true; logRun('correct'); return; }
 
     const refutingSide = blunderSide === 'white' ? 'black' : 'white';
     currentOrientation = refutingSide;
@@ -303,45 +563,176 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (phase !== 'refutation' || !drill?.refutation_move_uci) return;
+    if (phase !== 'refutation' || refIdx >= refutationLine.length) return;
 
-    const step = { move: drill.refutation_move_san ?? '', uci: drill.refutation_move_uci };
-    const { ok } = engine.tryUserMove(orig, dest, step);
+    const expected = refutationLine[refIdx];
+    const { ok } = engine.tryUserMove(orig, dest, { move: expected.san, uci: expected.uci });
 
     if (!ok) {
-      refutationAttempts++;
+      // One shot: a single wrong refutation move ends the drill and costs a life.
+      autoFailedRefutation = true;
+      lives = Math.max(0, lives - 1);
+      streak = 0;
+      awardRating(-1);
+      if (drill) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
       await unlockAudio();
       playSound('fail');
       moveEffect = { dest, type: 'error', id: Date.now() };
       setTimeout(() => { moveEffect = null; }, 600);
-
-      // Auto-fail on 3rd wrong attempt
-      if (refutationAttempts >= 3) {
-        autoFailedRefutation = true;
-        engine.lockBoard();
-        engine.setAutoArrowsAndSquares(
-          [{ orig: drill.refutation_move_uci.slice(0, 2), dest: drill.refutation_move_uci.slice(2, 4), brush: 'r' }],
-          []
-        );
-        phase = 'result';
-        isFailed = true;
-        buildSequence();
-      }
+      popScore('✗ Wrong', { color: '#ef4444' });
+      engine.lockBoard();
+      engine.setAutoArrowsAndSquares(
+        [{ orig: expected.uci.slice(0, 2), dest: expected.uci.slice(2, 4), brush: 'r' }],
+        []
+      );
+      phase = 'result';
+      isFailed = true;
+      logRun('refutation-missed');
+      buildSequence();
       return;
     }
 
-    // Correct refutation
+    // Correct move in the line.
     await unlockAudio();
     playSound('success');
-    engine.lockBoard();
-    engine.setAutoArrowsAndSquares([], []);
     moveEffect = { dest, type: 'success', id: Date.now() };
     setTimeout(() => { moveEffect = null; }, 600);
-    phase = 'result';
-    isSuccess = true;
+    refIdx++;
+
+    // Auto-play the opponent's forced replies until it's the player's turn again.
+    engine.disableUserMoves();
+    while (refIdx < refutationLine.length && !refutationLine[refIdx].isUser) {
+      const opp = refutationLine[refIdx];
+      await new Promise<void>((r) => setTimeout(r, 450));
+      engine.playStep({ move: opp.san, uci: opp.uci });
+      refIdx++;
+    }
+
+    if (refIdx >= refutationLine.length) {
+      // Entire refutation played out — nailed it. Release the deferred call
+      // points now, then the refutation bonus on top.
+      engine.lockBoard();
+      engine.setAutoArrowsAndSquares([], []);
+      scoreSolve();
+      // Same streak multiplier as the call itself — the refutation is the
+      // part that's actually supposed to carry the score.
+      const refMult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
+      const refBonus = REFUTATION_BASE * refMult;
+      runScore += refBonus;
+      popScore(`+${refBonus} refutation!`, { big: true, color: '#f5c542' });
+      logRun('correct');
+      phase = 'result';
+      isSuccess = true;
+      // Nailed the whole line — roll into the next position automatically.
+      scheduleAutoAdvance();
+    } else {
+      engine.enableUserMoves();
+    }
+  }
+
+  function logRun(outcome: RunOutcome) {
+    if (!drill) return;
+    runLog = [...runLog, {
+      san: drill.proposed_move_san,
+      isSafe: drill.is_safe,
+      patternTag: drill.pattern_tag,
+      refutationSan: drill.refutation_move_san,
+      outcome,
+      drill,
+    }];
+  }
+
+  // ── End-of-run review: replay any logged drill on the board ──────
+  // Its own screen (like Countdown's review) — pick a drill, step through
+  // the proposed move and its punishing line, jump between drills.
+  let reviewing = false;
+  let reviewIdx = 0;
+  let revMoves: SequenceMove[] = [];
+  let revFens: string[] = [];
+  let revStep = 0;
+  let revSide: 'white' | 'black' = 'white';
+  let revProposedUci = '';
+
+  function computeSeq(d: SobRow): { moves: SequenceMove[]; fens: string[]; side: 'white' | 'black' } {
+    const chess = new Chess(d.fen);
+    const side: 'white' | 'black' = chess.turn() === 'w' ? 'white' : 'black';
+    const moves: SequenceMove[] = [];
+    const fens: string[] = [d.fen];
+    const pm: any = { from: d.proposed_move_uci.slice(0, 2), to: d.proposed_move_uci.slice(2, 4) };
+    if (d.proposed_move_uci.length > 4) pm.promotion = d.proposed_move_uci[4];
+    if (chess.move(pm)) {
+      moves.push({ san: d.proposed_move_san, uci: d.proposed_move_uci });
+      fens.push(chess.fen());
+      let cont: string[] = [];
+      try { cont = d.continuation_moves_uci ? JSON.parse(d.continuation_moves_uci) : []; } catch { cont = []; }
+      for (const uci of cont) {
+        const a: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
+        if (uci.length > 4) a.promotion = uci[4];
+        const r = chess.move(a);
+        if (!r) break;
+        moves.push({ san: r.san, uci });
+        fens.push(chess.fen());
+      }
+    }
+    return { moves, fens, side };
+  }
+
+  function openReview(i: number) {
+    const entry = runLog[i];
+    if (!entry) return;
+    clearAutoAdvance();
+    reviewing = true;
+    reviewIdx = i;
+    const { moves, fens, side } = computeSeq(entry.drill);
+    revMoves = moves; revFens = fens; revStep = 0; revSide = side;
+    revProposedUci = entry.drill.proposed_move_uci;
+    currentOrientation = side;
+    engine.setOrientation(side);
+    engine.loadFen(entry.drill.fen);
+    engine.setAutoArrowsAndSquares(
+      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }],
+      []
+    );
+    engine.disableUserMoves();
+    engine.syncBoard();
+  }
+
+  function revForward() {
+    if (revStep >= revMoves.length) return;
+    engine.loadFen(revFens[revStep]);
+    engine.setAutoArrowsAndSquares([], []);
+    engine.syncBoard();
+    const m = revMoves[revStep];
+    engine.playStep({ move: m.san, uci: m.uci });
+    revStep++;
+  }
+  function revBack() {
+    if (revStep <= 0) return;
+    revStep--;
+    engine.loadFen(revFens[revStep]);
+    engine.setAutoArrowsAndSquares(
+      revStep === 0 ? [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }] : [],
+      []
+    );
+    engine.syncBoard();
+  }
+  function reviewPrev() { if (reviewIdx > 0) openReview(reviewIdx - 1); }
+  function reviewNext() { if (reviewIdx < runLog.length - 1) openReview(reviewIdx + 1); }
+  function closeReview() { reviewing = false; }
+
+  // After a nailed refutation we roll straight into the next position to keep
+  // the momentum going (like a puzzle rush). Cancelled if the player clicks
+  // through manually or the run ends first.
+  let autoAdvanceId: ReturnType<typeof setTimeout> | null = null;
+  function clearAutoAdvance() { if (autoAdvanceId) { clearTimeout(autoAdvanceId); autoAdvanceId = null; } }
+  function scheduleAutoAdvance() {
+    clearAutoAdvance();
+    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 1100);
   }
 
   function nextDrill() {
+    clearAutoAdvance();
+    if (lives <= 0) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
     } else {
@@ -350,19 +741,167 @@
     }
   }
 
+  // ── Leaderboard (anti-cheat session token + submit) ──────────────
+  let sobSessionToken: string | null = null;
+
+  async function fetchLeaderboardSession() {
+    sobSessionToken = null;
+    try {
+      const { authedFetch } = await import('$lib/authedFetch');
+      const res = await authedFetch('/api/arcade/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'safe-or-blunder' }),
+      });
+      if (res.ok) { const d = await res.json(); sobSessionToken = d?.token ?? null; }
+    } catch { /* guest / offline — submit will silently no-op */ }
+  }
+
+  async function submitRunScore() {
+    if (!sobSessionToken || runScore <= 0) return;
+    try {
+      const { authedFetch } = await import('$lib/authedFetch');
+      await authedFetch('/api/arcade/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'safe-or-blunder',
+          username: $userName,
+          avatarPiece: $avatarPiece,
+          score: runScore,
+          accuracy,
+          bestCombo: longestCombo,
+          sessionToken: sobSessionToken,
+        }),
+      });
+    } catch { /* leaderboard submission must never break the game */ }
+  }
+
+  function endRun() {
+    stopTimer();
+    clearAutoAdvance();
+    runOver = true;
+    const prevBest = bestRunScore;
+    isNewBest = runScore > prevBest && runScore > 0;
+    if (runScore > bestRunScore) {
+      bestRunScore = runScore;
+      try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
+    }
+    recordModeScore('safe-or-blunder', runScore);
+    if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
+    void submitRunScore();
+  }
+
+  function startRun() {
+    clearAutoAdvance();
+    runScore = 0;
+    lives = MAX_LIVES;
+    streak = 0;
+    longestCombo = 0;
+    correctCount = 0;
+    totalCount = 0;
+    runLog = [];
+    runOver = false;
+    reviewing = false;
+    void fetchLeaderboardSession();
+    loadDrills();
+  }
+
+  // From the intro screen → hide it and start the first run.
+  function begin() {
+    started = true;
+    startRun();
+  }
+
   onMount(async () => {
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
-    await loadDrills();
+    try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
+    // Wait on the intro screen — the run starts from begin().
+
+    const shared = getSharedStockfish();
+    stockfish = shared.client;
   });
 
   onDestroy(() => {
+    stopTimer();
+    clearAutoAdvance();
+    // Leaving mid-run (without hitting "End run" or running out of lives)
+    // shouldn't lose drills already answered — bank them now. Guarded by
+    // runOver so a run that already ended never double-saves.
+    if (started && !runOver && totalCount > 0) endRun();
     engine.destroy();
   });
 </script>
 
+<svelte:head>
+  <title>Safe or Blunder? — ConvertChess</title>
+  <meta name="description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder before the clock runs out." />
+  <meta property="og:title" content="Safe or Blunder? — ConvertChess" />
+  <meta property="og:description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder." />
+</svelte:head>
+
 <div class="page-container">
-  <Navbar />
+  {#if !started}
+    <GameIntro
+      game={sobGame}
+      rules={sobGame.rules}
+      bestLabel={bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
+      bestSubLabel="Best score"
+      playLabel="Start"
+      on:start={begin}
+    />
+  {/if}
+
+  {#if runOver && !reviewing}
+    <GameResult
+      game={sobGame}
+      title="Game over"
+      subtitle="{correctCount}/{runLog.length} calls right · {runScore} points"
+      newBest={isNewBest}
+      stats={[
+        { label: 'Score', value: runScore.toLocaleString(), sub: 'this run' },
+        { label: 'Best', value: bestRunScore.toLocaleString(), sub: 'personal best' },
+        { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
+        { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
+      ]}
+      primaryLabel="Play again"
+      shareText={`I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
+      sharePath="/safe-or-blunder"
+      on:primary={startRun}
+    >
+      <svelte:fragment slot="actions">
+        <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
+      </svelte:fragment>
+      <svelte:fragment slot="extra">
+        {#if runLog.length}
+          <div class="ro-review">
+            <span class="ro-review-title">This run · {correctCount}/{runLog.length} solved · tap to review</span>
+            <div class="ro-review-list">
+              {#each runLog as e, i}
+                <button type="button" class="ro-row" class:good={e.outcome === 'correct'} on:click={() => openReview(i)} title="Review this drill">
+                  <span class="ro-row-num">{i + 1}</span>
+                  <span class="ro-row-icon">
+                    {#if e.outcome === 'correct'}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="3" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                    {:else}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="3" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    {/if}
+                  </span>
+                  <span class="ro-row-move">{e.san}</span>
+                  <span class="ro-row-tag">{patternLabel(e.patternTag, e.isSafe)}</span>
+                  <span class="ro-row-out" class:good={e.outcome === 'correct'}>{outcomeLabel(e.outcome)}</span>
+                  <svg class="ro-row-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="13" height="13"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              {/each}
+            </div>
+          </div>
+        {/if}
+      </svelte:fragment>
+    </GameResult>
+  {/if}
+
+  <Navbar showStreakAndProfile={true} />
   <div class="arena-grid">
     <!-- Board column -->
     <div class="arena-board-container">
@@ -393,45 +932,72 @@
     <div class="arena-panel">
       <div class="panel-top">
         <span class="header-label">Safe or Blunder?</span>
+        {#if started && !runOver && !loading && !loadError}
+          <button class="btn-end-run" on:click={endRun}>End run</button>
+        {/if}
       </div>
 
-      <div class="board-stats">
-        <span class="board-stat-streak" class:streak-cold={streak === 0}>
-          <svg class="neon-fire" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="neonFireBody" cx="50%" cy="65%" r="60%">
-                <stop offset="0%" stop-color="#fff7c2"/>
-                <stop offset="35%" stop-color="#ffe14a"/>
-                <stop offset="70%" stop-color="#ff6b1a"/>
-                <stop offset="100%" stop-color="#ff1a6b"/>
-              </radialGradient>
-              <radialGradient id="neonFireCore" cx="50%" cy="70%" r="50%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="60%" stop-color="#9ef6ff" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#9ef6ff" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="neonFireGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="1.4" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <g filter="url(#neonFireGlow)">
-              <path d="M12 2C12 2 7 8 7 13a5 5 0 0010 0c0-5-5-11-5-11z" fill="url(#neonFireBody)"/>
-              <path d="M12 8C12 8 9.5 11.5 9.5 13.8a2.5 2.5 0 005 0C14.5 11.5 12 8 12 8z" fill="url(#neonFireCore)"/>
-            </g>
-          </svg>
-          <span class="streak-num">{streak}</span>
-        </span>
+      {#if !reviewing}
+      <div class="run-hud">
+        <div class="hud-cell">
+          <span class="hud-val hud-score">{runScore}</span>
+          <span class="hud-lbl">score</span>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-lives">
+            {#each Array(MAX_LIVES) as _, i}
+              <svg class="heart" class:lost={i >= lives} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2 5.5 5.5 5.5c2 0 3.3 1.2 4.5 2.6 1.2-1.4 2.5-2.6 4.5-2.6C21.5 5.5 23 9 21.5 12.5 19 16.5 12 21 12 21z"/></svg>
+            {/each}
+          </div>
+          <span class="hud-lbl">lives</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-val hud-combo" class:on={comboMult > 1}>x{comboMult}</span>
+          <span class="hud-lbl">streak</span>
+        </div>
       </div>
+      {/if}
 
-      {#if loading}
+      {#if runOver && reviewing}
+        {@const e = runLog[reviewIdx]}
+        <div class="review-view">
+          <button class="rv-back" on:click={closeReview}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
+            Back to summary
+          </button>
+
+          <div class="rv-head">
+            <span class="rv-num">Drill {reviewIdx + 1} / {runLog.length}</span>
+            <span class="rv-outcome" class:good={e.outcome === 'correct'}>{outcomeLabel(e.outcome)}</span>
+          </div>
+
+          <div class="rv-info">
+            <p class="rv-move">
+              {e.isSafe ? 'Safe move' : 'Blunder'}: <strong>{e.san}</strong>
+            </p>
+            <span class="rv-tag">{patternLabel(e.patternTag, e.isSafe)}</span>
+            <p class="rv-explain">{e.drill.explanation}</p>
+          </div>
+
+          <div class="rv-steps">
+            <button class="rv-step" on:click={revBack} disabled={revStep <= 0} aria-label="Previous move">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="rv-step-count">Move {revStep} / {revMoves.length}</span>
+            <button class="rv-step" on:click={revForward} disabled={revStep >= revMoves.length} aria-label="Next move">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="rv-nav">
+            <button class="rv-nav-btn" on:click={reviewPrev} disabled={reviewIdx === 0}>← Prev drill</button>
+            <button class="rv-nav-btn" on:click={reviewNext} disabled={reviewIdx === runLog.length - 1}>Next drill →</button>
+          </div>
+        </div>
+      {:else if loading}
         <div class="panel-loading">
           <div class="loading-spinner"></div>
-          <span>Loading drills…</span>
+          <span>Loading positions…</span>
         </div>
       {:else if loadError}
         <div class="panel-error">
@@ -442,6 +1008,7 @@
         <!-- Phase: question -->
         {#if phase === 'question'}
           <div class="question-section">
+            <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / QUESTION_TIME) * 100}%"></div></div>
             <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san}</strong></p>
             <p class="question-heading">Is this move safe?</p>
             <div class="answer-buttons">
@@ -467,11 +1034,16 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
               Correct — it's a blunder!
             </div>
-            <p class="refutation-heading">Find the refutation</p>
-            <p class="refutation-sub">Play the move that punishes {blunderSide === 'white' ? 'White' : 'Black'}.</p>
-            {#if refutationAttempts > 0}
-              <p class="refutation-wrong">Wrong — try again ({refutationAttempts}/3)</p>
+            <p class="refutation-heading">Play the refutation</p>
+            <p class="refutation-sub">
+              {refUserTotal > 1
+                ? `Punish ${blunderSide === 'white' ? 'White' : 'Black'} — play the whole line, move by move.`
+                : `Play the move that punishes ${blunderSide === 'white' ? 'White' : 'Black'}.`}
+            </p>
+            {#if refUserTotal > 1}
+              <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
+            <p class="refutation-warn">One wrong move costs a life.</p>
           </div>
 
         <!-- Phase: result -->
@@ -530,6 +1102,14 @@
               {/if}
             </div>
           {/if}
+          {#if evalLoading}
+            <p class="result-eval">Checking the eval…</p>
+          {:else if evalDeltaCp !== null}
+            <p class="result-eval">
+              Eval swing: <strong>{evalDeltaCp <= 0 ? '−' : '+'}{(Math.abs(evalDeltaCp) / 100).toFixed(1)}</strong>
+              <span class="result-eval-cutoff">(blunder cutoff: {(SAFE_THRESHOLD_CP / 100).toFixed(2)})</span>
+            </p>
+          {/if}
           <!-- Sequence navigation + play-through (blunder drills only) -->
           {#if drill && !drill.is_safe && sequenceMoves.length > 0}
             <div class="seq-controls">
@@ -553,28 +1133,28 @@
               </button>
             </div>
           {/if}
+          <button class="btn-next" on:click={nextDrill}>
+            {lives <= 0 ? 'See results' : 'Next position'}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
           <a
             class="btn-lichess"
-            href="https://lichess.org/analysis/{encodeURIComponent(drill.fen)}"
+            href={analysisUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             <svg width="14" height="14" viewBox="0 0 50 50" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M25 2C12.3 2 2 12.3 2 25s10.3 23 23 23 23-10.3 23-23S37.7 2 25 2zm0 4c10.5 0 19 8.5 19 19S35.5 44 25 44 6 35.5 6 25 14.5 6 25 6zm-1 6v14H12l13 16 13-16H26V12h-2z"/></svg>
             Analyse on Lichess
           </a>
-          <button class="btn-next" on:click={nextDrill}>
-            Next drill
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
         {/if}
 
         <!-- Stats footer -->
         <div class="stats-footer">
-          <span class="stats-score">{correctCount}/{totalCount}</span>
+          <span class="stats-score">This run: {correctCount}/{totalCount}</span>
           {#if totalCount > 0}
             <span class="stats-pct">({accuracy}%)</span>
           {/if}
-          <span class="stats-progress">Drill {currentIndex + 1} of {drills.length}</span>
+          <span class="stats-progress">Best {bestRunScore}</span>
         </div>
       {/if}
     </div>
@@ -609,60 +1189,97 @@
     border-bottom: 1px solid #1e1e1c;
   }
 
-  /* ── Stats row (streak) ───────────────────────────────────────── */
-  .board-stats {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
-    padding: 4px 0;
+  /* ── Run HUD (score / lives / combo) ──────────────────────────── */
+  .run-hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 0;
+  }
+  .hud-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+  .hud-val { font-size: 1.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.5px; }
+  .hud-score { color: #fff; }
+  .hud-combo { color: #555; transition: color 0.2s; }
+  .hud-combo.on { color: #f5c542; text-shadow: 0 0 14px rgba(245, 197, 66, 0.5); }
+  .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
+  .hud-lives { display: flex; gap: 4px; height: 24px; align-items: center; }
+  .heart { width: 20px; height: 20px; fill: #ef4444; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); transition: fill 0.2s, opacity 0.2s; }
+  .heart.lost { fill: #333; filter: none; opacity: 0.6; }
+
+  /* ── Decision timer bar ───────────────────────────────────────── */
+  .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+  .timer-fill { height: 100%; background: #44cc44; border-radius: 4px; transition: width 0.1s linear, background 0.3s; }
+  .timer-fill.low { background: #ef4444; }
+
+  /* ── Game over screen ─────────────────────────────────────────── */
+  /* ── End run (in the header while playing) ─────────────────────── */
+  .btn-end-run {
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #888; background: transparent; border: 1px solid #2e2e2b; border-radius: 7px;
+    padding: 4px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+  .btn-end-run:hover { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.08); }
+
+  /* ── End-of-run review list ────────────────────────────────────── */
+  .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
+  .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }
+  .ro-review-list { display: flex; flex-direction: column; gap: 5px; max-height: 34vh; overflow-y: auto; }
+  .ro-row {
+    display: grid; grid-template-columns: 20px 16px 1fr auto 13px; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: 9px; text-decoration: none; width: 100%;
+    background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.16);
+    transition: background 0.15s, border-color 0.15s; cursor: pointer; font-family: inherit;
+    text-align: left; color: inherit;
+  }
+  .ro-row.good { background: rgba(68, 204, 68, 0.05); border-color: rgba(68, 204, 68, 0.16); }
+  .ro-row:hover { border-color: #4a4a46; }
+  .ro-row:hover .ro-row-chevron { color: #aaa; transform: translateX(1px); }
+  .ro-row-num { font-size: 0.72rem; font-weight: 700; color: #555; font-variant-numeric: tabular-nums; }
+  .ro-row-icon { display: flex; align-items: center; justify-content: center; }
+  .ro-row-move { font-size: 0.86rem; font-weight: 800; color: #eee; text-align: left; }
+  .ro-row-tag { display: none; }
+  .ro-row-out { font-size: 0.68rem; font-weight: 700; color: #d07a7a; white-space: nowrap; }
+  .ro-row-out.good { color: #7bc47b; }
+  .ro-row-chevron { color: #4a4a46; transition: color 0.15s, transform 0.15s; }
+  /* Show the pattern label when the panel has room (it usually does). */
+  @media (min-width: 400px) {
+    .ro-row { grid-template-columns: 20px 16px auto 1fr auto 13px; }
+    .ro-row-tag { display: block; font-size: 0.72rem; color: #777; text-align: left; white-space: nowrap; }
   }
 
-  .board-stat-streak {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 1.3rem;
-    font-weight: 900;
-    letter-spacing: -0.3px;
+  /* ── End-of-run review screen (its own view; board shows the drill) ── */
+  .review-view { display: flex; flex-direction: column; gap: 14px; width: 100%; text-align: left; }
+  .rv-back {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; border: none; color: #888; cursor: pointer; font-family: inherit;
+    font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; padding: 2px 0;
+    transition: color 0.15s;
   }
-
-  .board-stat-streak .neon-fire {
-    filter: drop-shadow(0 0 6px rgba(255, 107, 26, 0.85))
-            drop-shadow(0 0 14px rgba(255, 26, 107, 0.55));
-    animation: neon-flicker 2.4s ease-in-out infinite;
+  .rv-back:hover { color: #ccc; }
+  .rv-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-num { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
+  .rv-outcome { font-size: 0.7rem; font-weight: 800; color: #d07a7a; }
+  .rv-outcome.good { color: #7bc47b; }
+  .rv-info { display: flex; flex-direction: column; gap: 7px; padding: 14px; border-radius: 12px; background: #121110; border: 1px solid #1e1e1c; }
+  .rv-move { margin: 0; font-size: 0.92rem; font-weight: 700; color: #ddd; }
+  .rv-move strong { color: #fff; }
+  .rv-tag { align-self: flex-start; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #9a9a9a; background: #1b1b19; border: 1px solid #262624; border-radius: 6px; padding: 2px 8px; }
+  .rv-explain { margin: 2px 0 0; font-size: 0.82rem; line-height: 1.5; color: #a8a8a4; }
+  .rv-steps { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .rv-step {
+    display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+    border-radius: 10px; background: #16150f; border: 1px solid #2a2926; color: #ccc; cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-
-  .board-stat-streak .streak-num {
-    background: linear-gradient(180deg, #fff7c2 0%, #ffe14a 45%, #ff6b1a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 0 18px rgba(255, 107, 26, 0.55);
+  .rv-step:hover:not(:disabled) { border-color: #44cc44; color: #44cc44; background: rgba(68,204,68,0.06); }
+  .rv-step:disabled { opacity: 0.35; cursor: default; }
+  .rv-step-count { font-size: 0.78rem; font-weight: 800; color: #999; font-variant-numeric: tabular-nums; min-width: 84px; text-align: center; }
+  .rv-nav { display: flex; gap: 8px; }
+  .rv-nav-btn {
+    flex: 1; padding: 10px; border-radius: 10px; background: #121110; border: 1px solid #23241f;
+    color: #cdd6c6; font-family: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-
-  .board-stat-streak.streak-cold .neon-fire {
-    filter: drop-shadow(0 0 4px rgba(120, 120, 130, 0.4)) grayscale(0.7);
-    animation: none;
-    opacity: 0.55;
-  }
-  .board-stat-streak.streak-cold .streak-num {
-    background: none;
-    -webkit-text-fill-color: #777;
-    color: #777;
-    text-shadow: none;
-  }
-
-  @keyframes neon-flicker {
-    0%, 100% {
-      filter: drop-shadow(0 0 6px rgba(255, 107, 26, 0.85))
-              drop-shadow(0 0 14px rgba(255, 26, 107, 0.55));
-    }
-    50% {
-      filter: drop-shadow(0 0 10px rgba(255, 180, 60, 0.95))
-              drop-shadow(0 0 20px rgba(255, 26, 107, 0.7));
-    }
-  }
+  .rv-nav-btn:hover:not(:disabled) { border-color: rgba(68,204,68,0.5); color: #44cc44; background: rgba(68,204,68,0.07); }
+  .rv-nav-btn:disabled { opacity: 0.35; cursor: default; }
 
   /* ── Loading / Error (inside panel) ─────────────────────────────── */
   .panel-loading {
@@ -975,11 +1592,20 @@
     margin: 0;
   }
 
-  .refutation-wrong {
-    font-size: 0.8rem;
-    color: #ef4444;
-    margin: 0;
-    font-weight: 600;
+  .refutation-progress {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #f5c542;
+    margin: 8px 0 0;
+    letter-spacing: 0.02em;
+  }
+
+  .refutation-warn {
+    font-size: 0.72rem;
+    color: #b98a3a;
+    margin: 10px 0 0;
+    font-weight: 700;
+    letter-spacing: 0.02em;
   }
 
   /* ── Result phase ───────────────────────────────────────────────── */
@@ -1018,6 +1644,15 @@
     margin: 0;
   }
 
+  .result-eval {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 6px 0 0;
+    text-align: center;
+  }
+  .result-eval strong { color: #ddd; }
+  .result-eval-cutoff { color: #666; }
+
   .result-pattern-header {
     font-size: 0.85rem;
     font-weight: 700;
@@ -1053,25 +1688,25 @@
     transform: translateY(-1px);
   }
 
+  /* Tucked at the bottom, out of the way — most players won't use it. */
   .btn-lichess {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 9px 18px;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 4px;
     background: transparent;
-    color: #aaa;
-    border: 1px solid #333;
-    border-radius: 10px;
-    font-size: 0.85rem;
+    color: #555;
+    border: none;
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    transition: color 0.15s, border-color 0.15s;
+    transition: color 0.15s;
   }
   .btn-lichess:hover {
-    color: #fff;
-    border-color: #666;
+    color: #999;
   }
 
   /* ── Stats footer ───────────────────────────────────────────────── */

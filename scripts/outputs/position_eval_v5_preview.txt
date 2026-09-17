@@ -1,0 +1,82 @@
+POSITION EVALUATION v5 — PREVIEW
+============================================================
+
+── Drill 1 ─────────────────────────────────────────
+FEN          : 2r1r1k1/pp3pp1/4bb1p/2qp4/Q7/1PNRPN2/P4PPP/3R2K1 w - - 0 19
+Eval         : EQUAL / equal  (+23 cp)
+Imbalances   : king_safety=neutral, pawn_structure=neutral, piece_activity=neutral, space=neutral
+Zone         : None
+Difficulty   : 1530
+Source       : 00WlQ
+
+── Drill 2 ─────────────────────────────────────────
+FEN          : 1k5r/n2r2pp/5p2/ppN5/5P2/8/2R3PP/1R4K1 b - - 3 28
+Eval         : BLACK / clear  (-344 cp)
+Imbalances   : king_safety=white, pawn_structure=black, piece_activity=white, space=neutral
+Zone         : queenside
+Difficulty   : 1430
+Source       : 00QCe
+
+── Drill 3 ─────────────────────────────────────────
+FEN          : r2q1rk1/5ppp/p3p1n1/1p2N2Q/3P4/2P5/P1B2PbP/2R2RK1 w - - 0 18
+Eval         : BLACK / slight  (-141 cp)
+Imbalances   : king_safety=neutral, pawn_structure=black, piece_activity=white, space=neutral
+Zone         : center
+Difficulty   : 899
+Source       : 01Ykl
+
+── Drill 4 ─────────────────────────────────────────
+FEN          : 4r3/2p2p1k/3p3p/3PqP2/1p5P/1P1R4/r1P3Q1/1K4R1 w - - 0 29
+Eval         : BLACK / slight  (-171 cp)
+Imbalances   : king_safety=neutral, pawn_structure=neutral, piece_activity=black, space=white
+Zone         : queenside
+Difficulty   : 979
+Source       : 01BDV
+
+── Drill 5 ─────────────────────────────────────────
+FEN          : 3r2k1/1q3ppp/p2rp3/Qp1B4/7P/P4P2/1PP3P1/1K1R3R b - - 0 21
+Eval         : EQUAL / equal  (+0 cp)
+Imbalances   : king_safety=neutral, pawn_structure=neutral, piece_activity=white, space=neutral
+Zone         : None
+Difficulty   : 1373
+Source       : 00Bg4
+
+── Drill 6 ─────────────────────────────────────────
+FEN          : 4r1k1/p4pp1/7p/4P3/P2pB3/4n2P/1r4P1/2R1R2K b - - 0 29
+Eval         : BLACK / clear  (-249 cp)
+Imbalances   : king_safety=neutral, pawn_structure=black, piece_activity=black, space=neutral
+Zone         : queenside
+Difficulty   : 936
+Source       : 01Md6
+
+── Drill 7 ─────────────────────────────────────────
+FEN          : 3r4/p2n2kp/1p2Bpp1/2r2N2/4q3/6QP/P5P1/5R1K b - - 1 40
+Eval         : BLACK / clear  (-384 cp)
+Imbalances   : king_safety=neutral, pawn_structure=neutral, piece_activity=white, space=neutral
+Zone         : None
+Difficulty   : 1352
+Source       : 00KYU
+
+── Drill 8 ─────────────────────────────────────────
+FEN          : 7R/8/8/6p1/2p1p1k1/2PbK2p/P7/8 w - - 4 71
+Eval         : EQUAL / equal  (+13 cp)
+Imbalances   : king_safety=neutral, pawn_structure=neutral, piece_activity=white, space=black
+Zone         : None
+Difficulty   : 1534
+Source       : 00CMj
+
+── Drill 9 ─────────────────────────────────────────
+FEN          : 2r1r1k1/5pp1/Rb3q1p/1p2p3/3pP3/1N1P1PP1/3Q1P2/2R3K1 b - - 0 25
+Eval         : BLACK / slight  (-153 cp)
+Imbalances   : king_safety=neutral, pawn_structure=black, piece_activity=white, space=neutral
+Zone         : center
+Difficulty   : 1142
+Source       : 00s9L
+
+── Drill 10 ─────────────────────────────────────────
+FEN          : r2qkb1r/pp2nppp/4p3/1N1pP3/8/4BQ1P/PP3PP1/R4RK1 b kq - 4 14
+Eval         : EQUAL / equal  (-33 cp)
+Imbalances   : king_safety=neutral, pawn_structure=black, piece_activity=white, space=neutral
+Zone         : None
+Difficulty   : 1025
+Source       : 00fN2

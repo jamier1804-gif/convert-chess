@@ -79,6 +79,15 @@ export const HOLD_CONFIGS: Record<HoldType, HoldConfig> = {
 
 export const ALL_HOLD_TYPES: HoldType[] = Object.keys(HOLD_CONFIGS) as HoldType[];
 
+// Which defensive archetypes belong to a coarse endgame category — used by the
+// training pack to run a category-locked Hold the Draw. Queen endings have no
+// clean fortress archetype here, so there's no `queen` entry.
+export const HOLD_TYPES_BY_CATEGORY: Partial<Record<'pawn' | 'rook' | 'minor' | 'queen' | 'other', HoldType[]>> = {
+  rook: ['philidor_rook_defence', 'passive_vs_active_rook'],
+  pawn: ['pawn_ending_opposition'],
+  minor: ['wrong_bishop_rook_pawn', 'opposite_coloured_bishops', 'fortress'],
+};
+
 // Easiest -> hardest, a judgment call (no measured-difficulty data backs
 // this). Pawn opposition is a single concept most players can learn in an
 // afternoon; the passive-rook grind is the one with the most ways to
@@ -162,6 +171,7 @@ export interface HoldPoolEntry {
 }
 
 export interface ValidatedHoldPosition {
+  id: string;
   fen: string;
   playerColor: 'white';
   preFen: string | null;
@@ -194,6 +204,7 @@ export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHo
   if (matches.length === 0) return null;
   const entry = pickWeightedByDifficulty(matches);
   return {
+    id: entry.id,
     fen: entry.fen,
     playerColor: 'white',
     preFen: entry.preFen,

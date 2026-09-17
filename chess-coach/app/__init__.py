@@ -1,1 +1,0 @@
-"""Chess Coach backend package."""

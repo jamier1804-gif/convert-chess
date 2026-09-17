@@ -20,11 +20,10 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 
 export type Tier = 'free' | 'premium';
 
-export type Endpoint =
-  | 'chat'
-  | 'game-report'
-  | 'import'
-  | 'drill_attempt';
+// Arcade runs are the only gated endpoint. The concrete counter key is
+// per-mode: callers pass `subKey` (the mode) and it becomes `arcade_run:<mode>`
+// so free users get their daily allowance separately on each mode.
+export type Endpoint = 'arcade_run';
 
 export type LimitKind =
   | 'lifetime'    // never resets — chat trial, first game review
@@ -65,18 +64,21 @@ export interface QuotaBlockedResult {
 
 const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
-    chat:             { kind: 'daily',    limit: 5    },  // one real exchange per day
-    'game-report':    { kind: 'monthly',  limit: 3    },  // 3/month — the "wow" feature
-    import:           { kind: 'lifetime', limit: 1    },  // 1 batch, 100 games
-    drill_attempt:    { kind: 'daily',    limit: 20   },
+    arcade_run: { kind: 'daily', limit: 5 },     // 5 runs per mode per UTC day
   },
   premium: {
-    // Soft caps — invisible to normal users, abuse circuit-breakers only.
-    chat:             { kind: 'monthly',  limit: 500  },
-    'game-report':    { kind: 'monthly',  limit: 200  },
-    import:           { kind: 'monthly',  limit: 30   },
-    drill_attempt:    { kind: 'daily',    limit: 500  },
+    arcade_run: { kind: 'daily', limit: 9999 },  // effectively unlimited; abuse circuit-breaker only
   },
+};
+
+// Not a rate limit — how many recent games the homepage diagnosis pulls per
+// analysis. Lives here anyway: it's still a tier-gated number, and this file
+// is the one place tier numbers are meant to live. /api/analyze stays
+// auth-free (anon gets `free`); a signed-in Premium user gets a deeper,
+// more confident pull instead of a higher play-count cap.
+export const ANALYZE_GAME_LIMIT: Record<Tier, number> = {
+  free: 24,
+  premium: 100,
 };
 
 // ── Period key generators ────────────────────────────────────────────────
@@ -162,6 +164,10 @@ export async function getEffectiveTier(userId: string | null): Promise<Tier> {
 export interface EnforceArgs {
   userId:   string | null;
   endpoint: Endpoint;
+  // Optional per-endpoint discriminator appended to the counter key
+  // (`<endpoint>:<subKey>`) so, e.g., each arcade mode gets its own daily
+  // allowance. The blocked 429 reports this composite so the UI can label it.
+  subKey?: string;
   // Skip the increment but still return the current state. Useful for
   // pre-flight checks where the endpoint may short-circuit on cache hit
   // and shouldn't be billed against the user's quota for that call.
@@ -178,6 +184,9 @@ export interface EnforceArgs {
 // for endpoints that have a free allowance).
 export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult> {
   const { userId, endpoint, countOnly } = args;
+  // Counter + reporting key. When a subKey is given, the counter is per-subKey
+  // and the 429 payload carries the composite (e.g. `arcade_run:mate-rush`).
+  const counterKey = (args.subKey ? `${endpoint}:${args.subKey}` : endpoint) as Endpoint;
   const tier = args.forceTier ?? await getEffectiveTier(userId);
   const cfg = LIMITS[tier][endpoint];
 
@@ -198,9 +207,9 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
   // Anonymous user hitting a gated endpoint → block immediately. They
   // need to sign up to start using their free allowance.
   if (!userId) {
-    await logBlock(null, endpoint, tier, cfg.kind);
+    await logBlock(null, counterKey, tier, cfg.kind);
     throw structured429({
-      tier, endpoint,
+      tier, endpoint: counterKey,
       used: 0, limit: cfg.limit, limit_kind: cfg.kind,
       reset_at: periodResetAt(cfg.kind),
       upgrade_to: 'premium',
@@ -211,13 +220,13 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
 
   if (countOnly) {
     const { data } = await supabase.rpc('read_quota', {
-      p_user_id: userId, p_period: period, p_endpoint: endpoint,
+      p_user_id: userId, p_period: period, p_endpoint: counterKey,
     });
     const used = (typeof data === 'number' ? data : 0);
     if (used >= cfg.limit) {
-      await logBlock(userId, endpoint, tier, cfg.kind);
+      await logBlock(userId, counterKey, tier, cfg.kind);
       throw structured429({
-        tier, endpoint, used, limit: cfg.limit, limit_kind: cfg.kind,
+        tier, endpoint: counterKey, used, limit: cfg.limit, limit_kind: cfg.kind,
         reset_at: periodResetAt(cfg.kind),
         upgrade_to: tier === 'free' ? 'premium' : null,
       });
@@ -229,7 +238,7 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
   const { data, error: dbErr } = await supabase.rpc('increment_quota_if_allowed', {
     p_user_id:  userId,
     p_period:   period,
-    p_endpoint: endpoint,
+    p_endpoint: counterKey,
     p_limit:    cfg.limit,
   });
   if (dbErr) {
@@ -243,9 +252,9 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
   const new_count = (row?.new_count ?? 0) as number;
 
   if (!allowed) {
-    await logBlock(userId, endpoint, tier, cfg.kind);
+    await logBlock(userId, counterKey, tier, cfg.kind);
     throw structured429({
-      tier, endpoint,
+      tier, endpoint: counterKey,
       used:       new_count,
       limit:      cfg.limit,
       limit_kind: cfg.kind,
@@ -264,7 +273,7 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
 
 async function logBlock(
   userId:   string | null,
-  endpoint: Endpoint,
+  endpoint: string,
   tier:     Tier,
   kind:     LimitKind,
 ): Promise<void> {

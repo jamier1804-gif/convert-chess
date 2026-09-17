@@ -1,5 +1,5 @@
 {
-	"name": "chesscade",
+	"name": "convertchess",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
@@ -11,7 +11,7 @@
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"generate-endgame-rush-pool": "node scripts/generate-endgame-rush-pool.mjs",
-		"generate-pattern-hunter-pool": "node scripts/generate-pattern-hunter-pool.mjs",
+		"generate-safe-or-blunder-pool": "python3 scripts/generate_safe_or_blunder.py --csv lichess_db_puzzle.csv.zst",
 		"generate-hold-the-draw-pool": "node scripts/generate-hold-the-draw-pool.mjs --seed-grid",
 		"eval:chat": "npx tsx scripts/eval-chat.ts",
 		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose"

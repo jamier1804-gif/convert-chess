@@ -25,6 +25,25 @@ export function triggerWinConfetti() {
 }
 
 
+// --- NEW PERSONAL BEST: a full-screen celebration for beating your record. ---
+// Two big side cannons spanning the width, plus ~1.2s of firework bursts
+// scattered across the whole screen so it feels like the whole page erupts.
+export function celebratePersonalBest() {
+  const colors = ['#f5c542', '#ffd700', '#ffec99', '#44cc44', '#60a5fa', '#ffffff'];
+  const base = { colors, zIndex: 9999, disableForReducedMotion: true } as const;
+
+  // Instant twin cannons from the bottom corners, firing across the screen.
+  confetti({ ...base, particleCount: 90, angle: 60, spread: 85, startVelocity: 70, origin: { x: 0, y: 0.85 } });
+  confetti({ ...base, particleCount: 90, angle: 120, spread: 85, startVelocity: 70, origin: { x: 1, y: 0.85 } });
+
+  // Fireworks raining from random points across the full width for a moment.
+  const end = Date.now() + 1200;
+  (function frame() {
+    confetti({ ...base, particleCount: 8, startVelocity: 28, spread: 360, ticks: 70, scalar: 0.9, origin: { x: Math.random(), y: Math.random() * 0.6 } });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
 export function triggerMoveSparkle(
   boardElement?: HTMLElement | null, 
   dest?: string, 

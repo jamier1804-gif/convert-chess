@@ -1,33 +1,36 @@
-// Centralised XP sync + celebration detection.
+// Centralised achievement sync + celebration detection.
 //
-// XP/level used to be recomputed only when the profile page loaded, so a level-up
-// or a newly-earned achievement happened silently. This module lets ANY in-game
-// completion flow recompute XP and, by diffing against a per-session baseline,
-// surface "Level Up!" / "Objective Complete!" celebrations the moment they happen.
+// Achievement status used to be recomputed only when the profile page loaded,
+// so a newly-earned achievement happened silently. This module lets ANY
+// in-game completion flow recompute it and, by diffing against a per-session
+// baseline, surface "Objective Complete!" celebrations the moment they happen.
 //
 // Flow:
-//   • On app load (layout), call syncXpAndCelebrate({ silent: true }) once to set
-//     the baseline to the user's current level + earned achievements (so existing
-//     progress is NOT re-celebrated).
+//   • On app load (layout), call syncXpAndCelebrate({ silent: true }) once to
+//     set the baseline to the user's currently-earned achievements (so
+//     existing progress is NOT re-celebrated).
 //   • After a game activity (drill complete, puzzle solved, …) call
-//     syncXpAndCelebrate(). It POSTs the latest snapshot, diffs vs the baseline,
-//     enqueues any level-ups / new achievements, and updates the baseline.
+//     syncXpAndCelebrate(). It POSTs the latest snapshot, diffs vs the
+//     baseline, enqueues any newly-earned achievements, and updates the
+//     baseline.
 //   • <CelebrationOverlay> (mounted in the root layout) renders the queue.
 
 import { get, writable } from 'svelte/store';
-import { completedDrills, practiceCompletedDrills, loginDates } from '$lib/stores/progress';
+import { loginDates } from '$lib/stores/progress';
 import { pushProgress } from '$lib/stores/progressSync';
-import { courses } from '$lib/data/courses';
-import {
-  courseNonPracticeDrillIds,
-  coursePracticeLevel,
-  getCountdownBest,
-  getMixedCountdownBest,
-} from '$lib/utils/courseProgress';
+
+// Best Endgame Rush ("mixed" Countdown) score across the three time limits,
+// read straight from localStorage (keys: `countdown-best-mixed--<time>`).
+function getMixedCountdownBest(): number {
+  if (typeof localStorage === 'undefined') return 0;
+  return Math.max(0, ...[60, 90, 120].map(t => {
+    const v = localStorage.getItem(`countdown-best-mixed--${t}`);
+    return v ? parseInt(v) : 0;
+  }));
+}
 
 export type CelebrationEvent =
-  | { kind: 'levelup'; level: number }
-  | { kind: 'achievement'; id: string; name: string; description: string; xp: number };
+  { kind: 'achievement'; id: string; name: string; description: string; xp: number };
 
 // FIFO queue of pending celebrations. The overlay shows the head, then dismisses.
 export const celebrationQueue = writable<CelebrationEvent[]>([]);
@@ -37,7 +40,7 @@ export function dismissCelebration(): void {
 }
 
 const BASELINE_KEY = 'xp-celebrate-baseline';
-interface Baseline { level: number; earnedIds: string[] }
+interface Baseline { earnedIds: string[] }
 
 function readJson<T>(key: string): T | null {
   if (typeof localStorage === 'undefined') return null;
@@ -63,53 +66,25 @@ function computeLoginStreak(dates: string[]): number {
 }
 
 // Build the exact stat snapshot /api/xp expects — the single source of truth so
-// game pages don't each re-derive it. Reads the progress stores + the mode stats
-// cached in localStorage + the countdown bests. Client-only.
+// game pages don't each re-derive it. Reads the login-date store + the arcade
+// mode stats cached in localStorage + the Endgame Rush best. Client-only.
 function buildXpSnapshot() {
-  const drills = get(completedDrills);
-  const practice = get(practiceCompletedDrills);
   const sob = readJson<{ totalCorrect?: number; bestStreak?: number }>('sob-stats');
-  const td = readJson<{ totalCorrect?: number; bestStreak?: number }>('td-stats');
-  const pe = readJson<{ fullyCorrect?: number; bestStreak?: number }>('pe-stats');
-
-  const completedCourseIds = courses
-    .filter(c => {
-      const ids = courseNonPracticeDrillIds(c.id);
-      return ids.length > 0 && ids.every(id => drills.includes(id));
-    })
-    .map(c => c.id);
-
-  const perCourseBest = courses.reduce((sum, c) => {
-    const pl = coursePracticeLevel(c.id);
-    return sum + (pl ? (getCountdownBest(c.id, pl.id) ?? 0) : 0);
-  }, 0);
-  const mixedCountdownBest = getMixedCountdownBest() ?? 0;
-  const courseBests = courses.map(c => {
-    const pl = coursePracticeLevel(c.id);
-    return pl ? (getCountdownBest(c.id, pl.id) ?? 0) : 0;
-  });
+  const mixedCountdownBest = getMixedCountdownBest();
 
   return {
-    completedDrills:    drills.length,
-    practiceDrills:     practice.length,
-    sobCorrect:         sob?.totalCorrect ?? 0,
-    tdCorrect:          td?.totalCorrect ?? 0,
-    peFullyCorrect:     pe?.fullyCorrect ?? 0,
-    sobBestStreak:      sob?.bestStreak ?? 0,
-    tdBestStreak:       td?.bestStreak ?? 0,
-    peBestStreak:       pe?.bestStreak ?? 0,
-    countdownBestTotal: mixedCountdownBest + perCourseBest,
-    countdownBestMax:   Math.max(0, mixedCountdownBest, ...courseBests),
+    sobCorrect:        sob?.totalCorrect ?? 0,
+    sobBestStreak:     sob?.bestStreak ?? 0,
+    countdownBestMax:  mixedCountdownBest,
     mixedCountdownBest,
-    loginStreak:        computeLoginStreak(get(loginDates)),
-    completedCourseIds,
+    loginStreak:       computeLoginStreak(get(loginDates)),
   };
 }
 
 /**
- * Recompute XP server-side and celebrate any level-up / new achievement.
- * Returns the raw XP payload (for callers that also want to display it), or null
- * on failure / when unauthenticated.
+ * Recompute achievement status server-side and celebrate any newly-earned
+ * achievement. Returns the raw payload (for callers that also want to
+ * display it), or null on failure / when unauthenticated.
  *
  * @param opts.silent  Set/refresh the baseline WITHOUT celebrating — used on app
  *                     load so pre-existing progress isn't re-celebrated.
@@ -135,19 +110,17 @@ export async function syncXpAndCelebrate(opts: { silent?: boolean } = {}): Promi
   // localStorage right before syncing — mirror that to the cross-device store too.
   pushProgress();
 
-  const level: number = xpData?.progress?.level ?? 1;
   const earned = (xpData?.achievements ?? []).filter((a: any) => a?.earned);
   const earnedIds: string[] = earned.map((a: any) => a.id);
   const baseline = readJson<Baseline>(BASELINE_KEY);
 
   // No baseline yet, or an explicit silent sync → just record where we are.
   if (!baseline || opts.silent) {
-    writeBaseline({ level, earnedIds });
+    writeBaseline({ earnedIds });
     return xpData;
   }
 
   const events: CelebrationEvent[] = [];
-  if (level > baseline.level) events.push({ kind: 'levelup', level });
   const prev = new Set(baseline.earnedIds);
   for (const a of earned) {
     if (!prev.has(a.id)) {
@@ -155,7 +128,7 @@ export async function syncXpAndCelebrate(opts: { silent?: boolean } = {}): Promi
     }
   }
   if (events.length) celebrationQueue.update(q => [...q, ...events]);
-  writeBaseline({ level, earnedIds });
+  writeBaseline({ earnedIds });
   return xpData;
 }
 

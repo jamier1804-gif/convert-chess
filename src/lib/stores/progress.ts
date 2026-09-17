@@ -18,10 +18,7 @@ export const lastVisited = writable<string | null>(null);
 export const userId = writable<string>('');
 
 // 1. Define Stores
-export const completedDrills = writable<string[]>([]);
-export const practiceCompletedDrills = writable<string[]>([]);
 export const playerRating = writable<number>(800);
-export const drillFailCounts = writable<Record<string, number>>({});
 
 export const loginStreak = writable<number>(0);
 export const loginDates = writable<string[]>([]);
@@ -30,36 +27,10 @@ export const memberSince = writable<string | null>(null);
 
 // 2. Browser Logic (Load/Save)
 if (browser) {
-  // --- LOAD LEARN DATA ---
-  const storedLearn = localStorage.getItem('completedDrills');
-  let initialCompletedCount = 0;
-  if (storedLearn) {
-    try {
-      const arr = JSON.parse(storedLearn);
-      completedDrills.set(arr);
-      initialCompletedCount = arr.length;
-    } catch (e) { console.error(e); }
-  }
-
   // --- PLAYER RATING ---
-  // v2: recalculate for all users to fix old inflated migration formula
-  const RATING_VERSION = '2';
   const storedRatingStr = localStorage.getItem('playerRating');
-  const storedRatingVersion = localStorage.getItem('ratingVersion');
-  if (storedRatingStr && storedRatingVersion === RATING_VERSION) {
+  if (storedRatingStr) {
     playerRating.set(parseInt(storedRatingStr));
-  } else {
-    // Reset to fair baseline: 2 pts per completed drill, capped at 1000
-    const recalculated = Math.min(1000, 800 + initialCompletedCount * 2);
-    playerRating.set(recalculated);
-    localStorage.setItem('playerRating', String(recalculated));
-    localStorage.setItem('ratingVersion', RATING_VERSION);
-  }
-
-  const storedPractice = localStorage.getItem('practiceCompletedDrills');
-  if (storedPractice) {
-    try { practiceCompletedDrills.set(JSON.parse(storedPractice)); }
-    catch (e) { console.error(e); }
   }
 
   // --- PUZZLE STREAK ---
@@ -126,16 +97,7 @@ if (browser) {
   const storedLastVisited = localStorage.getItem('lastVisited');
   if (storedLastVisited) lastVisited.set(storedLastVisited);
 
-  // --- DRILL FAIL COUNTS ---
-  const storedFailCounts = localStorage.getItem('drillFailCounts');
-  if (storedFailCounts) {
-    try { drillFailCounts.set(JSON.parse(storedFailCounts)); } catch (e) { /* noop */ }
-  }
-
   // --- SAVE SUBSCRIPTIONS ---
-  completedDrills.subscribe((val) => localStorage.setItem('completedDrills', JSON.stringify(val)));
-  practiceCompletedDrills.subscribe((val) => localStorage.setItem('practiceCompletedDrills', JSON.stringify(val)));
-  drillFailCounts.subscribe((val) => localStorage.setItem('drillFailCounts', JSON.stringify(val)));
   lastVisited.subscribe((val) => { if (val) localStorage.setItem('lastVisited', val); });
   playerRating.subscribe((val) => localStorage.setItem('playerRating', String(val)));
 
@@ -183,9 +145,6 @@ export function initProfile(uid: string): void {
     // Cross-device progress: push to the server whenever a synced store changes.
     // (No-op until pullProgress has merged the server state in — see progressSync.)
     import('./progressSync').then(({ pushProgress }) => {
-      completedDrills.subscribe(() => pushProgress());
-      practiceCompletedDrills.subscribe(() => pushProgress());
-      drillFailCounts.subscribe(() => pushProgress());
       loginDates.subscribe(() => pushProgress());
     });
   }
@@ -212,29 +171,8 @@ export function initProfile(uid: string): void {
 }
 
 // 3. Helper Functions
-export function markDrillComplete(id: string) {
-  completedDrills.update(list => {
-    if (!list.includes(id)) return [...list, id];
-    return list;
-  });
-}
-
-export function markPracticeDrillComplete(id: string) {
-  practiceCompletedDrills.update(list => {
-    if (!list.includes(id)) return [...list, id];
-    return list;
-  });
-}
-
 export function setLastVisited(path: string) {
   lastVisited.set(path);
-}
-
-export function recordDrillFail(drillId: string) {
-  drillFailCounts.update(counts => ({
-    ...counts,
-    [drillId]: (counts[drillId] ?? 0) + 1,
-  }));
 }
 
 // Awards a rating gain (or loss if negative) and returns the new total. Safe to call server-side (no-ops).

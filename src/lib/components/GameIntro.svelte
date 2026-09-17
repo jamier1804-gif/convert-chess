@@ -1,0 +1,129 @@
+<script lang="ts">
+  // Reusable start screen shown before a mode begins: icon, name, objective,
+  // how-to-play rules and the player's personal best. Dispatches `start` when
+  // the play button is pressed. Rendered as a full-page overlay so it drops
+  // into any game with no layout changes.
+  import { createEventDispatcher } from 'svelte';
+  import type { GameDef } from '$lib/data/skills';
+
+  export let game: GameDef;
+  export let rules: string[] = [];
+  export let bestLabel: string | null = null;
+  export let bestSubLabel = 'Best score';
+  export let playLabel = 'Play';
+  export let disabled = false;
+  export let note: string | null = null;
+  /** Where the back link goes, and what it says. */
+  export let backHref = '/';
+  export let backLabel = 'Back to training area';
+
+
+  const dispatch = createEventDispatcher();
+</script>
+
+<div class="intro" style="--accent: {game.accent}">
+  <div class="intro-card">
+    <div class="intro-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {@html game.icon}
+      </svg>
+    </div>
+    <h1 class="intro-name">{game.name}</h1>
+    <p class="intro-obj">{game.objective}</p>
+
+
+    {#if rules.length}
+      <div class="intro-rules">
+        <span class="intro-rules-title">How to play</span>
+        <ul>
+          {#each rules as r}
+            <li><span class="bullet" aria-hidden="true"></span>{r}</li>
+          {/each}
+        </ul>
+      </div>
+    {/if}
+
+    {#if bestLabel}
+      <div class="intro-best">
+        <span class="intro-best-val">{bestLabel}</span>
+        <span class="intro-best-lbl">{bestSubLabel}</span>
+      </div>
+    {/if}
+
+    {#if $$slots.default}
+      <div class="intro-controls"><slot /></div>
+    {/if}
+
+    <button class="intro-play" {disabled} on:click={() => dispatch('start')}>{playLabel} →</button>
+    {#if note}<p class="intro-note">{note}</p>{/if}
+    <a class="intro-back" href={backHref}>{backLabel}</a>
+  </div>
+</div>
+
+<style>
+  .intro {
+    position: fixed; inset: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #0a0a09), #0a0a09 60%);
+    font-family: 'Inter', sans-serif;
+  }
+  .intro-card {
+    width: 100%; max-width: 460px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: linear-gradient(145deg, #17160f, #121110);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, #232220);
+    border-radius: 22px; padding: 34px 30px 26px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  }
+  .intro-icon {
+    width: 74px; height: 74px; border-radius: 19px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .intro-icon svg { width: 38px; height: 38px; }
+  .intro-name { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -0.6px; margin: 0 0 6px; }
+  .intro-obj { font-size: 0.98rem; color: #b4b4bd; margin: 0 0 22px; line-height: 1.5; max-width: 380px; }
+
+
+  .intro-rules { width: 100%; text-align: left; margin-bottom: 20px; }
+  .intro-rules-title {
+    display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px;
+  }
+  .intro-rules ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+  .intro-rules li { display: flex; gap: 10px; font-size: 0.9rem; color: #cfcfcf; line-height: 1.45; }
+  .bullet {
+    flex-shrink: 0; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  .intro-best {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 22px;
+    padding: 12px 26px; border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+  .intro-best-val { font-size: 1.8rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .intro-best-lbl { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #888; }
+
+  .intro-controls { width: 100%; margin-bottom: 20px; }
+
+  .intro-play {
+    width: 100%; padding: 16px; border: none; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: #0a0a09; font-size: 1.1rem; font-weight: 900; letter-spacing: -0.2px;
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: filter 0.15s, transform 0.15s;
+  }
+  .intro-play:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+  .intro-play:disabled { opacity: 0.5; cursor: default; }
+  .intro-note { margin: 12px 0 0; font-size: 0.78rem; color: #9a9a9a; line-height: 1.4; }
+  .intro-back { margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
+  .intro-back:hover { color: #ccc; }
+
+  @media (max-width: 480px) {
+    .intro-card { padding: 26px 20px 22px; }
+    .intro-name { font-size: 1.7rem; }
+  }
+</style>

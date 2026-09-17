@@ -11,11 +11,13 @@ USAGE:
         [--out-sql  scripts/outputs/safe_or_blunder_drills.sql] \\
         [--out-preview scripts/outputs/drills_preview.txt]
 
-    Set ANTHROPIC_API_KEY in your environment before running.
+    Explanations are built as deterministic, mechanically-verified sentences
+    (python-chess computes the actual capture ledger / fork / pin geometry).
+    No LLM is involved at any point in this pipeline.
     Stockfish must be installed: brew install stockfish
 
 SETUP:
-    pip install python-chess requests anthropic zstandard
+    pip install python-chess requests zstandard
 """
 
 # ── PLAN ──────────────────────────────────────────────────────────────────────
@@ -35,23 +37,29 @@ SETUP:
 # STEP 1  Stream the CSV (handles both .csv and .csv.zst, downloads if missing).
 #         Collect up to 3× the blunder target, stopping early once we have enough.
 #         Light filter (no python-chess):
-#           • Rating 600–1600
+#           • Rating MIN_RATING–MAX_RATING (default 1200–2200; override via flags)
 #           • RatingDeviation < 100
 #           • At least one tactical theme (hangingPiece, pin, fork, skewer,
 #             discoveredAttack, trappedPiece)
+#           • ENDGAME GATE (default on): a material-specific endgame theme
+#             (rookEndgame, pawnEndgame, …) and NOT a mateIn1/mateIn2 shot.
+#             Disable with --no-endgame.
 #           • moves[0] and moves[1] present and neither is a promotion (len == 4)
 #
-# STEP 2  Build BLUNDER drills.
+# STEP 2  Build candidate BLUNDER drills.
 #         Heavy filter (python-chess):
-#           • >= 8 pieces on the board
+#           • piece count in [4, 10] with the endgame gate on, else >= 8
 #           • moves[0] is a legal move in the FEN position
 #         Then construct:
 #           • proposed_move_san  = SAN of moves[0] played on FEN board
 #           • refutation_san     = SAN of moves[1] played on the post-blunder board
 #           • pattern_tag        = first matching tactical theme in Themes
+#         These are candidates only — Step 3 discards any that turn out to
+#         have no genuine safe alternative.
 #
-# STEP 3  Build SAFE drills via Stockfish.
-#         For each blunder drill (until the safe target is met):
+# STEP 3  Verify each candidate blunder has a genuine safe alternative, and
+#         build paired SAFE drills, via Stockfish.
+#         For each candidate blunder drill (until the blunder target is met):
 #           a. Evaluate the FEN position at depth STOCKFISH_DEPTH from the
 #              mover's perspective  →  before_cp
 #           b. Collect all legal moves except the blunder and promotions.
@@ -62,12 +70,18 @@ SETUP:
 #           e. Rank safe candidates by eval delta + naturalness heuristic:
 #              piece moves score +20 pts, closer-to-centre destination scores
 #              higher.  Pick the top-ranked candidate.
+#           f. If NO candidate is safe (including if the position was already
+#              forced mate before the blunder — e.g. the blunderer was in
+#              check with every legal reply losing anyway), the position has
+#              no legitimate "safe or blunder" choice to teach. DROP the
+#              blunder drill entirely, not just its safe pairing.
 #
-# STEP 4  Generate one-sentence explanations via Claude API.
-#         • Blunder prompt: explains what concrete piece/threat is missed.
-#         • Safe prompt: explains why the move is safe despite looking risky.
-#         • Retry once on failure; fall back to a placeholder on second failure.
-#         • Light rate-limit (100 ms between calls).
+# STEP 4  Build one-sentence explanations.
+#         • A deterministic template sentence, purely from facts computed
+#           with python-chess (full capture ledger across the forced
+#           sequence, net material swing, and — for fork/pin puzzles — the
+#           concrete forked/pinned pieces found via board geometry, plus a
+#           canned per-pattern-tag phrase for the rest). No LLM involved.
 #
 # STEP 5  Write outputs.
 #         • safe_or_blunder_drills.sql   CREATE TABLE + INSERT statements
@@ -77,10 +91,10 @@ SETUP:
 #
 # ERROR HANDLING:
 #   • CSV rows that fail any filter are counted by reason and reported at end.
-#   • Stockfish errors on a position → skip that safe-drill attempt.
-#   • Claude API failure → retry once, then use placeholder explanation.
-#   • Positions with forced mates already in them → skipped for safe drills
-#     (these are not "quiet" positions to judge safety from).
+#   • Stockfish errors on a position → drop that blunder candidate.
+#   • Positions with forced mates already in them (no legal reply saves the
+#     blunderer) → the blunder drill is dropped entirely, not just its safe
+#     pairing — there is no legitimate "safe" choice to teach there.
 #
 # ──────────────────────────────────────────────────────────────────────────────
 
@@ -91,7 +105,6 @@ import json
 import logging
 import os
 import sys
-import time
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
@@ -100,13 +113,14 @@ from typing import Optional
 import chess
 import chess.engine
 import requests
-import anthropic
 
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-MIN_RATING          = 600
-MAX_RATING          = 1600
+# Wide band so the in-run difficulty ramp spans easy→hard. Overridable with
+# --min-rating / --max-rating. Lichess source ratings go to ~3000.
+MIN_RATING          = 1200
+MAX_RATING          = 2200
 MAX_RATING_DEV      = 100
 MIN_PIECES          = 8
 STOCKFISH_DEPTH     = 15
@@ -118,9 +132,58 @@ TACTICAL_THEMES = frozenset({
     "intermezzo", "overloading", "removeTheDefender",
 })
 
+# ── Endgame gate (ConvertChess) ──────────────────────────────────────────────
+# When ENDGAME_ONLY is set (the default — see --no-endgame to disable), a
+# candidate must also carry a MATERIAL-SPECIFIC Lichess endgame tag and sit
+# under a piece-count ceiling. The bare `endgame` tag is intentionally absent:
+# on Lichess it only means "few pieces" and lets middlegame shots through.
+ENDGAME_THEMES = frozenset({
+    "pawnEndgame", "rookEndgame", "bishopEndgame",
+    "knightEndgame", "queenEndgame", "queenRookEndgame",
+})
+# Short mating-net shots — dropped even in endgame mode (Mate Rush covers mates,
+# and "mate in 1/2" is a calculation shot, not a safe-or-blunder judgement call).
+EXCLUDE_THEMES = frozenset({"mateIn1", "mateIn2", "oneMove"})
+MAX_PIECES_ENDGAME = 10   # both kings included
+MIN_PIECES_ENDGAME = 4    # 2 kings + 2 units — pawn endings can be this sparse
+ENDGAME_ONLY = True       # overridden in main() from --endgame / --no-endgame
+
 PUZZLE_CSV_URL = "https://database.lichess.org/lichess_db_puzzle.csv.zst"
-CLAUDE_MODEL   = "claude-sonnet-4-20250514"
-CLAUDE_TOKENS  = 150
+
+# ── Endgame category ────────────────────────────────────────────────────────
+# Mirror of src/lib/endgame/categories.ts — five coarse buckets, tag-first with
+# a piece-composition fallback. Priority queen > rook > minor > pawn matches how
+# Lichess assigns the mutually-exclusive *Endgame tags.
+def _category_from_themes(themes) -> Optional[str]:
+    t = set(themes)
+    if "queenEndgame" in t or "queenRookEndgame" in t:
+        return "queen"
+    if "rookEndgame" in t:
+        return "rook"
+    if "bishopEndgame" in t or "knightEndgame" in t:
+        return "minor"
+    if "pawnEndgame" in t:
+        return "pawn"
+    return None
+
+def _category_from_fen(fen: str) -> str:
+    board = fen.split(" ", 1)[0]
+    has_q = any(c in board for c in "Qq")
+    has_r = any(c in board for c in "Rr")
+    has_minor = any(c in board for c in "BbNn")
+    has_pawn = any(c in board for c in "Pp")
+    if has_q:
+        return "queen"
+    if has_r:
+        return "rook"
+    if has_minor:
+        return "minor"
+    if has_pawn:
+        return "pawn"
+    return "other"
+
+def classify_endgame(fen: str, themes) -> str:
+    return _category_from_themes(themes) or _category_from_fen(fen)
 
 # ── Data model ────────────────────────────────────────────────────────────────
 
@@ -136,6 +199,7 @@ class Drill:
     pattern_tag:          str
     explanation:          str
     difficulty:           int       # Lichess puzzle rating
+    endgame_category:     str = "other"   # pawn|rook|minor|queen|other
     eval_delta:           Optional[int] = None   # cp change for safe moves (mover's POV)
     continuation_moves:   list = None            # SAN moves[1..] — full punishing line
     continuation_uci:     list = None            # UCI moves[1..] — persisted to DB for animation
@@ -219,6 +283,11 @@ def _light_filter(cols: list[str]) -> bool:
     themes = set(cols[7].strip().split())
     if not (themes & TACTICAL_THEMES):
         return False
+    if ENDGAME_ONLY:
+        if not (themes & ENDGAME_THEMES):
+            return False
+        if themes & EXCLUDE_THEMES:
+            return False
 
     moves = cols[2].strip().split()
     if len(moves) < 2:
@@ -242,8 +311,13 @@ def _board_filter(fen: str, proposed_uci: str, skip_reasons: Counter) -> bool:
         skip_reasons["invalid_fen"] += 1
         return False
 
-    if len(board.piece_map()) < MIN_PIECES:
+    n_pieces = len(board.piece_map())
+    min_pieces = MIN_PIECES_ENDGAME if ENDGAME_ONLY else MIN_PIECES
+    if n_pieces < min_pieces:
         skip_reasons["too_few_pieces"] += 1
+        return False
+    if ENDGAME_ONLY and n_pieces > MAX_PIECES_ENDGAME:
+        skip_reasons["too_many_pieces_for_endgame"] += 1
         return False
 
     try:
@@ -316,6 +390,7 @@ def build_blunder(cols: list[str]) -> Optional[Drill]:
         pattern_tag         = pattern_tag,
         explanation         = "",
         difficulty          = rating,
+        endgame_category    = classify_endgame(fen, themes),
         continuation_moves  = continuation_sans,
         continuation_uci    = continuation_ucis,
     )
@@ -395,7 +470,18 @@ def find_safe_move(
         skip_reasons["stockfish_error"] += 1
         return None
 
-    before_cp = base_info["score"].pov(mover).score(mate_score=10_000)
+    base_pov = base_info["score"].pov(mover)
+
+    # Absolute check: is the mover already facing forced mate no matter what
+    # they play? A relative eval-delta comparison alone can't catch this —
+    # if every legal reply is losing, the "least bad" one still has a delta
+    # near zero relative to the (already catastrophic) baseline and would
+    # slip through the safe-candidate ranking below.
+    if base_pov.is_mate() and base_pov.mate() < 0:
+        skip_reasons["forced_mate_before"] += 1
+        return None
+
+    before_cp = base_pov.score(mate_score=10_000)
     if before_cp is None:
         # Position already has a forced mate — not a suitable "quiet" position
         skip_reasons["forced_mate_before"] += 1
@@ -467,32 +553,6 @@ _PIECE_VALUE = {
     chess.KNIGHT: 3, chess.PAWN: 1, chess.KING: 0,
 }
 
-def _opponent_top3_san(fen: str, safe_uci: str) -> list[str]:
-    """
-    Return the 3 most threatening opponent responses after the safe move, as SAN.
-    Ordered by: captures (highest-value first) → checks → quiet (centralised first).
-    Uses only python-chess — no engine call needed.
-    """
-    try:
-        board = chess.Board(fen)
-        board.push(chess.Move.from_uci(safe_uci))
-
-        def priority(m: chess.Move):
-            captured = board.piece_at(m.to_square)
-            if captured:
-                return (0, -_PIECE_VALUE.get(captured.piece_type, 0))
-            if board.gives_check(m):
-                return (1, 0)
-            f = chess.square_file(m.to_square)
-            r = chess.square_rank(m.to_square)
-            dist = abs(3.5 - f) + abs(3.5 - r)
-            return (2, dist)
-
-        top = sorted(board.legal_moves, key=priority)[:3]
-        return [board.san(m) for m in top]
-    except Exception:
-        return []
-
 
 # ── Fact extraction for prompts ───────────────────────────────────────────────
 
@@ -502,61 +562,127 @@ _PIECE_NAME = {
 }
 
 
-def _extract_blunder_facts(fen: str, proposed_uci: str, continuation_sans: list[str]) -> dict:
+def _build_ledger(fen: str, proposed_uci: str, continuation_uci: list[str]) -> list[dict]:
     """
-    Extract plain-English facts about a blunder using python-chess.
-    These facts are 100% accurate — Claude never needs to read the FEN.
+    Replay the blunder plus the full forced continuation move-by-move and
+    record exactly what each move does (piece, destination, capture, check,
+    mate). This ledger is the single source of truth for the blunder
+    explanation — nothing downstream is allowed to infer "what happened"
+    from a bare SAN string.
+
+    ledger[0] is always the blunder itself (by_blunderer=True). From
+    ledger[1] on, sides strictly alternate starting with the opponent's
+    refutation (by_blunderer=False).
     """
+    board = chess.Board(fen)
+    ledger: list[dict] = []
+
+    def _record(move: chess.Move, by_blunderer: bool) -> bool:
+        if move not in board.legal_moves:
+            return False
+        piece_obj = board.piece_at(move.from_square)
+        piece = _PIECE_NAME.get(piece_obj.piece_type, "piece") if piece_obj else "piece"
+        captured_obj = board.piece_at(move.to_square)
+        captured = _PIECE_NAME.get(captured_obj.piece_type) if captured_obj else None
+        captured_value = _PIECE_VALUE.get(captured_obj.piece_type, 0) if captured_obj else 0
+        san = board.san(move)
+        is_check = board.gives_check(move)
+        board.push(move)
+        ledger.append({
+            "san": san, "piece": piece, "to": chess.square_name(move.to_square),
+            "captured": captured, "captured_value": captured_value,
+            "is_check": is_check, "is_mate": board.is_checkmate(),
+            "by_blunderer": by_blunderer,
+        })
+        return True
+
+    try:
+        if not _record(chess.Move.from_uci(proposed_uci), by_blunderer=True):
+            return ledger
+        for i, uci in enumerate(continuation_uci):
+            if not _record(chess.Move.from_uci(uci), by_blunderer=(i % 2 == 1)):
+                break
+    except Exception:
+        pass
+    return ledger
+
+
+def _material_swing(ledger: list[dict]) -> int:
+    """Net material (in points) the blunderer loses across the ledger; >0 = bad for them."""
+    lost = sum(e["captured_value"] for e in ledger if not e["by_blunderer"] and e["captured"])
+    won = sum(e["captured_value"] for e in ledger if e["by_blunderer"] and e["captured"])
+    return lost - won
+
+
+def _headline_loss(ledger: list[dict]) -> Optional[dict]:
+    """The single most valuable piece the blunderer loses across the whole sequence, if any."""
+    losses = [e for e in ledger if not e["by_blunderer"] and e["captured"]]
+    return max(losses, key=lambda e: e["captured_value"]) if losses else None
+
+
+def _find_fork_targets(fen: str, proposed_uci: str, continuation_uci: list[str]):
+    """
+    After the refutation move, does the piece that just moved attack 2+ of
+    the blunderer's non-pawn pieces at once? Returns the two highest-value
+    targets as (piece_type, square), or None if this isn't a real fork.
+    """
+    if not continuation_uci:
+        return None
     try:
         board = chess.Board(fen)
-        prop_move = chess.Move.from_uci(proposed_uci)
-
-        mover_piece_obj = board.piece_at(prop_move.from_square)
-        mover_piece = _PIECE_NAME.get(mover_piece_obj.piece_type, "piece") if mover_piece_obj else "piece"
-        moved_to = chess.square_name(prop_move.to_square)
-
-        # Did the player's move itself capture something?
-        captured_on_move_obj = board.piece_at(prop_move.to_square)
-        player_captured = _PIECE_NAME.get(captured_on_move_obj.piece_type, "piece") if captured_on_move_obj else None
-
-        board.push(prop_move)
-
-        # Parse the refutation move to describe what it does concretely
-        refutation_action = continuation_sans[0] if continuation_sans else "?"
-        if continuation_sans:
-            ref_san = continuation_sans[0]
-            try:
-                ref_move = board.parse_san(ref_san)
-                ref_piece_obj = board.piece_at(ref_move.from_square)
-                ref_piece = _PIECE_NAME.get(ref_piece_obj.piece_type, "piece") if ref_piece_obj else "piece"
-                ref_to = chess.square_name(ref_move.to_square)
-                target_obj = board.piece_at(ref_move.to_square)
-                if target_obj:
-                    taken = _PIECE_NAME.get(target_obj.piece_type, "piece")
-                    refutation_action = f"{ref_san} (the {ref_piece} captures your {taken} on {ref_to})"
-                else:
-                    refutation_action = f"{ref_san} (the {ref_piece} moves to {ref_to})"
-            except Exception:
-                pass
-
-        return {
-            "mover_piece": mover_piece,
-            "moved_to": moved_to,
-            "player_captured": player_captured,
-            "refutation_action": refutation_action,
-        }
+        board.push(chess.Move.from_uci(proposed_uci))
+        blunderer_color = not board.turn
+        ref_move = chess.Move.from_uci(continuation_uci[0])
+        if ref_move not in board.legal_moves:
+            return None
+        board.push(ref_move)
+        targets = [
+            (p.piece_type, sq)
+            for sq in board.attacks(ref_move.to_square)
+            if (p := board.piece_at(sq)) and p.color == blunderer_color and p.piece_type != chess.PAWN
+        ]
+        if len(targets) < 2:
+            return None
+        targets.sort(key=lambda t: -_PIECE_VALUE.get(t[0], 0))
+        return targets[:2]
     except Exception:
-        return {
-            "mover_piece": "piece",
-            "moved_to": "?",
-            "player_captured": None,
-            "refutation_action": continuation_sans[0] if continuation_sans else "?",
-        }
+        return None
 
 
-def _extract_safe_facts(fen: str, proposed_uci: str, proposed_san: str, eval_delta: int) -> dict:
+def _find_pin(fen: str, proposed_uci: str, continuation_uci: list[str]):
+    """
+    After the refutation move, is one of the blunderer's own pieces absolutely
+    pinned to their king? Returns (pinned_piece_type, pinned_square) or None.
+    """
+    if not continuation_uci:
+        return None
+    try:
+        board = chess.Board(fen)
+        board.push(chess.Move.from_uci(proposed_uci))
+        blunderer_color = not board.turn
+        ref_move = chess.Move.from_uci(continuation_uci[0])
+        if ref_move not in board.legal_moves:
+            return None
+        board.push(ref_move)
+        for sq, piece in board.piece_map().items():
+            if piece.color == blunderer_color and piece.piece_type != chess.KING and board.is_pinned(blunderer_color, sq):
+                return (piece.piece_type, sq)
+        return None
+    except Exception:
+        return None
+
+
+def _extract_safe_facts(fen: str, proposed_uci: str) -> dict:
     """
     Extract plain-English facts about a safe move using python-chess.
+
+    Deliberately does NOT count attackers/defenders of the landing square:
+    chess.Board.attackers() is pure geometry — it includes a king "attacking"
+    a square it could never legally capture on (e.g. because recapturing
+    would walk into check), which previously produced false "any trade
+    favors you" claims. Safety here is already Stockfish-verified at
+    generation time (see find_safe_move); the explanation just states the
+    verdict, not an unverifiable mechanism.
     """
     try:
         board = chess.Board(fen)
@@ -571,19 +697,11 @@ def _extract_safe_facts(fen: str, proposed_uci: str, proposed_san: str, eval_del
 
         gives_check = board.gives_check(move)
 
-        board.push(move)
-        # Count attackers and defenders of the landing square to describe safety
-        attackers = len(board.attackers(board.turn, move.to_square))
-        defenders = len(board.attackers(not board.turn, move.to_square))
-
         return {
             "mover_piece": mover_piece,
             "dest_sq": dest_sq,
             "captures_desc": captures_desc,
             "gives_check": gives_check,
-            "attackers": attackers,
-            "defenders": defenders,
-            "eval_delta": eval_delta,
         }
     except Exception:
         return {
@@ -591,94 +709,99 @@ def _extract_safe_facts(fen: str, proposed_uci: str, proposed_san: str, eval_del
             "dest_sq": "?",
             "captures_desc": None,
             "gives_check": False,
-            "attackers": 0,
-            "defenders": 0,
-            "eval_delta": eval_delta,
         }
 
 
-# ── Claude explanations ───────────────────────────────────────────────────────
+# ── Explanations: pure deterministic templates, no LLM ─────────────────────
+#
+# Every explanation is built entirely from python-chess facts (capture
+# ledger, fork/pin geometry) — no LLM is ever involved, so there's nothing to
+# hallucinate or need to fact-check. Canned per-pattern phrasing mirrors the
+# wording already shown in the app's result card (src/routes/safe-or-blunder/
+# +page.svelte's patternMessage map) for consistency.
 
-_BLUNDER_PROMPT = """\
-You are a chess coach explaining a mistake to a player rated around 1000 ELO.
-
-These are VERIFIED FACTS about the position (do not add any analysis of your own):
-- The player moved their {mover_piece} to {moved_to}{player_capture_note}
-- The opponent's best response: {refutation_action}
-- Full punishing sequence: {full_continuation_san}
-- Tactical theme: {pattern_tag}
-
-Write exactly one sentence (max 25 words) explaining WHY the player's move was a blunder.
-Use ONLY the facts listed above. Do NOT invent piece locations, squares, or captures not listed here.
-Do not start with "This move" or "The move". Write directly to the player.
-"""
-
-_SAFE_PROMPT = """\
-You are a chess coach explaining a move to a player rated around 1000 ELO.
-
-These are VERIFIED FACTS about the position (do not add any analysis of your own):
-- The player moved their {mover_piece} to {dest_sq}{capture_note}{check_note}
-- Stockfish confirms the position only changes by {eval_delta} centipawns — essentially equal
-- The {mover_piece} on {dest_sq} is attacked by {attackers} opponent piece(s) and defended by {defenders} of your piece(s)
-- The opponent's most threatening responses: {opponent_top3}
-
-Write exactly one sentence (max 25 words) explaining WHY the move is safe.
-Use ONLY the facts listed above. Do NOT invent piece locations or squares not listed here.
-Do NOT describe king escape squares or specific defensive moves. Do not start with "This move" or "The move".
-"""
-
-_PLACEHOLDER = "Check if your piece is safe before moving."
+_PATTERN_PHRASE = {
+    "fork": "You missed a fork.",
+    "hangingPiece": "That piece was hanging.",
+    "pin": "You missed a pin.",
+    "skewer": "You missed a skewer.",
+    "discoveredAttack": "You missed a discovered attack.",
+    "trappedPiece": "That piece was trapped.",
+    "deflection": "You missed a deflection.",
+    "attraction": "You missed an attraction sacrifice.",
+    "sacrifice": "You missed a winning sacrifice.",
+    "intermezzo": "You missed an in-between move.",
+    "overloading": "The defender was overloaded.",
+    "removeTheDefender": "You missed removing the defender.",
+    "defensiveMove": "There was a defensive resource.",
+    "quietMove": "You missed a quiet move.",
+}
 
 
-def generate_explanation(client: anthropic.Anthropic, drill: Drill) -> str:
-    """
-    Call the Claude API for a one-sentence drill explanation.
-    Facts are pre-extracted with python-chess so Claude never needs to parse the FEN.
-    Retries once on failure; returns a placeholder on second failure.
-    """
-    if drill.is_safe:
-        top3 = _opponent_top3_san(drill.fen, drill.proposed_move_uci)
-        facts = _extract_safe_facts(drill.fen, drill.proposed_move_uci, drill.proposed_move_san, drill.eval_delta or 0)
-        capture_note = f", capturing the {facts['captures_desc']}" if facts["captures_desc"] else ""
-        check_note = ", giving check" if facts["gives_check"] else ""
-        prompt = _SAFE_PROMPT.format(
-            mover_piece   = facts["mover_piece"],
-            dest_sq       = facts["dest_sq"],
-            capture_note  = capture_note,
-            check_note    = check_note,
-            eval_delta    = facts["eval_delta"],
-            attackers     = facts["attackers"],
-            defenders     = facts["defenders"],
-            opponent_top3 = ", ".join(top3) if top3 else "no notable threats",
-        )
-    else:
-        continuation = drill.continuation_moves or []
-        full_continuation_san = ", ".join(continuation) if continuation else (drill.refutation_san or "?")
-        facts = _extract_blunder_facts(drill.fen, drill.proposed_move_uci, continuation)
-        player_capture_note = f", capturing a {facts['player_captured']}" if facts["player_captured"] else ""
-        prompt = _BLUNDER_PROMPT.format(
-            mover_piece          = facts["mover_piece"],
-            moved_to             = facts["moved_to"],
-            player_capture_note  = player_capture_note,
-            refutation_action    = facts["refutation_action"],
-            full_continuation_san = full_continuation_san,
-            pattern_tag          = drill.pattern_tag,
-        )
+def _build_blunder_template(drill: "Drill", ledger: list[dict]) -> str:
+    """Deterministic, mechanically-verified one-sentence blunder explanation."""
+    if len(ledger) < 2:
+        return "That move loses material — check the board before committing to it."
 
-    for attempt in range(2):
-        try:
-            resp = client.messages.create(
-                model    = CLAUDE_MODEL,
-                max_tokens = CLAUDE_TOKENS,
-                messages = [{"role": "user", "content": prompt}],
+    ref = ledger[1]
+    ref_desc = ref["san"]
+    phrase = _PATTERN_PHRASE.get(drill.pattern_tag, "That move was a blunder.")
+
+    # Checkmate takes priority over every other framing — if the refutation
+    # (or the end of the forced sequence) is mate, that's the headline fact,
+    # not "you lose N points of material" or "you can only save one".
+    if ledger[-1]["is_mate"]:
+        if len(ledger) == 2:
+            return f"{phrase} {ref_desc} is checkmate."
+        return f"{phrase} After {ref_desc}, there's no way to stop forced mate."
+
+    headline = _headline_loss(ledger)
+
+    if drill.pattern_tag == "fork":
+        targets = _find_fork_targets(drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
+        if targets:
+            (t1, sq1), (t2, sq2) = targets
+            return (
+                f"{ref_desc} forks your {_PIECE_NAME[t1]} on {chess.square_name(sq1)} "
+                f"and your {_PIECE_NAME[t2]} on {chess.square_name(sq2)} — you can only save one."
             )
-            return resp.content[0].text.strip()
-        except Exception as e:
-            logging.warning("Claude API attempt %d failed: %s", attempt + 1, e)
-            if attempt == 0:
-                time.sleep(3)
 
-    return _PLACEHOLDER
+    if drill.pattern_tag == "pin":
+        pin = _find_pin(drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
+        if pin:
+            pinned_type, pinned_sq = pin
+            return (
+                f"{ref_desc} pins your {_PIECE_NAME[pinned_type]} on {chess.square_name(pinned_sq)} "
+                f"to your king — it can't move without walking into check."
+            )
+
+    if headline:
+        return (
+            f"{phrase} After {ref_desc}, your {headline['captured']} on {headline['to']} "
+            f"falls for nothing — about {headline['captured_value']} points of material."
+        )
+
+    return f"{phrase} {ref_desc} refutes the move — replay the sequence to see how."
+
+
+def _build_safe_template(facts: dict) -> str:
+    """Deterministic, mechanically-verified one-sentence safe-move explanation."""
+    piece, dest = facts["mover_piece"], facts["dest_sq"]
+
+    if facts["captures_desc"]:
+        return f"Your {piece} on {dest} {facts['captures_desc']} — this is simply a safe move."
+    if facts["gives_check"]:
+        return f"Your {piece} on {dest} gives check and isn't in danger — this is a safe move."
+    return f"Your {piece} on {dest} isn't in danger — this is a safe move."
+
+
+def generate_explanation(drill: Drill) -> str:
+    """Build the deterministic, fact-verified template sentence for a drill."""
+    if drill.is_safe:
+        facts = _extract_safe_facts(drill.fen, drill.proposed_move_uci)
+        return _build_safe_template(facts)
+    ledger = _build_ledger(drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
+    return _build_blunder_template(drill, ledger)
 
 
 # ── SQL output ────────────────────────────────────────────────────────────────
@@ -697,8 +820,12 @@ CREATE TABLE IF NOT EXISTS safe_or_blunder_drills (
   difficulty              INTEGER NOT NULL,
   source_puzzle_id        TEXT,
   continuation_moves_uci  TEXT,
+  endgame_category        TEXT    NOT NULL DEFAULT 'other',
   created_at              TIMESTAMP DEFAULT NOW()
 );
+-- If the table predates the endgame pivot, add the column in place:
+ALTER TABLE safe_or_blunder_drills
+  ADD COLUMN IF NOT EXISTS endgame_category TEXT NOT NULL DEFAULT 'other';
 """
 
 
@@ -709,33 +836,69 @@ def _q(s: Optional[str]) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
+_INSERT_COLUMNS = (
+    "(fen, proposed_move_uci, proposed_move_san, is_safe, refutation_move_uci, "
+    "refutation_move_san, pattern_tag, explanation, difficulty, source_puzzle_id, "
+    "continuation_moves_uci, endgame_category)"
+)
+
+# Multi-row INSERT batching. The Supabase dashboard SQL editor rejects very
+# large queries, so besides the monolithic file we also emit editor-sized
+# `<stem>.partNN.sql` chunks that must be run IN ORDER (part 01 carries the
+# CREATE/ALTER/TRUNCATE preamble).
+_ROWS_PER_INSERT   = 100
+_INSERTS_PER_PART  = 6      # ~600 rows / ~160 KB per part file
+
+
+def _row_tuple(d: Drill) -> str:
+    cont_uci_json = json.dumps(d.continuation_uci) if d.continuation_uci else None
+    return (
+        f"({_q(d.fen)}, {_q(d.proposed_move_uci)}, {_q(d.proposed_move_san)}, "
+        f"{'TRUE' if d.is_safe else 'FALSE'}, {_q(d.refutation_uci)}, {_q(d.refutation_san)}, "
+        f"{_q(d.pattern_tag)}, {_q(d.explanation)}, {d.difficulty}, {_q(d.puzzle_id)}, "
+        f"{_q(cont_uci_json)}, {_q(d.endgame_category)})"
+    )
+
+
+def _insert_statements(drills: list[Drill]) -> list[str]:
+    stmts = []
+    for i in range(0, len(drills), _ROWS_PER_INSERT):
+        rows = ",\n  ".join(_row_tuple(d) for d in drills[i:i + _ROWS_PER_INSERT])
+        stmts.append(f"INSERT INTO safe_or_blunder_drills\n  {_INSERT_COLUMNS}\nVALUES\n  {rows};")
+    return stmts
+
+
 def write_sql(drills: list[Drill], path: str) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
+    # Full replace: this file IS the pool. Old rows (pre-endgame-pivot
+    # middlegame content) must not linger alongside the new set.
+    preamble = (
+        f"-- Safe or Blunder? Drills  ({len(drills)} total)\n\n"
+        f"{_CREATE_TABLE}\n"
+        "TRUNCATE safe_or_blunder_drills RESTART IDENTITY;\n"
+    )
+    statements = _insert_statements(drills)
+
+    # Monolith (compact multi-row form — still handy for diffing / psql).
     with open(path, "w") as f:
-        f.write(f"-- Safe or Blunder? Drills  ({len(drills)} total)\n\n")
-        f.write(_CREATE_TABLE)
-        f.write("\n")
-        for d in drills:
-            cont_uci_json = json.dumps(d.continuation_uci) if d.continuation_uci else None
-            f.write(
-                "INSERT INTO safe_or_blunder_drills\n"
-                "  (fen, proposed_move_uci, proposed_move_san, is_safe,\n"
-                "   refutation_move_uci, refutation_move_san, pattern_tag,\n"
-                "   explanation, difficulty, source_puzzle_id, continuation_moves_uci)\n"
-                "VALUES (\n"
-                f"  {_q(d.fen)},\n"
-                f"  {_q(d.proposed_move_uci)},\n"
-                f"  {_q(d.proposed_move_san)},\n"
-                f"  {'TRUE' if d.is_safe else 'FALSE'},\n"
-                f"  {_q(d.refutation_uci)},\n"
-                f"  {_q(d.refutation_san)},\n"
-                f"  {_q(d.pattern_tag)},\n"
-                f"  {_q(d.explanation)},\n"
-                f"  {d.difficulty},\n"
-                f"  {_q(d.puzzle_id)},\n"
-                f"  {_q(cont_uci_json)}\n"
-                ");\n"
-            )
+        f.write(preamble + "\n" + "\n\n".join(statements) + "\n")
+
+    # Editor-sized parts: <stem>.partNN.sql, run in order.
+    stem = str(Path(path).with_suffix(""))
+    for old in Path(path).parent.glob(f"{Path(stem).name}.part*.sql"):
+        old.unlink()
+    n_parts = (len(statements) + _INSERTS_PER_PART - 1) // _INSERTS_PER_PART
+    for p in range(n_parts):
+        chunk = statements[p * _INSERTS_PER_PART:(p + 1) * _INSERTS_PER_PART]
+        head = (
+            f"-- {Path(stem).name} — part {p+1}/{n_parts} (preamble + rows)\n\n{preamble}\n"
+            if p == 0 else
+            f"-- {Path(stem).name} — part {p+1}/{n_parts} — RUN PARTS IN ORDER\n\n"
+        )
+        with open(f"{stem}.part{p+1:02d}.sql", "w") as f:
+            f.write(head + "\n" + "\n\n".join(chunk) + "\n")
+    print(f"  Split    → {n_parts} × {Path(stem).name}.partNN.sql "
+          f"(run in order; part 01 has the TRUNCATE)")
 
 
 # ── Preview output ────────────────────────────────────────────────────────────
@@ -757,6 +920,7 @@ def write_preview(blunders: list[Drill], safes: list[Drill], path: str) -> None:
             if not d.is_safe and d.refutation_san:
                 f.write(f"  Punished:  {d.refutation_san} ({d.refutation_uci})\n")
             f.write(f"  Pattern:   {d.pattern_tag}\n")
+            f.write(f"  Category:  {d.endgame_category}\n")
             f.write(f"  Difficulty:{d.difficulty}\n")
             f.write(f"  Explain:   {d.explanation}\n")
             f.write("-" * 65 + "\n\n")
@@ -774,8 +938,10 @@ def print_summary(blunders: list[Drill], safes: list[Drill], skip_reasons: Count
     print(f"  Total          : {len(all_drills)}")
 
     print("\nDifficulty distribution:")
-    for lo, hi in [(600, 800), (800, 1000), (1000, 1200), (1200, 1400), (1400, 1601)]:
-        label = f"{lo}–{hi - 1 if hi != 1601 else 1600}"
+    step  = 200
+    edges = list(range(MIN_RATING, MAX_RATING + 1, step)) + [MAX_RATING + 1]
+    for lo, hi in zip(edges, edges[1:]):
+        label = f"{lo}–{min(hi - 1, MAX_RATING)}"
         n     = sum(1 for d in all_drills if lo <= d.difficulty < hi)
         bar   = "█" * (n // 10)
         print(f"  {label:10s}: {n:4d}  {bar}")
@@ -783,6 +949,10 @@ def print_summary(blunders: list[Drill], safes: list[Drill], skip_reasons: Count
     print("\nPattern tag breakdown:")
     for tag, n in Counter(d.pattern_tag for d in all_drills).most_common():
         print(f"  {tag:<22s}: {n}")
+
+    print("\nEndgame category breakdown:")
+    for cat, n in Counter(d.endgame_category for d in all_drills).most_common():
+        print(f"  {cat:<22s}: {n}")
 
     if skip_reasons:
         print("\nSkipped / errors:")
@@ -813,30 +983,45 @@ def _open_stockfish() -> chess.engine.SimpleEngine:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    global MIN_RATING, MAX_RATING, ENDGAME_ONLY
     parser = argparse.ArgumentParser(description="Generate Safe-or-Blunder chess drills")
     parser.add_argument("--csv",         default="lichess_db_puzzle.csv.zst",
                         help="Path to the puzzle CSV file (.csv or .csv.zst)")
-    parser.add_argument("--blunders",    type=int, default=800,
-                        help="Target number of blunder drills (default: 800)")
-    parser.add_argument("--safe",        type=int, default=400,
-                        help="Target number of safe drills (default: 400)")
+    parser.add_argument("--blunders",    type=int, default=1500,
+                        help="Target number of blunder drills (default: 1500)")
+    parser.add_argument("--safe",        type=int, default=800,
+                        help="Target number of safe drills (default: 800)")
+    parser.add_argument("--min-rating",  type=int, default=MIN_RATING,
+                        help=f"Lowest Lichess puzzle rating to include (default: {MIN_RATING})")
+    parser.add_argument("--max-rating",  type=int, default=MAX_RATING,
+                        help=f"Highest Lichess puzzle rating to include (default: {MAX_RATING}; source goes to ~3000)")
     parser.add_argument("--out-sql",     default="scripts/outputs/safe_or_blunder_drills.sql")
     parser.add_argument("--out-preview", default="scripts/outputs/drills_preview.txt")
+    parser.add_argument("--endgame", dest="endgame", action="store_true", default=True,
+                        help="Restrict to material-specific endgame puzzles (default: on)")
+    parser.add_argument("--no-endgame", dest="endgame", action="store_false",
+                        help="Disable the endgame gate — allow any tactical puzzle")
     args = parser.parse_args()
 
-    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
+    # Override the rating window from CLI (defaults keep the original 600–1600).
+    MIN_RATING = args.min_rating
+    MAX_RATING = args.max_rating
+    ENDGAME_ONLY = args.endgame
+    if MIN_RATING > MAX_RATING:
+        parser.error("--min-rating must be <= --max-rating")
+    print(f"      Endgame gate: {'ON — material-specific endgame tags only' if ENDGAME_ONLY else 'OFF'}")
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
-    if not api_key:
-        sys.exit("ANTHROPIC_API_KEY is not set. Export it before running this script.")
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 
     skip_reasons: Counter = Counter()
 
     # ── Step 1: Stream and light-filter the puzzle CSV ────────────────────────
     print(f"[1/5] Streaming puzzle CSV: {args.csv}")
-    print(      "      Collecting up to 3× the blunder target as candidates …")
+    print(      "      Collecting up to 6× the blunder target as candidates "
+                "(extra headroom since Step 3 now drops any position with no "
+                "genuine safe alternative) …")
 
-    max_candidates = args.blunders * 3
+    max_candidates = args.blunders * 6
     candidates: list[list[str]] = []
     scanned = 0
 
@@ -857,13 +1042,14 @@ def main() -> None:
 
     print(f"  Done. Scanned {scanned:,} rows, {len(candidates):,} passed light filter.")
 
-    # ── Step 2: Build blunder drills ──────────────────────────────────────────
-    print(f"\n[2/5] Building blunder drills  (target: {args.blunders})")
+    # ── Step 2: Build candidate blunder drills ────────────────────────────────
+    # Unbounded (up to all light-filtered candidates) — Step 3 will discard
+    # any of these that have no genuine safe alternative, so we need more
+    # raw candidates than the final blunder target.
+    print(f"\n[2/5] Building candidate blunder drills from {len(candidates):,} candidates")
 
-    blunder_drills: list[Drill] = []
+    candidate_blunders: list[Drill] = []
     for cols in candidates:
-        if len(blunder_drills) >= args.blunders:
-            break
         fen          = cols[1].strip()
         proposed_uci = cols[2].strip().split()[0]
 
@@ -875,66 +1061,70 @@ def main() -> None:
             skip_reasons["drill_build_error"] += 1
             continue
 
-        blunder_drills.append(drill)
-        if len(blunder_drills) % 100 == 0:
-            print(f"  {len(blunder_drills)}/{args.blunders}")
+        candidate_blunders.append(drill)
+        if len(candidate_blunders) % 200 == 0:
+            print(f"  {len(candidate_blunders)} candidates built")
 
-    print(f"  Built {len(blunder_drills)} blunder drills.")
+    print(f"  Built {len(candidate_blunders)} candidate blunder drills.")
 
-    # ── Step 3: Build safe drills via Stockfish ───────────────────────────────
-    print(f"\n[3/5] Generating safe drills via Stockfish depth {STOCKFISH_DEPTH}"
-          f"  (target: {args.safe})")
-    print("      Each position analyses all legal candidates in one engine call.")
+    # ── Step 3: Verify a genuine safe alternative exists + build safe pairs ──
+    print(f"\n[3/5] Verifying blunders via Stockfish depth {STOCKFISH_DEPTH}"
+          f"  (blunder target: {args.blunders}, safe target: {args.safe})")
+    print("      Dropping any candidate where every legal reply loses anyway"
+          " (e.g. already-forced mate) — there's no real safe choice to teach there.")
 
+    blunder_drills: list[Drill] = []
     safe_drills: list[Drill] = []
     engine = _open_stockfish()
 
     try:
-        for bd in blunder_drills:
-            if len(safe_drills) >= args.safe:
+        for bd in candidate_blunders:
+            if len(blunder_drills) >= args.blunders:
                 break
 
             result = find_safe_move(engine, bd.fen, bd.proposed_move_uci, skip_reasons)
             if result is None:
+                skip_reasons["no_genuine_safe_alternative"] += 1
                 continue
 
-            safe_uci, safe_san, eval_delta = result
-            safe_drills.append(Drill(
-                puzzle_id         = bd.puzzle_id + "_safe",
-                fen               = bd.fen,
-                proposed_move_uci = safe_uci,
-                proposed_move_san = safe_san,
-                is_safe           = True,
-                refutation_uci    = None,
-                refutation_san    = None,
-                pattern_tag       = bd.pattern_tag,
-                explanation       = "",
-                difficulty        = bd.difficulty,
-                eval_delta        = eval_delta,
-            ))
-            if len(safe_drills) % 50 == 0:
-                print(f"  {len(safe_drills)}/{args.safe}")
+            blunder_drills.append(bd)
+
+            if len(safe_drills) < args.safe:
+                safe_uci, safe_san, eval_delta = result
+                safe_drills.append(Drill(
+                    puzzle_id         = bd.puzzle_id + "_safe",
+                    fen               = bd.fen,
+                    proposed_move_uci = safe_uci,
+                    proposed_move_san = safe_san,
+                    is_safe           = True,
+                    refutation_uci    = None,
+                    refutation_san    = None,
+                    pattern_tag       = bd.pattern_tag,
+                    explanation       = "",
+                    difficulty        = bd.difficulty,
+                    endgame_category  = bd.endgame_category,
+                    eval_delta        = eval_delta,
+                ))
+
+            if len(blunder_drills) % 100 == 0:
+                print(f"  {len(blunder_drills)}/{args.blunders} verified blunders"
+                      f"  |  {len(safe_drills)}/{args.safe} safe pairs")
     finally:
         engine.quit()
 
+    print(f"  Verified {len(blunder_drills)} blunder drills"
+          f" (dropped {skip_reasons.get('no_genuine_safe_alternative', 0)}"
+          f" with no genuine safe alternative).")
     print(f"  Generated {len(safe_drills)} safe drills.")
 
-    # ── Step 4: Generate explanations via Claude API ──────────────────────────
+    # ── Step 4: Build explanations (deterministic templates, no LLM) ──────────
     all_drills = blunder_drills + safe_drills
-    print(f"\n[4/5] Generating {len(all_drills)} explanations via {CLAUDE_MODEL} …")
-    client = anthropic.Anthropic(api_key=api_key)
+    print(f"\n[4/5] Building {len(all_drills)} explanations (deterministic templates) …")
 
-    placeholder_count = 0
     for i, drill in enumerate(all_drills):
-        drill.explanation = generate_explanation(client, drill)
-        if drill.explanation == _PLACEHOLDER:
-            placeholder_count += 1
+        drill.explanation = generate_explanation(drill)
         if (i + 1) % 100 == 0:
             print(f"  {i + 1}/{len(all_drills)} explanations done")
-        time.sleep(0.1)     # 10 req/s — well within Claude API limits
-
-    if placeholder_count:
-        print(f"  Note: {placeholder_count} drills received the placeholder explanation.")
 
     # ── Step 5: Write outputs ─────────────────────────────────────────────────
     print(f"\n[5/5] Writing outputs …")

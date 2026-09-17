@@ -1,0 +1,211 @@
+<script lang="ts">
+  // Reusable end-of-run / end-of-round screen — the bookend to <GameIntro>.
+  // Full-page overlay so it drops into any mode with no layout changes.
+  //
+  // The SHAPE is fixed for every mode: accent icon, headline outcome, optional
+  // "new best" pill (homepage-card convention), a grid of "how you did" stats,
+  // an optional `extra` slot (per-round table, leaderboard, drill review), then
+  // a button row — primary action, optional mode-specific actions, and the
+  // "Back to arcade" link. Only the CONTENT differs between modes.
+  import { createEventDispatcher } from 'svelte';
+  import type { GameDef } from '$lib/data/skills';
+  import { isGuest, showSignInModal } from '$lib/stores/auth';
+
+  export let game: GameDef;
+  /** Headline outcome, e.g. "8 of 10 mated", "Game over", "Draw held". */
+  export let title: string;
+  /** One-line context under the headline. */
+  export let subtitle: string | null = null;
+  export let newBest = false;
+  export let newBestLabel = 'New personal best';
+  /** "How you did" — content varies per mode, layout does not. */
+  export let stats: { label: string; value: string; sub?: string }[] = [];
+  export let primaryLabel = 'Play again';
+  export let backHref = '/';
+  export let backLabel = 'Back to training area';
+  /** When set, shows a "Share result" button. Web Share API on mobile/supported
+      browsers, clipboard copy (text + link) as the fallback everywhere else. */
+  export let shareText: string | null = null;
+  /** Where the share link should point — an absolute URL, or a site-relative
+      path like "/mate-rush" (resolved against location.origin at click time). */
+  export let sharePath: string | null = null;
+
+  const dispatch = createEventDispatcher();
+
+  let shareState: 'idle' | 'copied' = 'idle';
+  async function share() {
+    if (!shareText) return;
+    const origin = typeof location !== 'undefined' ? location.origin : 'https://convertchess.com';
+    const url = !sharePath ? origin : sharePath.startsWith('http') ? sharePath : `${origin}${sharePath}`;
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({ text: shareText, url });
+      } catch {
+        // User cancelled the share sheet — not an error, do nothing.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${shareText}\n${url}`);
+      shareState = 'copied';
+      setTimeout(() => { shareState = 'idle'; }, 2000);
+    } catch {
+      // Clipboard denied (rare, non-secure context) — silently give up rather
+      // than show a broken share button.
+    }
+  }
+</script>
+
+<div class="result" style="--accent: {game.accent}">
+  <div class="result-card">
+    <div class="result-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {@html game.icon}
+      </svg>
+    </div>
+
+    <h1 class="result-title">{title}</h1>
+    {#if subtitle}<p class="result-sub">{subtitle}</p>{/if}
+    {#if newBest}
+      <span class="result-badge">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="8,1 9.9,5.8 15,5.8 10.9,8.9 12.5,13.9 8,10.8 3.5,13.9 5.1,8.9 1,5.8 6.1,5.8" /></svg>
+        {newBestLabel}
+      </span>
+      {#if $isGuest}
+        <!-- The best conversion moment there is: they just did something worth
+             saving, and — as a guest — it silently isn't (no leaderboard
+             submission, no cross-device sync). Say so, right here. -->
+        <div class="result-guest-nudge">
+          <span>Playing as a guest — this isn't saved anywhere.</span>
+          <button type="button" on:click={() => showSignInModal()}>Sign up free to keep it →</button>
+        </div>
+      {/if}
+    {/if}
+
+    {#if stats.length}
+      <div class="result-stats">
+        {#each stats as s}
+          <div class="result-stat">
+            <span class="rs-label">{s.label}</span>
+            <span class="rs-value">{s.value}</span>
+            {#if s.sub}<span class="rs-sub">{s.sub}</span>{/if}
+          </div>
+        {/each}
+      </div>
+    {/if}
+
+    {#if $$slots.extra}
+      <div class="result-extra"><slot name="extra" /></div>
+    {/if}
+
+    <div class="result-actions">
+      <button class="result-primary" on:click={() => dispatch('primary')}>{primaryLabel} →</button>
+      {#if shareText}
+        <button type="button" class="result-secondary" on:click={share}>
+          {shareState === 'copied' ? 'Copied to clipboard ✓' : 'Share result'}
+        </button>
+      {/if}
+      {#if $$slots.actions}<slot name="actions" />{/if}
+      <a class="result-back" href={backHref}>{backLabel}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .result {
+    position: fixed; inset: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; overflow-y: auto;
+    background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #0a0a09), #0a0a09 60%);
+    font-family: 'Inter', sans-serif;
+  }
+  .result-card {
+    width: 100%; max-width: 460px; margin: auto;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: linear-gradient(145deg, #17160f, #121110);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, #232220);
+    border-radius: 22px; padding: 34px 30px 26px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  }
+  .result-icon {
+    width: 68px; height: 68px; border-radius: 18px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: center; color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  .result-icon svg { width: 34px; height: 34px; }
+
+  .result-title { font-size: 1.8rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin: 0 0 6px; }
+  .result-sub { font-size: 0.95rem; color: #b4b4bd; margin: 0 0 4px; line-height: 1.5; max-width: 380px; }
+
+  /* Same pill convention as the homepage mode cards. */
+  .result-badge {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 999px;
+    color: color-mix(in srgb, var(--accent) 62%, #fff);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  .result-badge svg { width: 11px; height: 11px; }
+
+  .result-guest-nudge {
+    width: 100%; margin-top: 12px; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: color-mix(in srgb, var(--accent) 8%, #171613);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    border-radius: 12px;
+    font-size: 0.78rem;
+  }
+  .result-guest-nudge span { color: #b4b1a8; }
+  .result-guest-nudge button {
+    flex-shrink: 0; border: none; background: none; cursor: pointer;
+    font-family: inherit; font-size: 0.78rem; font-weight: 800;
+    color: color-mix(in srgb, var(--accent) 70%, #fff);
+    padding: 0; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .result-guest-nudge button:hover { color: var(--accent); }
+
+  .result-stats {
+    width: 100%; margin-top: 22px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+  }
+  .result-stat {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    padding: 14px 10px; border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  }
+  .rs-label { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #888; }
+  .rs-value { font-size: 1.7rem; font-weight: 900; color: #fff; line-height: 1.1; }
+  .rs-sub { font-size: 0.66rem; color: #7d7a73; }
+
+  .result-extra { width: 100%; margin-top: 18px; }
+
+  .result-actions { width: 100%; margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .result-primary {
+    width: 100%; padding: 15px; border: none; border-radius: 14px; cursor: pointer;
+    background: var(--accent); color: #0a0a09; font-size: 1.05rem; font-weight: 900; letter-spacing: -0.2px;
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: filter 0.15s, transform 0.15s;
+  }
+  .result-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .result-back { margin-top: 6px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
+  .result-back:hover { color: #ccc; }
+
+  /* Slotted mode-specific actions (e.g. "Next round", "Review drills") keep the
+     parent's scope, so expose a shared look they can opt into with this class. */
+  .result-actions :global(.result-secondary) {
+    display: block; width: 100%; box-sizing: border-box;
+    padding: 13px 15px; border-radius: 13px; cursor: pointer;
+    background: #232019; color: #d9d6cf; border: 1px solid #34312b;
+    font-family: inherit; font-size: 0.9rem; font-weight: 800; text-align: center; text-decoration: none;
+  }
+  .result-actions :global(.result-secondary:hover) { background: #2b2822; }
+
+  @media (max-width: 480px) {
+    .result-card { padding: 26px 20px 22px; }
+    .result-title { font-size: 1.55rem; }
+    .result-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>

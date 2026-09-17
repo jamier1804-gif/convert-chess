@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js';
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
-import type { Key } from 'chessground/types';
+import type { Key, Piece } from 'chessground/types';
 import type { Step, Arrow, Square } from '$lib/types';
 
 type Move = { from: string; to: string; promotion?: string };
@@ -24,6 +24,12 @@ export function createTrainerEngine() {
   let userColor: 'white' | 'black' = 'white';
   let autoArrows: Arrow[] = [];
   let autoSquares: Square[] = [];
+  // Off by default (zero behavior change for existing callers, who all
+  // play one fixed color against an engine/opponent). When on, both
+  // sides are draggable and dests always reflect whoever chess.js says
+  // is actually to move — a free-form analysis sandbox instead of a
+  // single-color game, for post-round position exploration.
+  let analysisMode = false;
 
   const brushMap: Record<string, string> = {
     g: 'green',
@@ -103,6 +109,31 @@ export function createTrainerEngine() {
           after: (orig, dest) => onUserMove?.(orig, dest)
         }
       },
+      premovable: {
+        enabled: true,
+        showDests: true,
+        events: {
+          // Chessground's default premove UX (à la lichess) only
+          // highlights the two squares and leaves the piece on its origin
+          // square. Chess.com-style shows the piece already sitting on the
+          // target square instead — purely visual, the real chess.js game
+          // state is untouched until the premove actually plays. Deferred
+          // one tick so we're not mutating chessground state re-entrantly
+          // from inside its own drag-end handling.
+          set: (orig, dest) => {
+            const piece: Piece | undefined = cg?.state.pieces.get(orig);
+            if (!piece) return;
+            setTimeout(() => {
+              cg?.setPieces(new Map([[orig, undefined], [dest, piece]]));
+            }, 0);
+          },
+          unset: () => {
+            setTimeout(() => {
+              cg?.set({ fen: game.fen() });
+            }, 0);
+          }
+        }
+      },
       drawable: {
         enabled: true,
         visible: true,
@@ -139,9 +170,17 @@ export function createTrainerEngine() {
     if (cg) {
       cg.set({
         orientation: color,
-        movable: { color: color }
+        movable: { color: analysisMode ? 'both' : color }
       });
     }
+  }
+
+  // See analysisMode's declaration. Only affects which side(s) can be
+  // dragged (syncBoard/enableUserMoves) — orientation (which side sits at
+  // the bottom) is untouched, so turning this on mid-game doesn't spin
+  // the board around.
+  function setAnalysisMode(enabled: boolean) {
+    analysisMode = enabled;
   }
 
   function setAutoArrows(arrows: Arrow[] | undefined) {
@@ -167,8 +206,8 @@ export function createTrainerEngine() {
       turnColor: game.turn() === 'w' ? 'white' : 'black',
       check: game.inCheck() ? (game.turn() === 'w' ? 'white' : 'black') : false,
       movable: {
-        color: userColor,
-        dests: game.turn() === userColor[0] ? toCgDests() : new Map(),
+        color: analysisMode ? 'both' : userColor,
+        dests: analysisMode || game.turn() === userColor[0] ? toCgDests() : new Map(),
         showDests: true
       },
       drawable: { autoShapes: toAutoShapes() },
@@ -185,7 +224,7 @@ export function createTrainerEngine() {
     if (!cg) return;
     cg.set({
       movable: {
-        color: userColor,
+        color: analysisMode ? 'both' : userColor,
         dests: toCgDests(),
         showDests: true
       }
@@ -199,6 +238,27 @@ export function createTrainerEngine() {
 
   function lockBoard() {
     disableUserMoves();
+  }
+
+  // Reads back whatever premove the player has queued, if any. Chessground
+  // itself never validates/plays this for us — its own playPremove() reads
+  // state.pieces to check the move, but our set-time visual overlay
+  // (below) has already moved the on-screen piece to `dest`, so as far as
+  // chessground's own bookkeeping is concerned there's no piece left at
+  // `orig` and playPremove() would silently no-op. The caller is expected
+  // to validate legality against the real game state and, if legal, play
+  // it through the normal move path (same as a live user move).
+  function getQueuedPremove(): { orig: string; dest: string } | null {
+    const current = cg?.state.premovable.current;
+    if (!current) return null;
+    return { orig: current[0], dest: current[1] };
+  }
+
+  // Clears any queued premove without playing it — used at round
+  // boundaries (so a premove can't leak into the next round's starting
+  // position) and after a stale/illegal premove is discovered.
+  function cancelPremove() {
+    cg?.cancelPremove();
   }
 
   function clearShapes() {
@@ -217,6 +277,22 @@ export function createTrainerEngine() {
 
   function turn() {
     return game.turn() === 'w' ? 'white' : 'black';
+  }
+
+  function isCheckmate() {
+    return game.isCheckmate();
+  }
+
+  function isStalemate() {
+    return game.isStalemate();
+  }
+
+  function isDraw() {
+    return game.isDraw();
+  }
+
+  function legalMoves(): { from: string; to: string }[] {
+    return game.moves({ verbose: true }).map((m) => ({ from: m.from, to: m.to }));
   }
 
   function resolveStepMove(step: Step): Move | null {
@@ -319,6 +395,7 @@ export function createTrainerEngine() {
     loadFen,
     applyMoveToGame,
     setOrientation,
+    setAnalysisMode,
     setAutoArrows,
     setAutoSquares,
     setAutoArrowsAndSquares,
@@ -327,6 +404,8 @@ export function createTrainerEngine() {
     enableUserMoves,
     disableUserMoves,
     lockBoard,
+    getQueuedPremove,
+    cancelPremove,
     clearShapes,
     drawArrow,
     resolveStepMove,
@@ -336,6 +415,10 @@ export function createTrainerEngine() {
     revertToCurrent,
     turn,
     getFen,
-    setDests
+    setDests,
+    isCheckmate,
+    isStalemate,
+    isDraw,
+    legalMoves
   };
 }

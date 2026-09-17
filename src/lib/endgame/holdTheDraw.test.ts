@@ -155,6 +155,8 @@ describe('static/pools/hold-the-draw-pool.json (shipped pool)', () => {
     expect(Array.isArray(pool)).toBe(true);
   });
 
+  const ROOK_HOLD_ARCHETYPES = new Set(['philidor_rook_defence', 'passive_vs_active_rook']);
+
   it('every entry is well-formed', () => {
     for (const e of pool) {
       expect(ALL_HOLD_TYPES).toContain(e.archetype);
@@ -166,7 +168,12 @@ describe('static/pools/hold-the-draw-pool.json (shipped pool)', () => {
       }
       expect(Array.isArray(e.saving_moves)).toBe(true);
       expect(e.saving_moves.length).toBeGreaterThanOrEqual(1);
-      expect(e.saving_moves.length).toBeLessThanOrEqual(3);
+      // The "narrow draw" ceiling is archetype-dependent: rook endings allow up
+      // to 5 holding moves because the Philidor third-rank defence is rarely
+      // narrower than that, and a flat 3 rejected nearly every rook position.
+      // See maxSaversFor() in scripts/generate-hold-the-draw-pool.mjs.
+      const saverCap = ROOK_HOLD_ARCHETYPES.has(e.archetype) ? 5 : 3;
+      expect(e.saving_moves.length).toBeLessThanOrEqual(saverCap);
       expect(e.shallow_eval).toBeLessThanOrEqual(-100);
       expect(e.min_accurate_moves).toBeGreaterThanOrEqual(6);
       expect(e.difficulty).toBeGreaterThanOrEqual(0);

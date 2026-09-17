@@ -31,33 +31,21 @@
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
   <div class="cel-backdrop" on:click={close}>
     <div class="cel-card cel-{current.kind}" on:click|stopPropagation>
-      {#if current.kind === 'levelup'}
-        <div class="cel-burst" aria-hidden="true">
-          {#each Array(8) as _, i}<span class="cel-ray" style="--i:{i}"></span>{/each}
-        </div>
-        <div class="cel-icon cel-icon-level">
-          <span class="cel-level-num">{current.level}</span>
-        </div>
-        <div class="cel-kicker">Level Up!</div>
-        <div class="cel-title">You reached Level {current.level}</div>
-        <div class="cel-sub">Keep the streak going.</div>
-      {:else}
-        <div class="cel-burst" aria-hidden="true">
-          {#each Array(8) as _, i}<span class="cel-ray" style="--i:{i}"></span>{/each}
-        </div>
-        <div class="cel-icon cel-icon-trophy">
-          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1a1407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
-            <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-            <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
-          </svg>
-        </div>
-        <div class="cel-kicker">Objective Complete!</div>
-        <div class="cel-title">{current.name}</div>
-        <div class="cel-sub">{current.description}</div>
-        <div class="cel-xp">+{current.xp.toLocaleString()} XP</div>
-      {/if}
+      <div class="cel-burst" aria-hidden="true">
+        {#each Array(8) as _, i}<span class="cel-ray" style="--i:{i}"></span>{/each}
+      </div>
+      <div class="cel-icon cel-icon-trophy">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1a1407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
+          <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
+        </svg>
+      </div>
+      <div class="cel-kicker">Objective Complete!</div>
+      <div class="cel-title">{current.name}</div>
+      <div class="cel-sub">{current.description}</div>
+      <div class="cel-xp">+{current.xp.toLocaleString()} XP</div>
       <button class="cel-dismiss" type="button" on:click={close}>Nice!</button>
     </div>
   </div>
@@ -87,7 +75,6 @@
     animation: cel-pop 0.42s cubic-bezier(0.18, 1.25, 0.4, 1);
     overflow: hidden;
   }
-  .cel-levelup  { box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 40px rgba(96,165,250,0.25); }
   .cel-achievement { box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 0 40px rgba(245,197,66,0.22); }
 
   /* Radiating rays behind the icon */
@@ -109,8 +96,6 @@
     animation: cel-ray 0.6s ease-out forwards;
     animation-delay: 0.1s;
   }
-  .cel-levelup .cel-ray { background: linear-gradient(#60a5fa, transparent); }
-
   .cel-icon {
     position: relative;
     width: 72px; height: 72px;
@@ -121,15 +106,10 @@
     justify-content: center;
     animation: cel-icon-pop 0.5s cubic-bezier(0.18, 1.4, 0.4, 1) 0.05s both;
   }
-  .cel-icon-level {
-    background: radial-gradient(circle at 30% 25%, #7db4ff, #3b82f6 70%);
-    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.5);
-  }
   .cel-icon-trophy {
     background: radial-gradient(circle at 30% 25%, #ffe08a, #f5c542 70%);
     box-shadow: 0 6px 18px rgba(245, 197, 66, 0.5);
   }
-  .cel-level-num { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; }
 
   .cel-kicker {
     font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em;
@@ -137,7 +117,6 @@
     color: #f5c542;
     margin-bottom: 6px;
   }
-  .cel-levelup .cel-kicker { color: #60a5fa; }
   .cel-title { font-size: 1.18rem; font-weight: 750; color: #fff; margin-bottom: 6px; line-height: 1.25; }
   .cel-sub { font-size: 0.86rem; color: #9a9a90; line-height: 1.4; }
   .cel-xp {

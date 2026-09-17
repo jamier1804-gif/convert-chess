@@ -4,19 +4,26 @@
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
   import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
+  import ScorePopups from '$lib/components/ScorePopups.svelte';
   import { page } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest } from '$lib/stores/auth';
   import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
-  import { homeIntro } from '$lib/stores/homeIntro';
   import { track, identify } from '$lib/analytics';
+  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
 
   let { children } = $props();
 
   let unsubscribeAuth = () => {};
 
   onMount(() => {
+    // Warm the shared Stockfish worker as early as possible (site-wide,
+    // not per-page) so by the time someone actually navigates into Mate
+    // Rush, the WASM fetch+compile has likely already finished in the
+    // background instead of showing "Loading engine…".
+    getSharedStockfish();
+
     unsubscribeAuth = initAuth((uid) => {
       initProfile(uid);
       loadUserTier(uid);
@@ -28,12 +35,6 @@
     // see stale Premium state from the previous account. On the null -> user
     // transition (a fresh sign-in this session) stitch the anonymous visitor to
     // the user and record `authentication_completed`.
-    //
-    // We deliberately do NOT emit `account_created` / `login_completed`:
-    // Supabase's client `onAuthStateChange` fires SIGNED_IN for both a brand-new
-    // account and a returning login, so we cannot reliably tell them apart here.
-    // Instead we attach a best-effort `is_likely_new_account` heuristic. The
-    // reliable signal is a DB webhook on `auth.users` INSERT (see docs/analytics.md).
     let prevUser = undefined;
     const unsubUser = currentUser.subscribe(u => {
       if (u === null) clearUserTier();
@@ -44,8 +45,6 @@
         track('authentication_completed', {
           provider: u.app_metadata?.provider ?? 'unknown',
           is_likely_new_account: isLikelyNew, // HEURISTIC — not authoritative
-          created_at: u.created_at ?? null,
-          last_sign_in_at: u.last_sign_in_at ?? null
         });
       }
       prevUser = u;
@@ -58,16 +57,30 @@
     unsubscribeAuth();
   });
 
-  // Suppress the auto-popped auth modal on the homepage cold-open until the
-  // visitor has played the 5-position intro (then it may show as normal).
+  // The homepage is a fully working signed-out experience (connect an account,
+  // get a diagnosis, train) — auto-popping a sign-in wall over it is hostile,
+  // so it's suppressed there. `?signin=1` (used by the pricing page when a
+  // signed-out visitor starts a trial) forces it open anyway.
   let onHome = $derived($page.route.id === '/');
+  let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
   let showModal = $derived(
-    !$authLoading && $currentUser === null && !$isGuest && (!onHome || $homeIntro)
+    !$authLoading && $currentUser === null && !$isGuest && (!onHome || signinRequested)
   );
 </script>
 
 <svelte:head>
   <link rel="icon" href={favicon} />
+  <!-- No default <title>/description here on purpose: every route sets its
+       own, and unlike <title> (which SvelteKit dedupes, non-deterministically
+       across layout+page), duplicate <meta name="description"> tags both
+       survive into the HTML — crawlers/social parsers take the FIRST one
+       they find, so a generic layout-level description would silently win
+       over each page's specific one. -->
+  <meta property="og:site_name" content="ConvertChess" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{$page.url.origin}/logo1.png" />
+  <meta property="og:url" content={$page.url.href} />
+  <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 {#if showModal}
@@ -77,5 +90,7 @@
 <PaywallModal />
 
 <CelebrationOverlay />
+
+<ScorePopups />
 
 {@render children()}

@@ -1,0 +1,72 @@
+POSITION EVALUATION v3 — PREVIEW
+============================================================
+
+── Drill 1 ─────────────────────────────────────────
+FEN          : 2r3k1/2qR1ppp/p7/2p2Q2/P7/7P/5PP1/6K1 b - - 3 26
+Eval         : WHITE / winning  (+606 cp)
+Reasons      : piece activity
+Difficulty   : 991
+Source       : 0092z
+
+── Drill 2 ─────────────────────────────────────────
+FEN          : 2r1r1k1/5pp1/Rb3q1p/1p2p3/3pP3/1N1P1PP1/3Q1P2/2R3K1 b - - 0 25
+Eval         : BLACK / slight  (-153 cp)
+Reasons      : passed pawn, king safety
+Difficulty   : 1142
+Source       : 00s9L
+
+── Drill 3 ─────────────────────────────────────────
+FEN          : 2r3k1/2r4p/4p1p1/1p1q1pP1/p1bP1P1Q/P6R/5B2/2R3K1 b - - 5 34
+Eval         : BLACK / clear  (-323 cp)
+Reasons      : pawn structure, piece activity
+Difficulty   : 1780
+Source       : 001h8
+
+── Drill 4 ─────────────────────────────────────────
+FEN          : 3r3k/p5pp/2r2q2/2p4Q/8/8/P5PP/3R1R1K b - - 5 29
+Eval         : EQUAL / equal  (-43 cp)
+Reasons      : symmetric position
+Difficulty   : 1295
+Source       : 00MFe
+
+── Drill 5 ─────────────────────────────────────────
+FEN          : 2RQ4/p4pp1/4p1kp/8/6PP/q3PPK1/1r6/8 b - - 0 35
+Eval         : WHITE / winning  (+1127 cp)
+Reasons      : king safety
+Difficulty   : 1137
+Source       : 00Mgf
+
+── Drill 6 ─────────────────────────────────────────
+FEN          : 3r2k1/1pq1pp1p/1nb3p1/1B6/4P3/p4N1P/PbR2PP1/3Q1RK1 w - - 2 20
+Eval         : WHITE / slight  (+107 cp)
+Reasons      : piece activity
+Difficulty   : 1229
+Source       : 01PKH
+
+── Drill 7 ─────────────────────────────────────────
+FEN          : 3r3r/pp3pp1/5k2/2pbq3/3N4/Q4PP1/PPP1N2p/R3R2K w - - 1 22
+Eval         : WHITE / clear  (+431 cp)
+Reasons      : piece activity
+Difficulty   : 1088
+Source       : 017Ut
+
+── Drill 8 ─────────────────────────────────────────
+FEN          : r7/2p1kp2/3p1np1/1p2p1N1/4P3/2PP2P1/1P2Q1PK/8 w - - 4 29
+Eval         : WHITE / clear  (+443 cp)
+Reasons      : material advantage
+Difficulty   : 811
+Source       : 00jhH
+
+── Drill 9 ─────────────────────────────────────────
+FEN          : 7k/Q1p3p1/5p1p/3q4/3Pr3/4P3/P4P1P/1R4K1 w - - 2 26
+Eval         : EQUAL / equal  (+66 cp)
+Reasons      : balanced material
+Difficulty   : 1729
+Source       : 00h95
+
+── Drill 10 ─────────────────────────────────────────
+FEN          : 3r2k1/6p1/4Q3/4B3/1p3P2/4PKP1/3q4/8 b - - 17 51
+Eval         : EQUAL / equal  (+0 cp)
+Reasons      : drawn endgame
+Difficulty   : 1453
+Source       : 009BH

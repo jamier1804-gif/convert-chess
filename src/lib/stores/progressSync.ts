@@ -1,7 +1,6 @@
 // Cross-device sync for the progress + stats that otherwise live only in
-// localStorage: course/lesson progress, the minigame stat blobs, Countdown best
-// scores, and login-day history. (Name / avatar / rating already sync via
-// /api/profile; diagnosis, game reviews and daily-puzzle have their own tables.)
+// localStorage: the arcade stat blobs, Endgame Rush best scores, and login-day
+// history. (Name / avatar / rating already sync via /api/profile.)
 //
 // On login we PULL the server blob, UNION it with whatever is in local storage
 // (so a device with pre-existing local progress contributes, not overwrites),
@@ -11,11 +10,23 @@
 
 import { get } from 'svelte/store';
 import { browser } from '$app/environment';
-import { completedDrills, practiceCompletedDrills, drillFailCounts, loginDates } from './progress';
+import { loginDates } from './progress';
 
-// Minigame stat blobs kept as raw JSON under these localStorage keys.
-const STAT_KEYS = ['sob-stats', 'td-stats', 'pe-stats', 'pyp-stats', 'survive-stats'];
+// Arcade stat blobs kept as raw JSON under these localStorage keys.
+const STAT_KEYS = [
+  'sob-stats', 'mate-rush-stats', 'convert-it-stats',
+];
+// Endgame Rush bests are stored under `countdown-best-mixed--<time>`.
 const COUNTDOWN_PREFIX = 'countdown-best-';
+
+// Per-mode trend history (src/lib/skill/history.ts) — kept as one JSON object
+// keyed by game, each value a capped list of {t, v} points. Must match that
+// file's cap so a merge can never grow the synced blob unbounded.
+const MODE_HISTORY_KEY = 'cc-mode-history';
+const MODE_HISTORY_CAP = 60;
+
+interface HistoryPoint { t: string; v: number; }
+type ModeHistory = Record<string, HistoryPoint[]>;
 
 let pulled = false;             // don't push until we've merged the server state in
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -37,12 +48,32 @@ function countdownBests(): Record<string, number> {
 }
 
 interface ProgressBlob {
-  completedDrills?: string[];
-  practiceCompletedDrills?: string[];
-  drillFailCounts?: Record<string, number>;
   loginDates?: string[];
   stats?: Record<string, unknown>;
   countdownBests?: Record<string, number>;
+  modeHistory?: ModeHistory;
+}
+
+function readModeHistory(): ModeHistory {
+  const v = readJson(MODE_HISTORY_KEY);
+  return v && typeof v === 'object' ? (v as ModeHistory) : {};
+}
+
+// Arrays of {t, v} points need dedupe-by-timestamp + re-cap to the most
+// recent N — the generic union merge below (Set-based, no re-cap) can't do
+// that correctly for arrays of objects, so this field is merged by hand
+// instead of going through mergeProgress().
+export function mergeModeHistory(local: ModeHistory, server: ModeHistory): ModeHistory {
+  const out: ModeHistory = {};
+  const keys = new Set([...Object.keys(local ?? {}), ...Object.keys(server ?? {})]);
+  for (const k of keys) {
+    const byTimestamp = new Map<string, HistoryPoint>();
+    for (const p of local?.[k] ?? []) if (p && typeof p.t === 'string') byTimestamp.set(p.t, p);
+    for (const p of server?.[k] ?? []) if (p && typeof p.t === 'string') byTimestamp.set(p.t, p);
+    const points = Array.from(byTimestamp.values()).sort((a, b) => a.t.localeCompare(b.t));
+    out[k] = points.slice(-MODE_HISTORY_CAP);
+  }
+  return out;
 }
 
 export function buildProgressBlob(): ProgressBlob {
@@ -50,12 +81,10 @@ export function buildProgressBlob(): ProgressBlob {
   const stats: Record<string, unknown> = {};
   for (const k of STAT_KEYS) { const v = readJson(k); if (v) stats[k] = v; }
   return {
-    completedDrills:         get(completedDrills),
-    practiceCompletedDrills: get(practiceCompletedDrills),
-    drillFailCounts:         get(drillFailCounts),
-    loginDates:              get(loginDates),
+    loginDates:     get(loginDates),
     stats,
-    countdownBests:          countdownBests(),
+    countdownBests: countdownBests(),
+    modeHistory:    readModeHistory(),
   };
 }
 
@@ -77,9 +106,6 @@ export function mergeProgress(local: any, server: any): any {
 
 function applyBlob(blob: ProgressBlob): void {
   if (!browser || !blob) return;
-  if (Array.isArray(blob.completedDrills)) completedDrills.set(blob.completedDrills);
-  if (Array.isArray(blob.practiceCompletedDrills)) practiceCompletedDrills.set(blob.practiceCompletedDrills);
-  if (blob.drillFailCounts && typeof blob.drillFailCounts === 'object') drillFailCounts.set(blob.drillFailCounts);
   if (Array.isArray(blob.loginDates)) loginDates.set(blob.loginDates);
   if (blob.stats) {
     for (const k of STAT_KEYS) {
@@ -94,6 +120,9 @@ function applyBlob(blob: ProgressBlob): void {
       }
     }
   }
+  if (blob.modeHistory && typeof blob.modeHistory === 'object') {
+    try { localStorage.setItem(MODE_HISTORY_KEY, JSON.stringify(blob.modeHistory)); } catch { /* quota */ }
+  }
 }
 
 /** Pull the server blob, union it with local, apply, and write the union back. */
@@ -106,7 +135,13 @@ export async function pullProgress(): Promise<void> {
       const body = await res.json();
       const server = body?.data;
       if (server && typeof server === 'object') {
-        applyBlob(mergeProgress(buildProgressBlob(), server) as ProgressBlob);
+        const local = buildProgressBlob();
+        const merged = mergeProgress(local, server) as ProgressBlob;
+        // mergeProgress's generic array handling can't correctly merge
+        // {t,v} point arrays (no dedupe-by-timestamp, no re-cap) — replace
+        // whatever it produced for this field with the dedicated merge.
+        merged.modeHistory = mergeModeHistory(local.modeHistory ?? {}, server.modeHistory ?? {});
+        applyBlob(merged);
       }
     }
   } catch { /* offline / guest → keep local only */ }

@@ -100,7 +100,7 @@
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
       </button>
-      <p class="sub-fineprint">From £5.75/month when billed yearly.</p>
+      <p class="sub-fineprint">From £2.42/month when billed yearly.</p>
     </section>
   {/if}
 {/if}

@@ -1,13 +1,13 @@
 // POST /api/xp
 //
-// Computes the user's total XP, level progression, and achievement status.
-// Auth required.
+// Computes the user's achievement status (earned/progress/goal per
+// achievement). Auth required.
 //
 // The client sends a snapshot of localStorage-derived stats in the body
 // (drills, mode counts, login streak, etc.). The server queries DB-side
-// state (daily puzzle solves) and combines both to produce a single XP
-// total. Recomputation is idempotent — same state always yields the same
-// XP — so we don't need an event log.
+// state (daily puzzle solves) and combines both to score achievements.
+// Recomputation is idempotent — same state always yields the same result —
+// so we don't need an event log.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -21,22 +21,12 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-let warnedMissingXpTotalColumn = false;
-
 interface ClientStats {
-  completedDrills?:       number;
-  practiceDrills?:        number;
   sobCorrect?:            number;
-  tdCorrect?:             number;
-  peFullyCorrect?:        number;
   sobBestStreak?:         number;
-  tdBestStreak?:          number;
-  peBestStreak?:          number;
-  countdownBestTotal?:    number;
   countdownBestMax?:      number;
   mixedCountdownBest?:    number;
   loginStreak?:           number;
-  completedCourseIds?:    string[];
 }
 
 function asNumber(n: unknown): number {
@@ -69,46 +59,15 @@ export const POST: RequestHandler = async ({ request }) => {
   const stats: UserStats = {
     dailyPuzzleSolves:     puzzleRes.count ?? 0,
     dailyPuzzleStreak:     puzzleStreak,
-    completedDrills:       asNumber(body.completedDrills),
-    practiceDrills:        asNumber(body.practiceDrills),
     sobCorrect:            asNumber(body.sobCorrect),
-    tdCorrect:             asNumber(body.tdCorrect),
-    peFullyCorrect:        asNumber(body.peFullyCorrect),
     sobBestStreak:         asNumber(body.sobBestStreak),
-    tdBestStreak:          asNumber(body.tdBestStreak),
-    peBestStreak:          asNumber(body.peBestStreak),
-    countdownBestTotal:    asNumber(body.countdownBestTotal),
     countdownBestMax:      asNumber(body.countdownBestMax),
     mixedCountdownBest:    asNumber(body.mixedCountdownBest),
     loginStreak:           asNumber(body.loginStreak),
     chessAccountLinked:    !!profRes.data?.linked_username,
-    // Filter to stable string IDs only — defensive against malformed input.
-    completedCourseIds:    Array.isArray(body.completedCourseIds)
-      ? body.completedCourseIds.filter((s): s is string => typeof s === 'string').slice(0, 50)
-      : [],
   };
 
   const result = computeXp(stats);
-
-  // Fire-and-forget: cache the total XP back on the user's profile so the
-  // leaderboard can read it cheaply (instead of recomputing 50 users'
-  // stats on every render). The write failing is harmless — the next
-  // profile visit fixes it.
-  void supabase
-    .from('profiles')
-    .update({ xp_total: result.totalXp })
-    .eq('user_id', user.id)
-    .then(({ error }) => {
-      if (!error) return;
-      if (/xp_total.*(?:column|schema cache)|(?:column|schema cache).*xp_total/i.test(error.message)) {
-        if (!warnedMissingXpTotalColumn) {
-          warnedMissingXpTotalColumn = true;
-          console.warn('[xp] profiles.xp_total is not migrated; run supabase/profiles_xp_total.sql. XP calculation still succeeded.');
-        }
-        return;
-      }
-      console.warn('[xp] xp_total cache write failed:', error.message);
-    });
 
   return json(result);
 };
