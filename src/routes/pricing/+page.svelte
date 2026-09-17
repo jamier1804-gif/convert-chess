@@ -39,8 +39,8 @@
   }
 
   const FEATURES = [
-    'Unlimited runs on every mode — Safe or Blunder, Puzzle Rush, Mate Rush, Convert It, Hold the Draw',
     'Every loss explained, not just your weakest category — a deeper game pull, every blunder found',
+    'Unlimited runs on every mode — Safe or Blunder, Puzzle Rush, Mate Rush, Convert It, Hold the Draw',
     'Free tier is capped at 5 runs per mode each day',
     'Full leaderboard access on every mode',
     'XP, streaks, and achievements tracking',
@@ -50,27 +50,27 @@
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run and ANALYZE_GAME_LIMIT).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Training modes',       free: 'All 5',   premium: 'All 5' },
-    { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
     { feature: 'Losses scanned for blunders', free: '24', premium: '100' },
     { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
+    { feature: 'Training modes',       free: 'All 5',   premium: 'All 5' },
+    { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
     { feature: 'Leaderboards',         free: '✓',       premium: '✓' },
   ];
 </script>
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="7 days free, then £2.99/month or £29/year. Unlimited runs across every endgame training mode. Cancel anytime." />
+  <meta name="description" content="A deeper scan of your real games, every loss explained, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="7 days free, then £2.99/month or £29/year. Unlimited endgame training." />
+  <meta property="og:description" content="A deeper scan of your real games, every loss explained, plus unlimited endgame training." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
 <div class="page">
   <header class="header">
-    <h1>Play as much as you want.</h1>
-    <p class="sub">7 days free, then £2.99/month or £29/year. Cancel anytime.</p>
+    <h1>Stop losing the same endgames.</h1>
+    <p class="sub">Deeper analysis of your real games, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -143,16 +143,17 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      Every mode runs real positions checked with a real Stockfish engine, and the
-      leaderboards, sync, and analysis all run on servers that cost money.
+      Scanning and explaining your real games runs a real Stockfish engine over every
+      loss, not just a lookup — that takes real server time. Premium goes deeper: more
+      of your games scanned, and every category explained instead of just your worst one.
     </p>
     <p>
-      A subscription is what keeps those servers running and new modes coming — without
+      A subscription is what keeps that analysis running and new modes coming — without
       ads and without selling your data. You pay a fair price, we keep building.
     </p>
     <p>
-      The free tier gives you five runs per mode every day, so you can get a real feel
-      for the training before committing.
+      The free tier gives you a real diagnosis and five runs per mode every day, so you
+      can get a genuine feel for the training before committing.
     </p>
   </section>
 
