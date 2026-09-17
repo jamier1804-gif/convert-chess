@@ -15,31 +15,11 @@ Everything is already wired:
 
 ## Step 1 — Put the code on GitHub (one-time)
 
-Render deploys from a Git repo. This project isn't in git yet:
-
-```bash
-cd /Users/999jammy/convert-chess
-git init
-git add .
-git commit -m "Initial commit"
-```
-
-Then create a repo and push. With the GitHub CLI (`gh`):
-
-```bash
-gh repo create convertchess --private --source=. --push
-```
-
-…or make an empty repo at github.com/new and:
-
-```bash
-git remote add origin https://github.com/<you>/convertchess.git
-git branch -M main
-git push -u origin main
-```
+Render deploys from a Git repo — the code already lives at
+`https://github.com/jamier1804-gif/convert-chess` (private). Just push new
+work with `git push`.
 
 > Your secrets are safe: `.env` is gitignored, so no keys get pushed.
-> A **private** repo is recommended.
 
 ## Step 2 — Create the service on Render
 
@@ -57,7 +37,15 @@ git push -u origin main
    - `PUBLIC_SENTRY_DSN`
    - `SENTRY_DSN`
    - `SCORE_SESSION_SECRET`
+   - `LEMONSQUEEZY_API_KEY`
+   - `LEMONSQUEEZY_STORE_ID`
+   - `LEMONSQUEEZY_WEBHOOK_SECRET`
+   - `LEMONSQUEEZY_MONTHLY_VARIANT_ID`
+   - `LEMONSQUEEZY_YEARLY_VARIANT_ID`
    - `ORIGIN` — leave blank for now (set it in Step 3).
+
+   Lemon Squeezy values come from your Lemon Squeezy dashboard, not `.env`
+   (see "Setting up Lemon Squeezy" below if you haven't created a store yet).
 
    (To see your local values: `cat .env`. Don't paste them anywhere public.)
 5. Click **Deploy**. The first build takes a few minutes (it installs deps,
@@ -84,6 +72,28 @@ git push -u origin main
   a paid instance makes it noticeably sharper.
 - **`STOCKFISH_POOL_SIZE=1`** keeps memory within the 512MB free limit. Raise it
   only on a bigger plan.
+
+## Setting up Lemon Squeezy (payments)
+
+Premium checkout needs a Lemon Squeezy store with a subscription product
+that has two variants (monthly, yearly).
+
+1. Sign up at https://app.lemonsqueezy.com and create a store.
+2. **Store** → note your **Store ID** → `LEMONSQUEEZY_STORE_ID`.
+3. **Settings → API** → create an API key → `LEMONSQUEEZY_API_KEY`.
+4. **Products** → create a subscription product with a monthly and a yearly
+   variant. Open each variant and copy its **Variant ID**:
+   - monthly → `LEMONSQUEEZY_MONTHLY_VARIANT_ID`
+   - yearly → `LEMONSQUEEZY_YEARLY_VARIANT_ID`
+5. **Settings → Webhooks** → create a webhook pointed at
+   `https://<your-render-url>/api/lemonsqueezy/webhook`, subscribed to the
+   `subscription_*` and `order_*` events. Set a signing secret →
+   `LEMONSQUEEZY_WEBHOOK_SECRET`.
+6. Add all five values in Render → your service → **Environment**, and in
+   your local `.env` for testing. Redeploy after saving.
+
+Without these, `/api/checkout/create` fails with "Checkout not configured"
+and the webhook rejects everything with a 401 (no secret to verify against).
 
 ## Troubleshooting
 

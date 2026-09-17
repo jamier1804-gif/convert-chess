@@ -46,3 +46,14 @@ services:
         sync: false
       - key: SCORE_SESSION_SECRET
         sync: false
+      # ── Lemon Squeezy (payments) ──
+      - key: LEMONSQUEEZY_API_KEY
+        sync: false
+      - key: LEMONSQUEEZY_STORE_ID
+        sync: false
+      - key: LEMONSQUEEZY_WEBHOOK_SECRET
+        sync: false
+      - key: LEMONSQUEEZY_MONTHLY_VARIANT_ID
+        sync: false
+      - key: LEMONSQUEEZY_YEARLY_VARIANT_ID
+        sync: false

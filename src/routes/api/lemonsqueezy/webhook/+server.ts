@@ -98,6 +98,7 @@ export const POST: RequestHandler = async ({ request }) => {
           trial_ends_at:                 trialEndsAt,
           subscription_renews_at:        renewsAt,
           subscription_status:           status,
+          subscription_ends_at:          endsAt,
           lemonsqueezy_customer_id:      customerId,
           lemonsqueezy_subscription_id:  subscriptionId,
         })

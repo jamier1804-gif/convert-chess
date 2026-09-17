@@ -131,9 +131,10 @@ function periodResetAt(kind: LimitKind): string | null {
 // ── Tier resolution ──────────────────────────────────────────────────────
 
 interface ProfileTierRow {
-  tier:                TierString | null;
-  trial_ends_at:       string | null;
-  subscription_status: string | null;
+  tier:                  TierString | null;
+  trial_ends_at:         string | null;
+  subscription_status:   string | null;
+  subscription_ends_at:  string | null;
 }
 type TierString = 'free' | 'premium';
 
@@ -145,13 +146,24 @@ export async function getEffectiveTier(userId: string | null): Promise<Tier> {
   if (!userId) return 'free';
   const { data } = await supabase
     .from('profiles')
-    .select('tier, trial_ends_at, subscription_status')
+    .select('tier, trial_ends_at, subscription_status, subscription_ends_at')
     .eq('user_id', userId)
     .maybeSingle<ProfileTierRow>();
   if (!data) return 'free';
 
-  // Premium with an active subscription always wins.
-  if (data.tier === 'premium' && data.subscription_status === 'active') return 'premium';
+  // Active or past-due (payment retry grace period) subscription.
+  if (data.tier === 'premium' &&
+      (data.subscription_status === 'active' || data.subscription_status === 'past_due')) {
+    return 'premium';
+  }
+
+  // Cancelled, but Lemon Squeezy's `ends_at` means they already paid
+  // through this date — keep Premium until then without waiting on a
+  // cron sweeper, the same way trial expiry is checked live below.
+  if (data.subscription_status === 'cancelled' &&
+      data.subscription_ends_at && Date.parse(data.subscription_ends_at) > Date.now()) {
+    return 'premium';
+  }
 
   // Trial in progress (regardless of stored tier).
   if (data.trial_ends_at && Date.parse(data.trial_ends_at) > Date.now()) return 'premium';
