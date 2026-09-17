@@ -738,7 +738,62 @@ _PATTERN_PHRASE = {
 }
 
 
-def _build_blunder_template(drill: "Drill", ledger: list[dict]) -> str:
+def _outcome_label(cp: Optional[int]) -> str:
+    """Bucket a centipawn score (mover's POV) into a plain-English verdict."""
+    if cp is None or cp >= 150:
+        return "winning"
+    if cp <= -300:
+        return "lost"
+    if cp <= -50:
+        return "worse"
+    return "level"
+
+
+def _outcome_swing(
+    engine: "chess.engine.SimpleEngine",
+    fen: str,
+    proposed_uci: str,
+    continuation_uci: list[str],
+) -> Optional[tuple[str, str]]:
+    """
+    Fallback for blunders with no single-capture "headline" loss to point to
+    (common in king/pawn endgames: the loss is positional — opposition,
+    zugzwang, a passed pawn getting through — not a piece falling for free).
+
+    Evaluates the position before the blunder and after the FULL forced
+    sequence, both from the original mover's POV, and buckets each into
+    winning/level/worse/lost. Returns (before_label, after_label), or None
+    if the buckets are the same (nothing to say) or analysis fails.
+    """
+    limit = chess.engine.Limit(depth=STOCKFISH_DEPTH)
+    try:
+        board = chess.Board(fen)
+        mover = board.turn
+        before = engine.analyse(board, limit)
+        before_cp = before["score"].pov(mover).score(mate_score=10_000)
+
+        for uci in [proposed_uci] + continuation_uci:
+            move = chess.Move.from_uci(uci)
+            if move not in board.legal_moves:
+                return None
+            board.push(move)
+
+        after = engine.analyse(board, limit)
+        after_cp = after["score"].pov(mover).score(mate_score=10_000)
+    except Exception:
+        return None
+
+    before_label, after_label = _outcome_label(before_cp), _outcome_label(after_cp)
+    if before_label == after_label:
+        return None
+    return (before_label, after_label)
+
+
+def _build_blunder_template(
+    drill: "Drill",
+    ledger: list[dict],
+    engine: "chess.engine.SimpleEngine | None" = None,
+) -> str:
     """Deterministic, mechanically-verified one-sentence blunder explanation."""
     if len(ledger) < 2:
         return "That move loses material — check the board before committing to it."
@@ -781,6 +836,12 @@ def _build_blunder_template(drill: "Drill", ledger: list[dict]) -> str:
             f"falls for nothing — about {headline['captured_value']} points of material."
         )
 
+    if engine is not None:
+        swing = _outcome_swing(engine, drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
+        if swing:
+            before_label, after_label = swing
+            return f"{phrase} {ref_desc} turns a {before_label} position into a {after_label} one."
+
     return f"{phrase} {ref_desc} refutes the move — replay the sequence to see how."
 
 
@@ -821,13 +882,13 @@ def _build_safe_template(facts: dict, pattern_tag: str = "", eval_delta: Optiona
     return base
 
 
-def generate_explanation(drill: Drill) -> str:
+def generate_explanation(drill: Drill, engine: "chess.engine.SimpleEngine | None" = None) -> str:
     """Build the deterministic, fact-verified template sentence for a drill."""
     if drill.is_safe:
         facts = _extract_safe_facts(drill.fen, drill.proposed_move_uci)
         return _build_safe_template(facts, drill.pattern_tag, drill.eval_delta)
     ledger = _build_ledger(drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
-    return _build_blunder_template(drill, ledger)
+    return _build_blunder_template(drill, ledger, engine)
 
 
 # ── SQL output ────────────────────────────────────────────────────────────────
@@ -1144,13 +1205,20 @@ def main() -> None:
     print(f"  Generated {len(safe_drills)} safe drills.")
 
     # ── Step 4: Build explanations (deterministic templates, no LLM) ──────────
+    # Reopened here (Step 3's instance was closed above): the outcome-swing
+    # fallback for blunders with no single-capture "headline" loss needs a
+    # couple of fresh evals per drill.
     all_drills = blunder_drills + safe_drills
     print(f"\n[4/5] Building {len(all_drills)} explanations (deterministic templates) …")
 
-    for i, drill in enumerate(all_drills):
-        drill.explanation = generate_explanation(drill)
-        if (i + 1) % 100 == 0:
-            print(f"  {i + 1}/{len(all_drills)} explanations done")
+    explain_engine = _open_stockfish()
+    try:
+        for i, drill in enumerate(all_drills):
+            drill.explanation = generate_explanation(drill, explain_engine)
+            if (i + 1) % 100 == 0:
+                print(f"  {i + 1}/{len(all_drills)} explanations done")
+    finally:
+        explain_engine.quit()
 
     # ── Step 5: Write outputs ─────────────────────────────────────────────────
     print(f"\n[5/5] Writing outputs …")
