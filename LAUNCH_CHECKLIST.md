@@ -26,9 +26,9 @@ Source: 2026-09-17 site review (checkout, entitlements, security, positioning). 
 
 ## P3 — content quality (needed to support a coaching promise, not urgent for beta)
 
-- [ ] 760/800 "safe" explanations are the generic "this piece isn't in danger" template — add a concrete reason (threat prevented/allowed, key square, race, eval swing).
-- [ ] 571 blunder explanations just say "replay the sequence to see how" — same fix.
-- [ ] Pattern tags (`sacrifice`, `fork`, `deflection`, etc.) sometimes appear on safe moves without explaining relevance — either explain or drop the tag.
+- [x] **First slice done**: of the 760 generic "isn't in danger" safe explanations, 191 were tagged with a pattern that implies danger (sacrifice/fork/pin/skewer/hangingPiece/trappedPiece/discoveredAttack/deflection/attraction) while explaining nothing about why the move is actually fine — the exact "pattern tag on a safe move with no relevance explained" complaint. Fixed by re-verifying each with a fresh Stockfish eval-swing check (same quantity `find_safe_move()` already computes at generation time, just wasn't persisted) and appending "it looks risky, but Stockfish confirms X" — deliberately NOT naive attacker/defender square geometry, which the generator's own comments note already produced false claims once before. `scripts/enrich_safe_explanations.py` (reusable, idempotent) patched all 4 pool SQL files in place; `scripts/outputs/safe_explanation_enrichment.sql` has the UPDATE statements to run against the live table — **pending**, needs running in Supabase.
+- [ ] Remaining 569 generic-safe explanations (quietMove/defensiveMove tags) — these are often honestly just quiet king/pawn moves where "isn't in danger" is already the whole accurate story; would need threat-detection work (what did this move defend against?) to know which ones actually deserve more, not a blanket rewrite.
+- [ ] 571 blunder fallback explanations ("replay the sequence to see how") — mostly defensiveMove/quietMove tags (514 of 571), which on inspection look concentrated in pawn-endgame theory losses (opposition/zugzwang) where the existing material-loss-based template legitimately finds nothing, since the loss isn't a capture. Needs endgame-theory-aware explanation logic (tablebase-informed), bigger scope than the safe-move fix above.
 
 ## Suggested sequencing
 
