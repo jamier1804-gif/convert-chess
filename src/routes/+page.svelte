@@ -268,9 +268,9 @@
 
 <svelte:head>
   <title>ConvertChess — Train the endgames you actually lose</title>
-  <meta name="description" content="Connect your Lichess or Chess.com account. We scan your recent rated games, find exactly which endgame is costing you rating, and build you a plan to fix it." />
+  <meta name="description" content="Connect your Lichess or Chess.com account. We scan your recent rated games, find the endgame type you lose most often, and build you a plan to fix it." />
   <meta property="og:title" content="ConvertChess — Train the endgames you actually lose" />
-  <meta property="og:description" content="Connect your Lichess or Chess.com account and find out which endgame is costing you rating." />
+  <meta property="og:description" content="Connect your Lichess or Chess.com account and find the endgame type you lose most often." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -315,7 +315,7 @@
                 — close to your {stored.diagnosis.weaknesses[0].baselinePct}% average, but still your worst.
                 Nothing dramatic, but worth a look.
               {:else}
-                versus {stored.diagnosis.weaknesses[0].baselinePct}% in your other endgames.
+                versus your {stored.diagnosis.weaknesses[0].baselinePct}% average across all endgames.
                 Let&rsquo;s fix that.
               {/if}
               {#if otherWeaknessLabels} Also showing up: {otherWeaknessLabels}.{/if}

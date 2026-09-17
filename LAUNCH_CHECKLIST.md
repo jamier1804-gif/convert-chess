@@ -21,8 +21,8 @@ Source: 2026-09-17 site review (checkout, entitlements, security, positioning). 
 
 - [ ] Reposition pricing/homepage around the differentiated story — "find your recurring endgame weakness in real games → train it → replay actual losses" — instead of "unlimited arcade runs," which competes head-on with Chess.com's much bigger bundle.
 - [ ] Rework free/paid split: free = one diagnosis + limited sample + a few real-game replays + unrestricted mode trial; paid = deeper multi-game analysis, all categories, saved/replayable slips, cross-device history, before/after trend, personalized training queue.
-- [ ] Soften homepage metadata claim "find exactly which endgame is costing you rating" (`+page.svelte:269`) — current diagnosis measures loss-rate-after-reaching-category, not causal blame. Fix copy or fix the methodology (verified blunder sweep) to earn the strong claim.
-- [ ] Fix diagnosis baseline/copy mismatch: `diagnose.ts:165` baseline includes the category being evaluated, but UI describes it as "your other endgames."
+- [x] Softened homepage metadata claim: "find exactly which endgame is costing you rating" → "find the endgame type you lose most often" (both `<meta name="description">` and `og:description`). The on-page result copy already used correctly hedged language ("your softest/weak spot") — only the `<head>` tags overclaimed.
+- [x] Fixed diagnosis baseline/copy mismatch: the "versus X% in your other endgames" line was wrong (baseline includes the category itself); changed to "versus your X% average across all endgames," matching what's actually computed and matching the sibling line just above it, which already said this correctly. No change to the underlying methodology/numbers — copy-only fix.
 
 ## P3 — content quality (needed to support a coaching promise, not urgent for beta)
 
