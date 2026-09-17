@@ -744,7 +744,10 @@
   // ── Leaderboard (anti-cheat session token + submit) ──────────────
   let sobSessionToken: string | null = null;
 
-  async function fetchLeaderboardSession() {
+  // Returns true if play should be blocked (free-tier daily cap hit — the
+  // paywall modal is already shown by authedFetch via the 429 it received).
+  // Any other failure (network error, not signed in) fails open.
+  async function fetchLeaderboardSession(): Promise<boolean> {
     sobSessionToken = null;
     try {
       const { authedFetch } = await import('$lib/authedFetch');
@@ -753,8 +756,10 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'safe-or-blunder' }),
       });
+      if (res.status === 429) return true;
       if (res.ok) { const d = await res.json(); sobSessionToken = d?.token ?? null; }
     } catch { /* guest / offline — submit will silently no-op */ }
+    return false;
   }
 
   async function submitRunScore() {
@@ -803,12 +808,16 @@
     runLog = [];
     runOver = false;
     reviewing = false;
-    void fetchLeaderboardSession();
     loadDrills();
   }
 
-  // From the intro screen → hide it and start the first run.
-  function begin() {
+  // From the intro screen → hide it and start the first run. Must await
+  // the session/quota check before starting: it's also where the
+  // free-tier daily cap is enforced, and starting play first would let a
+  // capped user play anyway.
+  async function begin() {
+    const blocked = await fetchLeaderboardSession();
+    if (blocked) return;
     started = true;
     startRun();
   }

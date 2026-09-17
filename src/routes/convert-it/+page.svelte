@@ -243,23 +243,31 @@
   async function startRun() {
     if (!readyToPlay) return;
     unlockAudio();
+    sessionToken = null;
+
+    // Must await: this is also where the free-tier daily cap is enforced
+    // (429 quota_exceeded → authedFetch shows the paywall modal). Starting
+    // the round before this resolves would let a capped user play anyway.
+    const { authedFetch } = await import('$lib/authedFetch');
+    try {
+      const res = await authedFetch('/api/arcade/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: 'convert-it' }),
+      });
+      if (res.status === 429) return; // paywall modal already shown
+      if (res.ok) {
+        const d = await res.json();
+        if (d?.token) sessionToken = d.token;
+      }
+    } catch {
+      // Network error / not signed in — fail open.
+    }
+
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS);
     roundResults = [];
     totalScore = 0;
-    sessionToken = null;
-
-    import('$lib/authedFetch').then(({ authedFetch }) =>
-      authedFetch('/api/arcade/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'convert-it' }),
-      })
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d?.token) sessionToken = d.token; })
-      .catch(() => {});
-
     phase = 'playing';
     await tick();
     startRound();

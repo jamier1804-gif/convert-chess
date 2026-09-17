@@ -135,18 +135,28 @@
     unlockAudio();
     loadPersonalBest();
     sessionToken = null;
-    // Fetch the leaderboard session token in the background — no reason to
-    // make the player wait on it before the board is live.
-    import('$lib/authedFetch').then(({ authedFetch }) =>
-      authedFetch('/api/arcade/session', {
+
+    // Must await this: it's also where the free-tier daily cap is enforced
+    // (server throws a 429 quota_exceeded, which authedFetch turns into the
+    // paywall modal). If we don't wait, a capped user's game starts before
+    // we know they're over the limit.
+    const { authedFetch } = await import('$lib/authedFetch');
+    try {
+      const res = await authedFetch('/api/arcade/session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'countdown' }),
-      })
-    )
-      .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d?.token) sessionToken = d.token; })
-      .catch(() => { /* session fetch failed; submitScore will silently no-op */ });
+      });
+      if (res.status === 429) return; // paywall modal already shown
+      if (res.ok) {
+        const d = await res.json();
+        if (d?.token) sessionToken = d.token;
+      }
+    } catch {
+      // Network error / not signed in — fail open, let them play;
+      // submitScore will silently no-op without a token.
+    }
+
     startGame();
   }
 
