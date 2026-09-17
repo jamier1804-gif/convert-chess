@@ -95,7 +95,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock unlimited chat, diagnoses, game reviews and drills. Try Premium free for 7 days — cancel anytime.
+        Unlock unlimited runs on every mode and a deeper scan of your losses. Try Premium free for 7 days — cancel anytime.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

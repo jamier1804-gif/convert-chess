@@ -75,6 +75,25 @@ export async function createCheckout(args: CheckoutArgs): Promise<string> {
   return url;
 }
 
+// Cancels a subscription immediately (not "at period end" — used for
+// account deletion, where continuing to bill someone with no account left
+// to manage the subscription from would be indefensible). Best-effort:
+// callers should swallow failures rather than block deletion on them.
+export async function cancelSubscription(subscriptionId: string): Promise<void> {
+  const apiKey = need('LEMONSQUEEZY_API_KEY');
+  const res = await fetch(`${API_BASE}/subscriptions/${subscriptionId}`, {
+    method: 'DELETE',
+    headers: {
+      'Accept':        'application/vnd.api+json',
+      'Authorization': `Bearer ${apiKey}`,
+    },
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`Lemon Squeezy subscription cancel failed (${res.status}): ${txt}`);
+  }
+}
+
 // HMAC-SHA256 verification of webhook payloads. LS sends the signature in
 // the `X-Signature` header; we compute the same over the raw request body
 // and compare in constant time.

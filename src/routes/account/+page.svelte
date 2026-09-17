@@ -8,7 +8,35 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import { currentUser, authLoading, signOut } from '$lib/stores/auth';
+  import { authedFetch } from '$lib/authedFetch';
   import '$lib/styles/theme.css';
+
+  let deleting = false;
+  let deleteError = '';
+
+  async function handleDeleteAccount() {
+    deleteError = '';
+    const confirmed = window.confirm(
+      'Delete your account? This permanently removes your progress, scores, and personal data, and cancels any active subscription. This cannot be undone.'
+    );
+    if (!confirmed) return;
+
+    deleting = true;
+    try {
+      const res = await authedFetch('/api/account', { method: 'DELETE' });
+      if (!res.ok) {
+        const b = await res.json().catch(() => ({}));
+        deleteError = b?.message ?? `Could not delete account (${res.status})`;
+        deleting = false;
+        return;
+      }
+      await signOut();
+      goto('/');
+    } catch (e: any) {
+      deleteError = e?.message ?? 'Could not delete account';
+      deleting = false;
+    }
+  }
 
   // Bounce non-signed-in users back to home — there's nothing on this page
   // they can use. Wait until auth has resolved so we don't bounce mid-load.
@@ -71,8 +99,11 @@
             <div class="action-title">Delete account</div>
             <div class="action-desc">Permanently delete your account, progress, and personal data. This cannot be undone.</div>
           </div>
-          <button class="btn-danger" disabled title="Coming soon">Delete account</button>
+          <button class="btn-danger" disabled={deleting} on:click={handleDeleteAccount}>
+            {deleting ? 'Deleting…' : 'Delete account'}
+          </button>
         </div>
+        {#if deleteError}<p class="delete-error">{deleteError}</p>{/if}
       </section>
     {:else}
       <p class="muted">Loading…</p>
@@ -154,6 +185,9 @@
   }
   .btn-danger:hover:not(:disabled) { background: rgba(248,113,113,0.08); border-color: rgba(248,113,113,0.6); }
   .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+  .delete-error {
+    color: #f87171; font-size: 0.85rem; margin: 10px 0 0;
+  }
 
   .muted { color: #555; font-size: 0.88rem; }
 </style>

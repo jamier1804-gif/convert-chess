@@ -532,9 +532,9 @@
 
   <footer class="app-footer">
     <div class="footer-links">
-      <span>Privacy Policy</span>
-      <span>Terms of Service</span>
-      <span>Support</span>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/support">Support</a>
     </div>
     <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
   </footer>
@@ -729,8 +729,8 @@
     color: #4a4843; font-size: 0.8rem; font-weight: 500;
   }
   .footer-links { display: flex; gap: 24px; }
-  .footer-links span { cursor: pointer; }
-  .footer-links span:hover { color: #8f8c85; }
+  .footer-links a { color: inherit; text-decoration: none; }
+  .footer-links a:hover { color: #8f8c85; }
 
   @media (max-width: 640px) {
     .page-root { padding: 0 16px; }

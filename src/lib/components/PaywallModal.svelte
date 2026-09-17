@@ -86,8 +86,7 @@
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
             <li>Unlimited runs on every arcade mode</li>
-            <li>Full score history and skill trends</li>
-            <li>Every leaderboard, every time period</li>
+            <li>Deeper loss analysis — every category explained, not just your weakest</li>
             <li>Cancel anytime — no charge if you cancel before day 7</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
