@@ -3,13 +3,24 @@
 -- Run in: Supabase Dashboard > SQL Editor
 -- ============================================================
 
--- profiles: replace open policy with auth-scoped writes
+-- profiles: replace open policy with auth-scoped reads/writes.
+--
+-- Was: "Profiles are publicly readable" USING (true) — any anon-key holder
+-- (i.e. anyone, since the anon key ships in the client bundle) could read
+-- every column of every user's row via a raw PostgREST call, including
+-- lemonsqueezy_customer_id / lemonsqueezy_subscription_id and billing
+-- status. That was never actually needed: leaderboards are denormalized
+-- onto arcade_scores/countdown_scores (username + avatar stored directly
+-- on each score row), and every browser-side query against `profiles` in
+-- the app only ever fetches the signed-in user's own row. Server routes
+-- use the service-role key, which bypasses RLS entirely, so this doesn't
+-- affect them.
 DROP POLICY IF EXISTS "Public profiles access" ON profiles;
+DROP POLICY IF EXISTS "Profiles are publicly readable" ON profiles;
 
--- Anyone can read profiles (needed for leaderboard join)
-CREATE POLICY "Profiles are publicly readable"
+CREATE POLICY "Users can read own profile"
   ON profiles FOR SELECT
-  USING (true);
+  USING (auth.uid()::text = user_id);
 
 -- Only the authenticated user can write their own profile
 CREATE POLICY "Users can manage own profile"
