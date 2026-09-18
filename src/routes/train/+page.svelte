@@ -35,6 +35,7 @@
     ensureRepairPlan,
     recordRepairDrill,
     canAccessRepairSession,
+    repairPlan,
     REPAIR_SESSION_DRILLS,
     sessionSpec,
   } from '$lib/training/repairPlan';
@@ -56,7 +57,7 @@
   const requestedPlanSession = Number(get(page).url.searchParams.get('session'));
   const planMode = get(page).url.searchParams.get('plan') === '1' && Number.isFinite(requestedPlanSession);
   const planSession = Math.max(1, Math.min(14, Math.floor(requestedPlanSession) || 1));
-  const planSessionSpec = sessionSpec(planSession);
+  let planSessionSpec = sessionSpec(planSession);
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -228,13 +229,14 @@
     track('train_drill_graded', { category, kind: drill?.kind, correct, score: next.score });
 
     let repairCompleted = false;
-    if (planMode && $diagnosis?.diagnosis.weakest) {
+    if (planMode && $diagnosis?.diagnosis.weakest && drill) {
       const result = recordRepairDrill({
         diagnosisAt: $diagnosis.storedAt,
         username: $diagnosis.username,
         category,
         session: planSession,
         correct,
+        kind: drill.kind,
       });
       repairCompleted = result.justCompleted;
     }
@@ -565,6 +567,8 @@
 
     await tick();
     if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
+
+    if (planMode) planSessionSpec = sessionSpec(planSession, get(repairPlan));
 
     const pools = await loadPools(category);
     stream = createStream(pools, planMode ? planSessionSpec.kinds : undefined);

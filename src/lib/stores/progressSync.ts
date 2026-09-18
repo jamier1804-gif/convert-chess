@@ -11,7 +11,8 @@
 import { get } from 'svelte/store';
 import { browser } from '$app/environment';
 import { loginDates } from './progress';
-import { hydrateRepairPlan, type RepairPlanState } from '$lib/training/repairPlan';
+import { hydrateRepairPlan, type RepairPlanState, type RepairSessionRecord } from '$lib/training/repairPlan';
+import type { DrillKind } from '$lib/training/drills';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -79,6 +80,20 @@ export function mergeModeHistory(local: ModeHistory, server: ModeHistory): ModeH
   return out;
 }
 
+function mergeByKind(
+  a: RepairSessionRecord['byKind'],
+  b: RepairSessionRecord['byKind'],
+): RepairSessionRecord['byKind'] {
+  if (!a) return b;
+  if (!b) return a;
+  const out: NonNullable<RepairSessionRecord['byKind']> = { ...a };
+  for (const [kind, bv] of Object.entries(b) as [DrillKind, { attempts: number; correct: number }][]) {
+    const av = out[kind];
+    out[kind] = !av ? bv : { attempts: Math.max(av.attempts, bv.attempts), correct: Math.max(av.correct, bv.correct) };
+  }
+  return out;
+}
+
 export function mergeRepairPlans(
   local: RepairPlanState | null | undefined,
   server: RepairPlanState | null | undefined,
@@ -103,6 +118,7 @@ export function mergeRepairPlans(
       completedAt: !a.completedAt ? b.completedAt
         : !b.completedAt ? a.completedAt
           : a.completedAt > b.completedAt ? a.completedAt : b.completedAt,
+      byKind: mergeByKind(a.byKind, b.byKind),
     };
   }
   return { ...server, startedAt: local.startedAt < server.startedAt ? local.startedAt : server.startedAt, sessions };

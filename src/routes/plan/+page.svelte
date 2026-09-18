@@ -6,6 +6,7 @@
   import { diagnosis } from '$lib/import/diagnosisStore';
   import { startReplaySession } from '$lib/import/replayStore';
   import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
+  import { diagnoseMechanism } from '$lib/import/mechanism';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
@@ -26,7 +27,7 @@
   $: plan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
   $: complete = completedSessionCount(plan);
   $: current = currentSessionNumber(plan);
-  $: today = sessionSpec(current);
+  $: today = sessionSpec(current, plan);
   $: currentRecord = plan?.sessions[String(current)] ?? null;
   $: planFinished = complete >= REPAIR_PLAN_SESSIONS;
   $: sessionUnlocked = canAccessRepairSession(current, $isPremium);
@@ -42,6 +43,8 @@
   $: trainingAttempts = completedRecords.reduce((sum, item) => sum + item.attempts, 0);
   $: trainingCorrect = completedRecords.reduce((sum, item) => sum + item.correct, 0);
   $: trainingAccuracy = trainingAttempts ? Math.round((trainingCorrect / trainingAttempts) * 100) : null;
+  $: mechanismBreakdown = stored ? diagnoseMechanism(stored.positions, stored.unexplained) : [];
+  $: topMechanism = mechanismBreakdown[0] ?? null;
   let checkoutWelcome = false;
   let activationPending = false;
 
@@ -148,6 +151,21 @@
       </div>
     </section>
 
+    {#if topMechanism}
+      <section class="why-card">
+        <span class="section-label">Why, not just how often</span>
+        <h2>{topMechanism.label}</h2>
+        <p>{topMechanism.insight}</p>
+        {#if mechanismBreakdown.length > 1}
+          <ul class="mechanism-list">
+            {#each mechanismBreakdown as m}
+              <li><span class="mechanism-pct">{m.pct}%</span><span>{m.label}</span></li>
+            {/each}
+          </ul>
+        {/if}
+      </section>
+    {/if}
+
     {#if complete > 0 && !$currentUser}
       <aside class="save-plan">
         <div>
@@ -228,7 +246,7 @@
         <span class="section-label">The programme</span>
         <h2>What comes next</h2>
         <ol class="roadmap">
-          {#each Array.from({ length: REPAIR_PLAN_SESSIONS }, (_, i) => sessionSpec(i + 1)) as item}
+          {#each Array.from({ length: REPAIR_PLAN_SESSIONS }, (_, i) => sessionSpec(i + 1, plan)) as item}
             <li class:done={!!plan?.sessions[String(item.number)]?.completedAt} class:active={item.number === current}>
               <span class="roadmap-index">{plan?.sessions[String(item.number)]?.completedAt ? '✓' : item.number}</span>
               <span><strong>{item.label}</strong><small>{item.focus === 'baseline' ? 'Assessment' : item.focus}</small></span>
@@ -277,10 +295,16 @@
   .proof-strip strong { display: block; color: #e9e6df; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
   .proof-strip span { display: block; margin-top: 4px; color: #77746d; font-size: 0.72rem; line-height: 1.35; }
 
-  .today-card, .evidence-card, .roadmap-card, .empty-card {
+  .today-card, .evidence-card, .roadmap-card, .empty-card, .why-card {
     background: linear-gradient(150deg, #181813, #11110f);
     border: 1px solid #2c2a25; border-radius: 20px;
   }
+  .why-card { padding: 22px 25px; margin: 0 0 20px; }
+  .why-card h2 { margin: 7px 0 0; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .why-card p { color: #aaa79f; line-height: 1.6; margin: 10px 0 0; }
+  .mechanism-list { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid #232219; display: flex; flex-direction: column; gap: 8px; }
+  .mechanism-list li { display: flex; align-items: baseline; gap: 10px; color: #85827a; font-size: 0.82rem; }
+  .mechanism-pct { color: #c8d8a0; font-weight: 800; font-variant-numeric: tabular-nums; min-width: 34px; }
   .save-plan {
     display: flex; align-items: center; justify-content: space-between; gap: 20px;
     margin: -8px 0 20px; padding: 14px 16px;

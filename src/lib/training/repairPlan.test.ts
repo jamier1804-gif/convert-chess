@@ -7,8 +7,11 @@ import {
   currentSessionNumber,
   ensureRepairPlan,
   recordRepairDrill,
+  repairPlan,
   sessionSpec,
+  weakestKinds,
 } from './repairPlan';
+import { get } from 'svelte/store';
 
 describe('repair plan', () => {
   it('keeps the first session free and requires Premium after it', () => {
@@ -37,7 +40,7 @@ describe('repair plan', () => {
     };
     let result;
     for (let i = 0; i < REPAIR_SESSION_DRILLS; i++) {
-      result = recordRepairDrill({ ...identity, correct: i !== 2 });
+      result = recordRepairDrill({ ...identity, correct: i !== 2, kind: 'judge' });
     }
     expect(result!.justCompleted).toBe(true);
     expect(result!.record).toMatchObject({ attempts: 5, correct: 4 });
@@ -45,6 +48,35 @@ describe('repair plan', () => {
     const plan = ensureRepairPlan(identity);
     expect(completedSessionCount(plan)).toBe(1);
     expect(currentSessionNumber(plan)).toBe(2);
+  });
+
+  it('tracks per-kind accuracy and repeats missed kinds in later transfer-test sessions', () => {
+    const identity = {
+      diagnosisAt: '2099-03-01T00:00:00.000Z',
+      username: 'repair-plan-test',
+      category: 'rook' as const,
+      session: 1,
+    };
+    // Session 1: consistently miss 'hold', consistently get 'judge' right.
+    recordRepairDrill({ ...identity, correct: false, kind: 'hold' });
+    recordRepairDrill({ ...identity, correct: false, kind: 'hold' });
+    recordRepairDrill({ ...identity, correct: false, kind: 'hold' });
+    recordRepairDrill({ ...identity, correct: true, kind: 'judge' });
+    recordRepairDrill({ ...identity, correct: true, kind: 'judge' });
+
+    const plan = get(repairPlan)!;
+    // 'hold': 3 attempts, 0 correct → below threshold, enough attempts to count.
+    // 'judge': only 2 attempts → not enough data to judge either way.
+    expect(weakestKinds(plan, 5)).toEqual(['hold']);
+
+    // Session 5 is the first 'mixed' (transfer test) session in the sequence.
+    const spec = sessionSpec(5, plan);
+    expect(spec.focus).toBe('mixed');
+    expect(spec.kinds).toEqual(['hold']);
+    expect(spec.label).toContain('Repeat');
+
+    // A non-mixed session stays on its fixed kind pair regardless of weak kinds.
+    expect(sessionSpec(2, plan).kinds).toEqual(sessionSpec(2).kinds);
   });
 
   it('starts over when a fresh diagnosis creates a new plan', () => {

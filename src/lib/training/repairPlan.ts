@@ -8,7 +8,7 @@
 import { browser } from '$app/environment';
 import { get, writable } from 'svelte/store';
 import type { EndgameCategory } from '$lib/endgame/categories';
-import type { DrillKind } from './drills';
+import { KIND_LABEL, type DrillKind } from './drills';
 
 const KEY = 'cc-repair-plan';
 
@@ -22,6 +22,10 @@ export interface RepairSessionRecord {
   correct: number;
   startedAt: string;
   completedAt: string | null;
+  /** Per-drill-kind tally within this session — what session content adapts
+   *  on (see `weakestKinds`). Optional so plans synced from before this field
+   *  existed still parse; treated as empty when absent. */
+  byKind?: Partial<Record<DrillKind, { attempts: number; correct: number }>>;
 }
 
 export interface RepairPlanState {
@@ -124,10 +128,70 @@ export function hydrateRepairPlan(value: RepairPlanState): void {
   store.set(value);
 }
 
-export function sessionSpec(number: number): RepairSessionSpec {
+/** A kind needs at least this many graded attempts (across prior sessions)
+ *  before its accuracy says anything — one bad drill isn't a pattern. */
+const MIN_KIND_ATTEMPTS = 3;
+/** Below this accuracy, a kind counts as a concept the plan should repeat. */
+const WEAK_KIND_ACCURACY = 0.7;
+
+/**
+ * Which drill kinds the player has actually been missing, aggregated across
+ * every session completed before `beforeSession` — worst accuracy first,
+ * capped to two so a repeat session stays focused rather than becoming
+ * "everything again". [] when there isn't enough data yet, or nothing is
+ * actually below threshold.
+ */
+export function weakestKinds(
+  plan: RepairPlanState | null | undefined,
+  beforeSession: number,
+): DrillKind[] {
+  if (!plan) return [];
+  const totals: Record<DrillKind, { attempts: number; correct: number }> = {
+    judge: { attempts: 0, correct: 0 },
+    solve: { attempts: 0, correct: 0 },
+    convert: { attempts: 0, correct: 0 },
+    hold: { attempts: 0, correct: 0 },
+  };
+  for (const [key, record] of Object.entries(plan.sessions)) {
+    if (Number(key) >= beforeSession) continue;
+    for (const [kind, tally] of Object.entries(record.byKind ?? {}) as [
+      DrillKind,
+      { attempts: number; correct: number },
+    ][]) {
+      totals[kind].attempts += tally.attempts;
+      totals[kind].correct += tally.correct;
+    }
+  }
+  return (Object.keys(totals) as DrillKind[])
+    .map((kind) => ({ kind, ...totals[kind], accuracy: totals[kind].attempts ? totals[kind].correct / totals[kind].attempts : 1 }))
+    .filter((t) => t.attempts >= MIN_KIND_ATTEMPTS && t.accuracy < WEAK_KIND_ACCURACY)
+    .sort((a, b) => a.accuracy - b.accuracy || b.attempts - a.attempts)
+    .slice(0, 2)
+    .map((t) => t.kind);
+}
+
+/**
+ * A session's plan — for 'mixed' ("transfer test") sessions, adapts to
+ * whatever drill kinds the player has actually been missing so far, instead
+ * of always testing the same fixed four-kind mix. Every other focus stays
+ * fixed: it already targets a specific pair of kinds by design.
+ */
+export function sessionSpec(number: number, plan?: RepairPlanState | null): RepairSessionSpec {
   const safeNumber = Math.max(1, Math.min(REPAIR_PLAN_SESSIONS, Math.floor(number) || 1));
   const focus = FOCUS_SEQUENCE[safeNumber - 1];
-  return { number: safeNumber, focus, ...FOCUS_COPY[focus] };
+  const base: RepairSessionSpec = { number: safeNumber, focus, ...FOCUS_COPY[focus] };
+  if (focus !== 'mixed') return base;
+
+  const weak = weakestKinds(plan, safeNumber);
+  if (!weak.length) return base;
+
+  const names = weak.map((k) => KIND_LABEL[k]).join(' and ');
+  return {
+    ...base,
+    kinds: weak,
+    label: `Repeat: ${names}`,
+    description: `You're missing ${names.toLowerCase()} drills more than the rest — this session repeats just those until it holds.`,
+  };
 }
 
 export function ensureRepairPlan(input: {
@@ -173,6 +237,7 @@ export function recordRepairDrill(input: {
   category: EndgameCategory;
   session: number;
   correct: boolean;
+  kind: DrillKind;
 }): { record: RepairSessionRecord; justCompleted: boolean } {
   const plan = ensureRepairPlan(input);
   const key = String(Math.max(1, Math.min(REPAIR_PLAN_SESSIONS, input.session)));
@@ -181,11 +246,20 @@ export function recordRepairDrill(input: {
 
   const now = new Date().toISOString();
   const attempts = Math.min(REPAIR_SESSION_DRILLS, (existing?.attempts ?? 0) + 1);
+  const priorKind = existing?.byKind?.[input.kind] ?? { attempts: 0, correct: 0 };
+  const byKind: RepairSessionRecord['byKind'] = {
+    ...existing?.byKind,
+    [input.kind]: {
+      attempts: priorKind.attempts + 1,
+      correct: priorKind.correct + (input.correct ? 1 : 0),
+    },
+  };
   const record: RepairSessionRecord = {
     attempts,
     correct: Math.min(attempts, (existing?.correct ?? 0) + (input.correct ? 1 : 0)),
     startedAt: existing?.startedAt ?? now,
     completedAt: attempts >= REPAIR_SESSION_DRILLS ? now : null,
+    byKind,
   };
 
   store.set({ ...plan, sessions: { ...plan.sessions, [key]: record } });
