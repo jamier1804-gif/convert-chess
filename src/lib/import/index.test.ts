@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scopeSweepCandidatesForTier, type AccountAnalysis } from './index';
+import { scopeSweepCandidatesForTier, sliceSweepCandidates, type AccountAnalysis } from './index';
 import type { EndgameSweepCandidate } from './types';
 
 // scopeSweepCandidatesForTier is the real free/Premium enforcement boundary
@@ -66,6 +66,32 @@ describe('scopeSweepCandidatesForTier', () => {
     const analysis = baseAnalysis('rook');
     const originalLength = analysis.sweepCandidates.length;
     scopeSweepCandidatesForTier(analysis, 'free');
+    expect(analysis.sweepCandidates).toHaveLength(originalLength);
+  });
+});
+
+// sliceSweepCandidates lets a single cached (max-limit) analysis correctly
+// serve both free and Premium callers by capping the count at read time —
+// see /api/analyze, which always computes/caches at ANALYZE_GAME_LIMIT_MAX
+// and slices down per the caller's actual tier.
+describe('sliceSweepCandidates', () => {
+  it('caps sweepCandidates to the given limit, keeping the newest-first order', () => {
+    const analysis = baseAnalysis('rook');
+    const sliced = sliceSweepCandidates(analysis, 3);
+    expect(sliced.sweepCandidates).toHaveLength(3);
+    expect(sliced.sweepCandidates).toEqual(analysis.sweepCandidates.slice(0, 3));
+  });
+
+  it('is a no-op when the analysis already has fewer candidates than the limit', () => {
+    const analysis = baseAnalysis('rook');
+    const sliced = sliceSweepCandidates(analysis, 100);
+    expect(sliced.sweepCandidates).toHaveLength(analysis.sweepCandidates.length);
+  });
+
+  it('does not mutate the original analysis object', () => {
+    const analysis = baseAnalysis('rook');
+    const originalLength = analysis.sweepCandidates.length;
+    sliceSweepCandidates(analysis, 2);
     expect(analysis.sweepCandidates).toHaveLength(originalLength);
   });
 });

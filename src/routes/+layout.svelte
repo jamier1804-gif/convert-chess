@@ -1,6 +1,6 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
-  import favicon from '$lib/assets/favicon.svg';
+  import { SITE_URL } from '$lib/siteUrl';
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
   import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
@@ -11,19 +11,12 @@
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify } from '$lib/analytics';
-  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
 
   let { children } = $props();
 
   let unsubscribeAuth = () => {};
 
   onMount(() => {
-    // Warm the shared Stockfish worker as early as possible (site-wide,
-    // not per-page) so by the time someone actually navigates into Mate
-    // Rush, the WASM fetch+compile has likely already finished in the
-    // background instead of showing "Loading engine…".
-    getSharedStockfish();
-
     unsubscribeAuth = initAuth((uid) => {
       initProfile(uid);
       loadUserTier(uid);
@@ -63,6 +56,9 @@
   // sign in), and the legal/support pages. `?signin=1` forces the modal
   // open anyway (used when a signed-out visitor takes an action, like
   // starting a trial, that actually requires an account).
+  // Keep in sync with static/sitemap.xml — that file is static (not derived
+  // from this set) since it needs absolute canonical URLs and SvelteKit has
+  // no build step here to generate one from this list automatically.
   const PUBLIC_ROUTES = new Set(['/', '/pricing', '/privacy', '/terms', '/support']);
   let onPublicRoute = $derived(PUBLIC_ROUTES.has($page.route.id ?? ''));
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
@@ -72,7 +68,9 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" href={favicon} />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <!-- No default <title>/description here on purpose: every route sets its
        own, and unlike <title> (which SvelteKit dedupes, non-deterministically
        across layout+page), duplicate <meta name="description"> tags both
@@ -81,8 +79,14 @@
        over each page's specific one. -->
   <meta property="og:site_name" content="ConvertChess" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="{$page.url.origin}/logo1.png" />
-  <meta property="og:url" content={$page.url.href} />
+  <meta property="og:image" content="{SITE_URL}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Canonical origin, not $page.url.origin — Render also serves this app
+       on its own onrender.com domain, and we never want that showing up as
+       the canonical URL in a social preview or search result. -->
+  <meta property="og:url" content="{SITE_URL}{$page.url.pathname}" />
+  <link rel="canonical" href="{SITE_URL}{$page.url.pathname}" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 

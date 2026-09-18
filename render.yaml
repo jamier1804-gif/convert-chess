@@ -28,6 +28,18 @@ services:
       # deploy, set this to your real URL, e.g. https://convertchess.onrender.com
       - key: ORIGIN
         sync: false
+      # adapter-node's getClientAddress() reads the raw socket address by
+      # default, which behind Render's edge proxy is Render's OWN address
+      # for every request — not the visitor's. That silently turned
+      # /api/analyze's per-IP rate limit into one shared limit for the
+      # entire site. Render adds exactly one X-Forwarded-For hop, so
+      # XFF_DEPTH=1 picks the real client IP (the entry closest to the
+      # server) rather than trusting the whole header, which a client could
+      # otherwise spoof by prepending arbitrary IPs of their own.
+      - key: ADDRESS_HEADER
+        value: x-forwarded-for
+      - key: XFF_DEPTH
+        value: "1"
       # ── Secrets / project config — set these in the Render dashboard ──
       # (these are the keys in your local .env; copy each value across)
       - key: ANTHROPIC_API_KEY

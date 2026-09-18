@@ -39,11 +39,10 @@
   }
 
   const FEATURES = [
-    'Every loss explained, not just your weakest category — a deeper game pull, every blunder found',
+    'Analysis of up to 100 of your recent losses and draws, not 24 — more blunders actually found',
+    'Every endgame category explained where we find a clear turning point, not just your weakest',
     'Unlimited runs on every mode — Safe or Blunder, Puzzle Rush, Mate Rush, Convert It, Hold the Draw',
-    'Free tier is capped at 5 runs per mode each day',
-    'Full leaderboard access on every mode',
-    'XP, streaks, and achievements tracking',
+    'A training plan built from what you actually lose to, not a generic curriculum',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -53,7 +52,7 @@
   // tiers get all 5 modes, both get leaderboards) diluted the contrast and
   // made Premium look barely different from Free at a glance.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Losses scanned for blunders', free: '24', premium: '100' },
+    { feature: 'Losses & draws scanned for blunders', free: '24', premium: '100' },
     { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
     { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
   ];
@@ -61,9 +60,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="A deeper scan of your real games, every loss explained, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime." />
+  <meta name="description" content="A deeper scan of your real games, every endgame category explained, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="A deeper scan of your real games, every loss explained, plus unlimited endgame training." />
+  <meta property="og:description" content="A deeper scan of your real games, every endgame category explained, plus unlimited endgame training." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -144,9 +143,9 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      Scanning and explaining your real games runs a real Stockfish engine over every
-      loss, not just a lookup — that takes real server time. Premium goes deeper: more
-      of your games scanned, and every category explained instead of just your worst one.
+      Every explanation comes from a real chess engine looking at your actual position,
+      not a canned tip. Premium goes deeper: more of your games scanned, and every
+      category explained instead of just your worst one.
     </p>
     <p>
       A subscription is what keeps that analysis running and new modes coming — without

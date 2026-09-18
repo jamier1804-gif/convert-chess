@@ -1,5 +1,11 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
-import { SCORE_SESSION_SECRET } from '$env/static/private';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createClient } from '@supabase/supabase-js';
+import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SUPABASE_SERVICE_ROLE_KEY, SCORE_SESSION_SECRET } from '$env/static/private';
+
+const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 // Arcade modes eligible for a leaderboard. Add a mode here (and wire its
 // client) to open its leaderboard — the table + endpoints are generic.
@@ -23,32 +29,81 @@ function sign(payload: string): string {
   return createHmac('sha256', SCORE_SESSION_SECRET).update(payload).digest('base64url');
 }
 
-export function makeArcadeToken(mode: string, userId: string): string {
-  const payload = Buffer.from(JSON.stringify({ mode, userId, iat: Date.now() })).toString('base64url');
+// Signed AND single-use: the signature alone used to be the whole check,
+// which meant a valid token could be replayed against /api/arcade/score any
+// number of times within its hour-long validity, each time with a
+// different (client-supplied) score. `jti` gives each issued token a row in
+// `arcade_sessions` (see supabase/arcade_sessions.sql) that redemption
+// claims atomically, so a second submission with the same token is
+// rejected regardless of how "valid" the signature still is.
+//
+// Best-effort self-cleanup of old rows on every issuance — no cron needed
+// for a table that only ever holds a few hours of recent sessions.
+async function pruneOldSessions(): Promise<void> {
+  try {
+    await supabase.from('arcade_sessions').delete().lt('created_at', new Date(Date.now() - 2 * MAX_SESSION_AGE_MS).toISOString());
+  } catch (e: any) {
+    console.warn('[arcadeToken] prune failed:', e?.message ?? e);
+  }
+}
+
+export async function createArcadeSession(mode: string, userId: string): Promise<string> {
+  const jti = randomBytes(16).toString('base64url');
+  const { error: dbErr } = await supabase.from('arcade_sessions').insert({ jti, user_id: userId, mode });
+  if (dbErr) throw new Error(`arcade_sessions insert failed: ${dbErr.message}`);
+  void pruneOldSessions();
+
+  const payload = Buffer.from(JSON.stringify({ mode, userId, jti, iat: Date.now() })).toString('base64url');
   return `${payload}.${sign(payload)}`;
 }
 
-export function verifyArcadeToken(token: string, expectedMode: string, expectedUserId: string): boolean {
+/** Verifies the signature/expiry/identity match WITHOUT consuming the token. */
+function parseAndVerify(
+  token: string,
+  expectedMode: string,
+  expectedUserId: string,
+): { mode: string; userId: string; jti: string; iat: number } | null {
   const parts = token.split('.');
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
   const [payload, sig] = parts;
 
   const expected = sign(payload);
   try {
-    if (!timingSafeEqual(Buffer.from(sig, 'base64url'), Buffer.from(expected, 'base64url'))) return false;
+    if (!timingSafeEqual(Buffer.from(sig, 'base64url'), Buffer.from(expected, 'base64url'))) return null;
   } catch {
-    return false;
+    return null;
   }
 
-  let data: { mode: string; userId: string; iat: number };
+  let data: { mode: string; userId: string; jti: string; iat: number };
   try {
     data = JSON.parse(Buffer.from(payload, 'base64url').toString());
   } catch {
-    return false;
+    return null;
   }
 
-  if (data.mode !== expectedMode || data.userId !== expectedUserId) return false;
-  if (Date.now() - data.iat > MAX_SESSION_AGE_MS) return false;
+  if (data.mode !== expectedMode || data.userId !== expectedUserId) return null;
+  if (typeof data.jti !== 'string' || !data.jti) return null;
+  if (Date.now() - data.iat > MAX_SESSION_AGE_MS) return null;
 
-  return true;
+  return data;
+}
+
+/** Verifies the token, then atomically claims its `arcade_sessions` row — returns true at most once per issued token. */
+export async function redeemArcadeToken(token: string, expectedMode: string, expectedUserId: string): Promise<boolean> {
+  const data = parseAndVerify(token, expectedMode, expectedUserId);
+  if (!data) return false;
+
+  const { data: claimed, error: dbErr } = await supabase
+    .from('arcade_sessions')
+    .update({ consumed_at: new Date().toISOString() })
+    .eq('jti', data.jti)
+    .eq('user_id', data.userId)
+    .eq('mode', data.mode)
+    .is('consumed_at', null)
+    .select('jti');
+  if (dbErr) {
+    console.error('[arcadeToken] redeem failed:', dbErr.message);
+    return false;
+  }
+  return !!claimed && claimed.length === 1;
 }

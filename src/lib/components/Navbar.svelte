@@ -58,6 +58,8 @@
       <a href="/" class="nav-link">Home</a>
       {#if $currentUser}
         <a href="/profile" class="nav-link">Progress</a>
+      {:else}
+        <a href="/pricing" class="nav-link">Pricing</a>
       {/if}
       {#if $currentUser && $tierState.loaded && !$isPremium}
         <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">

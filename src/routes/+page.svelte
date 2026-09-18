@@ -263,6 +263,13 @@
       platform = $diagnosis.platform;
       phase = 'done';
     }
+    // Warm the shared Stockfish worker as early as possible from the hub
+    // page everyone lands on before picking a mode — was previously warmed
+    // from the root layout on EVERY route (Pricing, Privacy, Support...),
+    // most of which never touch the engine at all. getSharedStockfish() is
+    // a module-level singleton, so a mode page's own call later is a no-op
+    // if this already finished (or just awaits the same in-flight init).
+    getSharedStockfish();
   });
 </script>
 
@@ -463,7 +470,7 @@
         <p class="connect-sub">
           Connect your Lichess or Chess.com account. We scan your recent rated games,
           find the endgame types you keep drawing and losing, and point you at the one
-          mode that fixes it. About 15 seconds — no install, no sign-up.
+          mode that fixes it. Usually under a minute — no install, no sign-up.
         </p>
 
         <div class="conn-form">

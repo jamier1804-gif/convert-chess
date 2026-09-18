@@ -50,23 +50,19 @@ export const DELETE: RequestHandler = async ({ request }) => {
     }
   }
 
-  // Best-effort across ancillary tables: some of these migrations may not
-  // exist yet in every environment (features get added over time), and a
-  // missing/renamed table shouldn't block the core promise below (profile +
-  // login gone). Failures are logged so they can be cleaned up manually.
-  for (const table of USER_TABLES) {
-    const { error: dbErr } = await supabase.from(table).delete().eq('user_id', user.id);
-    if (dbErr) {
-      console.error(`[account-delete] failed to clear ${table}:`, dbErr.message);
-    }
-  }
-
-  // profiles last among app tables — nothing else references it, and it's
-  // the row most worth keeping until everything else is confirmed gone.
-  const { error: profileErr } = await supabase.from('profiles').delete().eq('user_id', user.id);
-  if (profileErr) {
-    console.error('[account-delete] failed to clear profiles:', profileErr.message);
-    throw error(500, 'Could not delete account data (profile). Please try again or contact support.');
+  // All app-data tables + profiles, wiped inside one Postgres function call
+  // (see supabase/delete_account_data.sql) so it's atomic: if any table
+  // fails to clear, the whole call rolls back and NOTHING is deleted —
+  // rather than the old best-effort loop, which could delete the Auth user
+  // even after a mid-loop failure and leave that person's data orphaned
+  // under an account they can no longer log into to retry.
+  const { error: wipeErr } = await supabase.rpc('delete_account_data', {
+    p_user_id: user.id,
+    p_tables: USER_TABLES,
+  });
+  if (wipeErr) {
+    console.error('[account-delete] delete_account_data rpc failed:', wipeErr.message);
+    throw error(500, 'Could not delete your account data. Nothing was deleted — please try again or contact support.');
   }
 
   const { error: authErr } = await supabase.auth.admin.deleteUser(user.id);

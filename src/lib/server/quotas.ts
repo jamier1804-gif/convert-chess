@@ -82,6 +82,10 @@ export const ANALYZE_GAME_LIMIT: Record<Tier, number> = {
   premium: 100,
 };
 
+// The most any tier is ever allowed — what a cached analysis is computed
+// at, so slicing down per-tier at read time is always correct.
+export const ANALYZE_GAME_LIMIT_MAX = Math.max(...Object.values(ANALYZE_GAME_LIMIT));
+
 // ── Period key generators ────────────────────────────────────────────────
 
 function dayKey(d = new Date()):    string { return `d:${d.toISOString().slice(0, 10)}`; }

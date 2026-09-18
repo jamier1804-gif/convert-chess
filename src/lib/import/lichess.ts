@@ -56,10 +56,29 @@ export function lichessLineToRawGame(line: Record<string, any>): RawGame | null 
   };
 }
 
+// Lichess allows only 1 concurrent request to this endpoint per the docs
+// above — a burst of overlapping diagnoses (multiple users, or a user
+// double-clicking) would otherwise trip Lichess's own multi-minute 429.
+// Chain every call through one process-wide queue so they run strictly
+// sequentially no matter how many requests land at once.
+let lichessQueue: Promise<unknown> = Promise.resolve();
+function queued<T>(fn: () => Promise<T>): Promise<T> {
+  const run = lichessQueue.then(fn, fn);
+  lichessQueue = run.catch(() => {});
+  return run;
+}
+
 /** Fetch a user's recent games from Lichess, newest first. */
 export async function fetchLichessGames(
   username: string,
   opts: LichessFetchOpts = {},
+): Promise<RawGame[]> {
+  return queued(() => fetchLichessGamesUnqueued(username, opts));
+}
+
+async function fetchLichessGamesUnqueued(
+  username: string,
+  opts: LichessFetchOpts,
 ): Promise<RawGame[]> {
   const name = username.trim().toLowerCase();
   if (!name) return [];

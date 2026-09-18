@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { makeArcadeToken, VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
+import { createArcadeSession, VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
 import { requireUser } from '$lib/server/auth';
 import { enforceQuota } from '$lib/server/quotas';
 
@@ -18,5 +18,5 @@ export const POST: RequestHandler = async ({ request }) => {
   // A block throws a structured 429 that authedFetch surfaces as the paywall.
   await enforceQuota({ userId: user.id, endpoint: 'arcade_run', subKey: mode });
 
-  return json({ token: makeArcadeToken(mode, user.id) });
+  return json({ token: await createArcadeSession(mode, user.id) });
 };

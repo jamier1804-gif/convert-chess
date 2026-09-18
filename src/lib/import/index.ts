@@ -88,6 +88,18 @@ export async function analyzeAccount(
 // a free response, inspectable and sweepable by a modified client. Scoping
 // the response itself means a free client physically never receives the
 // other categories' candidates.
+/**
+ * Cap sweepCandidates to `limit` (newest first — the array is already
+ * ordered that way). Used to apply a tier's ANALYZE_GAME_LIMIT to an
+ * analysis that was computed (or cached) at the max limit, so one cached
+ * pull can correctly serve both free and Premium callers.
+ */
+export function sliceSweepCandidates(analysis: AccountAnalysis, limit: number): AccountAnalysis {
+  return analysis.sweepCandidates.length <= limit
+    ? analysis
+    : { ...analysis, sweepCandidates: analysis.sweepCandidates.slice(0, limit) };
+}
+
 export function scopeSweepCandidatesForTier(
   analysis: AccountAnalysis,
   tier: 'free' | 'premium',
