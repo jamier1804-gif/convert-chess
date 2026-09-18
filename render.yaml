@@ -29,17 +29,21 @@ services:
       - key: ORIGIN
         sync: false
       # adapter-node's getClientAddress() reads the raw socket address by
-      # default, which behind Render's edge proxy is Render's OWN address
-      # for every request — not the visitor's. That silently turned
-      # /api/analyze's per-IP rate limit into one shared limit for the
-      # entire site. Render adds exactly one X-Forwarded-For hop, so
-      # XFF_DEPTH=1 picks the real client IP (the entry closest to the
-      # server) rather than trusting the whole header, which a client could
-      # otherwise spoof by prepending arbitrary IPs of their own.
+      # default, which behind a proxy is the PROXY's own address for every
+      # request — not the visitor's. That silently turned /api/analyze's
+      # per-IP rate limit into one shared limit for the entire site.
+      #
+      # This app actually sits behind TWO hops — Cloudflare in front of
+      # Render's own edge (confirmed live: responses carry a `server:
+      # cloudflare` header) — so X-Forwarded-For has at least 2 entries and
+      # picking a fixed XFF_DEPTH means guessing how many hops Render's own
+      # proxy adds on top of Cloudflare's. CF-Connecting-IP sidesteps that
+      # entirely: Cloudflare sets it to the true visitor IP as a single
+      # value, no hop-counting needed, and it isn't attacker-spoofable
+      # (Cloudflare overwrites it at their edge regardless of what a client
+      # sends).
       - key: ADDRESS_HEADER
-        value: x-forwarded-for
-      - key: XFF_DEPTH
-        value: "1"
+        value: cf-connecting-ip
       # ── Secrets / project config — set these in the Render dashboard ──
       # (these are the keys in your local .env; copy each value across)
       - key: ANTHROPIC_API_KEY
