@@ -36,6 +36,7 @@
   const PENALTY = 3;
   let selectedTime = initialTime;
   let sessionToken: string | null = null;
+  let startingRun = false; // true while the quota check on beginCountdown() is in flight
 
   let timeLeft = selectedTime;
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -135,6 +136,7 @@
     unlockAudio();
     loadPersonalBest();
     sessionToken = null;
+    startingRun = true;
 
     // Must await this: it's also where the free-tier daily cap is enforced
     // (server throws a 429 quota_exceeded, which authedFetch turns into the
@@ -155,6 +157,8 @@
     } catch {
       // Network error / not signed in — fail open, let them play;
       // submitScore will silently no-op without a token.
+    } finally {
+      startingRun = false;
     }
 
     startGame();
@@ -737,6 +741,7 @@
         { label: 'Avg time', value: `${avgTime}s`, sub: 'per puzzle' },
       ]}
       primaryLabel="Play again"
+      primaryLoading={startingRun}
       backHref={resolvedBackHref}
       on:primary={beginCountdown}
     >

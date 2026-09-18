@@ -87,6 +87,7 @@
   let isNewBest = false;
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
   let sessionToken: string | null = null;
+  let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
 
   let currentType: ConvertType | null = null;
@@ -249,6 +250,7 @@
     // (429 quota_exceeded → authedFetch shows the paywall modal). Starting
     // the round before this resolves would let a capped user play anyway.
     const { authedFetch } = await import('$lib/authedFetch');
+    startingRun = true;
     try {
       const res = await authedFetch('/api/arcade/session', {
         method: 'POST',
@@ -262,6 +264,8 @@
       }
     } catch {
       // Network error / not signed in — fail open.
+    } finally {
+      startingRun = false;
     }
 
     roundIdx = 0;
@@ -989,6 +993,7 @@
         { label: 'Rounds', value: String(roundResults.length), sub: 'played' },
       ]}
       primaryLabel="Play again"
+      primaryLoading={startingRun}
       shareText={`I converted ${convertedCount}/${ROUNDS} in Convert It on ConvertChess — ${totalScore} points. Beat it:`}
       sharePath="/convert-it"
       on:primary={startRun}

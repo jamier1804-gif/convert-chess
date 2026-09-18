@@ -743,6 +743,7 @@
 
   // ── Leaderboard (anti-cheat session token + submit) ──────────────
   let sobSessionToken: string | null = null;
+  let startingRun = false; // true while the quota check on startRun() is in flight
 
   // Returns true if play should be blocked (free-tier daily cap hit — the
   // paywall modal is already shown by authedFetch via the 429 it received).
@@ -804,7 +805,9 @@
   // unlimited replays, and the session token must not be reused across
   // separately-gated runs. Returns true if the run actually started.
   async function startRun(): Promise<boolean> {
+    startingRun = true;
     const blocked = await fetchLeaderboardSession();
+    startingRun = false;
     if (blocked) return false;
 
     clearAutoAdvance();
@@ -881,6 +884,7 @@
         { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
       ]}
       primaryLabel="Play again"
+      primaryLoading={startingRun}
       shareText={`I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
       sharePath="/safe-or-blunder"
       on:primary={startRun}

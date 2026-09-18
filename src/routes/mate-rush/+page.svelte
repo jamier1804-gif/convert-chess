@@ -63,6 +63,7 @@
   let isNewBest = false;
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
   let sessionToken: string | null = null;
+  let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
 
   let currentType: EndgameType | null = null;
@@ -121,6 +122,7 @@
     // (429 quota_exceeded → authedFetch shows the paywall modal). Starting
     // the round before this resolves would let a capped user play anyway.
     const { authedFetch } = await import('$lib/authedFetch');
+    startingRun = true;
     try {
       const res = await authedFetch('/api/arcade/session', {
         method: 'POST',
@@ -134,6 +136,8 @@
       }
     } catch {
       // Network error / not signed in — fail open.
+    } finally {
+      startingRun = false;
     }
 
     roundPlan = buildRoundPlan(ROUNDS);
@@ -410,6 +414,7 @@
         { label: 'Rating', value: lastGain > 0 ? `+${lastGain}` : '—', sub: 'this run' },
       ]}
       primaryLabel="Play again"
+      primaryLoading={startingRun}
       shareText={`I mated ${matedCount}/${ROUNDS} in Mate Rush on ConvertChess — ${totalScore} points. Beat it:`}
       sharePath="/mate-rush"
       on:primary={startRun}

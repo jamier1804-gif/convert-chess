@@ -21,6 +21,10 @@
   /** "How you did" — content varies per mode, layout does not. */
   export let stats: { label: string; value: string; sub?: string }[] = [];
   export let primaryLabel = 'Play again';
+  /** Set true while the parent's primary handler is awaiting something (the
+      quota/session check on replay) — shows a spinner instead of leaving the
+      button looking frozen/unresponsive for the ~1-2s round trip. */
+  export let primaryLoading = false;
   export let backHref = '/';
   export let backLabel = 'Back to training area';
   /** When set, shows a "Share result" button. Web Share API on mobile/supported
@@ -99,7 +103,9 @@
     {/if}
 
     <div class="result-actions">
-      <button class="result-primary" on:click={() => dispatch('primary')}>{primaryLabel} →</button>
+      <button class="result-primary" disabled={primaryLoading} on:click={() => dispatch('primary')}>
+        {primaryLoading ? 'Starting…' : `${primaryLabel} →`}
+      </button>
       {#if shareText}
         <button type="button" class="result-secondary" on:click={share}>
           {shareState === 'copied' ? 'Copied to clipboard ✓' : 'Share result'}
@@ -190,6 +196,7 @@
     transition: filter 0.15s, transform 0.15s;
   }
   .result-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .result-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
   .result-back { margin-top: 6px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
   .result-back:hover { color: #ccc; }
 
