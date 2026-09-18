@@ -75,6 +75,31 @@ export async function analyzeAccount(
   };
 }
 
+// Real enforcement boundary for the free/Premium split on /api/analyze: which
+// CATEGORIES of sweep candidate a caller receives, not just how many. Pulled
+// out as a pure function (rather than inlined in the route) so it's testable
+// without spinning up a request — see index.test.ts.
+//
+// Free responses only include candidates for the diagnosed weakest category;
+// Premium gets every category. This used to be a client-side-only filter —
+// the browser received every category's candidates either way and just
+// chose not to sweep the extra ones with its local Stockfish, which meant
+// the actual data behind "every category explained" was already sitting in
+// a free response, inspectable and sweepable by a modified client. Scoping
+// the response itself means a free client physically never receives the
+// other categories' candidates.
+export function scopeSweepCandidatesForTier(
+  analysis: AccountAnalysis,
+  tier: 'free' | 'premium',
+): AccountAnalysis {
+  if (tier !== 'free' || !analysis.diagnosis.weakest) return analysis;
+  const weakest = analysis.diagnosis.weakest;
+  return {
+    ...analysis,
+    sweepCandidates: analysis.sweepCandidates.filter((c) => c.category === weakest),
+  };
+}
+
 export { analyzeGame, endgameLine, ENDGAME_PIECE_MAX, pieceCount } from './endgame';
 export { fetchLichessGames, parseNdjsonGames, lichessLineToRawGame } from './lichess';
 export { fetchChesscomGames, chesscomGameToRawGame } from './chesscom';

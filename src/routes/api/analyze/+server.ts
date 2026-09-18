@@ -7,15 +7,17 @@
 // account-bound; a signed-out guest gets the exact same diagnosis a signed-in
 // free user does.
 //
-// A bearer token, when present, upgrades ONE thing: how many of the pulled
-// games become sweep candidates (the pool the client's blunder-scan draws
-// "replay your slips" / "why" content from) — see ANALYZE_GAME_LIMIT. The
-// diagnosis itself (loss rates, weak spot) is already full-depth for
-// everyone; this only deepens the explanation content behind it.
+// A bearer token, when present, upgrades two things: how many of the pulled
+// games become sweep candidates (ANALYZE_GAME_LIMIT), and which CATEGORIES
+// of candidate those are (scopeSweepCandidatesForTier — the real free/
+// Premium enforcement boundary, see its doc comment in $lib/import).
+//
+// The diagnosis verdict itself (loss rates, weak spot) is already
+// full-depth for everyone; this only scopes the explanation content behind it.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { analyzeAccount } from '$lib/import';
+import { analyzeAccount, scopeSweepCandidatesForTier } from '$lib/import';
 import type { Platform } from '$lib/import/types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { getEffectiveTier, ANALYZE_GAME_LIMIT } from '$lib/server/quotas';
@@ -40,7 +42,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
   try {
     const result = await analyzeAccount(username, { platform, limit });
-    return json(result);
+    return json(scopeSweepCandidatesForTier(result, tier));
   } catch (e: any) {
     const message: string = e?.message ?? 'Analysis failed';
     const code = /not found/i.test(message) ? 'user_not_found'
