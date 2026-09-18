@@ -8,6 +8,12 @@
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { diagnosis, saveDiagnosis } from '$lib/import/diagnosisStore';
+  import {
+    repairPlan,
+    completedSessionCount,
+    currentSessionNumber,
+    REPAIR_PLAN_SESSIONS,
+  } from '$lib/training/repairPlan';
   import { diagnosisHistory, recordSnapshot, previousCategoryStat } from '$lib/import/diagnosisHistory';
   import { sweepEndgames } from '$lib/import/blunderScan';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -37,6 +43,10 @@
   // 'strong' = a real, disproportionate leak. 'soft' = still their worst
   // bucket, just not dramatically so — the copy below softens accordingly.
   $: weakestConfidence = stored?.diagnosis.weaknesses[0]?.confidence ?? null;
+  $: activeRepairPlan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
+  $: repairSessionsComplete = completedSessionCount(activeRepairPlan);
+  $: nextRepairSession = currentSessionNumber(activeRepairPlan);
+  $: repairPlanFinished = repairSessionsComplete >= REPAIR_PLAN_SESSIONS;
 
   // Before/after: the most recent prior analysis that had real data for this
   // SAME category, so "your weak spot" reads as a trend, not just a verdict.
@@ -294,12 +304,26 @@
           {/if}
 
           {#if weakestStat}
-            <a class="repair-cta" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category })}>
-              <span class="repair-icon" aria-hidden="true">14</span>
+            <a class="repair-cta" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category, completed_sessions: repairSessionsComplete })}>
+              <span class="repair-icon" aria-hidden="true">{repairSessionsComplete}/{REPAIR_PLAN_SESSIONS}</span>
               <span class="repair-copy">
-                <span class="repair-eyebrow">Your prescribed programme</span>
-                <strong>Start your {weakestStat.label.toLowerCase()} repair plan</strong>
-                <span>Fourteen focused sessions built from this diagnosis, with your real-game rematches included.</span>
+                <span class="repair-eyebrow">
+                  {repairPlanFinished ? 'Repair cycle complete' : repairSessionsComplete ? 'Continue your programme' : 'Your prescribed programme'}
+                </span>
+                <strong>
+                  {repairPlanFinished
+                    ? `Measure your ${weakestStat.label.toLowerCase()} again`
+                    : repairSessionsComplete
+                      ? `Session ${nextRepairSession}: keep repairing ${weakestStat.label.toLowerCase()}`
+                      : `Start your ${weakestStat.label.toLowerCase()} repair plan`}
+                </strong>
+                <span>
+                  {repairPlanFinished
+                    ? 'Re-analyse your newest games and compare them with this starting point.'
+                    : repairSessionsComplete
+                      ? `${repairSessionsComplete} of ${REPAIR_PLAN_SESSIONS} sessions complete. Your next five positions are ready.`
+                      : 'Fourteen focused sessions built from this diagnosis, with your real-game rematches included.'}
+                </span>
               </span>
               <span class="repair-arrow" aria-hidden="true">→</span>
             </a>

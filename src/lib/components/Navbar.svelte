@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
+  import { diagnosis } from '$lib/import/diagnosisStore';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -55,7 +56,10 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
-      <a href="/" class="nav-link">Home</a>
+      <a href="/" class="nav-link home-link">Home</a>
+      {#if $diagnosis?.diagnosis.weakest}
+        <a href="/plan" class="nav-link plan-link">My plan</a>
+      {/if}
       {#if $currentUser}
         <a href="/profile" class="nav-link">Progress</a>
       {:else}
@@ -248,7 +252,7 @@
     /* "Home" is redundant on the homepage and expendable elsewhere when the
        logo already provides the same destination. Keeping it was forcing the
        entire 390px layout wider than the viewport. */
-    .nav-link:first-of-type { display: none; }
+    .home-link { display: none; }
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
     .lb-btn { width: 38px; height: 38px; }

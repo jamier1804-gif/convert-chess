@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   REPAIR_PLAN_SESSIONS,
   REPAIR_SESSION_DRILLS,
+  canAccessRepairSession,
   completedSessionCount,
   currentSessionNumber,
   ensureRepairPlan,
@@ -10,6 +11,13 @@ import {
 } from './repairPlan';
 
 describe('repair plan', () => {
+  it('keeps the first session free and requires Premium after it', () => {
+    expect(canAccessRepairSession(1, false)).toBe(true);
+    expect(canAccessRepairSession(2, false)).toBe(false);
+    expect(canAccessRepairSession(14, false)).toBe(false);
+    expect(canAccessRepairSession(14, true)).toBe(true);
+  });
+
   it('defines a focused fourteen-session sequence', () => {
     const specs = Array.from({ length: REPAIR_PLAN_SESSIONS }, (_, i) => sessionSpec(i + 1));
     expect(specs).toHaveLength(14);

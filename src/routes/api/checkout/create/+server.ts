@@ -4,12 +4,16 @@
 
 import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
+import { dev } from '$app/environment';
 import { requireUser } from '$lib/server/auth';
 import { createCheckout } from '$lib/server/lemonsqueezy';
+import { checkoutSuccessPath } from '$lib/checkoutReturn';
+import { SITE_URL } from '$lib/siteUrl';
 import type { RequestHandler } from './$types';
 
 interface ReqBody {
   variant: 'monthly' | 'yearly';
+  returnTo?: string;
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
@@ -29,9 +33,11 @@ export const POST: RequestHandler = async ({ request, url }) => {
     throw error(500, 'Checkout not configured — Lemon Squeezy variant IDs missing.');
   }
 
-  // Redirect users back to /account after a successful checkout. The webhook
-  // updates their tier independently — this is just for UX.
-  const successUrl = `${url.origin}/profile?welcome=premium`;
+  // Return buyers to the product surface that initiated checkout. Only a
+  // small allowlist is accepted, so this can never become an open redirect.
+  // Local development keeps its own origin; production always uses the
+  // canonical domain rather than trusting a proxy Host header.
+  const successUrl = `${dev ? url.origin : SITE_URL}${checkoutSuccessPath(body.returnTo)}`;
 
   try {
     const checkoutUrl = await createCheckout({

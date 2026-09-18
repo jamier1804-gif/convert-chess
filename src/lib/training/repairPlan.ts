@@ -161,6 +161,12 @@ export function currentSessionNumber(plan: RepairPlanState | null | undefined): 
   return Math.min(REPAIR_PLAN_SESSIONS, completedSessionCount(plan) + 1);
 }
 
+/** The diagnosis and first prescribed session are the free proof of value. */
+export function canAccessRepairSession(session: number, premium: boolean): boolean {
+  const safeSession = Math.max(1, Math.min(REPAIR_PLAN_SESSIONS, Math.floor(session) || 1));
+  return safeSession === 1 || premium;
+}
+
 export function recordRepairDrill(input: {
   diagnosisAt: string;
   username: string;

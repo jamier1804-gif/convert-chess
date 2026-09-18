@@ -52,14 +52,26 @@
 
   // Routes a signed-out visitor should be able to read/browse without an
   // auth wall slamming down over them — the homepage (connect an account,
-  // get a diagnosis, train), pricing (read the offer before being asked to
-  // sign in), and the legal/support pages. `?signin=1` forces the modal
+  // get a diagnosis), the first repair-plan experience, pricing, and the
+  // legal/support pages. The plan, training runner and replay route stay
+  // public so the "no sign-up" promise is real: ask people to save progress
+  // only after they have experienced the product's value. `?signin=1` forces
+  // the modal
   // open anyway (used when a signed-out visitor takes an action, like
   // starting a trial, that actually requires an account).
   // Keep in sync with static/sitemap.xml — that file is static (not derived
   // from this set) since it needs absolute canonical URLs and SvelteKit has
   // no build step here to generate one from this list automatically.
-  const PUBLIC_ROUTES = new Set(['/', '/pricing', '/privacy', '/terms', '/support']);
+  const PUBLIC_ROUTES = new Set([
+    '/',
+    '/plan',
+    '/train',
+    '/replay',
+    '/pricing',
+    '/privacy',
+    '/terms',
+    '/support',
+  ]);
   let onPublicRoute = $derived(PUBLIC_ROUTES.has($page.route.id ?? ''));
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
   let showModal = $derived(

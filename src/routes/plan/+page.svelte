@@ -1,17 +1,20 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
   import { diagnosis } from '$lib/import/diagnosisStore';
   import { startReplaySession } from '$lib/import/replayStore';
   import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
-  import { isPremium, tierState } from '$lib/stores/tier';
+  import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
+  import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import {
     repairPlan,
     ensureRepairPlan,
     completedSessionCount,
     currentSessionNumber,
+    canAccessRepairSession,
     REPAIR_PLAN_SESSIONS,
     REPAIR_SESSION_DRILLS,
     sessionSpec,
@@ -26,15 +29,41 @@
   $: today = sessionSpec(current);
   $: currentRecord = plan?.sessions[String(current)] ?? null;
   $: planFinished = complete >= REPAIR_PLAN_SESSIONS;
-  $: sessionUnlocked = current === 1 || $isPremium;
+  $: sessionUnlocked = canAccessRepairSession(current, $isPremium);
   $: categoryLabel = category ? CATEGORY_LABEL[category] : 'Endgame';
   $: progressPct = Math.round((complete / REPAIR_PLAN_SESSIONS) * 100);
+  $: baselineStat = category
+    ? stored?.diagnosis.categories.find((item) => item.category === category) ?? null
+    : null;
+  $: weakness = category
+    ? stored?.diagnosis.weaknesses.find((item) => item.category === category) ?? null
+    : null;
+  $: completedRecords = Object.values(plan?.sessions ?? {}).filter((item) => !!item.completedAt);
+  $: trainingAttempts = completedRecords.reduce((sum, item) => sum + item.attempts, 0);
+  $: trainingCorrect = completedRecords.reduce((sum, item) => sum + item.correct, 0);
+  $: trainingAccuracy = trainingAttempts ? Math.round((trainingCorrect / trainingAttempts) * 100) : null;
+  let checkoutWelcome = false;
+  let activationPending = false;
 
   onMount(() => {
     if (stored && category) {
       ensureRepairPlan({ diagnosisAt: stored.storedAt, username: stored.username, category });
     }
     track('repair_plan_viewed', { category, has_diagnosis: !!stored });
+    checkoutWelcome = $page.url.searchParams.get('welcome') === 'premium';
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (checkoutWelcome && $currentUser?.id) {
+      activationPending = !$isPremium;
+      track('checkout_returned', { destination: 'plan', category });
+      for (const wait of [0, 1500, 4000, 8000, 15000]) {
+        timers.push(setTimeout(async () => {
+          if ($isPremium || !$currentUser?.id) { activationPending = false; return; }
+          await loadUserTier($currentUser.id);
+          activationPending = !$isPremium;
+        }, wait));
+      }
+    }
+    return () => timers.forEach(clearTimeout);
   });
 
   function startToday() {
@@ -85,6 +114,53 @@
       </div>
     </header>
 
+    {#if checkoutWelcome}
+      <aside class="checkout-welcome" class:pending={activationPending && !$isPremium}>
+        <strong>{$isPremium ? 'Premium unlocked' : 'Activating Premium…'}</strong>
+        <span>
+          {$isPremium
+            ? `Your complete ${REPAIR_PLAN_SESSIONS}-session plan is ready. Continue with session ${current}.`
+            : 'Your payment succeeded. We are waiting for the subscription confirmation.'}
+        </span>
+      </aside>
+    {/if}
+
+    <section class="proof-strip" aria-label="Evidence behind your repair plan">
+      <div>
+        <strong>{baselineStat?.lost ?? 0} / {baselineStat?.reached ?? 0}</strong>
+        <span>{categoryLabel} lost</span>
+      </div>
+      <div>
+        <strong>
+          {weakness
+            ? `${weakness.liftPct > 0 ? '+' : ''}${weakness.liftPct} pts`
+            : `${baselineStat?.lossRate ?? 0}%`}
+        </strong>
+        <span>{weakness ? 'Difference from your endgame average' : 'Loss rate in this ending'}</span>
+      </div>
+      <div>
+        <strong>{stored.positions.length}</strong>
+        <span>Real-game turning points saved</span>
+      </div>
+      <div>
+        <strong>{trainingAccuracy == null ? '—' : `${trainingAccuracy}%`}</strong>
+        <span>{trainingAccuracy == null ? 'Training accuracy after session one' : 'Accuracy in completed sessions'}</span>
+      </div>
+    </section>
+
+    {#if complete > 0 && !$currentUser}
+      <aside class="save-plan">
+        <div>
+          <strong>Keep this result</strong>
+          <span>Create a free account to sync your diagnosis and completed sessions across devices.</span>
+        </div>
+        <a
+          href="/plan?signin=1"
+          on:click={() => track('repair_plan_save_clicked', { completed_sessions: complete })}
+        >Save my plan →</a>
+      </aside>
+    {/if}
+
     {#if planFinished}
       <section class="today-card complete-card">
         <span class="today-label">Plan complete</span>
@@ -102,6 +178,7 @@
           <span class="duration">≈ 10 min</span>
         </div>
         <p class="today-copy">{today.description}</p>
+        <p class="rhythm"><strong>Recommended rhythm:</strong> 3–4 short sessions each week. Consistency matters more than cramming.</p>
 
         <div class="prescription">
           <div class="rx-item">
@@ -129,7 +206,7 @@
               <strong>Continue the complete repair plan</strong>
               <span>Unlock the remaining 13 sessions, full loss analysis, and unlimited practice.</span>
             </div>
-            <a href="/pricing" on:click={() => track('repair_plan_upgrade_clicked', { session: current })}>Start free trial →</a>
+            <a href="/pricing?from=plan" on:click={() => track('repair_plan_upgrade_clicked', { session: current })}>Start free trial →</a>
           </div>
         {/if}
       </section>
@@ -191,10 +268,36 @@
   .progress-ring strong { font-size: 1.9rem; line-height: 1; }
   .progress-ring span { margin-top: 4px; color: #77746d; font-size: 0.75rem; font-weight: 800; }
 
+  .proof-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); overflow: hidden;
+    margin: 0 0 20px; background: #10100e; border: 1px solid #292823; border-radius: 16px;
+  }
+  .proof-strip div { min-width: 0; padding: 16px; border-left: 1px solid #292823; }
+  .proof-strip div:first-child { border-left: 0; }
+  .proof-strip strong { display: block; color: #e9e6df; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .proof-strip span { display: block; margin-top: 4px; color: #77746d; font-size: 0.72rem; line-height: 1.35; }
+
   .today-card, .evidence-card, .roadmap-card, .empty-card {
     background: linear-gradient(150deg, #181813, #11110f);
     border: 1px solid #2c2a25; border-radius: 20px;
   }
+  .save-plan {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    margin: -8px 0 20px; padding: 14px 16px;
+    background: #141c11; border: 1px solid rgba(67,199,106,0.25); border-radius: 14px;
+  }
+  .checkout-welcome {
+    display: flex; align-items: center; gap: 9px; margin: -8px 0 20px; padding: 13px 16px;
+    background: rgba(67,199,106,0.1); border: 1px solid rgba(67,199,106,0.35); border-radius: 14px;
+  }
+  .checkout-welcome strong { color: #62db84; font-size: 0.9rem; white-space: nowrap; }
+  .checkout-welcome span { color: #aaa79f; font-size: 0.8rem; line-height: 1.45; }
+  .checkout-welcome.pending { background: rgba(245,197,66,0.07); border-color: rgba(245,197,66,0.3); }
+  .checkout-welcome.pending strong { color: #f5c542; }
+  .save-plan div { display: flex; flex-direction: column; gap: 3px; }
+  .save-plan strong { color: #e9e6df; font-size: 0.9rem; }
+  .save-plan span { color: #85827a; font-size: 0.78rem; line-height: 1.45; }
+  .save-plan a { color: #43c76a; font-size: 0.86rem; font-weight: 900; text-decoration: none; white-space: nowrap; }
   .today-card {
     padding: 30px; margin-bottom: 20px;
     border-color: rgba(67,199,106,0.32);
@@ -205,6 +308,8 @@
   .today-card h2, .evidence-card h2, .roadmap-card h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -0.02em; }
   .duration { color: #8b8880; border: 1px solid #34322d; border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
   .today-copy { color: #aaa79f; font-size: 1rem; line-height: 1.6; margin: 12px 0 22px; }
+  .rhythm { margin: -10px 0 20px; color: #77746d; font-size: 0.8rem; line-height: 1.5; }
+  .rhythm strong { color: #aaa79f; }
   .prescription { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
   .rx-item { display: flex; align-items: center; gap: 13px; padding: 14px; background: #0e0e0c; border: 1px solid #25241f; border-radius: 13px; }
   .rx-number { color: #43c76a; font-size: 1.55rem; font-weight: 900; min-width: 28px; text-align: center; }
@@ -253,8 +358,13 @@
     .progress-ring strong { font-size: 1.35rem; }
     .progress-ring span { font-size: 0.62rem; }
     .today-card { padding: 22px 18px; }
+    .proof-strip { grid-template-columns: 1fr 1fr; }
+    .proof-strip div:nth-child(odd) { border-left: 0; }
+    .proof-strip div:nth-child(n + 3) { border-top: 1px solid #292823; }
     .prescription, .lower-grid { grid-template-columns: 1fr; }
     .unlock-box { align-items: flex-start; flex-direction: column; }
+    .save-plan { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .checkout-welcome { align-items: flex-start; flex-direction: column; gap: 4px; }
   }
   @media (max-width: 430px) {
     .plan-header h1 { font-size: 2rem; }

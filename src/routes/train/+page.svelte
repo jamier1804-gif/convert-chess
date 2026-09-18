@@ -12,6 +12,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
   import { Chess } from 'chess.js';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
@@ -25,12 +26,15 @@
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { diagnosis } from '$lib/import/diagnosisStore';
+  import { currentUser } from '$lib/stores/auth';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { loadPools, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
   import {
     ensureRepairPlan,
     recordRepairDrill,
+    canAccessRepairSession,
     REPAIR_SESSION_DRILLS,
     sessionSpec,
   } from '$lib/training/repairPlan';
@@ -88,6 +92,18 @@
   $: sessionAcc = sessionAttempts ? Math.round((sessionCorrect / sessionAttempts) * 100) : 0;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function waitForTier(): Promise<void> {
+    if (get(tierState).loaded) return Promise.resolve();
+    return new Promise((resolve) => {
+      let unsubscribe = () => {};
+      unsubscribe = tierState.subscribe((state) => {
+        if (!state.loaded) return;
+        resolve();
+        queueMicrotask(unsubscribe);
+      });
+    });
+  }
 
   /* ───────────────────────────── drill lifecycle ────────────────────────── */
 
@@ -521,6 +537,14 @@
 
   onMount(async () => {
     track('train_session_opened', { category, repair_plan: planMode, plan_session: planMode ? planSession : null });
+    if (planMode && !canAccessRepairSession(planSession, get(isPremium))) {
+      await waitForTier();
+      if (!canAccessRepairSession(planSession, get(isPremium))) {
+        track('repair_session_blocked', { category, session: planSession, source: 'direct_route' });
+        await goto(`/pricing?from=plan&session=${planSession}`, { replaceState: true });
+        return;
+      }
+    }
     if (planMode && $diagnosis?.diagnosis.weakest) {
       const plan = ensureRepairPlan({
         diagnosisAt: $diagnosis.storedAt,
@@ -631,6 +655,14 @@
             <p>Your plan has recorded the result and prepared the next session.</p>
           </div>
           <a class="btn btn-primary" href="/plan">Back to your repair plan →</a>
+          {#if planSession === 1 && !$currentUser}
+            <a
+              class="btn btn-ghost"
+              href={`/train?category=${category}&plan=1&session=1&signin=1`}
+              on:click={() => track('repair_session_save_clicked', { category, session: planSession })}
+            >Save this result</a>
+            <p class="save-hint">Free account · syncs your plan across devices</p>
+          {/if}
 
         {:else if phase === 'verdict' || phase === 'mastered'}
           <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>
@@ -791,6 +823,7 @@
   .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
   .btn-ghost:hover { color: #d8d4cb; }
   .kbd-hint { margin: -6px 0 0; font-size: 0.72rem; color: #5c5a55; text-align: center; }
+  .save-hint { margin: -8px 0 0; font-size: 0.72rem; color: #69665f; text-align: center; }
 
   .session {
     margin-top: auto; display: flex; justify-content: space-between; gap: 10px;
