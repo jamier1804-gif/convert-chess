@@ -716,9 +716,10 @@
     font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #5c5a55;
   }
   .arcade-sub { font-size: 0.86rem; color: #6f6c66; line-height: 1.45; }
-  .arcade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  @media (max-width: 900px) { .arcade-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .arcade-grid { grid-template-columns: 1fr; } }
+  .arcade-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .arcade-grid > :global(*) { flex: 1 1 calc(33.333% - 12px); max-width: calc(33.333% - 12px); }
+  @media (max-width: 900px) { .arcade-grid > :global(*) { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); } }
+  @media (max-width: 560px) { .arcade-grid > :global(*) { flex-basis: 100%; max-width: 100%; } }
 
   .progress-link { font-size: 0.82rem; font-weight: 700; color: #a8a49c; text-decoration: none; }
   .progress-link:hover { color: #e6e3db; }
