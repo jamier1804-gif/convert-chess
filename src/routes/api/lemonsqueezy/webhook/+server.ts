@@ -42,21 +42,37 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ ok: true });
   }
 
+  const dataType = event?.data?.type ?? '';
   const attrs = event?.data?.attributes ?? {};
   const status = mapStatus(attrs.status);
   const tier   = tierFor(status);
 
-  // Subscription events all share the same shape — collapse them into one
-  // upsert with the latest known state.
+  // Real subscription-lifecycle events (created/updated/cancelled/etc.) all
+  // share the same shape — collapse them into one upsert with the latest
+  // known state.
+  //
+  // subscription_payment_success is NOT one of these despite the name: its
+  // `data` is a subscription-invoice resource, not the subscription itself
+  // (data.type === 'subscription-invoices'), so attrs.status/data.id don't
+  // mean what this branch assumes — reading them produced 'expired'/wrong-id
+  // and silently clobbered the correct state subscription_created/updated
+  // had just written moments earlier, because this event fires last. Gate
+  // on the actual payload shape (not just the event name) so any other
+  // invoice-shaped event sharing the subscription_* naming is safe too.
+  const isSubscriptionResource = dataType === 'subscriptions';
+
   switch (eventName) {
     case 'subscription_created':
     case 'subscription_updated':
     case 'subscription_resumed':
-    case 'subscription_payment_success':
     case 'subscription_cancelled':
     case 'subscription_expired':
     case 'subscription_paused':
     case 'subscription_unpaused': {
+      if (!isSubscriptionResource) {
+        console.warn('[ls-webhook] unexpected data.type for', eventName, ':', dataType, '— skipping');
+        break;
+      }
       const subscriptionId = String(event?.data?.id ?? '');
       const customerId     = attrs.customer_id ? String(attrs.customer_id) : null;
       const trialEndsAt    = attrs.trial_ends_at ?? null;     // ISO string from LS or null
@@ -96,6 +112,16 @@ export const POST: RequestHandler = async ({ request }) => {
       // One-time orders (none today, but logged for visibility if you add
       // them later — lifetime purchases, gift cards, etc.).
       console.log('[ls-webhook] order event:', eventName, 'user:', userId);
+      break;
+
+    case 'subscription_payment_success':
+    case 'subscription_payment_failed':
+    case 'subscription_payment_recovered':
+    case 'subscription_payment_refunded':
+      // Invoice events, not subscription-state events — see the comment
+      // above the switch. subscription_created/updated already cover the
+      // actual state change; these are purely informational here.
+      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
       break;
 
     default:
