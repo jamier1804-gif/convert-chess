@@ -95,7 +95,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock unlimited runs on every mode and a deeper scan of your losses. Try Premium free for 7 days — cancel anytime.
+        Finish your complete 14-session repair plan, scan more of your losses, and practise without limits. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

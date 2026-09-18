@@ -244,9 +244,17 @@
 
   @media (max-width: 640px) {
     .navbar { padding: 0 16px; height: 56px; }
+    .nav-right { gap: 10px; }
+    /* "Home" is redundant on the homepage and expendable elsewhere when the
+       logo already provides the same destination. Keeping it was forcing the
+       entire 390px layout wider than the viewport. */
+    .nav-link:first-of-type { display: none; }
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
+  }
+  @media (max-width: 380px) {
+    .lb-btn { display: none; }
   }
 </style>

@@ -11,6 +11,7 @@
 import { get } from 'svelte/store';
 import { browser } from '$app/environment';
 import { loginDates } from './progress';
+import { hydrateRepairPlan, type RepairPlanState } from '$lib/training/repairPlan';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -24,6 +25,7 @@ const COUNTDOWN_PREFIX = 'countdown-best-';
 // file's cap so a merge can never grow the synced blob unbounded.
 const MODE_HISTORY_KEY = 'cc-mode-history';
 const MODE_HISTORY_CAP = 60;
+const REPAIR_PLAN_KEY = 'cc-repair-plan';
 
 interface HistoryPoint { t: string; v: number; }
 type ModeHistory = Record<string, HistoryPoint[]>;
@@ -52,6 +54,7 @@ interface ProgressBlob {
   stats?: Record<string, unknown>;
   countdownBests?: Record<string, number>;
   modeHistory?: ModeHistory;
+  repairPlan?: Record<string, unknown> | null;
 }
 
 function readModeHistory(): ModeHistory {
@@ -76,6 +79,35 @@ export function mergeModeHistory(local: ModeHistory, server: ModeHistory): ModeH
   return out;
 }
 
+export function mergeRepairPlans(
+  local: RepairPlanState | null | undefined,
+  server: RepairPlanState | null | undefined,
+): RepairPlanState | null {
+  if (!local) return server ?? null;
+  if (!server) return local;
+  if (local.diagnosisAt !== server.diagnosisAt) {
+    return local.diagnosisAt > server.diagnosisAt ? local : server;
+  }
+
+  const sessions: RepairPlanState['sessions'] = {};
+  const keys = new Set([...Object.keys(local.sessions ?? {}), ...Object.keys(server.sessions ?? {})]);
+  for (const key of keys) {
+    const a = local.sessions?.[key];
+    const b = server.sessions?.[key];
+    if (!a) { if (b) sessions[key] = b; continue; }
+    if (!b) { sessions[key] = a; continue; }
+    sessions[key] = {
+      attempts: Math.max(a.attempts, b.attempts),
+      correct: Math.max(a.correct, b.correct),
+      startedAt: a.startedAt < b.startedAt ? a.startedAt : b.startedAt,
+      completedAt: !a.completedAt ? b.completedAt
+        : !b.completedAt ? a.completedAt
+          : a.completedAt > b.completedAt ? a.completedAt : b.completedAt,
+    };
+  }
+  return { ...server, startedAt: local.startedAt < server.startedAt ? local.startedAt : server.startedAt, sessions };
+}
+
 export function buildProgressBlob(): ProgressBlob {
   if (!browser) return {};
   const stats: Record<string, unknown> = {};
@@ -85,6 +117,7 @@ export function buildProgressBlob(): ProgressBlob {
     stats,
     countdownBests: countdownBests(),
     modeHistory:    readModeHistory(),
+    repairPlan:     readJson(REPAIR_PLAN_KEY) as Record<string, unknown> | null,
   };
 }
 
@@ -123,6 +156,9 @@ function applyBlob(blob: ProgressBlob): void {
   if (blob.modeHistory && typeof blob.modeHistory === 'object') {
     try { localStorage.setItem(MODE_HISTORY_KEY, JSON.stringify(blob.modeHistory)); } catch { /* quota */ }
   }
+  if (blob.repairPlan && typeof blob.repairPlan === 'object') {
+    hydrateRepairPlan(blob.repairPlan as unknown as RepairPlanState);
+  }
 }
 
 /** Pull the server blob, union it with local, apply, and write the union back. */
@@ -141,6 +177,9 @@ export async function pullProgress(): Promise<void> {
         // {t,v} point arrays (no dedupe-by-timestamp, no re-cap) — replace
         // whatever it produced for this field with the dedicated merge.
         merged.modeHistory = mergeModeHistory(local.modeHistory ?? {}, server.modeHistory ?? {});
+        const localPlan = local.repairPlan as any;
+        const serverPlan = server.repairPlan as any;
+        merged.repairPlan = mergeRepairPlans(localPlan, serverPlan);
         applyBlob(merged);
       }
     }

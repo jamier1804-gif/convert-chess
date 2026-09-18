@@ -57,6 +57,13 @@ describe('createStream', () => {
   it('reports null only when there is no content at all', () => {
     expect(createStream(pools(0, 0, 0, 0)).next()).toBeNull();
   });
+
+  it('can restrict a repair session to its prescribed drill kinds', () => {
+    const st = createStream(pools(10, 10, 10, 10), ['judge', 'hold']);
+    expect(st.kinds).toEqual(['judge', 'hold']);
+    const kinds = new Set(Array.from({ length: 60 }, () => st.next()!.kind));
+    expect(kinds).toEqual(new Set(['judge', 'hold']));
+  });
 });
 
 // ── Real-pool coverage ──────────────────────────────────────────────────────

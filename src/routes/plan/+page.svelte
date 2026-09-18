@@ -1,0 +1,264 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import { diagnosis } from '$lib/import/diagnosisStore';
+  import { startReplaySession } from '$lib/import/replayStore';
+  import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
+  import { isPremium, tierState } from '$lib/stores/tier';
+  import { track } from '$lib/analytics';
+  import {
+    repairPlan,
+    ensureRepairPlan,
+    completedSessionCount,
+    currentSessionNumber,
+    REPAIR_PLAN_SESSIONS,
+    REPAIR_SESSION_DRILLS,
+    sessionSpec,
+  } from '$lib/training/repairPlan';
+  import '$lib/styles/theme.css';
+
+  $: stored = $diagnosis;
+  $: category = asEndgameCategory(stored?.diagnosis.weakest);
+  $: plan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
+  $: complete = completedSessionCount(plan);
+  $: current = currentSessionNumber(plan);
+  $: today = sessionSpec(current);
+  $: currentRecord = plan?.sessions[String(current)] ?? null;
+  $: planFinished = complete >= REPAIR_PLAN_SESSIONS;
+  $: sessionUnlocked = current === 1 || $isPremium;
+  $: categoryLabel = category ? CATEGORY_LABEL[category] : 'Endgame';
+  $: progressPct = Math.round((complete / REPAIR_PLAN_SESSIONS) * 100);
+
+  onMount(() => {
+    if (stored && category) {
+      ensureRepairPlan({ diagnosisAt: stored.storedAt, username: stored.username, category });
+    }
+    track('repair_plan_viewed', { category, has_diagnosis: !!stored });
+  });
+
+  function startToday() {
+    if (!stored || !category || !sessionUnlocked || planFinished) return;
+    track('repair_session_started', { category, session: current, focus: today.focus });
+    goto(`/train?category=${category}&plan=1&session=${current}`);
+  }
+
+  function replayMistakes() {
+    if (!stored || !category || stored.positions.length === 0) return;
+    startReplaySession(stored.positions, {
+      username: stored.username,
+      source: '/plan',
+      focusCategory: category,
+    });
+    track('repair_plan_replay_clicked', { category, positions: stored.positions.length });
+    goto('/replay');
+  }
+</script>
+
+<svelte:head>
+  <title>Your Endgame Repair Plan — ConvertChess</title>
+  <meta name="description" content="A focused 14-session plan built from the endgames you actually lose." />
+</svelte:head>
+
+<Navbar showStreakAndProfile={true} />
+
+<main class="page">
+  {#if !stored || !category}
+    <section class="empty-card">
+      <span class="eyebrow">Personal coaching</span>
+      <h1>Analyse your games first</h1>
+      <p>Your repair plan starts with evidence from your recent Chess.com or Lichess games.</p>
+      <a class="primary-link" href="/">Analyse my games →</a>
+    </section>
+  {:else}
+    <header class="plan-header">
+      <div>
+        <span class="eyebrow">Your endgame repair plan</span>
+        <h1>{categoryLabel}</h1>
+        <p>
+          Built from {stored.gamesPulled} recent {stored.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games for
+          <strong>{stored.username}</strong>. Short prescribed sessions replace random practice.
+        </p>
+      </div>
+      <div class="progress-ring" style={`--progress: ${progressPct * 3.6}deg`} aria-label={`${complete} of ${REPAIR_PLAN_SESSIONS} sessions complete`}>
+        <div><strong>{complete}</strong><span>of {REPAIR_PLAN_SESSIONS}</span></div>
+      </div>
+    </header>
+
+    {#if planFinished}
+      <section class="today-card complete-card">
+        <span class="today-label">Plan complete</span>
+        <h2>You finished the repair cycle.</h2>
+        <p>Re-analyse your newest games to see whether this weakness still leads your results.</p>
+        <a class="primary-link" href="/">Re-analyse my games →</a>
+      </section>
+    {:else}
+      <section class="today-card" class:locked={$tierState.loaded && !sessionUnlocked}>
+        <div class="today-top">
+          <div>
+            <span class="today-label">Session {current} of {REPAIR_PLAN_SESSIONS}</span>
+            <h2>{today.label}</h2>
+          </div>
+          <span class="duration">≈ 10 min</span>
+        </div>
+        <p class="today-copy">{today.description}</p>
+
+        <div class="prescription">
+          <div class="rx-item">
+            <span class="rx-number">{REPAIR_SESSION_DRILLS}</span>
+            <span><strong>Focused positions</strong><small>Selected from {categoryLabel.toLowerCase()}</small></span>
+          </div>
+          <div class="rx-item">
+            <span class="rx-number">{currentRecord?.attempts ?? 0}</span>
+            <span><strong>Attempted</strong><small>{currentRecord?.correct ?? 0} correct this session</small></span>
+          </div>
+        </div>
+
+        {#if !$tierState.loaded}
+          <button class="primary-button" disabled>Loading your plan…</button>
+        {:else if sessionUnlocked}
+          <button class="primary-button" on:click={startToday}>
+            {(currentRecord?.attempts ?? 0) > 0 ? 'Continue today’s session →' : 'Start today’s session →'}
+          </button>
+          {#if current === 1 && !$isPremium}
+            <p class="preview-note">Your first prescribed session is free.</p>
+          {/if}
+        {:else}
+          <div class="unlock-box">
+            <div>
+              <strong>Continue the complete repair plan</strong>
+              <span>Unlock the remaining 13 sessions, full loss analysis, and unlimited practice.</span>
+            </div>
+            <a href="/pricing" on:click={() => track('repair_plan_upgrade_clicked', { session: current })}>Start free trial →</a>
+          </div>
+        {/if}
+      </section>
+    {/if}
+
+    <div class="lower-grid">
+      <section class="evidence-card">
+        <span class="section-label">The evidence</span>
+        <h2>Your real-game rematches</h2>
+        {#if stored.positions.length > 0}
+          <p>{stored.positions.length} turning point{stored.positions.length === 1 ? '' : 's'} from your games can be replayed from immediately before the mistake.</p>
+          <button class="secondary-button" on:click={replayMistakes}>Replay my mistakes →</button>
+        {:else}
+          <p>We found the weakness pattern, but none of these games had one clean move where the result changed. Your plan uses verified training positions instead.</p>
+        {/if}
+      </section>
+
+      <section class="roadmap-card">
+        <span class="section-label">The programme</span>
+        <h2>What comes next</h2>
+        <ol class="roadmap">
+          {#each Array.from({ length: REPAIR_PLAN_SESSIONS }, (_, i) => sessionSpec(i + 1)) as item}
+            <li class:done={!!plan?.sessions[String(item.number)]?.completedAt} class:active={item.number === current}>
+              <span class="roadmap-index">{plan?.sessions[String(item.number)]?.completedAt ? '✓' : item.number}</span>
+              <span><strong>{item.label}</strong><small>{item.focus === 'baseline' ? 'Assessment' : item.focus}</small></span>
+              {#if item.number > 1 && !$isPremium}<span class="lock-mark" aria-label="Premium">◆</span>{/if}
+            </li>
+          {/each}
+        </ol>
+      </section>
+    </div>
+  {/if}
+</main>
+
+<style>
+  .page {
+    width: min(100%, 1020px); margin: 0 auto; padding: 42px 24px 80px;
+    color: #f2f0ec; font-family: 'Inter', sans-serif;
+  }
+  .eyebrow, .section-label, .today-label {
+    color: #43c76a; font-size: 0.78rem; font-weight: 900;
+    letter-spacing: 0.11em; text-transform: uppercase;
+  }
+  .plan-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    margin-bottom: 28px;
+  }
+  .plan-header h1 { margin: 8px 0 10px; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.045em; }
+  .plan-header p { max-width: 62ch; margin: 0; color: #aaa79f; font-size: 1rem; line-height: 1.65; }
+  .plan-header p strong { color: #d8d5ce; }
+  .progress-ring {
+    width: 118px; height: 118px; border-radius: 50%; flex: 0 0 118px;
+    display: grid; place-items: center;
+    background: conic-gradient(#43c76a var(--progress), #24231f 0);
+    box-shadow: 0 0 40px rgba(67,199,106,0.1);
+  }
+  .progress-ring::before { content: ''; position: absolute; width: 94px; height: 94px; border-radius: 50%; background: #0a0a09; }
+  .progress-ring div { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .progress-ring strong { font-size: 1.9rem; line-height: 1; }
+  .progress-ring span { margin-top: 4px; color: #77746d; font-size: 0.75rem; font-weight: 800; }
+
+  .today-card, .evidence-card, .roadmap-card, .empty-card {
+    background: linear-gradient(150deg, #181813, #11110f);
+    border: 1px solid #2c2a25; border-radius: 20px;
+  }
+  .today-card {
+    padding: 30px; margin-bottom: 20px;
+    border-color: rgba(67,199,106,0.32);
+    box-shadow: 0 20px 70px rgba(0,0,0,0.24), inset 0 1px rgba(255,255,255,0.025);
+  }
+  .today-card.locked { border-color: #302e29; }
+  .today-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+  .today-card h2, .evidence-card h2, .roadmap-card h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+  .duration { color: #8b8880; border: 1px solid #34322d; border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+  .today-copy { color: #aaa79f; font-size: 1rem; line-height: 1.6; margin: 12px 0 22px; }
+  .prescription { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .rx-item { display: flex; align-items: center; gap: 13px; padding: 14px; background: #0e0e0c; border: 1px solid #25241f; border-radius: 13px; }
+  .rx-number { color: #43c76a; font-size: 1.55rem; font-weight: 900; min-width: 28px; text-align: center; }
+  .rx-item > span:last-child { display: flex; flex-direction: column; gap: 3px; }
+  .rx-item strong { font-size: 0.9rem; }
+  .rx-item small { color: #77746d; font-size: 0.76rem; }
+  .primary-button, .secondary-button, .primary-link {
+    border: none; border-radius: 12px; cursor: pointer; text-decoration: none;
+    font: inherit; font-weight: 900; text-align: center;
+  }
+  .primary-button, .primary-link { background: #43c76a; color: #06140a; }
+  .primary-button { width: 100%; padding: 15px 20px; font-size: 1rem; }
+  .primary-button:disabled { opacity: 0.55; cursor: wait; }
+  .primary-link { display: inline-block; padding: 13px 20px; }
+  .preview-note { margin: 9px 0 0; text-align: center; color: #74716a; font-size: 0.78rem; }
+  .unlock-box { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px; background: rgba(67,199,106,0.07); border: 1px solid rgba(67,199,106,0.22); border-radius: 14px; }
+  .unlock-box div { display: flex; flex-direction: column; gap: 4px; }
+  .unlock-box strong { font-size: 0.95rem; }
+  .unlock-box span { color: #8f8c84; font-size: 0.8rem; line-height: 1.45; }
+  .unlock-box a { flex-shrink: 0; color: #43c76a; font-weight: 900; text-decoration: none; }
+
+  .lower-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 20px; }
+  .evidence-card, .roadmap-card { padding: 25px; }
+  .evidence-card p { color: #96938b; line-height: 1.6; margin: 12px 0 20px; }
+  .secondary-button { padding: 11px 16px; background: #24221e; border: 1px solid #36332d; color: #ddd9d1; }
+  .roadmap { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .roadmap li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 10px; border-radius: 10px; color: #75726b; }
+  .roadmap li.active { background: rgba(67,199,106,0.08); color: #d9d6cf; }
+  .roadmap li.done { color: #96caa4; }
+  .roadmap-index { width: 24px; height: 24px; flex: 0 0 24px; display: grid; place-items: center; border-radius: 50%; background: #25241f; font-size: 0.7rem; font-weight: 900; }
+  .roadmap li.active .roadmap-index, .roadmap li.done .roadmap-index { background: #18341f; color: #53d278; }
+  .roadmap li > span:nth-child(2) { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .roadmap strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; }
+  .roadmap small { color: #5e5b55; font-size: 0.68rem; text-transform: capitalize; }
+  .lock-mark { margin-left: auto; color: #4d5943; font-size: 0.55rem; }
+  .empty-card { max-width: 620px; margin: 8vh auto; padding: 38px; text-align: center; }
+  .empty-card h1 { font-size: 2rem; margin: 9px 0 10px; }
+  .empty-card p { color: #99968f; line-height: 1.6; margin: 0 0 22px; }
+  .complete-card p { color: #aaa79f; line-height: 1.6; }
+
+  @media (max-width: 760px) {
+    .page { padding: 28px 16px 60px; overflow-x: hidden; }
+    .plan-header { align-items: flex-start; gap: 18px; }
+    .progress-ring { width: 82px; height: 82px; flex-basis: 82px; }
+    .progress-ring::before { width: 66px; height: 66px; }
+    .progress-ring strong { font-size: 1.35rem; }
+    .progress-ring span { font-size: 0.62rem; }
+    .today-card { padding: 22px 18px; }
+    .prescription, .lower-grid { grid-template-columns: 1fr; }
+    .unlock-box { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 430px) {
+    .plan-header h1 { font-size: 2rem; }
+    .plan-header p { font-size: 0.94rem; }
+    .roadmap { grid-template-columns: 1fr; }
+  }
+</style>

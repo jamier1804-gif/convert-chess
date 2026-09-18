@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mergeProgress, mergeModeHistory } from './progressSync';
+import { mergeProgress, mergeModeHistory, mergeRepairPlans } from './progressSync';
 
 // mergeProgress is the correctness-critical piece: when a user signs in on a
 // device that already has local progress, it must UNION local with the server
@@ -88,5 +88,30 @@ describe('mergeModeHistory — per-mode trend history union', () => {
   it('handles missing/empty sides', () => {
     expect(mergeModeHistory({}, {})).toEqual({});
     expect(mergeModeHistory({ x: [{ t: '2026-01-01T00:00:00.000Z', v: 1 }] }, {})).toEqual({ x: [{ t: '2026-01-01T00:00:00.000Z', v: 1 }] });
+  });
+});
+
+describe('mergeRepairPlans — preserve coaching progress', () => {
+  const base = {
+    diagnosisAt: '2026-09-18T10:00:00.000Z', username: 'player', category: 'rook' as const,
+    startedAt: '2026-09-18T10:01:00.000Z', sessions: {},
+  };
+
+  it('keeps completed sessions when the other device has an older partial copy', () => {
+    const local = {
+      ...base,
+      sessions: { '1': { attempts: 5, correct: 4, startedAt: '2026-09-18T10:02:00.000Z', completedAt: '2026-09-18T10:10:00.000Z' } },
+    };
+    const server = {
+      ...base,
+      sessions: { '1': { attempts: 3, correct: 3, startedAt: '2026-09-18T10:02:00.000Z', completedAt: null } },
+    };
+    expect(mergeRepairPlans(local, server)?.sessions['1']).toMatchObject({ attempts: 5, correct: 4, completedAt: '2026-09-18T10:10:00.000Z' });
+  });
+
+  it('does not combine plans from different diagnoses', () => {
+    const oldPlan = { ...base };
+    const newPlan = { ...base, diagnosisAt: '2026-09-19T10:00:00.000Z', category: 'pawn' as const };
+    expect(mergeRepairPlans(oldPlan, newPlan)?.category).toBe('pawn');
   });
 });

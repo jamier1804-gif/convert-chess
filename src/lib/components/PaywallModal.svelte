@@ -5,10 +5,18 @@
 
   import { paywall, dismissPaywall } from '$lib/stores/paywall';
   import { goto } from '$app/navigation';
+  import { track } from '$lib/analytics';
 
   // Reactive readout of the store. Null = hide.
   let payload = $state($paywall);
-  paywall.subscribe(v => (payload = v));
+  let lastPayload: typeof payload = null;
+  paywall.subscribe(v => {
+    payload = v;
+    if (v && v !== lastPayload) {
+      track('paywall_viewed', { endpoint: v.endpoint, tier: v.tier, used: v.used, limit: v.limit });
+    }
+    lastPayload = v;
+  });
 
   // Friendly endpoint labels for the body copy. Kept here (not in the store)
   // so the server stays UI-agnostic.
@@ -58,6 +66,7 @@
   }
 
   function startTrial() {
+    track('paywall_upgrade_clicked', { endpoint: payload?.endpoint ?? null });
     dismissPaywall();
     goto('/pricing');
   }
@@ -85,9 +94,9 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Unlimited runs on every arcade mode</li>
+            <li>Your complete 14-session endgame repair plan</li>
             <li>Deeper loss analysis — every category explained, not just your weakest</li>
-            <li>Cancel anytime — no charge if you cancel before day 7</li>
+            <li>Unlimited runs on every training mode</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
           <p class="pw-fineprint">£2.99/month or £29/year after the trial.</p>

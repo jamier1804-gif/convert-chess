@@ -253,12 +253,13 @@ export async function loadPools(category: EndgameCategory): Promise<DrillPools> 
  * drowning out everything else. The same kind never appears twice in a row
  * while another kind is available.
  */
-export function createStream(pools: DrillPools) {
+export function createStream(pools: DrillPools, allowedKinds?: DrillKind[]) {
+  const allowed = allowedKinds?.length ? new Set(allowedKinds) : null;
   const queues: Record<DrillKind, Drill[]> = {
-    judge: shuffle(pools.judge),
-    solve: shuffle(pools.solve),
-    convert: shuffle(pools.convert),
-    hold: shuffle(pools.hold),
+    judge: allowed && !allowed.has('judge') ? [] : shuffle(pools.judge),
+    solve: allowed && !allowed.has('solve') ? [] : shuffle(pools.solve),
+    convert: allowed && !allowed.has('convert') ? [] : shuffle(pools.convert),
+    hold: allowed && !allowed.has('hold') ? [] : shuffle(pools.hold),
   };
   const cursors: Record<DrillKind, number> = { judge: 0, solve: 0, convert: 0, hold: 0 };
   let last: DrillKind | null = null;

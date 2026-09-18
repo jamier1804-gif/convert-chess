@@ -28,6 +28,12 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { loadPools, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
+  import {
+    ensureRepairPlan,
+    recordRepairDrill,
+    REPAIR_SESSION_DRILLS,
+    sessionSpec,
+  } from '$lib/training/repairPlan';
   import { celebratePersonalBest } from '$lib/confetti';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -38,11 +44,15 @@
   const STILL_WINNING_CP = 150;
   const ACCENT = '#43c76a';
 
-  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
+  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered' | 'session-complete';
   let phase: Phase = 'loading';
 
   const category: EndgameCategory =
     asEndgameCategory(get(page).url.searchParams.get('category')) ?? 'rook';
+  const requestedPlanSession = Number(get(page).url.searchParams.get('session'));
+  const planMode = get(page).url.searchParams.get('plan') === '1' && Number.isFinite(requestedPlanSession);
+  const planSession = Math.max(1, Math.min(14, Math.floor(requestedPlanSession) || 1));
+  const planSessionSpec = sessionSpec(planSession);
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -201,6 +211,18 @@
     const next = recordDrill(category, since, correct);
     track('train_drill_graded', { category, kind: drill?.kind, correct, score: next.score });
 
+    let repairCompleted = false;
+    if (planMode && $diagnosis?.diagnosis.weakest) {
+      const result = recordRepairDrill({
+        diagnosisAt: $diagnosis.storedAt,
+        username: $diagnosis.username,
+        category,
+        session: planSession,
+        correct,
+      });
+      repairCompleted = result.justCompleted;
+    }
+
     // Judge drills are the only kind with server-side ground truth to grade
     // against, so they're the only ones that write an authoritative attempt.
     if (drill?.kind === 'judge') {
@@ -214,7 +236,16 @@
       }
     }
 
-    if (!wasMastered && isMastered(next)) {
+    if (repairCompleted) {
+      celebratePersonalBest();
+      track('repair_session_completed', {
+        category,
+        session: planSession,
+        correct: sessionCorrect,
+        attempts: sessionAttempts,
+      });
+      phase = 'session-complete';
+    } else if (!wasMastered && isMastered(next)) {
       celebratePersonalBest();
       track('train_category_mastered', { category, attempts: next.attempts });
       phase = 'mastered';
@@ -489,7 +520,21 @@
   /* ───────────────────────────── mount ──────────────────────────────────── */
 
   onMount(async () => {
-    track('train_session_opened', { category });
+    track('train_session_opened', { category, repair_plan: planMode, plan_session: planMode ? planSession : null });
+    if (planMode && $diagnosis?.diagnosis.weakest) {
+      const plan = ensureRepairPlan({
+        diagnosisAt: $diagnosis.storedAt,
+        username: $diagnosis.username,
+        category,
+      });
+      const existing = plan.sessions[String(planSession)];
+      sessionAttempts = existing?.attempts ?? 0;
+      sessionCorrect = existing?.correct ?? 0;
+      if (existing?.completedAt) {
+        phase = 'session-complete';
+        return;
+      }
+    }
     const shared = getSharedStockfish();
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineReady = false; });
@@ -498,7 +543,7 @@
     if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
 
     const pools = await loadPools(category);
-    stream = createStream(pools);
+    stream = createStream(pools, planMode ? planSessionSpec.kinds : undefined);
     poolSize = stream.size;
     if (!poolSize) { phase = 'empty'; return; }
     nextDrill();
@@ -546,15 +591,22 @@
       </div>
 
       <div class="arena-panel">
-        <!-- Mastery bar — the benchmark that decides "done" -->
+        <!-- The repair-plan session is a short prescription. Free training
+             keeps the longer category-mastery benchmark. -->
         <div class="mastery">
           <div class="m-top">
-            <span class="m-label">{CATEGORY_LABEL[category]} mastery</span>
-            <span class="m-count" class:m-done={isMastered(bar)}>{bar.score} / {MASTERY_TARGET}</span>
+            <span class="m-label">
+              {planMode ? `Repair session ${planSession}` : `${CATEGORY_LABEL[category]} mastery`}
+            </span>
+            <span class="m-count" class:m-done={planMode ? sessionAttempts >= REPAIR_SESSION_DRILLS : isMastered(bar)}>
+              {planMode ? `${sessionAttempts} / ${REPAIR_SESSION_DRILLS}` : `${bar.score} / ${MASTERY_TARGET}`}
+            </span>
           </div>
-          <div class="m-track"><span class="m-fill" style="width: {pct}%"></span></div>
+          <div class="m-track"><span class="m-fill" style="width: {planMode ? Math.round((sessionAttempts / REPAIR_SESSION_DRILLS) * 100) : pct}%"></span></div>
           <p class="m-hint">
-            {#if isMastered(bar)}
+            {#if planMode}
+              {planSessionSpec.label} · {planSessionSpec.description}
+            {:else if isMastered(bar)}
               Mastered. Keep going to stay sharp, or re-analyze for a new focus.
             {:else}
               Correct drill +1 · missed drill −1. Reach {MASTERY_TARGET} to master it.
@@ -571,6 +623,14 @@
 
         {#if phase === 'loading'}
           <p class="prompt">Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…</p>
+
+        {:else if phase === 'session-complete'}
+          <div class="session-complete">
+            <span class="complete-kicker">Session complete</span>
+            <strong>{sessionCorrect} of {REPAIR_SESSION_DRILLS} correct</strong>
+            <p>Your plan has recorded the result and prepared the next session.</p>
+          </div>
+          <a class="btn btn-primary" href="/plan">Back to your repair plan →</a>
 
         {:else if phase === 'verdict' || phase === 'mastered'}
           <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>
@@ -708,6 +768,17 @@
     padding: 12px 14px; border-radius: 12px; font-size: 0.86rem; line-height: 1.5;
     color: #cfe9d6; background: rgba(67,199,106,0.1); border: 1px solid rgba(67,199,106,0.35);
   }
+  .session-complete {
+    padding: 18px; border-radius: 14px;
+    background: rgba(67,199,106,0.1); border: 1px solid rgba(67,199,106,0.35);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .complete-kicker {
+    color: #43c76a; font-size: 0.72rem; font-weight: 900;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .session-complete strong { color: #f2f0ec; font-size: 1.2rem; }
+  .session-complete p { margin: 0; color: #a9a69e; font-size: 0.88rem; line-height: 1.5; }
   .mastered-note strong { color: #43c76a; }
 
   .btn {

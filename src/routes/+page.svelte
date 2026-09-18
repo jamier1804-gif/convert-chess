@@ -2,19 +2,13 @@
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import { goto } from '$app/navigation';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
-  import { asEndgameCategory } from '$lib/endgame/categories';
   import { diagnosis, saveDiagnosis } from '$lib/import/diagnosisStore';
   import { diagnosisHistory, recordSnapshot, previousCategoryStat } from '$lib/import/diagnosisHistory';
-  import { startReplaySession, replaySession } from '$lib/import/replayStore';
-  import { buildPack, trainHref } from '$lib/training/pack';
-  import { packRuns, replayKey, doneSince } from '$lib/training/packRuns';
-  import { mastery, masteryFor, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
   import { sweepEndgames } from '$lib/import/blunderScan';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { AccountAnalysis } from '$lib/import';
@@ -59,42 +53,10 @@
   $: platformLabel = platform === 'chesscom' ? 'Chess.com' : 'Lichess';
   $: storedPlatformLabel = stored?.platform === 'chesscom' ? 'Chess.com' : 'Lichess';
 
-  // ── Your plan: two ordered steps, both reset by a fresh analysis ───────
-  // Everything below keys off `stored.storedAt`, so re-analyzing automatically
-  // un-ticks both steps and hands the player a fresh set of work.
-  // The training task is an endless themed drill session (/train), graded
-  // against a mastery bar — NOT a checklist of runs. "Done" means you actually
-  // hit the benchmark, not that you clicked through four modes.
-  $: pack = stored?.diagnosis.weakest ? buildPack(stored.diagnosis.weakest) : null;
-  $: bar = pack && stored ? masteryFor($mastery, pack.category, stored.storedAt) : null;
-  $: packComplete = !!bar && isMastered(bar);
-  $: masteryPct = bar ? Math.round((bar.score / MASTERY_TARGET) * 100) : 0;
-
   $: otherWeaknessLabels = (stored?.diagnosis.weaknesses ?? [])
     .slice(1)
     .map((w) => w.label.toLowerCase())
     .join(', ');
-
-  // Replay task — done once the whole set has been played through since this
-  // analysis. An account with no mistakes found counts as already clear.
-  $: rsession = $replaySession;
-  $: sameRunSession =
-    !!rsession && !!stored && rsession.username === stored.username && Array.isArray(rsession.positions);
-  $: replayTotal = stored?.positions.length ?? 0;
-  $: replayLeft = sameRunSession
-    ? Math.max(0, rsession!.positions.length - rsession!.index)
-    : replayTotal;
-  $: replayComplete =
-    !!stored &&
-    (replayTotal === 0 || doneSince($packRuns, replayKey(stored.username), stored.storedAt));
-  // Games replayed so far this set — feeds the step's progress ring.
-  $: replayDone = replayComplete ? replayTotal : Math.max(0, replayTotal - replayLeft);
-  // Losses the sweep looked at but couldn't turn into a replay (already scoped
-  // to the weakest category when there is one, same as `positions`) — surfaced
-  // instead of silently dropped, so "2 of 5" doesn't read as 3 missing games.
-  $: unexplainedCount = stored?.unexplained.length ?? 0;
-  $: unexplainedAlreadyBehind = stored?.unexplained.filter((u) => u.reason === 'already_behind').length ?? 0;
-  $: unexplainedSlowBleed = stored?.unexplained.filter((u) => u.reason === 'slow_bleed').length ?? 0;
 
   async function analyze() {
     const name = usernameInput.trim();
@@ -189,30 +151,6 @@
     error = '';
     phase = 'connect';
     track('diagnosis_reanalyze_clicked');
-  }
-
-  function onTrainClick() {
-    track('train_session_clicked', { category: pack?.category, score: bar?.score ?? 0 });
-  }
-
-  /** Start (or resume) the replay-your-losses session and go to /replay. */
-  function replayLosses(opts: { fresh?: boolean } = {}) {
-    if (!stored || stored.positions.length === 0) return;
-    const resumable =
-      !opts.fresh && sameRunSession && rsession!.index > 0 && rsession!.index < rsession!.positions.length;
-    if (!resumable) {
-      startReplaySession(stored.positions, {
-        username: stored.username,
-        source: '/',
-        focusCategory: asEndgameCategory(stored.diagnosis.weakest),
-      });
-    }
-    track('diagnosis_replay_clicked', {
-      positions: stored.positions.length,
-      resumed: resumable,
-      focus: stored.diagnosis.weakest,
-    });
-    goto('/replay');
   }
 
   function browseModes() {
@@ -355,106 +293,17 @@
             </p>
           {/if}
 
-          <!-- ── Your plan: an ordered two-step list, ticked green as you go ── -->
-          <div class="plan-head">
-            <span class="plan-label">Your plan</span>
-          </div>
-
-          <ol class="plan-steps">
-            <!-- The plan: the endless themed drill session, graded on mastery.
-                 This is the real training vehicle — primary weight. -->
-            {#if pack && bar}
-              <li>
-                <a
-                  class="plan-step"
-                  class:done={packComplete}
-                  style="--acc: #43c76a"
-                  href={trainHref(pack.category)}
-                  on:click={onTrainClick}
-                >
-                  <span class="ps-num" aria-hidden="true">{packComplete ? '✓' : '1'}</span>
-                  <span class="ps-body">
-                    <span class="ps-title">{pack.label}</span>
-                    <span class="ps-line">
-                      {#if packComplete}
-                        Cleared it — {bar.correct} of {bar.attempts} drills right.
-                      {:else}
-                        Non-stop drills from every mode — a miss costs one.
-                      {/if}
-                    </span>
-                    {#if !packComplete}
-                      <span class="mastery-track" aria-hidden="true">
-                        <span class="mastery-fill" style="width: {masteryPct}%"></span>
-                      </span>
-                    {/if}
-                  </span>
-                  <span class="ps-ring">
-                    {packComplete ? '✓' : `${bar.score}/${MASTERY_TARGET}`}
-                  </span>
-                </a>
-              </li>
-            {/if}
-
-            <!-- Bonus: spot-check a couple of your actual games against it —
-                 not a second equal-weight step, so it's styled lighter and
-                 carries no number of its own. BUT only relative to the pack
-                 step above — when there's no single weakness (pack is null),
-                 this is the only item in the plan, so it gets full weight
-                 instead of reading as an orphaned "Also" with nothing above it. -->
-            <li>
-              <button
-                class="plan-step"
-                class:secondary={!!(pack && bar)}
-                class:done={replayComplete}
-                class:muted={replayTotal === 0}
-                style="--acc: #a78bfa"
-                on:click={() => replayLosses()}
-                disabled={replayTotal === 0}
-              >
-                <span class="ps-body">
-                  <span class="ps-title">
-                    {#if pack && bar}<span class="ps-eyebrow">Also</span>{/if}
-                    Replay your {weakestStat ? `${weakestStat.label.toLowerCase()} ` : ''}slips
-                  </span>
-                  <span class="ps-line">
-                    {#if replayTotal === 0}
-                      {#if weakestStat && unexplainedCount > 0}
-                        None of your {weakestStat.lost} {weakestStat.label.toLowerCase()} losses had one move to
-                        point to —
-                        {#if unexplainedAlreadyBehind && unexplainedSlowBleed}
-                          {unexplainedAlreadyBehind} were already worse going in, {unexplainedSlowBleed} slipped away over several moves.
-                        {:else if unexplainedSlowBleed}
-                          they slipped away over several moves, not one.
-                        {:else}
-                          they were already worse going in.
-                        {/if}
-                      {:else}
-                        No clean slips found — nice.
-                      {/if}
-                    {:else if replayComplete}
-                      Replayed all {replayTotal}. Re-analyze for a fresh set.
-                    {:else if weakestStat}
-                      {replayTotal} of your {weakestStat.lost} losses came down to one bad move — play each from right before it.
-                      {#if unexplainedAlreadyBehind && unexplainedSlowBleed}
-                        {unexplainedAlreadyBehind} more were already worse going in, {unexplainedSlowBleed} slipped away over several moves.
-                      {:else if unexplainedSlowBleed}
-                        The other {unexplainedSlowBleed} slipped away over several moves, not one.
-                      {:else if unexplainedAlreadyBehind}
-                        The other {unexplainedAlreadyBehind} {unexplainedAlreadyBehind === 1 ? 'was' : 'were'} already worse going in.
-                      {/if}
-                    {:else}
-                      You were winning, then let slip — play each from the move before.
-                    {/if}
-                  </span>
-                </span>
-                {#if replayTotal > 0}
-                  <span class="ps-ring">
-                    {replayComplete ? '✓' : `${replayDone}/${replayTotal}`}
-                  </span>
-                {/if}
-              </button>
-            </li>
-          </ol>
+          {#if weakestStat}
+            <a class="repair-cta" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category })}>
+              <span class="repair-icon" aria-hidden="true">14</span>
+              <span class="repair-copy">
+                <span class="repair-eyebrow">Your prescribed programme</span>
+                <strong>Start your {weakestStat.label.toLowerCase()} repair plan</strong>
+                <span>Fourteen focused sessions built from this diagnosis, with your real-game rematches included.</span>
+              </span>
+              <span class="repair-arrow" aria-hidden="true">→</span>
+            </a>
+          {/if}
 
           <div class="diag-mini">
             <button class="cta-tertiary" on:click={reanalyze}>Re-analyze / change account</button>
@@ -645,75 +494,23 @@
   }
   .cta-tertiary:hover { color: #a8a49c; text-decoration: underline; }
 
-  /* ── Your plan: flat two-row list, not cards — the eyebrow/title/lead
-     above already carry the "boxed" visual weight, so this stays plain. ── */
-  .plan-head { margin: 0 0 6px; }
-  .plan-label {
-    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #5c5a55;
+  .repair-cta {
+    display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 17px;
+    color: inherit; text-decoration: none; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(67,199,106,0.12), rgba(67,199,106,0.035));
+    border: 1px solid rgba(67,199,106,0.32); transition: transform 0.18s, border-color 0.18s;
   }
-
-  .plan-steps {
-    list-style: none; margin: 0; padding: 0;
-    border-top: 1px solid #211f1c;
+  .repair-cta:hover { transform: translateY(-2px); border-color: rgba(67,199,106,0.55); }
+  .repair-icon {
+    width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center;
+    border-radius: 50%; background: #18341f; color: #53d278; font-size: 0.9rem; font-weight: 900;
+    box-shadow: inset 0 0 0 1px rgba(83,210,120,0.28);
   }
-
-  .plan-step {
-    width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
-    padding: 13px 2px; cursor: pointer; text-decoration: none;
-    font: inherit; color: inherit; background: none;
-    border: none; border-bottom: 1px solid #211f1c;
-    transition: opacity 0.15s ease;
-  }
-  .plan-step:hover:not(:disabled) { opacity: 0.8; }
-  .plan-step:disabled, .plan-step.muted { cursor: default; }
-  .plan-step.muted { opacity: 0.5; }
-  .plan-step.done .ps-title { color: #9a978f; }
-
-  /* The bonus/spot-check step — no number, smaller title, so it reads as
-     optional rather than a second equal-weight item in the plan. */
-  .plan-step.secondary { padding-top: 11px; padding-bottom: 11px; }
-  .plan-step.secondary .ps-title { font-size: 0.87rem; }
-  .ps-eyebrow {
-    display: inline-block; margin-right: 6px;
-    font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #6f6c66;
-  }
-
-  .ps-num {
-    flex: none; width: 22px; height: 22px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.72rem; font-weight: 800; line-height: 1;
-    color: var(--acc);
-    background: color-mix(in srgb, var(--acc) 16%, transparent);
-  }
-  .plan-step.done .ps-num {
-    --acc: #43c76a; color: #43c76a;
-  }
-
-  .ps-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .ps-title { font-size: 0.95rem; font-weight: 800; color: #f2f0ec; letter-spacing: -0.01em; }
-  .ps-line { font-size: 0.81rem; color: #8f8c85; line-height: 1.45; }
-
-  .ps-ring {
-    flex: none; width: 44px; height: 44px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.68rem; font-weight: 800; line-height: 1; text-align: center;
-    color: var(--acc);
-    background: color-mix(in srgb, var(--acc) 12%, transparent);
-    border: 2px solid color-mix(in srgb, var(--acc) 38%, transparent);
-  }
-  .plan-step.done .ps-ring {
-    --acc: #43c76a; color: #43c76a;
-    background: rgba(67,199,106,0.14); border-color: rgba(67,199,106,0.45);
-  }
-
-  .mastery-track {
-    max-width: 280px; height: 4px; border-radius: 999px; background: #26252280; overflow: hidden; margin-top: 5px;
-  }
-  .mastery-fill {
-    display: block; height: 100%; border-radius: 999px; background: var(--acc, #43c76a);
-    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
+  .repair-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 3px; }
+  .repair-eyebrow { color: #53d278; font-size: 0.65rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .repair-copy strong { color: #f2f0ec; font-size: 0.98rem; }
+  .repair-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
+  .repair-arrow { color: #53d278; font-size: 1.3rem; font-weight: 900; }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
   .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 22px 0 0; scroll-margin-top: 16px; }

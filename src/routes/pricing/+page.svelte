@@ -3,6 +3,8 @@
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { onMount } from 'svelte';
+  import { track } from '$lib/analytics';
   import '$lib/styles/theme.css';
 
   let billing      = $state<'monthly' | 'yearly'>('yearly');
@@ -11,6 +13,7 @@
 
   async function startTrial(variant: 'monthly' | 'yearly') {
     errorMessage = '';
+    track('trial_cta_clicked', { variant, authenticated: !!$currentUser });
     if (!$currentUser) {
       // Pop the sign-in modal without leaving the pricing page, so the user
       // lands right back here (and can click Start trial again) once signed in.
@@ -31,6 +34,7 @@
         return;
       }
       const { url } = await res.json();
+      track('checkout_created', { variant });
       window.location.href = url;
     } catch (e: any) {
       errorMessage = e?.message ?? 'Could not start checkout';
@@ -39,10 +43,11 @@
   }
 
   const FEATURES = [
-    'Analysis of up to 100 of your recent losses and draws, not 24 — more blunders actually found',
-    'Every endgame category explained where we find a clear turning point, not just your weakest',
-    'Unlimited runs on every mode — Safe or Blunder, Puzzle Rush, Mate Rush, Convert It, Hold the Draw',
-    'A training plan built from what you actually lose to, not a generic curriculum',
+    'A 14-session repair plan prescribed from the endgames you actually lose',
+    'Focused decision, conversion, defence and transfer-test sessions that adapt as you progress',
+    'Analysis of up to 100 recent losses and draws, with every endgame category accounted for',
+    'Your real turning points saved as playable rematches, not reduced to a generic tip',
+    'Unlimited practice across every training mode',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -52,17 +57,25 @@
   // tiers get all 5 modes, both get leaderboards) diluted the contrast and
   // made Premium look barely different from Free at a glance.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
+    { feature: 'Personal repair plan', free: 'First session', premium: 'All 14 sessions' },
     { feature: 'Losses & draws scanned for blunders', free: '24', premium: '100' },
     { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
     { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
   ];
+
+  onMount(() => track('pricing_viewed', { default_billing: billing }));
+
+  function chooseBilling(value: 'monthly' | 'yearly') {
+    billing = value;
+    track('pricing_billing_changed', { variant: value });
+  }
 </script>
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="A deeper scan of your real games, every endgame category explained, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime." />
+  <meta name="description" content="A 14-session endgame repair plan prescribed from your real games, plus deeper analysis and unlimited practice. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="A deeper scan of your real games, every endgame category explained, plus unlimited endgame training." />
+  <meta property="og:description" content="A prescribed 14-session plan built from the endgames you actually lose." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -70,7 +83,7 @@
 <div class="page">
   <header class="header">
     <h1>Stop losing the same endgames.</h1>
-    <p class="sub">Deeper analysis of your real games, plus unlimited training. 7 days free, then £2.99/month or £29/year. Cancel anytime.</p>
+    <p class="sub">A prescribed repair plan built from your real games, with the practice and progress to finish it. 7 days free.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -78,14 +91,14 @@
         aria-selected={billing === 'monthly'}
         class="toggle-btn"
         class:active={billing === 'monthly'}
-        onclick={() => (billing = 'monthly')}
+        onclick={() => chooseBilling('monthly')}
       >Monthly</button>
       <button
         role="tab"
         aria-selected={billing === 'yearly'}
         class="toggle-btn"
         class:active={billing === 'yearly'}
-        onclick={() => (billing = 'yearly')}
+        onclick={() => chooseBilling('yearly')}
       >Yearly <span class="save-pill">save 19%</span></button>
     </div>
   </header>
