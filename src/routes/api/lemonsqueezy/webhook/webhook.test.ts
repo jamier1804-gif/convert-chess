@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mapStatus, tierFor } from './+server';
+import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
 
 // mapStatus/tierFor implement the entitlement policy for every subscription
 // webhook event — worth covering directly since a wrong mapping here (e.g.

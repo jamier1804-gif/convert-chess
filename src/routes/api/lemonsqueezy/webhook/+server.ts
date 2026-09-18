@@ -14,33 +14,12 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
+import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
 import type { RequestHandler } from './$types';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
-
-// Map LS subscription status → our `subscription_status` column. We collapse
-// LS's longer vocabulary into the four states the rest of the app cares about.
-export function mapStatus(s: string | null | undefined): 'active' | 'past_due' | 'cancelled' | 'expired' {
-  switch (s) {
-    case 'on_trial':
-    case 'active':              return 'active';
-    case 'past_due':
-    case 'unpaid':              return 'past_due';
-    case 'cancelled':           return 'cancelled';
-    case 'expired':
-    case 'paused':
-    default:                    return 'expired';
-  }
-}
-
-// Effective tier — Premium for any non-expired state, free otherwise. The
-// runtime tier resolver in quotas.ts double-checks this against trial dates
-// so we don't need to be perfectly precise here.
-export function tierFor(status: 'active' | 'past_due' | 'cancelled' | 'expired'): 'free' | 'premium' {
-  return status === 'active' || status === 'past_due' ? 'premium' : 'free';
-}
 
 export const POST: RequestHandler = async ({ request }) => {
   // 1. Verify signature against the raw body BEFORE parsing JSON.

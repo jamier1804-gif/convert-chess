@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { USER_TABLES } from './+server';
+import { USER_TABLES } from '$lib/server/accountDeletionTables';
 
 // Account deletion previously missed llm_usage entirely (caught by a
 // 2026-09-17 audit — 1,185 real rows for one user left behind despite the

@@ -13,26 +13,12 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { requireUser } from '$lib/server/auth';
 import { cancelSubscription } from '$lib/server/lemonsqueezy';
+import { USER_TABLES } from '$lib/server/accountDeletionTables';
 import type { RequestHandler } from './$types';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
-
-// Every table keyed (in whole or part) by user_id. Deleting a row that
-// doesn't exist in a given table is a no-op, so this list is safe to keep
-// even as features come and go — no harm in an extra `.delete()` that
-// matches zero rows.
-export const USER_TABLES = [
-  'user_progress',
-  'arcade_scores',
-  'skill_attempts',
-  'daily_puzzle_solves',
-  'analytics_events',
-  'quota_429s',
-  'user_quota_usage',
-  'llm_usage',
-] as const;
 
 export const DELETE: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
