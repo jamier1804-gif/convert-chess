@@ -397,6 +397,7 @@
       bestSubLabel="Best score"
       playLabel={engineReady ? 'Start' : 'Loading…'}
       disabled={!engineReady}
+      loading={startingRun}
       on:start={startRun}
     />
   {/if}

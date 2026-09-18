@@ -12,6 +12,11 @@
   export let bestSubLabel = 'Best score';
   export let playLabel = 'Play';
   export let disabled = false;
+  /** Set true while the parent's start handler is awaiting the quota/session
+      check — shows a spinner instead of leaving the button looking frozen
+      for the ~1-2s round trip. Distinct from `disabled` (e.g. engine still
+      loading): loading also disables the button, but swaps the label. */
+  export let loading = false;
   export let note: string | null = null;
   /** Where the back link goes, and what it says. */
   export let backHref = '/';
@@ -54,7 +59,9 @@
       <div class="intro-controls"><slot /></div>
     {/if}
 
-    <button class="intro-play" {disabled} on:click={() => dispatch('start')}>{playLabel} →</button>
+    <button class="intro-play" disabled={disabled || loading} on:click={() => dispatch('start')}>
+      {loading ? 'Starting…' : `${playLabel} →`}
+    </button>
     {#if note}<p class="intro-note">{note}</p>{/if}
     <a class="intro-back" href={backHref}>{backLabel}</a>
   </div>

@@ -867,6 +867,7 @@
       bestLabel={bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
       bestSubLabel="Best score"
       playLabel="Start"
+      loading={startingRun}
       on:start={begin}
     />
   {/if}

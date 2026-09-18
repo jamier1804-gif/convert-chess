@@ -825,6 +825,7 @@
       bestSubLabel="Best score"
       playLabel={loadFailed ? 'Retry' : readyToPlay ? 'Start' : 'Loading…'}
       disabled={!readyToPlay && !loadFailed}
+      loading={startingRun}
       note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
       on:start={loadFailed ? retryLoad : startRun}
     />

@@ -723,6 +723,7 @@
       bestLabel={personalBest !== null ? String(personalBest) : null}
       bestSubLabel="Best score"
       playLabel="Start"
+      loading={startingRun}
       on:start={beginCountdown}
     />
   {/if}
