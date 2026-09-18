@@ -5,8 +5,8 @@ Source: 2026-09-17 site review (checkout, entitlements, security, positioning), 
 **Status as of 2026-09-18: live and deployed.** `https://convertchess.onrender.com`, connected to a real (test-mode) Lemon Squeezy store and the production Supabase project. Checkout, webhook, entitlements, free-tier quota enforcement, and account deletion have all been exercised end-to-end in the actual deployed app, not just locally — several more real bugs turned up doing that (below) and are fixed.
 
 **Not code — still needs you:**
-- `convertchess.com` is purchased (Squarespace) but not yet pointed at Render, and has no email/MX setup — `support@convertchess.com` still can't receive mail.
-- Lemon Squeezy store is in **Test mode** and **not activated** (no business/identity verification submitted yet). Two consequences: (1) no real payments can be taken until you flip it live, (2) the customer-facing "Manage subscription" self-service portal is blocked entirely until the store is activated — real customers currently have no way to self-serve cancel. Do this before real launch.
+- [x] `convertchess.com` now points at Render (A record `@` → `216.24.57.1`, CNAME `www` → `convertchess.onrender.com`, added in Render's Custom Domains + Squarespace DNS). `support@convertchess.com` forwards to a real inbox via Squarespace's free Email Forwarding preset (Mailgun-backed MX records) — confirmed receiving mail (landed in spam initially, expected for a brand-new sending domain with no reputation yet; will improve).
+- [ ] Lemon Squeezy **business/identity verification submitted**, pending their review (can take hours to days) — not something either of us can speed up. Store stays in **Test mode** until this clears; real payments and the customer self-service "Manage subscription" portal are both blocked until then. Nothing else is blocked by this — the site itself can keep being developed/deployed freely in the meantime, completely independent of Lemon Squeezy's review.
 - The free/paid split rework is still deliberately deferred (business decision, see P2).
 
 ## P0 — money/trust blockers (before accepting any real payment)
@@ -56,9 +56,9 @@ Source: 2026-09-17 site review (checkout, entitlements, security, positioning), 
 
 ## What's actually left before real launch
 
-1. Point `convertchess.com` at Render (custom domain) + set up email/MX so `support@convertchess.com` works.
-2. Complete Lemon Squeezy store activation (business/identity verification) — unlocks the customer self-service portal and is required before flipping to live payments.
-3. Re-verify the customer-initiated "cancel, keep access until period end" flow specifically, once the real portal is reachable (see the unresolved item above).
+1. ~~Point `convertchess.com` at Render + set up email~~ — done, 2026-09-18.
+2. ~~Submit Lemon Squeezy business/identity verification~~ — done, 2026-09-18, **now waiting on their review** (hours to days, out of our hands).
+3. Once activated: re-verify the customer-initiated "cancel, keep access until period end" flow specifically through the real self-service portal (only merchant-side immediate cancel was testable before activation).
 4. Flip the Lemon Squeezy store from Test mode to Live mode; re-confirm checkout/webhook still work identically.
 5. Private beta with 15–30 players (1000–1800 rating), watch: homepage → analysis → recommended training → replay a real loss → return.
 6. Whenever ready: revisit the free/paid split (P2, deliberately deferred) and the remaining P3 content-quality items.
