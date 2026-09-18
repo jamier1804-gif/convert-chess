@@ -845,48 +845,22 @@ def _build_blunder_template(
     return f"{phrase} {ref_desc} refutes the move — replay the sequence to see how."
 
 
-# Pattern tags that imply "this looks dangerous" even though the move is
-# marked safe — e.g. a "sacrifice" that Stockfish's multipv search confirmed
-# holds. For these, the bare "isn't in danger" template answers nothing a
-# player actually wants to know: WHY does it hold despite looking risky?
-#
-# We deliberately don't reach for attacker/defender square geometry here —
-# see the comment on _extract_safe_facts: that produced false "any trade
-# favors you" claims before, because chess.Board.attackers() doesn't know
-# about pins or whether a recapture is even legal. eval_delta is the safe
-# source of truth instead: it's the actual centipawn swing find_safe_move()
-# already measured via a real Stockfish search when this drill was verified,
-# so citing it can't misrepresent the position the way naive geometry did.
-_RISKY_SAFE_TAGS = {
-    "sacrifice", "hangingPiece", "trappedPiece", "discoveredAttack",
-    "deflection", "attraction", "fork", "pin", "skewer",
-}
-
-
-def _build_safe_template(facts: dict, pattern_tag: str = "", eval_delta: Optional[int] = None) -> str:
+def _build_safe_template(facts: dict) -> str:
     """Deterministic, mechanically-verified one-sentence safe-move explanation."""
     piece, dest = facts["mover_piece"], facts["dest_sq"]
 
     if facts["captures_desc"]:
-        base = f"Your {piece} on {dest} {facts['captures_desc']} — this is simply a safe move."
-    elif facts["gives_check"]:
-        base = f"Your {piece} on {dest} gives check and isn't in danger — this is a safe move."
-    else:
-        base = f"Your {piece} on {dest} isn't in danger — this is a safe move."
-
-    if pattern_tag in _RISKY_SAFE_TAGS and eval_delta is not None:
-        if eval_delta > 15:
-            return f"{base} It looks risky, but Stockfish confirms you actually come out ahead."
-        return f"{base} It looks risky, but Stockfish confirms the position holds — there's no follow-up that wins material back."
-
-    return base
+        return f"Your {piece} on {dest} {facts['captures_desc']} — this is simply a safe move."
+    if facts["gives_check"]:
+        return f"Your {piece} on {dest} gives check and isn't in danger — this is a safe move."
+    return f"Your {piece} on {dest} isn't in danger — this is a safe move."
 
 
 def generate_explanation(drill: Drill, engine: "chess.engine.SimpleEngine | None" = None) -> str:
     """Build the deterministic, fact-verified template sentence for a drill."""
     if drill.is_safe:
         facts = _extract_safe_facts(drill.fen, drill.proposed_move_uci)
-        return _build_safe_template(facts, drill.pattern_tag, drill.eval_delta)
+        return _build_safe_template(facts)
     ledger = _build_ledger(drill.fen, drill.proposed_move_uci, drill.continuation_uci or [])
     return _build_blunder_template(drill, ledger, engine)
 
