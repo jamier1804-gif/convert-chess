@@ -179,7 +179,7 @@ export async function pullProgress(): Promise<void> {
         merged.modeHistory = mergeModeHistory(local.modeHistory ?? {}, server.modeHistory ?? {});
         const localPlan = local.repairPlan as any;
         const serverPlan = server.repairPlan as any;
-        merged.repairPlan = mergeRepairPlans(localPlan, serverPlan);
+        merged.repairPlan = mergeRepairPlans(localPlan, serverPlan) as unknown as Record<string, unknown> | null;
         applyBlob(merged);
       }
     }
