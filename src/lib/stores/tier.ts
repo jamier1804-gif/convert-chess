@@ -49,9 +49,17 @@ export const isPremium = derived(tierState, ($s): boolean => {
 
 // True iff the user is currently in their 7-day trial window. Useful for
 // banners like "Trial ends in 3 days".
+//
+// A lapsed subscription can carry a leftover trial_ends_at value from
+// earlier in its history (LS's subscription payload includes it even after
+// the trial has long since converted to a paid period) — without excluding
+// 'cancelled'/'expired' here too, a cancelled paying customer got mislabeled
+// "Trial ends [date]" instead of anything reflecting they'd actually paid.
 export const isInTrial = derived(tierState, ($s): boolean => {
   if (!$s.loaded || !$s.trial_ends_at) return false;
   if ($s.subscription_status === 'active') return false;
+  if ($s.subscription_status === 'cancelled') return false;
+  if ($s.subscription_status === 'expired') return false;
   return Date.parse($s.trial_ends_at) > Date.now();
 });
 
