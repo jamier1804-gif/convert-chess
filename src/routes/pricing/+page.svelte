@@ -49,12 +49,13 @@
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run and ANALYZE_GAME_LIMIT).
+  // Only rows that actually differ between tiers — identical rows (both
+  // tiers get all 5 modes, both get leaderboards) diluted the contrast and
+  // made Premium look barely different from Free at a glance.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Losses scanned for blunders', free: '24', premium: '100' },
     { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
-    { feature: 'Training modes',       free: 'All 5',   premium: 'All 5' },
     { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
-    { feature: 'Leaderboards',         free: '✓',       premium: '✓' },
   ];
 </script>
 
