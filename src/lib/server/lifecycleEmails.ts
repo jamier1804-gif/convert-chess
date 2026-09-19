@@ -81,27 +81,36 @@ export const cancellationFeedbackDedupeKey = (userId: string, subscriptionId: st
 
 // ── Orchestration ────────────────────────────────────────────────────────
 
-async function alreadySent(dedupeKey: string): Promise<boolean> {
-  const { data } = await supabase
-    .from('lifecycle_emails')
-    .select('id')
-    .eq('dedupe_key', dedupeKey)
-    .maybeSingle();
-  return !!data;
-}
-
-async function logSend(input: { userId: string; kind: string; dedupeKey: string; sent: boolean; resendId?: string; meta?: Record<string, unknown> }) {
-  // Unique constraint on dedupe_key is the real race guard; a plain insert
-  // (not upsert) means a lost race just fails here, which is fine — the
-  // email already went out, this is only bookkeeping.
-  await supabase.from('lifecycle_emails').insert({
+/**
+ * Claim a logical send before performing the external side effect. Two
+ * overlapping workers may both discover the same candidate, but only the
+ * winner of this unique insert is allowed to call Resend.
+ */
+async function reserveSend(input: { userId: string; kind: string; dedupeKey: string; meta?: Record<string, unknown> }): Promise<boolean> {
+  const { error } = await supabase.from('lifecycle_emails').insert({
     user_id: input.userId,
     kind: input.kind,
     dedupe_key: input.dedupeKey,
-    sent: input.sent,
-    resend_id: input.resendId ?? null,
+    sent: false,
+    resend_id: null,
     meta: input.meta ?? {},
   });
+  if (!error) return true;
+  if (error.code === '23505') return false;
+  throw new Error(`lifecycle send reservation failed: ${error.message}`);
+}
+
+async function finishSend(input: { dedupeKey: string; sent: boolean; resendId?: string; meta?: Record<string, unknown> }) {
+  const updates: Record<string, unknown> = {
+    sent: input.sent,
+    resend_id: input.resendId ?? null,
+  };
+  if (input.meta) updates.meta = input.meta;
+  const { error } = await supabase
+    .from('lifecycle_emails')
+    .update(updates)
+    .eq('dedupe_key', input.dedupeKey);
+  if (error) throw new Error(`lifecycle send finalization failed: ${error.message}`);
 }
 
 async function userEmail(userId: string): Promise<string | null> {
@@ -134,14 +143,14 @@ export async function runTrialEndingScan(now: Date = new Date()): Promise<ScanRe
     const daysLeft = trialReminderDaysLeft(row.trial_ends_at, now);
     if (daysLeft == null) { skipped++; continue; }
     const dedupeKey = trialEndingDedupeKey(row.user_id, now);
-    if (await alreadySent(dedupeKey)) { skipped++; continue; }
 
     const email = await userEmail(row.user_id);
     if (!email) { skipped++; continue; }
+    if (!await reserveSend({ userId: row.user_id, kind: 'trial_ending', dedupeKey })) { skipped++; continue; }
 
     const content = trialEndingEmail({ daysLeft, category: 'endgame' });
     const result = await sendEmail({ to: email, ...content });
-    await logSend({ userId: row.user_id, kind: 'trial_ending', dedupeKey, sent: result.sent, resendId: result.id });
+    await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
     if (result.sent) sent++; else skipped++;
   }
   return { scanned: rows?.length ?? 0, sent, skipped };
@@ -178,17 +187,17 @@ export async function runAbandonedCheckoutScan(now: Date = new Date()): Promise<
     if (!isAbandonedCheckoutAge(info.created_at, now)) { skipped++; continue; }
 
     const dedupeKey = abandonedCheckoutDedupeKey(userId, now);
-    if (await alreadySent(dedupeKey)) { skipped++; continue; }
 
     const { data: profile } = await supabase.from('profiles').select('tier').eq('user_id', userId).maybeSingle();
     if (profile?.tier === 'premium') { skipped++; continue; } // they paid — not abandoned
 
     const email = await userEmail(userId);
     if (!email) { skipped++; continue; }
+    if (!await reserveSend({ userId, kind: 'abandoned_checkout', dedupeKey })) { skipped++; continue; }
 
     const content = abandonedCheckoutEmail({ category: info.category });
     const result = await sendEmail({ to: email, ...content });
-    await logSend({ userId, kind: 'abandoned_checkout', dedupeKey, sent: result.sent, resendId: result.id });
+    await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
     if (result.sent) sent++; else skipped++;
   }
   return { scanned, sent, skipped };
@@ -197,12 +206,12 @@ export async function runAbandonedCheckoutScan(now: Date = new Date()): Promise<
 /** Called directly from the LS webhook on a real subscription_cancelled event. */
 export async function sendCancellationFeedback(userId: string, subscriptionId: string): Promise<void> {
   const dedupeKey = cancellationFeedbackDedupeKey(userId, subscriptionId);
-  if (await alreadySent(dedupeKey)) return;
 
   const email = await userEmail(userId);
-  if (!email) { await logSend({ userId, kind: 'cancellation_feedback', dedupeKey, sent: false }); return; }
+  if (!email) return;
+  if (!await reserveSend({ userId, kind: 'cancellation_feedback', dedupeKey })) return;
 
   const content = cancellationFeedbackEmail({ supportEmail: SUPPORT_EMAIL });
   const result = await sendEmail({ to: email, ...content });
-  await logSend({ userId, kind: 'cancellation_feedback', dedupeKey, sent: result.sent, resendId: result.id });
+  await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
 }
