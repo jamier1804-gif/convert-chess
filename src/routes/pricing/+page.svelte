@@ -68,7 +68,7 @@
         return;
       }
       const { url } = await res.json();
-      track('checkout_created', { variant, price_variant: priceVariant });
+      track('checkout_created', { variant, price_variant: priceVariant, category: diagnosedCategory });
       window.location.href = url;
     } catch (e: any) {
       errorMessage = e?.message ?? 'Could not start checkout';

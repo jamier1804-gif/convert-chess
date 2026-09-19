@@ -1,0 +1,28 @@
+# Pings the lifecycle-email cron endpoint on a schedule. This app runs on
+# Render's free tier (no paid cron add-on), so a free GitHub Actions
+# schedule stands in as the trigger instead — see
+# src/routes/api/cron/lifecycle-emails and $lib/server/lifecycleEmails.ts.
+#
+# Requires two repo secrets before this does anything (Settings > Secrets
+# and variables > Actions):
+#   SITE_URL             e.g. https://convertchess.com
+#   LIFECYCLE_CRON_SECRET  same value as the Render env var of the same name
+name: Lifecycle emails
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # every 6 hours
+  workflow_dispatch: {} # manual "Run workflow" button for testing
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger lifecycle email scan
+        run: |
+          if [ -z "${{ secrets.LIFECYCLE_CRON_SECRET }}" ]; then
+            echo "LIFECYCLE_CRON_SECRET not set — skipping (add it in repo Settings > Secrets to enable)."
+            exit 0
+          fi
+          curl -sf -X POST "${{ secrets.SITE_URL }}/api/cron/lifecycle-emails" \
+            -H "x-cron-secret: ${{ secrets.LIFECYCLE_CRON_SECRET }}"

@@ -85,3 +85,15 @@ services:
         sync: false
       - key: PUBLIC_PRICING_EXPERIMENT_ENABLED
         value: "0"
+      # ── Lifecycle emails (optional — see $lib/server/lifecycleEmails.ts) ──
+      # Leave RESEND_API_KEY unset to keep this inert (logs instead of
+      # sending). LIFECYCLE_CRON_SECRET must match the same-named GitHub
+      # Actions repo secret (.github/workflows/lifecycle-emails.yml).
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: LIFECYCLE_CRON_SECRET
+        sync: false

@@ -15,6 +15,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
 import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
+import { sendCancellationFeedback } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -103,6 +104,15 @@ export const POST: RequestHandler = async ({ request }) => {
         console.error('[ls-webhook] profile update failed:', dbErr.message);
         // Return 500 so LS retries — better than silently dropping.
         throw error(500, 'Profile sync failed');
+      }
+
+      // Real-time trigger, not a scan — the cancellation-feedback ask is
+      // most relevant right when someone cancels, not hours later. Dedupe
+      // is keyed on (user, subscription) so a webhook retry never resends.
+      if (eventName === 'subscription_cancelled') {
+        sendCancellationFeedback(userId, subscriptionId).catch((e) =>
+          console.error('[ls-webhook] cancellation feedback email failed:', e?.message ?? e),
+        );
       }
       break;
     }
