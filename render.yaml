@@ -62,6 +62,9 @@ services:
         sync: false
       - key: SCORE_SESSION_SECRET
         sync: false
+      # Comma-separated emails allowed into /admin/* routes (funnel, etc.).
+      - key: ADMIN_EMAILS
+        sync: false
       # ── Lemon Squeezy (payments) ──
       - key: LEMONSQUEEZY_API_KEY
         sync: false
@@ -73,3 +76,12 @@ services:
         sync: false
       - key: LEMONSQUEEZY_YEARLY_VARIANT_ID
         sync: false
+      # ── Pricing A/B test (optional — see src/lib/experiments/pricing.ts) ──
+      # Leave unset / PUBLIC_PRICING_EXPERIMENT_ENABLED unset (or "0") to
+      # keep the experiment off: everyone sees the control price above.
+      - key: LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH
+        sync: false
+      - key: LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH
+        sync: false
+      - key: PUBLIC_PRICING_EXPERIMENT_ENABLED
+        value: "0"

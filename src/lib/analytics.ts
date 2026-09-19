@@ -49,7 +49,9 @@ function uuid(): string {
   return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
-function anonymousId(): string {
+/** Exported so other modules (e.g. experiment bucketing) can key off the
+ *  same stable per-browser id without duplicating the localStorage key. */
+export function anonymousId(): string {
   try {
     let v = localStorage.getItem(ANON_KEY);
     if (!v) { v = uuid(); localStorage.setItem(ANON_KEY, v); }

@@ -8,7 +8,13 @@
   import { track } from '$lib/analytics';
   import { diagnosis } from '$lib/import/diagnosisStore';
   import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
+  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import '$lib/styles/theme.css';
+
+  // Rolled once per page load, not reactive — a visitor's price must not
+  // change mid-session. See $lib/experiments/pricing.ts.
+  const priceVariant = pricingVariant();
+  const price = PRICE_DISPLAY[priceVariant];
 
   let billing      = $state<'monthly' | 'yearly'>('yearly');
   let loading      = $state(false);
@@ -36,6 +42,7 @@
       variant,
       authenticated: !!$currentUser,
       return_to: returnTo,
+      price_variant: priceVariant,
     });
     if (!$currentUser) {
       // Preserve the selected billing period and destination through OAuth or
@@ -52,7 +59,7 @@
       const res = await authedFetch('/api/checkout/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ variant, returnTo }),
+        body: JSON.stringify({ variant, returnTo, priceVariant }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -61,7 +68,7 @@
         return;
       }
       const { url } = await res.json();
-      track('checkout_created', { variant });
+      track('checkout_created', { variant, price_variant: priceVariant });
       window.location.href = url;
     } catch (e: any) {
       errorMessage = e?.message ?? 'Could not start checkout';
@@ -103,6 +110,7 @@
     default_billing: billing,
     has_diagnosis: !!diagnosedCategory,
     category: diagnosedCategory,
+    price_variant: priceVariant,
   }));
 
   function chooseBilling(value: 'monthly' | 'yearly') {
@@ -166,10 +174,10 @@
     <div class="card-head">
       <h2>Premium</h2>
       {#if billing === 'monthly'}
-        <p class="price"><span class="amount">£2.99</span><span class="cadence">/month</span></p>
+        <p class="price"><span class="amount">{price.monthly.amount}</span><span class="cadence">/month</span></p>
       {:else}
-        <p class="price"><span class="amount">£29</span><span class="cadence">/year</span></p>
-        <p class="effective">£2.42/month, billed annually</p>
+        <p class="price"><span class="amount">{price.yearly.amount}</span><span class="cadence">/year</span></p>
+        <p class="effective">{price.yearly.effective}</p>
       {/if}
     </div>
 
@@ -246,7 +254,7 @@
       <dd>Your diagnosis, first prescribed repair session, real-game rematches, and five runs in every practice mode each day. Premium unlocks the remaining 13 sessions and removes the daily practice cap.</dd>
 
       <dt>What happens after the 7 days?</dt>
-      <dd>You'll be charged £2.99 (monthly) or £29 (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
+      <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
 
       <dt>Can I cancel after I'm charged?</dt>
       <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>

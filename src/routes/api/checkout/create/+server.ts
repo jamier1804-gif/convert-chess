@@ -8,12 +8,16 @@ import { dev } from '$app/environment';
 import { requireUser } from '$lib/server/auth';
 import { createCheckout } from '$lib/server/lemonsqueezy';
 import { checkoutSuccessPath } from '$lib/checkoutReturn';
+import { asPricingBucket, resolveVariantId } from '$lib/server/pricingVariant';
 import { SITE_URL } from '$lib/siteUrl';
 import type { RequestHandler } from './$types';
 
 interface ReqBody {
   variant: 'monthly' | 'yearly';
   returnTo?: string;
+  /** Which pricing-experiment bucket the client was shown — see
+   *  $lib/experiments/pricing.ts. Anything but 'high' resolves to control. */
+  priceVariant?: string;
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
@@ -26,9 +30,18 @@ export const POST: RequestHandler = async ({ request, url }) => {
   try { body = await request.json(); }
   catch { throw error(400, 'Invalid JSON'); }
 
-  const variantId = body.variant === 'yearly'
-    ? env.LEMONSQUEEZY_YEARLY_VARIANT_ID
-    : env.LEMONSQUEEZY_MONTHLY_VARIANT_ID;
+  const cadence = body.variant === 'yearly' ? 'yearly' : 'monthly';
+  const variantId = resolveVariantId(
+    {
+      control: { monthly: env.LEMONSQUEEZY_MONTHLY_VARIANT_ID, yearly: env.LEMONSQUEEZY_YEARLY_VARIANT_ID },
+      // Unset until a real higher-price experiment is configured in Lemon
+      // Squeezy — resolveVariantId falls back to control until then, so
+      // this is inert by default (see $lib/experiments/pricing.ts).
+      high: { monthly: env.LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH, yearly: env.LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH },
+    },
+    asPricingBucket(body.priceVariant),
+    cadence,
+  );
   if (!variantId) {
     throw error(500, 'Checkout not configured — Lemon Squeezy variant IDs missing.');
   }

@@ -58,11 +58,23 @@
     if (checkoutWelcome && $currentUser?.id) {
       activationPending = !$isPremium;
       track('checkout_returned', { destination: 'plan', category });
+      // The funnel's terminal "paid" step — fired client-side (rather than
+      // from the LS webhook) so it flows through the same anonymous_id/
+      // session pipe as every other funnel event instead of needing a
+      // separate server-side identity join.
+      let paidTracked = false;
+      const trackPaidOnce = () => {
+        if (paidTracked || !$isPremium) return;
+        paidTracked = true;
+        track('checkout_paid', { category });
+      };
+      trackPaidOnce();
       for (const wait of [0, 1500, 4000, 8000, 15000]) {
         timers.push(setTimeout(async () => {
-          if ($isPremium || !$currentUser?.id) { activationPending = false; return; }
+          if ($isPremium || !$currentUser?.id) { activationPending = false; trackPaidOnce(); return; }
           await loadUserTier($currentUser.id);
           activationPending = !$isPremium;
+          trackPaidOnce();
         }, wait));
       }
     }
