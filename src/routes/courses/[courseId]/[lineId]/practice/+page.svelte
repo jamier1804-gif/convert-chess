@@ -64,7 +64,7 @@
   async function startAttempt() {
     if (!line) return;
     const startFen = pickStartFen(line);
-    pawnFileIdx = detectPawnFile(startFen);
+    pawnFileIdx = line.planCheckpoints.length ? detectPawnFile(startFen) : null;
     achieved = new Set();
     hadFailure = false;
     moveCount = 0;
@@ -93,16 +93,18 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (phase !== 'playing' || !rootLookup || pawnFileIdx == null) return;
+    if (phase !== 'playing' || !rootLookup || !line) return;
     unlockAudio();
     const fenBefore = engine.getFen();
     const found = findUciVerdict(rootLookup, orig, dest);
     if (!found) { engine.revertToCurrent(); return; } // not a legal move per the lookup — shouldn't happen, chessground already restricts dests
 
-    // A move keeps White's win iff the position it leads to is a loss for
-    // Black (the side to move afterward) — the same convention the
-    // generation pipeline uses.
-    const preserved = found.verdict === 'loss';
+    // A move preserves the line's target result iff the position it leads
+    // to shows the corresponding value for the side to move afterward:
+    // 'loss' for Black when White is trying to WIN, or 'draw' either way
+    // when the line's target is holding a draw. Same convention the
+    // generation pipeline uses (mainline.mjs's buildGenericLine).
+    const preserved = line.expectedResult === 'draw' ? found.verdict === 'draw' : found.verdict === 'loss';
 
     engine.applyMoveToGame(orig, dest, found.uci.length > 4 ? found.uci[4] : undefined);
     engine.syncBoard([orig as any, dest as any]);
@@ -111,7 +113,8 @@
 
     if (!preserved) {
       hadFailure = true;
-      const bestAlt = rootLookup.moves.find((m) => m.verdict === 'loss');
+      const preservingVerdict = line.expectedResult === 'draw' ? 'draw' : 'loss';
+      const bestAlt = rootLookup.moves.find((m) => m.verdict === preservingVerdict);
       let correctSan: string | null = null;
       if (bestAlt) {
         try {
@@ -127,32 +130,38 @@
     }
 
     // Soft note: did this move skip a still-unmet checkpoint that another
-    // winning move would have achieved?
-    const target = nextUnmetCheckpoint(achieved);
-    const fenAfter = engine.getFen();
-    const cpsAfter = evaluateCheckpoints(fenAfter, pawnFileIdx);
-    if (target && !cpsAfter[target]) {
-      const otherAchieves = rootLookup.moves.some((m) => {
-        if (m.verdict !== 'loss' || m.uci === found.uci) return false;
-        try {
-          const c = new Chess(fenBefore);
-          const mv = c.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci.length > 4 ? m.uci[4] : 'q' });
-          if (!mv) return false;
-          return evaluateCheckpoints(c.fen(), pawnFileIdx)[target];
-        } catch { return false; }
-      });
-      if (otherAchieves) {
-        const label = CHECKPOINTS.find((c) => c.id === target)?.label ?? target;
-        softNote = `Still winning — but there was a cleaner move there for "${label}".`;
-      } else {
-        softNote = null;
+    // preserving move would have achieved? Only meaningful for lines that
+    // actually define checkpoints (Lucena's technique) — every other
+    // course's lines ship an empty planCheckpoints, so this is skipped.
+    softNote = null;
+    if (line.planCheckpoints.length && pawnFileIdx != null) {
+      const target = nextUnmetCheckpoint(achieved);
+      const fenAfter = engine.getFen();
+      const cpsAfter = evaluateCheckpoints(fenAfter, pawnFileIdx);
+      if (target && !cpsAfter[target]) {
+        const otherAchieves = rootLookup.moves.some((m) => {
+          if (m.verdict !== 'loss' || m.uci === found.uci) return false;
+          try {
+            const c = new Chess(fenBefore);
+            const mv = c.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci.length > 4 ? m.uci[4] : 'q' });
+            if (!mv) return false;
+            return evaluateCheckpoints(c.fen(), pawnFileIdx)[target];
+          } catch { return false; }
+        });
+        if (otherAchieves) {
+          const label = CHECKPOINTS.find((c) => c.id === target)?.label ?? target;
+          softNote = `Still winning — but there was a cleaner move there for "${label}".`;
+        }
+      } else if (target && cpsAfter[target]) {
+        achieved.add(target);
       }
-    } else {
-      softNote = null;
-      if (target && cpsAfter[target]) achieved.add(target);
     }
 
-    if (engine.isCheckmate()) {
+    // Win lines finish at checkmate. Draw lines have no such natural end —
+    // holding long enough (or reaching a tablebase/chess.js-recognized
+    // draw) is the win condition instead.
+    const drawHeldLongEnough = line.expectedResult === 'draw' && (engine.isDraw() || moveCount >= 30);
+    if (engine.isCheckmate() || drawHeldLongEnough) {
       phase = 'complete';
       if (!hadFailure) {
         markPracticePerfected(courseId, lineId);
@@ -172,13 +181,15 @@
     await delay(450);
     const fen = engine.getFen();
     const lookup = await lookupPosition(fen);
-    if (!lookup) { phase = 'error'; return; }
+    if (!lookup || !line) { phase = 'error'; return; }
     // Defender's moves are categorised from White's POV afterward — 'win'
-    // means White is still winning, i.e. this reply doesn't save Black.
-    // At runtime we only have WDL (no DTZ), so among all such replies we
-    // pick uniformly at random rather than favouring the "most stubborn"
-    // one — that's an offline-generation refinement, not a runtime need.
-    const stillLosing = lookup.moves.filter((m) => m.verdict === 'win');
+    // means White is still winning (this reply doesn't save Black), 'draw'
+    // means the defender is holding its own draw. At runtime we only have
+    // WDL (no DTZ), so among all such replies we pick uniformly at random
+    // rather than favouring the "most stubborn" one — that's an
+    // offline-generation refinement, not a runtime need.
+    const preservingVerdict = line.expectedResult === 'draw' ? 'draw' : 'win';
+    const stillLosing = lookup.moves.filter((m) => m.verdict === preservingVerdict);
     const pool = stillLosing.length ? stillLosing : lookup.moves;
     if (!pool.length) { phase = 'error'; return; }
     const choice = pool[Math.floor(Math.random() * pool.length)];
@@ -193,9 +204,15 @@
     } catch { phase = 'error'; return; }
 
     if (engine.isCheckmate() || engine.isStalemate() || engine.isDraw()) {
-      // Shouldn't happen from a genuinely losing position, but handle it
-      // rather than getting stuck.
+      // For a draw line, the opponent's move ending in a recognized draw
+      // (repetition, insufficient material) is the expected, successful
+      // ending. For a win line this shouldn't happen from a genuinely
+      // losing position, but handle it rather than getting stuck.
       phase = 'complete';
+      if (line.expectedResult === 'draw' && !hadFailure) {
+        markPracticePerfected(courseId, lineId);
+        track('course_practice_perfected', { courseId, lineId, moves: moveCount });
+      }
       return;
     }
 
@@ -280,7 +297,7 @@
         {#if phase === 'failed'}
           <div class="bubble bubble-wrong">
             <div class="bubble-text">
-              <strong>That move let the win slip.</strong>
+              <strong>{line?.expectedResult === 'draw' ? 'That move let the draw slip.' : 'That move let the win slip.'}</strong>
               {#if failInfo?.correctSan}<p>The move that kept it was <strong>{failInfo.correctSan}</strong>.</p>{/if}
             </div>
           </div>
@@ -290,11 +307,11 @@
           <div class="bubble" class:bubble-complete={!hadFailure} class:bubble-wrong={hadFailure}>
             <div class="bubble-text">
               {#if hadFailure}
-                <strong>Converted — with a slip along the way.</strong>
-                <p>You still found the mate, but the win wasn't clean this time. Try again for a perfect run.</p>
+                <strong>{line?.expectedResult === 'draw' ? 'Held it — with a slip along the way.' : 'Converted — with a slip along the way.'}</strong>
+                <p>{line?.expectedResult === 'draw' ? "You still held the draw, but it wasn't clean this time." : "You still found the mate, but the win wasn't clean this time."} Try again for a perfect run.</p>
               {:else}
-                <strong>Clean conversion.</strong>
-                <p>Every move kept the win. This line is perfected.</p>
+                <strong>{line?.expectedResult === 'draw' ? 'Clean hold.' : 'Clean conversion.'}</strong>
+                <p>{line?.expectedResult === 'draw' ? 'Every move held the draw.' : 'Every move kept the win.'} This line is perfected.</p>
               {/if}
             </div>
           </div>

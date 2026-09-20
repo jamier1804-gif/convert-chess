@@ -6,7 +6,13 @@
  * (prefer the move that progresses the next unmet checkpoint) and to label
  * which mainline step first achieves each one.
  *
- * The three checkpoints, in the order the technique is taught:
+ * The four checkpoints, in the order the technique is taught:
+ *   0. king-to-queening-square — the attacking king reaches the square
+ *                        directly in front of the pawn. Vacuously true from
+ *                        move 1 in every "standard setup" line (the king is
+ *                        already there); only does real work in an
+ *                        "approach" line where the king starts elsewhere
+ *                        and has to walk in first, dodging checks.
  *   1. cut-off-king   — the defending king is cut off from the pawn's file
  *                        by the attacking rook, by at least 2 files.
  *   2. king-out       — the attacking king has stepped off the pawn's
@@ -22,6 +28,7 @@
 import { Chess } from 'chess.js';
 
 export const CHECKPOINTS = [
+  { id: 'king-to-queening-square', label: 'King to the queening square' },
   { id: 'cut-off-king', label: 'Cut off the king' },
   { id: 'king-out', label: 'King out' },
   { id: 'build-bridge', label: 'Build the bridge' },
@@ -65,6 +72,21 @@ function pawnFile(chess) {
 }
 
 /**
+ * Checkpoint 0: the attacking king is on the queening square (the pawn's
+ * file, rank 8) — the prerequisite every other checkpoint assumes. True
+ * from the start in every standard-setup line; only an "approach" line
+ * (king starts elsewhere) achieves it partway through.
+ */
+export function hasKingToQueeningSquare(fen, knownPawnFile = null) {
+  const chess = new Chess(fen);
+  const pFile = knownPawnFile ?? pawnFile(chess);
+  if (pFile == null) return false;
+  const wk = findSquare(chess, 'w', 'k');
+  if (!wk) return false;
+  return squareFile(wk) === pFile && squareRank(wk) === 7;
+}
+
+/**
  * Checkpoint 1: the black king is cut off from the pawn's file — it sits
  * at least 2 files away, with a white rook occupying a file strictly
  * between the king's file and the pawn's file (the rook, not just
@@ -88,7 +110,9 @@ export function hasCutOffKing(fen, knownPawnFile = null) {
 
 /**
  * Checkpoint 2: the attacking king has stepped off the pawn's queening
- * square (rank 8 on the pawn's file), clearing the path to promote.
+ * square (rank 8 on the pawn's file), clearing the path to promote. Only
+ * meaningful once checkpoint 0 has actually been achieved by a real move
+ * (in a standard-setup line it's pre-seeded, same as before).
  */
 export function hasKingOut(fen, knownPawnFile = null) {
   const chess = new Chess(fen);
@@ -109,6 +133,7 @@ export function hasBuiltBridge(fen) {
 }
 
 const DETECTORS = {
+  'king-to-queening-square': hasKingToQueeningSquare,
   'cut-off-king': hasCutOffKing,
   'king-out': hasKingOut,
   'build-bridge': hasBuiltBridge,

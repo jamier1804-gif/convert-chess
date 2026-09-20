@@ -197,7 +197,7 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Lesson complete.</strong>
-              <p>You've played through the whole Lucena technique. Practice mode is unlocked — no hints there, and the defender plays its best.</p>
+              <p>You've played through "{line?.name}". Practice mode is unlocked — no hints there, and the opponent plays its best.</p>
             </div>
           </div>
           <a class="btn btn-primary" href="/courses/{courseId}/{lineId}/practice">Start Practice →</a>

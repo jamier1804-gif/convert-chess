@@ -135,14 +135,18 @@ function* candidateGrids(canonicalGrid, pawnSquare, whiteKingSquare) {
  * Builds and verifies practice variants from the canonical position.
  * Returns up to `target` entries: { fen, transform, dtz }.
  */
-export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, log = () => {} } = {}) {
+export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, log = () => {}, expectedResult = 'win' } = {}) {
   const grid = parsePlacement(canonicalFen);
   const pawnEntry = Object.entries(grid).find(([, p]) => p === 'P');
   const kingEntry = Object.entries(grid).find(([, p]) => p === 'K');
   if (!pawnEntry || !kingEntry) throw new Error('canonical FEN missing pawn or king');
 
-  const dtzLo = Math.max(2, Math.floor(Math.abs(canonicalDtz) * 0.4));
-  const dtzHi = Math.ceil(Math.abs(canonicalDtz) * 3);
+  // For a 'draw' line there's no meaningful DTZ to band around (a fortress
+  // draw is typically dtz 0 or null) — a variant just needs to still BE a
+  // draw. For 'win' lines, keep the DTZ-similarity band so a variant is
+  // still a comparable difficulty, not a trivial or absurdly long win.
+  const dtzLo = Math.max(2, Math.floor(Math.abs(canonicalDtz ?? 0) * 0.4));
+  const dtzHi = Math.ceil(Math.abs(canonicalDtz ?? 0) * 3);
 
   const accepted = [];
   const seen = new Set([canonicalFen.split(' ')[0]]);
@@ -159,9 +163,11 @@ export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, l
 
     const tb = await tablebase(fen);
     if (!tb) { log(`  reject (tablebase miss): ${transform}`); continue; }
-    if (tb.category !== 'win') { log(`  reject (not a win, category=${tb.category}): ${transform}`); continue; }
-    const dtz = Math.abs(tb.dtz ?? 0);
-    if (dtz < dtzLo || dtz > dtzHi) { log(`  reject (dtz ${dtz} outside [${dtzLo},${dtzHi}]): ${transform}`); continue; }
+    if (tb.category !== expectedResult) { log(`  reject (not a ${expectedResult}, category=${tb.category}): ${transform}`); continue; }
+    if (expectedResult === 'win') {
+      const dtz = Math.abs(tb.dtz ?? 0);
+      if (dtz < dtzLo || dtz > dtzHi) { log(`  reject (dtz ${dtz} outside [${dtzLo},${dtzHi}]): ${transform}`); continue; }
+    }
 
     accepted.push({ fen, transform, dtz: tb.dtz });
     log(`  accept: ${transform} — ${fen} (dtz=${tb.dtz})`);

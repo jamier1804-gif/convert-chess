@@ -4,15 +4,14 @@
 //
 // Intentionally duplicated (not imported) from scripts/courses/lib/
 // checkpoints.mjs, which is Node-only ESM and generation-pipeline-specific
-// — this is the small, framework-agnostic TS port for the browser. See the
-// project plan's open item about where shared checkpoint logic should
-// ultimately live if a second technique needs its own checkpoint set.
+// — this is the small, framework-agnostic TS port for the browser.
 
 import { Chess } from 'chess.js';
 
 export interface PlanCheckpointDef { id: string; label: string; }
 
 export const CHECKPOINTS: PlanCheckpointDef[] = [
+  { id: 'king-to-queening-square', label: 'King to the queening square' },
   { id: 'cut-off-king', label: 'Cut off the king' },
   { id: 'king-out', label: 'King out' },
   { id: 'build-bridge', label: 'Build the bridge' },
@@ -51,6 +50,15 @@ function pawnFile(chess: Chess): number | null {
   return qSq ? squareFile(qSq) : null;
 }
 
+export function hasKingToQueeningSquare(fen: string, knownPawnFile: number | null = null): boolean {
+  const chess = new Chess(fen);
+  const pFile = knownPawnFile ?? pawnFile(chess);
+  if (pFile == null) return false;
+  const wk = findSquare(chess, 'w', 'k');
+  if (!wk) return false;
+  return squareFile(wk) === pFile && squareRank(wk) === 7;
+}
+
 export function hasCutOffKing(fen: string, knownPawnFile: number | null = null): boolean {
   const chess = new Chess(fen);
   const pFile = knownPawnFile ?? pawnFile(chess);
@@ -82,6 +90,7 @@ export function hasBuiltBridge(fen: string): boolean {
 }
 
 const DETECTORS: Record<string, (fen: string, pawnFileIdx: number | null) => boolean> = {
+  'king-to-queening-square': hasKingToQueeningSquare,
   'cut-off-king': hasCutOffKing,
   'king-out': hasKingOut,
   'build-bridge': (fen) => hasBuiltBridge(fen),

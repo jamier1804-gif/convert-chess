@@ -13,10 +13,6 @@
  * them out specifically ("Rd1 looks natural but only draws"). */
 function pickAlternatives(playedUci, allMoves, resultFilter) {
   const others = allMoves.filter((m) => m.uci !== playedUci);
-  // Sort worst-for-the-mover first isn't right either way — just take a
-  // spread: prioritize moves whose category differs from the played move's
-  // (i.e. actual mistakes), capped at 4, then include up to 2 same-category
-  // ones if fewer than 2 mistakes exist.
   const mistakes = others.filter((m) => !resultFilter(m));
   const nonMistakes = others.filter((m) => resultFilter(m));
   const picked = [...mistakes.slice(0, 4)];
@@ -25,25 +21,19 @@ function pickAlternatives(playedUci, allMoves, resultFilter) {
 }
 
 /**
- * Builds one fact object per mainline step.
- *   { ply, mover, fenBefore, fenAfter, san, uci, checkpointId,
- *     alternatives: [{ san, uci, verdict }],
- *     defenderReasoning?: string }  // only for defender steps
+ * Builds one fact object per mainline step. `expectedResult` is the
+ * LINE's overall target ('win' or 'draw') — it changes what counts as
+ * "preserving" the result for each mover and how alternatives are worded.
  */
-export function buildFacts(mainLineSteps) {
+export function buildFacts(mainLineSteps, expectedResult = 'win') {
   return mainLineSteps.map((step) => {
     const isWhite = step.mover === 'white';
-    // For a White step, a move keeps the win iff category === 'loss' (for
-    // Black afterward); for a Black step, the move stays the same forced
-    // loss iff category === 'win' (for White afterward).
-    const resultFilter = isWhite
-      ? (m) => m.category === 'loss' || m.checkmate
-      : (m) => m.category === 'win';
+    const resultFilter = resultFilterFor(isWhite, expectedResult);
 
     const alternatives = pickAlternatives(step.uci, step.alternatives, resultFilter).map((m) => ({
       san: m.san,
       uci: m.uci,
-      verdict: describeVerdict(m, isWhite),
+      verdict: describeVerdict(m, isWhite, expectedResult),
     }));
 
     const fact = {
@@ -56,16 +46,36 @@ export function buildFacts(mainLineSteps) {
       checkpointId: step.checkpointId ?? null,
       alternatives,
     };
-    if (!isWhite) {
-      fact.defenderReasoning = `Most stubborn defense available — every other legal move loses faster (dtz ${step.dtz ?? '?'} here vs. less for the alternatives).`;
+    if (!isWhite && step.dtz != null) {
+      fact.defenderReasoning = `Most stubborn defense available — every other legal move loses faster (dtz ${step.dtz} here vs. less for the alternatives).`;
     }
     return fact;
   });
 }
 
-function describeVerdict(move, isWhiteMoverPerspective) {
+function resultFilterFor(isWhite, expectedResult) {
+  if (expectedResult === 'draw') {
+    return (m) => m.category === 'draw';
+  }
+  return isWhite
+    ? (m) => m.category === 'loss' || m.checkmate
+    : (m) => m.category === 'win';
+}
+
+function describeVerdict(move, isWhiteMoverPerspective, expectedResult) {
   // `move.category` is already from the perspective of the side to move
   // AFTER the move (i.e. the opponent of whoever we're describing).
+  if (expectedResult === 'draw') {
+    if (move.category === 'draw') return isWhiteMoverPerspective ? 'still only draws (best try)' : 'holds the draw';
+    if (isWhiteMoverPerspective) {
+      if (move.category === 'win' || move.category === 'cursed-win') return 'hands the win away — a real mistake';
+      if (move.category === 'loss' || move.category === 'blessed-loss') return 'actually wins (an unexpected extra try)';
+      return 'unclear';
+    }
+    if (move.category === 'win' || move.category === 'cursed-win') return 'loses — lets the win through';
+    if (move.category === 'loss' || move.category === 'blessed-loss') return 'actually wins for the defender (an unexpected escape)';
+    return 'unclear';
+  }
   if (isWhiteMoverPerspective) {
     if (move.category === 'loss' || move.checkmate) return 'still wins';
     if (move.category === 'draw' || move.category === 'blessed-loss') return 'only draws';

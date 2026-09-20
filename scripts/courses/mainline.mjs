@@ -40,7 +40,7 @@ function pickByStockfishPreference(rankedUcis, candidateUcis) {
  * checkpoint ids already satisfied earlier in the line — mutated in place
  * when the chosen move newly satisfies one.
  */
-async function pickAttackerMove(fen, pawnFile, achieved, ranker) {
+async function pickAttackerMove(fen, pawnFile, achieved, ranker, seenFens) {
   const tb = await tablebase(fen);
   if (!tb) throw new Error(`tablebase lookup failed at ${fen}`);
   if (tb.category !== 'win') throw new Error(`position is no longer a confirmed win at ${fen} (category=${tb.category})`);
@@ -74,9 +74,26 @@ async function pickAttackerMove(fen, pawnFile, achieved, ranker) {
   const minAbsDtz = Math.min(...tier.map((m) => Math.abs(m.dtz ?? Infinity)));
   const fastest = tier.filter((m) => Math.abs(m.dtz ?? Infinity) === minAbsDtz);
 
+  // Even preferring the fastest DTZ tier, several tied candidates can
+  // still cycle a position that's already been reached (dtz doesn't
+  // strictly decrease every ply — it only resets on a zeroing move, so a
+  // king/rook shuffle can revisit an earlier position while nominally
+  // "tied for fastest"). Prefer a novel move within the fastest tier;
+  // failing that, ANY novel move that still preserves the win (even at a
+  // slower dtz — escaping a repeat matters more than staying "optimal"
+  // for one ply); only actually repeat a position if every winning move
+  // does.
+  const isNovel = (m) => {
+    const applied = applyUci(fen, m.uci);
+    return applied && !seenFens.has(applied.fen.split(' ').slice(0, 4).join(' '));
+  };
+  const novelFastest = fastest.filter(isNovel);
+  const novelAny = tier.filter(isNovel);
+  const finalTier = novelFastest.length ? novelFastest : novelAny.length ? novelAny : fastest;
+
   const rankedUcis = ranker ? await ranker.rank(fen) : [];
-  const chosenUci = pickByStockfishPreference(rankedUcis, fastest.map((m) => m.uci));
-  const chosen = fastest.find((m) => m.uci === chosenUci) ?? fastest[0];
+  const chosenUci = pickByStockfishPreference(rankedUcis, finalTier.map((m) => m.uci));
+  const chosen = finalTier.find((m) => m.uci === chosenUci) ?? finalTier[0];
   const applied = applyUci(fen, chosen.uci);
   if (!applied) throw new Error(`could not apply chosen attacker move ${chosen.uci} to ${fen}`);
 
@@ -90,7 +107,7 @@ async function pickAttackerMove(fen, pawnFile, achieved, ranker) {
 }
 
 /** Choose Black's (the defender's) most stubborn move from `fen`. */
-async function pickDefenderMove(fen, ranker) {
+async function pickDefenderMove(fen, ranker, seenFens) {
   const tb = await tablebase(fen);
   if (!tb) throw new Error(`tablebase lookup failed at ${fen}`);
   if (tb.category !== 'loss') throw new Error(`defender position is not a confirmed loss at ${fen} (category=${tb.category})`);
@@ -105,9 +122,17 @@ async function pickDefenderMove(fen, ranker) {
   const maxDtz = Math.max(...stillLosing.map((m) => m.dtz ?? -Infinity));
   const mostStubborn = stillLosing.filter((m) => (m.dtz ?? -Infinity) === maxDtz);
 
+  const isNovel = (m) => {
+    const applied = applyUci(fen, m.uci);
+    return applied && !seenFens.has(applied.fen.split(' ').slice(0, 4).join(' '));
+  };
+  const novelStubborn = mostStubborn.filter(isNovel);
+  const novelAny = stillLosing.filter(isNovel);
+  const finalTier = novelStubborn.length ? novelStubborn : novelAny.length ? novelAny : mostStubborn;
+
   const rankedUcis = ranker ? await ranker.rank(fen) : [];
-  const chosenUci = pickByStockfishPreference(rankedUcis, mostStubborn.map((m) => m.uci));
-  const chosen = mostStubborn.find((m) => m.uci === chosenUci) ?? mostStubborn[0];
+  const chosenUci = pickByStockfishPreference(rankedUcis, finalTier.map((m) => m.uci));
+  const chosen = finalTier.find((m) => m.uci === chosenUci) ?? finalTier[0];
   const applied = applyUci(fen, chosen.uci);
   if (!applied) throw new Error(`could not apply chosen defender move ${chosen.uci} to ${fen}`);
 
@@ -143,12 +168,13 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
   for (const id of achieved) checkpointAchievedAtPly[id] = 0; // already true before move 1
   let fen = startFen;
   let ply = 0;
+  const seenFens = new Set([startFen.split(' ').slice(0, 4).join(' ')]);
 
   while (ply < maxPlies) {
     const mover = ply % 2 === 0 ? 'white' : 'black';
     ply++;
     if (mover === 'white') {
-      const move = await pickAttackerMove(fen, pawnFile, achieved, ranker);
+      const move = await pickAttackerMove(fen, pawnFile, achieved, ranker, seenFens);
       for (const cp of move.newlyAchieved) checkpointAchievedAtPly[cp] = ply;
       steps.push({
         ply, mover, uci: move.uci, san: move.san,
@@ -158,10 +184,11 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       });
       log(`  ${ply}. ${move.san}${move.newlyAchieved.length ? '  [' + move.newlyAchieved.join(', ') + ']' : ''}`);
       fen = move.fenAfter;
+      seenFens.add(fen.split(' ').slice(0, 4).join(' '));
       if (move.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); break; }
       if (new Chess(fen).isCheckmate()) { log('  checkmate — main line complete.'); break; }
     } else {
-      const move = await pickDefenderMove(fen, ranker);
+      const move = await pickDefenderMove(fen, ranker, seenFens);
       steps.push({
         ply, mover, uci: move.uci, san: move.san,
         fenBefore: fen, fenAfter: move.fenAfter,
@@ -171,9 +198,148 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       });
       log(`  ${ply}. ... ${move.san}  (dtz=${move.dtz})`);
       fen = move.fenAfter;
+      seenFens.add(fen.split(' ').slice(0, 4).join(' '));
       if (new Chess(fen).isCheckmate()) { log('  checkmate — main line complete.'); break; }
     }
   }
 
   return { steps, checkpointAchievedAtPly, finalFen: fen };
+}
+
+/**
+ * For an expectedResult:'draw' line: there's no forced winning sequence to
+ * demonstrate (that's the whole point — the pawn side's best try still
+ * only draws), so instead of a long taught main line this plays out a
+ * short, tablebase-verified demonstration: White's best try each move
+ * (Stockfish-preferred among every move that doesn't itself blunder into
+ * a loss) against Black's tablebase-safest reply (Stockfish-preferred
+ * among every reply that keeps the draw), for `maxPlies`. Every move is
+ * still tablebase-checked before being accepted — the only difference
+ * from buildMainLine is the goal (hold the result, not force a win).
+ */
+export async function buildDrawLine(startFen, ranker, log = () => {}, maxPlies = 8) {
+  const steps = [];
+  let fen = startFen;
+  let ply = 0;
+
+  while (ply < maxPlies) {
+    const mover = ply % 2 === 0 ? 'white' : 'black';
+    ply++;
+    const tb = await tablebase(fen);
+    if (!tb) throw new Error(`tablebase lookup failed at ${fen}`);
+    if (tb.category !== 'draw') { log(`  position is no longer a draw (category=${tb.category}) — stopping demonstration.`); ply--; break; }
+
+    // Both sides just need to not lose their half of the draw: White's
+    // candidate moves must not hand Black a win, Black's must not hand
+    // White one either. From the root's own per-move `category` (result
+    // for the side to move AFTER the move), 'draw' is the only safe value
+    // for either side here — 'win'/'loss' from that side means whoever
+    // moved just blundered the draw away.
+    const safe = tb.moves.filter((m) => m.category === 'draw');
+    const pool = safe.length ? safe : tb.moves; // shouldn't happen from a genuine draw, but don't crash if it does
+    if (!pool.length) { log('  no legal moves — stopping.'); ply--; break; }
+
+    const rankedUcis = ranker ? await ranker.rank(fen) : [];
+    const chosenUci = pickByStockfishPreference(rankedUcis, pool.map((m) => m.uci));
+    const chosen = pool.find((m) => m.uci === chosenUci) ?? pool[0];
+    const applied = applyUci(fen, chosen.uci);
+    if (!applied) throw new Error(`could not apply chosen move ${chosen.uci} to ${fen}`);
+
+    steps.push({
+      ply, mover, uci: chosen.uci, san: applied.san,
+      fenBefore: fen, fenAfter: applied.fen,
+      checkpointId: null,
+      alternatives: tb.moves,
+    });
+    log(`  ${ply}. ${mover === 'black' ? '... ' : ''}${applied.san}`);
+    fen = applied.fen;
+
+    if (new Chess(fen).isCheckmate() || new Chess(fen).isStalemate()) { log('  terminal position — demonstration complete.'); break; }
+  }
+
+  return { steps, checkpointAchievedAtPly: {}, finalFen: fen };
+}
+
+/**
+ * A checkpoint-free main-line builder for any course whose technique
+ * isn't Lucena's (no cut-off-king/king-out/build-bridge vocabulary to
+ * steer toward) — every OTHER rook-endgame course uses this. White is
+ * always the side the line is taught FROM (by the same convention as
+ * everywhere else: expectedResult is White's outcome, regardless of
+ * which side actually holds the pawn), and at every ply both sides simply
+ * play the tablebase-fastest move that preserves that outcome, novelty-
+ * preferring to avoid repetition, tie-broken by Stockfish. Works for
+ * 'win' (White forces the result) and 'draw' (both sides hold it) lines
+ * alike — reuses the exact result-preservation convention buildMainLine
+ * and buildDrawLine already established.
+ */
+export async function buildGenericLine(startFen, expectedResult, ranker, log = () => {}, maxPlies = DEFAULT_MAX_PLIES) {
+  const steps = [];
+  const seenFens = new Set([startFen.split(' ').slice(0, 4).join(' ')]);
+  let fen = startFen;
+  let ply = 0;
+
+  while (ply < maxPlies) {
+    const mover = new Chess(fen).turn() === 'w' ? 'white' : 'black';
+    ply++;
+
+    const tb = await tablebase(fen);
+    if (!tb) throw new Error(`tablebase lookup failed at ${fen}`);
+    const expectedForMover = mover === 'white' ? expectedResult : (expectedResult === 'win' ? 'loss' : expectedResult);
+    if (tb.category !== expectedForMover) throw new Error(`position no longer matches expected result at ${fen} (category=${tb.category}, expected=${expectedForMover})`);
+
+    // A move preserves the target outcome iff the CHILD position (the
+    // opponent's, after the move) shows the corresponding flipped value —
+    // 'win' for the mover pairs with 'loss' for the child if mover=white
+    // targeting 'win', etc. Same convention as buildMainLine/buildDrawLine.
+    const preservedChildCategory = mover === 'white'
+      ? (expectedResult === 'win' ? 'loss' : 'draw')
+      : (expectedResult === 'win' ? 'win' : 'draw');
+    const preserving = tb.moves.filter((m) => m.category === preservedChildCategory || (mover === 'white' && expectedResult === 'win' && m.checkmate));
+    if (!preserving.length) throw new Error(`no move preserves the expected result at ${fen}`);
+
+    // For 'win' lines, White prefers the fastest conversion and Black the
+    // most stubborn defense (mirrors buildMainLine); for 'draw' lines
+    // there's no meaningful "fastest", just avoid repeats.
+    let tier = preserving;
+    if (expectedResult === 'win') {
+      if (mover === 'white') {
+        const minAbsDtz = Math.min(...preserving.map((m) => Math.abs(m.dtz ?? Infinity)));
+        tier = preserving.filter((m) => Math.abs(m.dtz ?? Infinity) === minAbsDtz);
+      } else {
+        const maxDtz = Math.max(...preserving.map((m) => m.dtz ?? -Infinity));
+        tier = preserving.filter((m) => (m.dtz ?? -Infinity) === maxDtz);
+      }
+    }
+
+    const isNovel = (m) => {
+      const applied = applyUci(fen, m.uci);
+      return applied && !seenFens.has(applied.fen.split(' ').slice(0, 4).join(' '));
+    };
+    const novelTier = tier.filter(isNovel);
+    const novelAny = preserving.filter(isNovel);
+    const finalTier = novelTier.length ? novelTier : novelAny.length ? novelAny : tier;
+
+    const rankedUcis = ranker ? await ranker.rank(fen) : [];
+    const chosenUci = pickByStockfishPreference(rankedUcis, finalTier.map((m) => m.uci));
+    const chosen = finalTier.find((m) => m.uci === chosenUci) ?? finalTier[0];
+    const applied = applyUci(fen, chosen.uci);
+    if (!applied) throw new Error(`could not apply chosen move ${chosen.uci} to ${fen}`);
+
+    steps.push({
+      ply, mover, uci: chosen.uci, san: applied.san,
+      fenBefore: fen, fenAfter: applied.fen,
+      checkpointId: null,
+      alternatives: tb.moves,
+      ...(mover === 'black' ? { dtz: chosen.dtz } : {}),
+    });
+    log(`  ${ply}. ${mover === 'black' ? '... ' : ''}${applied.san}`);
+    fen = applied.fen;
+    seenFens.add(fen.split(' ').slice(0, 4).join(' '));
+
+    if (applied.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); break; }
+    if (new Chess(fen).isCheckmate() || new Chess(fen).isStalemate()) { log('  terminal position — main line complete.'); break; }
+  }
+
+  return { steps, checkpointAchievedAtPly: {}, finalFen: fen };
 }

@@ -1,10 +1,11 @@
 /**
  * scripts/courses/output.mjs
  *
- * Stage 8: writes the course JSON (matching the schema Phase 2's UI will
- * consume) and a human-readable markdown review report — every step's
- * FEN, move, coach text (or its absence), and verification status, so a
- * human (and a titled player) can play through the lesson before it ships.
+ * Stage 8: builds one Line's JSON object and a condensed per-course
+ * markdown review report (start position, checkpoint timing, coach-text
+ * verification status per line, flagged issues, variant counts — NOT a
+ * full move-by-move FEN dump per line; with many lines per course that
+ * would stop being a "one-page" review).
  */
 
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -13,7 +14,8 @@ import { CHECKPOINTS } from './lib/checkpoints.mjs';
 
 const LICHESS_ANALYSIS = (fen) => `https://lichess.org/analysis/standard/${encodeURIComponent(fen.replace(/\s/g, '_'))}`;
 
-export function buildCourseJson({ facts, coachTextByPly, checkpointAchievedAtPly, startFen, variants }) {
+/** Builds one Line object (matches src/lib/courses/types.ts's Line). */
+export function buildLineJson({ id, name, techniqueSummary, distinctnessNote, startFen, expectedResult, facts, coachTextByPly, variants, useCheckpoints = true }) {
   const mainLine = facts.map((f) => ({
     ply: f.ply,
     mover: f.mover,
@@ -25,39 +27,24 @@ export function buildCourseJson({ facts, coachTextByPly, checkpointAchievedAtPly
     ...(f.checkpointId ? { checkpointId: f.checkpointId } : {}),
   }));
 
-  const planCheckpoints = CHECKPOINTS.map((cp, i) => ({
-    id: cp.id,
-    label: cp.label,
-    order: i + 1,
-  }));
+  const planCheckpoints = useCheckpoints ? CHECKPOINTS.map((cp, i) => ({ id: cp.id, label: cp.label, order: i + 1 })) : [];
 
-  const line = {
-    id: 'lucena',
-    name: 'The Lucena Position',
-    techniqueSummary:
-      'Rook and pawn vs rook, pawn on the 7th with your king in front of it. ' +
-      'Cut the defending king off, walk your king out to a safer file, then ' +
-      'build a rook bridge on the 4th rank to shield it from checks while the pawn queens.',
-    startFen,
-    sideToMove: 'white',
-    expectedResult: 'win',
-    mainLine,
-    planCheckpoints,
+  return {
+    id, name, techniqueSummary, distinctnessNote,
+    startFen, sideToMove: 'white', expectedResult,
+    mainLine, planCheckpoints,
     variants: variants.map((v, i) => ({
-      id: `lucena-variant-${i + 1}`,
+      id: `${id}-variant-${i + 1}`,
       fen: v.fen,
       sideToMove: 'white',
-      expectedResult: 'win',
+      expectedResult,
       transform: v.transform,
     })),
   };
+}
 
-  return {
-    id: 'rook-endgames',
-    title: 'Rook Endgame Essentials',
-    description: 'Lucena, Philidor, and the other rook-endgame techniques every improving player needs.',
-    lines: [line],
-  };
+export function buildCourseJson({ id, trackId, title, description, lines }) {
+  return { id, trackId, title, description, lines };
 }
 
 export function writeCourseJson(path, courseJson) {
@@ -65,75 +52,60 @@ export function writeCourseJson(path, courseJson) {
   writeFileSync(path, JSON.stringify(courseJson, null, 2));
 }
 
-export function writeReviewReport(path, { facts, coachTextByPly, verifyResults, checkpointAchievedAtPly, variants, canonicalPosition }) {
+/**
+ * `lineReports` is an array of { id, name, startFen, expectedResult, tb,
+ * checkpointAchievedAtPly, facts, coachTextByPly, verifyResults, variants,
+ * droppedReason? }. A line with `droppedReason` set didn't make it into
+ * the shipped course JSON — it's still listed here so the drop is visible.
+ */
+export function writeCourseReviewReport(path, { title, lineReports }) {
   const lines = [];
-  lines.push('# Lucena lesson — generation review report');
+  lines.push(`# ${title} — generation review`);
   lines.push('');
   lines.push(`Generated ${new Date().toISOString()}`);
   lines.push('');
-  lines.push('## Canonical position');
+
+  const shipped = lineReports.filter((l) => !l.droppedReason);
+  const dropped = lineReports.filter((l) => l.droppedReason);
+
+  lines.push(`${shipped.length} lines shipped, ${dropped.length} dropped.`);
   lines.push('');
-  lines.push(`FEN: \`${canonicalPosition.fen}\``);
-  lines.push(`Tablebase: win, dtz=${canonicalPosition.tb.dtz}`);
-  lines.push(`[Open in Lichess analysis](${LICHESS_ANALYSIS(canonicalPosition.fen)})`);
-  lines.push('');
-  lines.push('## Plan checkpoints reached');
-  lines.push('');
-  for (const cp of CHECKPOINTS) {
-    const ply = checkpointAchievedAtPly[cp.id];
-    lines.push(`- **${cp.label}** (\`${cp.id}\`): ${ply ? `ply ${ply}` : '⚠️ NOT REACHED'}`);
+
+  if (dropped.length) {
+    lines.push('## Dropped');
+    lines.push('');
+    for (const l of dropped) lines.push(`- **${l.name}** — ${l.droppedReason}`);
+    lines.push('');
   }
+
+  lines.push('## Lines');
   lines.push('');
-  lines.push('## Main line');
-  lines.push('');
-  lines.push('| Ply | Mover | Move | Checkpoint | Coach text | Verified |');
-  lines.push('|---|---|---|---|---|---|');
-  for (const f of facts) {
-    const hasText = coachTextByPly.has(f.ply);
-    const vr = verifyResults.get(f.ply);
-    const verified = !hasText ? '—' : vr?.ok ? '✅' : `❌ ${vr.issues.join('; ')}`;
-    const textCell = hasText ? coachTextByPly.get(f.ply).replace(/\|/g, '\\|').replace(/\n/g, ' ') : '';
-    lines.push(
-      `| ${f.ply} | ${f.mover} | ${f.san} | ${f.checkpointId ?? ''} | ${textCell} | ${verified} |`,
-    );
-  }
-  lines.push('');
-  lines.push('## Flagged issues (steps that ship without coach text)');
-  lines.push('');
-  const flagged = facts.filter((f) => {
-    const vr = verifyResults.get(f.ply);
-    return vr && !vr.ok;
-  });
-  if (!flagged.length) {
-    lines.push('None — every generated step passed verification.');
-  } else {
-    for (const f of flagged) {
-      const vr = verifyResults.get(f.ply);
-      lines.push(`- **Ply ${f.ply} (${f.san})**: ${vr.issues.join('; ')}`);
-    }
-  }
-  lines.push('');
-  lines.push('## Full move list with FENs');
-  lines.push('');
-  for (const f of facts) {
-    lines.push(`**${f.ply}. ${f.mover === 'white' ? '' : '... '}${f.san}**`);
-    lines.push(`- Before: \`${f.fenBefore}\` — [analysis](${LICHESS_ANALYSIS(f.fenBefore)})`);
-    lines.push(`- After: \`${f.fenAfter}\``);
-    if (f.alternatives.length) {
-      lines.push(`- Alternatives: ${f.alternatives.map((a) => `${a.san} (${a.verdict})`).join(', ')}`);
+  for (const l of shipped) {
+    lines.push(`### ${l.name}`);
+    lines.push('');
+    lines.push(`- Result: **${l.expectedResult}**${l.tb?.dtz != null ? ` (dtz ${l.tb.dtz})` : ''}`);
+    lines.push(`- Start: \`${l.startFen}\` — [analysis](${LICHESS_ANALYSIS(l.startFen)})`);
+    if (l.distinctnessNote) lines.push(`- Why it's distinct: ${l.distinctnessNote}`);
+    const cpOrder = CHECKPOINTS
+      .filter((cp) => l.checkpointAchievedAtPly[cp.id] != null)
+      .map((cp) => `${cp.label} (ply ${l.checkpointAchievedAtPly[cp.id]})`);
+    if (cpOrder.length) lines.push(`- Checkpoints: ${cpOrder.join(' → ')}`);
+    lines.push(`- Main line: ${l.facts.length} plies, ${l.variants.length} practice variants`);
+
+    const withText = l.facts.filter((f) => l.coachTextByPly.has(f.ply));
+    const failed = l.facts.filter((f) => {
+      const vr = l.verifyResults.get(f.ply);
+      return vr && !vr.ok;
+    });
+    lines.push(`- Coach text: ${withText.length} steps have it${failed.length ? `, ${failed.length} failed verification and shipped without text` : ''}`);
+    if (failed.length) {
+      for (const f of failed) {
+        const vr = l.verifyResults.get(f.ply);
+        lines.push(`  - ply ${f.ply} (${f.san}): ${vr.issues.join('; ')}`);
+      }
     }
     lines.push('');
   }
-  lines.push('## Practice variants');
-  lines.push('');
-  lines.push(`${variants.length} variants generated.`);
-  lines.push('');
-  lines.push('| # | FEN | Transform | DTZ |');
-  lines.push('|---|---|---|---|');
-  variants.forEach((v, i) => {
-    lines.push(`| ${i + 1} | \`${v.fen}\` | ${v.transform} | ${v.dtz} |`);
-  });
-  lines.push('');
 
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, lines.join('\n'));

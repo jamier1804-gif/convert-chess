@@ -13,7 +13,7 @@
 		"generate-endgame-rush-pool": "node scripts/generate-endgame-rush-pool.mjs",
 		"generate-safe-or-blunder-pool": "python3 scripts/generate_safe_or_blunder.py --csv lichess_db_puzzle.csv.zst",
 		"generate-hold-the-draw-pool": "node scripts/generate-hold-the-draw-pool.mjs --seed-grid",
-		"generate-lucena-course": "node scripts/courses/generate-lucena.mjs",
+		"generate-lucena-course": "node scripts/courses/build-lucena.mjs",
 		"eval:chat": "npx tsx scripts/eval-chat.ts",
 		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose"
 	},
