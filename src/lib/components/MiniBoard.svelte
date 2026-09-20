@@ -9,9 +9,19 @@
   //   orientation  — 'white' (default) or 'black'. Flips the rank order.
   //   size         — pixel size of the board side (default 80).
 
+  import { boardTheme, type BoardTheme } from '$lib/stores/progress';
+
   export let fen: string;
   export let orientation: 'white' | 'black' = 'white';
   export let size: number = 80;
+
+  const THEME_COLORS: Record<BoardTheme, { light: string; dark: string }> = {
+    green: { light: '#b8c4a8', dark: '#4a5247' },
+    brown: { light: '#f0d9b5', dark: '#b58863' },
+    blue: { light: '#dee3e6', dark: '#8ca2ad' },
+    pink: { light: '#fbd7e3', dark: '#d5689c' },
+  };
+  $: colors = THEME_COLORS[$boardTheme] ?? THEME_COLORS.green;
 
   // Map FEN piece letter → asset filename suffix used in /pieces/cburnett.
   // FEN uses uppercase for white, lowercase for black.
@@ -60,9 +70,12 @@
   }
 </script>
 
-<div class="mini-board" style="width: {size}px; height: {size}px;">
+<div
+  class="mini-board"
+  style="width: {size}px; height: {size}px; background: {colors.dark};"
+>
   {#each cells as cell, i (i)}
-    <div class="sq" class:light={cell.light}>
+    <div class="sq" style="background: {cell.light ? colors.light : colors.dark};">
       {#if cell.piece}
         <img
           class="pc"
@@ -84,17 +97,10 @@
     border-radius: 4px;
     overflow: hidden;
     flex-shrink: 0;
-    /* Muted green-tinted palette: subtle enough to fit a dark theme,
-       contrast-y enough that black + white pieces both stand out clearly
-       on both square colours. The dark square has a slight olive tint and
-       the light square is a warm muted cream-green. */
-    background: #4a5247;
   }
   .sq {
     position: relative;
-    background: #4a5247;
   }
-  .sq.light { background: #b8c4a8; }
   .pc {
     position: absolute;
     inset: 0;

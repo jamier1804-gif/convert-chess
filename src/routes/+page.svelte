@@ -150,7 +150,6 @@
         <div class="track-section">
           <div class="track-head">
             <h2 class="track-title">{t.title}</h2>
-            <p class="track-desc">{t.description}</p>
           </div>
           <div class="courses-grid">
             {#each t.courses as c (c.id)}
@@ -241,7 +240,7 @@
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .connect-eyebrow { display: block; margin-bottom: 14px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
   .connect-title {
-    font-size: clamp(2.35rem, 4.6vw, 3.3rem); font-weight: 900; letter-spacing: -0.045em;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 900; letter-spacing: -0.04em;
     line-height: 1.05; margin: 0 0 15px; max-width: 15ch;
     background: linear-gradient(180deg, #ffffff, #cfcdc6);
     -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -256,29 +255,28 @@
   .conn-skip:hover { color: #a8a49c; text-decoration: underline; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
-  .courses { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; }
-  .track-section { margin: 0 0 34px; }
+  .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
+  .track-section { margin: 0 0 40px; }
   .track-section:last-child { margin-bottom: 0; }
-  .track-head { margin: 0 0 16px; }
-  .track-title { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0 0 6px; }
-  .track-desc { color: #918e86; font-size: 0.9rem; line-height: 1.5; max-width: 60ch; margin: 0; }
-  .courses-grid { display: flex; flex-wrap: wrap; gap: 18px; }
-  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .track-head { margin: 0 0 18px; }
+  .track-title { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0; }
+  .courses-grid { display: flex; flex-wrap: wrap; gap: 22px; }
+  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); }
   .course-card-soon {
-    flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); min-height: 196px;
-    border-radius: 16px; padding: 22px; opacity: 0.7;
+    flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); min-height: 240px;
+    border-radius: 18px; padding: 28px; opacity: 0.7;
     border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; gap: 10px;
   }
   .course-card-badge {
-    align-self: flex-start; font-size: 0.63rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #a8b4c2; padding: 4px 10px; border-radius: 999px;
+    align-self: flex-start; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #a8b4c2; padding: 5px 12px; border-radius: 999px;
     background: color-mix(in srgb, #60a5fa 13%, transparent);
     border: 1px solid color-mix(in srgb, #60a5fa 30%, transparent);
   }
-  .course-card-title { margin: 4px 0 0; font-size: 1.1rem; font-weight: 800; color: #f2f0ec; }
-  .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.85rem; line-height: 1.5; }
-  @media (max-width: 560px) {
+  .course-card-title { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; color: #f2f0ec; }
+  .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.95rem; line-height: 1.5; }
+  @media (max-width: 700px) {
     .courses-grid > :global(.course-card),
     .course-card-soon { flex-basis: 100%; max-width: 100%; }
   }

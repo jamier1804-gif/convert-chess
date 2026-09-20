@@ -15,7 +15,7 @@
 
 <a class="course-card" {href}>
   <div class="cc-board">
-    <MiniBoard fen={startFen} size={96} />
+    <MiniBoard fen={startFen} size={148} />
   </div>
   <div class="cc-body">
     <div class="cc-head">
@@ -34,9 +34,9 @@
 <style>
   .course-card {
     display: flex;
-    gap: 16px;
-    padding: 18px;
-    border-radius: 16px;
+    gap: 24px;
+    padding: 26px;
+    border-radius: 18px;
     border: 1px solid #2b2925;
     background: linear-gradient(158deg, #1d1c19, #151310);
     text-decoration: none;
@@ -49,7 +49,7 @@
   }
   .cc-board {
     flex-shrink: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   }
@@ -58,12 +58,12 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
   .cc-head { display: flex; align-items: center; gap: 8px; }
   .cc-title {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: #f2f0ec;
     letter-spacing: -0.01em;
@@ -81,24 +81,24 @@
   .cc-desc {
     margin: 0;
     color: #918e86;
-    font-size: 0.83rem;
-    line-height: 1.5;
+    font-size: 0.95rem;
+    line-height: 1.55;
     flex: 1;
   }
   .cc-foot {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     margin-top: 4px;
   }
   .cc-lines {
     align-self: flex-end;
-    font-size: 0.68rem;
+    font-size: 0.74rem;
     color: #6f6c66;
     font-weight: 600;
   }
   .cc-bar {
-    height: 4px;
+    height: 5px;
     border-radius: 999px;
     background: #26252280;
     overflow: hidden;
@@ -111,7 +111,7 @@
     transition: width 0.3s ease;
   }
   .cc-cta {
-    font-size: 0.82rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: #93c5fd;
   }
