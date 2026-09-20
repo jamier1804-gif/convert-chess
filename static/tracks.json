@@ -27,7 +27,7 @@
           "id": "short-side-defense",
           "title": "Short-Side Defense",
           "description": "Defending rook endgames by giving checks from the short side.",
-          "available": false
+          "available": true
         },
         {
           "id": "rook-behind-the-passed-pawn",
