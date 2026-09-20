@@ -39,8 +39,50 @@ const lineSpecs = [
       'stops the pawn from queening.',
     distinctnessNote:
       'A less-advanced pawn (4th rank) with the defending rook cutting the king off along the a-file rather than ' +
-      'blockading — shows the technique holds even earlier in the pawn\'s journey.',
+      'blockading — shows the technique holds even against a defending rook, not just a bare king.',
     startFen: 'r7/8/8/3P4/8/8/3R4/k5K1 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'rook-pawn-case',
+    name: 'Rook-Pawn Case',
+    techniqueSummary:
+      'The same idea with an a-pawn — the extreme edge case where there\'s no room to maneuver on one side at all. ' +
+      'The rook behind it still shepherds it home just the same.',
+    distinctnessNote: 'An a-file (rook) pawn against a bare king — verifies the principle holds even at the very edge of the board.',
+    startFen: '8/8/8/8/P4k2/8/R7/6K1 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'getting-there-first',
+    name: 'Getting There First',
+    techniqueSummary:
+      'The rook isn\'t behind the pawn yet — it has to get there before doing anything else. Rushing the pawn ' +
+      'forward first, with the rook still out of position, is the common mistake; route the rook behind it first.',
+    distinctnessNote: 'The rook starts NOT yet behind the pawn (a1, same rank as the king) — shows the setup process rather than the position already in place.',
+    startFen: '8/8/8/8/1k4P1/8/8/RK6 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'f-file-case',
+    name: 'F-File, Defending King Beside It',
+    techniqueSummary:
+      'The defending king sits right beside the pawn\'s path instead of in front of it — doesn\'t matter, the rook ' +
+      'behind the pawn still walls it out of the way.',
+    distinctnessNote: 'An f-file pawn with the defending king positioned to the side rather than blocking dead ahead — a different defensive try from every other line.',
+    startFen: '8/8/8/8/1k3P2/8/5R2/1K6 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'g-file-case',
+    name: 'G-File Case',
+    techniqueSummary: 'One more file over, defending king already close by — confirms the technique generalizes across the board, not just the files already shown.',
+    distinctnessNote: 'A g-file pawn with the defending king already nearby (b5) rather than distant — a tighter race than the other lines.',
+    startFen: '8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1',
     expectedResult: 'win',
     maxPlies: 16,
   },

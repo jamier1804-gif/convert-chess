@@ -43,6 +43,42 @@ const lineSpecs = [
     expectedResult: 'draw',
     maxPlies: 16,
   },
+  {
+    id: 'c-file-short-side',
+    name: 'C-File, Kingside Confinement',
+    techniqueSummary: 'A c-pawn instead of a central one, defending pieces confined to the kingside just the same. The same barrier holds.',
+    distinctnessNote: 'A c-file pawn — checks the technique isn\'t specific to the e-file setups already shown.',
+    startFen: '6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1',
+    expectedResult: 'draw',
+    maxPlies: 16,
+  },
+  {
+    id: 'd-file-short-side',
+    name: 'D-File, Kingside Confinement',
+    techniqueSummary: 'A d-pawn version of the same defense — one more central file, same result.',
+    distinctnessNote: 'A d-file pawn with the defending rook starting on g1 instead of h-file — a different rook square from the other lines.',
+    startFen: '6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1',
+    expectedResult: 'draw',
+    maxPlies: 16,
+  },
+  {
+    id: 'f-file-short-side',
+    name: 'F-File, Deeper Cutoff',
+    techniqueSummary: 'The attacking rook cuts off two ranks further back than the other lines — doesn\'t matter, the short-side checks still hold once the pawn gets moving.',
+    distinctnessNote: 'An f-file pawn with the attacking rook cutting off at rank 2 instead of rank 1 — a deeper cutoff than every other line.',
+    startFen: '7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1',
+    expectedResult: 'draw',
+    maxPlies: 16,
+  },
+  {
+    id: 'queenside-confinement',
+    name: 'Queenside Confinement',
+    techniqueSummary: 'The mirror image — this time the defending king and rook are confined to the QUEENSIDE (the short side is the other way), with the attacking rook cutting off on the h-file instead of the a-file.',
+    distinctnessNote: 'The defending side is confined to the queenside instead of the kingside — every other line has the short side on the kingside, this checks it works either way.',
+    startFen: 'K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1',
+    expectedResult: 'draw',
+    maxPlies: 16,
+  },
 ];
 
 const courseSpec = {

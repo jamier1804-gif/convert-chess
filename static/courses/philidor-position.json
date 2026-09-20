@@ -595,6 +595,1057 @@
           "transform": "nudge-wR-0,-2"
         }
       ]
+    },
+    {
+      "id": "reaching-the-third",
+      "name": "Reaching the Third Rank",
+      "techniqueSummary": "The rook doesn't start on the 3rd rank — it has to get there before the attacking king cuts it off. This is the mistake that loses the position for real players: dawdling and letting the pawn advance before the rook reaches its post. Get there first, then hold.",
+      "distinctnessNote": "The defending rook starts on the back rank instead of the 3rd — shows the scramble to reach the barrier rank in time, which is where the technique actually goes wrong for people who don't know it.",
+      "startFen": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxa1",
+          "moveUci": "h1a1",
+          "fenBefore": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
+          "fenAfter": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c4b3",
+          "fenBefore": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1",
+          "fenAfter": "8/2K5/8/2p5/8/1k6/8/R7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "a1c1",
+          "fenBefore": "8/2K5/8/2p5/8/1k6/8/R7 w - - 1 2",
+          "fenAfter": "8/2K5/8/2p5/8/1k6/8/2R5 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "c4",
+          "moveUci": "c5c4",
+          "fenBefore": "8/2K5/8/2p5/8/1k6/8/2R5 b - - 2 2",
+          "fenAfter": "8/2K5/8/8/2p5/1k6/8/2R5 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/2K5/8/8/2p5/1k6/8/2R5 w - - 0 3",
+          "fenAfter": "8/8/1K6/8/2p5/1k6/8/2R5 b - - 1 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "c3",
+          "moveUci": "c4c3",
+          "fenBefore": "8/8/1K6/8/2p5/1k6/8/2R5 b - - 1 3",
+          "fenAfter": "8/8/1K6/8/8/1kp5/8/2R5 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "c1g1",
+          "fenBefore": "8/8/1K6/8/8/1kp5/8/2R5 w - - 0 4",
+          "fenAfter": "8/8/1K6/8/8/1kp5/8/6R1 b - - 1 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b3a3",
+          "fenBefore": "8/8/1K6/8/8/1kp5/8/6R1 b - - 1 4",
+          "fenAfter": "8/8/1K6/8/8/k1p5/8/6R1 w - - 2 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1K6/8/8/k1p5/8/6R1 w - - 2 5",
+          "fenAfter": "8/8/2K5/8/8/k1p5/8/6R1 b - - 3 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "c2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/2K5/8/8/k1p5/8/6R1 b - - 3 5",
+          "fenAfter": "8/8/2K5/8/8/k7/2p5/6R1 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2K5/8/8/k7/2p5/6R1 w - - 0 6",
+          "fenAfter": "8/8/3K4/8/8/k7/2p5/6R1 b - - 1 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/3K4/8/8/k7/2p5/6R1 b - - 1 6",
+          "fenAfter": "8/8/3K4/8/8/1k6/2p5/6R1 w - - 2 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/3K4/8/8/1k6/2p5/6R1 w - - 2 7",
+          "fenAfter": "8/2K5/8/8/8/1k6/2p5/6R1 b - - 3 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/2K5/8/8/8/1k6/2p5/6R1 b - - 3 7",
+          "fenAfter": "8/2K5/8/8/8/2k5/2p5/6R1 w - - 4 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "8/2K5/8/8/8/2k5/2p5/6R1 w - - 4 8",
+          "fenAfter": "8/8/3K4/8/8/2k5/2p5/6R1 b - - 5 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "c3d2",
+          "fenBefore": "8/8/3K4/8/8/2k5/2p5/6R1 b - - 5 8",
+          "fenAfter": "8/8/3K4/8/8/8/2pk4/6R1 w - - 6 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "reaching-the-third-variant-1",
+          "fen": "8/5K2/8/5p2/5k2/8/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "reaching-the-third-variant-2",
+          "fen": "8/2K5/8/2p5/1k6/8/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "reaching-the-third-variant-3",
+          "fen": "8/2K5/8/2p5/8/2k5/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "reaching-the-third-variant-4",
+          "fen": "8/2K5/8/2p5/8/1k6/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "reaching-the-third-variant-5",
+          "fen": "8/2K5/8/2p5/8/3k4/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "reaching-the-third-variant-6",
+          "fen": "8/2K5/8/2p5/k7/8/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "reaching-the-third-variant-7",
+          "fen": "8/2K5/8/2p5/8/8/2k5/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "reaching-the-third-variant-8",
+          "fen": "8/2K5/8/2p5/2k5/8/8/1r5R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "reaching-the-third-variant-9",
+          "fen": "8/2K5/8/2p5/2k5/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "reaching-the-third-variant-10",
+          "fen": "8/2K5/8/2p5/2k5/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "reaching-the-third-variant-11",
+          "fen": "8/2K5/8/2p5/2k5/8/8/r5R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "reaching-the-third-variant-12",
+          "fen": "8/2K5/8/2p5/2k5/8/8/r4R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--2,0"
+        }
+      ]
+    },
+    {
+      "id": "sixth-rank-switch",
+      "name": "The Sixth-Rank Switch",
+      "techniqueSummary": "The pawn has already been forced to the 6th rank — the 3rd-rank barrier isn't available anymore. This is the moment to drop the rook behind the pawn and start checking from there instead: the attacking king can never escape the checks without giving the pawn up.",
+      "distinctnessNote": "Starts past the critical moment (pawn already on the 6th) instead of before it — the exact position where the defense has to switch methods.",
+      "startFen": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b3b5",
+          "fenBefore": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
+          "fenAfter": "7r/4K3/4p3/1R2k3/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "7r/4K3/4p3/1R2k3/8/8/8/8 b - - 1 1",
+          "fenAfter": "7r/4K3/4p3/1R6/3k4/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "b5b1",
+          "fenBefore": "7r/4K3/4p3/1R6/3k4/8/8/8 w - - 2 2",
+          "fenAfter": "7r/4K3/4p3/8/3k4/8/8/1R6 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc8",
+          "moveUci": "h8c8",
+          "fenBefore": "7r/4K3/4p3/8/3k4/8/8/1R6 b - - 3 2",
+          "fenAfter": "2r5/4K3/4p3/8/3k4/8/8/1R6 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "2r5/4K3/4p3/8/3k4/8/8/1R6 w - - 4 3",
+          "fenAfter": "2r5/3K4/4p3/8/3k4/8/8/1R6 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rh8",
+          "moveUci": "c8h8",
+          "fenBefore": "2r5/3K4/4p3/8/3k4/8/8/1R6 b - - 5 3",
+          "fenAfter": "7r/3K4/4p3/8/3k4/8/8/1R6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxe6",
+          "moveUci": "d7e6",
+          "fenBefore": "7r/3K4/4p3/8/3k4/8/8/1R6 w - - 6 4",
+          "fenAfter": "7r/8/4K3/8/3k4/8/8/1R6 b - - 0 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rf8",
+          "moveUci": "h8f8",
+          "fenBefore": "7r/8/4K3/8/3k4/8/8/1R6 b - - 0 4",
+          "fenAfter": "5r2/8/4K3/8/3k4/8/8/1R6 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "b1d1",
+          "fenBefore": "5r2/8/4K3/8/3k4/8/8/1R6 w - - 1 5",
+          "fenAfter": "5r2/8/4K3/8/3k4/8/8/3R4 b - - 2 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "5r2/8/4K3/8/3k4/8/8/3R4 b - - 2 5",
+          "fenAfter": "5r2/8/4K3/8/4k3/8/8/3R4 w - - 3 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rd7",
+          "moveUci": "d1d7",
+          "fenBefore": "5r2/8/4K3/8/4k3/8/8/3R4 w - - 3 6",
+          "fenAfter": "5r2/3R4/4K3/8/4k3/8/8/8 b - - 4 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rb8",
+          "moveUci": "f8b8",
+          "fenBefore": "5r2/3R4/4K3/8/4k3/8/8/8 b - - 4 6",
+          "fenAfter": "1r6/3R4/4K3/8/4k3/8/8/8 w - - 5 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "d7d1",
+          "fenBefore": "1r6/3R4/4K3/8/4k3/8/8/8 w - - 5 7",
+          "fenAfter": "1r6/8/4K3/8/4k3/8/8/3R4 b - - 6 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e4f3",
+          "fenBefore": "1r6/8/4K3/8/4k3/8/8/3R4 b - - 6 7",
+          "fenAfter": "1r6/8/4K3/8/8/5k2/8/3R4 w - - 7 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "1r6/8/4K3/8/8/5k2/8/3R4 w - - 7 8",
+          "fenAfter": "1r6/8/8/4K3/8/5k2/8/3R4 b - - 8 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "f3e2",
+          "fenBefore": "1r6/8/8/4K3/8/5k2/8/3R4 b - - 8 8",
+          "fenAfter": "1r6/8/8/4K3/8/8/4k3/3R4 w - - 9 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "sixth-rank-switch-variant-1",
+          "fen": "6r1/3K4/3p4/3k4/8/R7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-2",
+          "fen": "r7/3K4/3p4/3k4/8/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "sixth-rank-switch-variant-3",
+          "fen": "1r6/4K3/4p3/4k3/8/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-4",
+          "fen": "7r/4K3/4p3/5k2/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-5",
+          "fen": "7r/4K3/4p3/3k4/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-6",
+          "fen": "7r/4K3/4p3/8/4k3/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-7",
+          "fen": "7r/4K3/4p3/8/3k4/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-8",
+          "fen": "7r/4K3/4p3/8/5k2/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-9",
+          "fen": "7r/4K3/4p3/6k1/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-10",
+          "fen": "7r/4K3/4p3/2k5/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-11",
+          "fen": "6r1/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-12",
+          "fen": "8/4K3/4p2r/4k3/8/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,-2"
+        },
+        {
+          "id": "sixth-rank-switch-variant-13",
+          "fen": "7r/4K3/4p3/4k3/8/2R5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-14",
+          "fen": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-15",
+          "fen": "7r/4K3/4p3/4k3/1R6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-16",
+          "fen": "7r/4K3/4p3/4k3/8/8/1R6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-17",
+          "fen": "7r/4K3/4p3/4k3/2R5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-18",
+          "fen": "7r/4K3/4p3/4k3/8/8/R7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-19",
+          "fen": "7r/4K3/4p3/4k3/8/8/2R5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-20",
+          "fen": "7r/4K3/4p3/4k3/R7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-21",
+          "fen": "7r/4K3/4p3/4k3/8/3R4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-2,0"
+        },
+        {
+          "id": "sixth-rank-switch-variant-22",
+          "fen": "7r/4K3/4p3/4k3/8/8/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-2"
+        },
+        {
+          "id": "sixth-rank-switch-variant-23",
+          "fen": "6r1/3K4/3p4/8/3k4/R7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift--1+nudge-bk-0,-1"
+        },
+        {
+          "id": "sixth-rank-switch-variant-24",
+          "fen": "6r1/3K4/3p4/4k3/8/R7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift--1+nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "early-approach",
+      "name": "Early Approach",
+      "techniqueSummary": "The pawn is still on the 4th — plenty of time. Get the king to the queening square and the rook to the 3rd rank before the attacker even arrives, and the position holds itself.",
+      "distinctnessNote": "An f-file pawn still on the 4th rank (earlier than the baseline setup), with the defending king only one step from the queening square — shows the defense being set up rather than already in place.",
+      "startFen": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxh1",
+          "moveUci": "a1h1",
+          "fenBefore": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
+          "fenAfter": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f3g4",
+          "fenBefore": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1",
+          "fenAfter": "8/5K2/8/8/5pk1/8/8/7R w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "8/5K2/8/8/5pk1/8/8/7R w - - 1 2",
+          "fenAfter": "8/8/4K3/8/5pk1/8/8/7R b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/4K3/8/5pk1/8/8/7R b - - 2 2",
+          "fenAfter": "8/8/4K3/8/5p2/6k1/8/7R w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rg1+",
+          "moveUci": "h1g1",
+          "fenBefore": "8/8/4K3/8/5p2/6k1/8/7R w - - 3 3",
+          "fenAfter": "8/8/4K3/8/5p2/6k1/8/6R1 b - - 4 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf2",
+          "moveUci": "g3f2",
+          "fenBefore": "8/8/4K3/8/5p2/6k1/8/6R1 b - - 4 3",
+          "fenAfter": "8/8/4K3/8/5p2/8/5k2/6R1 w - - 5 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "g1a1",
+          "fenBefore": "8/8/4K3/8/5p2/8/5k2/6R1 w - - 5 4",
+          "fenAfter": "8/8/4K3/8/5p2/8/5k2/R7 b - - 6 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg2",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/4K3/8/5p2/8/5k2/R7 b - - 6 4",
+          "fenAfter": "8/8/4K3/8/5p2/8/6k1/R7 w - - 7 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/4K3/8/5p2/8/6k1/R7 w - - 7 5",
+          "fenAfter": "8/8/4K3/8/5p2/8/R5k1/8 b - - 8 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "g2g3",
+          "fenBefore": "8/8/4K3/8/5p2/8/R5k1/8 b - - 8 5",
+          "fenAfter": "8/8/4K3/8/5p2/6k1/R7/8 w - - 9 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/4K3/8/5p2/6k1/R7/8 w - - 9 6",
+          "fenAfter": "8/8/4K3/8/5p2/R5k1/8/8 b - - 10 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "f3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/8/4K3/8/5p2/R5k1/8/8 b - - 10 6",
+          "fenAfter": "8/8/4K3/8/8/R4pk1/8/8 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e6d5",
+          "fenBefore": "8/8/4K3/8/8/R4pk1/8/8 w - - 0 7",
+          "fenAfter": "8/8/8/3K4/8/R4pk1/8/8 b - - 1 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/8/3K4/8/R4pk1/8/8 b - - 1 7",
+          "fenAfter": "8/8/8/3K4/8/R4p2/6k1/8 w - - 2 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/3K4/8/R4p2/6k1/8 w - - 2 8",
+          "fenAfter": "8/8/8/3K4/8/5p2/R5k1/8 b - - 3 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kg1",
+          "moveUci": "g2g1",
+          "fenBefore": "8/8/8/3K4/8/5p2/R5k1/8 b - - 3 8",
+          "fenAfter": "8/8/8/3K4/8/5p2/R7/6k1 w - - 4 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "early-approach-variant-1",
+          "fen": "8/2K5/8/8/2p5/2k5/8/r6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "early-approach-variant-2",
+          "fen": "8/5K2/8/8/5p2/6k1/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "early-approach-variant-3",
+          "fen": "8/5K2/8/8/5p2/4k3/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "early-approach-variant-4",
+          "fen": "8/5K2/8/8/5p2/8/5k2/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "early-approach-variant-5",
+          "fen": "8/5K2/8/8/5pk1/8/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "early-approach-variant-6",
+          "fen": "8/5K2/8/8/5p2/8/4k3/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "early-approach-variant-7",
+          "fen": "8/5K2/8/8/4kp2/8/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "early-approach-variant-8",
+          "fen": "8/5K2/8/8/5p2/7k/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "early-approach-variant-9",
+          "fen": "8/5K2/8/8/5p2/3k4/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "early-approach-variant-10",
+          "fen": "8/5K2/8/5k2/5p2/8/8/R6r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "early-approach-variant-11",
+          "fen": "8/5K2/8/8/5p2/5k2/8/R5r1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "early-approach-variant-12",
+          "fen": "8/5K2/8/8/5p2/5k2/8/R4r2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "early-approach-variant-13",
+          "fen": "8/5K2/8/8/5p2/5k2/8/1R5r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "early-approach-variant-14",
+          "fen": "8/5K2/8/8/5p2/5k2/8/2R4r w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-2,0"
+        }
+      ]
+    },
+    {
+      "id": "b-file-ready",
+      "name": "B-File, Rook Already Set",
+      "techniqueSummary": "A different file, with the rook already on the 3rd rank and the defending king one step from the queening square — confirms the technique isn't an e-file quirk.",
+      "distinctnessNote": "A b-file pawn with the defending rook already in position on the 3rd rank — a different file from every other line, with the rook ready rather than having to scramble.",
+      "startFen": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kxa8",
+          "moveUci": "b7a8",
+          "fenBefore": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
+          "fenAfter": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka4",
+          "moveUci": "b4a4",
+          "fenBefore": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1",
+          "fenAfter": "K7/8/8/1p6/k7/6R1/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g3g7",
+          "fenBefore": "K7/8/8/1p6/k7/6R1/8/8 w - - 1 2",
+          "fenAfter": "K7/6R1/8/1p6/k7/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "b4",
+          "moveUci": "b5b4",
+          "fenBefore": "K7/6R1/8/1p6/k7/8/8/8 b - - 2 2",
+          "fenAfter": "K7/6R1/8/8/kp6/8/8/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra7+",
+          "moveUci": "g7a7",
+          "fenBefore": "K7/6R1/8/8/kp6/8/8/8 w - - 0 3",
+          "fenAfter": "K7/R7/8/8/kp6/8/8/8 b - - 1 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a4b5",
+          "fenBefore": "K7/R7/8/8/kp6/8/8/8 b - - 1 3",
+          "fenAfter": "K7/R7/8/1k6/1p6/8/8/8 w - - 2 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "a7b7",
+          "fenBefore": "K7/R7/8/1k6/1p6/8/8/8 w - - 2 4",
+          "fenAfter": "K7/1R6/8/1k6/1p6/8/8/8 b - - 3 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b5c4",
+          "fenBefore": "K7/1R6/8/1k6/1p6/8/8/8 b - - 3 4",
+          "fenAfter": "K7/1R6/8/8/1pk5/8/8/8 w - - 4 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "K7/1R6/8/8/1pk5/8/8/8 w - - 4 5",
+          "fenAfter": "1K6/1R6/8/8/1pk5/8/8/8 b - - 5 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "b3",
+          "moveUci": "b4b3",
+          "fenBefore": "1K6/1R6/8/8/1pk5/8/8/8 b - - 5 5",
+          "fenAfter": "1K6/1R6/8/8/2k5/1p6/8/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1R6/8/8/2k5/1p6/8/8 w - - 0 6",
+          "fenAfter": "8/1RK5/8/8/2k5/1p6/8/8 b - - 1 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "c4c3",
+          "fenBefore": "8/1RK5/8/8/2k5/1p6/8/8 b - - 1 6",
+          "fenAfter": "8/1RK5/8/8/8/1pk5/8/8 w - - 2 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/1RK5/8/8/8/1pk5/8/8 w - - 2 7",
+          "fenAfter": "8/1R6/2K5/8/8/1pk5/8/8 b - - 3 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/1R6/2K5/8/8/1pk5/8/8 b - - 3 7",
+          "fenAfter": "8/1R6/2K5/8/8/1p6/2k5/8 w - - 4 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "b7b8",
+          "fenBefore": "8/1R6/2K5/8/8/1p6/2k5/8 w - - 4 8",
+          "fenAfter": "1R6/8/2K5/8/8/1p6/2k5/8 b - - 5 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "c2b2",
+          "fenBefore": "1R6/8/2K5/8/8/1p6/2k5/8 b - - 5 8",
+          "fenAfter": "1R6/8/2K5/8/8/1p6/1k6/8 w - - 6 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "b-file-ready-variant-1",
+          "fen": "1r6/2K5/8/2p5/2k5/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "b-file-ready-variant-2",
+          "fen": "7r/6K1/8/6p1/6k1/1R6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "b-file-ready-variant-3",
+          "fen": "6r1/5K2/8/5p2/5k2/R7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "b-file-ready-variant-4",
+          "fen": "r7/1K6/8/1p6/2k5/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "b-file-ready-variant-5",
+          "fen": "r7/1K6/8/1p6/k7/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "b-file-ready-variant-6",
+          "fen": "r7/1K6/8/1pk5/8/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "b-file-ready-variant-7",
+          "fen": "r7/1K6/8/1p6/3k4/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "b-file-ready-variant-8",
+          "fen": "r7/1K6/8/1p6/8/6R1/1k6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "b-file-ready-variant-9",
+          "fen": "2r5/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "b-file-ready-variant-10",
+          "fen": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "b-file-ready-variant-11",
+          "fen": "r7/1K6/8/1p6/1k6/5R2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "b-file-ready-variant-12",
+          "fen": "r7/1K6/8/1p6/1k6/8/6R1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-1"
+        },
+        {
+          "id": "b-file-ready-variant-13",
+          "fen": "r7/1K6/8/1p6/1k6/8/5R2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,-1"
+        },
+        {
+          "id": "b-file-ready-variant-14",
+          "fen": "r7/1K6/8/1p6/1k6/8/7R/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,-1"
+        },
+        {
+          "id": "b-file-ready-variant-15",
+          "fen": "r7/1K6/8/1p6/1k6/4R3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "b-file-ready-variant-16",
+          "fen": "r7/1K6/8/1p4R1/1k6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "b-file-ready-variant-17",
+          "fen": "r7/1K6/8/1p6/1k6/8/8/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-2"
+        },
+        {
+          "id": "b-file-ready-variant-18",
+          "fen": "1r6/2K5/8/2p5/3k4/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "b-file-ready-variant-19",
+          "fen": "1r6/2K5/8/2p5/1k6/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk--1,0"
+        }
+      ]
     }
   ]
 }

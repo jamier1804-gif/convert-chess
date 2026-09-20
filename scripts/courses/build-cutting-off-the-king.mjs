@@ -37,7 +37,46 @@ const lineSpecs = [
       'still can\'t reach the pawn in time, no matter which side of the board it runs to.',
     distinctnessNote:
       'A rank cutoff instead of a file cutoff — same walling-off idea, oriented the other way, against a bare king.',
-    startFen: '8/8/8/3k4/1R6/8/1P6/1K6 w - - 0 1',
+    startFen: '8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'c-file-cutoff',
+    name: 'C-File Cutoff',
+    techniqueSummary: 'The same file-cutoff idea, one file over — confirms it isn\'t specific to the file already shown.',
+    distinctnessNote: 'A c-file pawn with the enemy king cut off two files away — a different file from the baseline.',
+    startFen: '8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'f-file-cutoff',
+    name: 'F-File Cutoff',
+    techniqueSummary: 'The cutoff on the kingside instead of the queenside — same idea, mirrored.',
+    distinctnessNote: 'An f-file pawn — checks the technique mirrors cleanly to the other side of the board.',
+    startFen: '8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'cutoff-vs-rook',
+    name: 'Cutoff Against a Defending Rook',
+    techniqueSummary:
+      'This time the defender has a rook of their own trying to fight back. Doesn\'t matter — the file cutoff ' +
+      'still shuts the enemy king out of the game, and your own rook and king handle the defending rook and the ' +
+      'promotion together.',
+    distinctnessNote: 'The defending side has a rook this time, not a bare king — every other line in this course is against a bare king.',
+    startFen: '5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1',
+    expectedResult: 'win',
+    maxPlies: 16,
+  },
+  {
+    id: 'rank-cutoff-e-file',
+    name: 'Rank Cutoff, E-File',
+    techniqueSummary: 'A rank cutoff on a different file — confirms the sideways version of the technique isn\'t a queenside quirk either.',
+    distinctnessNote: 'An e-file pawn with a rank cutoff — a different file from the baseline rank-cutoff line.',
+    startFen: '8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1',
     expectedResult: 'win',
     maxPlies: 16,
   },
