@@ -140,6 +140,49 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "queen-and-fortress-endgames",
+      "title": "Queen and Fortress Endgames",
+      "description": "Queen endings, the long defensive techniques, and the genuine draws hiding inside hopeless-looking positions.",
+      "courses": [
+        {
+          "id": "queen-vs-pawn-7th",
+          "title": "Queen vs Pawn on the 7th",
+          "description": "Usually a forced win — except the rook-pawn and bishop-pawn cases that can draw.",
+          "available": true
+        },
+        {
+          "id": "queen-vs-rook",
+          "title": "Queen vs Rook",
+          "description": "Winning the rook against a lone king and rook — one of the longest basic techniques in chess.",
+          "available": true
+        },
+        {
+          "id": "queen-pawn-vs-queen",
+          "title": "Queen and Pawn vs Queen",
+          "description": "Why an extra pawn with queens still on often isn't enough to win.",
+          "available": true
+        },
+        {
+          "id": "rook-vs-bishop",
+          "title": "Rook vs Bishop",
+          "description": "The defensive draw the bishop usually holds — and the wrong-corner trap that loses it.",
+          "available": true
+        },
+        {
+          "id": "rook-vs-knight",
+          "title": "Rook vs Knight",
+          "description": "A draw when the knight stays close to its king — a loss the moment it gets cut off.",
+          "available": true
+        },
+        {
+          "id": "stalemate-perpetual",
+          "title": "Stalemate and Perpetual Resources",
+          "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
+          "available": true
+        }
+      ]
     }
   ]
 }
