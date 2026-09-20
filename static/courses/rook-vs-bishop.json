@@ -1,0 +1,2270 @@
+{
+  "id": "rook-vs-bishop",
+  "trackId": "queen-and-fortress-endgames",
+  "title": "Rook vs Bishop",
+  "description": "The defensive draw the bishop usually holds — and the wrong-corner trap that loses it.",
+  "lines": [
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-a-1",
+      "name": "defending king in the a8 corner, bishop a7, rook a1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a7, rook a1 (draw for White)",
+      "startFen": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra6",
+          "moveUci": "a1a6",
+          "fenBefore": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
+          "fenAfter": "k7/b7/R1K5/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/b7/R1K5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "1k6/b7/R1K5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "a6a2",
+          "fenBefore": "1k6/b7/R1K5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "1k6/b7/2K5/8/8/8/R7/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "a7e3",
+          "fenBefore": "1k6/b7/2K5/8/8/8/R7/8 b - - 3 2",
+          "fenAfter": "1k6/8/2K5/8/8/4b3/R7/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a2a3",
+          "fenBefore": "1k6/8/2K5/8/8/4b3/R7/8 w - - 4 3",
+          "fenAfter": "1k6/8/2K5/8/8/R3b3/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bd4",
+          "moveUci": "e3d4",
+          "fenBefore": "1k6/8/2K5/8/8/R3b3/8/8 b - - 5 3",
+          "fenAfter": "1k6/8/2K5/8/3b4/R7/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "a3b3",
+          "fenBefore": "1k6/8/2K5/8/3b4/R7/8/8 w - - 6 4",
+          "fenAfter": "1k6/8/2K5/8/3b4/1R6/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/2K5/8/3b4/1R6/8/8 b - - 7 4",
+          "fenAfter": "k7/8/2K5/8/3b4/1R6/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "b3a3",
+          "fenBefore": "k7/8/2K5/8/3b4/1R6/8/8 w - - 8 5",
+          "fenAfter": "k7/8/2K5/8/3b4/R7/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ba7",
+          "moveUci": "d4a7",
+          "fenBefore": "k7/8/2K5/8/3b4/R7/8/8 b - - 9 5",
+          "fenAfter": "k7/b7/2K5/8/8/R7/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "a3a1",
+          "fenBefore": "k7/b7/2K5/8/8/R7/8/8 w - - 10 6",
+          "fenAfter": "k7/b7/2K5/8/8/8/8/R7 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/b7/2K5/8/8/8/8/R7 b - - 11 6",
+          "fenAfter": "1k6/b7/2K5/8/8/8/8/R7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "1k6/b7/2K5/8/8/8/8/R7 w - - 12 7",
+          "fenAfter": "1k6/b2K4/8/8/8/8/8/R7 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/b2K4/8/8/8/8/8/R7 b - - 13 7",
+          "fenAfter": "k7/b2K4/8/8/8/8/8/R7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "k7/b2K4/8/8/8/8/8/R7 w - - 14 8",
+          "fenAfter": "k7/b2K4/8/8/8/8/8/4R3 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "a7f2",
+          "fenBefore": "k7/b2K4/8/8/8/8/8/4R3 b - - 15 8",
+          "fenAfter": "k7/3K4/8/8/8/8/5b2/4R3 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "e1e2",
+          "fenBefore": "k7/3K4/8/8/8/8/5b2/4R3 w - - 16 9",
+          "fenAfter": "k7/3K4/8/8/8/8/4Rb2/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Bg1",
+          "moveUci": "f2g1",
+          "fenBefore": "k7/3K4/8/8/8/8/4Rb2/8 b - - 17 9",
+          "fenAfter": "k7/3K4/8/8/8/8/4R3/6b1 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg2",
+          "moveUci": "e2g2",
+          "fenBefore": "k7/3K4/8/8/8/8/4R3/6b1 w - - 18 10",
+          "fenAfter": "k7/3K4/8/8/8/8/6R1/6b1 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Bb6",
+          "moveUci": "g1b6",
+          "fenBefore": "k7/3K4/8/8/8/8/6R1/6b1 b - - 19 10",
+          "fenAfter": "k7/3K4/1b6/8/8/8/6R1/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rg3",
+          "moveUci": "g2g3",
+          "fenBefore": "k7/3K4/1b6/8/8/8/6R1/8 w - - 20 11",
+          "fenAfter": "k7/3K4/1b6/8/8/6R1/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Bd4",
+          "moveUci": "b6d4",
+          "fenBefore": "k7/3K4/1b6/8/8/6R1/8/8 b - - 21 11",
+          "fenAfter": "k7/3K4/8/8/3b4/6R1/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "k7/3K4/8/8/3b4/6R1/8/8 w - - 22 12",
+          "fenAfter": "k7/8/2K5/8/3b4/6R1/8/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/2K5/8/3b4/6R1/8/8 b - - 23 12",
+          "fenAfter": "1k6/8/2K5/8/3b4/6R1/8/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-a-2",
+      "name": "defending king in the a8 corner, bishop a7, rook h1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a7, rook h1 (draw for White)",
+      "startFen": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh8+",
+          "moveUci": "h1h8",
+          "fenBefore": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "k6R/b7/2K5/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bb8",
+          "moveUci": "a7b8",
+          "fenBefore": "k6R/b7/2K5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "kb5R/8/2K5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd8",
+          "moveUci": "h8d8",
+          "fenBefore": "kb5R/8/2K5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "kb1R4/8/2K5/8/8/8/8/8 b - - 3 2",
+          "fenAfter": "1b1R4/k7/2K5/8/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rd7+",
+          "moveUci": "d8d7",
+          "fenBefore": "1b1R4/k7/2K5/8/8/8/8/8 w - - 4 3",
+          "fenAfter": "1b6/k2R4/2K5/8/8/8/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "1b6/k2R4/2K5/8/8/8/8/8 b - - 5 3",
+          "fenAfter": "kb6/3R4/2K5/8/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "kb6/3R4/2K5/8/8/8/8/8 w - - 6 4",
+          "fenAfter": "kb6/3R4/1K6/8/8/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Be5",
+          "moveUci": "b8e5",
+          "fenBefore": "kb6/3R4/1K6/8/8/8/8/8 b - - 7 4",
+          "fenAfter": "k7/3R4/1K6/4b3/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd2",
+          "moveUci": "d7d2",
+          "fenBefore": "k7/3R4/1K6/4b3/8/8/8/8 w - - 8 5",
+          "fenAfter": "k7/8/1K6/4b3/8/8/3R4/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bf4",
+          "moveUci": "e5f4",
+          "fenBefore": "k7/8/1K6/4b3/8/8/3R4/8 b - - 9 5",
+          "fenAfter": "k7/8/1K6/8/5b2/8/3R4/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "d2e2",
+          "fenBefore": "k7/8/1K6/8/5b2/8/3R4/8 w - - 10 6",
+          "fenAfter": "k7/8/1K6/8/5b2/8/4R3/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "f4g3",
+          "fenBefore": "k7/8/1K6/8/5b2/8/4R3/8 b - - 11 6",
+          "fenAfter": "k7/8/1K6/8/8/6b1/4R3/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "k7/8/1K6/8/8/6b1/4R3/8 w - - 12 7",
+          "fenAfter": "k7/8/2K5/8/8/6b1/4R3/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/8/2K5/8/8/6b1/4R3/8 b - - 13 7",
+          "fenAfter": "8/k7/2K5/8/8/6b1/4R3/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "e2a2",
+          "fenBefore": "8/k7/2K5/8/8/6b1/4R3/8 w - - 14 8",
+          "fenAfter": "8/k7/2K5/8/8/6b1/R7/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/k7/2K5/8/8/6b1/R7/8 b - - 15 8",
+          "fenAfter": "1k6/8/2K5/8/8/6b1/R7/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a2a3",
+          "fenBefore": "1k6/8/2K5/8/8/6b1/R7/8 w - - 16 9",
+          "fenAfter": "1k6/8/2K5/8/8/R5b1/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Be5",
+          "moveUci": "g3e5",
+          "fenBefore": "1k6/8/2K5/8/8/R5b1/8/8 b - - 17 9",
+          "fenAfter": "1k6/8/2K5/4b3/8/R7/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "1k6/8/2K5/4b3/8/R7/8/8 w - - 18 10",
+          "fenAfter": "1k6/8/1K6/4b3/8/R7/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/1K6/4b3/8/R7/8/8 b - - 19 10",
+          "fenAfter": "2k5/8/1K6/4b3/8/R7/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rb3",
+          "moveUci": "a3b3",
+          "fenBefore": "2k5/8/1K6/4b3/8/R7/8/8 w - - 20 11",
+          "fenAfter": "2k5/8/1K6/4b3/8/1R6/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Bh2",
+          "moveUci": "e5h2",
+          "fenBefore": "2k5/8/1K6/4b3/8/1R6/8/8 b - - 21 11",
+          "fenAfter": "2k5/8/1K6/8/8/1R6/7b/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "b3h3",
+          "fenBefore": "2k5/8/1K6/8/8/1R6/7b/8 w - - 22 12",
+          "fenAfter": "2k5/8/1K6/8/8/7R/7b/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Be5",
+          "moveUci": "h2e5",
+          "fenBefore": "2k5/8/1K6/8/8/7R/7b/8 b - - 23 12",
+          "fenAfter": "2k5/8/1K6/4b3/8/7R/8/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-a-3",
+      "name": "defending king in the a8 corner, bishop a7, rook d4 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a7, rook d4 (draw for White)",
+      "startFen": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd8+",
+          "moveUci": "d4d8",
+          "fenBefore": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
+          "fenAfter": "k2R4/b7/2K5/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bb8",
+          "moveUci": "a7b8",
+          "fenBefore": "k2R4/b7/2K5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "d8c8",
+          "fenBefore": "kb1R4/8/2K5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "kbR5/8/2K5/8/8/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "kbR5/8/2K5/8/8/8/8/8 b - - 3 2",
+          "fenAfter": "1bR5/k7/2K5/8/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rg8",
+          "moveUci": "c8g8",
+          "fenBefore": "1bR5/k7/2K5/8/8/8/8/8 w - - 4 3",
+          "fenAfter": "1b4R1/k7/2K5/8/8/8/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bf4",
+          "moveUci": "b8f4",
+          "fenBefore": "1b4R1/k7/2K5/8/8/8/8/8 b - - 5 3",
+          "fenAfter": "6R1/k7/2K5/8/5b2/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rg4",
+          "moveUci": "g8g4",
+          "fenBefore": "6R1/k7/2K5/8/5b2/8/8/8 w - - 6 4",
+          "fenAfter": "8/k7/2K5/8/5bR1/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "f4e3",
+          "fenBefore": "8/k7/2K5/8/5bR1/8/8/8 b - - 7 4",
+          "fenAfter": "8/k7/2K5/8/6R1/4b3/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rg3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/k7/2K5/8/6R1/4b3/8/8 w - - 8 5",
+          "fenAfter": "8/k7/2K5/8/8/4b1R1/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bd4",
+          "moveUci": "e3d4",
+          "fenBefore": "8/k7/2K5/8/8/4b1R1/8/8 b - - 9 5",
+          "fenAfter": "8/k7/2K5/8/3b4/6R1/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/k7/2K5/8/3b4/6R1/8/8 w - - 10 6",
+          "fenAfter": "8/k1K5/8/8/3b4/6R1/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Be5+",
+          "moveUci": "d4e5",
+          "fenBefore": "8/k1K5/8/8/3b4/6R1/8/8 b - - 11 6",
+          "fenAfter": "8/k1K5/8/4b3/8/6R1/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/k1K5/8/4b3/8/6R1/8/8 w - - 12 7",
+          "fenAfter": "8/k7/2K5/4b3/8/6R1/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bxg3",
+          "moveUci": "e5g3",
+          "fenBefore": "8/k7/2K5/4b3/8/6R1/8/8 b - - 13 7",
+          "fenAfter": "8/k7/2K5/8/8/6b1/8/8 w - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/k7/2K5/8/8/6b1/8/8 w - - 0 8",
+          "fenAfter": "8/k7/8/3K4/8/6b1/8/8 b - - 1 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Be5",
+          "moveUci": "g3e5",
+          "fenBefore": "8/k7/8/3K4/8/6b1/8/8 b - - 1 8",
+          "fenAfter": "8/k7/8/3Kb3/8/8/8/8 w - - 2 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/k7/8/3Kb3/8/8/8/8 w - - 2 9",
+          "fenAfter": "8/k7/8/2K1b3/8/8/8/8 b - - 3 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "e5g3",
+          "fenBefore": "8/k7/8/2K1b3/8/8/8/8 b - - 3 9",
+          "fenAfter": "8/k7/8/2K5/8/6b1/8/8 w - - 4 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/k7/8/2K5/8/6b1/8/8 w - - 4 10",
+          "fenAfter": "8/k7/8/8/3K4/6b1/8/8 b - - 5 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Bf2+",
+          "moveUci": "g3f2",
+          "fenBefore": "8/k7/8/8/3K4/6b1/8/8 b - - 5 10",
+          "fenAfter": "8/k7/8/8/3K4/8/5b2/8 w - - 6 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/k7/8/8/3K4/8/5b2/8 w - - 6 11",
+          "fenAfter": "8/k7/8/3K4/8/8/5b2/8 b - - 7 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/8/3K4/8/8/5b2/8 b - - 7 11",
+          "fenAfter": "k7/8/8/3K4/8/8/5b2/8 w - - 8 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "k7/8/8/3K4/8/8/5b2/8 w - - 8 12",
+          "fenAfter": "k7/8/4K3/8/8/8/5b2/8 b - - 9 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bb6",
+          "moveUci": "f2b6",
+          "fenBefore": "k7/8/4K3/8/8/8/5b2/8 b - - 9 12",
+          "fenAfter": "k7/8/1b2K3/8/8/8/8/8 w - - 10 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-a-4",
+      "name": "defending king in the a8 corner, bishop a7, rook e4 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a7, rook e4 (draw for White)",
+      "startFen": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
+          "fenAfter": "k7/b7/8/3K4/4R3/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bb6",
+          "moveUci": "a7b6",
+          "fenBefore": "k7/b7/8/3K4/4R3/8/8/8 b - - 1 1",
+          "fenAfter": "k7/8/1b6/3K4/4R3/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "e4a4",
+          "fenBefore": "k7/8/1b6/3K4/4R3/8/8/8 w - - 2 2",
+          "fenAfter": "k7/8/1b6/3K4/R7/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ba7",
+          "moveUci": "b6a7",
+          "fenBefore": "k7/8/1b6/3K4/R7/8/8/8 b - - 3 2",
+          "fenAfter": "k7/b7/8/3K4/R7/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a4a3",
+          "fenBefore": "k7/b7/8/3K4/R7/8/8/8 w - - 4 3",
+          "fenAfter": "k7/b7/8/3K4/8/R7/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/b7/8/3K4/8/R7/8/8 b - - 5 3",
+          "fenAfter": "1k6/b7/8/3K4/8/R7/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd3",
+          "moveUci": "a3d3",
+          "fenBefore": "1k6/b7/8/3K4/8/R7/8/8 w - - 6 4",
+          "fenAfter": "1k6/b7/8/3K4/8/3R4/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b8b7",
+          "fenBefore": "1k6/b7/8/3K4/8/3R4/8/8 b - - 7 4",
+          "fenAfter": "8/bk6/8/3K4/8/3R4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/bk6/8/3K4/8/3R4/8/8 w - - 8 5",
+          "fenAfter": "8/bk6/4K3/8/8/3R4/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bc5",
+          "moveUci": "a7c5",
+          "fenBefore": "8/bk6/4K3/8/8/3R4/8/8 b - - 9 5",
+          "fenAfter": "8/1k6/4K3/2b5/8/3R4/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "8/1k6/4K3/2b5/8/3R4/8/8 w - - 10 6",
+          "fenAfter": "8/1k6/8/2b1K3/8/3R4/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ba7",
+          "moveUci": "c5a7",
+          "fenBefore": "8/1k6/8/2b1K3/8/3R4/8/8 b - - 11 6",
+          "fenAfter": "8/bk6/8/4K3/8/3R4/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/bk6/8/4K3/8/3R4/8/8 w - - 12 7",
+          "fenAfter": "8/bk6/3K4/8/8/3R4/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "a7f2",
+          "fenBefore": "8/bk6/3K4/8/8/3R4/8/8 b - - 13 7",
+          "fenAfter": "8/1k6/3K4/8/8/3R4/5b2/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/1k6/3K4/8/8/3R4/5b2/8 w - - 14 8",
+          "fenAfter": "8/1k6/8/4K3/8/3R4/5b2/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "8/1k6/8/4K3/8/3R4/5b2/8 b - - 15 8",
+          "fenAfter": "8/8/2k5/4K3/8/3R4/5b2/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/8/2k5/4K3/8/3R4/5b2/8 w - - 16 9",
+          "fenAfter": "8/8/2k5/4K3/8/8/3R1b2/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Bg3+",
+          "moveUci": "f2g3",
+          "fenBefore": "8/8/2k5/4K3/8/8/3R1b2/8 b - - 17 9",
+          "fenAfter": "8/8/2k5/4K3/8/6b1/3R4/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/2k5/4K3/8/6b1/3R4/8 w - - 18 10",
+          "fenAfter": "8/8/2k5/8/4K3/6b1/3R4/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Be1",
+          "moveUci": "g3e1",
+          "fenBefore": "8/8/2k5/8/4K3/6b1/3R4/8 b - - 19 10",
+          "fenAfter": "8/8/2k5/8/4K3/8/3R4/4b3 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rh2",
+          "moveUci": "d2h2",
+          "fenBefore": "8/8/2k5/8/4K3/8/3R4/4b3 w - - 20 11",
+          "fenAfter": "8/8/2k5/8/4K3/8/7R/4b3 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ba5",
+          "moveUci": "e1a5",
+          "fenBefore": "8/8/2k5/8/4K3/8/7R/4b3 b - - 21 11",
+          "fenAfter": "8/8/2k5/b7/4K3/8/7R/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "8/8/2k5/b7/4K3/8/7R/8 w - - 22 12",
+          "fenAfter": "8/8/2k5/b7/8/3K4/7R/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bc7",
+          "moveUci": "a5c7",
+          "fenBefore": "8/8/2k5/b7/8/3K4/7R/8 b - - 23 12",
+          "fenAfter": "8/2b5/2k5/8/8/3K4/7R/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-b-5",
+      "name": "defending king in the a8 corner, bishop b8, rook a1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
+      "startFen": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd7+",
+          "moveUci": "c6d7",
+          "fenBefore": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
+          "fenAfter": "kb6/3K4/8/8/8/8/8/R7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ba7",
+          "moveUci": "b8a7",
+          "fenBefore": "kb6/3K4/8/8/8/8/8/R7 b - - 1 1",
+          "fenAfter": "k7/b2K4/8/8/8/8/8/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d7e8",
+          "fenBefore": "k7/b2K4/8/8/8/8/8/R7 w - - 2 2",
+          "fenAfter": "k3K3/b7/8/8/8/8/8/R7 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "k3K3/b7/8/8/8/8/8/R7 b - - 3 2",
+          "fenAfter": "4K3/bk6/8/8/8/8/8/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "a1d1",
+          "fenBefore": "4K3/bk6/8/8/8/8/8/R7 w - - 4 3",
+          "fenAfter": "4K3/bk6/8/8/8/8/8/3R4 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "4K3/bk6/8/8/8/8/8/3R4 b - - 5 3",
+          "fenAfter": "4K3/b7/2k5/8/8/8/8/3R4 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "d1h1",
+          "fenBefore": "4K3/b7/2k5/8/8/8/8/3R4 w - - 6 4",
+          "fenAfter": "4K3/b7/2k5/8/8/8/8/7R b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "4K3/b7/2k5/8/8/8/8/7R b - - 7 4",
+          "fenAfter": "4K3/b7/8/3k4/8/8/8/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "h1e1",
+          "fenBefore": "4K3/b7/8/3k4/8/8/8/7R w - - 8 5",
+          "fenAfter": "4K3/b7/8/3k4/8/8/8/4R3 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "a7f2",
+          "fenBefore": "4K3/b7/8/3k4/8/8/8/4R3 b - - 9 5",
+          "fenAfter": "4K3/8/8/3k4/8/8/5b2/4R3 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "e1f1",
+          "fenBefore": "4K3/8/8/3k4/8/8/5b2/4R3 w - - 10 6",
+          "fenAfter": "4K3/8/8/3k4/8/8/5b2/5R2 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "f2e3",
+          "fenBefore": "4K3/8/8/3k4/8/8/5b2/5R2 b - - 11 6",
+          "fenAfter": "4K3/8/8/3k4/8/4b3/8/5R2 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf8",
+          "moveUci": "f1f8",
+          "fenBefore": "4K3/8/8/3k4/8/4b3/8/5R2 w - - 12 7",
+          "fenAfter": "4KR2/8/8/3k4/8/4b3/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bd2",
+          "moveUci": "e3d2",
+          "fenBefore": "4KR2/8/8/3k4/8/4b3/8/8 b - - 13 7",
+          "fenAfter": "4KR2/8/8/3k4/8/8/3b4/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4KR2/8/8/3k4/8/8/3b4/8 w - - 14 8",
+          "fenAfter": "3K1R2/8/8/3k4/8/8/3b4/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "3K1R2/8/8/3k4/8/8/3b4/8 b - - 15 8",
+          "fenAfter": "3K1R2/8/8/8/2k5/8/3b4/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3K1R2/8/8/8/2k5/8/3b4/8 w - - 16 9",
+          "fenAfter": "5R2/2K5/8/8/2k5/8/3b4/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "c4d3",
+          "fenBefore": "5R2/2K5/8/8/2k5/8/3b4/8 b - - 17 9",
+          "fenAfter": "5R2/2K5/8/8/8/3k4/3b4/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5R2/2K5/8/8/8/3k4/3b4/8 w - - 18 10",
+          "fenAfter": "6R1/2K5/8/8/8/3k4/3b4/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "d2e3",
+          "fenBefore": "6R1/2K5/8/8/8/3k4/3b4/8 b - - 19 10",
+          "fenAfter": "6R1/2K5/8/8/8/3kb3/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6R1/2K5/8/8/8/3kb3/8/8 w - - 20 11",
+          "fenAfter": "7R/2K5/8/8/8/3kb3/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "e3f2",
+          "fenBefore": "7R/2K5/8/8/8/3kb3/8/8 b - - 21 11",
+          "fenAfter": "7R/2K5/8/8/8/3k4/5b2/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "7R/2K5/8/8/8/3k4/5b2/8 w - - 22 12",
+          "fenAfter": "7R/3K4/8/8/8/3k4/5b2/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "d3e2",
+          "fenBefore": "7R/3K4/8/8/8/3k4/5b2/8 b - - 23 12",
+          "fenAfter": "7R/3K4/8/8/8/8/4kb2/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-b-6",
+      "name": "defending king in the a8 corner, bishop b8, rook a1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
+      "startFen": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6+",
+          "moveUci": "b6c6",
+          "fenBefore": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
+          "fenAfter": "kb6/8/2K5/8/8/8/8/R7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ba7",
+          "moveUci": "b8a7",
+          "fenBefore": "kb6/8/2K5/8/8/8/8/R7 b - - 1 1",
+          "fenAfter": "k7/b7/2K5/8/8/8/8/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "k7/b7/2K5/8/8/8/8/R7 w - - 2 2",
+          "fenAfter": "k7/b7/3K4/8/8/8/8/R7 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "k7/b7/3K4/8/8/8/8/R7 b - - 3 2",
+          "fenAfter": "8/bk6/3K4/8/8/8/8/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb1+",
+          "moveUci": "a1b1",
+          "fenBefore": "8/bk6/3K4/8/8/8/8/R7 w - - 4 3",
+          "fenAfter": "8/bk6/3K4/8/8/8/8/1R6 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b7c8",
+          "fenBefore": "8/bk6/3K4/8/8/8/8/1R6 b - - 5 3",
+          "fenAfter": "2k5/b7/3K4/8/8/8/8/1R6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "b1f1",
+          "fenBefore": "2k5/b7/3K4/8/8/8/8/1R6 w - - 6 4",
+          "fenAfter": "2k5/b7/3K4/8/8/8/8/5R2 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c8b7",
+          "fenBefore": "2k5/b7/3K4/8/8/8/8/5R2 b - - 7 4",
+          "fenAfter": "8/bk6/3K4/8/8/8/8/5R2 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "f1c1",
+          "fenBefore": "8/bk6/3K4/8/8/8/8/5R2 w - - 8 5",
+          "fenAfter": "8/bk6/3K4/8/8/8/8/2R5 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "a7e3",
+          "fenBefore": "8/bk6/3K4/8/8/8/8/2R5 b - - 9 5",
+          "fenAfter": "8/1k6/3K4/8/8/4b3/8/2R5 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "c1h1",
+          "fenBefore": "8/1k6/3K4/8/8/4b3/8/2R5 w - - 10 6",
+          "fenAfter": "8/1k6/3K4/8/8/4b3/8/7R b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "b7b6",
+          "fenBefore": "8/1k6/3K4/8/8/4b3/8/7R b - - 11 6",
+          "fenAfter": "8/8/1k1K4/8/8/4b3/8/7R w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "h1a1",
+          "fenBefore": "8/8/1k1K4/8/8/4b3/8/7R w - - 12 7",
+          "fenAfter": "8/8/1k1K4/8/8/4b3/8/R7 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bf4+",
+          "moveUci": "e3f4",
+          "fenBefore": "8/8/1k1K4/8/8/4b3/8/R7 b - - 13 7",
+          "fenAfter": "8/8/1k1K4/8/5b2/8/8/R7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d6d5",
+          "fenBefore": "8/8/1k1K4/8/5b2/8/8/R7 w - - 14 8",
+          "fenAfter": "8/8/1k6/3K4/5b2/8/8/R7 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Bd2",
+          "moveUci": "f4d2",
+          "fenBefore": "8/8/1k6/3K4/5b2/8/8/R7 b - - 15 8",
+          "fenAfter": "8/8/1k6/3K4/8/8/3b4/R7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/1k6/3K4/8/8/3b4/R7 w - - 16 9",
+          "fenAfter": "8/8/1k6/8/4K3/8/3b4/R7 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1k6/8/4K3/8/3b4/R7 b - - 17 9",
+          "fenAfter": "8/8/2k5/8/4K3/8/3b4/R7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/2k5/8/4K3/8/3b4/R7 w - - 18 10",
+          "fenAfter": "8/8/2k5/8/3K4/8/3b4/R7 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "8/8/2k5/8/3K4/8/3b4/R7 b - - 19 10",
+          "fenAfter": "8/3k4/8/8/3K4/8/3b4/R7 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ra7+",
+          "moveUci": "a1a7",
+          "fenBefore": "8/3k4/8/8/3K4/8/3b4/R7 w - - 20 11",
+          "fenAfter": "8/R2k4/8/8/3K4/8/3b4/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "8/R2k4/8/8/3K4/8/3b4/8 b - - 21 11",
+          "fenAfter": "8/R7/4k3/8/3K4/8/3b4/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/R7/4k3/8/3K4/8/3b4/8 w - - 22 12",
+          "fenAfter": "R7/8/4k3/8/3K4/8/3b4/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bb4",
+          "moveUci": "d2b4",
+          "fenBefore": "R7/8/4k3/8/3K4/8/3b4/8 b - - 23 12",
+          "fenAfter": "R7/8/4k3/8/1b1K4/8/8/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-b-7",
+      "name": "defending king in the a8 corner, bishop b8, rook h1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (draw for White)",
+      "startFen": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "h1h4",
+          "fenBefore": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "kb6/8/2K5/8/7R/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "b8g3",
+          "fenBefore": "kb6/8/2K5/8/7R/8/8/8 b - - 1 1",
+          "fenAfter": "k7/8/2K5/8/7R/6b1/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "h4a4",
+          "fenBefore": "k7/8/2K5/8/7R/6b1/8/8 w - - 2 2",
+          "fenAfter": "k7/8/2K5/8/R7/6b1/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/2K5/8/R7/6b1/8/8 b - - 3 2",
+          "fenAfter": "1k6/8/2K5/8/R7/6b1/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a4a3",
+          "fenBefore": "1k6/8/2K5/8/R7/6b1/8/8 w - - 4 3",
+          "fenAfter": "1k6/8/2K5/8/8/R5b1/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "g3f2",
+          "fenBefore": "1k6/8/2K5/8/8/R5b1/8/8 b - - 5 3",
+          "fenAfter": "1k6/8/2K5/8/8/R7/5b2/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "a3h3",
+          "fenBefore": "1k6/8/2K5/8/8/R7/5b2/8 w - - 6 4",
+          "fenAfter": "1k6/8/2K5/8/8/7R/5b2/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Bg1",
+          "moveUci": "f2g1",
+          "fenBefore": "1k6/8/2K5/8/8/7R/5b2/8 b - - 7 4",
+          "fenAfter": "1k6/8/2K5/8/8/7R/8/6b1 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf3",
+          "moveUci": "h3f3",
+          "fenBefore": "1k6/8/2K5/8/8/7R/8/6b1 w - - 8 5",
+          "fenAfter": "1k6/8/2K5/8/8/5R2/8/6b1 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bh2",
+          "moveUci": "g1h2",
+          "fenBefore": "1k6/8/2K5/8/8/5R2/8/6b1 b - - 9 5",
+          "fenAfter": "1k6/8/2K5/8/8/5R2/7b/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "f3a3",
+          "fenBefore": "1k6/8/2K5/8/8/5R2/7b/8 w - - 10 6",
+          "fenAfter": "1k6/8/2K5/8/8/R7/7b/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Bg1",
+          "moveUci": "h2g1",
+          "fenBefore": "1k6/8/2K5/8/8/R7/7b/8 b - - 11 6",
+          "fenAfter": "1k6/8/2K5/8/8/R7/8/6b1 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "a3h3",
+          "fenBefore": "1k6/8/2K5/8/8/R7/8/6b1 w - - 12 7",
+          "fenAfter": "1k6/8/2K5/8/8/7R/8/6b1 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bf2",
+          "moveUci": "g1f2",
+          "fenBefore": "1k6/8/2K5/8/8/7R/8/6b1 b - - 13 7",
+          "fenAfter": "1k6/8/2K5/8/8/7R/5b2/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rh5",
+          "moveUci": "h3h5",
+          "fenBefore": "1k6/8/2K5/8/8/7R/5b2/8 w - - 14 8",
+          "fenAfter": "1k6/8/2K5/7R/8/8/5b2/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k6/8/2K5/7R/8/8/5b2/8 b - - 15 8",
+          "fenAfter": "8/k7/2K5/7R/8/8/5b2/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "h5d5",
+          "fenBefore": "8/k7/2K5/7R/8/8/5b2/8 w - - 16 9",
+          "fenAfter": "8/k7/2K5/3R4/8/8/5b2/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Bg1",
+          "moveUci": "f2g1",
+          "fenBefore": "8/k7/2K5/3R4/8/8/5b2/8 b - - 17 9",
+          "fenAfter": "8/k7/2K5/3R4/8/8/8/6b1 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rf5",
+          "moveUci": "d5f5",
+          "fenBefore": "8/k7/2K5/3R4/8/8/8/6b1 w - - 18 10",
+          "fenAfter": "8/k7/2K5/5R2/8/8/8/6b1 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/k7/2K5/5R2/8/8/8/6b1 b - - 19 10",
+          "fenAfter": "1k6/8/2K5/5R2/8/8/8/6b1 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rf8+",
+          "moveUci": "f5f8",
+          "fenBefore": "1k6/8/2K5/5R2/8/8/8/6b1 w - - 20 11",
+          "fenAfter": "1k3R2/8/2K5/8/8/8/8/6b1 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k3R2/8/2K5/8/8/8/8/6b1 b - - 21 11",
+          "fenAfter": "5R2/k7/2K5/8/8/8/8/6b1 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f8f4",
+          "fenBefore": "5R2/k7/2K5/8/8/8/8/6b1 w - - 22 12",
+          "fenAfter": "8/k7/2K5/8/5R2/8/8/6b1 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bh2",
+          "moveUci": "g1h2",
+          "fenBefore": "8/k7/2K5/8/5R2/8/8/6b1 b - - 23 12",
+          "fenAfter": "8/k7/2K5/8/5R2/8/7b/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-b-8",
+      "name": "defending king in the a8 corner, bishop b8, rook d4 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook d4 (draw for White)",
+      "startFen": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd8",
+          "moveUci": "d4d8",
+          "fenBefore": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
+          "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "kb1R4/8/2K5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "1b1R4/k7/2K5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd3",
+          "moveUci": "d8d3",
+          "fenBefore": "1b1R4/k7/2K5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "1b6/k7/2K5/8/8/3R4/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Bf4",
+          "moveUci": "b8f4",
+          "fenBefore": "1b6/k7/2K5/8/8/3R4/8/8 b - - 3 2",
+          "fenAfter": "8/k7/2K5/8/5b2/3R4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c6b5",
+          "fenBefore": "8/k7/2K5/8/5b2/3R4/8/8 w - - 4 3",
+          "fenAfter": "8/k7/8/1K6/5b2/3R4/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bg5",
+          "moveUci": "f4g5",
+          "fenBefore": "8/k7/8/1K6/5b2/3R4/8/8 b - - 5 3",
+          "fenAfter": "8/k7/8/1K4b1/8/3R4/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d3d5",
+          "fenBefore": "8/k7/8/1K4b1/8/3R4/8/8 w - - 6 4",
+          "fenAfter": "8/k7/8/1K1R2b1/8/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Bc1",
+          "moveUci": "g5c1",
+          "fenBefore": "8/k7/8/1K1R2b1/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/k7/8/1K1R4/8/8/8/2b5 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/k7/8/1K1R4/8/8/8/2b5 w - - 8 5",
+          "fenAfter": "8/k7/8/1K2R3/8/8/8/2b5 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bf4",
+          "moveUci": "c1f4",
+          "fenBefore": "8/k7/8/1K2R3/8/8/8/2b5 b - - 9 5",
+          "fenAfter": "8/k7/8/1K2R3/5b2/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re7+",
+          "moveUci": "e5e7",
+          "fenBefore": "8/k7/8/1K2R3/5b2/8/8/8 w - - 10 6",
+          "fenAfter": "8/k3R3/8/1K6/5b2/8/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/k3R3/8/1K6/5b2/8/8/8 b - - 11 6",
+          "fenAfter": "1k6/4R3/8/1K6/5b2/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "1k6/4R3/8/1K6/5b2/8/8/8 w - - 12 7",
+          "fenAfter": "1k6/4R3/8/2K5/5b2/8/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/4R3/8/2K5/5b2/8/8/8 b - - 13 7",
+          "fenAfter": "k7/4R3/8/2K5/5b2/8/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "e7e4",
+          "fenBefore": "k7/4R3/8/2K5/5b2/8/8/8 w - - 14 8",
+          "fenAfter": "k7/8/8/2K5/4Rb2/8/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "f4g3",
+          "fenBefore": "k7/8/8/2K5/4Rb2/8/8/8 b - - 15 8",
+          "fenAfter": "k7/8/8/2K5/4R3/6b1/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "k7/8/8/2K5/4R3/6b1/8/8 w - - 16 9",
+          "fenAfter": "k7/8/8/8/3KR3/6b1/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Bc7",
+          "moveUci": "g3c7",
+          "fenBefore": "k7/8/8/8/3KR3/6b1/8/8 b - - 17 9",
+          "fenAfter": "k7/2b5/8/8/3KR3/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "k7/2b5/8/8/3KR3/8/8/8 w - - 18 10",
+          "fenAfter": "k7/2b5/8/3K4/4R3/8/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Bh2",
+          "moveUci": "c7h2",
+          "fenBefore": "k7/2b5/8/3K4/4R3/8/8/8 b - - 19 10",
+          "fenAfter": "k7/8/8/3K4/4R3/8/7b/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "k7/8/8/3K4/4R3/8/7b/8 w - - 20 11",
+          "fenAfter": "k7/8/8/8/3KR3/8/7b/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/8/8/3KR3/8/7b/8 b - - 21 11",
+          "fenAfter": "1k6/8/8/8/3KR3/8/7b/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "e4e2",
+          "fenBefore": "1k6/8/8/8/3KR3/8/7b/8 w - - 22 12",
+          "fenAfter": "1k6/8/8/8/3K4/8/4R2b/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "h2g3",
+          "fenBefore": "1k6/8/8/8/3K4/8/4R2b/8 b - - 23 12",
+          "fenAfter": "1k6/8/8/8/3K4/6b1/4R3/8 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-a8-corner-bishop-b-9",
+      "name": "defending king in the a8 corner, bishop b8, rook e4 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook e4 (draw for White)",
+      "startFen": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re3",
+          "moveUci": "e4e3",
+          "fenBefore": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
+          "fenAfter": "kb6/8/2K5/8/8/4R3/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bf4",
+          "moveUci": "b8f4",
+          "fenBefore": "kb6/8/2K5/8/8/4R3/8/8 b - - 1 1",
+          "fenAfter": "k7/8/2K5/8/5b2/4R3/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re6",
+          "moveUci": "e3e6",
+          "fenBefore": "k7/8/2K5/8/5b2/4R3/8/8 w - - 2 2",
+          "fenAfter": "k7/8/2K1R3/8/5b2/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "f4g3",
+          "fenBefore": "k7/8/2K1R3/8/5b2/8/8/8 b - - 3 2",
+          "fenAfter": "k7/8/2K1R3/8/8/6b1/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c6b5",
+          "fenBefore": "k7/8/2K1R3/8/8/6b1/8/8 w - - 4 3",
+          "fenAfter": "k7/8/4R3/1K6/8/6b1/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bh4",
+          "moveUci": "g3h4",
+          "fenBefore": "k7/8/4R3/1K6/8/6b1/8/8 b - - 5 3",
+          "fenAfter": "k7/8/4R3/1K6/7b/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "e6e4",
+          "fenBefore": "k7/8/4R3/1K6/7b/8/8/8 w - - 6 4",
+          "fenAfter": "k7/8/8/1K6/4R2b/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Bg3",
+          "moveUci": "h4g3",
+          "fenBefore": "k7/8/8/1K6/4R2b/8/8/8 b - - 7 4",
+          "fenAfter": "k7/8/8/1K6/4R3/6b1/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "k7/8/8/1K6/4R3/6b1/8/8 w - - 8 5",
+          "fenAfter": "k7/8/1K6/8/4R3/6b1/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bf2+",
+          "moveUci": "g3f2",
+          "fenBefore": "k7/8/1K6/8/4R3/6b1/8/8 b - - 9 5",
+          "fenAfter": "k7/8/1K6/8/4R3/8/5b2/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b6c7",
+          "fenBefore": "k7/8/1K6/8/4R3/8/5b2/8 w - - 10 6",
+          "fenAfter": "k7/2K5/8/8/4R3/8/5b2/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Bg3+",
+          "moveUci": "f2g3",
+          "fenBefore": "k7/2K5/8/8/4R3/8/5b2/8 b - - 11 6",
+          "fenAfter": "k7/2K5/8/8/4R3/6b1/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc8",
+          "moveUci": "c7c8",
+          "fenBefore": "k7/2K5/8/8/4R3/6b1/8/8 w - - 12 7",
+          "fenAfter": "k1K5/8/8/8/4R3/6b1/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k1K5/8/8/8/4R3/6b1/8/8 b - - 13 7",
+          "fenAfter": "2K5/k7/8/8/4R3/6b1/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2K5/k7/8/8/4R3/6b1/8/8 w - - 14 8",
+          "fenAfter": "3K4/k7/8/8/4R3/6b1/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "a7a6",
+          "fenBefore": "3K4/k7/8/8/4R3/6b1/8/8 b - - 15 8",
+          "fenAfter": "3K4/8/k7/8/4R3/6b1/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "e4c4",
+          "fenBefore": "3K4/8/k7/8/4R3/6b1/8/8 w - - 16 9",
+          "fenAfter": "3K4/8/k7/8/2R5/6b1/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a6b5",
+          "fenBefore": "3K4/8/k7/8/2R5/6b1/8/8 b - - 17 9",
+          "fenAfter": "3K4/8/8/1k6/2R5/6b1/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "c4c1",
+          "fenBefore": "3K4/8/8/1k6/2R5/6b1/8/8 w - - 18 10",
+          "fenAfter": "3K4/8/8/1k6/8/6b1/8/2R5 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Bd6",
+          "moveUci": "g3d6",
+          "fenBefore": "3K4/8/8/1k6/8/6b1/8/2R5 b - - 19 10",
+          "fenAfter": "3K4/8/3b4/1k6/8/8/8/2R5 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "c1a1",
+          "fenBefore": "3K4/8/3b4/1k6/8/8/8/2R5 w - - 20 11",
+          "fenAfter": "3K4/8/3b4/1k6/8/8/8/R7 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Bf8",
+          "moveUci": "d6f8",
+          "fenBefore": "3K4/8/3b4/1k6/8/8/8/R7 b - - 21 11",
+          "fenAfter": "3K1b2/8/8/1k6/8/8/8/R7 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3K1b2/8/8/1k6/8/8/8/R7 w - - 22 12",
+          "fenAfter": "4Kb2/8/8/1k6/8/8/8/R7 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Bg7",
+          "moveUci": "f8g7",
+          "fenBefore": "4Kb2/8/8/1k6/8/8/8/R7 b - - 23 12",
+          "fenAfter": "4K3/6b1/8/1k6/8/8/8/R7 w - - 24 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-defending-king-in-the-h8-corner-bishop-g-10",
+      "name": "defending king in the h8 corner, bishop g7, rook h1 (draw...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the h8 corner, bishop g7, rook h1 (draw for White)",
+      "startFen": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh6+",
+          "moveUci": "h1h6",
+          "fenBefore": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "7k/6b1/6KR/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bxh6",
+          "moveUci": "g7h6",
+          "fenBefore": "7k/6b1/6KR/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "7k/8/6Kb/8/8/8/8/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "7k/8/6Kb/8/8/8/8/8 w - - 0 2",
+          "fenAfter": "7k/8/7b/5K2/8/8/8/8 b - - 1 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Be3",
+          "moveUci": "h6e3",
+          "fenBefore": "7k/8/7b/5K2/8/8/8/8 b - - 1 2",
+          "fenAfter": "7k/8/8/5K2/8/4b3/8/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "7k/8/8/5K2/8/4b3/8/8 w - - 2 3",
+          "fenAfter": "7k/8/8/8/4K3/4b3/8/8 b - - 3 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bd4",
+          "moveUci": "e3d4",
+          "fenBefore": "7k/8/8/8/4K3/4b3/8/8 b - - 3 3",
+          "fenAfter": "7k/8/8/8/3bK3/8/8/8 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "7k/8/8/8/3bK3/8/8/8 w - - 4 4",
+          "fenAfter": "7k/8/8/8/3b4/3K4/8/8 b - - 5 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Be5",
+          "moveUci": "d4e5",
+          "fenBefore": "7k/8/8/8/3b4/3K4/8/8 b - - 5 4",
+          "fenAfter": "7k/8/8/4b3/8/3K4/8/8 w - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d3e3",
+          "fenBefore": "7k/8/8/4b3/8/3K4/8/8 w - - 6 5",
+          "fenAfter": "7k/8/8/4b3/8/4K3/8/8 b - - 7 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Bf4+",
+          "moveUci": "e5f4",
+          "fenBefore": "7k/8/8/4b3/8/4K3/8/8 b - - 7 5",
+          "fenAfter": "7k/8/8/8/5b2/4K3/8/8 w - - 8 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf3",
+          "moveUci": "e3f3",
+          "fenBefore": "7k/8/8/8/5b2/4K3/8/8 w - - 8 6",
+          "fenAfter": "7k/8/8/8/5b2/5K2/8/8 b - - 9 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/8/8/8/5b2/5K2/8/8 b - - 9 6",
+          "fenAfter": "6k1/8/8/8/5b2/5K2/8/8 w - - 10 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "f3f2",
+          "fenBefore": "6k1/8/8/8/5b2/5K2/8/8 w - - 10 7",
+          "fenAfter": "6k1/8/8/8/5b2/8/5K2/8 b - - 11 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Bh2",
+          "moveUci": "f4h2",
+          "fenBefore": "6k1/8/8/8/5b2/8/5K2/8 b - - 11 7",
+          "fenAfter": "6k1/8/8/8/8/8/5K1b/8 w - - 12 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "6k1/8/8/8/8/8/5K1b/8 w - - 12 8",
+          "fenAfter": "6k1/8/8/8/8/8/4K2b/8 b - - 13 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Bg1",
+          "moveUci": "h2g1",
+          "fenBefore": "6k1/8/8/8/8/8/4K2b/8 b - - 13 8",
+          "fenAfter": "6k1/8/8/8/8/8/4K3/6b1 w - - 14 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "6k1/8/8/8/8/8/4K3/6b1 w - - 14 9",
+          "fenAfter": "6k1/8/8/8/8/3K4/8/6b1 b - - 15 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g8f7",
+          "fenBefore": "6k1/8/8/8/8/3K4/8/6b1 b - - 15 9",
+          "fenAfter": "8/5k2/8/8/8/3K4/8/6b1 w - - 16 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/5k2/8/8/8/3K4/8/6b1 w - - 16 10",
+          "fenAfter": "8/5k2/8/8/4K3/8/8/6b1 b - - 17 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Bb6",
+          "moveUci": "g1b6",
+          "fenBefore": "8/5k2/8/8/4K3/8/8/6b1 b - - 17 10",
+          "fenAfter": "8/5k2/1b6/8/4K3/8/8/8 w - - 18 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/5k2/1b6/8/4K3/8/8/8 w - - 18 11",
+          "fenAfter": "8/5k2/1b6/3K4/8/8/8/8 b - - 19 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5k2/1b6/3K4/8/8/8/8 b - - 19 11",
+          "fenAfter": "8/8/1b3k2/3K4/8/8/8/8 w - - 20 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/1b3k2/3K4/8/8/8/8 w - - 20 12",
+          "fenAfter": "8/8/1b3k2/8/2K5/8/8/8 b - - 21 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/1b3k2/8/2K5/8/8/8 b - - 21 12",
+          "fenAfter": "8/8/1b6/4k3/2K5/8/8/8 w - - 22 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-defending-king-in-the-a8-corner-bishop-b-1",
+      "name": "defending king in the a8 corner, bishop b7, rook h1 (win ...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b7, rook h1 (win for White)",
+      "startFen": "k7/1b6/1K6/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh8+",
+          "moveUci": "h1h8",
+          "fenBefore": "k7/1b6/1K6/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "k6R/1b6/1K6/8/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bc8",
+          "moveUci": "b7c8",
+          "fenBefore": "k6R/1b6/1K6/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "k1b4R/8/1K6/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxc8#",
+          "moveUci": "h8c8",
+          "fenBefore": "k1b4R/8/1K6/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "k1R5/8/1K6/8/8/8/8/8 b - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-defending-king-in-the-a8-corner-bishop-a-2",
+      "name": "defending king in the a8 corner, bishop a6, rook a1 (win ...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a6, rook a1 (win for White)",
+      "startFen": "k7/8/b1K5/8/8/8/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "k7/8/b1K5/8/8/8/8/R7 w - - 0 1",
+          "fenAfter": "k7/2K5/b7/8/8/8/8/R7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/2K5/b7/8/8/8/8/R7 b - - 1 1",
+          "fenAfter": "8/k1K5/b7/8/8/8/8/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra5",
+          "moveUci": "a1a5",
+          "fenBefore": "8/k1K5/b7/8/8/8/8/R7 w - - 2 2",
+          "fenAfter": "8/k1K5/b7/R7/8/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k1K5/b7/R7/8/8/8/8 b - - 3 2",
+          "fenAfter": "k7/2K5/b7/R7/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rxa6#",
+          "moveUci": "a5a6",
+          "fenBefore": "k7/2K5/b7/R7/8/8/8/8 w - - 4 3",
+          "fenAfter": "k7/2K5/R7/8/8/8/8/8 b - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-defending-king-in-the-a8-corner-bishop-a-3",
+      "name": "defending king in the a8 corner, bishop a6, rook h1 (win ...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop a6, rook h1 (win for White)",
+      "startFen": "k7/8/b1K5/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "h1a1",
+          "fenBefore": "k7/8/b1K5/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "k7/8/b1K5/8/8/8/8/R7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/b1K5/8/8/8/8/R7 b - - 1 1",
+          "fenAfter": "1k6/8/b1K5/8/8/8/8/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxa6",
+          "moveUci": "a1a6",
+          "fenBefore": "1k6/8/b1K5/8/8/8/8/R7 w - - 2 2",
+          "fenAfter": "1k6/8/R1K5/8/8/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/R1K5/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "2k5/8/R1K5/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra8#",
+          "moveUci": "a6a8",
+          "fenBefore": "2k5/8/R1K5/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "R1k5/8/2K5/8/8/8/8/8 b - - 2 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-defending-king-in-the-a8-corner-bishop-b-4",
+      "name": "defending king in the a8 corner, bishop b8, rook h1 (win ...",
+      "techniqueSummary": "Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.",
+      "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (win for White)",
+      "startFen": "kb6/8/1K6/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra1+",
+          "moveUci": "h1a1",
+          "fenBefore": "kb6/8/1K6/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "kb6/8/1K6/8/8/8/8/R7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ba7+",
+          "moveUci": "b8a7",
+          "fenBefore": "kb6/8/1K6/8/8/8/8/R7 b - - 1 1",
+          "fenAfter": "k7/b7/1K6/8/8/8/8/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxa7+",
+          "moveUci": "a1a7",
+          "fenBefore": "k7/b7/1K6/8/8/8/8/R7 w - - 2 2",
+          "fenAfter": "k7/R7/1K6/8/8/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/R7/1K6/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "1k6/R7/1K6/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc7",
+          "moveUci": "a7c7",
+          "fenBefore": "1k6/R7/1K6/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "1k6/2R5/1K6/8/8/8/8/8 b - - 2 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/2R5/1K6/8/8/8/8/8 b - - 2 3",
+          "fenAfter": "k7/2R5/1K6/8/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rc8#",
+          "moveUci": "c7c8",
+          "fenBefore": "k7/2R5/1K6/8/8/8/8/8 w - - 3 4",
+          "fenAfter": "k1R5/8/1K6/8/8/8/8/8 b - - 4 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    }
+  ]
+}

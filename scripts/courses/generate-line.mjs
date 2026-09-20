@@ -57,9 +57,20 @@ export async function generateLine(spec, ctx) {
   }
   if (!steps.length) return { name, id, droppedReason: 'main line generation produced no moves' };
 
-  log(`  variants...`);
-  const variants = await buildVariants(startFen, tb.dtz, { target: variantTarget, log: () => {}, expectedResult });
-  log(`  ${variants.length} variants`);
+  // variants.mjs is pawn-anchored (every transform shifts/mirrors
+  // around a pawn+king anchor) — courses with no pawn at all (Queen vs
+  // Rook, Rook vs Bishop, Rook vs Knight, Stalemate/Perpetual) simply
+  // don't get Practice variants. Practice mode already falls back
+  // cleanly to the start position alone when a line has none.
+  const hasPawn = startFen.split(' ')[0].toLowerCase().includes('p');
+  let variants = [];
+  if (hasPawn) {
+    log(`  variants...`);
+    variants = await buildVariants(startFen, tb.dtz, { target: variantTarget, log: () => {}, expectedResult });
+    log(`  ${variants.length} variants`);
+  } else {
+    log(`  no pawn in this position — skipping practice variants`);
+  }
 
   const facts = buildFacts(steps, expectedResult);
 
