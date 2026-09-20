@@ -39,7 +39,7 @@
           "id": "cutting-off-the-king",
           "title": "Cutting Off the King",
           "description": "Using the rook to wall the enemy king off a file or rank, away from the action.",
-          "available": false
+          "available": true
         }
       ]
     }
