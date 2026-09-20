@@ -33,10 +33,15 @@ const config = {
 				'img-src': ["'self'", 'data:', 'blob:'],
 				'font-src': ["'self'"],
 				'worker-src': ["'self'"],
-				// Supabase (DB/auth/realtime) is the only fetch/WS target the
-				// client talks to directly; Sentry's ingest endpoint only
-				// activates when PUBLIC_SENTRY_DSN is set.
-				'connect-src': ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co', 'https://*.sentry.io', 'https://*.ingest.sentry.io'],
+				// Supabase (DB/auth/realtime) and the Lichess tablebase API are
+				// the fetch/WS targets the client talks to directly (tablebase:
+				// $lib/engine/tablebase.ts, used client-side by Mate Rush, Hold
+				// the Draw, /train, and course Practice mode for defender/grading
+				// lookups — this was missing here, which silently broke every one
+				// of those lookups without an obvious error, since the client
+				// degrades gracefully on a fetch failure); Sentry's ingest
+				// endpoint only activates when PUBLIC_SENTRY_DSN is set.
+				'connect-src': ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co', 'https://tablebase.lichess.ovh', 'https://*.sentry.io', 'https://*.ingest.sentry.io'],
 				'frame-ancestors': ["'none'"],
 				'base-uri': ["'self'"],
 				'form-action': ["'self'"],

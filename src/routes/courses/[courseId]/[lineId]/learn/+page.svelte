@@ -1,0 +1,294 @@
+<script lang="ts">
+  // Learn mode: walk the verified main line step by step. The defender's
+  // replies (mainLine steps where mover === 'black') play automatically;
+  // the player supplies every White (attacking) move. A wrong move gets a
+  // gentle nudge and a retry; the hint button reveals the target square
+  // first, then the move itself on a second ask. Finishing the line
+  // unlocks Practice for this line.
+  import { onMount, onDestroy, tick } from 'svelte';
+  import { page } from '$app/stores';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
+  import { createTrainerEngine } from '$lib/trainer/engine';
+  import { playSound, unlockAudio } from '$lib/sound';
+  import { pieceSet, boardTheme } from '$lib/stores/progress';
+  import { track } from '$lib/analytics';
+  import { markLearnComplete } from '$lib/courses/progress';
+  import type { Course, Line, MainLineStep } from '$lib/courses/types';
+  import '$lib/chessground.base.css';
+  import '$lib/chessground.cburnett.css';
+  import '$lib/chessground.custom.css';
+  import '$lib/styles/board-theme.css';
+
+  const courseId = $page.params.courseId as string;
+  const lineId = $page.params.lineId as string;
+
+  type Phase = 'loading' | 'not-found' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  let phase: Phase = 'loading';
+
+  let course: Course | null = null;
+  let line: Line | null = null;
+  let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
+  let stepIndex = 0; // index into line.mainLine (both colors)
+  let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
+
+  let boardEl: HTMLDivElement | null = null;
+  const engine = createTrainerEngine();
+  let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
+  let wrongAttempts = 0;
+
+  const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function currentStep(): MainLineStep | null {
+    return line?.mainLine[stepIndex] ?? null;
+  }
+
+  async function playAutoSteps() {
+    // Auto-play every consecutive Black step, landing on the next White
+    // step (or the end of the line).
+    while (true) {
+      const step = currentStep();
+      if (!step || step.mover === 'white') break;
+      phase = 'auto';
+      await delay(500);
+      const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
+      if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
+      playSound('move');
+      await delay(350);
+      stepIndex++;
+    }
+    const next = currentStep();
+    if (!next) {
+      phase = 'complete';
+      if (line) {
+        markLearnComplete(courseId, lineId);
+        track('course_learn_completed', { courseId, lineId });
+      }
+      return;
+    }
+    hintLevel = 0;
+    wrongAttempts = 0;
+    engine.setAutoArrowsAndSquares([], []);
+    engine.enableUserMoves();
+    phase = 'prompt';
+  }
+
+  async function onUserMove(orig: string, dest: string) {
+    if (phase !== 'prompt') return;
+    unlockAudio();
+    const step = currentStep();
+    if (!step || step.mover !== 'white') return;
+    const want = step.moveUci.slice(0, 4);
+    if (orig + dest !== want) {
+      engine.revertToCurrent();
+      engine.disableUserMoves();
+      wrongAttempts++;
+      phase = 'wrong';
+      playSound('fail');
+      await delay(700);
+      if (currentStep() === step) {
+        phase = 'prompt';
+        engine.enableUserMoves();
+      }
+      return;
+    }
+    engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
+    engine.syncBoard([orig as any, dest as any]);
+    playSound('move');
+    engine.setAutoArrowsAndSquares([], []);
+    userStepNumber++;
+    stepIndex++;
+    engine.disableUserMoves();
+    await tick();
+    await playAutoSteps();
+  }
+
+  function showHint() {
+    const step = currentStep();
+    if (!step || step.mover !== 'white') return;
+    hintLevel = Math.min(2, hintLevel + 1);
+    const from = step.moveUci.slice(0, 2);
+    const to = step.moveUci.slice(2, 4);
+    engine.setAutoArrowsAndSquares([{ orig: from, dest: to, brush: 'g' }], []);
+    engine.syncBoard();
+  }
+
+  onMount(async () => {
+    track('course_learn_opened', { courseId, lineId });
+    try {
+      const res = await fetch(`/courses/${courseId}.json`);
+      if (!res.ok) { phase = 'not-found'; return; }
+      course = await res.json();
+      line = course?.lines.find((l) => l.id === lineId) ?? null;
+      if (!line) { phase = 'not-found'; return; }
+      userSteps = line.mainLine.filter((s) => s.mover === 'white');
+
+      // Board only exists in the DOM once phase leaves 'loading' — flip
+      // first, then tick, so boardEl is actually bound before we mount.
+      phase = 'auto';
+      await tick();
+      if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
+      engine.loadFen(line.startFen);
+      engine.setOrientation('white');
+      engine.syncBoard();
+      await playAutoSteps();
+    } catch {
+      phase = 'not-found';
+    }
+  });
+
+  onDestroy(() => engine.destroy());
+
+  // Deliberately NOT `$: step = currentStep()` — currentStep() reads
+  // `line`/`stepIndex` through closure, which Svelte's compiler can't see
+  // as reactive dependencies (only identifiers passed directly in the
+  // reactive statement's own expression are tracked), so that form only
+  // ever evaluates once and then goes stale forever. Passing them as
+  // visible arguments restores proper reactivity.
+  $: step = line?.mainLine[stepIndex] ?? null;
+  $: coachText = step?.coachText ?? (step && step.mover === 'white'
+    ? `Play ${step.moveSan}.`
+    : null);
+  $: checkpointLabel = step?.checkpointId
+    ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
+    : null;
+</script>
+
+<svelte:head>
+  <title>{line ? `Learn: ${line.name}` : 'Learn'} — ConvertChess</title>
+</svelte:head>
+
+<div class="page">
+  <Navbar showStreakAndProfile={true} />
+
+  {#if phase === 'loading'}
+    <div class="wrap"><p class="loading-text">Loading the lesson…</p></div>
+  {:else if phase === 'not-found'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>Couldn't load this lesson</h1>
+        <p>It may not be published yet.</p>
+        <a class="empty-cta" href="/">Back to home →</a>
+      </div>
+    </div>
+  {:else}
+    <div class="arena-grid">
+      <div class="arena-board-container">
+        <div
+          class="board-square"
+          class:pieces-custom={$pieceSet === 'custom'}
+          class:board-brown={$boardTheme === 'brown'}
+          class:board-blue={$boardTheme === 'blue'}
+          class:board-pink={$boardTheme === 'pink'}
+        >
+          <Board bind:el={boardEl} failed={phase === 'wrong'} />
+        </div>
+      </div>
+
+      <div class="arena-panel">
+        <div class="lesson-head">
+          <span class="lesson-name">{line?.name}</span>
+          <span class="lesson-progress">{userStepNumber} / {userSteps.length}</span>
+        </div>
+        <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
+
+        {#if phase === 'complete'}
+          <div class="bubble bubble-complete">
+            <img class="bubble-avatar" src="/logo1.png" alt="" />
+            <div class="bubble-text">
+              <strong>Lesson complete.</strong>
+              <p>You've played through the whole Lucena technique. Practice mode is unlocked — no hints there, and the defender plays its best.</p>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="/courses/{courseId}/{lineId}/practice">Start Practice →</a>
+          <a class="btn btn-ghost" href="/">Back to home</a>
+        {:else}
+          <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
+            <img class="bubble-avatar" src="/logo1.png" alt="" />
+            <div class="bubble-text">
+              {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
+              {#if phase === 'wrong'}
+                <p>Not quite — try again.</p>
+              {:else if phase === 'auto'}
+                <p>Watching the defense…</p>
+              {:else if coachText}
+                <p>{coachText}</p>
+              {/if}
+              {#if hintLevel >= 2 && step}
+                <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
+              {/if}
+            </div>
+          </div>
+
+          {#if phase === 'prompt'}
+            <button class="btn btn-ghost hint-btn" on:click={showHint}>
+              {hintLevel === 0 ? 'Hint' : hintLevel === 1 ? 'Show the move' : 'Hint shown'}
+            </button>
+          {/if}
+        {/if}
+      </div>
+    </div>
+  {/if}
+</div>
+
+<style>
+  .page { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
+  .loading-text { color: #9a978f; }
+  .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
+  .empty p { color: #9a978f; margin: 0 0 20px; }
+  .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
+
+  .arena-grid {
+    margin: auto; display: grid; grid-template-columns: auto 380px;
+    background: #262421; border-radius: 4px; overflow: hidden;
+  }
+  .arena-board-container {
+    position: relative; background: #161512; width: 85vh; height: 85vh;
+    display: flex; align-items: center; justify-content: center; padding: 30px 24px;
+  }
+  .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
+
+  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
+
+  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; }
+  .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
+  .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
+  .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+  .bubble {
+    display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px;
+    background: rgba(96,165,250,0.07); border: 1px solid rgba(96,165,250,0.22);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
+  .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
+  .bubble-avatar { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
+  .bubble-text { min-width: 0; }
+  .bubble-checkpoint {
+    display: inline-block; margin-bottom: 4px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #93c5fd; background: rgba(96,165,250,0.14);
+    border: 1px solid rgba(96,165,250,0.32); border-radius: 999px; padding: 2px 8px;
+  }
+  .bubble-text p { margin: 0; font-size: 0.9rem; color: #e6e3db; line-height: 1.5; }
+  .bubble-hint { margin-top: 6px !important; color: #9a978f !important; font-size: 0.82rem !important; }
+  .bubble-hint strong { color: #e6e3db; }
+
+  .hint-btn { align-self: flex-start; }
+
+  .btn {
+    width: 100%; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
+    font: inherit; font-size: 0.95rem; font-weight: 800; text-align: center;
+    text-decoration: none; display: block;
+  }
+  .btn-primary { background: #43c76a; color: #06140a; }
+  .btn-primary:hover { background: #56d67d; }
+  .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
+  .btn-ghost:hover { color: #d8d4cb; }
+
+  @media (max-width: 1000px) {
+    .arena-grid { grid-template-columns: 1fr; }
+    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; }
+  }
+</style>

@@ -1,14 +1,48 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
+  import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
+  import { readLineProgress } from '$lib/courses/progress';
+  import type { Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
   let modesEl: HTMLElement | null = null;
+
+  /* ───────────────────────── Courses ──────────────────────────────────── */
+
+  interface CourseCardData {
+    id: string; title: string; description: string; startFen: string;
+    linesTotal: number; linesLearned: number; href: string; ctaLabel: string;
+  }
+  let courseCards: CourseCardData[] = [];
+
+  async function loadCourses() {
+    try {
+      const res = await fetch('/courses/rook-endgames.json');
+      if (!res.ok) return;
+      const course: Course = await res.json();
+      const firstLine = course.lines[0];
+      const learned = course.lines.filter((l) => readLineProgress(course.id, l.id).learnCompletedAt).length;
+      const started = firstLine ? readLineProgress(course.id, firstLine.id) : null;
+      courseCards = [{
+        id: course.id,
+        title: course.title,
+        description: course.description,
+        startFen: firstLine?.startFen ?? 'start',
+        linesTotal: course.lines.length,
+        linesLearned: learned,
+        href: firstLine
+          ? `/courses/${course.id}/${firstLine.id}/${started?.learnCompletedAt ? 'practice' : 'learn'}`
+          : '#',
+        ctaLabel: started?.learnCompletedAt ? 'Practice' : 'Start learning',
+      }];
+    } catch { /* course not available yet */ }
+  }
 
   function browseModes() {
     track('home_browse_modes_clicked');
@@ -52,6 +86,7 @@
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
+    void loadCourses();
     // Warm the shared Stockfish worker as early as possible from the hub
     // page everyone lands on before picking a mode — was previously warmed
     // from the root layout on EVERY route (Pricing, Privacy, Support...),
@@ -90,11 +125,25 @@
       </div>
     </div>
     <div class="courses-grid">
-      <div class="course-card course-card-soon">
-        <span class="course-card-badge">Coming soon</span>
-        <h3 class="course-card-title">Rook Endgame Essentials</h3>
-        <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
-      </div>
+      {#if courseCards.length}
+        {#each courseCards as c (c.id)}
+          <CourseCard
+            title={c.title}
+            description={c.description}
+            startFen={c.startFen}
+            linesTotal={c.linesTotal}
+            linesLearned={c.linesLearned}
+            href={c.href}
+            ctaLabel={c.ctaLabel}
+          />
+        {/each}
+      {:else}
+        <div class="course-card-soon">
+          <span class="course-card-badge">Coming soon</span>
+          <h3 class="course-card-title">Rook Endgame Essentials</h3>
+          <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
+        </div>
+      {/if}
     </div>
   </section>
 
@@ -165,13 +214,13 @@
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; }
   .courses-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-  .course-card {
-    flex: 1 1 calc(33.333% - 12px); max-width: calc(33.333% - 12px); min-height: 196px;
-    border-radius: 16px; padding: 22px;
+  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .course-card-soon {
+    flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); min-height: 196px;
+    border-radius: 16px; padding: 22px; opacity: 0.88;
     border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
     display: flex; flex-direction: column; gap: 8px;
   }
-  .course-card-soon { opacity: 0.88; }
   .course-card-badge {
     align-self: flex-start; font-size: 0.63rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
     color: #a8b4c2; padding: 4px 10px; border-radius: 999px;
@@ -180,8 +229,10 @@
   }
   .course-card-title { margin: 4px 0 0; font-size: 1.1rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.85rem; line-height: 1.5; }
-  @media (max-width: 900px) { .course-card { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); } }
-  @media (max-width: 560px) { .course-card { flex-basis: 100%; max-width: 100%; } }
+  @media (max-width: 560px) {
+    .courses-grid > :global(.course-card),
+    .course-card-soon { flex-basis: 100%; max-width: 100%; }
+  }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
   .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }

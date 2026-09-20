@@ -24,6 +24,12 @@ const COUNTDOWN_PREFIX = 'countdown-best-';
 // file's cap so a merge can never grow the synced blob unbounded.
 const MODE_HISTORY_KEY = 'cc-mode-history';
 const MODE_HISTORY_CAP = 60;
+// Per-line course progress (src/lib/courses/progress.ts) — a flat
+// `{ "<courseId>.<lineId>": { learnCompletedAt?, practicePerfectedAt? } }`
+// object. Scalar ISO-timestamp leaves merge fine through the generic
+// mergeProgress() below (once set, a completion timestamp never needs to
+// move backwards, and "prefer server" on a rare same-tick race is harmless).
+const COURSE_PROGRESS_KEY = 'cc-course-progress';
 
 interface HistoryPoint { t: string; v: number; }
 type ModeHistory = Record<string, HistoryPoint[]>;
@@ -52,6 +58,7 @@ interface ProgressBlob {
   stats?: Record<string, unknown>;
   countdownBests?: Record<string, number>;
   modeHistory?: ModeHistory;
+  courses?: Record<string, unknown>;
 }
 
 function readModeHistory(): ModeHistory {
@@ -85,6 +92,7 @@ export function buildProgressBlob(): ProgressBlob {
     stats,
     countdownBests: countdownBests(),
     modeHistory:    readModeHistory(),
+    courses:        (readJson(COURSE_PROGRESS_KEY) as Record<string, unknown> | null) ?? {},
   };
 }
 
@@ -122,6 +130,9 @@ function applyBlob(blob: ProgressBlob): void {
   }
   if (blob.modeHistory && typeof blob.modeHistory === 'object') {
     try { localStorage.setItem(MODE_HISTORY_KEY, JSON.stringify(blob.modeHistory)); } catch { /* quota */ }
+  }
+  if (blob.courses && typeof blob.courses === 'object') {
+    try { localStorage.setItem(COURSE_PROGRESS_KEY, JSON.stringify(blob.courses)); } catch { /* quota */ }
   }
 }
 
