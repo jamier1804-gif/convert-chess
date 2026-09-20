@@ -128,20 +128,36 @@ function applyUci(fen, uci) {
 }
 
 /**
- * Builds a forced-mate line for a no-pawn win (Bishop and Knight Mate).
- * White always attacks. Returns { steps, finalFen, mateInPlies } or
- * throws if no checkmate is reached within `maxPlies`, or if chess.js's
- * own isDraw() ever fires before mate (the 50-move-rule safety net).
+ * Builds a forced-win line for a no-(promotable-)pawn win, using a
+ * single deep Stockfish search per ply (not per candidate move — that
+ * spreads the depth budget too thin to reliably find the technique
+ * within a safe ply count) plus a real 50-move-rule safety net:
+ * chess.js's own isDraw() must never fire before `isComplete(fen)`
+ * does. White always attacks.
+ *
+ * `isComplete(fen, chess)` decides what counts as "done" — checkmate
+ * for Bishop and Knight Mate, but for something like Queen vs Rook the
+ * technique is usually considered complete once the rook is actually
+ * won (leaving a trivial K+Q vs K), not necessarily once mate is
+ * delivered. Defaults to checkmate.
+ *
+ * Returns { steps, finalFen, plies } or throws if `isComplete` never
+ * fires within `maxPlies`, or if chess.js's own isDraw() ever fires
+ * first.
  */
-export async function buildMateLine(startFen, mateRanker, log = () => {}, maxPlies = 80) {
+export async function buildForcedWinLine(startFen, mateRanker, log = () => {}, maxPlies = 80, isComplete = (fen, chess) => chess.isCheckmate()) {
   const steps = [];
   let fen = startFen;
   let ply = 0;
 
+  if (isComplete(fen, new Chess(fen))) {
+    throw new Error('start position is already complete — nothing to demonstrate');
+  }
+
   while (ply < maxPlies) {
     const chessNow = new Chess(fen);
     if (chessNow.isDraw()) {
-      throw new Error(`position became a draw (50-move/repetition/insufficient material) at ply ${ply} before checkmate — real 50-move-rule violation risk, aborting`);
+      throw new Error(`position became a draw (50-move/repetition/insufficient material) at ply ${ply} before the line completed — real 50-move-rule violation risk, aborting`);
     }
     const mover = chessNow.turn() === 'w' ? 'white' : 'black';
     ply++;
@@ -155,14 +171,11 @@ export async function buildMateLine(startFen, mateRanker, log = () => {}, maxPli
     const preserving = tb.moves.filter((m) => m.category === preservedChildCategory || (mover === 'white' && m.checkmate));
     if (!preserving.length) throw new Error(`no move preserves the win at ${fen}`);
 
-    // ONE deep search on the CURRENT position (not one per candidate
-    // move — that was spreading the depth budget too thin to reliably
-    // find the actual mating technique within a safe ply count). If
-    // Stockfish's own top choice happens to be outside the WDL-verified
-    // preserving set (rare — would mean the engine's search missed
-    // something the tablebase catches), fall back to the first
-    // preserving move as a safety net rather than trusting an
-    // unverified move.
+    // ONE deep search on the CURRENT position. If Stockfish's own top
+    // choice happens to be outside the WDL-verified preserving set
+    // (rare — would mean the engine's search missed something the
+    // tablebase catches), fall back to the first preserving move as a
+    // safety net rather than trusting an unverified move.
     const { bestUci } = await mateRanker.bestMove(fen);
     const preservingUcis = new Set(preserving.map((m) => m.uci));
     const chosenUci = bestUci && preservingUcis.has(bestUci) ? bestUci : preserving[0].uci;
@@ -174,15 +187,22 @@ export async function buildMateLine(startFen, mateRanker, log = () => {}, maxPli
     log(`  ${ply}. ${mover === 'black' ? '... ' : ''}${applied.san}`);
     fen = applied.fen;
 
-    if (new Chess(fen).isCheckmate()) { log('  checkmate — main line complete.'); break; }
-    if (new Chess(fen).isDraw()) {
+    const chessAfter = new Chess(fen);
+    if (isComplete(fen, chessAfter)) { log('  line complete.'); break; }
+    if (chessAfter.isDraw()) {
       throw new Error(`position became a draw immediately after ${applied.san} at ply ${ply} — 50-move-rule violation risk, aborting`);
     }
   }
 
-  if (!new Chess(fen).isCheckmate()) {
-    throw new Error(`no checkmate reached within ${maxPlies} plies — dropping rather than shipping an incomplete mate`);
+  if (!isComplete(fen, new Chess(fen))) {
+    throw new Error(`no completion reached within ${maxPlies} plies — dropping rather than shipping an incomplete line`);
   }
 
-  return { steps, finalFen: fen, mateInPlies: steps.length };
+  return { steps, finalFen: fen, plies: steps.length };
+}
+
+/** Bishop and Knight Mate's original entry point — checkmate-only completion. */
+export async function buildMateLine(startFen, mateRanker, log = () => {}, maxPlies = 80) {
+  const result = await buildForcedWinLine(startFen, mateRanker, log, maxPlies, (fen, chess) => chess.isCheckmate());
+  return { steps: result.steps, finalFen: result.finalFen, mateInPlies: result.plies };
 }

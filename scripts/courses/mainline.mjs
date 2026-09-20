@@ -337,7 +337,17 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     fen = applied.fen;
     seenFens.add(fen.split(' ').slice(0, 4).join(' '));
 
-    if (applied.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); break; }
+    // A promotion only means "done" if it's the side working toward
+    // expectedResult reaching its own goal (White promoting for a
+    // 'win' line, or either side promoting for a 'draw' line, where
+    // the promotion itself doesn't change who's ahead). If Black
+    // promotes in a 'win' line, White hasn't achieved anything yet —
+    // the tablebase already confirmed this exact move still preserves
+    // White's win, so the demonstration must continue and show White
+    // actually winning the newly-created piece, not stop here looking
+    // like Black just equalized.
+    const promotionCompletes = expectedResult === 'draw' || mover === 'white';
+    if (applied.mv.flags.includes('p') && promotionCompletes) { log('  pawn promoted — main line complete.'); break; }
     if (new Chess(fen).isCheckmate() || new Chess(fen).isStalemate()) { log('  terminal position — main line complete.'); break; }
   }
 
