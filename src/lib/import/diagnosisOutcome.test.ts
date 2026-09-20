@@ -34,7 +34,7 @@ describe('diagnosisOutcome', () => {
     losses.push(unexplained('slow_bleed', 4));
     const result = diagnosisOutcome([], losses, 'Rook endings');
     expect(result).toMatchObject({ kind: 'decided_earlier', canPrescribe: false });
-    expect(result.headline).toBe('Your rook endings are not the real problem');
+    expect(result.headline).toBe('Good news: rook endings aren’t your leak');
   });
 
   it('can prescribe for repeated gradual endgame drift', () => {

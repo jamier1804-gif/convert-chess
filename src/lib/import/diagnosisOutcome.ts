@@ -64,8 +64,8 @@ export function diagnosisOutcome(
   if (accounted >= 2 && alreadyBehind / accounted >= 0.5) {
     return {
       kind: 'decided_earlier', forensic: null, mechanisms, canPrescribe: false,
-      headline: `Your ${categoryLabel.toLowerCase()} are not the real problem`,
-      explanation: `${alreadyBehind} of these ${accounted} games were already worse when the ending began. We could not verify a recurring ${categoryLabel.toLowerCase()} mistake, so prescribing an endgame programme would be misleading.`,
+      headline: `Good news: ${categoryLabel.toLowerCase()} aren’t your leak`,
+      explanation: `${alreadyBehind} of these ${accounted} games were already worse when the ending began. Your next gains are hiding earlier in the game, not in more ${categoryLabel.toLowerCase()} drills.`,
     };
   }
 

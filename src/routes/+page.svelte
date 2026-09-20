@@ -50,6 +50,8 @@
   $: outcome = stored && weakestStat
     ? diagnosisOutcome(stored.positions, stored.unexplained, weakestStat.label)
     : null;
+  $: outcomeEvidenceTotal = outcome?.mechanisms.reduce((sum, mechanism) => sum + mechanism.count, 0) ?? 0;
+  $: alreadyBehindCount = outcome?.mechanisms.find((mechanism) => mechanism.mechanism === 'already_behind')?.count ?? 0;
   $: activeRepairPlan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
   $: repairSessionsComplete = completedSessionCount(activeRepairPlan);
   $: nextRepairSession = currentSessionNumber(activeRepairPlan);
@@ -260,7 +262,7 @@
   <section class="hero">
     {#if phase === 'done' && stored}
       <!-- ─────────────────────── Diagnosis hero ─────────────────────────── -->
-      <div class="diag">
+      <div class="diag" class:diag-plan={outcome?.canPrescribe} class:diag-no-plan={outcome && !outcome.canPrescribe}>
         <p class="diag-eyebrow">
           {stored.gamesPulled} recent {storedPlatformLabel} game{stored.gamesPulled === 1 ? '' : 's'}
           · {stored.reachedEndgame} reached an endgame
@@ -284,6 +286,12 @@
 
         {:else}
           {#if weakestStat}
+            {#if outcome?.kind === 'decided_earlier'}
+              <div class="verdict-stat">
+                <strong>{alreadyBehindCount}/{outcomeEvidenceTotal}</strong>
+                <span>already worse before the ending</span>
+              </div>
+            {/if}
             <h1 class="diag-title">
               {outcome?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
             </h1>
@@ -371,10 +379,15 @@
               <span class="repair-arrow" aria-hidden="true">→</span>
             </a>
           {:else if outcome}
-            <div class="honest-result">
-              <span class="honest-icon" aria-hidden="true">✓</span>
-              <div><strong>No programme prescribed</strong><span>We will not sell you endgame training when your game evidence points somewhere else.</span></div>
-            </div>
+            <a class="honest-result" href="/profile/losses">
+              <span class="honest-icon" aria-hidden="true">↗</span>
+              <div>
+                <small>Your useful next step</small>
+                <strong>See where those games actually went wrong</strong>
+                <span>Open the game-by-game evidence and find the earlier moments costing you points.</span>
+              </div>
+              <span class="honest-arrow" aria-hidden="true">→</span>
+            </a>
           {/if}
 
           <div class="diag-mini">
@@ -443,35 +456,13 @@
     {/if}
   </section>
 
-  <section class="how-it-works" aria-labelledby="how-it-works-heading">
-    <div class="how-copy">
-      <span class="how-eyebrow">From games to a fix</span>
-      <h2 id="how-it-works-heading">Not another generic puzzle list.</h2>
-      <p>ConvertChess starts with the decisions you actually made, then prescribes practice only when the evidence supports it.</p>
-    </div>
-    <div class="how-steps">
-      <article>
-        <span>01</span>
-        <div><strong>Detect</strong><p>Scan your recent rated games for endgame turning points.</p></div>
-      </article>
-      <article>
-        <span>02</span>
-        <div><strong>Prove</strong><p>Find the decision pattern that repeats, with positions from your games.</p></div>
-      </article>
-      <article>
-        <span>03</span>
-        <div><strong>Repair</strong><p>Train a short adaptive programme and measure whether the leak improves.</p></div>
-      </article>
-    </div>
-  </section>
-
   <!-- ── Practice modes — free practice, not tied to the diagnosis ───────── -->
   <section class="arcade" id="practice" bind:this={modesEl}>
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Practice modes</span>
+        <span class="arcade-label">Training area</span>
         <span class="arcade-sub">
-          Supporting drills for free practice. Your diagnosis and prescribed work come first.
+          Free practice on random endgame positions — play any of these any time.
         </span>
       </div>
       {#if $currentUser}
@@ -509,7 +500,7 @@
       radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
   }
 
-  .hero { padding: clamp(28px, 4vw, 52px) 0 clamp(26px, 3vw, 38px); border-bottom: 1px solid #1f1e1a; }
+  .hero { padding: clamp(24px, 3.5vw, 42px) 0 24px; }
 
   /* ── Connect hero ─────────────────────────────────────────────────────── */
   .connect { width: 100%; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr); align-items: center; gap: clamp(34px, 5vw, 64px); margin: 0 auto; }
@@ -581,17 +572,28 @@
   .conn-skip:hover { color: #a8a49c; text-decoration: underline; }
 
   /* ── Diagnosis hero ──────────────────────────────────────────────────── */
-  .diag { max-width: 640px; margin: 0 auto; }
+  .diag {
+    position: relative; max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 38px);
+    overflow: hidden; border: 1px solid #2b2a26; border-radius: 22px;
+    background: radial-gradient(circle at 94% 0%, rgba(255,255,255,0.055), transparent 34%), linear-gradient(145deg, #191815, #11110f);
+    box-shadow: 0 26px 70px -48px rgba(0,0,0,0.95);
+  }
+  .diag::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px rgba(255,255,255,0.035); }
+  .diag.diag-plan { border-color: rgba(67,199,106,0.35); background: radial-gradient(circle at 92% 8%, rgba(67,199,106,0.16), transparent 36%), linear-gradient(145deg, #181b15, #10120f); }
+  .diag.diag-no-plan { border-color: rgba(96,165,250,0.34); background: radial-gradient(circle at 92% 8%, rgba(96,165,250,0.17), transparent 36%), linear-gradient(145deg, #15191d, #101112); }
   .diag-eyebrow {
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    color: #6f6c66; margin: 0 0 10px;
+    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+    color: #9a978f; margin: 0 0 13px;
   }
-  .diag-handle { color: #9a978f; text-transform: none; letter-spacing: 0; }
+  .diag-handle { color: #c0bdb5; text-transform: none; letter-spacing: 0; }
   .diag-title {
-    font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 1.12; margin: 0 0 12px; color: #fff;
+    position: relative; z-index: 1; max-width: 17ch; font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 900; letter-spacing: -0.045em;
+    line-height: 1.03; margin: 0 0 14px; color: #fff;
   }
-  .diag-lead { color: #b7b4ac; font-size: 1.02rem; line-height: 1.6; margin: 0 0 24px; max-width: 52ch; }
+  .diag-lead { position: relative; z-index: 1; color: #bdb9b0; font-size: 0.98rem; line-height: 1.58; margin: 0 0 22px; max-width: 58ch; }
+  .verdict-stat { position: absolute; z-index: 1; top: 34px; right: 38px; display: flex; width: 150px; flex-direction: column; padding: 18px; border: 1px solid rgba(96,165,250,0.28); border-radius: 16px; background: rgba(7,14,22,0.46); box-shadow: 0 18px 50px -30px rgba(96,165,250,0.8); }
+  .verdict-stat strong { color: #93c5fd; font-size: 2rem; line-height: 1; letter-spacing: -0.06em; }
+  .verdict-stat span { margin-top: 7px; color: #a8b4c2; font-size: 0.68rem; line-height: 1.35; }
 
   .diag-trend {
     margin: -14px 0 22px; font-size: 0.82rem; font-weight: 700; color: #8f8c85;
@@ -626,29 +628,17 @@
   .repair-copy strong { color: #f2f0ec; font-size: 0.98rem; }
   .repair-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
   .repair-arrow { color: #53d278; font-size: 1.3rem; font-weight: 900; }
-  .honest-result { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 16px 17px; border: 1px solid rgba(96,165,250,0.28); border-radius: 15px; background: rgba(96,165,250,0.055); }
-  .honest-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; color: #93c5fd; background: rgba(96,165,250,0.12); font-weight: 900; }
+  .honest-result { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; max-width: 670px; margin-top: 20px; padding: 16px 17px; color: inherit; text-decoration: none; border: 1px solid rgba(96,165,250,0.38); border-radius: 15px; background: linear-gradient(120deg, rgba(96,165,250,0.14), rgba(96,165,250,0.045)); transition: transform 0.18s, border-color 0.18s, background 0.18s; }
+  .honest-result:hover { transform: translateY(-2px); border-color: rgba(96,165,250,0.7); background: linear-gradient(120deg, rgba(96,165,250,0.2), rgba(96,165,250,0.07)); }
+  .honest-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; color: #bfdbfe; background: rgba(96,165,250,0.17); border: 1px solid rgba(147,197,253,0.22); font-weight: 900; }
   .honest-result div { display: flex; flex-direction: column; gap: 3px; }
-  .honest-result strong { color: #e7e5df; font-size: 0.88rem; }
-  .honest-result div span { color: #96938b; font-size: 0.77rem; line-height: 1.45; }
-
-  /* ── How it works ───────────────────────────────────────────────────── */
-  .how-it-works {
-    display: grid; grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.7fr); gap: clamp(30px, 6vw, 76px);
-    align-items: center; width: 100%; max-width: 1040px; margin: 0 auto; padding: 42px 0;
-    border-bottom: 1px solid #1f1e1a;
-  }
-  .how-eyebrow { color: #62db84; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
-  .how-copy h2 { margin: 9px 0 10px; color: #f2f0ea; font-size: clamp(1.45rem, 2.7vw, 2rem); line-height: 1.12; letter-spacing: -0.035em; }
-  .how-copy p { margin: 0; color: #aaa79f; font-size: 0.88rem; line-height: 1.6; }
-  .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .how-steps article { min-width: 0; padding: 17px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
-  .how-steps article > span { display: block; margin-bottom: 18px; color: #62db84; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; }
-  .how-steps strong { display: block; color: #e9e6df; font-size: 0.92rem; }
-  .how-steps p { margin: 5px 0 0; color: #918e86; font-size: 0.76rem; line-height: 1.5; }
+  .honest-result small { color: #7fb7f7; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .honest-result strong { color: #f1f5f9; font-size: 0.9rem; }
+  .honest-result div span { color: #9ca8b5; font-size: 0.75rem; line-height: 1.45; }
+  .honest-arrow { margin-left: auto; color: #93c5fd; font-size: 1.25rem; font-weight: 900; }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
-  .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 36px 0 0; scroll-margin-top: 16px; }
+  .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }
   .arcade-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
   .arcade-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .arcade-label {
@@ -685,14 +675,15 @@
   @media (max-width: 900px) {
     .connect { grid-template-columns: 1fr; max-width: 650px; }
     .connect-title { max-width: 14ch; }
-    .how-it-works { grid-template-columns: 1fr; gap: 24px; }
+    .verdict-stat { position: static; width: auto; max-width: 230px; margin: 0 0 18px; }
   }
   @media (max-width: 640px) {
     .conn-form { display: flex; flex-direction: column; }
     .conn-form .conn-btn { min-height: 46px; }
     .stage-row { gap: 5px; }
-    .how-steps { grid-template-columns: 1fr; }
-    .how-steps article { display: flex; gap: 14px; }
-    .how-steps article > span { margin: 2px 0 0; }
+    .diag { padding: 22px 19px; border-radius: 18px; }
+    .diag-title { font-size: 2rem; }
+    .honest-result { align-items: flex-start; }
+    .honest-arrow { display: none; }
   }
 </style>
