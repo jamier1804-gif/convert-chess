@@ -137,9 +137,16 @@ function* candidateGrids(canonicalGrid, pawnSquare, whiteKingSquare) {
  */
 export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, log = () => {}, expectedResult = 'win' } = {}) {
   const grid = parsePlacement(canonicalFen);
-  const pawnEntry = Object.entries(grid).find(([, p]) => p === 'P');
+  // The pawn anchors the shift/mirror transforms and can belong to either
+  // side — Lucena's own lines always have White's pawn, but a defensive
+  // course (Philidor, Vancura) has Black's pawn with White defending, so
+  // this can't assume a color. The WHITE king is always protected from
+  // nudges specifically, regardless of who has the pawn: in Lucena it's
+  // the attacking king anchoring the template, in a defensive course it's
+  // the defending king doing the same job.
+  const pawnEntry = Object.entries(grid).find(([, p]) => p.toLowerCase() === 'p');
   const kingEntry = Object.entries(grid).find(([, p]) => p === 'K');
-  if (!pawnEntry || !kingEntry) throw new Error('canonical FEN missing pawn or king');
+  if (!pawnEntry || !kingEntry) throw new Error('canonical FEN missing a pawn or the white king');
 
   // For a 'draw' line there's no meaningful DTZ to band around (a fortress
   // draw is typically dtz 0 or null) — a variant just needs to still BE a

@@ -15,6 +15,12 @@
           "id": "philidor-position",
           "title": "The Philidor Position",
           "description": "The key drawing technique when the defending king reaches the third rank in time.",
+          "available": true
+        },
+        {
+          "id": "vancura-position",
+          "title": "The Vancura Defense",
+          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
           "available": false
         },
         {
@@ -24,9 +30,15 @@
           "available": false
         },
         {
-          "id": "vancura-position",
-          "title": "The Vancura Defense",
-          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
+          "id": "rook-behind-the-passed-pawn",
+          "title": "Rook Behind the Passed Pawn",
+          "description": "Why the rook belongs behind a passed pawn — for either side — and what goes wrong when it doesn't.",
+          "available": false
+        },
+        {
+          "id": "cutting-off-the-king",
+          "title": "Cutting Off the King",
+          "description": "Using the rook to wall the enemy king off a file or rank, away from the action.",
           "available": false
         }
       ]
