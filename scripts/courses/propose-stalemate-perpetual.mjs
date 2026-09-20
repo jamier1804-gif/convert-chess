@@ -39,10 +39,10 @@ function buildFen({ rSq, qSq, wkSq, bkSq }) {
   return `${rows.join('/')} w - - 0 1`;
 }
 
-const WK_SQUARES = ['a1', 'h1', 'a8', 'h8', 'a4', 'h4']; // corners and edges — fortress-prone
-const R_OFFSETS = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1]];
-const BK_OFFSETS = [[2, 2], [-2, 2], [3, 1], [-3, 1], [2, -2]];
-const Q_OFFSETS = [[1, 1], [-1, 1], [2, 0], [0, 2], [-2, 0]];
+const WK_SQUARES = ['a1', 'h1', 'a8', 'h8', 'a4', 'h4', 'a2', 'h2', 'a7', 'h7'];
+const R_OFFSETS = [[0, 1], [1, 0], [-1, 0], [0, -1], [1, 1], [0, 2], [1, -1], [-1, 1]];
+const BK_OFFSETS = [[2, 2], [-2, 2], [3, 1], [-3, 1], [2, -2], [4, 0], [0, 4], [3, 3], [-2, 3]];
+const Q_OFFSETS = [[1, 1], [-1, 1], [2, 0], [0, 2], [-2, 0], [1, 2], [2, 1], [-1, 2], [3, 0]];
 
 function* candidates() {
   for (const wkSq of WK_SQUARES) {
