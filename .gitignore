@@ -43,3 +43,9 @@ scripts/__pycache__/
 scripts/.hold-the-draw-checkpoint.json
 scripts/.hold-the-draw-tbcache.json
 scripts/.hold-the-draw.pid
+
+# Course generator scratch state (tablebase + coach-text caches). The
+# generated course JSON itself (static/courses/) and the review report
+# (scripts/courses/reports/) ARE committed.
+scripts/courses/.tbcache.json
+scripts/courses/.coachcache.json

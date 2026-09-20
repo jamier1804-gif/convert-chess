@@ -1,0 +1,471 @@
+{
+  "id": "rook-endgames",
+  "title": "Rook Endgame Essentials",
+  "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
+  "lines": [
+    {
+      "id": "lucena",
+      "name": "The Lucena Position",
+      "techniqueSummary": "Rook and pawn vs rook, pawn on the 7th with your king in front of it. Cut the defending king off, walk your king out to a safer file, then build a rook bridge on the 4th rank to shield it from checks while the pawn queens.",
+      "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "checkpointId": "cut-off-king"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc2",
+          "moveUci": "d2c2",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf1+",
+          "moveUci": "e1f1",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/5R2 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/5R2 b - - 3 2",
+          "fenAfter": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 4 3",
+          "fenAfter": "8/3PK1k1/8/8/8/8/2r5/5R2 b - - 5 3",
+          "checkpointId": "king-out"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re2+",
+          "moveUci": "c2e2",
+          "fenBefore": "8/3PK1k1/8/8/8/8/2r5/5R2 b - - 5 3",
+          "fenAfter": "8/3PK1k1/8/8/8/8/4r3/5R2 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "e7d8",
+          "fenBefore": "8/3PK1k1/8/8/8/8/4r3/5R2 w - - 6 4",
+          "fenAfter": "3K4/3P2k1/8/8/8/8/4r3/5R2 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rc2",
+          "moveUci": "e2c2",
+          "fenBefore": "3K4/3P2k1/8/8/8/8/4r3/5R2 b - - 7 4",
+          "fenAfter": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f1f4",
+          "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 8 5",
+          "fenAfter": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 9 5",
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "c2c1",
+          "fenBefore": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 9 5",
+          "fenAfter": "3K4/3P2k1/8/8/5R2/8/8/2r5 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P2k1/8/8/5R2/8/8/2r5 w - - 10 6",
+          "fenAfter": "8/3PK1k1/8/8/5R2/8/8/2r5 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "c1e1",
+          "fenBefore": "8/3PK1k1/8/8/5R2/8/8/2r5 b - - 11 6",
+          "fenAfter": "8/3PK1k1/8/8/5R2/8/8/4r3 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK1k1/8/8/5R2/8/8/4r3 w - - 12 7",
+          "fenAfter": "8/3P2k1/3K4/8/5R2/8/8/4r3 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "8/3P2k1/3K4/8/5R2/8/8/4r3 b - - 13 7",
+          "fenAfter": "8/3P2k1/3K4/8/5R2/8/8/3r4 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P2k1/3K4/8/5R2/8/8/3r4 w - - 14 8",
+          "fenAfter": "8/3P2k1/2K5/8/5R2/8/8/3r4 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "8/3P2k1/2K5/8/5R2/8/8/3r4 b - - 15 8",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "f4c4",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9",
+          "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "fenAfter": "8/3P2k1/2K5/8/2R5/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/3P2k1/2K5/8/2R5/8/8/3r4 w - - 18 10",
+          "fenAfter": "8/2KP2k1/8/8/2R5/8/8/3r4 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rh1",
+          "moveUci": "d1h1",
+          "fenBefore": "8/2KP2k1/8/8/2R5/8/8/3r4 b - - 19 10",
+          "fenAfter": "8/2KP2k1/8/8/2R5/8/8/7r w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rg4+",
+          "moveUci": "c4g4",
+          "fenBefore": "8/2KP2k1/8/8/2R5/8/8/7r w - - 20 11",
+          "fenAfter": "8/2KP2k1/8/8/6R1/8/8/7r b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g7f7",
+          "fenBefore": "8/2KP2k1/8/8/6R1/8/8/7r b - - 21 11",
+          "fenAfter": "8/2KP1k2/8/8/6R1/8/8/7r w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rf4+",
+          "moveUci": "g4f4",
+          "fenBefore": "8/2KP1k2/8/8/6R1/8/8/7r w - - 22 12",
+          "fenAfter": "8/2KP1k2/8/8/5R2/8/8/7r b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "8/2KP1k2/8/8/5R2/8/8/7r b - - 23 12",
+          "fenAfter": "8/2KP4/4k3/8/5R2/8/8/7r w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Re4+",
+          "moveUci": "f4e4",
+          "fenBefore": "8/2KP4/4k3/8/5R2/8/8/7r w - - 24 13",
+          "fenAfter": "8/2KP4/4k3/8/4R3/8/8/7r b - - 25 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/2KP4/4k3/8/4R3/8/8/7r b - - 25 13",
+          "fenAfter": "8/2KP1k2/8/8/4R3/8/8/7r w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Rf4+",
+          "moveUci": "e4f4",
+          "fenBefore": "8/2KP1k2/8/8/4R3/8/8/7r w - - 26 14",
+          "fenAfter": "8/2KP1k2/8/8/5R2/8/8/7r b - - 27 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "8/2KP1k2/8/8/5R2/8/8/7r b - - 27 14",
+          "fenAfter": "8/2KP4/6k1/8/5R2/8/8/7r w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Rg4+",
+          "moveUci": "f4g4",
+          "fenBefore": "8/2KP4/6k1/8/5R2/8/8/7r w - - 28 15",
+          "fenAfter": "8/2KP4/6k1/8/6R1/8/8/7r b - - 29 15"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "8/2KP4/6k1/8/6R1/8/8/7r b - - 29 15",
+          "fenAfter": "8/2KP4/8/5k2/6R1/8/8/7r w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Rg5+",
+          "moveUci": "g4g5",
+          "fenBefore": "8/2KP4/8/5k2/6R1/8/8/7r w - - 30 16",
+          "fenAfter": "8/2KP4/8/5kR1/8/8/8/7r b - - 31 16"
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Kxg5",
+          "moveUci": "f5g5",
+          "fenBefore": "8/2KP4/8/5kR1/8/8/8/7r b - - 31 16",
+          "fenAfter": "8/2KP4/8/6k1/8/8/8/7r w - - 0 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KP4/8/6k1/8/8/8/7r w - - 0 17",
+          "fenAfter": "3Q4/2K5/8/6k1/8/8/8/7r b - - 0 17"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 1
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 2
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 3
+        }
+      ],
+      "variants": [
+        {
+          "id": "lucena-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "lucena-variant-2",
+          "fen": "5K2/5P1k/8/8/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "lucena-variant-3",
+          "fen": "4K3/2k1P3/8/8/8/8/4r3/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "lucena-variant-4",
+          "fen": "2K5/k1P5/8/8/8/8/2r5/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "lucena-variant-5",
+          "fen": "3K4/1k1P4/8/8/8/8/3r4/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "lucena-variant-6",
+          "fen": "3K4/3P2k1/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "lucena-variant-7",
+          "fen": "3K1k2/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "lucena-variant-8",
+          "fen": "3K4/3P4/5k2/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "lucena-variant-9",
+          "fen": "3K2k1/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "lucena-variant-10",
+          "fen": "3K4/3P4/4k3/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "lucena-variant-11",
+          "fen": "3K4/3P4/6k1/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "lucena-variant-12",
+          "fen": "3K4/3P3k/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "lucena-variant-13",
+          "fen": "3K4/3P4/8/5k2/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "lucena-variant-14",
+          "fen": "3K4/3P1k2/8/8/8/8/4r3/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "lucena-variant-15",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "lucena-variant-16",
+          "fen": "3K4/3P1k2/8/8/8/3r4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "lucena-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/4r3/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "lucena-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/2r5/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "lucena-variant-19",
+          "fen": "3K4/3P1k2/8/8/8/8/5r2/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "lucena-variant-20",
+          "fen": "3K4/3P1k2/8/8/8/8/1r6/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "lucena-variant-21",
+          "fen": "3K4/3P1k2/8/8/3r4/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "lucena-variant-22",
+          "fen": "3K4/3P1k2/8/8/8/8/3r4/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "lucena-variant-23",
+          "fen": "3K4/3P1k2/8/8/8/R7/3r4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "lucena-variant-24",
+          "fen": "4K1k1/4P3/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    }
+  ]
+}
