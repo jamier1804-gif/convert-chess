@@ -263,11 +263,16 @@
     {#if phase === 'done' && stored}
       <!-- ─────────────────────── Diagnosis hero ─────────────────────────── -->
       <div class="diag" class:diag-plan={outcome?.canPrescribe} class:diag-no-plan={outcome && !outcome.canPrescribe}>
-        <p class="diag-eyebrow">
-          {stored.gamesPulled} recent {storedPlatformLabel} game{stored.gamesPulled === 1 ? '' : 's'}
-          · {stored.reachedEndgame} reached an endgame
-          {#if stored.username}· <span class="diag-handle">{stored.username}</span>{/if}
-        </p>
+        <div class="diag-head">
+          <p class="diag-eyebrow">
+            {stored.gamesPulled} recent {storedPlatformLabel} game{stored.gamesPulled === 1 ? '' : 's'}
+            · {stored.reachedEndgame} reached an endgame
+            {#if stored.username}· <span class="diag-handle">{stored.username}</span>{/if}
+          </p>
+          {#if weakestStat && outcome?.kind === 'decided_earlier'}
+            <span class="diag-badge"><strong>{alreadyBehindCount}/{outcomeEvidenceTotal}</strong> already worse before the ending</span>
+          {/if}
+        </div>
 
         {#if stored.reachedEndgame === 0}
           <h1 class="diag-title">Not enough to go on yet</h1>
@@ -280,18 +285,12 @@
               Play a few more rapid or classical games and re-analyze.
             {/if}
           </p>
-          <div class="diag-cta">
+          <div class="diag-foot">
             <button class="cta-tertiary" on:click={reanalyze}>Re-analyze / change account</button>
           </div>
 
         {:else}
           {#if weakestStat}
-            {#if outcome?.kind === 'decided_earlier'}
-              <div class="verdict-stat">
-                <strong>{alreadyBehindCount}/{outcomeEvidenceTotal}</strong>
-                <span>already worse before the ending</span>
-              </div>
-            {/if}
             <h1 class="diag-title">
               {outcome?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
             </h1>
@@ -345,10 +344,10 @@
           {/if}
 
           {#if weakestStat && outcome?.canPrescribe}
-            <a class="repair-cta" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category, completed_sessions: repairSessionsComplete })}>
-              <span class="repair-icon" aria-hidden="true">{repairSessionsComplete}/{REPAIR_PLAN_SESSIONS}</span>
-              <span class="repair-copy">
-                <span class="repair-eyebrow">
+            <a class="diag-cta" style="--accent: #43c76a" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category, completed_sessions: repairSessionsComplete })}>
+              <span class="diag-cta-icon" aria-hidden="true">{repairSessionsComplete}/{REPAIR_PLAN_SESSIONS}</span>
+              <span class="diag-cta-copy">
+                <span class="diag-cta-eyebrow">
                   {repairPlanFinished ? 'Repair cycle complete' : repairSessionsComplete ? 'Continue your programme' : 'Your prescribed programme'}
                 </span>
                 <strong>
@@ -366,34 +365,36 @@
                       : 'Fourteen focused sessions built from this diagnosis, with your real-game rematches included.'}
                 </span>
               </span>
-              <span class="repair-arrow" aria-hidden="true">→</span>
+              <span class="diag-cta-arrow" aria-hidden="true">→</span>
             </a>
           {:else if outcome?.kind === 'single_turning_point'}
-            <a class="repair-cta review-only" href="/plan" on:click={() => track('single_turning_point_opened', { category: weakestStat?.category })}>
-              <span class="repair-icon">1</span>
-              <span class="repair-copy">
-                <span class="repair-eyebrow">One verified moment</span>
+            <a class="diag-cta" style="--accent: #a78bfa" href="/plan" on:click={() => track('single_turning_point_opened', { category: weakestStat?.category })}>
+              <span class="diag-cta-icon" aria-hidden="true">1</span>
+              <span class="diag-cta-copy">
+                <span class="diag-cta-eyebrow">One verified moment</span>
                 <strong>Replay it before calling it a weakness</strong>
                 <span>Review the position from immediately before the result changed.</span>
               </span>
-              <span class="repair-arrow" aria-hidden="true">→</span>
+              <span class="diag-cta-arrow" aria-hidden="true">→</span>
             </a>
           {:else if outcome}
-            <a class="honest-result" href="/profile/losses">
-              <span class="honest-icon" aria-hidden="true">↗</span>
-              <div>
-                <small>Your useful next step</small>
+            <a class="diag-cta" style="--accent: #60a5fa" href="/profile/losses">
+              <span class="diag-cta-icon" aria-hidden="true">↗</span>
+              <span class="diag-cta-copy">
+                <span class="diag-cta-eyebrow">Your useful next step</span>
                 <strong>See where those games actually went wrong</strong>
                 <span>Open the game-by-game evidence and find the earlier moments costing you points.</span>
-              </div>
-              <span class="honest-arrow" aria-hidden="true">→</span>
+              </span>
+              <span class="diag-cta-arrow" aria-hidden="true">→</span>
             </a>
           {/if}
 
-          <div class="diag-mini">
+          <div class="diag-foot">
             <button class="cta-tertiary" on:click={reanalyze}>Re-analyze / change account</button>
-            <span class="diag-mini-sep">·</span>
-            <a class="cta-tertiary" href="/profile/losses">Every loss, explained →</a>
+            {#if !(outcome && !outcome.canPrescribe && outcome.kind !== 'single_turning_point')}
+              <span class="diag-foot-sep">·</span>
+              <a class="cta-tertiary" href="/profile/losses">Every loss, explained →</a>
+            {/if}
           </div>
         {/if}
       </div>
@@ -573,69 +574,65 @@
 
   /* ── Diagnosis hero ──────────────────────────────────────────────────── */
   .diag {
-    position: relative; max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 38px);
-    overflow: hidden; border: 1px solid #2b2a26; border-radius: 22px;
-    background: radial-gradient(circle at 94% 0%, rgba(255,255,255,0.055), transparent 34%), linear-gradient(145deg, #191815, #11110f);
-    box-shadow: 0 26px 70px -48px rgba(0,0,0,0.95);
+    position: relative; max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 34px);
+    border: 1px solid #2b2925; border-radius: 20px;
+    background: linear-gradient(158deg, #1d1c19, #151310);
   }
-  .diag::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 1px rgba(255,255,255,0.035); }
-  .diag.diag-plan { border-color: rgba(67,199,106,0.35); background: radial-gradient(circle at 92% 8%, rgba(67,199,106,0.16), transparent 36%), linear-gradient(145deg, #181b15, #10120f); }
-  .diag.diag-no-plan { border-color: rgba(96,165,250,0.34); background: radial-gradient(circle at 92% 8%, rgba(96,165,250,0.17), transparent 36%), linear-gradient(145deg, #15191d, #101112); }
+  .diag.diag-plan { border-color: color-mix(in srgb, #43c76a 30%, #2b2925); }
+  .diag.diag-no-plan { border-color: color-mix(in srgb, #60a5fa 30%, #2b2925); }
+
+  .diag-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 13px; }
   .diag-eyebrow {
     font-size: 0.68rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
-    color: #9a978f; margin: 0 0 13px;
+    color: #9a978f; margin: 0;
   }
   .diag-handle { color: #c0bdb5; text-transform: none; letter-spacing: 0; }
   .diag-title {
-    position: relative; z-index: 1; max-width: 17ch; font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 900; letter-spacing: -0.045em;
-    line-height: 1.03; margin: 0 0 14px; color: #fff;
+    max-width: 19ch; font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 900; letter-spacing: -0.04em;
+    line-height: 1.08; margin: 0 0 12px; color: #fff;
   }
-  .diag-lead { position: relative; z-index: 1; color: #bdb9b0; font-size: 0.98rem; line-height: 1.58; margin: 0 0 22px; max-width: 58ch; }
-  .verdict-stat { position: absolute; z-index: 1; top: 34px; right: 38px; display: flex; width: 150px; flex-direction: column; padding: 18px; border: 1px solid rgba(96,165,250,0.28); border-radius: 16px; background: rgba(7,14,22,0.46); box-shadow: 0 18px 50px -30px rgba(96,165,250,0.8); }
-  .verdict-stat strong { color: #93c5fd; font-size: 2rem; line-height: 1; letter-spacing: -0.06em; }
-  .verdict-stat span { margin-top: 7px; color: #a8b4c2; font-size: 0.68rem; line-height: 1.35; }
+  .diag-lead { color: #bdb9b0; font-size: 0.95rem; line-height: 1.58; margin: 0 0 20px; max-width: 58ch; }
 
-  .diag-trend {
-    margin: -14px 0 22px; font-size: 0.82rem; font-weight: 700; color: #8f8c85;
+  .diag-badge {
+    flex-shrink: 0; white-space: nowrap;
+    font-size: 0.68rem; font-weight: 700; color: #a8b4c2;
+    padding: 6px 12px; border-radius: 999px;
+    background: color-mix(in srgb, #60a5fa 13%, transparent);
+    border: 1px solid color-mix(in srgb, #60a5fa 30%, transparent);
   }
+  .diag-badge strong { color: #93c5fd; font-weight: 900; }
+
+  .diag-trend { margin: -12px 0 20px; font-size: 0.82rem; font-weight: 700; color: #8f8c85; }
   .diag-trend.trend-down { color: #43c76a; }
   .diag-trend.trend-up { color: #e0715c; }
 
-  .diag-mini { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+  .diag-foot { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
   .cta-tertiary {
     background: none; border: none; cursor: pointer;
     color: #6f6c66; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 2px 0;
   }
   .cta-tertiary:hover { color: #a8a49c; text-decoration: underline; }
 
-  .repair-cta {
-    display: flex; align-items: center; gap: 14px; margin-top: 24px; padding: 17px;
+  /* Single shared shape for every diagnosis CTA — mirrors the training cards' restraint. */
+  .diag-cta {
+    --accent-text: color-mix(in srgb, var(--accent) 66%, #fff);
+    display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 18px;
     color: inherit; text-decoration: none; border-radius: 16px;
-    background: linear-gradient(135deg, rgba(67,199,106,0.12), rgba(67,199,106,0.035));
-    border: 1px solid rgba(67,199,106,0.32); transition: transform 0.18s, border-color 0.18s;
+    border: 1px solid #2b2925; background: linear-gradient(158deg, #201f1b, #17150f);
+    transition: transform 0.18s ease, border-color 0.18s ease;
   }
-  .repair-cta:hover { transform: translateY(-2px); border-color: rgba(67,199,106,0.55); }
-  .repair-cta.review-only { border-color: rgba(167,139,250,0.35); background: linear-gradient(135deg, rgba(167,139,250,0.11), rgba(167,139,250,0.03)); }
-  .repair-cta.review-only .repair-icon { color: #c4b5fd; background: rgba(167,139,250,0.13); box-shadow: inset 0 0 0 1px rgba(167,139,250,0.28); }
-  .repair-cta.review-only .repair-eyebrow, .repair-cta.review-only .repair-arrow { color: #c4b5fd; }
-  .repair-icon {
-    width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center;
-    border-radius: 50%; background: #18341f; color: #53d278; font-size: 0.9rem; font-weight: 900;
-    box-shadow: inset 0 0 0 1px rgba(83,210,120,0.28);
+  .diag-cta:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, #2b2925); }
+  .diag-cta-icon {
+    width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
+    border-radius: 12px; color: var(--accent); font-size: 0.8rem; font-weight: 900;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
-  .repair-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 3px; }
-  .repair-eyebrow { color: #53d278; font-size: 0.65rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
-  .repair-copy strong { color: #f2f0ec; font-size: 0.98rem; }
-  .repair-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
-  .repair-arrow { color: #53d278; font-size: 1.3rem; font-weight: 900; }
-  .honest-result { position: relative; z-index: 1; display: flex; align-items: center; gap: 13px; max-width: 670px; margin-top: 20px; padding: 16px 17px; color: inherit; text-decoration: none; border: 1px solid rgba(96,165,250,0.38); border-radius: 15px; background: linear-gradient(120deg, rgba(96,165,250,0.14), rgba(96,165,250,0.045)); transition: transform 0.18s, border-color 0.18s, background 0.18s; }
-  .honest-result:hover { transform: translateY(-2px); border-color: rgba(96,165,250,0.7); background: linear-gradient(120deg, rgba(96,165,250,0.2), rgba(96,165,250,0.07)); }
-  .honest-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; color: #bfdbfe; background: rgba(96,165,250,0.17); border: 1px solid rgba(147,197,253,0.22); font-weight: 900; }
-  .honest-result div { display: flex; flex-direction: column; gap: 3px; }
-  .honest-result small { color: #7fb7f7; font-size: 0.6rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
-  .honest-result strong { color: #f1f5f9; font-size: 0.9rem; }
-  .honest-result div span { color: #9ca8b5; font-size: 0.75rem; line-height: 1.45; }
-  .honest-arrow { margin-left: auto; color: #93c5fd; font-size: 1.25rem; font-weight: 900; }
+  .diag-cta-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .diag-cta-eyebrow { color: var(--accent-text); font-size: 0.63rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .diag-cta-copy strong { color: #f2f0ec; font-size: 0.96rem; }
+  .diag-cta-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
+  .diag-cta-arrow { flex-shrink: 0; color: var(--accent-text); font-size: 1.1rem; font-weight: 900; }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
   .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }
@@ -675,7 +672,7 @@
   @media (max-width: 900px) {
     .connect { grid-template-columns: 1fr; max-width: 650px; }
     .connect-title { max-width: 14ch; }
-    .verdict-stat { position: static; width: auto; max-width: 230px; margin: 0 0 18px; }
+    .diag-head { flex-wrap: wrap; }
   }
   @media (max-width: 640px) {
     .conn-form { display: flex; flex-direction: column; }
@@ -683,7 +680,7 @@
     .stage-row { gap: 5px; }
     .diag { padding: 22px 19px; border-radius: 18px; }
     .diag-title { font-size: 2rem; }
-    .honest-result { align-items: flex-start; }
-    .honest-arrow { display: none; }
+    .diag-cta { align-items: flex-start; }
+    .diag-cta-arrow { display: none; }
   }
 </style>
