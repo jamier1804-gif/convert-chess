@@ -5,6 +5,316 @@
   "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
   "lines": [
     {
+      "id": "vancura-defense",
+      "name": "Vancura Defense",
+      "techniqueSummary": "Rook vs rook and pawn, pawn on the 6th rank but not a rook pawn. Attack the pawn from the side rank instead of blockading in front of it — the attacking king can never both defend the pawn and escort it, and once the attacking rook has to step in front to shield the pawn from your side-attack, you start checking it from a distance, forever.",
+      "distinctnessNote": "The baseline Vancura setup: an e-pawn on the 6th, attacking rook already forced to shield it from the side, defending king tucked in the near corner.",
+      "startFen": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "h1g2",
+          "fenBefore": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "fenAfter": "8/4r3/1R2p3/4k3/8/8/6K1/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e5f5",
+          "fenBefore": "8/4r3/1R2p3/4k3/8/8/6K1/8 b - - 1 1",
+          "fenAfter": "8/4r3/1R2p3/5k2/8/8/6K1/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "g2f1",
+          "fenBefore": "8/4r3/1R2p3/5k2/8/8/6K1/8 w - - 2 2",
+          "fenAfter": "8/4r3/1R2p3/5k2/8/8/8/5K2 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra7",
+          "moveUci": "e7a7",
+          "fenBefore": "8/4r3/1R2p3/5k2/8/8/8/5K2 b - - 3 2",
+          "fenAfter": "8/r7/1R2p3/5k2/8/8/8/5K2 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f1e2",
+          "fenBefore": "8/r7/1R2p3/5k2/8/8/8/5K2 w - - 4 3",
+          "fenAfter": "8/r7/1R2p3/5k2/8/8/4K3/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/r7/1R2p3/5k2/8/8/4K3/8 b - - 5 3",
+          "fenAfter": "8/r7/1R2p3/4k3/8/8/4K3/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf3",
+          "moveUci": "e2f3",
+          "fenBefore": "8/r7/1R2p3/4k3/8/8/4K3/8 w - - 6 4",
+          "fenAfter": "8/r7/1R2p3/4k3/8/5K2/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ra3+",
+          "moveUci": "a7a3",
+          "fenBefore": "8/r7/1R2p3/4k3/8/5K2/8/8 b - - 7 4",
+          "fenAfter": "8/8/1R2p3/4k3/8/r4K2/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f3e2",
+          "fenBefore": "8/8/1R2p3/4k3/8/r4K2/8/8 w - - 8 5",
+          "fenAfter": "8/8/1R2p3/4k3/8/r7/4K3/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/1R2p3/4k3/8/r7/4K3/8 b - - 9 5",
+          "fenAfter": "8/8/1R2p3/4k3/8/8/r3K3/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/1R2p3/4k3/8/8/r3K3/8 w - - 10 6",
+          "fenAfter": "8/8/1R2p3/4k3/8/4K3/r7/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/1R2p3/4k3/8/4K3/r7/8 b - - 11 6",
+          "fenAfter": "8/8/1R2p3/4k3/8/r3K3/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e3d2",
+          "fenBefore": "8/8/1R2p3/4k3/8/r3K3/8/8 w - - 12 7",
+          "fenAfter": "8/8/1R2p3/4k3/8/r7/3K4/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "a3a8",
+          "fenBefore": "8/8/1R2p3/4k3/8/r7/3K4/8 b - - 13 7",
+          "fenAfter": "r7/8/1R2p3/4k3/8/8/3K4/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb4",
+          "moveUci": "b6b4",
+          "fenBefore": "r7/8/1R2p3/4k3/8/8/3K4/8 w - - 14 8",
+          "fenAfter": "r7/8/4p3/4k3/1R6/8/3K4/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "a8a2",
+          "fenBefore": "r7/8/4p3/4k3/1R6/8/3K4/8 b - - 15 8",
+          "fenAfter": "8/8/4p3/4k3/1R6/8/r2K4/8 w - - 16 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "vancura-defense-variant-1",
+          "fen": "8/3r4/R2p4/3k4/8/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "vancura-defense-variant-2",
+          "fen": "8/3r4/3p2R1/3k4/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "vancura-defense-variant-3",
+          "fen": "8/4r3/4p2R/4k3/8/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "vancura-defense-variant-4",
+          "fen": "8/4r3/1R2p3/5k2/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "vancura-defense-variant-5",
+          "fen": "8/4r3/1R2p3/3k4/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "vancura-defense-variant-6",
+          "fen": "8/4r3/1R2p3/8/4k3/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "vancura-defense-variant-7",
+          "fen": "8/4r3/1R2pk2/8/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "vancura-defense-variant-8",
+          "fen": "8/4r3/1R2p3/8/3k4/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "vancura-defense-variant-9",
+          "fen": "8/4r3/1R2p3/8/5k2/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "vancura-defense-variant-10",
+          "fen": "8/4r3/1R2p3/6k1/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "vancura-defense-variant-11",
+          "fen": "8/4r3/1R2p3/2k5/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "vancura-defense-variant-12",
+          "fen": "8/4r3/1R2p3/8/8/4k3/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "vancura-defense-variant-13",
+          "fen": "8/5r2/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "vancura-defense-variant-14",
+          "fen": "8/3r4/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "vancura-defense-variant-15",
+          "fen": "4r3/8/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "vancura-defense-variant-16",
+          "fen": "5r2/8/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "vancura-defense-variant-17",
+          "fen": "8/8/1R1rp3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "vancura-defense-variant-18",
+          "fen": "8/8/1R2pr2/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "vancura-defense-variant-19",
+          "fen": "3r4/8/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "vancura-defense-variant-20",
+          "fen": "8/2r5/1R2p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "vancura-defense-variant-21",
+          "fen": "8/4r3/2R1p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "vancura-defense-variant-22",
+          "fen": "8/4r3/R3p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "vancura-defense-variant-23",
+          "fen": "1R6/4r3/4p3/4k3/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "vancura-defense-variant-24",
+          "fen": "8/4r3/4p3/4k3/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-2"
+        }
+      ]
+    },
+    {
       "id": "pawn-on-seventh",
       "name": "Pawn on the Seventh",
       "techniqueSummary": "The pawn is one step from queening and the attacking rook is already shielding it from your side-attack — it doesn't matter how close the pawn is. The distance checks hold just as well as they would three moves earlier.",
@@ -24,122 +334,122 @@
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Rc8",
-          "moveUci": "e8c8",
+          "moveSan": "Rg8+",
+          "moveUci": "e8g8",
           "fenBefore": "4r3/1R2p3/4k3/8/8/8/8/6K1 b - - 1 1",
-          "fenAfter": "2r5/1R2p3/4k3/8/8/8/8/6K1 w - - 2 2"
+          "fenAfter": "6r1/1R2p3/4k3/8/8/8/8/6K1 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
           "moveSan": "Kf2",
           "moveUci": "g1f2",
-          "fenBefore": "2r5/1R2p3/4k3/8/8/8/8/6K1 w - - 2 2",
-          "fenAfter": "2r5/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2"
+          "fenBefore": "6r1/1R2p3/4k3/8/8/8/8/6K1 w - - 2 2",
+          "fenAfter": "6r1/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Rc2+",
-          "moveUci": "c8c2",
-          "fenBefore": "2r5/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2",
-          "fenAfter": "8/1R2p3/4k3/8/8/8/2r2K2/8 w - - 4 3"
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "6r1/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2",
+          "fenAfter": "6r1/1R2pk2/8/8/8/8/5K2/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kf3",
-          "moveUci": "f2f3",
-          "fenBefore": "8/1R2p3/4k3/8/8/8/2r2K2/8 w - - 4 3",
-          "fenAfter": "8/1R2p3/4k3/8/8/5K2/2r5/8 b - - 5 3"
+          "moveSan": "Rb1",
+          "moveUci": "b7b1",
+          "fenBefore": "6r1/1R2pk2/8/8/8/8/5K2/8 w - - 4 3",
+          "fenAfter": "6r1/4pk2/8/8/8/8/5K2/1R6 b - - 5 3"
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Rc3+",
-          "moveUci": "c2c3",
-          "fenBefore": "8/1R2p3/4k3/8/8/5K2/2r5/8 b - - 5 3",
-          "fenAfter": "8/1R2p3/4k3/8/8/2r2K2/8/8 w - - 6 4"
+          "moveSan": "Rg4",
+          "moveUci": "g8g4",
+          "fenBefore": "6r1/4pk2/8/8/8/8/5K2/1R6 b - - 5 3",
+          "fenAfter": "8/4pk2/8/8/6r1/8/5K2/1R6 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "f3f4",
-          "fenBefore": "8/1R2p3/4k3/8/8/2r2K2/8/8 w - - 6 4",
-          "fenAfter": "8/1R2p3/4k3/8/5K2/2r5/8/8 b - - 7 4"
+          "moveSan": "Rb8",
+          "moveUci": "b1b8",
+          "fenBefore": "8/4pk2/8/8/6r1/8/5K2/1R6 w - - 6 4",
+          "fenAfter": "1R6/4pk2/8/8/6r1/8/5K2/8 b - - 7 4"
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Rc8",
-          "moveUci": "c3c8",
-          "fenBefore": "8/1R2p3/4k3/8/5K2/2r5/8/8 b - - 7 4",
-          "fenAfter": "2r5/1R2p3/4k3/8/5K2/8/8/8 w - - 8 5"
+          "moveSan": "Rd4",
+          "moveUci": "g4d4",
+          "fenBefore": "1R6/4pk2/8/8/6r1/8/5K2/8 b - - 7 4",
+          "fenAfter": "1R6/4pk2/8/8/3r4/8/5K2/8 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Rb6+",
-          "moveUci": "b7b6",
-          "fenBefore": "2r5/1R2p3/4k3/8/5K2/8/8/8 w - - 8 5",
-          "fenAfter": "2r5/4p3/1R2k3/8/5K2/8/8/8 b - - 9 5"
+          "moveSan": "Ra8",
+          "moveUci": "b8a8",
+          "fenBefore": "1R6/4pk2/8/8/3r4/8/5K2/8 w - - 8 5",
+          "fenAfter": "R7/4pk2/8/8/3r4/8/5K2/8 b - - 9 5"
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "e6d5",
-          "fenBefore": "2r5/4p3/1R2k3/8/5K2/8/8/8 b - - 9 5",
-          "fenAfter": "2r5/4p3/1R6/3k4/5K2/8/8/8 w - - 10 6"
+          "moveSan": "Rd3",
+          "moveUci": "d4d3",
+          "fenBefore": "R7/4pk2/8/8/3r4/8/5K2/8 b - - 9 5",
+          "fenAfter": "R7/4pk2/8/8/8/3r4/5K2/8 w - - 10 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Rb5+",
-          "moveUci": "b6b5",
-          "fenBefore": "2r5/4p3/1R6/3k4/5K2/8/8/8 w - - 10 6",
-          "fenAfter": "2r5/4p3/8/1R1k4/5K2/8/8/8 b - - 11 6"
+          "moveSan": "Rb8",
+          "moveUci": "a8b8",
+          "fenBefore": "R7/4pk2/8/8/8/3r4/5K2/8 w - - 10 6",
+          "fenAfter": "1R6/4pk2/8/8/8/3r4/5K2/8 b - - 11 6"
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "d5e6",
-          "fenBefore": "2r5/4p3/8/1R1k4/5K2/8/8/8 b - - 11 6",
-          "fenAfter": "2r5/4p3/4k3/1R6/5K2/8/8/8 w - - 12 7"
+          "moveSan": "e6",
+          "moveUci": "e7e6",
+          "fenBefore": "1R6/4pk2/8/8/8/3r4/5K2/8 b - - 11 6",
+          "fenAfter": "1R6/5k2/4p3/8/8/3r4/5K2/8 w - - 0 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Re5+",
-          "moveUci": "b5e5",
-          "fenBefore": "2r5/4p3/4k3/1R6/5K2/8/8/8 w - - 12 7",
-          "fenAfter": "2r5/4p3/4k3/4R3/5K2/8/8/8 b - - 13 7"
+          "moveSan": "Rb6",
+          "moveUci": "b8b6",
+          "fenBefore": "1R6/5k2/4p3/8/8/3r4/5K2/8 w - - 0 7",
+          "fenAfter": "8/5k2/1R2p3/8/8/3r4/5K2/8 b - - 1 7"
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "e6f7",
-          "fenBefore": "2r5/4p3/4k3/4R3/5K2/8/8/8 b - - 13 7",
-          "fenAfter": "2r5/4pk2/8/4R3/5K2/8/8/8 w - - 14 8"
+          "moveSan": "Rc3",
+          "moveUci": "d3c3",
+          "fenBefore": "8/5k2/1R2p3/8/8/3r4/5K2/8 b - - 1 7",
+          "fenAfter": "8/5k2/1R2p3/8/8/2r5/5K2/8 w - - 2 8"
         },
         {
           "ply": 15,
           "mover": "white",
-          "moveSan": "Re4",
-          "moveUci": "e5e4",
-          "fenBefore": "2r5/4pk2/8/4R3/5K2/8/8/8 w - - 14 8",
-          "fenAfter": "2r5/4pk2/8/8/4RK2/8/8/8 b - - 15 8"
+          "moveSan": "Rb1",
+          "moveUci": "b6b1",
+          "fenBefore": "8/5k2/1R2p3/8/8/2r5/5K2/8 w - - 2 8",
+          "fenAfter": "8/5k2/4p3/8/8/2r5/5K2/1R6 b - - 3 8"
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "Rh8",
-          "moveUci": "c8h8",
-          "fenBefore": "2r5/4pk2/8/8/4RK2/8/8/8 b - - 15 8",
-          "fenAfter": "7r/4pk2/8/8/4RK2/8/8/8 w - - 16 9"
+          "moveSan": "Ke7",
+          "moveUci": "f7e7",
+          "fenBefore": "8/5k2/4p3/8/8/2r5/5K2/1R6 b - - 3 8",
+          "fenAfter": "8/4k3/4p3/8/8/2r5/5K2/1R6 w - - 4 9"
         }
       ],
       "planCheckpoints": [],
@@ -308,6 +618,316 @@
       ]
     },
     {
+      "id": "d-file-vancura",
+      "name": "D-File Vancura",
+      "techniqueSummary": "Same idea, one file over: the pawn is on d6 instead of e6. The side-attack and distance-checks hold exactly the same way.",
+      "distinctnessNote": "A d-file version — verifies the technique isn't an e-file quirk.",
+      "startFen": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "fenAfter": "8/3r4/3p4/3k4/6R1/8/8/1K6 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Re7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3r4/3p4/3k4/6R1/8/8/1K6 b - - 1 1",
+          "fenAfter": "8/4r3/3p4/3k4/6R1/8/8/1K6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "b1c2",
+          "fenBefore": "8/4r3/3p4/3k4/6R1/8/8/1K6 w - - 2 2",
+          "fenAfter": "8/4r3/3p4/3k4/6R1/8/2K5/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rf7",
+          "moveUci": "e7f7",
+          "fenBefore": "8/4r3/3p4/3k4/6R1/8/2K5/8 b - - 3 2",
+          "fenAfter": "8/5r2/3p4/3k4/6R1/8/2K5/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "c2c3",
+          "fenBefore": "8/5r2/3p4/3k4/6R1/8/2K5/8 w - - 4 3",
+          "fenAfter": "8/5r2/3p4/3k4/6R1/2K5/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rf3+",
+          "moveUci": "f7f3",
+          "fenBefore": "8/5r2/3p4/3k4/6R1/2K5/8/8 b - - 5 3",
+          "fenAfter": "8/8/3p4/3k4/6R1/2K2r2/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/3p4/3k4/6R1/2K2r2/8/8 w - - 6 4",
+          "fenAfter": "8/8/3p4/3k4/6R1/5r2/2K5/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/8/3p4/3k4/6R1/5r2/2K5/8 b - - 7 4",
+          "fenAfter": "8/8/3p4/2k5/6R1/5r2/2K5/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/3p4/2k5/6R1/5r2/2K5/8 w - - 8 5",
+          "fenAfter": "8/8/3p4/2k5/6R1/5r2/3K4/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rf1",
+          "moveUci": "f3f1",
+          "fenBefore": "8/8/3p4/2k5/6R1/5r2/3K4/8 b - - 9 5",
+          "fenAfter": "8/8/3p4/2k5/6R1/8/3K4/5r2 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rg2",
+          "moveUci": "g4g2",
+          "fenBefore": "8/8/3p4/2k5/6R1/8/3K4/5r2 w - - 10 6",
+          "fenAfter": "8/8/3p4/2k5/8/8/3K2R1/5r2 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rh1",
+          "moveUci": "f1h1",
+          "fenBefore": "8/8/3p4/2k5/8/8/3K2R1/5r2 b - - 11 6",
+          "fenAfter": "8/8/3p4/2k5/8/8/3K2R1/7r w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg4",
+          "moveUci": "g2g4",
+          "fenBefore": "8/8/3p4/2k5/8/8/3K2R1/7r w - - 12 7",
+          "fenAfter": "8/8/3p4/2k5/6R1/8/3K4/7r b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rh3",
+          "moveUci": "h1h3",
+          "fenBefore": "8/8/3p4/2k5/6R1/8/3K4/7r b - - 13 7",
+          "fenAfter": "8/8/3p4/2k5/6R1/7r/3K4/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "g4e4",
+          "fenBefore": "8/8/3p4/2k5/6R1/7r/3K4/8 w - - 14 8",
+          "fenAfter": "8/8/3p4/2k5/4R3/7r/3K4/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ra3",
+          "moveUci": "h3a3",
+          "fenBefore": "8/8/3p4/2k5/4R3/7r/3K4/8 b - - 15 8",
+          "fenAfter": "8/8/3p4/2k5/4R3/r7/3K4/8 w - - 16 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "d-file-vancura-variant-1",
+          "fen": "8/4r3/4p3/4k3/7R/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "d-file-vancura-variant-2",
+          "fen": "8/4r3/4p3/4k3/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "d-file-vancura-variant-3",
+          "fen": "8/3r4/3p4/3k4/R7/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "d-file-vancura-variant-4",
+          "fen": "8/3r4/3p4/4k3/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-5",
+          "fen": "8/3r4/3p4/2k5/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-6",
+          "fen": "8/3r4/3pk3/8/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "d-file-vancura-variant-7",
+          "fen": "8/3r4/2kp4/8/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "d-file-vancura-variant-8",
+          "fen": "8/3r4/3p4/5k2/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "d-file-vancura-variant-9",
+          "fen": "8/3r4/3p4/1k6/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "d-file-vancura-variant-10",
+          "fen": "8/3r4/3p4/8/6R1/3k4/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "d-file-vancura-variant-11",
+          "fen": "8/4r3/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-12",
+          "fen": "8/2r5/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-13",
+          "fen": "3r4/8/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "d-file-vancura-variant-14",
+          "fen": "4r3/8/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "d-file-vancura-variant-15",
+          "fen": "8/8/2rp4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "d-file-vancura-variant-16",
+          "fen": "8/8/3pr3/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "d-file-vancura-variant-17",
+          "fen": "2r5/8/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "d-file-vancura-variant-18",
+          "fen": "8/5r2/3p4/3k4/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "d-file-vancura-variant-19",
+          "fen": "8/3r4/3p4/3k4/7R/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-20",
+          "fen": "8/3r4/3p4/3k4/5R2/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "d-file-vancura-variant-21",
+          "fen": "8/3r4/3p4/3k4/8/6R1/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-1"
+        },
+        {
+          "id": "d-file-vancura-variant-22",
+          "fen": "8/3r4/3p4/3k4/8/5R2/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,-1"
+        },
+        {
+          "id": "d-file-vancura-variant-23",
+          "fen": "8/3r4/3p4/3k4/8/7R/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,-1"
+        },
+        {
+          "id": "d-file-vancura-variant-24",
+          "fen": "8/3r4/3p4/3k4/4R3/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--2,0"
+        }
+      ]
+    },
+    {
       "id": "c-file-early",
       "name": "C-File, Pawn on the Fifth",
       "techniqueSummary": "The pawn hasn't reached the 6th rank yet, but the attacking rook has already had to commit to shielding it. The defense holds just as early as it does late.",
@@ -335,114 +955,114 @@
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "b1c2",
+          "moveSan": "Rh3",
+          "moveUci": "g3h3",
           "fenBefore": "8/8/4r3/2p5/2k5/6R1/8/1K6 w - - 2 2",
-          "fenAfter": "8/8/4r3/2p5/2k5/6R1/2K5/8 b - - 3 2"
+          "fenAfter": "8/8/4r3/2p5/2k5/7R/8/1K6 b - - 3 2"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Re2+",
-          "moveUci": "e6e2",
-          "fenBefore": "8/8/4r3/2p5/2k5/6R1/2K5/8 b - - 3 2",
-          "fenAfter": "8/8/8/2p5/2k5/6R1/2K1r3/8 w - - 4 3"
+          "moveSan": "Re4",
+          "moveUci": "e6e4",
+          "fenBefore": "8/8/4r3/2p5/2k5/7R/8/1K6 b - - 3 2",
+          "fenAfter": "8/8/8/2p5/2k1r3/7R/8/1K6 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kc1",
-          "moveUci": "c2c1",
-          "fenBefore": "8/8/8/2p5/2k5/6R1/2K1r3/8 w - - 4 3",
-          "fenAfter": "8/8/8/2p5/2k5/6R1/4r3/2K5 b - - 5 3"
+          "moveSan": "Rh1",
+          "moveUci": "h3h1",
+          "fenBefore": "8/8/8/2p5/2k1r3/7R/8/1K6 w - - 4 3",
+          "fenAfter": "8/8/8/2p5/2k1r3/8/8/1K5R b - - 5 3"
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Ra2",
-          "moveUci": "e2a2",
-          "fenBefore": "8/8/8/2p5/2k5/6R1/4r3/2K5 b - - 5 3",
-          "fenAfter": "8/8/8/2p5/2k5/6R1/r7/2K5 w - - 6 4"
+          "moveSan": "Kb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/8/2p5/2k1r3/8/8/1K5R b - - 5 3",
+          "fenAfter": "8/8/8/1kp5/4r3/8/8/1K5R w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Rg8",
-          "moveUci": "g3g8",
-          "fenBefore": "8/8/8/2p5/2k5/6R1/r7/2K5 w - - 6 4",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/r7/2K5 b - - 7 4"
+          "moveSan": "Rh2",
+          "moveUci": "h1h2",
+          "fenBefore": "8/8/8/1kp5/4r3/8/8/1K5R w - - 6 4",
+          "fenAfter": "8/8/8/1kp5/4r3/8/7R/1K6 b - - 7 4"
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Ra1+",
-          "moveUci": "a2a1",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/r7/2K5 b - - 7 4",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/8/r1K5 w - - 8 5"
+          "moveSan": "Re6",
+          "moveUci": "e4e6",
+          "fenBefore": "8/8/8/1kp5/4r3/8/7R/1K6 b - - 7 4",
+          "fenAfter": "8/8/4r3/1kp5/8/8/7R/1K6 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "c1b2",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/8/r1K5 w - - 8 5",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/1K6/r7 b - - 9 5"
+          "moveSan": "Ka2",
+          "moveUci": "b1a2",
+          "fenBefore": "8/8/4r3/1kp5/8/8/7R/1K6 w - - 8 5",
+          "fenAfter": "8/8/4r3/1kp5/8/8/K6R/8 b - - 9 5"
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Rd1",
-          "moveUci": "a1d1",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/1K6/r7 b - - 9 5",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/1K6/3r4 w - - 10 6"
+          "moveSan": "Re8",
+          "moveUci": "e6e8",
+          "fenBefore": "8/8/4r3/1kp5/8/8/K6R/8 b - - 9 5",
+          "fenAfter": "4r3/8/8/1kp5/8/8/K6R/8 w - - 10 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "b2c2",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/1K6/3r4 w - - 10 6",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/2K5/3r4 b - - 11 6"
+          "moveSan": "Rh4",
+          "moveUci": "h2h4",
+          "fenBefore": "4r3/8/8/1kp5/8/8/K6R/8 w - - 10 6",
+          "fenAfter": "4r3/8/8/1kp5/7R/8/K7/8 b - - 11 6"
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Re1",
-          "moveUci": "d1e1",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/2K5/3r4 b - - 11 6",
-          "fenAfter": "6R1/8/8/2p5/2k5/8/2K5/4r3 w - - 12 7"
+          "moveSan": "c4",
+          "moveUci": "c5c4",
+          "fenBefore": "4r3/8/8/1kp5/7R/8/K7/8 b - - 11 6",
+          "fenAfter": "4r3/8/8/1k6/2p4R/8/K7/8 w - - 0 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Rg4+",
-          "moveUci": "g8g4",
-          "fenBefore": "6R1/8/8/2p5/2k5/8/2K5/4r3 w - - 12 7",
-          "fenAfter": "8/8/8/2p5/2k3R1/8/2K5/4r3 b - - 13 7"
+          "moveSan": "Rh2",
+          "moveUci": "h4h2",
+          "fenBefore": "4r3/8/8/1k6/2p4R/8/K7/8 w - - 0 7",
+          "fenAfter": "4r3/8/8/1k6/2p5/8/K6R/8 b - - 1 7"
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c4d5",
-          "fenBefore": "8/8/8/2p5/2k3R1/8/2K5/4r3 b - - 13 7",
-          "fenAfter": "8/8/8/2pk4/6R1/8/2K5/4r3 w - - 14 8"
+          "moveSan": "Rd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4r3/8/8/1k6/2p5/8/K6R/8 b - - 1 7",
+          "fenAfter": "3r4/8/8/1k6/2p5/8/K6R/8 w - - 2 8"
         },
         {
           "ply": 15,
           "mover": "white",
-          "moveSan": "Kd3",
-          "moveUci": "c2d3",
-          "fenBefore": "8/8/8/2pk4/6R1/8/2K5/4r3 w - - 14 8",
-          "fenAfter": "8/8/8/2pk4/6R1/3K4/8/4r3 b - - 15 8"
+          "moveSan": "Rc2",
+          "moveUci": "h2c2",
+          "fenBefore": "3r4/8/8/1k6/2p5/8/K6R/8 w - - 2 8",
+          "fenAfter": "3r4/8/8/1k6/2p5/8/K1R5/8 b - - 3 8"
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "c4+",
-          "moveUci": "c5c4",
-          "fenBefore": "8/8/8/2pk4/6R1/3K4/8/4r3 b - - 15 8",
-          "fenAfter": "8/8/8/3k4/2p3R1/3K4/8/4r3 w - - 0 9"
+          "moveSan": "Kb4",
+          "moveUci": "b5b4",
+          "fenBefore": "3r4/8/8/1k6/2p5/8/K1R5/8 b - - 3 8",
+          "fenAfter": "3r4/8/8/8/1kp5/8/K1R5/8 w - - 4 9"
         }
       ],
       "planCheckpoints": [],
@@ -526,94 +1146,404 @@
         },
         {
           "id": "c-file-early-variant-12",
+          "fen": "8/8/1r6/2p5/2k5/6R1/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "c-file-early-variant-13",
           "fen": "8/2r5/8/2p5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br-0,1"
         },
         {
-          "id": "c-file-early-variant-13",
+          "id": "c-file-early-variant-14",
           "fen": "8/3r4/8/2p5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br-1,1"
         },
         {
-          "id": "c-file-early-variant-14",
+          "id": "c-file-early-variant-15",
           "fen": "8/8/8/1rp5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br--1,-1"
         },
         {
-          "id": "c-file-early-variant-15",
+          "id": "c-file-early-variant-16",
           "fen": "8/8/8/2pr4/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br-1,-1"
         },
         {
-          "id": "c-file-early-variant-16",
+          "id": "c-file-early-variant-17",
           "fen": "8/1r6/8/2p5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br--1,1"
         },
         {
-          "id": "c-file-early-variant-17",
+          "id": "c-file-early-variant-18",
           "fen": "8/8/4r3/2p5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br-2,0"
         },
         {
-          "id": "c-file-early-variant-18",
+          "id": "c-file-early-variant-19",
           "fen": "2r5/8/8/2p5/2k5/6R1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-br-0,2"
         },
         {
-          "id": "c-file-early-variant-19",
+          "id": "c-file-early-variant-20",
           "fen": "8/8/2r5/2p5/2k5/7R/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-wR-1,0"
         },
         {
-          "id": "c-file-early-variant-20",
+          "id": "c-file-early-variant-21",
           "fen": "8/8/2r5/2p5/2k5/5R2/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-wR--1,0"
         },
         {
-          "id": "c-file-early-variant-21",
+          "id": "c-file-early-variant-22",
           "fen": "8/8/2r5/2p5/2k5/8/6R1/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-wR-0,-1"
         },
         {
-          "id": "c-file-early-variant-22",
+          "id": "c-file-early-variant-23",
           "fen": "8/8/2r5/2p5/2k5/8/5R2/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-wR--1,-1"
         },
         {
-          "id": "c-file-early-variant-23",
+          "id": "c-file-early-variant-24",
           "fen": "8/8/2r5/2p5/2k5/8/7R/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,-1"
+        }
+      ]
+    },
+    {
+      "id": "f-file-vancura",
+      "name": "F-File Vancura",
+      "techniqueSummary": "The same defense on the kingside instead of the queenside — the barrier rank and distance checks don't care which side of the board they're on.",
+      "distinctnessNote": "An f-file pawn with the defending king in the opposite corner from every queenside line — checks the technique mirrors cleanly.",
+      "startFen": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "fenAfter": "8/5r2/5p2/5k2/1R6/8/8/6K1 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ra7",
+          "moveUci": "f7a7",
+          "fenBefore": "8/5r2/5p2/5k2/1R6/8/8/6K1 b - - 1 1",
+          "fenAfter": "8/r7/5p2/5k2/1R6/8/8/6K1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g1h2",
+          "fenBefore": "8/r7/5p2/5k2/1R6/8/8/6K1 w - - 2 2",
+          "fenAfter": "8/r7/5p2/5k2/1R6/8/7K/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra3",
+          "moveUci": "a7a3",
+          "fenBefore": "8/r7/5p2/5k2/1R6/8/7K/8 b - - 3 2",
+          "fenAfter": "8/8/5p2/5k2/1R6/r7/7K/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "h2g2",
+          "fenBefore": "8/8/5p2/5k2/1R6/r7/7K/8 w - - 4 3",
+          "fenAfter": "8/8/5p2/5k2/1R6/r7/6K1/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/5p2/5k2/1R6/r7/6K1/8 b - - 5 3",
+          "fenAfter": "8/8/5p2/5k2/1R6/8/r5K1/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "g2g3",
+          "fenBefore": "8/8/5p2/5k2/1R6/8/r5K1/8 w - - 6 4",
+          "fenAfter": "8/8/5p2/5k2/1R6/6K1/r7/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/5p2/5k2/1R6/6K1/r7/8 b - - 7 4",
+          "fenAfter": "8/8/5p2/5k2/1R6/r5K1/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g3h2",
+          "fenBefore": "8/8/5p2/5k2/1R6/r5K1/8/8 w - - 8 5",
+          "fenAfter": "8/8/5p2/5k2/1R6/r7/7K/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/5p2/5k2/1R6/r7/7K/8 b - - 9 5",
+          "fenAfter": "8/8/5p2/5k2/1R6/8/r6K/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kh3",
+          "moveUci": "h2h3",
+          "fenBefore": "8/8/5p2/5k2/1R6/8/r6K/8 w - - 10 6",
+          "fenAfter": "8/8/5p2/5k2/1R6/7K/r7/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/5p2/5k2/1R6/7K/r7/8 b - - 11 6",
+          "fenAfter": "8/8/5p2/5k2/1R6/r6K/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kh4",
+          "moveUci": "h3h4",
+          "fenBefore": "8/8/5p2/5k2/1R6/r6K/8/8 w - - 12 7",
+          "fenAfter": "8/8/5p2/5k2/1R5K/r7/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Re3",
+          "moveUci": "a3e3",
+          "fenBefore": "8/8/5p2/5k2/1R5K/r7/8/8 b - - 13 7",
+          "fenAfter": "8/8/5p2/5k2/1R5K/4r3/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb6",
+          "moveUci": "b4b6",
+          "fenBefore": "8/8/5p2/5k2/1R5K/4r3/8/8 w - - 14 8",
+          "fenAfter": "8/8/1R3p2/5k2/7K/4r3/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/8/1R3p2/5k2/7K/4r3/8/8 b - - 15 8",
+          "fenAfter": "8/8/1R3p2/4k3/7K/4r3/8/8 w - - 16 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "f-file-vancura-variant-1",
+          "fen": "8/4r3/4p3/4k3/R7/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "f-file-vancura-variant-2",
+          "fen": "8/2r5/2p5/2k5/6R1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "f-file-vancura-variant-3",
+          "fen": "8/3r4/3p4/3k4/7R/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "f-file-vancura-variant-4",
+          "fen": "8/5r2/5p2/6k1/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-5",
+          "fen": "8/5r2/5p2/4k3/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-6",
+          "fen": "8/5r2/5pk1/8/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "f-file-vancura-variant-7",
+          "fen": "8/5r2/4kp2/8/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "f-file-vancura-variant-8",
+          "fen": "8/5r2/5p2/7k/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "f-file-vancura-variant-9",
+          "fen": "8/5r2/5p2/3k4/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "f-file-vancura-variant-10",
+          "fen": "8/5r2/5p2/8/1R6/5k2/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "f-file-vancura-variant-11",
+          "fen": "8/6r1/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-12",
+          "fen": "8/4r3/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-13",
+          "fen": "5r2/8/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "f-file-vancura-variant-14",
+          "fen": "6r1/8/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "f-file-vancura-variant-15",
+          "fen": "8/8/4rp2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "f-file-vancura-variant-16",
+          "fen": "8/8/5pr1/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "f-file-vancura-variant-17",
+          "fen": "4r3/8/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "f-file-vancura-variant-18",
+          "fen": "8/3r4/5p2/5k2/1R6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "f-file-vancura-variant-19",
+          "fen": "8/5r2/5p2/5k2/2R5/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-20",
+          "fen": "8/5r2/5p2/5k2/R7/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "f-file-vancura-variant-21",
+          "fen": "8/5r2/5p2/5k2/8/1R6/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,-1"
+        },
+        {
+          "id": "f-file-vancura-variant-22",
+          "fen": "8/5r2/5p2/5k2/8/R7/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,-1"
+        },
+        {
+          "id": "f-file-vancura-variant-23",
+          "fen": "8/5r2/5p2/5k2/8/2R5/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-wR-1,-1"
         },
         {
-          "id": "c-file-early-variant-24",
-          "fen": "8/8/2r5/2p5/2k5/4R3/8/K7 w - - 0 1",
+          "id": "f-file-vancura-variant-24",
+          "fen": "8/5r2/5p2/5k2/3R4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
+          "transform": "nudge-wR-2,0"
         }
       ]
     },
@@ -629,130 +1559,130 @@
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rg1",
-          "moveUci": "g7g1",
+          "moveSan": "Rg3",
+          "moveUci": "g7g3",
           "fenBefore": "1r6/1p4R1/1k6/8/8/8/8/K7 w - - 0 1",
-          "fenAfter": "1r6/1p6/1k6/8/8/8/8/K5R1 b - - 1 1"
+          "fenAfter": "1r6/1p6/1k6/8/8/6R1/8/K7 b - - 1 1"
         },
         {
           "ply": 2,
           "mover": "black",
           "moveSan": "Rh8",
           "moveUci": "b8h8",
-          "fenBefore": "1r6/1p6/1k6/8/8/8/8/K5R1 b - - 1 1",
-          "fenAfter": "7r/1p6/1k6/8/8/8/8/K5R1 w - - 2 2"
+          "fenBefore": "1r6/1p6/1k6/8/8/6R1/8/K7 b - - 1 1",
+          "fenAfter": "7r/1p6/1k6/8/8/6R1/8/K7 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Rf1",
-          "moveUci": "g1f1",
-          "fenBefore": "7r/1p6/1k6/8/8/8/8/K5R1 w - - 2 2",
-          "fenAfter": "7r/1p6/1k6/8/8/8/8/K4R2 b - - 3 2"
+          "moveSan": "Kb2",
+          "moveUci": "a1b2",
+          "fenBefore": "7r/1p6/1k6/8/8/6R1/8/K7 w - - 2 2",
+          "fenAfter": "7r/1p6/1k6/8/8/6R1/1K6/8 b - - 3 2"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Rh2",
-          "moveUci": "h8h2",
-          "fenBefore": "7r/1p6/1k6/8/8/8/8/K4R2 b - - 3 2",
-          "fenAfter": "8/1p6/1k6/8/8/8/7r/K4R2 w - - 4 3"
+          "moveSan": "Rh4",
+          "moveUci": "h8h4",
+          "fenBefore": "7r/1p6/1k6/8/8/6R1/1K6/8 b - - 3 2",
+          "fenAfter": "8/1p6/1k6/8/7r/6R1/1K6/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rf6+",
-          "moveUci": "f1f6",
-          "fenBefore": "8/1p6/1k6/8/8/8/7r/K4R2 w - - 4 3",
-          "fenAfter": "8/1p6/1k3R2/8/8/8/7r/K7 b - - 5 3"
+          "moveSan": "Rb3+",
+          "moveUci": "g3b3",
+          "fenBefore": "8/1p6/1k6/8/7r/6R1/1K6/8 w - - 4 3",
+          "fenAfter": "8/1p6/1k6/8/7r/1R6/1K6/8 b - - 5 3"
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "b6c7",
-          "fenBefore": "8/1p6/1k3R2/8/8/8/7r/K7 b - - 5 3",
-          "fenAfter": "8/1pk5/5R2/8/8/8/7r/K7 w - - 6 4"
+          "moveSan": "Ka7",
+          "moveUci": "b6a7",
+          "fenBefore": "8/1p6/1k6/8/7r/1R6/1K6/8 b - - 5 3",
+          "fenAfter": "8/kp6/8/8/7r/1R6/1K6/8 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Rf7+",
-          "moveUci": "f6f7",
-          "fenBefore": "8/1pk5/5R2/8/8/8/7r/K7 w - - 6 4",
-          "fenAfter": "8/1pk2R2/8/8/8/8/7r/K7 b - - 7 4"
+          "moveSan": "Ra3+",
+          "moveUci": "b3a3",
+          "fenBefore": "8/kp6/8/8/7r/1R6/1K6/8 w - - 6 4",
+          "fenAfter": "8/kp6/8/8/7r/R7/1K6/8 b - - 7 4"
         },
         {
           "ply": 8,
           "mover": "black",
           "moveSan": "Kb6",
-          "moveUci": "c7b6",
-          "fenBefore": "8/1pk2R2/8/8/8/8/7r/K7 b - - 7 4",
-          "fenAfter": "8/1p3R2/1k6/8/8/8/7r/K7 w - - 8 5"
+          "moveUci": "a7b6",
+          "fenBefore": "8/kp6/8/8/7r/R7/1K6/8 b - - 7 4",
+          "fenAfter": "8/1p6/1k6/8/7r/R7/1K6/8 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Rf8",
-          "moveUci": "f7f8",
-          "fenBefore": "8/1p3R2/1k6/8/8/8/7r/K7 w - - 8 5",
-          "fenAfter": "5R2/1p6/1k6/8/8/8/7r/K7 b - - 9 5"
+          "moveSan": "Rf3",
+          "moveUci": "a3f3",
+          "fenBefore": "8/1p6/1k6/8/7r/R7/1K6/8 w - - 8 5",
+          "fenAfter": "8/1p6/1k6/8/7r/5R2/1K6/8 b - - 9 5"
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Ka5",
-          "moveUci": "b6a5",
-          "fenBefore": "5R2/1p6/1k6/8/8/8/7r/K7 b - - 9 5",
-          "fenAfter": "5R2/1p6/8/k7/8/8/7r/K7 w - - 10 6"
+          "moveSan": "Rh8",
+          "moveUci": "h4h8",
+          "fenBefore": "8/1p6/1k6/8/7r/5R2/1K6/8 b - - 9 5",
+          "fenAfter": "7r/1p6/1k6/8/8/5R2/1K6/8 w - - 10 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Rf5+",
-          "moveUci": "f8f5",
-          "fenBefore": "5R2/1p6/8/k7/8/8/7r/K7 w - - 10 6",
-          "fenAfter": "8/1p6/8/k4R2/8/8/7r/K7 b - - 11 6"
+          "moveSan": "Kc2",
+          "moveUci": "b2c2",
+          "fenBefore": "7r/1p6/1k6/8/8/5R2/1K6/8 w - - 10 6",
+          "fenAfter": "7r/1p6/1k6/8/8/5R2/2K5/8 b - - 11 6"
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a5a4",
-          "fenBefore": "8/1p6/8/k4R2/8/8/7r/K7 b - - 11 6",
-          "fenAfter": "8/1p6/8/5R2/k7/8/7r/K7 w - - 12 7"
+          "moveSan": "Rh2+",
+          "moveUci": "h8h2",
+          "fenBefore": "7r/1p6/1k6/8/8/5R2/2K5/8 b - - 11 6",
+          "fenAfter": "8/1p6/1k6/8/8/5R2/2K4r/8 w - - 12 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Rf8",
-          "moveUci": "f5f8",
-          "fenBefore": "8/1p6/8/5R2/k7/8/7r/K7 w - - 12 7",
-          "fenAfter": "5R2/1p6/8/8/k7/8/7r/K7 b - - 13 7"
+          "moveSan": "Kb3",
+          "moveUci": "c2b3",
+          "fenBefore": "8/1p6/1k6/8/8/5R2/2K4r/8 w - - 12 7",
+          "fenAfter": "8/1p6/1k6/8/8/1K3R2/7r/8 b - - 13 7"
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Re2",
-          "moveUci": "h2e2",
-          "fenBefore": "5R2/1p6/8/8/k7/8/7r/K7 b - - 13 7",
-          "fenAfter": "5R2/1p6/8/8/k7/8/4r3/K7 w - - 14 8"
+          "moveSan": "Rh7",
+          "moveUci": "h2h7",
+          "fenBefore": "8/1p6/1k6/8/8/1K3R2/7r/8 b - - 13 7",
+          "fenAfter": "8/1p5r/1k6/8/8/1K3R2/8/8 w - - 14 8"
         },
         {
           "ply": 15,
           "mover": "white",
-          "moveSan": "Rf7",
-          "moveUci": "f8f7",
-          "fenBefore": "5R2/1p6/8/8/k7/8/4r3/K7 w - - 14 8",
-          "fenAfter": "8/1p3R2/8/8/k7/8/4r3/K7 b - - 15 8"
+          "moveSan": "Kb2",
+          "moveUci": "b3b2",
+          "fenBefore": "8/1p5r/1k6/8/8/1K3R2/8/8 w - - 14 8",
+          "fenAfter": "8/1p5r/1k6/8/8/5R2/1K6/8 b - - 15 8"
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "b6",
-          "moveUci": "b7b6",
-          "fenBefore": "8/1p3R2/8/8/k7/8/4r3/K7 b - - 15 8",
-          "fenAfter": "8/5R2/1p6/8/k7/8/4r3/K7 w - - 0 9"
+          "moveSan": "Ka5",
+          "moveUci": "b6a5",
+          "fenBefore": "8/1p5r/1k6/8/8/5R2/1K6/8 b - - 15 8",
+          "fenAfter": "8/1p5r/8/k7/8/5R2/1K6/8 w - - 16 9"
         }
       ],
       "planCheckpoints": [],
