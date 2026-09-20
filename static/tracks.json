@@ -91,6 +91,55 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "minor-piece-endgames",
+      "title": "Minor Piece Endgames",
+      "description": "Bishops, knights, and the basic checkmate every player has to learn eventually.",
+      "courses": [
+        {
+          "id": "bishop-knight-mate",
+          "title": "Bishop and Knight Mate",
+          "description": "The classic hardest-to-learn basic checkmate — driving the lone king to the corner the bishop controls.",
+          "available": true
+        },
+        {
+          "id": "wrong-bishop",
+          "title": "The Wrong-Coloured Bishop",
+          "description": "A rook pawn and a bishop that can never control the queening square is just a draw.",
+          "available": true
+        },
+        {
+          "id": "opposite-bishops",
+          "title": "Opposite-Coloured Bishops",
+          "description": "Why extra pawns so often fail to win when the bishops are on opposite colours.",
+          "available": true
+        },
+        {
+          "id": "bishop-vs-knight",
+          "title": "Bishop vs Knight",
+          "description": "The one thing that IS tablebase-verifiable here: structures where the piece type itself decides the result.",
+          "available": true
+        },
+        {
+          "id": "knight-vs-pawns",
+          "title": "Knight vs Pawns",
+          "description": "When a lone knight can stop a passed pawn — and the rook-pawn cases where it can't.",
+          "available": true
+        },
+        {
+          "id": "bishop-vs-pawns",
+          "title": "Bishop vs Pawns",
+          "description": "When a lone bishop can stop a passed pawn — and when the wrong colour means it never could.",
+          "available": true
+        },
+        {
+          "id": "minor-piece-pawn-vs-minor",
+          "title": "Minor Piece and Pawn vs Minor Piece",
+          "description": "Same-piece endings up one pawn: when the extra pawn converts, and when a blockade holds the draw.",
+          "available": true
+        }
+      ]
     }
   ]
 }
