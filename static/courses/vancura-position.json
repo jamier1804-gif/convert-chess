@@ -1,0 +1,334 @@
+{
+  "id": "vancura-position",
+  "trackId": "rook-endgames",
+  "title": "The Vancura Defense",
+  "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
+  "lines": [
+    {
+      "id": "vancura-defense",
+      "name": "Vancura Defense",
+      "techniqueSummary": "Rook vs rook and pawn, pawn on the 6th rank but not a rook pawn. Attack the pawn from the side rank instead of blockading in front of it — the attacking king can never both defend the pawn and escort it, and once the attacking rook has to step in front to shield the pawn from your side-attack, you start checking it from a distance, forever.",
+      "distinctnessNote": "The baseline Vancura setup: a c-pawn on the 6th, defending rook already attacking it from the side rank, defending king cut off on the back rank.",
+      "startFen": "8/2k5/2p4R/8/8/8/8/r5K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "g1f2",
+          "fenBefore": "8/2k5/2p4R/8/8/8/8/r5K1 w - - 0 1",
+          "fenAfter": "8/2k5/2p4R/8/8/8/5K2/r7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "a1c1",
+          "fenBefore": "8/2k5/2p4R/8/8/8/5K2/r7 b - - 1 1",
+          "fenAfter": "8/2k5/2p4R/8/8/8/5K2/2r5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/2k5/2p4R/8/8/8/5K2/2r5 w - - 2 2",
+          "fenAfter": "8/2k5/2p4R/8/8/8/4K3/2r5 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "c1c3",
+          "fenBefore": "8/2k5/2p4R/8/8/8/4K3/2r5 b - - 3 2",
+          "fenAfter": "8/2k5/2p4R/8/8/2r5/4K3/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "h6h8",
+          "fenBefore": "8/2k5/2p4R/8/8/2r5/4K3/8 w - - 4 3",
+          "fenAfter": "7R/2k5/2p5/8/8/2r5/4K3/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c7b7",
+          "fenBefore": "7R/2k5/2p5/8/8/2r5/4K3/8 b - - 5 3",
+          "fenAfter": "7R/1k6/2p5/8/8/2r5/4K3/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "h8h1",
+          "fenBefore": "7R/1k6/2p5/8/8/2r5/4K3/8 w - - 6 4",
+          "fenAfter": "8/1k6/2p5/8/8/2r5/4K3/7R b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "b7b6",
+          "fenBefore": "8/1k6/2p5/8/8/2r5/4K3/7R b - - 7 4",
+          "fenAfter": "8/8/1kp5/8/8/2r5/4K3/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/1kp5/8/8/2r5/4K3/7R w - - 8 5",
+          "fenAfter": "8/8/1kp5/8/8/2r5/3K4/7R b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc4",
+          "moveUci": "c3c4",
+          "fenBefore": "8/8/1kp5/8/8/2r5/3K4/7R b - - 9 5",
+          "fenAfter": "8/8/1kp5/8/2r5/8/3K4/7R w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rh5",
+          "moveUci": "h1h5",
+          "fenBefore": "8/8/1kp5/8/2r5/8/3K4/7R w - - 10 6",
+          "fenAfter": "8/8/1kp5/7R/2r5/8/3K4/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rd4+",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/1kp5/7R/2r5/8/3K4/8 b - - 11 6",
+          "fenAfter": "8/8/1kp5/7R/3r4/8/3K4/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "d2c3",
+          "fenBefore": "8/8/1kp5/7R/3r4/8/3K4/8 w - - 12 7",
+          "fenAfter": "8/8/1kp5/7R/3r4/2K5/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/1kp5/7R/3r4/2K5/8/8 b - - 13 7",
+          "fenAfter": "8/8/1kp5/3r3R/8/2K5/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rh2",
+          "moveUci": "h5h2",
+          "fenBefore": "8/8/1kp5/3r3R/8/2K5/8/8 w - - 14 8",
+          "fenAfter": "8/8/1kp5/3r4/8/2K5/7R/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rg5",
+          "moveUci": "d5g5",
+          "fenBefore": "8/8/1kp5/3r4/8/2K5/7R/8 b - - 15 8",
+          "fenAfter": "8/8/1kp5/6r1/8/2K5/7R/8 w - - 16 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "vancura-defense-variant-1",
+          "fen": "8/2k5/2p4R/8/8/8/r7/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "vancura-defense-variant-2",
+          "fen": "8/2k5/2p4R/8/8/8/1r6/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "vancura-defense-variant-3",
+          "fen": "8/2k5/2p4R/8/8/r7/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,2"
+        }
+      ]
+    },
+    {
+      "id": "vancura-d-file",
+      "name": "D-File Vancura",
+      "techniqueSummary": "Same idea, one file over: the pawn is on d6 instead of c6, and the attacking king starts further back. The side-attack and distance-checks hold exactly the same way.",
+      "distinctnessNote": "A d-file version starting with the attacking king further from the action, verifying the technique still holds before the attacking king has fully advanced.",
+      "startFen": "8/3k4/3p4/8/7R/8/8/r5K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "g1f2",
+          "fenBefore": "8/3k4/3p4/8/7R/8/8/r5K1 w - - 0 1",
+          "fenAfter": "8/3k4/3p4/8/7R/8/5K2/r7 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ra5",
+          "moveUci": "a1a5",
+          "fenBefore": "8/3k4/3p4/8/7R/8/5K2/r7 b - - 1 1",
+          "fenAfter": "8/3k4/3p4/r7/7R/8/5K2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/3k4/3p4/r7/7R/8/5K2/8 w - - 2 2",
+          "fenAfter": "8/3k4/3p4/r7/7R/8/4K3/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "a5a8",
+          "fenBefore": "8/3k4/3p4/r7/7R/8/4K3/8 b - - 3 2",
+          "fenAfter": "r7/3k4/3p4/8/7R/8/4K3/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh5",
+          "moveUci": "h4h5",
+          "fenBefore": "r7/3k4/3p4/8/7R/8/4K3/8 w - - 4 3",
+          "fenAfter": "r7/3k4/3p4/7R/8/8/4K3/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rf8",
+          "moveUci": "a8f8",
+          "fenBefore": "r7/3k4/3p4/7R/8/8/4K3/8 b - - 5 3",
+          "fenAfter": "5r2/3k4/3p4/7R/8/8/4K3/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra5",
+          "moveUci": "h5a5",
+          "fenBefore": "5r2/3k4/3p4/7R/8/8/4K3/8 w - - 6 4",
+          "fenAfter": "5r2/3k4/3p4/R7/8/8/4K3/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "5r2/3k4/3p4/R7/8/8/4K3/8 b - - 7 4",
+          "fenAfter": "5r2/2k5/3p4/R7/8/8/4K3/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke1",
+          "moveUci": "e2e1",
+          "fenBefore": "5r2/2k5/3p4/R7/8/8/4K3/8 w - - 8 5",
+          "fenAfter": "5r2/2k5/3p4/R7/8/8/8/4K3 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5r2/2k5/3p4/R7/8/8/8/4K3 b - - 9 5",
+          "fenAfter": "6r1/2k5/3p4/R7/8/8/8/4K3 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "6r1/2k5/3p4/R7/8/8/8/4K3 w - - 10 6",
+          "fenAfter": "6r1/2k5/3p4/R7/8/8/3K4/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "6r1/2k5/3p4/R7/8/8/3K4/8 b - - 11 6",
+          "fenAfter": "6r1/8/1k1p4/R7/8/8/3K4/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "a5d5",
+          "fenBefore": "6r1/8/1k1p4/R7/8/8/3K4/8 w - - 12 7",
+          "fenAfter": "6r1/8/1k1p4/3R4/8/8/3K4/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "6r1/8/1k1p4/3R4/8/8/3K4/8 b - - 13 7",
+          "fenAfter": "6r1/8/2kp4/3R4/8/8/3K4/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra5",
+          "moveUci": "d5a5",
+          "fenBefore": "6r1/8/2kp4/3R4/8/8/3K4/8 w - - 14 8",
+          "fenAfter": "6r1/8/2kp4/R7/8/8/3K4/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rg3",
+          "moveUci": "g8g3",
+          "fenBefore": "6r1/8/2kp4/R7/8/8/3K4/8 b - - 15 8",
+          "fenAfter": "8/8/2kp4/R7/8/6r1/3K4/8 w - - 16 9"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "vancura-d-file-variant-1",
+          "fen": "8/3k4/3p4/8/7R/8/r7/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "vancura-d-file-variant-2",
+          "fen": "8/3k4/3p4/8/7R/8/1r6/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "vancura-d-file-variant-3",
+          "fen": "8/3k4/3p4/8/7R/r7/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,2"
+        }
+      ]
+    }
+  ]
+}

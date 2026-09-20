@@ -21,7 +21,7 @@
           "id": "vancura-position",
           "title": "The Vancura Defense",
           "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
-          "available": false
+          "available": true
         },
         {
           "id": "short-side-defense",
