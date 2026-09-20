@@ -11,7 +11,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Queen and an extra pawn vs queen: often still just a draw thanks to perpetual-check resources.';
+const techniqueSummary = 'Queen and an extra pawn vs queen: check the resulting pawn ending before trading queens — the extra pawn alone often isn\'t enough.';
 
 await buildFromReport({
   sources: [

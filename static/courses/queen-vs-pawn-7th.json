@@ -19,7 +19,8 @@
           "moveSan": "Qc6",
           "moveUci": "d5c6",
           "fenBefore": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
-          "fenAfter": "8/1K6/2Q5/8/8/8/1p6/1k6 b - - 1 1"
+          "fenAfter": "8/1K6/2Q5/8/8/8/1p6/1k6 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6."
         },
         {
           "ply": 2,
@@ -251,7 +252,8 @@
           "moveSan": "Kf1",
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/1K6/8/8/1Q6/6k1 b - - 2 15",
-          "fenAfter": "8/8/8/1K6/8/8/1Q6/5k2 w - - 3 16"
+          "fenAfter": "8/8/8/1K6/8/8/1Q6/5k2 w - - 3 16",
+          "coachText": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kf1."
         }
       ],
       "planCheckpoints": [],
@@ -357,7 +359,8 @@
           "moveSan": "Qc6",
           "moveUci": "d5c6",
           "fenBefore": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
-          "fenAfter": "8/3K4/2Q5/8/8/8/3p4/3k4 b - - 1 1"
+          "fenAfter": "8/3K4/2Q5/8/8/8/3p4/3k4 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6."
         },
         {
           "ply": 2,
@@ -549,7 +552,8 @@
           "moveSan": "Qg6#",
           "moveUci": "g2g6",
           "fenBefore": "8/8/7k/5K2/8/8/6Q1/8 w - - 11 13",
-          "fenAfter": "8/8/6Qk/5K2/8/8/8/8 b - - 12 13"
+          "fenAfter": "8/8/6Qk/5K2/8/8/8/8 b - - 12 13",
+          "coachText": "The king finally ran out of squares — checkmate. Play Qg6#."
         }
       ],
       "planCheckpoints": [],
@@ -662,7 +666,8 @@
           "moveSan": "Qd6",
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
-          "fenAfter": "8/4K3/3Q4/8/8/8/4p3/4k3 b - - 1 1"
+          "fenAfter": "8/4K3/3Q4/8/8/8/4p3/4k3 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qd6."
         },
         {
           "ply": 2,
@@ -894,7 +899,8 @@
           "moveSan": "Kh1",
           "moveUci": "g1h1",
           "fenBefore": "8/8/8/8/8/5K2/4Q3/6k1 b - - 2 15",
-          "fenAfter": "8/8/8/8/8/5K2/4Q3/7k w - - 3 16"
+          "fenAfter": "8/8/8/8/8/5K2/4Q3/7k w - - 3 16",
+          "coachText": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kh1."
         }
       ],
       "planCheckpoints": [],
@@ -1014,7 +1020,8 @@
           "moveSan": "Qa4",
           "moveUci": "e4a4",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
-          "fenAfter": "8/4K3/8/8/Q7/8/4p3/4k3 b - - 1 1"
+          "fenAfter": "8/4K3/8/8/Q7/8/4p3/4k3 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qa4."
         },
         {
           "ply": 2,
@@ -1246,7 +1253,8 @@
           "moveSan": "Kd2",
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/4K3/5Q2/4p3/4k3 b - - 29 15",
-          "fenAfter": "8/8/8/8/4K3/5Q2/3kp3/8 w - - 30 16"
+          "fenAfter": "8/8/8/8/4K3/5Q2/3kp3/8 w - - 30 16",
+          "coachText": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kd2."
         }
       ],
       "planCheckpoints": [],
@@ -1359,7 +1367,8 @@
           "moveSan": "Qg5",
           "moveUci": "g4g5",
           "fenBefore": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
-          "fenAfter": "8/1K6/8/6Q1/8/8/1p6/1k6 b - - 1 1"
+          "fenAfter": "8/1K6/8/6Q1/8/8/1p6/1k6 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg5."
         },
         {
           "ply": 2,
@@ -1583,7 +1592,8 @@
           "moveSan": "Qg8#",
           "moveUci": "g5g8",
           "fenBefore": "4k3/8/4K3/6Q1/8/8/8/8 w - - 13 15",
-          "fenAfter": "4k1Q1/8/4K3/8/8/8/8/8 b - - 14 15"
+          "fenAfter": "4k1Q1/8/4K3/8/8/8/8/8 b - - 14 15",
+          "coachText": "The king finally ran out of squares — checkmate. Play Qg8#."
         }
       ],
       "planCheckpoints": [],
@@ -1661,7 +1671,8 @@
           "moveSan": "Ke6",
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/6Q1/8/4p3/4k3 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/6Q1/8/4p3/4k3 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Ke6."
         },
         {
           "ply": 2,
@@ -1773,7 +1784,8 @@
           "moveSan": "Qc2#",
           "moveUci": "e2c2",
           "fenBefore": "8/8/8/8/8/3K4/4Q3/2k5 w - - 1 8",
-          "fenAfter": "8/8/8/8/8/3K4/2Q5/2k5 b - - 2 8"
+          "fenAfter": "8/8/8/8/8/3K4/2Q5/2k5 b - - 2 8",
+          "coachText": "The king finally ran out of squares — checkmate. Play Qc2#."
         }
       ],
       "planCheckpoints": [],
@@ -1893,7 +1905,8 @@
           "moveSan": "Qg6+",
           "moveUci": "h5g6",
           "fenBefore": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
-          "fenAfter": "8/1K6/6Q1/8/8/8/1p6/1k6 b - - 1 1"
+          "fenAfter": "8/1K6/6Q1/8/8/8/1p6/1k6 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg6+."
         },
         {
           "ply": 2,
@@ -2125,7 +2138,8 @@
           "moveSan": "Ka1",
           "moveUci": "b1a1",
           "fenBefore": "8/1K6/8/8/5Q2/8/1p6/1k6 b - - 29 15",
-          "fenAfter": "8/1K6/8/8/5Q2/8/1p6/k7 w - - 30 16"
+          "fenAfter": "8/1K6/8/8/5Q2/8/1p6/k7 w - - 30 16",
+          "coachText": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Ka1."
         }
       ],
       "planCheckpoints": [],
@@ -2203,7 +2217,8 @@
           "moveSan": "Qh2",
           "moveUci": "h5h2",
           "fenBefore": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
-          "fenAfter": "8/4K3/8/8/8/8/4p2Q/4k3 b - - 1 1"
+          "fenAfter": "8/4K3/8/8/8/8/4p2Q/4k3 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qh2."
         },
         {
           "ply": 2,
@@ -2363,7 +2378,8 @@
           "moveSan": "Qd2#",
           "moveUci": "f2d2",
           "fenBefore": "8/8/8/8/8/2K5/5Q2/n2k4 w - - 4 11",
-          "fenAfter": "8/8/8/8/8/2K5/3Q4/n2k4 b - - 5 11"
+          "fenAfter": "8/8/8/8/8/2K5/3Q4/n2k4 b - - 5 11",
+          "coachText": "The king finally ran out of squares — checkmate. Play Qd2#."
         }
       ],
       "planCheckpoints": [],
@@ -2483,7 +2499,8 @@
           "moveSan": "Qc4",
           "moveUci": "d5c4",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
-          "fenAfter": "1K6/8/8/8/2Q5/8/1p6/1k6 b - - 1 1"
+          "fenAfter": "1K6/8/8/8/2Q5/8/1p6/1k6 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4."
         },
         {
           "ply": 2,
@@ -2715,7 +2732,8 @@
           "moveSan": "Kd2",
           "moveUci": "e2d2",
           "fenBefore": "1K6/8/8/8/4Q3/8/4k3/8 b - - 2 15",
-          "fenAfter": "1K6/8/8/8/4Q3/8/3k4/8 w - - 3 16"
+          "fenAfter": "1K6/8/8/8/4Q3/8/3k4/8 w - - 3 16",
+          "coachText": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kd2."
         }
       ],
       "planCheckpoints": [],
@@ -2821,7 +2839,8 @@
           "moveSan": "Qc4",
           "moveUci": "d5c4",
           "fenBefore": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
-          "fenAfter": "3K4/8/8/8/2Q5/8/3p4/3k4 b - - 1 1"
+          "fenAfter": "3K4/8/8/8/2Q5/8/3p4/3k4 b - - 1 1",
+          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4."
         },
         {
           "ply": 2,
@@ -2981,7 +3000,8 @@
           "moveSan": "Qh3#",
           "moveUci": "b3h3",
           "fenBefore": "8/8/8/5K1k/8/1Q6/8/8 w - - 13 11",
-          "fenAfter": "8/8/8/5K1k/8/7Q/8/8 b - - 14 11"
+          "fenAfter": "8/8/8/5K1k/8/7Q/8/8 b - - 14 11",
+          "coachText": "The king finally ran out of squares — checkmate. Play Qh3#."
         }
       ],
       "planCheckpoints": [],
@@ -3094,7 +3114,8 @@
           "moveSan": "Ka8",
           "moveUci": "a7a8",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1"
+          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8."
         },
         {
           "ply": 2,
@@ -3150,7 +3171,8 @@
           "moveSan": "a1=Q+",
           "moveUci": "a2a1q",
           "fenBefore": "8/K5Q1/8/8/8/8/p7/1k6 b - - 7 4",
-          "fenAfter": "8/K5Q1/8/8/8/8/8/qk6 w - - 0 5"
+          "fenAfter": "8/K5Q1/8/8/8/8/8/qk6 w - - 0 5",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -3221,7 +3243,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
-          "fenAfter": "8/8/1K6/8/4Q3/8/p7/k7 b - - 1 1"
+          "fenAfter": "8/8/1K6/8/4Q3/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Kb6."
         },
         {
           "ply": 2,
@@ -3309,7 +3332,8 @@
           "moveSan": "a1=Q",
           "moveUci": "a2a1q",
           "fenBefore": "8/8/2K5/8/8/8/p2Q4/1k6 b - - 11 6",
-          "fenAfter": "8/8/2K5/8/8/8/3Q4/qk6 w - - 0 7"
+          "fenAfter": "8/8/2K5/8/8/8/3Q4/qk6 w - - 0 7",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
         }
       ],
       "planCheckpoints": [],
@@ -3373,7 +3397,8 @@
           "moveSan": "Ka6",
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
-          "fenAfter": "8/8/K7/8/6Q1/8/p7/k7 b - - 1 1"
+          "fenAfter": "8/8/K7/8/6Q1/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka6."
         },
         {
           "ply": 2,
@@ -3413,7 +3438,8 @@
           "moveSan": "a1=Q",
           "moveUci": "a2a1q",
           "fenBefore": "8/8/8/2K5/6Q1/8/p1k5/8 b - - 5 3",
-          "fenAfter": "8/8/8/2K5/6Q1/8/2k5/q7 w - - 0 4"
+          "fenAfter": "8/8/8/2K5/6Q1/8/2k5/q7 w - - 0 4",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
         }
       ],
       "planCheckpoints": [],
@@ -3463,7 +3489,8 @@
           "moveSan": "Qd5",
           "moveUci": "h5d5",
           "fenBefore": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
-          "fenAfter": "8/K7/8/3Q4/8/8/p7/k7 b - - 1 1"
+          "fenAfter": "8/K7/8/3Q4/8/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5."
         },
         {
           "ply": 2,
@@ -3599,7 +3626,8 @@
           "moveSan": "a1=Q",
           "moveUci": "a2a1q",
           "fenBefore": "8/8/1K6/8/8/2Q5/p7/1k6 b - - 17 9",
-          "fenAfter": "8/8/1K6/8/8/2Q5/8/qk6 w - - 0 10"
+          "fenAfter": "8/8/1K6/8/8/2Q5/8/qk6 w - - 0 10",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
         }
       ],
       "planCheckpoints": [],
@@ -3649,7 +3677,8 @@
           "moveSan": "Qg2",
           "moveUci": "e4g2",
           "fenBefore": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/8/8/8/p5Q1/k7 b - - 1 1"
+          "fenAfter": "K7/8/8/8/8/8/p5Q1/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg2."
         },
         {
           "ply": 2,
@@ -3753,7 +3782,8 @@
           "moveSan": "a1=Q+",
           "moveUci": "a2a1q",
           "fenBefore": "K7/6Q1/8/8/8/8/p7/1k6 b - - 13 7",
-          "fenAfter": "K7/6Q1/8/8/8/8/8/qk6 w - - 0 8"
+          "fenAfter": "K7/6Q1/8/8/8/8/8/qk6 w - - 0 8",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -3817,7 +3847,8 @@
           "moveSan": "Qg5",
           "moveUci": "g4g5",
           "fenBefore": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/6Q1/8/8/p7/k7 b - - 1 1"
+          "fenAfter": "K7/8/8/6Q1/8/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg5."
         },
         {
           "ply": 2,
@@ -4049,7 +4080,8 @@
           "moveSan": "Ke4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/8/8/4k3/2K5/8 b - - 21 15",
-          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 22 16"
+          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 22 16",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play Ke4."
         }
       ],
       "planCheckpoints": [],
@@ -4099,7 +4131,8 @@
           "moveSan": "Qd5",
           "moveUci": "h5d5",
           "fenBefore": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1"
+          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5."
         },
         {
           "ply": 2,
@@ -4171,7 +4204,8 @@
           "moveSan": "a1=Q",
           "moveUci": "a2a1q",
           "fenBefore": "1K6/8/8/8/8/8/pk6/4Q3 b - - 9 5",
-          "fenAfter": "1K6/8/8/8/8/8/1k6/q3Q3 w - - 0 6"
+          "fenAfter": "1K6/8/8/8/8/8/1k6/q3Q3 w - - 0 6",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4221,7 +4255,8 @@
           "moveSan": "Ka8",
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1"
+          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8."
         },
         {
           "ply": 2,
@@ -4293,7 +4328,8 @@
           "moveSan": "a1=Q+",
           "moveUci": "a2a1q",
           "fenBefore": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5",
-          "fenAfter": "K7/8/5Q2/8/8/8/8/qk6 w - - 0 6"
+          "fenAfter": "K7/8/5Q2/8/8/8/8/qk6 w - - 0 6",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -4364,7 +4400,8 @@
           "moveSan": "Qb8",
           "moveUci": "a8b8",
           "fenBefore": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
-          "fenAfter": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1"
+          "fenAfter": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qb8."
         },
         {
           "ply": 2,
@@ -4372,7 +4409,8 @@
           "moveSan": "b1=Q",
           "moveUci": "b2b1q",
           "fenBefore": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1",
-          "fenAfter": "1Q2K3/8/8/8/8/8/k7/1q6 w - - 0 2"
+          "fenAfter": "1Q2K3/8/8/8/8/8/k7/1q6 w - - 0 2",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play b1=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4415,7 +4453,8 @@
           "moveSan": "Qh3",
           "moveUci": "h5h3",
           "fenBefore": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
-          "fenAfter": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1"
+          "fenAfter": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1",
+          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qh3."
         },
         {
           "ply": 2,
@@ -4423,7 +4462,8 @@
           "moveSan": "b1=Q",
           "moveUci": "b2b1q",
           "fenBefore": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1",
-          "fenAfter": "8/8/8/4K3/8/7Q/8/kq6 w - - 0 2"
+          "fenAfter": "8/8/8/4K3/8/7Q/8/kq6 w - - 0 2",
+          "coachText": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play b1=Q."
         }
       ],
       "planCheckpoints": [],

@@ -19,7 +19,8 @@
           "moveSan": "Qe3",
           "moveUci": "g1e3",
           "fenBefore": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
-          "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1"
+          "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe3."
         },
         {
           "ply": 2,
@@ -451,7 +452,8 @@
           "moveSan": "Qxa1",
           "moveUci": "d4a1",
           "fenBefore": "8/4k3/1K6/8/3Q4/8/8/r7 w - - 54 28",
-          "fenAfter": "8/4k3/1K6/8/8/8/8/Q7 b - - 0 28"
+          "fenAfter": "8/4k3/1K6/8/8/8/8/Q7 b - - 0 28",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa1."
         }
       ],
       "planCheckpoints": [],
@@ -472,7 +474,8 @@
           "moveSan": "Qg7+",
           "moveUci": "g2g7",
           "fenBefore": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
-          "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1"
+          "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+."
         },
         {
           "ply": 2,
@@ -808,7 +811,8 @@
           "moveSan": "Qxd1",
           "moveUci": "f3d1",
           "fenBefore": "8/8/2K5/4k3/8/5Q2/8/3r4 w - - 42 22",
-          "fenAfter": "8/8/2K5/4k3/8/8/8/3Q4 b - - 0 22"
+          "fenAfter": "8/8/2K5/4k3/8/8/8/3Q4 b - - 0 22",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxd1."
         }
       ],
       "planCheckpoints": [],
@@ -829,7 +833,8 @@
           "moveSan": "Qe8+",
           "moveUci": "h8e8",
           "fenBefore": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
-          "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1"
+          "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe8+."
         },
         {
           "ply": 2,
@@ -845,7 +850,8 @@
           "moveSan": "Qxa4",
           "moveUci": "e8a4",
           "fenBefore": "4Q3/8/8/3K1k2/r7/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/3K1k2/Q7/8/8/8 b - - 0 2"
+          "fenAfter": "8/8/8/3K1k2/Q7/8/8/8 b - - 0 2",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa4."
         }
       ],
       "planCheckpoints": [],
@@ -866,7 +872,8 @@
           "moveSan": "Qh7+",
           "moveUci": "h6h7",
           "fenBefore": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
-          "fenAfter": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1"
+          "fenAfter": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qh7+."
         },
         {
           "ply": 2,
@@ -1282,7 +1289,8 @@
           "moveSan": "Qxh6",
           "moveUci": "f4h6",
           "fenBefore": "2k5/8/7r/1K6/5Q2/8/8/8 w - - 52 27",
-          "fenAfter": "2k5/8/7Q/1K6/8/8/8/8 b - - 0 27"
+          "fenAfter": "2k5/8/7Q/1K6/8/8/8/8 b - - 0 27",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxh6."
         }
       ],
       "planCheckpoints": [],
@@ -1303,7 +1311,8 @@
           "moveSan": "Kd4",
           "moveUci": "c3d4",
           "fenBefore": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
-          "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1"
+          "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Kd4."
         },
         {
           "ply": 2,
@@ -1479,7 +1488,8 @@
           "moveSan": "Qxa8+",
           "moveUci": "c6a8",
           "fenBefore": "r2k4/8/2Q5/6K1/8/8/8/8 w - - 22 12",
-          "fenAfter": "Q2k4/8/8/6K1/8/8/8/8 b - - 0 12"
+          "fenAfter": "Q2k4/8/8/6K1/8/8/8/8 b - - 0 12",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa8+."
         }
       ],
       "planCheckpoints": [],
@@ -1500,7 +1510,8 @@
           "moveSan": "Qg7+",
           "moveUci": "a1g7",
           "fenBefore": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
-          "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1"
+          "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1",
+          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+."
         },
         {
           "ply": 2,
@@ -1820,7 +1831,8 @@
           "moveSan": "Qxf1",
           "moveUci": "d3f1",
           "fenBefore": "8/8/2k3K1/8/8/3Q4/8/5r2 w - - 40 21",
-          "fenAfter": "8/8/2k3K1/8/8/8/8/5Q2 b - - 0 21"
+          "fenAfter": "8/8/2k3K1/8/8/8/8/5Q2 b - - 0 21",
+          "coachText": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxf1."
         }
       ],
       "planCheckpoints": [],

@@ -1,0 +1,58 @@
+{
+  "draw-defending-king-in-the-a8-corner-bishop-a-1": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Ra6.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Kb8."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-a-2": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh8+.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Be5."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-a-3": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rd8+.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bb6."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-a-4": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kd5.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bc7."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-b-5": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kd7+.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Ke2."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-b-6": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kc6+.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bb4."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-b-7": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh4.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bh2."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-b-8": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rd8.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bg3."
+  },
+  "draw-defending-king-in-the-a8-corner-bishop-b-9": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Re3.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bg7."
+  },
+  "draw-defending-king-in-the-h8-corner-bishop-g-10": {
+    "1": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh6+.",
+    "24": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Ke5."
+  },
+  "win-defending-king-in-the-a8-corner-bishop-b-1": {
+    "1": "The defending king is stuck in the corner the bishop can't actually control (the wrong colour for this corner) — drive it in and the bishop has no way to stop the mate. Play Rh8+.",
+    "3": "Trapped in the wrong corner with the bishop unable to help — checkmate. Play Rxc8#."
+  },
+  "win-defending-king-in-the-a8-corner-bishop-a-2": {
+    "1": "The defending king is stuck in the corner the bishop can't actually control (the wrong colour for this corner) — drive it in and the bishop has no way to stop the mate. Play Kc7.",
+    "5": "Trapped in the wrong corner with the bishop unable to help — checkmate. Play Rxa6#."
+  },
+  "win-defending-king-in-the-a8-corner-bishop-a-3": {
+    "1": "The defending king is stuck in the corner the bishop can't actually control (the wrong colour for this corner) — drive it in and the bishop has no way to stop the mate. Play Ra1.",
+    "5": "Trapped in the wrong corner with the bishop unable to help — checkmate. Play Ra8#."
+  },
+  "win-defending-king-in-the-a8-corner-bishop-b-4": {
+    "1": "The defending king is stuck in the corner the bishop can't actually control (the wrong colour for this corner) — drive it in and the bishop has no way to stop the mate. Play Ra1+.",
+    "7": "Trapped in the wrong corner with the bishop unable to help — checkmate. Play Rc8#."
+  }
+}

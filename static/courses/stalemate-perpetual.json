@@ -7,7 +7,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
       "name": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -19,7 +19,8 @@
           "moveSan": "Rc2+",
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+."
         },
         {
           "ply": 2,
@@ -171,7 +172,8 @@
           "moveSan": "Kc4",
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11"
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
         }
       ],
       "planCheckpoints": [],
@@ -180,7 +182,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
       "name": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
       "sideToMove": "white",
@@ -192,7 +194,8 @@
           "moveSan": "Rxc2+",
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1"
+          "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc2+."
         },
         {
           "ply": 2,
@@ -344,7 +347,8 @@
           "moveSan": "Kf3",
           "moveUci": "g4f3",
           "fenBefore": "8/8/1K6/8/6k1/8/8/8 b - - 17 10",
-          "fenAfter": "8/8/1K6/8/8/5k2/8/8 w - - 18 11"
+          "fenAfter": "8/8/1K6/8/8/5k2/8/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf3."
         }
       ],
       "planCheckpoints": [],
@@ -353,7 +357,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
       "name": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -365,7 +369,8 @@
           "moveSan": "Rb2+",
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb2+."
         },
         {
           "ply": 2,
@@ -517,7 +522,8 @@
           "moveSan": "Ke4",
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4k3/8/8/2K5/8 b - - 14 10",
-          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 15 11"
+          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 15 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Ke4."
         }
       ],
       "planCheckpoints": [],
@@ -526,7 +532,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-d-4",
       "name": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -538,7 +544,8 @@
           "moveSan": "Rxc2+",
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1"
+          "fenAfter": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc2+."
         },
         {
           "ply": 2,
@@ -690,7 +697,8 @@
           "moveSan": "Kf6",
           "moveUci": "e6f6",
           "fenBefore": "8/8/4k3/8/8/8/5K2/8 b - - 17 10",
-          "fenAfter": "8/8/5k2/8/8/8/5K2/8 w - - 18 11"
+          "fenAfter": "8/8/5k2/8/8/8/5K2/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf6."
         }
       ],
       "planCheckpoints": [],
@@ -699,7 +707,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
       "name": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
       "sideToMove": "white",
@@ -711,7 +719,8 @@
           "moveSan": "Re2+",
           "moveUci": "a2e2",
           "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Re2+."
         },
         {
           "ply": 2,
@@ -751,7 +760,8 @@
           "moveSan": "Qxc2",
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
-          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4"
+          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4",
+          "coachText": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
         }
       ],
       "planCheckpoints": [],
@@ -760,7 +770,7 @@
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
       "name": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
       "startFen": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
       "sideToMove": "white",
@@ -772,7 +782,8 @@
           "moveSan": "Ra3+",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
-          "fenAfter": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1"
+          "fenAfter": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Ra3+."
         },
         {
           "ply": 2,
@@ -924,7 +935,8 @@
           "moveSan": "Ke8",
           "moveUci": "e7e8",
           "fenBefore": "8/1R2k3/8/8/8/8/2q5/K7 b - - 19 10",
-          "fenAfter": "4k3/1R6/8/8/8/8/2q5/K7 w - - 20 11"
+          "fenAfter": "4k3/1R6/8/8/8/8/2q5/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Ke8."
         }
       ],
       "planCheckpoints": [],
@@ -933,7 +945,7 @@
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
       "name": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
       "sideToMove": "white",
@@ -945,7 +957,8 @@
           "moveSan": "Rxb3+",
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1"
+          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxb3+."
         },
         {
           "ply": 2,
@@ -1097,7 +1110,8 @@
           "moveSan": "Kf5",
           "moveUci": "f4f5",
           "fenBefore": "8/8/1K6/8/5k2/8/8/8 b - - 17 10",
-          "fenAfter": "8/8/1K6/5k2/8/8/8/8 w - - 18 11"
+          "fenAfter": "8/8/1K6/5k2/8/8/8/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf5."
         }
       ],
       "planCheckpoints": [],
@@ -1106,7 +1120,7 @@
     {
       "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
       "name": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
       "sideToMove": "white",
@@ -1118,7 +1132,8 @@
           "moveSan": "Rb3+",
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb3+."
         },
         {
           "ply": 2,
@@ -1270,7 +1285,8 @@
           "moveSan": "Kd5",
           "moveUci": "e4d5",
           "fenBefore": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
-          "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11"
+          "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kd5."
         }
       ],
       "planCheckpoints": [],
@@ -1279,7 +1295,7 @@
     {
       "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
       "name": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
       "sideToMove": "white",
@@ -1291,7 +1307,8 @@
           "moveSan": "Rxc1",
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1"
+          "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc1."
         },
         {
           "ply": 2,
@@ -1443,7 +1460,8 @@
           "moveSan": "Kf7",
           "moveUci": "f6f7",
           "fenBefore": "8/1K6/5k2/8/8/8/8/8 b - - 17 10",
-          "fenAfter": "8/1K3k2/8/8/8/8/8/8 w - - 18 11"
+          "fenAfter": "8/1K3k2/8/8/8/8/8/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf7."
         }
       ],
       "planCheckpoints": [],
@@ -1452,7 +1470,7 @@
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
       "name": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
       "sideToMove": "white",
@@ -1464,7 +1482,8 @@
           "moveSan": "Rc1+",
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc1+."
         },
         {
           "ply": 2,
@@ -1616,7 +1635,8 @@
           "moveSan": "Kc4",
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11"
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
         }
       ],
       "planCheckpoints": [],
@@ -1625,7 +1645,7 @@
     {
       "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
       "name": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1637,7 +1657,8 @@
           "moveSan": "Rc2+",
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+."
         },
         {
           "ply": 2,
@@ -1789,7 +1810,8 @@
           "moveSan": "Ke6",
           "moveUci": "d5e6",
           "fenBefore": "8/8/8/3k4/8/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/4k3/8/8/1q6/3R4/K7 w - - 20 11"
+          "fenAfter": "8/8/4k3/8/8/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Ke6."
         }
       ],
       "planCheckpoints": [],
@@ -1798,7 +1820,7 @@
     {
       "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
       "name": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
       "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1810,7 +1832,8 @@
           "moveSan": "Ra2",
           "moveUci": "a3a2",
           "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Ra2."
         },
         {
           "ply": 2,
@@ -1962,7 +1985,8 @@
           "moveSan": "Kd2",
           "moveUci": "d3d2",
           "fenBefore": "8/8/8/6K1/8/3k4/8/8 b - - 16 10",
-          "fenAfter": "8/8/8/6K1/8/8/3k4/8 w - - 17 11"
+          "fenAfter": "8/8/8/6K1/8/8/3k4/8 w - - 17 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kd2."
         }
       ],
       "planCheckpoints": [],

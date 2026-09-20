@@ -1,0 +1,26 @@
+{
+  "rook-defended-by-king-centre-board": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe3.",
+    "55": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa1."
+  },
+  "rook-defended-by-king-near-an-edge": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+.",
+    "43": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxd1."
+  },
+  "rook-cut-off-from-its-king": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe8+.",
+    "3": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa4."
+  },
+  "rook-defended-by-king-corner-defence": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qh7+.",
+    "53": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxh6."
+  },
+  "rook-shielding-on-a-central-file": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Kd4.",
+    "23": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxa8+."
+  },
+  "rook-far-from-both-kings": {
+    "1": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+.",
+    "41": "Cut off and out of checks, the rook finally has to fall — the win of the rook is the whole point here, the rest is a trivial queen mate. Play Qxf1."
+  }
+}

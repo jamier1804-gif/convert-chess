@@ -1,0 +1,82 @@
+{
+  "draw-king-d5-knight-e5-white-king-g5-rook-f1--1": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rd1+.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nd8."
+  },
+  "draw-king-d5-knight-e5-white-king-g5-rook-b1--2": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rb5+.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kf6."
+  },
+  "draw-king-d5-knight-e5-white-king-a5-rook-f1--3": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rf2.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nb3."
+  },
+  "draw-king-d5-knight-e5-white-king-a5-rook-b1--4": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rh1.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nf3."
+  },
+  "draw-king-d5-knight-e5-white-king-d8-rook-f1--5": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rd1+.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd4."
+  },
+  "draw-king-d5-knight-e5-white-king-d8-rook-b1--6": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Rc1.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nf5+."
+  },
+  "draw-king-d5-knight-e5-white-king-d2-rook-f1--7": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Ke3.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd6."
+  },
+  "draw-king-d5-knight-e5-white-king-d2-rook-b1--8": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Ke3.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd5."
+  },
+  "draw-king-d5-knight-c5-white-king-g5-rook-f1--9": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Kf5.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kb5."
+  },
+  "draw-king-d5-knight-c5-white-king-g5-rook-b1--10": {
+    "1": "The knight is right next to its own king here — as long as it stays that close, the rook can never win it or the king, no matter how it checks. Play Re1.",
+    "24": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Ke5."
+  },
+  "win-king-d5-knight-a8-white-king-d8-rook-b1--1": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb8.",
+    "24": "Play Ke4."
+  },
+  "win-king-d5-knight-a2-white-king-d2-rook-b1--2": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb2.",
+    "24": "Play Kd6."
+  },
+  "win-king-d5-knight-h5-white-king-g5-rook-f1--3": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rd1+.",
+    "24": "Play Kd3."
+  },
+  "win-king-d5-knight-h5-white-king-g5-rook-b1--4": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Kxh5.",
+    "24": "Play Ke2."
+  },
+  "win-king-d5-knight-h5-white-king-a5-rook-f1--5": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rf5+.",
+    "24": "Play Kh7."
+  },
+  "win-king-d5-knight-h5-white-king-a5-rook-b1--6": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb5+.",
+    "24": "Play Kb1."
+  },
+  "win-king-d5-knight-h5-white-king-d8-rook-f1--7": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rf5+.",
+    "24": "Play Ka6."
+  },
+  "win-king-d5-knight-h5-white-king-d8-rook-b1--8": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb5+.",
+    "15": "Play Ra1#."
+  },
+  "win-king-e4-knight-h7-white-king-h4-rook-f8--9": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rf7.",
+    "24": "Play Kg8."
+  },
+  "win-king-e4-knight-b7-white-king-b4-rook-d8--10": {
+    "1": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rd7.",
+    "24": "Play Ke4."
+  }
+}

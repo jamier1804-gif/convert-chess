@@ -1,0 +1,82 @@
+{
+  "win-b2-pawn-defending-king-b1-white-king-b7--1": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6.",
+    "30": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kf1."
+  },
+  "win-d2-pawn-defending-king-d1-white-king-d7--2": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6.",
+    "25": "The king finally ran out of squares — checkmate. Play Qg6#."
+  },
+  "win-e2-pawn-defending-king-e1-white-king-e7--3": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qd6.",
+    "30": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kh1."
+  },
+  "win-e2-pawn-defending-king-e1-white-king-e7--4": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qa4.",
+    "30": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kd2."
+  },
+  "win-b2-pawn-defending-king-b1-white-king-b7--5": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg5.",
+    "29": "The king finally ran out of squares — checkmate. Play Qg8#."
+  },
+  "win-e2-pawn-defending-king-e1-white-king-e7--6": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Ke6.",
+    "15": "The king finally ran out of squares — checkmate. Play Qc2#."
+  },
+  "win-b2-pawn-defending-king-b1-white-king-b7--7": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg6+.",
+    "30": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Ka1."
+  },
+  "win-e2-pawn-defending-king-e1-white-king-e7--8": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qh2.",
+    "21": "The king finally ran out of squares — checkmate. Play Qd2#."
+  },
+  "win-b2-pawn-defending-king-b1-white-king-b8--9": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4.",
+    "30": "White keeps squeezing with checks — the same technique continues until the pawn falls or mate follows. Play Kd2."
+  },
+  "win-d2-pawn-defending-king-d1-white-king-d8--10": {
+    "1": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4.",
+    "21": "The king finally ran out of squares — checkmate. Play Qh3#."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a7--1": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8.",
+    "8": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a7--2": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Kb6.",
+    "12": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a7--3": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka6.",
+    "6": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a7--4": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5.",
+    "18": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a8--5": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg2.",
+    "14": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a8--6": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg5.",
+    "30": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play Ke4."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-a8--7": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5.",
+    "10": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q."
+  },
+  "draw-a2-pawn-defending-king-a1-white-king-b7--8": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8.",
+    "10": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play a1=Q+."
+  },
+  "bishop-pawn-draw-1": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qb8.",
+    "2": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play b1=Q."
+  },
+  "bishop-pawn-draw-2": {
+    "1": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qh3.",
+    "2": "The pawn queens, but it changes nothing — White still can't make progress without handing Black stalemate. Dead draw. Play b1=Q."
+  }
+}

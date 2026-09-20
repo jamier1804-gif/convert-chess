@@ -1,6 +1,6 @@
 # Stalemate and Perpetual Resources — generation review
 
-Generated 2026-09-20T22:36:41.655Z
+Generated 2026-09-20T22:44:02.226Z
 
 12 lines shipped, 0 dropped.
 

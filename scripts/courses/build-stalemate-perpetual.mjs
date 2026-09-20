@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Rook vs queen: hopeless material, held only by a genuine perpetual-check or fortress resource.';
+const techniqueSummary = 'Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.';
 
 await buildFromReport({
   reportSlug: 'stalemate-perpetual',

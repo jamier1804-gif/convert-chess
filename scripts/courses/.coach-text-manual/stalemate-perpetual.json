@@ -1,0 +1,50 @@
+{
+  "white-king-a1-rook-a2-vs-queen-b3-king-c-1": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+.",
+    "20": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
+  },
+  "white-king-a1-rook-a2-vs-queen-c2-king-c-2": {
+    "1": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc2+.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf3."
+  },
+  "white-king-a1-rook-a2-vs-queen-b3-king-d-3": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb2+.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Ke4."
+  },
+  "white-king-a1-rook-a2-vs-queen-c2-king-d-4": {
+    "1": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc2+.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf6."
+  },
+  "white-king-a1-rook-a2-vs-queen-b3-king-e-5": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Re2+.",
+    "6": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
+  },
+  "white-king-a1-rook-a2-vs-queen-c2-king-a-6": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Ra3+.",
+    "20": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Ke8."
+  },
+  "white-king-a1-rook-b1-vs-queen-b3-king-c-7": {
+    "1": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxb3+.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf5."
+  },
+  "white-king-a1-rook-b1-vs-queen-c2-king-c-8": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb3+.",
+    "20": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kd5."
+  },
+  "white-king-a1-rook-b1-vs-queen-c1-king-d-9": {
+    "1": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc1.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf7."
+  },
+  "white-king-a1-rook-b1-vs-queen-b3-king-e-10": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc1+.",
+    "20": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
+  },
+  "white-king-a1-rook-b2-vs-queen-b3-king-d-11": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+.",
+    "20": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Ke6."
+  },
+  "white-king-a1-rook-a3-vs-queen-c2-king-d-12": {
+    "1": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Ra2.",
+    "20": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kd2."
+  }
+}

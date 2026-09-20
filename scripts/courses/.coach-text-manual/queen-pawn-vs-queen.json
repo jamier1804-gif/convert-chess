@@ -1,0 +1,82 @@
+{
+  "draw-c5-pawn-queens-a5-c7-draw-1": {
+    "1": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+  },
+  "draw-c5-pawn-queens-a5-c7-draw-2": {
+    "1": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc7."
+  },
+  "draw-c5-pawn-queens-a5-c7-draw-3": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa8+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+  },
+  "draw-c5-pawn-queens-a5-c7-draw-4": {
+    "1": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kxc6."
+  },
+  "draw-c5-pawn-queens-a5-c8-draw-5": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qb6+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc7."
+  },
+  "draw-c5-pawn-queens-a5-c8-draw-6": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa7.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Qa4+."
+  },
+  "draw-c5-pawn-queens-a5-c8-draw-7": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qb4+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kb8."
+  },
+  "draw-c5-pawn-queens-a5-c8-draw-8": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa7.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kg8."
+  },
+  "draw-c5-pawn-queens-a5-a7-draw-9": {
+    "1": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxa7+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+  },
+  "draw-c5-pawn-queens-a5-e7-draw-10": {
+    "1": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa8+.",
+    "30": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Ka8."
+  },
+  "win-c5-pawn-queens-a5-a7-win-1": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxa7.",
+    "7": "The pawn (or the resulting king and pawn ending) wins from here. Play Qd7#."
+  },
+  "win-c5-pawn-queens-e5-e7-win-2": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxe7.",
+    "7": "The pawn (or the resulting king and pawn ending) wins from here. Play Qb7#."
+  },
+  "win-d5-pawn-queens-b5-f7-win-3": {
+    "1": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qb8+.",
+    "27": "The pawn (or the resulting king and pawn ending) wins from here. Play d8=Q."
+  },
+  "win-d5-pawn-queens-f5-f7-win-4": {
+    "1": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qc8+.",
+    "30": "White keeps making progress — the pawn (or the resulting king and pawn ending) wins from here. Play Kb3."
+  },
+  "win-d5-pawn-queens-d3-d2-win-5": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxd2.",
+    "7": "The pawn (or the resulting king and pawn ending) wins from here. Play d8=Q."
+  },
+  "win-d5-pawn-queens-d3-d2-win-6": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxd2.",
+    "9": "The pawn (or the resulting king and pawn ending) wins from here. Play d8=Q+."
+  },
+  "win-d5-pawn-queens-c4-f7-win-7": {
+    "1": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qc8+.",
+    "30": "White keeps making progress — the pawn (or the resulting king and pawn ending) wins from here. Play Ke8."
+  },
+  "win-e5-pawn-queens-g5-g7-win-8": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxg7.",
+    "7": "The pawn (or the resulting king and pawn ending) wins from here. Play Qd7#."
+  },
+  "win-e5-pawn-queens-g5-g7-win-9": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxg7+.",
+    "21": "The pawn (or the resulting king and pawn ending) wins from here. Play e8=Q."
+  },
+  "win-e5-pawn-queens-e3-e2-win-10": {
+    "1": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxe2.",
+    "13": "The pawn (or the resulting king and pawn ending) wins from here. Play Qd7#."
+  }
+}
