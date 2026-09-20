@@ -1,0 +1,116 @@
+{
+  "note": "Trimmed + reviewed proposal for the Lucena course. Nothing here has been generated (no main lines, coach text, or variants) — this is the line list itself, pending titled-player review.",
+  "decidedLines": [
+    {
+      "order": 1,
+      "id": "checks-from-behind",
+      "status": "already built (Phase 3, first commit)",
+      "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+      "expectedResult": "win"
+    },
+    {
+      "order": 2,
+      "id": "checks-from-the-side-same-side",
+      "status": "approved, not yet generated",
+      "startFen": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+      "expectedResult": "win",
+      "dtz": 9,
+      "note": "Rook checks from the side (a rank, not the pawn's file) on the SAME side as the king's cutoff."
+    },
+    {
+      "order": 3,
+      "id": "checks-from-the-side-opposite-side",
+      "status": "approved, not yet generated",
+      "startFen": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+      "expectedResult": "win",
+      "dtz": 5,
+      "note": "Rook checks from the side, OPPOSITE side from the king's cutoff — different rook/king coordination than line 2."
+    },
+    {
+      "order": 4,
+      "id": "rook-pawn-draw",
+      "status": "approved, not yet generated",
+      "startFen": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+      "expectedResult": "draw",
+      "note": "a-file pawn, king cut off only 2 files — does NOT win. Teach immediately before line 5 as a contrast pair: same pawn, one file of cutoff distance, opposite result."
+    },
+    {
+      "order": 5,
+      "id": "rook-pawn-win-cutoff3",
+      "status": "approved, not yet generated — pick ONE of these two",
+      "options": [
+        { "startFen": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1", "dtz": 19, "note": "cutoff 3 files — the minimal distance that flips the result to a win. Sharpest contrast with line 4." },
+        { "startFen": "K7/P3k3/8/8/8/8/r7/7R w - - 0 1", "dtz": 7, "note": "cutoff 4 files — also a win, but less sharp a contrast since it's two files off the draw boundary rather than one." }
+      ],
+      "recommendation": "cutoff-3 (dtz 19) — it's the exact boundary case next to the draw, which is the pedagogical point.",
+      "note": "Same pawn file and same rook style as line 4, only the cutoff distance differs. This is the pair that demonstrates cutoff distance determines the RESULT for a rook pawn, not just the technique's timing."
+    },
+    {
+      "order": 6,
+      "id": "beside-own-king",
+      "status": "approved, not yet generated — pick ONE of these two",
+      "options": [
+        { "startFen": "K7/P1rk4/8/8/8/8/8/7R w - - 0 1", "dtz": 11, "note": "rook toward the queenside of its own king" },
+        { "startFen": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1", "dtz": 5, "note": "rook toward the kingside of its own king" }
+      ],
+      "recommendation": "no strong preference from the data alone — both are the same 'checks from beside its own king' pattern, only mirrored in which direction. Whichever a titled player finds more representative.",
+      "note": "This pattern only produced a non-trivial (real) line at the board edge — every central-file attempt at this rook placement was too easy (dtz 1-3) to be real content, which itself may be worth a sentence in the coach text."
+    }
+  ],
+  "dropped": [
+    { "reason": "same pattern as line 2, one file over — reachable as a Practice file-shift variant of line 2, not a separate technique", "examples": ["c-file same-side-of-king variant"] },
+    { "reason": "pure cutoff-distance variant of the baseline with no result change — investigated directly (see notes below), confirmed same checkpoints, same technique, only the bridge square shifts one file — not distinct enough for its own line", "examples": ["b-file/g-file 'checks from behind' at various cutoffs", "d-file cutoff 4 'checks from behind'"] },
+    { "reason": "h-file draw is the mirror-equivalent lesson to the a-file draw — teach the rook-pawn exception once, not on both edges", "examples": ["h-file rook-pawn draw"] },
+    { "reason": "lower confidence / weaker evidence of being genuinely new technique rather than restated content", "examples": ["b-file cutoff4 side-queenside", "a-file cutoff4 side-kingside", "h-file cutoff3 side-queenside"] }
+  ],
+  "bFileGFileInvestigation": {
+    "question": "For b-file/g-file pawns, is there enough room to build the bridge, or does the win need a different method?",
+    "method": "Built the full tablebase-verified main line for a b-file candidate (K on b8, P on b7, defending king cut off 3 files, defender checking from behind) and its exact g-file mirror-construction, comparing against the baseline's checkpoint order.",
+    "bFile": {
+      "startFen": "1K6/1P2k3/8/8/8/8/1r6/7R w - - 0 1",
+      "checkpointOrder": "cut-off-king (ply 1) -> king-out (ply 3) -> build-bridge (ply 7)",
+      "bridgeSquare": "c4 — one file toward the center from the pawn's own file (b)",
+      "totalPlies": 21
+    },
+    "gFile": {
+      "startFen": "6K1/3k2P1/8/8/8/8/6r1/R7 w - - 0 1",
+      "checkpointOrder": "cut-off-king (ply 1) -> king-out (ply 3) -> build-bridge (ply 7)",
+      "bridgeSquare": "f4 — one file toward the center from the pawn's own file (g)",
+      "totalPlies": 21
+    },
+    "conclusion": "Same three checkpoints, same order, same ply timing, on both files (and they're exact DTZ-sequence mirrors of each other: 7,17,15,13,11,9,7,5,3,1 both times). The only adaptation is which file the bridge gets built on — shifted one file toward the center rather than directly above the pawn. That's not actually unique to the edge: the baseline central-file line also doesn't build the bridge directly above the pawn (it goes 2 files over, to f4 for a d-pawn). So b/g-file pawns do NOT need a different method — this confirms dropping the b-file/g-file candidates as separate lines was correct; they're the same technique as the baseline, just one file removed (which is what Practice's file-shift variants already cover)."
+  },
+  "proposedNewLineSources": {
+    "approach": {
+      "description": "A position BEFORE the Lucena structure is reached — the task is recognizing/reaching it, not executing it.",
+      "candidate": {
+        "startFen": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
+        "setup": "White king still at c5 (has NOT yet reached the queening square), pawn already on d7, defending king f7, defending rook d2 (checking from behind).",
+        "verifiedResult": "win, dtz=23",
+        "probedFirstPhase": "1.Kc6 Rc2+ 2.Kd6 Rd2+ 3.Kc7 Rc2+ 4.Kd8 — the king spends 4 full moves dodging checks just to reach d8, and only then does the familiar cut-off-king/king-out/build-bridge sequence begin (ply 9 onward).",
+        "flag": "IMPORTANT: the existing 3 checkpoints don't describe this line's opening phase well — 'king-out' is trivially true from the start (the king isn't on the queening square yet, so it's vacuously 'out'), which is a false positive, not real progress. An approach line likely needs its own leading checkpoint (something like 'king reaches the queening square') before the existing three apply. This needs a design decision, not just content generation, before an approach line gets built."
+      }
+    },
+    "mistakes": {
+      "description": "Positions mined from line 1's own already-computed fact alternatives — moves the tablebase confirms 'throw the win away' (change the result), not just suboptimal ones.",
+      "candidates": [
+        {
+          "atPly": 1,
+          "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+          "correctMove": "Re1",
+          "trapMoves": ["Ra2", "Rd1"],
+          "recommendation": "DO NOT build as a separate line — this is literally line 1's own starting position (ply 1). It's already taught inside line 1 itself via its alternatives/coach text. A separate line with an identical start FEN would just be line 1 again under a different label."
+        },
+        {
+          "atPly": 3,
+          "startFen": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "correctMove": "Rf1+",
+          "trapMoves": ["Re2"],
+          "verifiedVerdict": "Re2 confirmed 'throws the win away' by the tablebase (already computed during line 1's generation)",
+          "recommendation": "GOOD candidate — a genuinely different start position (2 plies into the position, after 1.Re1 Rc2), short and sharp: the player must find the check (Rf1+) rather than the natural-looking rook move (Re2), which lets Black hold. Worth building as a short 'spot the difference' line once the other content is settled.",
+          "caveat": "Only ONE such candidate exists so far because only line 1 has been fully generated. Once lines 2-6 above are actually built, their own alternatives will surface more mistake-line candidates — this list will grow, not shrink."
+        }
+      ]
+    }
+  }
+}

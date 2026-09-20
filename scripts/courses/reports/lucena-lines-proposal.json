@@ -1,0 +1,182 @@
+[
+  {
+    "id": "line-2",
+    "name": "d-file pawn, king cut off 2 files toward the kingside, defender checks from the side (rook toward the kingside), along a rank",
+    "startFen": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+    "pawnFile": 3,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 9
+    },
+    "signature": "|cut-off-king,king-out,build-bridge|false|file"
+  },
+  {
+    "id": "line-3",
+    "name": "d-file pawn, king cut off 4 files toward the kingside, defender checks from behind, along the pawn's file",
+    "startFen": "3K4/3P3k/8/8/8/8/3r4/R7 w - - 0 1",
+    "pawnFile": 3,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 7
+    },
+    "signature": "|cut-off-king,king-out,build-bridge|false|file,file"
+  },
+  {
+    "id": "line-4",
+    "name": "c-file pawn, king cut off 2 files toward the kingside, defender checks from the side (rook toward the kingside), along a rank",
+    "startFen": "2K5/2P1k3/8/8/8/5r2/8/7R w - - 0 1",
+    "pawnFile": 2,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 5
+    },
+    "signature": "|cut-off-king,king-out|false|file"
+  },
+  {
+    "id": "line-5",
+    "name": "c-file pawn, king cut off 2 files toward the queenside, defender checks from the side (rook toward the kingside), along a rank",
+    "startFen": "2K5/k1P5/8/8/8/5r2/8/7R w - - 0 1",
+    "pawnFile": 2,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 5
+    },
+    "signature": "|king-out|false|"
+  },
+  {
+    "id": "line-6",
+    "name": "f-file pawn, king cut off 2 files toward the queenside, defender checks from the side (rook toward the kingside), along a rank",
+    "startFen": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+    "pawnFile": 5,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 5
+    },
+    "signature": "|cut-off-king,king-out|false|file,file"
+  },
+  {
+    "id": "line-7",
+    "name": "b-file pawn, king cut off 3 files toward the kingside, defender checks from behind, along the pawn's file",
+    "startFen": "1K6/1P2k3/8/8/8/8/1r6/7R w - - 0 1",
+    "pawnFile": 1,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 5
+    },
+    "signature": "|cut-off-king,king-out|false|file,file,rank"
+  },
+  {
+    "id": "line-8",
+    "name": "b-file pawn, king cut off 4 files toward the kingside, defender checks from the side (rook toward the queenside), along a rank",
+    "startFen": "1K6/1P3k2/8/8/8/r7/8/7R w - - 0 1",
+    "pawnFile": 1,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 7
+    },
+    "signature": "|cut-off-king,king-out,build-bridge|false|file,file,rank"
+  },
+  {
+    "id": "line-9",
+    "name": "a-file pawn — does not win (rook-pawn exception)",
+    "startFen": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "draw",
+    "tablebase": {
+      "category": "draw",
+      "dtz": 0
+    },
+    "signature": "draw|0"
+  },
+  {
+    "id": "line-10",
+    "name": "a-file pawn, king cut off 3 files toward the kingside, defender checks from behind, along the pawn's file",
+    "startFen": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 19
+    },
+    "signature": "|king-out|true|file,file,file,file"
+  },
+  {
+    "id": "line-11",
+    "name": "a-file pawn, king cut off 3 files toward the kingside, defender checks from beside its own king (rook toward the queenside)",
+    "startFen": "K7/P1rk4/8/8/8/8/8/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 11
+    },
+    "signature": "|king-out,cut-off-king|false|rank"
+  },
+  {
+    "id": "line-12",
+    "name": "a-file pawn, king cut off 3 files toward the kingside, defender checks from beside its own king (rook toward the kingside)",
+    "startFen": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 5
+    },
+    "signature": "|king-out,cut-off-king|true|rank,rank,rank"
+  },
+  {
+    "id": "line-13",
+    "name": "a-file pawn, king cut off 4 files toward the kingside, defender checks from behind, along the pawn's file",
+    "startFen": "K7/P3k3/8/8/8/8/r7/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 7
+    },
+    "signature": "|cut-off-king,king-out|false|rank,rank"
+  },
+  {
+    "id": "line-14",
+    "name": "a-file pawn, king cut off 4 files toward the kingside, defender checks from the side (rook toward the kingside), along a rank",
+    "startFen": "K7/P3k3/8/8/8/3r4/8/7R w - - 0 1",
+    "pawnFile": 0,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 9
+    },
+    "signature": "|cut-off-king,king-out|false|rank,rank,rank"
+  },
+  {
+    "id": "line-15",
+    "name": "h-file pawn — does not win (rook-pawn exception)",
+    "startFen": "7K/5k1P/8/8/8/4r3/8/R7 w - - 0 1",
+    "pawnFile": 7,
+    "expectedResult": "draw",
+    "tablebase": {
+      "category": "draw",
+      "dtz": 0
+    },
+    "signature": "draw|7"
+  },
+  {
+    "id": "line-16",
+    "name": "h-file pawn, king cut off 3 files toward the queenside, defender checks from the side (rook toward the queenside), along a rank",
+    "startFen": "7K/4k2P/8/8/8/4r3/8/R7 w - - 0 1",
+    "pawnFile": 7,
+    "expectedResult": "win",
+    "tablebase": {
+      "category": "win",
+      "dtz": 15
+    },
+    "signature": "|king-out|true|file,file,file,rank"
+  }
+]

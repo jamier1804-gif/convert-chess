@@ -1,47 +1,61 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
-  import CourseCard from '$lib/components/CourseCard.svelte';
+  import TrackCard from '$lib/components/TrackCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { readLineProgress } from '$lib/courses/progress';
-  import type { Course } from '$lib/courses/types';
+  import { trackProgress } from '$lib/courses/progress';
+  import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
   let modesEl: HTMLElement | null = null;
 
-  /* ───────────────────────── Courses ──────────────────────────────────── */
+  /* ───────────────────────── Tracks ───────────────────────────────────── */
 
-  interface CourseCardData {
-    id: string; title: string; description: string; startFen: string;
-    linesTotal: number; linesLearned: number; href: string; ctaLabel: string;
+  interface TrackCardData {
+    id: string; title: string; description: string; startFen: string | null;
+    coursesTotal: number; coursesAvailable: number;
+    linesLearned: number; linesTotal: number; href: string;
   }
-  let courseCards: CourseCardData[] = [];
+  let trackCards: TrackCardData[] = [];
 
-  async function loadCourses() {
+  async function loadTracks() {
     try {
-      const res = await fetch('/courses/rook-endgames.json');
+      const res = await fetch('/tracks.json');
       if (!res.ok) return;
-      const course: Course = await res.json();
-      const firstLine = course.lines[0];
-      const learned = course.lines.filter((l) => readLineProgress(course.id, l.id).learnCompletedAt).length;
-      const started = firstLine ? readLineProgress(course.id, firstLine.id) : null;
-      courseCards = [{
-        id: course.id,
-        title: course.title,
-        description: course.description,
-        startFen: firstLine?.startFen ?? 'start',
-        linesTotal: course.lines.length,
-        linesLearned: learned,
-        href: firstLine
-          ? `/courses/${course.id}/${firstLine.id}/${started?.learnCompletedAt ? 'practice' : 'learn'}`
-          : '#',
-        ctaLabel: started?.learnCompletedAt ? 'Practice' : 'Start learning',
-      }];
-    } catch { /* course not available yet */ }
+      const data: TracksFile = await res.json();
+      const cards: TrackCardData[] = [];
+      for (const t of data.tracks) {
+        const availableCourses = t.courses.filter((c) => c.available);
+        const courseLineIds: Record<string, string[]> = {};
+        let startFen: string | null = null;
+        for (const c of availableCourses) {
+          try {
+            const cRes = await fetch(`/courses/${c.id}.json`);
+            if (!cRes.ok) continue;
+            const course: Course = await cRes.json();
+            courseLineIds[course.id] = course.lines.map((l) => l.id);
+            if (!startFen) startFen = course.lines[0]?.startFen ?? null;
+          } catch { /* skip */ }
+        }
+        const { learned, total } = trackProgress(courseLineIds);
+        cards.push({
+          id: t.id,
+          title: t.title,
+          description: t.description,
+          startFen,
+          coursesTotal: t.courses.length,
+          coursesAvailable: availableCourses.length,
+          linesLearned: learned,
+          linesTotal: total,
+          href: `/tracks/${t.id}`,
+        });
+      }
+      trackCards = cards;
+    } catch { /* tracks not available yet */ }
   }
 
   function browseModes() {
@@ -86,7 +100,7 @@
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
-    void loadCourses();
+    void loadTracks();
     // Warm the shared Stockfish worker as early as possible from the hub
     // page everyone lands on before picking a mode — was previously warmed
     // from the root layout on EVERY route (Pricing, Privacy, Support...),
@@ -125,16 +139,17 @@
       </div>
     </div>
     <div class="courses-grid">
-      {#if courseCards.length}
-        {#each courseCards as c (c.id)}
-          <CourseCard
-            title={c.title}
-            description={c.description}
-            startFen={c.startFen}
-            linesTotal={c.linesTotal}
-            linesLearned={c.linesLearned}
-            href={c.href}
-            ctaLabel={c.ctaLabel}
+      {#if trackCards.length}
+        {#each trackCards as t (t.id)}
+          <TrackCard
+            title={t.title}
+            description={t.description}
+            startFen={t.startFen}
+            coursesTotal={t.coursesTotal}
+            coursesAvailable={t.coursesAvailable}
+            linesLearned={t.linesLearned}
+            linesTotal={t.linesTotal}
+            href={t.href}
           />
         {/each}
       {:else}
@@ -214,7 +229,7 @@
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; }
   .courses-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .courses-grid > :global(.track-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
   .course-card-soon {
     flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); min-height: 196px;
     border-radius: 16px; padding: 22px; opacity: 0.88;
@@ -230,7 +245,7 @@
   .course-card-title { margin: 4px 0 0; font-size: 1.1rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.85rem; line-height: 1.5; }
   @media (max-width: 560px) {
-    .courses-grid > :global(.course-card),
+    .courses-grid > :global(.track-card),
     .course-card-soon { flex-basis: 100%; max-width: 100%; }
   }
 

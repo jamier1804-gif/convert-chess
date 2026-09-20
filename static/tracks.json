@@ -1,0 +1,35 @@
+{
+  "tracks": [
+    {
+      "id": "rook-endgames",
+      "title": "Rook Endgame Essentials",
+      "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
+      "courses": [
+        {
+          "id": "lucena-position",
+          "title": "The Lucena Position",
+          "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
+          "available": true
+        },
+        {
+          "id": "philidor-position",
+          "title": "The Philidor Position",
+          "description": "The key drawing technique when the defending king reaches the third rank in time.",
+          "available": false
+        },
+        {
+          "id": "short-side-defense",
+          "title": "Short-Side Defense",
+          "description": "Defending rook endgames by giving checks from the short side.",
+          "available": false
+        },
+        {
+          "id": "vancura-position",
+          "title": "The Vancura Defense",
+          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
+          "available": false
+        }
+      ]
+    }
+  ]
+}

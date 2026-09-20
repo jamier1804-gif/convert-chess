@@ -16,7 +16,7 @@ import { Chess } from 'chess.js';
 import { tablebase } from './lib/tablebase.mjs';
 import { CHECKPOINTS, evaluateCheckpoints, nextUnmetCheckpoint } from './lib/checkpoints.mjs';
 
-const MAX_PLIES = 40;
+const DEFAULT_MAX_PLIES = 40;
 
 function applyUci(fen, uci) {
   const chess = new Chess(fen);
@@ -123,15 +123,28 @@ async function pickDefenderMove(fen, ranker) {
  * Returns { steps, checkpointAchievedAtPly } where `steps` is an ordered
  * list of { ply, mover, uci, san, fenBefore, fenAfter, checkpointId?,
  * alternatives } and `checkpointAchievedAtPly` maps checkpoint id -> ply.
+ *
+ * `maxPlies` defaults to the full-line bound; the line-planning stage
+ * passes a small value to cheaply probe just the opening few plies of a
+ * candidate line for distinctness comparison, without paying for a full
+ * line it might end up rejecting.
  */
-export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}) {
+export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, maxPlies = DEFAULT_MAX_PLIES) {
   const steps = [];
-  const achieved = new Set();
+  // Pre-seed from the starting position itself — a candidate whose FEN
+  // already structurally satisfies a checkpoint (e.g. the defending king
+  // is already cut off before any move is played) must not have that
+  // checkpoint "achieved" again at ply 1 by whichever winning move happens
+  // to keep it true; that would misattribute credit and skew both the
+  // taught step order and any signature computed from checkpoint timing.
+  const startCps = evaluateCheckpoints(startFen, pawnFile);
+  const achieved = new Set(CHECKPOINTS.filter((cp) => startCps[cp.id]).map((cp) => cp.id));
   const checkpointAchievedAtPly = {};
+  for (const id of achieved) checkpointAchievedAtPly[id] = 0; // already true before move 1
   let fen = startFen;
   let ply = 0;
 
-  while (ply < MAX_PLIES) {
+  while (ply < maxPlies) {
     const mover = ply % 2 === 0 ? 'white' : 'black';
     ply++;
     if (mover === 'white') {

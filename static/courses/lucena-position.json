@@ -1,11 +1,12 @@
 {
-  "id": "rook-endgames",
-  "title": "Rook Endgame Essentials",
-  "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
+  "id": "lucena-position",
+  "trackId": "rook-endgames",
+  "title": "The Lucena Position",
+  "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
   "lines": [
     {
-      "id": "lucena",
-      "name": "The Lucena Position",
+      "id": "checks-from-behind",
+      "name": "Checks From Behind",
       "techniqueSummary": "Rook and pawn vs rook, pawn on the 7th with your king in front of it. Cut the defending king off, walk your king out to a safer file, then build a rook bridge on the 4th rank to shield it from checks while the pawn queens.",
       "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
       "sideToMove": "white",
@@ -465,7 +466,8 @@
           "expectedResult": "win",
           "transform": "shift-+1+nudge-bk-0,1"
         }
-      ]
+      ],
+      "distinctnessNote": "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the defending rook checking from directly behind the pawn along its file. Every other line in this course changes at least one of: the direction the defender checks from, which side the defending king is cut off toward, the pawn's file (including the rook-pawn exception), or the winning idea required at the key decision point."
     }
   ]
 }
