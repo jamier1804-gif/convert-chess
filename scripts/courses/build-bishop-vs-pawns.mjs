@@ -13,10 +13,16 @@ setTablebaseBackend('local');
 
 const techniqueSummary = 'A lone bishop against a passed pawn: the bishop\'s colour decides more than its activity does.';
 
+// No 'bishop-vs-pawns-win' source: 0 candidates found. Makes structural
+// sense — a bishop capturing the pawn leaves K+B vs K, insufficient
+// mating material (automatic draw), so a genuine White win here would
+// need an actual mate net delivered WHILE the pawn still exists; the
+// searched geometry (focused on stopping/catching the pawn) never
+// produced one. Not a search bug, just this material combination being
+// structurally hostile to a "the bishop wins outright" demonstration.
 await buildFromReport({
   sources: [
     { reportSlug: 'bishop-vs-pawns-draw', expectedResult: 'draw', idPrefix: 'holds-' },
-    { reportSlug: 'bishop-vs-pawns-win', expectedResult: 'win', idPrefix: 'wins-' },
     { reportSlug: 'bishop-vs-pawns-fails', expectedResult: 'win', idPrefix: 'fails-' },
   ],
   courseSpec: {
