@@ -42,6 +42,55 @@
           "available": true
         }
       ]
+    },
+    {
+      "id": "pawn-endgame-foundations",
+      "title": "Pawn Endgame Foundations",
+      "description": "The core rules of king-and-pawn endings, building from opposition up to the rook-ending decisions that turn into them.",
+      "courses": [
+        {
+          "id": "opposition-key-squares",
+          "title": "Opposition and Key Squares",
+          "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
+          "available": true
+        },
+        {
+          "id": "square-of-the-pawn",
+          "title": "The Square of the Pawn",
+          "description": "Whether the defending king can catch a running pawn — without calculating every move.",
+          "available": true
+        },
+        {
+          "id": "triangulation",
+          "title": "Triangulation",
+          "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
+          "available": true
+        },
+        {
+          "id": "outflanking",
+          "title": "Outflanking",
+          "description": "When the defending king holds the front door, go around the side instead.",
+          "available": true
+        },
+        {
+          "id": "rook-pawn-exception",
+          "title": "The Rook Pawn Exception",
+          "description": "Why a rook pawn breaks the normal opposition and key-square rules.",
+          "available": true
+        },
+        {
+          "id": "breakthrough",
+          "title": "Breakthrough",
+          "description": "Forcing a passed pawn through a blockade by giving up material on purpose.",
+          "available": true
+        },
+        {
+          "id": "trade-or-dont-trade",
+          "title": "Trade or Don't Trade",
+          "description": "When trading rooks into the pawn ending wins — and when it throws the win away.",
+          "available": true
+        }
+      ]
     }
   ]
 }

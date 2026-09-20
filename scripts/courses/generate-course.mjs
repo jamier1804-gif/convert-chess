@@ -14,7 +14,7 @@ import { generateLine } from './generate-line.mjs';
 import { buildLineJson, buildCourseJson, writeCourseJson, writeCourseReviewReport } from './output.mjs';
 import { generateCoachText } from './coachText.mjs';
 import { makeRanker } from './lib/stockfish.mjs';
-import { saveTbCache, tbStats } from './lib/tablebase.mjs';
+import { saveTbCache, tbStats, quitTablebase } from './lib/tablebase.mjs';
 
 const COACH_CACHE_PATH = 'scripts/courses/.coachcache.json';
 function loadCoachCache() {
@@ -76,6 +76,7 @@ export async function runCourse(courseSpec, options = {}) {
 
   ranker.quit();
   saveTbCache();
+  quitTablebase(); // no-op unless the local Syzygy backend spawned a process
   saveCoachCache(coachCache);
   log(`tablebase: ${JSON.stringify(tbStats())}`);
 

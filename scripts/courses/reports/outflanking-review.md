@@ -1,0 +1,757 @@
+# Outflanking — generation review
+
+Generated 2026-09-20T21:06:58.230Z
+
+20 lines shipped, 0 dropped.
+
+## Lines
+
+### d3 pawn, king b3 vs king e5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/4k3/8/1K1P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F8%2F1K1P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b3 vs king e5 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kd6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Ke6): Claude API unavailable this run
+  - ply 5 (Kc4): Claude API unavailable this run
+  - ply 6 (Kd7): Claude API unavailable this run
+  - ply 7 (Kd5): Claude API unavailable this run
+  - ply 8 (Kc7): Claude API unavailable this run
+  - ply 9 (Ke6): Claude API unavailable this run
+  - ply 10 (Kb6): Claude API unavailable this run
+  - ply 11 (Kf5): Claude API unavailable this run
+  - ply 12 (Kb5): Claude API unavailable this run
+  - ply 13 (Ke6): Claude API unavailable this run
+  - ply 14 (Kc5): Claude API unavailable this run
+  - ply 15 (Ke5): Claude API unavailable this run
+  - ply 16 (Kb6): Claude API unavailable this run
+  - ply 17 (Kd4): Claude API unavailable this run
+  - ply 18 (Kc6): Claude API unavailable this run
+  - ply 19 (Ke5): Claude API unavailable this run
+  - ply 20 (Kc5): Claude API unavailable this run
+  - ply 21 (d4+): Claude API unavailable this run
+  - ply 22 (Kb6): Claude API unavailable this run
+  - ply 23 (Kd5): Claude API unavailable this run
+  - ply 24 (Ka5): Claude API unavailable this run
+  - ply 25 (Kc5): Claude API unavailable this run
+  - ply 26 (Ka4): Claude API unavailable this run
+  - ply 27 (d5): Claude API unavailable this run
+  - ply 28 (Ka5): Claude API unavailable this run
+  - ply 29 (Kc6): Claude API unavailable this run
+  - ply 30 (Ka6): Claude API unavailable this run
+
+### d3 pawn, king b3 vs king c6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/2k5/8/8/1K1P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F2k5%2F8%2F8%2F1K1P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b3 vs king c6 — outflanking required
+- Main line: 30 plies, 16 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kd6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Ke7): Claude API unavailable this run
+  - ply 5 (Kd5): Claude API unavailable this run
+  - ply 6 (Ke8): Claude API unavailable this run
+  - ply 7 (Kc5): Claude API unavailable this run
+  - ply 8 (Kd7): Claude API unavailable this run
+  - ply 9 (Kd5): Claude API unavailable this run
+  - ply 10 (Ke7): Claude API unavailable this run
+  - ply 11 (Kc4): Claude API unavailable this run
+  - ply 12 (Kf6): Claude API unavailable this run
+  - ply 13 (Kb3): Claude API unavailable this run
+  - ply 14 (Ke5): Claude API unavailable this run
+  - ply 15 (Kc4): Claude API unavailable this run
+  - ply 16 (Kf5): Claude API unavailable this run
+  - ply 17 (d4): Claude API unavailable this run
+  - ply 18 (Kf6): Claude API unavailable this run
+  - ply 19 (Kc5): Claude API unavailable this run
+  - ply 20 (Kg6): Claude API unavailable this run
+  - ply 21 (Kb5): Claude API unavailable this run
+  - ply 22 (Kf6): Claude API unavailable this run
+  - ply 23 (Kb6): Claude API unavailable this run
+  - ply 24 (Ke7): Claude API unavailable this run
+  - ply 25 (Kc6): Claude API unavailable this run
+  - ply 26 (Kf8): Claude API unavailable this run
+  - ply 27 (Kc7): Claude API unavailable this run
+  - ply 28 (Kf7): Claude API unavailable this run
+  - ply 29 (Kb7): Claude API unavailable this run
+  - ply 30 (Kg8): Claude API unavailable this run
+
+### d3 pawn, king b3 vs king e6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/4k3/8/8/1K1P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F4k3%2F8%2F8%2F1K1P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b3 vs king e6 — outflanking required
+- Main line: 29 plies, 24 practice variants
+- Coach text: 0 steps have it, 29 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Ke7): Claude API unavailable this run
+  - ply 3 (Kc5): Claude API unavailable this run
+  - ply 4 (Ke6): Claude API unavailable this run
+  - ply 5 (Kc6): Claude API unavailable this run
+  - ply 6 (Ke5): Claude API unavailable this run
+  - ply 7 (Kc5): Claude API unavailable this run
+  - ply 8 (Kf5): Claude API unavailable this run
+  - ply 9 (Kd5): Claude API unavailable this run
+  - ply 10 (Kf4): Claude API unavailable this run
+  - ply 11 (d4): Claude API unavailable this run
+  - ply 12 (Kf5): Claude API unavailable this run
+  - ply 13 (Kd6): Claude API unavailable this run
+  - ply 14 (Kg6): Claude API unavailable this run
+  - ply 15 (Ke5): Claude API unavailable this run
+  - ply 16 (Kh7): Claude API unavailable this run
+  - ply 17 (d5): Claude API unavailable this run
+  - ply 18 (Kg8): Claude API unavailable this run
+  - ply 19 (d6): Claude API unavailable this run
+  - ply 20 (Kf8): Claude API unavailable this run
+  - ply 21 (Kf6): Claude API unavailable this run
+  - ply 22 (Ke8): Claude API unavailable this run
+  - ply 23 (Ke6): Claude API unavailable this run
+  - ply 24 (Kd8): Claude API unavailable this run
+  - ply 25 (d7): Claude API unavailable this run
+  - ply 26 (Kc7): Claude API unavailable this run
+  - ply 27 (Ke7): Claude API unavailable this run
+  - ply 28 (Kc6): Claude API unavailable this run
+  - ply 29 (d8=Q): Claude API unavailable this run
+
+### d3 pawn, king b4 vs king e5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/4k3/1K6/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F1K6%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b4 vs king e5 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc5): Claude API unavailable this run
+  - ply 2 (Ke6): Claude API unavailable this run
+  - ply 3 (Kc6): Claude API unavailable this run
+  - ply 4 (Ke7): Claude API unavailable this run
+  - ply 5 (d4): Claude API unavailable this run
+  - ply 6 (Kf6): Claude API unavailable this run
+  - ply 7 (Kd5): Claude API unavailable this run
+  - ply 8 (Kg7): Claude API unavailable this run
+  - ply 9 (Ke5): Claude API unavailable this run
+  - ply 10 (Kg8): Claude API unavailable this run
+  - ply 11 (Ke6): Claude API unavailable this run
+  - ply 12 (Kh7): Claude API unavailable this run
+  - ply 13 (Kd5): Claude API unavailable this run
+  - ply 14 (Kg8): Claude API unavailable this run
+  - ply 15 (Kc4): Claude API unavailable this run
+  - ply 16 (Kg7): Claude API unavailable this run
+  - ply 17 (Kb5): Claude API unavailable this run
+  - ply 18 (Kf8): Claude API unavailable this run
+  - ply 19 (Kc4): Claude API unavailable this run
+  - ply 20 (Ke7): Claude API unavailable this run
+  - ply 21 (Kc5): Claude API unavailable this run
+  - ply 22 (Ke6): Claude API unavailable this run
+  - ply 23 (Kc6): Claude API unavailable this run
+  - ply 24 (Ke7): Claude API unavailable this run
+  - ply 25 (d5): Claude API unavailable this run
+  - ply 26 (Kf8): Claude API unavailable this run
+  - ply 27 (Kb5): Claude API unavailable this run
+  - ply 28 (Ke7): Claude API unavailable this run
+  - ply 29 (Kc6): Claude API unavailable this run
+  - ply 30 (Kd8): Claude API unavailable this run
+
+### d3 pawn, king b4 vs king c6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/2k5/8/1K6/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F2k5%2F8%2F1K6%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b4 vs king c6 — outflanking required
+- Main line: 30 plies, 18 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kd6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Ke7): Claude API unavailable this run
+  - ply 5 (Kc4): Claude API unavailable this run
+  - ply 6 (Kd8): Claude API unavailable this run
+  - ply 7 (Kb5): Claude API unavailable this run
+  - ply 8 (Kc7): Claude API unavailable this run
+  - ply 9 (Kc5): Claude API unavailable this run
+  - ply 10 (Kd7): Claude API unavailable this run
+  - ply 11 (Kd5): Claude API unavailable this run
+  - ply 12 (Ke7): Claude API unavailable this run
+  - ply 13 (Kc5): Claude API unavailable this run
+  - ply 14 (Kf6): Claude API unavailable this run
+  - ply 15 (Kd6): Claude API unavailable this run
+  - ply 16 (Kf5): Claude API unavailable this run
+  - ply 17 (Kc6): Claude API unavailable this run
+  - ply 18 (Ke5): Claude API unavailable this run
+  - ply 19 (Kc5): Claude API unavailable this run
+  - ply 20 (Ke6): Claude API unavailable this run
+  - ply 21 (Kc6): Claude API unavailable this run
+  - ply 22 (Kf7): Claude API unavailable this run
+  - ply 23 (Kb7): Claude API unavailable this run
+  - ply 24 (Kf6): Claude API unavailable this run
+  - ply 25 (d4): Claude API unavailable this run
+  - ply 26 (Ke6): Claude API unavailable this run
+  - ply 27 (Kc6): Claude API unavailable this run
+  - ply 28 (Kf5): Claude API unavailable this run
+  - ply 29 (Kc5): Claude API unavailable this run
+  - ply 30 (Ke6): Claude API unavailable this run
+
+### d3 pawn, king b5 vs king e5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/1K2k3/8/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F1K2k3%2F8%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b5 vs king e5 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc5): Claude API unavailable this run
+  - ply 2 (Kf4): Claude API unavailable this run
+  - ply 3 (Kb4): Claude API unavailable this run
+  - ply 4 (Kf5): Claude API unavailable this run
+  - ply 5 (Kc5): Claude API unavailable this run
+  - ply 6 (Kg5): Claude API unavailable this run
+  - ply 7 (Kd4): Claude API unavailable this run
+  - ply 8 (Kf5): Claude API unavailable this run
+  - ply 9 (Kd5): Claude API unavailable this run
+  - ply 10 (Kf4): Claude API unavailable this run
+  - ply 11 (Kc4): Claude API unavailable this run
+  - ply 12 (Ke3): Claude API unavailable this run
+  - ply 13 (d4): Claude API unavailable this run
+  - ply 14 (Kf4): Claude API unavailable this run
+  - ply 15 (Kc3): Claude API unavailable this run
+  - ply 16 (Kf5): Claude API unavailable this run
+  - ply 17 (Kb4): Claude API unavailable this run
+  - ply 18 (Ke4): Claude API unavailable this run
+  - ply 19 (Kc5): Claude API unavailable this run
+  - ply 20 (Kd3): Claude API unavailable this run
+  - ply 21 (d5): Claude API unavailable this run
+  - ply 22 (Kc2): Claude API unavailable this run
+  - ply 23 (Kc4): Claude API unavailable this run
+  - ply 24 (Kb2): Claude API unavailable this run
+  - ply 25 (Kd4): Claude API unavailable this run
+  - ply 26 (Kb1): Claude API unavailable this run
+  - ply 27 (Ke3): Claude API unavailable this run
+  - ply 28 (Ka1): Claude API unavailable this run
+  - ply 29 (d6): Claude API unavailable this run
+  - ply 30 (Kb2): Claude API unavailable this run
+
+### d3 pawn, king b5 vs king c6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/2k5/1K6/8/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F2k5%2F1K6%2F8%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b5 vs king c6 — outflanking required
+- Main line: 27 plies, 8 practice variants
+- Coach text: 0 steps have it, 27 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kb6): Claude API unavailable this run
+  - ply 3 (Kb4): Claude API unavailable this run
+  - ply 4 (Ka7): Claude API unavailable this run
+  - ply 5 (Ka5): Claude API unavailable this run
+  - ply 6 (Ka8): Claude API unavailable this run
+  - ply 7 (Kb6): Claude API unavailable this run
+  - ply 8 (Kb8): Claude API unavailable this run
+  - ply 9 (d4): Claude API unavailable this run
+  - ply 10 (Kc8): Claude API unavailable this run
+  - ply 11 (Kc6): Claude API unavailable this run
+  - ply 12 (Kd8): Claude API unavailable this run
+  - ply 13 (Kd6): Claude API unavailable this run
+  - ply 14 (Kc8): Claude API unavailable this run
+  - ply 15 (d5): Claude API unavailable this run
+  - ply 16 (Kb7): Claude API unavailable this run
+  - ply 17 (Kd7): Claude API unavailable this run
+  - ply 18 (Kb6): Claude API unavailable this run
+  - ply 19 (Kd6): Claude API unavailable this run
+  - ply 20 (Kb5): Claude API unavailable this run
+  - ply 21 (Ke7): Claude API unavailable this run
+  - ply 22 (Ka6): Claude API unavailable this run
+  - ply 23 (d6): Claude API unavailable this run
+  - ply 24 (Kb7): Claude API unavailable this run
+  - ply 25 (d7): Claude API unavailable this run
+  - ply 26 (Kc6): Claude API unavailable this run
+  - ply 27 (d8=Q): Claude API unavailable this run
+
+### d3 pawn, king b5 vs king e6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/4k3/1K6/8/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F4k3%2F1K6%2F8%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king b5 vs king e6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kd6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Ke6): Claude API unavailable this run
+  - ply 5 (Kc5): Claude API unavailable this run
+  - ply 6 (Ke5): Claude API unavailable this run
+  - ply 7 (d4+): Claude API unavailable this run
+  - ply 8 (Ke6): Claude API unavailable this run
+  - ply 9 (Kc6): Claude API unavailable this run
+  - ply 10 (Kf5): Claude API unavailable this run
+  - ply 11 (Kd6): Claude API unavailable this run
+  - ply 12 (Kf6): Claude API unavailable this run
+  - ply 13 (Kc6): Claude API unavailable this run
+  - ply 14 (Ke7): Claude API unavailable this run
+  - ply 15 (Kc5): Claude API unavailable this run
+  - ply 16 (Ke8): Claude API unavailable this run
+  - ply 17 (Kd6): Claude API unavailable this run
+  - ply 18 (Kd8): Claude API unavailable this run
+  - ply 19 (Kc6): Claude API unavailable this run
+  - ply 20 (Ke8): Claude API unavailable this run
+  - ply 21 (Kc7): Claude API unavailable this run
+  - ply 22 (Kf7): Claude API unavailable this run
+  - ply 23 (Kb7): Claude API unavailable this run
+  - ply 24 (Ke6): Claude API unavailable this run
+  - ply 25 (Kc6): Claude API unavailable this run
+  - ply 26 (Kf6): Claude API unavailable this run
+  - ply 27 (Kd5): Claude API unavailable this run
+  - ply 28 (Kf5): Claude API unavailable this run
+  - ply 29 (Kc5): Claude API unavailable this run
+  - ply 30 (Kf4): Claude API unavailable this run
+
+### d3 pawn, king c3 vs king d6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/3k4/8/8/2KP4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F3k4%2F8%2F8%2F2KP4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king c3 vs king d6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kd4): Claude API unavailable this run
+  - ply 2 (Kc6): Claude API unavailable this run
+  - ply 3 (Ke5): Claude API unavailable this run
+  - ply 4 (Kd7): Claude API unavailable this run
+  - ply 5 (Kd5): Claude API unavailable this run
+  - ply 6 (Kc7): Claude API unavailable this run
+  - ply 7 (Kc5): Claude API unavailable this run
+  - ply 8 (Kb8): Claude API unavailable this run
+  - ply 9 (Kc4): Claude API unavailable this run
+  - ply 10 (Kc8): Claude API unavailable this run
+  - ply 11 (Kc5): Claude API unavailable this run
+  - ply 12 (Kc7): Claude API unavailable this run
+  - ply 13 (d4): Claude API unavailable this run
+  - ply 14 (Kd7): Claude API unavailable this run
+  - ply 15 (Kd5): Claude API unavailable this run
+  - ply 16 (Kc7): Claude API unavailable this run
+  - ply 17 (Ke5): Claude API unavailable this run
+  - ply 18 (Kd7): Claude API unavailable this run
+  - ply 19 (Kd5): Claude API unavailable this run
+  - ply 20 (Kc8): Claude API unavailable this run
+  - ply 21 (Ke6): Claude API unavailable this run
+  - ply 22 (Kc7): Claude API unavailable this run
+  - ply 23 (d5): Claude API unavailable this run
+  - ply 24 (Kb6): Claude API unavailable this run
+  - ply 25 (Ke7): Claude API unavailable this run
+  - ply 26 (Kb5): Claude API unavailable this run
+  - ply 27 (d6): Claude API unavailable this run
+  - ply 28 (Kc6): Claude API unavailable this run
+  - ply 29 (d7): Claude API unavailable this run
+  - ply 30 (Kd5): Claude API unavailable this run
+
+### d3 pawn, king c3 vs king e5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/4k3/8/2KP4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F8%2F2KP4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king c3 vs king e5 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kd6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Kc7): Claude API unavailable this run
+  - ply 5 (Ke5): Claude API unavailable this run
+  - ply 6 (Kb7): Claude API unavailable this run
+  - ply 7 (Kf5): Claude API unavailable this run
+  - ply 8 (Kb6): Claude API unavailable this run
+  - ply 9 (d4): Claude API unavailable this run
+  - ply 10 (Kc7): Claude API unavailable this run
+  - ply 11 (Ke5): Claude API unavailable this run
+  - ply 12 (Kb8): Claude API unavailable this run
+  - ply 13 (Kf6): Claude API unavailable this run
+  - ply 14 (Ka7): Claude API unavailable this run
+  - ply 15 (Ke5): Claude API unavailable this run
+  - ply 16 (Kb6): Claude API unavailable this run
+  - ply 17 (Kd5): Claude API unavailable this run
+  - ply 18 (Ka5): Claude API unavailable this run
+  - ply 19 (Ke5): Claude API unavailable this run
+  - ply 20 (Kb5): Claude API unavailable this run
+  - ply 21 (d5): Claude API unavailable this run
+  - ply 22 (Kc4): Claude API unavailable this run
+  - ply 23 (Ke4): Claude API unavailable this run
+  - ply 24 (Kc3): Claude API unavailable this run
+  - ply 25 (Ke3): Claude API unavailable this run
+  - ply 26 (Kc4): Claude API unavailable this run
+  - ply 27 (d6): Claude API unavailable this run
+  - ply 28 (Kc5): Claude API unavailable this run
+  - ply 29 (d7): Claude API unavailable this run
+  - ply 30 (Kd6): Claude API unavailable this run
+
+### d3 pawn, king c4 vs king d6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/3k4/8/2K5/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F3k4%2F8%2F2K5%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king c4 vs king d6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kd4): Claude API unavailable this run
+  - ply 2 (Ke6): Claude API unavailable this run
+  - ply 3 (Kc5): Claude API unavailable this run
+  - ply 4 (Kd7): Claude API unavailable this run
+  - ply 5 (Kd5): Claude API unavailable this run
+  - ply 6 (Ke7): Claude API unavailable this run
+  - ply 7 (Kc5): Claude API unavailable this run
+  - ply 8 (Ke8): Claude API unavailable this run
+  - ply 9 (Kd6): Claude API unavailable this run
+  - ply 10 (Kf7): Claude API unavailable this run
+  - ply 11 (Kc5): Claude API unavailable this run
+  - ply 12 (Ke7): Claude API unavailable this run
+  - ply 13 (Kd5): Claude API unavailable this run
+  - ply 14 (Kf7): Claude API unavailable this run
+  - ply 15 (d4): Claude API unavailable this run
+  - ply 16 (Kg7): Claude API unavailable this run
+  - ply 17 (Ke5): Claude API unavailable this run
+  - ply 18 (Kf7): Claude API unavailable this run
+  - ply 19 (Kd6): Claude API unavailable this run
+  - ply 20 (Ke8): Claude API unavailable this run
+  - ply 21 (Ke6): Claude API unavailable this run
+  - ply 22 (Kf8): Claude API unavailable this run
+  - ply 23 (Kd7): Claude API unavailable this run
+  - ply 24 (Kf7): Claude API unavailable this run
+  - ply 25 (Kc6): Claude API unavailable this run
+  - ply 26 (Ke6): Claude API unavailable this run
+  - ply 27 (Kc5): Claude API unavailable this run
+  - ply 28 (Ke7): Claude API unavailable this run
+  - ply 29 (Kc6): Claude API unavailable this run
+  - ply 30 (Kf6): Claude API unavailable this run
+
+### d3 pawn, king c4 vs king e6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/4k3/8/2K5/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F4k3%2F8%2F2K5%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king c4 vs king e6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc5): Claude API unavailable this run
+  - ply 2 (Kd7): Claude API unavailable this run
+  - ply 3 (Kd5): Claude API unavailable this run
+  - ply 4 (Kc7): Claude API unavailable this run
+  - ply 5 (Ke6): Claude API unavailable this run
+  - ply 6 (Kb8): Claude API unavailable this run
+  - ply 7 (Kd5): Claude API unavailable this run
+  - ply 8 (Ka7): Claude API unavailable this run
+  - ply 9 (Kc6): Claude API unavailable this run
+  - ply 10 (Kb8): Claude API unavailable this run
+  - ply 11 (d4): Claude API unavailable this run
+  - ply 12 (Ka8): Claude API unavailable this run
+  - ply 13 (Kb6): Claude API unavailable this run
+  - ply 14 (Kb8): Claude API unavailable this run
+  - ply 15 (d5): Claude API unavailable this run
+  - ply 16 (Kc8): Claude API unavailable this run
+  - ply 17 (Kc6): Claude API unavailable this run
+  - ply 18 (Kb8): Claude API unavailable this run
+  - ply 19 (Kd6): Claude API unavailable this run
+  - ply 20 (Kb7): Claude API unavailable this run
+  - ply 21 (Kd7): Claude API unavailable this run
+  - ply 22 (Ka6): Claude API unavailable this run
+  - ply 23 (Kd6): Claude API unavailable this run
+  - ply 24 (Kb6): Claude API unavailable this run
+  - ply 25 (Ke5): Claude API unavailable this run
+  - ply 26 (Kc7): Claude API unavailable this run
+  - ply 27 (Ke6): Claude API unavailable this run
+  - ply 28 (Kc8): Claude API unavailable this run
+  - ply 29 (d6): Claude API unavailable this run
+  - ply 30 (Kb7): Claude API unavailable this run
+
+### d3 pawn, king c5 vs king d6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/3k4/2K5/8/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F3k4%2F2K5%2F8%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king c5 vs king d6 — outflanking required
+- Main line: 29 plies, 15 practice variants
+- Coach text: 0 steps have it, 29 failed verification and shipped without text
+  - ply 1 (Kd4): Claude API unavailable this run
+  - ply 2 (Ke6): Claude API unavailable this run
+  - ply 3 (Ke4): Claude API unavailable this run
+  - ply 4 (Kd7): Claude API unavailable this run
+  - ply 5 (Ke5): Claude API unavailable this run
+  - ply 6 (Ke8): Claude API unavailable this run
+  - ply 7 (Ke4): Claude API unavailable this run
+  - ply 8 (Kd8): Claude API unavailable this run
+  - ply 9 (Kd4): Claude API unavailable this run
+  - ply 10 (Ke8): Claude API unavailable this run
+  - ply 11 (Ke5): Claude API unavailable this run
+  - ply 12 (Ke7): Claude API unavailable this run
+  - ply 13 (d4): Claude API unavailable this run
+  - ply 14 (Kf8): Claude API unavailable this run
+  - ply 15 (Kd6): Claude API unavailable this run
+  - ply 16 (Ke8): Claude API unavailable this run
+  - ply 17 (Ke6): Claude API unavailable this run
+  - ply 18 (Kd8): Claude API unavailable this run
+  - ply 19 (Kd6): Claude API unavailable this run
+  - ply 20 (Kc8): Claude API unavailable this run
+  - ply 21 (Kc6): Claude API unavailable this run
+  - ply 22 (Kd8): Claude API unavailable this run
+  - ply 23 (d5): Claude API unavailable this run
+  - ply 24 (Ke7): Claude API unavailable this run
+  - ply 25 (d6+): Claude API unavailable this run
+  - ply 26 (Kf6): Claude API unavailable this run
+  - ply 27 (d7): Claude API unavailable this run
+  - ply 28 (Kg5): Claude API unavailable this run
+  - ply 29 (d8=Q+): Claude API unavailable this run
+
+### d3 pawn, king d4 vs king c5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/2k5/3K4/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F2k5%2F3K4%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king d4 vs king c5 — outflanking required
+- Main line: 30 plies, 13 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Ke5): Claude API unavailable this run
+  - ply 2 (Kc6): Claude API unavailable this run
+  - ply 3 (Ke6): Claude API unavailable this run
+  - ply 4 (Kb7): Claude API unavailable this run
+  - ply 5 (Kf7): Claude API unavailable this run
+  - ply 6 (Kc6): Claude API unavailable this run
+  - ply 7 (Ke6): Claude API unavailable this run
+  - ply 8 (Kc5): Claude API unavailable this run
+  - ply 9 (Ke5): Claude API unavailable this run
+  - ply 10 (Kb4): Claude API unavailable this run
+  - ply 11 (Ke4): Claude API unavailable this run
+  - ply 12 (Ka4): Claude API unavailable this run
+  - ply 13 (Kd4): Claude API unavailable this run
+  - ply 14 (Kb4): Claude API unavailable this run
+  - ply 15 (Kd5): Claude API unavailable this run
+  - ply 16 (Ka3): Claude API unavailable this run
+  - ply 17 (Kc6): Claude API unavailable this run
+  - ply 18 (Kb3): Claude API unavailable this run
+  - ply 19 (Kc5): Claude API unavailable this run
+  - ply 20 (Ka2): Claude API unavailable this run
+  - ply 21 (Kd4): Claude API unavailable this run
+  - ply 22 (Kb3): Claude API unavailable this run
+  - ply 23 (Ke3): Claude API unavailable this run
+  - ply 24 (Kb4): Claude API unavailable this run
+  - ply 25 (Kf4): Claude API unavailable this run
+  - ply 26 (Ka3): Claude API unavailable this run
+  - ply 27 (Kf5): Claude API unavailable this run
+  - ply 28 (Kb2): Claude API unavailable this run
+  - ply 29 (Ke4): Claude API unavailable this run
+  - ply 30 (Kc3): Claude API unavailable this run
+
+### d3 pawn, king d4 vs king e5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/4k3/3K4/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F3K4%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king d4 vs king e5 — outflanking required
+- Main line: 30 plies, 14 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Kc5): Claude API unavailable this run
+  - ply 2 (Ke6): Claude API unavailable this run
+  - ply 3 (Kc6): Claude API unavailable this run
+  - ply 4 (Ke5): Claude API unavailable this run
+  - ply 5 (Kc5): Claude API unavailable this run
+  - ply 6 (Kf6): Claude API unavailable this run
+  - ply 7 (Kd5): Claude API unavailable this run
+  - ply 8 (Kf7): Claude API unavailable this run
+  - ply 9 (Kd6): Claude API unavailable this run
+  - ply 10 (Kf6): Claude API unavailable this run
+  - ply 11 (d4): Claude API unavailable this run
+  - ply 12 (Kf7): Claude API unavailable this run
+  - ply 13 (Kd7): Claude API unavailable this run
+  - ply 14 (Kf6): Claude API unavailable this run
+  - ply 15 (d5): Claude API unavailable this run
+  - ply 16 (Ke5): Claude API unavailable this run
+  - ply 17 (Kc6): Claude API unavailable this run
+  - ply 18 (Kf4): Claude API unavailable this run
+  - ply 19 (Kb7): Claude API unavailable this run
+  - ply 20 (Kf5): Claude API unavailable this run
+  - ply 21 (Kc7): Claude API unavailable this run
+  - ply 22 (Kg6): Claude API unavailable this run
+  - ply 23 (Kb8): Claude API unavailable this run
+  - ply 24 (Kh7): Claude API unavailable this run
+  - ply 25 (Kc8): Claude API unavailable this run
+  - ply 26 (Kg7): Claude API unavailable this run
+  - ply 27 (Kb7): Claude API unavailable this run
+  - ply 28 (Kh6): Claude API unavailable this run
+  - ply 29 (Ka8): Claude API unavailable this run
+  - ply 30 (Kh7): Claude API unavailable this run
+
+### d3 pawn, king d4 vs king e6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/4k3/8/3K4/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F4k3%2F8%2F3K4%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king d4 vs king e6 — outflanking required
+- Main line: 25 plies, 24 practice variants
+- Coach text: 0 steps have it, 25 failed verification and shipped without text
+  - ply 1 (Kc4): Claude API unavailable this run
+  - ply 2 (Kf7): Claude API unavailable this run
+  - ply 3 (d4): Claude API unavailable this run
+  - ply 4 (Ke8): Claude API unavailable this run
+  - ply 5 (Kc5): Claude API unavailable this run
+  - ply 6 (Ke7): Claude API unavailable this run
+  - ply 7 (Kc6): Claude API unavailable this run
+  - ply 8 (Kf6): Claude API unavailable this run
+  - ply 9 (Kd6): Claude API unavailable this run
+  - ply 10 (Kg7): Claude API unavailable this run
+  - ply 11 (Kd7): Claude API unavailable this run
+  - ply 12 (Kh7): Claude API unavailable this run
+  - ply 13 (Ke7): Claude API unavailable this run
+  - ply 14 (Kg6): Claude API unavailable this run
+  - ply 15 (d5): Claude API unavailable this run
+  - ply 16 (Kh5): Claude API unavailable this run
+  - ply 17 (d6): Claude API unavailable this run
+  - ply 18 (Kh4): Claude API unavailable this run
+  - ply 19 (Kf6): Claude API unavailable this run
+  - ply 20 (Kh5): Claude API unavailable this run
+  - ply 21 (d7): Claude API unavailable this run
+  - ply 22 (Kg4): Claude API unavailable this run
+  - ply 23 (Ke5): Claude API unavailable this run
+  - ply 24 (Kf3): Claude API unavailable this run
+  - ply 25 (d8=Q): Claude API unavailable this run
+
+### d3 pawn, king d5 vs king c5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/2kK4/8/3P4/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F2kK4%2F8%2F3P4%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king d5 vs king c5 — outflanking required
+- Main line: 30 plies, 9 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Ke5): Claude API unavailable this run
+  - ply 2 (Kc6): Claude API unavailable this run
+  - ply 3 (d4): Claude API unavailable this run
+  - ply 4 (Kd7): Claude API unavailable this run
+  - ply 5 (Kd5): Claude API unavailable this run
+  - ply 6 (Ke7): Claude API unavailable this run
+  - ply 7 (Kc6): Claude API unavailable this run
+  - ply 8 (Ke8): Claude API unavailable this run
+  - ply 9 (Kc7): Claude API unavailable this run
+  - ply 10 (Ke7): Claude API unavailable this run
+  - ply 11 (d5): Claude API unavailable this run
+  - ply 12 (Kf7): Claude API unavailable this run
+  - ply 13 (Kd6): Claude API unavailable this run
+  - ply 14 (Ke8): Claude API unavailable this run
+  - ply 15 (Ke6): Claude API unavailable this run
+  - ply 16 (Kf8): Claude API unavailable this run
+  - ply 17 (Kd7): Claude API unavailable this run
+  - ply 18 (Kf7): Claude API unavailable this run
+  - ply 19 (Kc6): Claude API unavailable this run
+  - ply 20 (Kf6): Claude API unavailable this run
+  - ply 21 (Kb5): Claude API unavailable this run
+  - ply 22 (Kf5): Claude API unavailable this run
+  - ply 23 (Kc5): Claude API unavailable this run
+  - ply 24 (Ke5): Claude API unavailable this run
+  - ply 25 (Kc6): Claude API unavailable this run
+  - ply 26 (Kf5): Claude API unavailable this run
+  - ply 27 (Kb7): Claude API unavailable this run
+  - ply 28 (Kg4): Claude API unavailable this run
+  - ply 29 (Kc8): Claude API unavailable this run
+  - ply 30 (Kg3): Claude API unavailable this run
+
+### d3 pawn, king e3 vs king c5 — outflanking required
+
+- Result: **win**
+- Start: `8/8/8/2k5/8/3PK3/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F2k5%2F8%2F3PK3%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king e3 vs king c5 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Ke4): Claude API unavailable this run
+  - ply 2 (Kc6): Claude API unavailable this run
+  - ply 3 (Ke5): Claude API unavailable this run
+  - ply 4 (Kb7): Claude API unavailable this run
+  - ply 5 (d4): Claude API unavailable this run
+  - ply 6 (Kb6): Claude API unavailable this run
+  - ply 7 (Ke6): Claude API unavailable this run
+  - ply 8 (Ka7): Claude API unavailable this run
+  - ply 9 (Kf5): Claude API unavailable this run
+  - ply 10 (Kb8): Claude API unavailable this run
+  - ply 11 (Ke4): Claude API unavailable this run
+  - ply 12 (Kc7): Claude API unavailable this run
+  - ply 13 (Ke5): Claude API unavailable this run
+  - ply 14 (Kd7): Claude API unavailable this run
+  - ply 15 (Kd5): Claude API unavailable this run
+  - ply 16 (Kc8): Claude API unavailable this run
+  - ply 17 (Kc6): Claude API unavailable this run
+  - ply 18 (Kd8): Claude API unavailable this run
+  - ply 19 (d5): Claude API unavailable this run
+  - ply 20 (Kc8): Claude API unavailable this run
+  - ply 21 (Kd6): Claude API unavailable this run
+  - ply 22 (Kb7): Claude API unavailable this run
+  - ply 23 (Ke6): Claude API unavailable this run
+  - ply 24 (Ka7): Claude API unavailable this run
+  - ply 25 (Ke7): Claude API unavailable this run
+  - ply 26 (Ka8): Claude API unavailable this run
+  - ply 27 (Kf6): Claude API unavailable this run
+  - ply 28 (Ka7): Claude API unavailable this run
+  - ply 29 (Kg5): Claude API unavailable this run
+  - ply 30 (Ka6): Claude API unavailable this run
+
+### d3 pawn, king e3 vs king c6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/2k5/8/8/3PK3/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F2k5%2F8%2F8%2F3PK3%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king e3 vs king c6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Ke4): Claude API unavailable this run
+  - ply 2 (Kc7): Claude API unavailable this run
+  - ply 3 (Ke5): Claude API unavailable this run
+  - ply 4 (Kb6): Claude API unavailable this run
+  - ply 5 (Kd5): Claude API unavailable this run
+  - ply 6 (Kb5): Claude API unavailable this run
+  - ply 7 (Ke5): Claude API unavailable this run
+  - ply 8 (Kb4): Claude API unavailable this run
+  - ply 9 (d4): Claude API unavailable this run
+  - ply 10 (Ka5): Claude API unavailable this run
+  - ply 11 (Kf6): Claude API unavailable this run
+  - ply 12 (Kb5): Claude API unavailable this run
+  - ply 13 (Ke6): Claude API unavailable this run
+  - ply 14 (Kc4): Claude API unavailable this run
+  - ply 15 (d5): Claude API unavailable this run
+  - ply 16 (Kd3): Claude API unavailable this run
+  - ply 17 (Kf5): Claude API unavailable this run
+  - ply 18 (Kc2): Claude API unavailable this run
+  - ply 19 (Kg4): Claude API unavailable this run
+  - ply 20 (Kd1): Claude API unavailable this run
+  - ply 21 (Kg3): Claude API unavailable this run
+  - ply 22 (Ke2): Claude API unavailable this run
+  - ply 23 (Kg4): Claude API unavailable this run
+  - ply 24 (Kf1): Claude API unavailable this run
+  - ply 25 (Kh4): Claude API unavailable this run
+  - ply 26 (Ke1): Claude API unavailable this run
+  - ply 27 (Kg3): Claude API unavailable this run
+  - ply 28 (Kf1): Claude API unavailable this run
+  - ply 29 (Kf4): Claude API unavailable this run
+  - ply 30 (Kg1): Claude API unavailable this run
+
+### d3 pawn, king e3 vs king e6 — outflanking required
+
+- Result: **win**
+- Start: `8/8/4k3/8/8/3PK3/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F4k3%2F8%2F8%2F3PK3%2F8%2F8_w_-_-_0_1)
+- Why it's distinct: d3 pawn, king e3 vs king e6 — outflanking required
+- Main line: 30 plies, 24 practice variants
+- Coach text: 0 steps have it, 30 failed verification and shipped without text
+  - ply 1 (Ke4): Claude API unavailable this run
+  - ply 2 (Kf6): Claude API unavailable this run
+  - ply 3 (Kd4): Claude API unavailable this run
+  - ply 4 (Ke6): Claude API unavailable this run
+  - ply 5 (Kc5): Claude API unavailable this run
+  - ply 6 (Kf5): Claude API unavailable this run
+  - ply 7 (Kb5): Claude API unavailable this run
+  - ply 8 (Ke5): Claude API unavailable this run
+  - ply 9 (Kc5): Claude API unavailable this run
+  - ply 10 (Kf4): Claude API unavailable this run
+  - ply 11 (Kd5): Claude API unavailable this run
+  - ply 12 (Kf3): Claude API unavailable this run
+  - ply 13 (Ke5): Claude API unavailable this run
+  - ply 14 (Ke2): Claude API unavailable this run
+  - ply 15 (Kd4): Claude API unavailable this run
+  - ply 16 (Kd2): Claude API unavailable this run
+  - ply 17 (Kc4): Claude API unavailable this run
+  - ply 18 (Kc1): Claude API unavailable this run
+  - ply 19 (Kc5): Claude API unavailable this run
+  - ply 20 (Kc2): Claude API unavailable this run
+  - ply 21 (d4): Claude API unavailable this run
+  - ply 22 (Kd3): Claude API unavailable this run
+  - ply 23 (Kd5): Claude API unavailable this run
+  - ply 24 (Ke2): Claude API unavailable this run
+  - ply 25 (Kc5): Claude API unavailable this run
+  - ply 26 (Kd2): Claude API unavailable this run
+  - ply 27 (Kc6): Claude API unavailable this run
+  - ply 28 (Kc2): Claude API unavailable this run
+  - ply 29 (Kb5): Claude API unavailable this run
+  - ply 30 (Kd2): Claude API unavailable this run

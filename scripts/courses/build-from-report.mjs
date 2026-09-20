@@ -36,30 +36,44 @@ function slugify(name, idx) {
 }
 
 /**
- * opts: { reportSlug, expectedResult, courseSpec: {id,trackId,title,description},
- *         techniqueSummary(name)=>string, extraLines: [{id,name,techniqueSummary,distinctnessNote,startFen,maxPlies}] }
+ * opts: { reportSlug, expectedResult, ... } (single source) OR
+ *       { sources: [{ reportSlug, expectedResult, idPrefix? }], ... } (merge
+ *       several — e.g. a win-lines report and a draw-lines report for the
+ *       same topic, since each lineSpec already carries its own
+ *       per-line expectedResult and generate-course.mjs handles mixed
+ *       win/draw lines within one course fine).
+ *       courseSpec: {id,trackId,title,description},
+ *       techniqueSummary(name)=>string,
+ *       extraLines: [{id,name,techniqueSummary,distinctnessNote,startFen,maxPlies,expectedResult}]
  */
 export async function buildFromReport(opts) {
   const {
-    reportSlug, expectedResult, courseSpec,
-    techniqueSummary, maxPlies = 16, extraLines = [],
+    reportSlug, expectedResult, sources: sourcesOpt,
+    courseSpec, techniqueSummary, maxPlies = 16, extraLines = [],
   } = opts;
 
-  const reportPath = `scripts/courses/reports/${reportSlug}-lines-review.md`;
-  const rows = parseReportLines(reportPath);
+  const sources = sourcesOpt ?? [{ reportSlug, expectedResult }];
 
-  const lineSpecs = rows.map((r) => ({
-    id: slugify(r.name, r.idx),
-    name: r.name.length > 60 ? r.name.slice(0, 57) + '...' : r.name,
-    techniqueSummary: techniqueSummary(r.name),
-    distinctnessNote: r.name,
-    startFen: r.fen,
-    expectedResult,
-    maxPlies,
-  }));
+  const lineSpecs = [];
+  for (const src of sources) {
+    const reportPath = `scripts/courses/reports/${src.reportSlug}-lines-review.md`;
+    const rows = parseReportLines(reportPath);
+    const prefix = src.idPrefix ?? '';
+    for (const r of rows) {
+      lineSpecs.push({
+        id: `${prefix}${slugify(r.name, r.idx)}`,
+        name: r.name.length > 60 ? r.name.slice(0, 57) + '...' : r.name,
+        techniqueSummary: techniqueSummary(r.name),
+        distinctnessNote: r.name,
+        startFen: r.fen,
+        expectedResult: src.expectedResult,
+        maxPlies,
+      });
+    }
+  }
 
   for (const extra of extraLines) {
-    lineSpecs.push({ ...extra, expectedResult, maxPlies: extra.maxPlies ?? maxPlies });
+    lineSpecs.push({ ...extra, expectedResult: extra.expectedResult ?? expectedResult, maxPlies: extra.maxPlies ?? maxPlies });
   }
 
   const full = { ...courseSpec, lineSpecs };

@@ -176,7 +176,11 @@ export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, l
     const tb = await tablebase(fen);
     if (!tb) { log(`  reject (tablebase miss): ${transform}`); continue; }
     if (tb.category !== expectedResult) { log(`  reject (not a ${expectedResult}, category=${tb.category}): ${transform}`); continue; }
-    if (expectedResult === 'win') {
+    // Local Syzygy WDL-only lookups always return dtz:null (canonicalDtz
+    // will be null too in that case) — nothing meaningful to band around,
+    // so skip the check entirely rather than reject everything against a
+    // degenerate [1,3] band computed from a missing value.
+    if (expectedResult === 'win' && canonicalDtz != null) {
       const dtz = Math.abs(tb.dtz ?? 0);
       if (dtz < dtzLo || dtz > dtzHi) { log(`  reject (dtz ${dtz} outside [${dtzLo},${dtzHi}]): ${transform}`); continue; }
     }
