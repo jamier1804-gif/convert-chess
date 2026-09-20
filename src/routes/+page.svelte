@@ -1,60 +1,67 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
-  import TrackCard from '$lib/components/TrackCard.svelte';
+  import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { trackProgress } from '$lib/courses/progress';
+  import { courseLinesLearned } from '$lib/courses/progress';
   import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
   let modesEl: HTMLElement | null = null;
 
-  /* ───────────────────────── Tracks ───────────────────────────────────── */
+  /* ───────────────────────── Tracks of courses ──────────────────────────── */
 
-  interface TrackCardData {
-    id: string; title: string; description: string; startFen: string | null;
-    coursesTotal: number; coursesAvailable: number;
-    linesLearned: number; linesTotal: number; href: string;
+  interface CourseCardData {
+    id: string; title: string; description: string; startFen: string;
+    linesTotal: number; linesLearned: number; href: string; ctaLabel: string;
   }
-  let trackCards: TrackCardData[] = [];
+  interface TrackSection {
+    id: string; title: string; description: string;
+    courses: CourseCardData[];
+    comingSoon: { id: string; title: string; description: string }[];
+  }
+  let trackSections: TrackSection[] = [];
 
   async function loadTracks() {
     try {
       const res = await fetch('/tracks.json');
       if (!res.ok) return;
       const data: TracksFile = await res.json();
-      const cards: TrackCardData[] = [];
+      const sections: TrackSection[] = [];
       for (const t of data.tracks) {
-        const availableCourses = t.courses.filter((c) => c.available);
-        const courseLineIds: Record<string, string[]> = {};
-        let startFen: string | null = null;
-        for (const c of availableCourses) {
+        const courses: CourseCardData[] = [];
+        for (const c of t.courses.filter((c) => c.available)) {
           try {
             const cRes = await fetch(`/courses/${c.id}.json`);
             if (!cRes.ok) continue;
             const course: Course = await cRes.json();
-            courseLineIds[course.id] = course.lines.map((l) => l.id);
-            if (!startFen) startFen = course.lines[0]?.startFen ?? null;
+            const firstLine = course.lines[0];
+            const learned = courseLinesLearned(course.id, course.lines.map((l) => l.id));
+            courses.push({
+              id: course.id,
+              title: course.title,
+              description: course.description,
+              startFen: firstLine?.startFen ?? 'start',
+              linesTotal: course.lines.length,
+              linesLearned: learned,
+              href: `/courses/${course.id}`,
+              ctaLabel: learned > 0 ? 'Continue' : 'Start learning',
+            });
           } catch { /* skip */ }
         }
-        const { learned, total } = trackProgress(courseLineIds);
-        cards.push({
+        sections.push({
           id: t.id,
           title: t.title,
           description: t.description,
-          startFen,
-          coursesTotal: t.courses.length,
-          coursesAvailable: availableCourses.length,
-          linesLearned: learned,
-          linesTotal: total,
-          href: `/tracks/${t.id}`,
+          courses,
+          comingSoon: t.courses.filter((c) => !c.available),
         });
       }
-      trackCards = cards;
+      trackSections = sections;
     } catch { /* tracks not available yet */ }
   }
 
@@ -138,28 +145,50 @@
         <span class="arcade-sub">Guided lessons on the techniques that win and hold endgames.</span>
       </div>
     </div>
-    <div class="courses-grid">
-      {#if trackCards.length}
-        {#each trackCards as t (t.id)}
-          <TrackCard
-            title={t.title}
-            description={t.description}
-            startFen={t.startFen}
-            coursesTotal={t.coursesTotal}
-            coursesAvailable={t.coursesAvailable}
-            linesLearned={t.linesLearned}
-            linesTotal={t.linesTotal}
-            href={t.href}
-          />
-        {/each}
-      {:else}
-        <div class="course-card-soon">
-          <span class="course-card-badge">Coming soon</span>
-          <h3 class="course-card-title">Rook Endgame Essentials</h3>
-          <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
+    {#if trackSections.length}
+      {#each trackSections as t (t.id)}
+        <div class="track-section">
+          <div class="track-head">
+            <h2 class="track-title">{t.title}</h2>
+            <p class="track-desc">{t.description}</p>
+          </div>
+          <div class="courses-grid">
+            {#each t.courses as c (c.id)}
+              <CourseCard
+                title={c.title}
+                description={c.description}
+                startFen={c.startFen}
+                linesTotal={c.linesTotal}
+                linesLearned={c.linesLearned}
+                href={c.href}
+                ctaLabel={c.ctaLabel}
+              />
+            {/each}
+            {#each t.comingSoon as c (c.id)}
+              <div class="course-card-soon">
+                <span class="course-card-badge">Coming soon</span>
+                <h3 class="course-card-title">{c.title}</h3>
+                <p class="course-card-desc">{c.description}</p>
+              </div>
+            {/each}
+          </div>
         </div>
-      {/if}
-    </div>
+      {/each}
+    {:else}
+      <div class="track-section">
+        <div class="track-head">
+          <h2 class="track-title">Rook Endgame Essentials</h2>
+          <p class="track-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
+        </div>
+        <div class="courses-grid">
+          <div class="course-card-soon">
+            <span class="course-card-badge">Coming soon</span>
+            <h3 class="course-card-title">Rook Endgame Essentials</h3>
+            <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
+          </div>
+        </div>
+      </div>
+    {/if}
   </section>
 
   <!-- ── Practice modes — free practice, not tied to any course ──────────── -->
@@ -228,11 +257,16 @@
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; }
-  .courses-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-  .courses-grid > :global(.track-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
+  .track-section { margin: 0 0 34px; }
+  .track-section:last-child { margin-bottom: 0; }
+  .track-head { margin: 0 0 16px; }
+  .track-title { font-size: 1.3rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0 0 6px; }
+  .track-desc { color: #918e86; font-size: 0.9rem; line-height: 1.5; max-width: 60ch; margin: 0; }
+  .courses-grid { display: flex; flex-wrap: wrap; gap: 18px; }
+  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); }
   .course-card-soon {
     flex: 1 1 calc(50% - 9px); max-width: calc(50% - 9px); min-height: 196px;
-    border-radius: 16px; padding: 22px; opacity: 0.88;
+    border-radius: 16px; padding: 22px; opacity: 0.7;
     border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
     display: flex; flex-direction: column; gap: 8px;
   }
@@ -245,7 +279,7 @@
   .course-card-title { margin: 4px 0 0; font-size: 1.1rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.85rem; line-height: 1.5; }
   @media (max-width: 560px) {
-    .courses-grid > :global(.track-card),
+    .courses-grid > :global(.course-card),
     .course-card-soon { flex-basis: 100%; max-width: 100%; }
   }
 

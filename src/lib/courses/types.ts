@@ -3,7 +3,8 @@
 // course JSON; this type exists so the app and the generator agree on the
 // contract.
 //
-// Hierarchy: Track (shown on the homepage, e.g. "Rook Endgame Essentials")
+// Hierarchy: Track (a grouping heading on the homepage, e.g. "Rook Endgame
+// Essentials" — not a page of its own, just a section label + ordering)
 // -> Course (one technique, e.g. "The Lucena Position", target 10-15 lines)
 // -> Line (a genuinely distinct situation within that technique — a
 //    different defensive try, a different starting setup, a pawn file

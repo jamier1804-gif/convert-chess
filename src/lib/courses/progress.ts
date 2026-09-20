@@ -93,17 +93,3 @@ export function courseLinesLearned(courseId: string, lineIds: string[]): number 
   const all = readAll();
   return lineIds.filter((id) => all[lineProgressKey(courseId, id)]?.learnCompletedAt).length;
 }
-
-/** Aggregate lines-learned / lines-total across every course in a track.
- * `courseLineIds` maps courseId -> that course's line ids (only courses
- * that are actually available and loaded need an entry). */
-export function trackProgress(courseLineIds: Record<string, string[]>): { learned: number; total: number } {
-  const all = readAll();
-  let learned = 0;
-  let total = 0;
-  for (const [courseId, lineIds] of Object.entries(courseLineIds)) {
-    total += lineIds.length;
-    learned += lineIds.filter((id) => all[lineProgressKey(courseId, id)]?.learnCompletedAt).length;
-  }
-  return { learned, total };
-}
