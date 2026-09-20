@@ -240,8 +240,8 @@
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .connect-eyebrow { display: block; margin-bottom: 14px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
   .connect-title {
-    font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 900; letter-spacing: -0.04em;
-    line-height: 1.05; margin: 0 0 15px; max-width: 15ch;
+    font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.15; margin: 0 0 12px; max-width: 26ch;
     background: linear-gradient(180deg, #ffffff, #cfcdc6);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -313,8 +313,5 @@
     .arcade-grid { gap: 14px; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
-  }
-  @media (max-width: 900px) {
-    .connect-title { max-width: 14ch; }
   }
 </style>
