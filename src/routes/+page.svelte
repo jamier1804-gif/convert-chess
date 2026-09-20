@@ -401,58 +401,54 @@
     {:else}
       <!-- ─────────────────────── Connect hero ───────────────────────────── -->
       <div class="connect">
-        <div class="connect-copy">
-          <span class="connect-eyebrow">Your games. Your recurring decisions.</span>
-          <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
-          <p class="connect-sub">
-            We compare critical moments from your recent games and show the exact
-            decision pattern costing you points — with the positions to prove it.
-          </p>
+        <span class="connect-eyebrow">Your games. Your recurring decisions.</span>
+        <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
+        <p class="connect-sub">Enter your username to see the exact decision pattern costing you points.</p>
 
-          <div class="conn-form">
-            <div class="seg" role="group" aria-label="Platform">
-              <button class="seg-btn" class:seg-on={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
-              <button class="seg-btn" class:seg-on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
-            </div>
-            <input
-              class="conn-input"
-              type="text"
-              placeholder="Your {platformLabel} username"
-              bind:value={usernameInput}
-              autocomplete="off"
-              spellcheck="false"
-              disabled={phase === 'analyzing'}
-              on:keydown={(e) => e.key === 'Enter' && analyze()}
-            />
-            <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
-              {phase === 'analyzing' ? 'Analyzing…' : 'Find my pattern'}
-              {#if phase !== 'analyzing'}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              {/if}
-            </button>
+        <div class="conn-form">
+          <div class="seg" role="group" aria-label="Platform">
+            <button class="seg-btn" class:seg-on={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
+            <button class="seg-btn" class:seg-on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
           </div>
-
-          <div class="trust-row" aria-label="Analysis details">
-            <span>✓ No password</span><span>✓ No account required</span><span>✓ Analysis stays in this browser</span>
-          </div>
-
-          {#if phase === 'analyzing'}
-            <div class="analysis-progress">
-              <div class="conn-status"><span class="spinner" aria-hidden="true"></span><strong>{ANALYSIS_STAGES[analysisStage]}</strong>{#if sweepTotal > 0}<span>{sweepDone} / {sweepTotal}</span>{/if}</div>
-              <div class="stage-row">
-                {#each ANALYSIS_STAGES as stage, i}
-                  <span class:active={i === analysisStage} class:done={i < analysisStage}>{i < analysisStage ? '✓' : i + 1}<small>{stage}</small></span>
-                {/each}
-              </div>
-              <div class="sweep-bar"><span class="sweep-fill" style="width: {sweepTotal ? Math.max(8, Math.round((sweepDone / sweepTotal) * 100)) : 8}%"></span></div>
-            </div>
-          {:else if error}
-            <p class="conn-error">{error}</p>
-          {/if}
-
-          <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
+          <input
+            class="conn-input"
+            type="text"
+            placeholder="Your {platformLabel} username"
+            bind:value={usernameInput}
+            autocomplete="off"
+            spellcheck="false"
+            disabled={phase === 'analyzing'}
+            on:keydown={(e) => e.key === 'Enter' && analyze()}
+          />
+          <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
+            {phase === 'analyzing' ? 'Analyzing…' : 'Find my pattern'}
+            {#if phase !== 'analyzing'}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            {/if}
+          </button>
         </div>
-        <DiagnosisPreview />
+
+        <div class="trust-row" aria-label="Analysis details">
+          <span>✓ No password</span><span>✓ No account required</span><span>✓ Analysis stays in this browser</span>
+        </div>
+
+        {#if phase === 'analyzing'}
+          <div class="analysis-progress">
+            <div class="conn-status"><span class="spinner" aria-hidden="true"></span><strong>{ANALYSIS_STAGES[analysisStage]}</strong>{#if sweepTotal > 0}<span>{sweepDone} / {sweepTotal}</span>{/if}</div>
+            <div class="stage-row">
+              {#each ANALYSIS_STAGES as stage, i}
+                <span class:active={i === analysisStage} class:done={i < analysisStage}>{i < analysisStage ? '✓' : i + 1}<small>{stage}</small></span>
+              {/each}
+            </div>
+            <div class="sweep-bar"><span class="sweep-fill" style="width: {sweepTotal ? Math.max(8, Math.round((sweepDone / sweepTotal) * 100)) : 8}%"></span></div>
+          </div>
+        {:else if error}
+          <p class="conn-error">{error}</p>
+        {:else}
+          <DiagnosisPreview />
+        {/if}
+
+        <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
       </div>
     {/if}
   </section>
@@ -504,20 +500,19 @@
   .hero { padding: clamp(24px, 3.5vw, 42px) 0 24px; }
 
   /* ── Connect hero ─────────────────────────────────────────────────────── */
-  .connect { width: 100%; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr); align-items: center; gap: clamp(34px, 5vw, 64px); margin: 0 auto; }
-  .connect-copy { min-width: 0; }
-  .connect-eyebrow { display: block; margin-bottom: 12px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+  .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .connect-eyebrow { display: block; margin-bottom: 14px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
   .connect-title {
-    font-size: clamp(2.35rem, 4.6vw, 3.55rem); font-weight: 900; letter-spacing: -0.045em;
-    line-height: 1.02; margin: 0 0 17px; max-width: 12ch;
+    font-size: clamp(2.35rem, 4.6vw, 3.3rem); font-weight: 900; letter-spacing: -0.045em;
+    line-height: 1.05; margin: 0 0 15px; max-width: 15ch;
     background: linear-gradient(180deg, #ffffff, #cfcdc6);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .connect-sub { color: #b1aea6; font-size: 1.02rem; line-height: 1.65; margin: 0 0 27px; max-width: 52ch; }
+  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0 0 32px; max-width: 42ch; }
 
   .conn-form {
     display: grid; grid-template-columns: auto minmax(170px, 1fr); gap: 10px;
-    max-width: 580px; margin: 0;
+    width: 100%; max-width: 560px; margin: 0;
   }
   .seg { display: inline-flex; background: #151412; border: 1px solid #2a2928; border-radius: 12px; padding: 3px; }
   .seg-btn {
@@ -544,9 +539,9 @@
   .conn-btn:hover:not(:disabled) { background: #56d67d; transform: translateY(-2px); }
   .conn-btn:disabled { opacity: 0.55; cursor: default; }
 
-  .trust-row { display: flex; flex-wrap: wrap; gap: 7px 15px; margin-top: 13px; color: #777b73; font-size: 0.69rem; font-weight: 650; }
+  .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 15px; margin-top: 15px; color: #777b73; font-size: 0.69rem; font-weight: 650; }
   .trust-row span::first-letter { color: #43c76a; }
-  .analysis-progress { margin-top: 17px; padding: 15px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
+  .analysis-progress { width: 100%; max-width: 560px; margin: 22px auto 0; padding: 15px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
   .conn-status { color: #aaa79f; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
   .conn-status strong { color: #ddd9d1; }
   .conn-status > span:last-child:not(.spinner) { margin-left: auto; color: #73716a; font-variant-numeric: tabular-nums; }
@@ -670,7 +665,6 @@
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
   }
   @media (max-width: 900px) {
-    .connect { grid-template-columns: 1fr; max-width: 650px; }
     .connect-title { max-width: 14ch; }
     .diag-head { flex-wrap: wrap; }
   }
