@@ -72,20 +72,6 @@ const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   },
 };
 
-// Not a rate limit — how many recent games the homepage diagnosis pulls per
-// analysis. Lives here anyway: it's still a tier-gated number, and this file
-// is the one place tier numbers are meant to live. /api/analyze stays
-// auth-free (anon gets `free`); a signed-in Premium user gets a deeper,
-// more confident pull instead of a higher play-count cap.
-export const ANALYZE_GAME_LIMIT: Record<Tier, number> = {
-  free: 24,
-  premium: 100,
-};
-
-// The most any tier is ever allowed — what a cached analysis is computed
-// at, so slicing down per-tier at read time is always correct.
-export const ANALYZE_GAME_LIMIT_MAX = Math.max(...Object.values(ANALYZE_GAME_LIMIT));
-
 // ── Period key generators ────────────────────────────────────────────────
 
 function dayKey(d = new Date()):    string { return `d:${d.toISOString().slice(0, 10)}`; }

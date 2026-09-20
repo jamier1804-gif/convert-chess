@@ -29,9 +29,8 @@
       <h2>What we collect</h2>
       <ul>
         <li><strong>Account info.</strong> Email address, and if you sign in with Google, your Google account ID and profile photo. Authentication is handled by Supabase — we never see or store your password.</li>
-        <li><strong>Profile data you set.</strong> Display name, avatar, and (if you link one) your Chess.com or Lichess username.</li>
-        <li><strong>Game data.</strong> If you link a Chess.com/Lichess account or paste a username for analysis, we fetch your public game history from that platform's public API to diagnose endgame patterns. We don't post anything back to those platforms or access anything not already public.</li>
-        <li><strong>Training activity.</strong> Scores, streaks, accuracy, and progress across the training modes, so your stats and leaderboard position persist across devices.</li>
+        <li><strong>Profile data you set.</strong> Display name and avatar.</li>
+        <li><strong>Training activity.</strong> Scores, streaks, accuracy, and progress across the training modes and courses, so your stats and leaderboard position persist across devices.</li>
         <li><strong>Billing info.</strong> If you subscribe to Premium, payment is handled entirely by Lemon Squeezy, our merchant of record. We never see or store your card details — we only receive your subscription status and renewal dates from them.</li>
         <li><strong>Basic product analytics.</strong> First-party only — page views and in-app events, tied to an anonymous device ID and, once you're signed in, your account. We don't use third-party ad trackers and we don't sell data to anyone.</li>
         <li><strong>Error reports.</strong> If something crashes, we may capture a stack trace and basic browser/device info via Sentry, so we can fix it.</li>
@@ -41,9 +40,9 @@
     <section class="card">
       <h2>Why we collect it</h2>
       <p>
-        To run the product: authenticate you, save your progress, run the endgame diagnosis you
-        asked for, process your subscription, keep the leaderboards working, and fix bugs. We
-        don't use your data for advertising, and we don't sell it.
+        To run the product: authenticate you, save your progress, process your subscription,
+        keep the leaderboards working, and fix bugs. We don't use your data for advertising,
+        and we don't sell it.
       </p>
     </section>
 
@@ -53,7 +52,6 @@
         <li><strong>Supabase</strong> — database, authentication, and hosting for your account and app data.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Sentry</strong> — error monitoring.</li>
-        <li><strong>Chess.com / Lichess</strong> — we read your public game data from their APIs when you ask us to analyze a game history; we don't send them anything about you.</li>
       </ul>
       <p>We don't share your data with anyone else, and we never sell it.</p>
     </section>

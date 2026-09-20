@@ -2,194 +2,13 @@
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import ForensicFindingCard from '$lib/components/ForensicFindingCard.svelte';
-  import DiagnosisPreview from '$lib/components/DiagnosisPreview.svelte';
   import { currentUser } from '$lib/stores/auth';
-  import { isPremium } from '$lib/stores/tier';
-  import { authedFetch } from '$lib/authedFetch';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
-  import { diagnosis, saveDiagnosis } from '$lib/import/diagnosisStore';
-  import {
-    repairPlan,
-    completedSessionCount,
-    currentSessionNumber,
-    REPAIR_PLAN_SESSIONS,
-  } from '$lib/training/repairPlan';
-  import { diagnosisHistory, recordSnapshot, previousCategoryStat } from '$lib/import/diagnosisHistory';
-  import { sweepEndgames } from '$lib/import/blunderScan';
-  import { diagnoseForensicPattern } from '$lib/import/forensic';
-  import { diagnosisOutcome } from '$lib/import/diagnosisOutcome';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import type { AccountAnalysis } from '$lib/import';
-  import type { Platform, ReplayableEndgame, UnexplainedLoss } from '$lib/import/types';
   import '$lib/styles/theme.css';
 
-  /* ───────────────────────── Connect / analyze flow ─────────────────────── */
-
-  type Phase = 'connect' | 'analyzing' | 'done';
-
-  let platform: Platform = 'lichess';
-  let usernameInput = '';
-  let phase: Phase = 'connect';
-  let error = '';
   let modesEl: HTMLElement | null = null;
-  let sweepDone = 0;
-  let sweepTotal = 0;
-
-  $: stored = $diagnosis;
-  $: premium = $isPremium;
-
-  $: weakestStat =
-    stored?.diagnosis.weakest
-      ? stored.diagnosis.categories.find((c) => c.category === stored!.diagnosis.weakest) ?? null
-      : null;
-  // 'strong' = a real, disproportionate leak. 'soft' = still their worst
-  // bucket, just not dramatically so — the copy below softens accordingly.
-  $: weakestConfidence = stored?.diagnosis.weaknesses[0]?.confidence ?? null;
-  $: outcome = stored && weakestStat
-    ? diagnosisOutcome(stored.positions, stored.unexplained, weakestStat.label)
-    : null;
-  $: outcomeEvidenceTotal = outcome?.mechanisms.reduce((sum, mechanism) => sum + mechanism.count, 0) ?? 0;
-  $: alreadyBehindCount = outcome?.mechanisms.find((mechanism) => mechanism.mechanism === 'already_behind')?.count ?? 0;
-  $: activeRepairPlan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
-  $: repairSessionsComplete = completedSessionCount(activeRepairPlan);
-  $: nextRepairSession = currentSessionNumber(activeRepairPlan);
-  $: repairPlanFinished = repairSessionsComplete >= REPAIR_PLAN_SESSIONS;
-
-  // Before/after: the most recent prior analysis that had real data for this
-  // SAME category, so "your weak spot" reads as a trend, not just a verdict.
-  // null on someone's first-ever analysis, or the first time this category
-  // has come up — there's nothing to compare against yet.
-  $: previousWeakest =
-    weakestStat && stored
-      ? previousCategoryStat($diagnosisHistory, stored.username, weakestStat.category, stored.storedAt)
-      : null;
-  $: previousDaysAgo = previousWeakest
-    ? Math.max(1, Math.round((Date.parse(stored!.storedAt) - Date.parse(previousWeakest.storedAt)) / 86_400_000))
-    : 0;
-
-  $: platformLabel = platform === 'chesscom' ? 'Chess.com' : 'Lichess';
-  $: storedPlatformLabel = stored?.platform === 'chesscom' ? 'Chess.com' : 'Lichess';
-
-  $: otherWeaknessLabels = (stored?.diagnosis.weaknesses ?? [])
-    .slice(1)
-    .map((w) => w.label.toLowerCase())
-    .join(', ');
-  $: analysisStage = sweepTotal === 0
-    ? 0
-    : sweepDone < Math.max(1, sweepTotal * 0.25)
-      ? 1
-      : sweepDone < Math.max(1, sweepTotal * 0.65)
-        ? 2
-        : sweepDone < sweepTotal
-          ? 3
-          : 4;
-  const ANALYSIS_STAGES = [
-    'Reading your recent games',
-    'Finding endgame turning points',
-    'Comparing the moves you chose',
-    'Checking for repeated habits',
-    'Building your report',
-  ];
-
-  async function analyze() {
-    const name = usernameInput.trim();
-    if (!name) return;
-    phase = 'analyzing';
-    error = '';
-    track('diagnosis_started', { platform });
-    try {
-      // authedFetch attaches the Supabase session token when signed in, so a
-      // Premium user's pull gets the deeper ANALYZE_GAME_LIMIT server-side —
-      // and does nothing extra for a signed-out guest (still zero-friction).
-      const res = await authedFetch('/api/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: name, platform }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        error =
-          body?.error === 'user_not_found'
-            ? `No ${platformLabel} account "${name}".`
-            : body?.error === 'rate_limited'
-              ? `${platformLabel} is rate-limiting us — try again in a minute.`
-              : body?.error === 'bad_username'
-                ? 'That doesn’t look like a valid username.'
-                : `Couldn’t reach ${platformLabel}. Try again shortly.`;
-        phase = 'connect';
-        return;
-      }
-      const analysis = body as AccountAnalysis;
-
-      // Phase B — browser blunder sweep: eval each candidate's endgame line,
-      // find the move that dropped a winning/holding position, keep the FEN
-      // just before it. Losses with no clean blunder are classified instead
-      // of dropped — see `unexplained` below.
-      //
-      // Free tier sweeps ONLY the diagnosed weak category — cheaper, and
-      // keeps "Replay your slips" about the weakness the headline names
-      // (otherwise the 5-rook-losses-but-2-drills mismatch reads as broken).
-      // Premium sweeps EVERY category once, then the weakest-scoped subset
-      // below is just a filter of that — no double-scanning — so the
-      // homepage plan step stays exactly as focused as it is for free, while
-      // /profile/losses gets the full breakdown from the same pass.
-      const weakest = analysis.diagnosis.weakest;
-      const sweepPool = premium
-        ? analysis.sweepCandidates
-        : weakest
-          ? analysis.sweepCandidates.filter((c) => c.category === weakest)
-          : analysis.sweepCandidates;
-      sweepDone = 0;
-      sweepTotal = sweepPool.length;
-      let allPositions: ReplayableEndgame[] = [];
-      let allUnexplained: UnexplainedLoss[] = [];
-      if (sweepTotal > 0) {
-        const { client, ready } = getSharedStockfish();
-        await ready.catch(() => {});
-        const swept = await sweepEndgames(sweepPool, client, {
-          onProgress: (d, t) => { sweepDone = d; sweepTotal = t; },
-        });
-        allPositions = swept.replayable;
-        allUnexplained = swept.unexplained;
-      }
-      const positions = weakest ? allPositions.filter((p) => p.category === weakest) : allPositions;
-      const unexplained = weakest ? allUnexplained.filter((u) => u.category === weakest) : allUnexplained;
-      const forensic = diagnoseForensicPattern(positions);
-
-      saveDiagnosis(
-        analysis, positions, unexplained,
-        { scanned: sweepTotal, blundersFound: positions.length },
-        premium ? { positions: allPositions, unexplained: allUnexplained } : null,
-      );
-      // Today's per-category numbers become tomorrow's "before" — see
-      // `previousWeakest` above, which turns this into a trend on the next
-      // analysis instead of a fresh, context-free verdict every time.
-      recordSnapshot(analysis.username, analysis.diagnosis.categories);
-      phase = 'done';
-      track('diagnosis_completed', {
-        platform,
-        games_pulled: analysis.gamesPulled,
-        reached_endgame: analysis.reachedEndgame,
-        weakest: analysis.diagnosis.weakest,
-        scanned: sweepTotal,
-        blunders_found: positions.length,
-        forensic_pattern: forensic?.pattern ?? null,
-        forensic_evidence: forensic?.count ?? 0,
-      });
-    } catch {
-      error = 'Something went wrong. Try again.';
-      phase = 'connect';
-    }
-  }
-
-  function reanalyze() {
-    if (stored) usernameInput = stored.username;
-    error = '';
-    phase = 'connect';
-    track('diagnosis_reanalyze_clicked');
-  }
 
   function browseModes() {
     track('home_browse_modes_clicked');
@@ -233,12 +52,6 @@
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
-    // Land returning visitors straight on their stored diagnosis; keep the
-    // platform toggle on whatever it used so "Re-analyze" reopens the right tab.
-    if ($diagnosis) {
-      platform = $diagnosis.platform;
-      phase = 'done';
-    }
     // Warm the shared Stockfish worker as early as possible from the hub
     // page everyone lands on before picking a mode — was previously warmed
     // from the root layout on EVERY route (Pricing, Privacy, Support...),
@@ -250,210 +63,42 @@
 </script>
 
 <svelte:head>
-  <title>ConvertChess — Find the endgame mistake you keep making</title>
-  <meta name="description" content="Connect your Lichess or Chess.com account. ConvertChess compares verified turning points from your games and finds the endgame decision you repeat." />
-  <meta property="og:title" content="The endgame mistake you don’t know you keep making" />
-  <meta property="og:description" content="See the repeated decision in your own games, the move you played, and the move that held the result." />
+  <title>ConvertChess — Learn and drill chess endgames</title>
+  <meta name="description" content="Structured endgame courses with step-by-step coaching, plus free practice modes for rook endgames, mating patterns, and more." />
+  <meta property="og:title" content="ConvertChess — Learn and drill chess endgames" />
+  <meta property="og:description" content="Structured endgame courses with step-by-step coaching, plus free practice modes for rook endgames, mating patterns, and more." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
 <div class="page-root">
   <section class="hero">
-    {#if phase === 'done' && stored}
-      <!-- ─────────────────────── Diagnosis hero ─────────────────────────── -->
-      <div class="diag" class:diag-plan={outcome?.canPrescribe} class:diag-no-plan={outcome && !outcome.canPrescribe}>
-        <div class="diag-head">
-          <p class="diag-eyebrow">
-            {stored.gamesPulled} recent {storedPlatformLabel} game{stored.gamesPulled === 1 ? '' : 's'}
-            · {stored.reachedEndgame} reached an endgame
-            {#if stored.username}· <span class="diag-handle">{stored.username}</span>{/if}
-          </p>
-          {#if weakestStat && outcome?.kind === 'decided_earlier'}
-            <span class="diag-badge"><strong>{alreadyBehindCount}/{outcomeEvidenceTotal}</strong> already worse before the ending</span>
-          {/if}
-        </div>
-
-        {#if stored.reachedEndgame === 0}
-          <h1 class="diag-title">Not enough to go on yet</h1>
-          <p class="diag-lead">
-            {#if stored.gamesPulled === 0}
-              We couldn&rsquo;t find any rated rapid or classical games for that account.
-              Try the other platform, or check the spelling.
-            {:else}
-              We scanned {stored.gamesPulled} games but none reached an endgame we could read.
-              Play a few more rapid or classical games and re-analyze.
-            {/if}
-          </p>
-          <div class="diag-foot">
-            <button class="cta-tertiary" on:click={reanalyze}>Re-analyze / change account</button>
-          </div>
-
-        {:else}
-          {#if weakestStat}
-            <h1 class="diag-title">
-              {outcome?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
-            </h1>
-            <p class="diag-lead">
-              {#if outcome}
-                {outcome.explanation}
-              {:else}
-                Out of your last {stored.reachedEndgame} endgame game{stored.reachedEndgame === 1 ? '' : 's'},
-                {weakestStat.reached} {weakestStat.reached === 1 ? 'was' : 'were'} {weakestStat.label.toLowerCase()}
-                — and you {weakestStat.lost === weakestStat.reached ? 'lost every one of them' : `lost ${weakestStat.lost} of them`},
-                a {weakestStat.lossRate}% loss rate
-                {#if weakestConfidence === 'soft'}
-                  — close to your {stored.diagnosis.weaknesses[0].baselinePct}% average, but still your worst.
-                  Nothing dramatic, but worth a look.
-                {:else}
-                  versus your {stored.diagnosis.weaknesses[0].baselinePct}% average across all endgames.
-                  Let&rsquo;s fix that.
-                {/if}
-                {#if otherWeaknessLabels} Also showing up: {otherWeaknessLabels}.{/if}
-              {/if}
-            </p>
-            {#if outcome?.forensic}
-              <ForensicFindingCard finding={outcome.forensic} compact={true} />
-            {/if}
-            {#if previousWeakest && outcome?.canPrescribe}
-              <p
-                class="diag-trend"
-                class:trend-up={weakestStat.lossRate! > previousWeakest.stat.lossRate!}
-                class:trend-down={weakestStat.lossRate! < previousWeakest.stat.lossRate!}
-              >
-                {#if weakestStat.lossRate! > previousWeakest.stat.lossRate!}
-                  ↑ Trending worse — {previousWeakest.stat.lossRate}% {previousDaysAgo} day{previousDaysAgo === 1 ? '' : 's'} ago.
-                {:else if weakestStat.lossRate! < previousWeakest.stat.lossRate!}
-                  ↓ Trending better — {previousWeakest.stat.lossRate}% {previousDaysAgo} day{previousDaysAgo === 1 ? '' : 's'} ago.
-                {:else}
-                  Holding steady — same rate {previousDaysAgo} day{previousDaysAgo === 1 ? '' : 's'} ago.
-                {/if}
-              </p>
-            {/if}
-          {:else}
-            <h1 class="diag-title">No endgame weakness stood out</h1>
-            <p class="diag-lead">
-              {#if stored.diagnosis.categories.some((c) => c.enoughData)}
-                You&rsquo;re not losing meaningfully more in any one ending type — genuinely solid,
-                well-rounded endgame play. Train freely below, or fix the specific games you threw.
-              {:else}
-                Not enough games in any one ending type yet to call it. Play a few more rated games
-                and re-analyze, or train freely below in the meantime.
-              {/if}
-            </p>
-          {/if}
-
-          {#if weakestStat && outcome?.canPrescribe}
-            <a class="diag-cta" style="--accent: #43c76a" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category, completed_sessions: repairSessionsComplete })}>
-              <span class="diag-cta-icon" aria-hidden="true">{repairSessionsComplete}/{REPAIR_PLAN_SESSIONS}</span>
-              <span class="diag-cta-copy">
-                <span class="diag-cta-eyebrow">
-                  {repairPlanFinished ? 'Repair cycle complete' : repairSessionsComplete ? 'Continue your programme' : 'Your prescribed programme'}
-                </span>
-                <strong>
-                  {repairPlanFinished
-                    ? `Measure your ${weakestStat.label.toLowerCase()} again`
-                    : repairSessionsComplete
-                      ? `Session ${nextRepairSession}: keep repairing ${weakestStat.label.toLowerCase()}`
-                      : `Start your ${weakestStat.label.toLowerCase()} repair plan`}
-                </strong>
-                <span>
-                  {repairPlanFinished
-                    ? 'Re-analyse your newest games and compare them with this starting point.'
-                    : repairSessionsComplete
-                      ? `${repairSessionsComplete} of ${REPAIR_PLAN_SESSIONS} sessions complete. Your next five positions are ready.`
-                      : 'Fourteen focused sessions built from this diagnosis, with your real-game rematches included.'}
-                </span>
-              </span>
-              <span class="diag-cta-arrow" aria-hidden="true">→</span>
-            </a>
-          {:else if outcome?.kind === 'single_turning_point'}
-            <a class="diag-cta" style="--accent: #a78bfa" href="/plan" on:click={() => track('single_turning_point_opened', { category: weakestStat?.category })}>
-              <span class="diag-cta-icon" aria-hidden="true">1</span>
-              <span class="diag-cta-copy">
-                <span class="diag-cta-eyebrow">One verified moment</span>
-                <strong>Replay it before calling it a weakness</strong>
-                <span>Review the position from immediately before the result changed.</span>
-              </span>
-              <span class="diag-cta-arrow" aria-hidden="true">→</span>
-            </a>
-          {:else if outcome}
-            <a class="diag-cta" style="--accent: #60a5fa" href="/profile/losses">
-              <span class="diag-cta-icon" aria-hidden="true">↗</span>
-              <span class="diag-cta-copy">
-                <span class="diag-cta-eyebrow">Your useful next step</span>
-                <strong>See where those games actually went wrong</strong>
-                <span>Open the game-by-game evidence and find the earlier moments costing you points.</span>
-              </span>
-              <span class="diag-cta-arrow" aria-hidden="true">→</span>
-            </a>
-          {/if}
-
-          <div class="diag-foot">
-            <button class="cta-tertiary" on:click={reanalyze}>Re-analyze / change account</button>
-            {#if !(outcome && !outcome.canPrescribe && outcome.kind !== 'single_turning_point')}
-              <span class="diag-foot-sep">·</span>
-              <a class="cta-tertiary" href="/profile/losses">Every loss, explained →</a>
-            {/if}
-          </div>
-        {/if}
-      </div>
-    {:else}
-      <!-- ─────────────────────── Connect hero ───────────────────────────── -->
-      <div class="connect">
-        <span class="connect-eyebrow">Your games. Your recurring decisions.</span>
-        <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
-        <p class="connect-sub">Enter your username to see the exact decision pattern costing you points.</p>
-
-        <div class="conn-form">
-          <div class="seg" role="group" aria-label="Platform">
-            <button class="seg-btn" class:seg-on={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
-            <button class="seg-btn" class:seg-on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
-          </div>
-          <input
-            class="conn-input"
-            type="text"
-            placeholder="Your {platformLabel} username"
-            bind:value={usernameInput}
-            autocomplete="off"
-            spellcheck="false"
-            disabled={phase === 'analyzing'}
-            on:keydown={(e) => e.key === 'Enter' && analyze()}
-          />
-          <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
-            {phase === 'analyzing' ? 'Analyzing…' : 'Find my pattern'}
-            {#if phase !== 'analyzing'}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            {/if}
-          </button>
-        </div>
-
-        <div class="trust-row" aria-label="Analysis details">
-          <span>✓ No password</span><span>✓ No account required</span><span>✓ Analysis stays in this browser</span>
-        </div>
-
-        {#if phase === 'analyzing'}
-          <div class="analysis-progress">
-            <div class="conn-status"><span class="spinner" aria-hidden="true"></span><strong>{ANALYSIS_STAGES[analysisStage]}</strong>{#if sweepTotal > 0}<span>{sweepDone} / {sweepTotal}</span>{/if}</div>
-            <div class="stage-row">
-              {#each ANALYSIS_STAGES as stage, i}
-                <span class:active={i === analysisStage} class:done={i < analysisStage}>{i < analysisStage ? '✓' : i + 1}<small>{stage}</small></span>
-              {/each}
-            </div>
-            <div class="sweep-bar"><span class="sweep-fill" style="width: {sweepTotal ? Math.max(8, Math.round((sweepDone / sweepTotal) * 100)) : 8}%"></span></div>
-          </div>
-        {:else if error}
-          <p class="conn-error">{error}</p>
-        {:else}
-          <DiagnosisPreview />
-        {/if}
-
-        <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
-      </div>
-    {/if}
+    <div class="connect">
+      <span class="connect-eyebrow">Endgames, actually explained</span>
+      <h1 class="connect-title">Learn the endgame. Then prove it.</h1>
+      <p class="connect-sub">Step-by-step courses on the techniques that decide games, plus free practice modes to keep your instincts sharp.</p>
+      <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
+    </div>
   </section>
 
-  <!-- ── Practice modes — free practice, not tied to the diagnosis ───────── -->
+  <!-- ── Courses ───────────────────────────────────────────────────────── -->
+  <section class="courses">
+    <div class="arcade-head">
+      <div class="arcade-head-text">
+        <span class="arcade-label">Courses</span>
+        <span class="arcade-sub">Guided lessons on the techniques that win and hold endgames.</span>
+      </div>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card course-card-soon">
+        <span class="course-card-badge">Coming soon</span>
+        <h3 class="course-card-title">Rook Endgame Essentials</h3>
+        <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Practice modes — free practice, not tied to any course ──────────── -->
   <section class="arcade" id="practice" bind:this={modesEl}>
     <div class="arcade-head">
       <div class="arcade-head-text">
@@ -499,7 +144,7 @@
 
   .hero { padding: clamp(24px, 3.5vw, 42px) 0 24px; }
 
-  /* ── Connect hero ─────────────────────────────────────────────────────── */
+  /* ── Hero ──────────────────────────────────────────────────────────────── */
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .connect-eyebrow { display: block; margin-bottom: 14px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
   .connect-title {
@@ -508,126 +153,35 @@
     background: linear-gradient(180deg, #ffffff, #cfcdc6);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0 0 32px; max-width: 42ch; }
-
-  .conn-form {
-    display: grid; grid-template-columns: auto minmax(170px, 1fr); gap: 10px;
-    width: 100%; max-width: 560px; margin: 0;
-  }
-  .seg { display: inline-flex; background: #151412; border: 1px solid #2a2928; border-radius: 12px; padding: 3px; }
-  .seg-btn {
-    border: none; background: none; cursor: pointer; font: inherit;
-    font-size: 0.85rem; font-weight: 700; color: #8a8781; padding: 8px 14px; border-radius: 9px;
-    transition: background 0.15s, color 0.15s;
-  }
-  .seg-btn.seg-on { background: #2b2a27; color: #f2f0ec; }
-  .conn-input {
-    flex: 1; min-width: 200px;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 12px; padding: 11px 14px; color: #fff; font: inherit; font-size: 0.95rem;
-  }
-  .conn-input:focus { outline: none; border-color: rgba(67,199,106,0.55); }
-  .conn-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    border: none; border-radius: 12px; cursor: pointer; padding: 11px 20px;
-    background: #43c76a; color: #06140a; font: inherit; font-size: 0.92rem; font-weight: 800;
-    box-shadow: 0 10px 26px -12px rgba(67, 199, 106, 0.6);
-    transition: background 0.2s ease, transform 0.2s cubic-bezier(0.2,0.7,0.3,1);
-  }
-  .conn-form .conn-btn { grid-column: 1 / -1; justify-content: center; min-height: 48px; }
-  .conn-btn svg { width: 15px; height: 15px; }
-  .conn-btn:hover:not(:disabled) { background: #56d67d; transform: translateY(-2px); }
-  .conn-btn:disabled { opacity: 0.55; cursor: default; }
-
-  .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 15px; margin-top: 15px; color: #777b73; font-size: 0.69rem; font-weight: 650; }
-  .trust-row span::first-letter { color: #43c76a; }
-  .analysis-progress { width: 100%; max-width: 560px; margin: 22px auto 0; padding: 15px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
-  .conn-status { color: #aaa79f; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
-  .conn-status strong { color: #ddd9d1; }
-  .conn-status > span:last-child:not(.spinner) { margin-left: auto; color: #73716a; font-variant-numeric: tabular-nums; }
-  .stage-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 14px; }
-  .stage-row > span { display: flex; align-items: center; justify-content: center; height: 25px; border-radius: 999px; color: #57554f; background: #171613; border: 1px solid #292823; font-size: 0.65rem; font-weight: 900; }
-  .stage-row > span.active { color: #06140a; background: #43c76a; border-color: #43c76a; }
-  .stage-row > span.done { color: #62db84; background: #142319; border-color: #254c30; }
-  .stage-row small { display: none; }
-  .sweep-bar { margin: 11px 0 0; height: 4px; border-radius: 999px; background: #26252280; overflow: hidden; }
-  .sweep-fill { display: block; height: 100%; background: #43c76a; border-radius: 999px; transition: width 0.3s ease; }
-  .conn-error { margin: 16px 0 0; color: #f48080; font-size: 0.9rem; }
-  .spinner {
-    width: 13px; height: 13px; border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.2); border-top-color: #43c76a;
-    display: inline-block; animation: spin 0.8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px; max-width: 42ch; }
 
   .conn-skip {
-    display: block; margin: 20px 0 0; padding: 0; background: none; border: none; cursor: pointer;
+    display: block; margin: 0; padding: 0; background: none; border: none; cursor: pointer;
     color: #85827a; font: inherit; font-size: 0.85rem; font-weight: 600;
     transition: color 0.15s;
   }
   .conn-skip:hover { color: #a8a49c; text-decoration: underline; }
 
-  /* ── Diagnosis hero ──────────────────────────────────────────────────── */
-  .diag {
-    position: relative; max-width: 1040px; margin: 0 auto; padding: clamp(24px, 4vw, 34px);
-    border: 1px solid #2b2925; border-radius: 20px;
-    background: linear-gradient(158deg, #1d1c19, #151310);
+  /* ── Courses ─────────────────────────────────────────────────────────── */
+  .courses { width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; }
+  .courses-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .course-card {
+    flex: 1 1 calc(33.333% - 12px); max-width: calc(33.333% - 12px); min-height: 196px;
+    border-radius: 16px; padding: 22px;
+    border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
+    display: flex; flex-direction: column; gap: 8px;
   }
-  .diag.diag-plan { border-color: color-mix(in srgb, #43c76a 30%, #2b2925); }
-  .diag.diag-no-plan { border-color: color-mix(in srgb, #60a5fa 30%, #2b2925); }
-
-  .diag-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 13px; }
-  .diag-eyebrow {
-    font-size: 0.68rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
-    color: #9a978f; margin: 0;
-  }
-  .diag-handle { color: #c0bdb5; text-transform: none; letter-spacing: 0; }
-  .diag-title {
-    max-width: 19ch; font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 900; letter-spacing: -0.04em;
-    line-height: 1.08; margin: 0 0 12px; color: #fff;
-  }
-  .diag-lead { color: #bdb9b0; font-size: 0.95rem; line-height: 1.58; margin: 0 0 20px; max-width: 58ch; }
-
-  .diag-badge {
-    flex-shrink: 0; white-space: nowrap;
-    font-size: 0.68rem; font-weight: 700; color: #a8b4c2;
-    padding: 6px 12px; border-radius: 999px;
+  .course-card-soon { opacity: 0.88; }
+  .course-card-badge {
+    align-self: flex-start; font-size: 0.63rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #a8b4c2; padding: 4px 10px; border-radius: 999px;
     background: color-mix(in srgb, #60a5fa 13%, transparent);
     border: 1px solid color-mix(in srgb, #60a5fa 30%, transparent);
   }
-  .diag-badge strong { color: #93c5fd; font-weight: 900; }
-
-  .diag-trend { margin: -12px 0 20px; font-size: 0.82rem; font-weight: 700; color: #8f8c85; }
-  .diag-trend.trend-down { color: #43c76a; }
-  .diag-trend.trend-up { color: #e0715c; }
-
-  .diag-foot { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
-  .cta-tertiary {
-    background: none; border: none; cursor: pointer;
-    color: #6f6c66; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 2px 0;
-  }
-  .cta-tertiary:hover { color: #a8a49c; text-decoration: underline; }
-
-  /* Single shared shape for every diagnosis CTA — mirrors the training cards' restraint. */
-  .diag-cta {
-    --accent-text: color-mix(in srgb, var(--accent) 66%, #fff);
-    display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 18px;
-    color: inherit; text-decoration: none; border-radius: 16px;
-    border: 1px solid #2b2925; background: linear-gradient(158deg, #201f1b, #17150f);
-    transition: transform 0.18s ease, border-color 0.18s ease;
-  }
-  .diag-cta:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, #2b2925); }
-  .diag-cta-icon {
-    width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center;
-    border-radius: 12px; color: var(--accent); font-size: 0.8rem; font-weight: 900;
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  }
-  .diag-cta-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
-  .diag-cta-eyebrow { color: var(--accent-text); font-size: 0.63rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
-  .diag-cta-copy strong { color: #f2f0ec; font-size: 0.96rem; }
-  .diag-cta-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
-  .diag-cta-arrow { flex-shrink: 0; color: var(--accent-text); font-size: 1.1rem; font-weight: 900; }
+  .course-card-title { margin: 4px 0 0; font-size: 1.1rem; font-weight: 800; color: #f2f0ec; }
+  .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.85rem; line-height: 1.5; }
+  @media (max-width: 900px) { .course-card { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); } }
+  @media (max-width: 560px) { .course-card { flex-basis: 100%; max-width: 100%; } }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
   .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }
@@ -659,22 +213,10 @@
   @media (max-width: 640px) {
     .page-root { padding: 0 16px; }
     .arcade-grid { gap: 14px; }
-    .conn-form { flex-direction: column; }
-    .seg { justify-content: center; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
   }
   @media (max-width: 900px) {
     .connect-title { max-width: 14ch; }
-    .diag-head { flex-wrap: wrap; }
-  }
-  @media (max-width: 640px) {
-    .conn-form { display: flex; flex-direction: column; }
-    .conn-form .conn-btn { min-height: 46px; }
-    .stage-row { gap: 5px; }
-    .diag { padding: 22px 19px; border-radius: 18px; }
-    .diag-title { font-size: 2rem; }
-    .diag-cta { align-items: flex-start; }
-    .diag-cta-arrow { display: none; }
   }
 </style>

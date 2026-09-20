@@ -22,7 +22,6 @@ export interface UserStats {
   countdownBestMax:     number;   // single highest Endgame Rush score
   mixedCountdownBest:   number;   // best on Endgame Rush specifically
   loginStreak:          number;
-  chessAccountLinked:   boolean;
 }
 
 export interface Achievement {
@@ -56,10 +55,6 @@ export interface AchievementStatus {
 //   serious skill    → 4000–8000
 //   endgame mastery  → 15000–25000
 export const ACHIEVEMENTS: Achievement[] = [
-  // ── Onboarding ───
-  { id: 'linked',       name: 'Plugged In',       description: 'Link your Lichess or Chess.com account.', xp: 300,
-    check: s => s.chessAccountLinked ? { earned: true } : { earned: false, progress: 0, goal: 1 } },
-
   // ── Safe or Blunder — volume ───
   { id: 'safe_hands',   name: 'Safe Hands',       description: '100 correct calls in Safe or Blunder.', xp: 2000,
     check: s => s.sobCorrect >= 100 ? { earned: true } : { earned: false, progress: s.sobCorrect, goal: 100 } },

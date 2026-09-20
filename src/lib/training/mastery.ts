@@ -15,8 +15,8 @@
 // accuracy is the only way up.
 //
 // localStorage only, same custody stance as the other training stores. Keyed
-// by category, and stamped with the diagnosis that set the goal so a fresh
-// analysis starts a fresh bar.
+// by category, and stamped with a `since` token so callers can start a fresh
+// bar when appropriate (currently always 'anon' — see /train).
 
 import { browser } from '$app/environment';
 import { writable } from 'svelte/store';
@@ -35,7 +35,7 @@ export interface CategoryMastery {
   correct: number;
   /** Best net score reached, so a bad run doesn't erase the sense of progress. */
   best: number;
-  /** `storedAt` of the diagnosis this bar belongs to; a new one resets it. */
+  /** Reset token this bar belongs to; a different value resets it. */
   since: string;
   /** Set once the bar first hits the target. */
   masteredAt: string | null;
@@ -71,8 +71,7 @@ store.subscribe((v) => {
 export const mastery = { subscribe: store.subscribe };
 
 /**
- * Read a category's bar, resetting it when it belongs to an older diagnosis.
- * `since` is the current diagnosis's `storedAt`.
+ * Read a category's bar, resetting it when its `since` token doesn't match.
  */
 export function masteryFor(map: MasteryMap, category: EndgameCategory, since: string): CategoryMastery {
   const m = map[category];

@@ -1,14 +1,11 @@
-// GET /api/admin/funnel — the sales funnel from first diagnosis to paid,
-// built entirely from events already fired by the existing analytics
-// pipeline (see src/lib/analytics.ts). Admin-only.
+// GET /api/admin/funnel — the sales funnel from pricing to paid, built
+// entirely from events already fired by the existing analytics pipeline
+// (see src/lib/analytics.ts). Admin-only.
 //
 // Counting basis: DISTINCT anonymous_id per step within the window. That id
 // is stable per browser and does NOT change at login (see
 // supabase/analytics_events.sql), so it stays a consistent actor key across
-// the whole funnel — including the terminal "paid" step, which is fired
-// client-side from /plan on activation (see routes/plan/+page.svelte)
-// specifically so it flows through the same anonymous_id rather than
-// needing a separate identity join from the LS webhook.
+// the whole funnel.
 //
 // This is a lightweight approximation, not an exact ledger: a visitor who
 // clears localStorage mid-funnel (private window, browser switch) will be
@@ -27,10 +24,6 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 });
 
 const FUNNEL_STEPS = [
-  { key: 'diagnosis_started', label: 'Diagnosis started', event: 'diagnosis_started' },
-  { key: 'diagnosis_completed', label: 'Diagnosis completed', event: 'diagnosis_completed' },
-  { key: 'plan_opened', label: 'Repair plan opened', event: 'repair_plan_viewed' },
-  { key: 'session_completed', label: 'A session completed', event: 'repair_session_completed' },
   { key: 'pricing_viewed', label: 'Pricing viewed', event: 'pricing_viewed' },
   { key: 'checkout_created', label: 'Checkout created', event: 'checkout_created' },
   { key: 'paid', label: 'Paid', event: 'checkout_paid' },

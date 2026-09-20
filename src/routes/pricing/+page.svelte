@@ -6,8 +6,6 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { onMount } from 'svelte';
   import { track } from '$lib/analytics';
-  import { diagnosis } from '$lib/import/diagnosisStore';
-  import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import '$lib/styles/theme.css';
 
@@ -20,21 +18,7 @@
   let loading      = $state(false);
   let errorMessage = $state('');
   let resumeStarted = $state(false);
-  let diagnosedCategory = $derived(asEndgameCategory($diagnosis?.diagnosis.weakest));
-  let diagnosedLabel = $derived(diagnosedCategory ? CATEGORY_LABEL[diagnosedCategory] : null);
-  let diagnosedStat = $derived(
-    diagnosedCategory
-      ? $diagnosis?.diagnosis.categories.find((item) => item.category === diagnosedCategory) ?? null
-      : null,
-  );
-  let diagnosedWeakness = $derived(
-    diagnosedCategory
-      ? $diagnosis?.diagnosis.weaknesses.find((item) => item.category === diagnosedCategory) ?? null
-      : null,
-  );
-  let returnTo = $derived(
-    page.url.searchParams.get('from') === 'plan' || diagnosedCategory ? '/plan' : '/profile',
-  );
+  let returnTo = $derived('/profile');
 
   async function startTrial(variant: 'monthly' | 'yearly', resumed = false) {
     errorMessage = '';
@@ -50,7 +34,6 @@
       const params = new URLSearchParams(page.url.searchParams);
       params.set('signin', '1');
       params.set('checkout', variant);
-      if (returnTo === '/plan') params.set('from', 'plan');
       await goto(`/pricing?${params.toString()}`);
       return;
     }
@@ -68,7 +51,7 @@
         return;
       }
       const { url } = await res.json();
-      track('checkout_created', { variant, price_variant: priceVariant, category: diagnosedCategory });
+      track('checkout_created', { variant, price_variant: priceVariant });
       window.location.href = url;
     } catch (e: any) {
       errorMessage = e?.message ?? 'Could not start checkout';
@@ -86,30 +69,20 @@
   });
 
   const FEATURES = [
-    'A 14-session repair plan prescribed from the endgames you actually lose',
-    'Decision, conversion, defence and transfer-test sessions in a deliberate sequence',
-    'Analysis of up to 100 recent losses and draws, with every endgame category accounted for',
-    'Your real turning points saved as playable rematches, not reduced to a generic tip',
-    'Unlimited practice across every training mode',
+    'Unlimited runs every day across every training mode',
+    'No daily cap on Safe or Blunder, Endgame Rush, Mate Rush, Convert It, or Hold the Draw',
+    'Full access to every course as they launch',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
-  // src/lib/server/quotas.ts (LIMITS.free.arcade_run and ANALYZE_GAME_LIMIT).
-  // Only rows that actually differ between tiers — identical rows (both
-  // tiers get all 5 modes, both get leaderboards) diluted the contrast and
-  // made Premium look barely different from Free at a glance.
+  // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Personal repair plan', free: 'First session', premium: 'All 14 sessions' },
-    { feature: 'Losses & draws scanned for blunders', free: '24', premium: '100' },
-    { feature: 'Loss explanations',    free: 'Weakest category only', premium: 'Every category' },
-    { feature: 'Runs per mode / day',  free: '5',       premium: 'Unlimited' },
+    { feature: 'Runs per mode / day', free: '5', premium: 'Unlimited' },
   ];
 
   onMount(() => track('pricing_viewed', {
     default_billing: billing,
-    has_diagnosis: !!diagnosedCategory,
-    category: diagnosedCategory,
     price_variant: priceVariant,
   }));
 
@@ -121,9 +94,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="A 14-session endgame repair plan prescribed from your real games, plus deeper analysis and unlimited practice. 7 days free." />
+  <meta name="description" content="Unlimited daily practice across every ConvertChess training mode, plus full access to courses as they launch. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="A prescribed 14-session plan built from the endgames you actually lose." />
+  <meta property="og:description" content="Unlimited daily practice across every ConvertChess training mode." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -131,7 +104,7 @@
 <div class="page">
   <header class="header">
     <h1>Stop losing the same endgames.</h1>
-    <p class="sub">A prescribed repair plan built from your real games, with the practice and progress to finish it. 7 days free.</p>
+    <p class="sub">Unlimited daily practice across every mode, with full access to courses as they launch. 7 days free.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -150,25 +123,6 @@
       >Yearly <span class="save-pill">save 19%</span></button>
     </div>
   </header>
-
-  {#if diagnosedCategory && diagnosedLabel && diagnosedStat}
-    <section class="personal-proof">
-      <span class="proof-eyebrow">Built from your analysis</span>
-      <div class="proof-main">
-        <div>
-          <h2>Your {diagnosedLabel.toLowerCase()} plan is ready.</h2>
-          <p>
-            You lost {diagnosedStat.lost} of {diagnosedStat.reached} recent {diagnosedLabel.toLowerCase()}.
-            {#if diagnosedWeakness}
-              That is {Math.abs(diagnosedWeakness.liftPct)} percentage points
-              {diagnosedWeakness.liftPct >= 0 ? 'worse' : 'better'} than your own endgame average.
-            {/if}
-          </p>
-        </div>
-        <div class="proof-number"><strong>14</strong><span>prescribed sessions</span></div>
-      </div>
-    </section>
-  {/if}
 
   <section class="card">
     <div class="card-head">
@@ -195,21 +149,11 @@
       class="cta"
       disabled={loading}
       onclick={() => startTrial(billing)}
-    >{loading ? 'Starting…' : diagnosedLabel ? `Unlock my plan — 7 days free` : 'Start free trial'}</button>
+    >{loading ? 'Starting…' : 'Start free trial'}</button>
 
     <p class="fineprint">
       Card required for trial. You won't be charged until day 7 — cancel any time before then for free.
     </p>
-  </section>
-
-  <section class="journey">
-    <h3>What the programme does</h3>
-    <ol>
-      <li><span>1</span><div><strong>Measure the leak</strong><p>Compare each ending type with your own overall results.</p></div></li>
-      <li><span>2</span><div><strong>Repair the decisions</strong><p>Work through five-position sessions covering judgement, conversion and defence.</p></div></li>
-      <li><span>3</span><div><strong>Replay your turning points</strong><p>Return to positions from your games immediately before the result slipped.</p></div></li>
-      <li><span>4</span><div><strong>Measure again</strong><p>Re-analyse newer games after the cycle and see whether the weakness still leads.</p></div></li>
-    </ol>
   </section>
 
   <section class="compare">
@@ -233,17 +177,13 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      Every explanation comes from a real chess engine looking at your actual position,
-      not a canned tip. Premium goes deeper: more of your games scanned, and every
-      category explained instead of just your worst one.
+      Every mode runs on a real chess engine and verified tablebase — not canned puzzles.
+      A subscription is what keeps that running and new courses and modes coming, without
+      ads and without selling your data.
     </p>
     <p>
-      A subscription is what keeps that analysis running and new modes coming — without
-      ads and without selling your data. You pay a fair price, we keep building.
-    </p>
-    <p>
-      The free tier gives you a real diagnosis and five runs per mode every day, so you
-      can get a genuine feel for the training before committing.
+      The free tier gives you five runs per mode every day, so you can get a genuine feel
+      for the training before committing.
     </p>
   </section>
 
@@ -251,7 +191,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Your diagnosis, first prescribed repair session, real-game rematches, and five runs in every practice mode each day. Premium unlocks the remaining 13 sessions and removes the daily practice cap.</dd>
+      <dd>Five runs in every practice mode each day. Premium removes the daily cap.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
@@ -274,18 +214,6 @@
   }
   .sub { color: #9a9a93; margin: 0 0 24px; font-size: 1rem; }
 
-  .personal-proof {
-    margin: 0 0 20px; padding: 20px 22px;
-    background: linear-gradient(145deg, rgba(68,204,68,0.11), #141412 58%);
-    border: 1px solid rgba(68,204,68,0.32); border-radius: 16px;
-  }
-  .proof-eyebrow { color: #44cc44; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-  .proof-main { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 8px; }
-  .proof-main h2 { margin: 0 0 6px; color: #f0f0ec; font-size: 1.2rem; }
-  .proof-main p { margin: 0; color: #aaa9a2; font-size: 0.9rem; line-height: 1.55; }
-  .proof-number { flex: 0 0 88px; text-align: center; }
-  .proof-number strong { display: block; color: #44cc44; font-size: 2rem; line-height: 1; }
-  .proof-number span { display: block; margin-top: 5px; color: #787870; font-size: 0.7rem; line-height: 1.25; }
   .toggle {
     display: inline-flex; background: #141412;
     border: 1px solid #2a2a26; border-radius: 999px; padding: 4px;
@@ -353,25 +281,11 @@
     font-size: 0.82rem; margin: 14px 0 0;
   }
 
-  .journey, .compare { margin: 0 0 40px; }
-  .journey h3, .compare h3, .why h3, .faq h3 {
+  .compare { margin: 0 0 40px; }
+  .compare h3, .why h3, .faq h3 {
     font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
     color: #c8d8a0; letter-spacing: 0.4px;
   }
-  .journey ol {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    list-style: none; padding: 0; margin: 0;
-  }
-  .journey li {
-    display: flex; align-items: flex-start; gap: 12px; padding: 15px;
-    background: #141412; border: 1px solid #2a2a26; border-radius: 12px;
-  }
-  .journey li > span {
-    width: 26px; height: 26px; flex: 0 0 26px; display: grid; place-items: center;
-    border-radius: 50%; background: #1c2a10; color: #44cc44; font-size: 0.76rem; font-weight: 900;
-  }
-  .journey strong { color: #e8e8e6; font-size: 0.9rem; }
-  .journey p { margin: 4px 0 0; color: #8f8f88; font-size: 0.8rem; line-height: 1.45; }
   .cmp-table {
     background: #141412; border: 1px solid #2a2a26;
     border-radius: 12px; overflow: hidden;
@@ -425,9 +339,6 @@
   }
   @media (max-width: 560px) {
     .page { padding: 28px 16px 60px; }
-    .proof-main { align-items: flex-start; }
-    .proof-number { flex-basis: 70px; }
-    .journey ol { grid-template-columns: 1fr; }
     .cmp-cell { padding: 10px 8px; font-size: 0.8rem; }
   }
 </style>

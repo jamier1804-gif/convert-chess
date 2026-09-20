@@ -37,13 +37,9 @@ export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
   const body = (await request.json().catch(() => ({}))) as ClientStats;
 
-  // Server-side counts. Each query is small (count head) so this fans out
-  // cheaply.
-  const [puzzleRes, profRes] = await Promise.all([
-    supabase.from('daily_puzzle_solves').select('user_id', { count: 'exact', head: true })
-      .eq('user_id', user.id),
-    supabase.from('profiles').select('linked_username').eq('user_id', user.id).maybeSingle(),
-  ]);
+  const puzzleRes = await supabase.from('daily_puzzle_solves')
+    .select('user_id', { count: 'exact', head: true })
+    .eq('user_id', user.id);
 
   // Daily-puzzle current streak: fetch recent solve dates and reuse the
   // same logic as the streak endpoint (today-or-yesterday + consecutive
@@ -64,7 +60,6 @@ export const POST: RequestHandler = async ({ request }) => {
     countdownBestMax:      asNumber(body.countdownBestMax),
     mixedCountdownBest:    asNumber(body.mixedCountdownBest),
     loginStreak:           asNumber(body.loginStreak),
-    chessAccountLinked:    !!profRes.data?.linked_username,
   };
 
   const result = computeXp(stats);
