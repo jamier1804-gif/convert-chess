@@ -1,6 +1,6 @@
 # Short-Side Defense — generation review
 
-Generated 2026-09-20T19:38:01.739Z
+Generated 2026-09-20T19:38:43.369Z
 
 12 lines shipped, 1 dropped.
 
