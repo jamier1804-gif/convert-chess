@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+/**
+ * scripts/courses/build-bishop-vs-pawns.mjs
+ *
+ * Bishop vs Pawns: K+B vs K+P, whether the bishop can stop a lone
+ * passed pawn — including the wrong-coloured-bishop failure case.
+ */
+
+import { buildFromReport } from './build-from-report.mjs';
+import { setTablebaseBackend } from './lib/tablebase.mjs';
+
+setTablebaseBackend('local');
+
+const techniqueSummary = 'A lone bishop against a passed pawn: the bishop\'s colour decides more than its activity does.';
+
+await buildFromReport({
+  sources: [
+    { reportSlug: 'bishop-vs-pawns-draw', expectedResult: 'draw', idPrefix: 'holds-' },
+    { reportSlug: 'bishop-vs-pawns-win', expectedResult: 'win', idPrefix: 'wins-' },
+    { reportSlug: 'bishop-vs-pawns-fails', expectedResult: 'win', idPrefix: 'fails-' },
+  ],
+  courseSpec: {
+    id: 'bishop-vs-pawns',
+    trackId: 'minor-piece-endgames',
+    title: 'Bishop vs Pawns',
+    description: 'When a lone bishop can stop a passed pawn — and when the wrong colour means it never could.',
+  },
+  techniqueSummary: () => techniqueSummary,
+  maxPlies: 20,
+});
