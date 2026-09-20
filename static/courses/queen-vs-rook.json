@@ -1,0 +1,1830 @@
+{
+  "id": "queen-vs-rook",
+  "trackId": "queen-and-fortress-endgames",
+  "title": "Queen vs Rook",
+  "description": "Winning the rook against a lone king and rook — one of the longest basic techniques in chess.",
+  "lines": [
+    {
+      "id": "rook-defended-by-king-centre-board",
+      "name": "Rook Defended by King, Centre Board",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Defended by King, Centre Board — the rook is won in 28 moves (55 plies), verified safely under the 50-move rule.",
+      "startFen": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qe3",
+          "moveUci": "g1e3",
+          "fenBefore": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
+          "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Re4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1",
+          "fenAfter": "8/8/8/3k4/4r3/4Q3/2K5/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qf3",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/8/3k4/4r3/4Q3/2K5/8 w - - 2 2",
+          "fenAfter": "8/8/8/3k4/4r3/5Q2/2K5/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/8/3k4/4r3/5Q2/2K5/8 b - - 3 2",
+          "fenAfter": "8/8/8/4k3/4r3/5Q2/2K5/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "c2d3",
+          "fenBefore": "8/8/8/4k3/4r3/5Q2/2K5/8 w - - 4 3",
+          "fenAfter": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rd4+",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3",
+          "fenAfter": "8/8/8/4k3/3r4/3K1Q2/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d3e3",
+          "fenBefore": "8/8/8/4k3/3r4/3K1Q2/8/8 w - - 6 4",
+          "fenAfter": "8/8/8/4k3/3r4/4KQ2/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/4k3/3r4/4KQ2/8/8 b - - 7 4",
+          "fenAfter": "8/8/8/4k3/2r5/4KQ2/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qh5+",
+          "moveUci": "f3h5",
+          "fenBefore": "8/8/8/4k3/2r5/4KQ2/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/4k2Q/2r5/4K3/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/8/8/4k2Q/2r5/4K3/8/8 b - - 9 5",
+          "fenAfter": "8/8/3k4/7Q/2r5/4K3/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e3d3",
+          "fenBefore": "8/8/3k4/7Q/2r5/4K3/8/8 w - - 10 6",
+          "fenAfter": "8/8/3k4/7Q/2r5/3K4/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/3k4/7Q/2r5/3K4/8/8 b - - 11 6",
+          "fenAfter": "8/8/3k4/7Q/1r6/3K4/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qg6+",
+          "moveUci": "h5g6",
+          "fenBefore": "8/8/3k4/7Q/1r6/3K4/8/8 w - - 12 7",
+          "fenAfter": "8/8/3k2Q1/8/1r6/3K4/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d6e7",
+          "fenBefore": "8/8/3k2Q1/8/1r6/3K4/8/8 b - - 13 7",
+          "fenAfter": "8/4k3/6Q1/8/1r6/3K4/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Qf5",
+          "moveUci": "g6f5",
+          "fenBefore": "8/4k3/6Q1/8/1r6/3K4/8/8 w - - 14 8",
+          "fenAfter": "8/4k3/8/5Q2/1r6/3K4/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rb6",
+          "moveUci": "b4b6",
+          "fenBefore": "8/4k3/8/5Q2/1r6/3K4/8/8 b - - 15 8",
+          "fenAfter": "8/4k3/1r6/5Q2/8/3K4/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Qh7+",
+          "moveUci": "f5h7",
+          "fenBefore": "8/4k3/1r6/5Q2/8/3K4/8/8 w - - 16 9",
+          "fenAfter": "8/4k2Q/1r6/8/8/3K4/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/4k2Q/1r6/8/8/3K4/8/8 b - - 17 9",
+          "fenAfter": "8/7Q/1r1k4/8/8/3K4/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/7Q/1r1k4/8/8/3K4/8/8 w - - 18 10",
+          "fenAfter": "8/7Q/1r1k4/8/2K5/8/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rc6+",
+          "moveUci": "b6c6",
+          "fenBefore": "8/7Q/1r1k4/8/2K5/8/8/8 b - - 19 10",
+          "fenAfter": "8/7Q/2rk4/8/2K5/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/7Q/2rk4/8/2K5/8/8/8 w - - 20 11",
+          "fenAfter": "8/7Q/2rk4/8/3K4/8/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/7Q/2rk4/8/3K4/8/8/8 b - - 21 11",
+          "fenAfter": "8/7Q/2r1k3/8/3K4/8/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Qg6+",
+          "moveUci": "h7g6",
+          "fenBefore": "8/7Q/2r1k3/8/3K4/8/8/8 w - - 22 12",
+          "fenAfter": "8/8/2r1k1Q1/8/3K4/8/8/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/2r1k1Q1/8/3K4/8/8/8 b - - 23 12",
+          "fenAfter": "8/3k4/2r3Q1/8/3K4/8/8/8 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Qf7+",
+          "moveUci": "g6f7",
+          "fenBefore": "8/3k4/2r3Q1/8/3K4/8/8/8 w - - 24 13",
+          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 25 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 25 13",
+          "fenAfter": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Qf8+",
+          "moveUci": "f7f8",
+          "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 26 14",
+          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 27 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 27 14",
+          "fenAfter": "5Q2/3k4/2r5/8/3K4/8/8/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Qf7+",
+          "moveUci": "f8f7",
+          "fenBefore": "5Q2/3k4/2r5/8/3K4/8/8/8 w - - 28 15",
+          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 29 15"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 29 15",
+          "fenAfter": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Qf8+",
+          "moveUci": "f7f8",
+          "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 30 16",
+          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 31 16"
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 31 16",
+          "fenAfter": "5Q2/2k5/2r5/8/3K4/8/8/8 w - - 32 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "5Q2/2k5/2r5/8/3K4/8/8/8 w - - 32 17",
+          "fenAfter": "5Q2/2k5/2r5/3K4/8/8/8/8 b - - 33 17"
+        },
+        {
+          "ply": 34,
+          "mover": "black",
+          "moveSan": "Ra6",
+          "moveUci": "c6a6",
+          "fenBefore": "5Q2/2k5/2r5/3K4/8/8/8/8 b - - 33 17",
+          "fenAfter": "5Q2/2k5/r7/3K4/8/8/8/8 w - - 34 18"
+        },
+        {
+          "ply": 35,
+          "mover": "white",
+          "moveSan": "Qe7+",
+          "moveUci": "f8e7",
+          "fenBefore": "5Q2/2k5/r7/3K4/8/8/8/8 w - - 34 18",
+          "fenAfter": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18"
+        },
+        {
+          "ply": 36,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18",
+          "fenAfter": "8/4Q3/rk6/3K4/8/8/8/8 w - - 36 19"
+        },
+        {
+          "ply": 37,
+          "mover": "white",
+          "moveSan": "Qc5+",
+          "moveUci": "e7c5",
+          "fenBefore": "8/4Q3/rk6/3K4/8/8/8/8 w - - 36 19",
+          "fenAfter": "8/8/rk6/2QK4/8/8/8/8 b - - 37 19"
+        },
+        {
+          "ply": 38,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/rk6/2QK4/8/8/8/8 b - - 37 19",
+          "fenAfter": "8/1k6/r7/2QK4/8/8/8/8 w - - 38 20"
+        },
+        {
+          "ply": 39,
+          "mover": "white",
+          "moveSan": "Qb5+",
+          "moveUci": "c5b5",
+          "fenBefore": "8/1k6/r7/2QK4/8/8/8/8 w - - 38 20",
+          "fenAfter": "8/1k6/r7/1Q1K4/8/8/8/8 b - - 39 20"
+        },
+        {
+          "ply": 40,
+          "mover": "black",
+          "moveSan": "Rb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/1k6/r7/1Q1K4/8/8/8/8 b - - 39 20",
+          "fenAfter": "8/1k6/1r6/1Q1K4/8/8/8/8 w - - 40 21"
+        },
+        {
+          "ply": 41,
+          "mover": "white",
+          "moveSan": "Qd7+",
+          "moveUci": "b5d7",
+          "fenBefore": "8/1k6/1r6/1Q1K4/8/8/8/8 w - - 40 21",
+          "fenAfter": "8/1k1Q4/1r6/3K4/8/8/8/8 b - - 41 21"
+        },
+        {
+          "ply": 42,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "b7b8",
+          "fenBefore": "8/1k1Q4/1r6/3K4/8/8/8/8 b - - 41 21",
+          "fenAfter": "1k6/3Q4/1r6/3K4/8/8/8/8 w - - 42 22"
+        },
+        {
+          "ply": 43,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "1k6/3Q4/1r6/3K4/8/8/8/8 w - - 42 22",
+          "fenAfter": "1k6/3Q4/1r6/2K5/8/8/8/8 b - - 43 22"
+        },
+        {
+          "ply": 44,
+          "mover": "black",
+          "moveSan": "Ra6",
+          "moveUci": "b6a6",
+          "fenBefore": "1k6/3Q4/1r6/2K5/8/8/8/8 b - - 43 22",
+          "fenAfter": "1k6/3Q4/r7/2K5/8/8/8/8 w - - 44 23"
+        },
+        {
+          "ply": 45,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c5b5",
+          "fenBefore": "1k6/3Q4/r7/2K5/8/8/8/8 w - - 44 23",
+          "fenAfter": "1k6/3Q4/r7/1K6/8/8/8/8 b - - 45 23"
+        },
+        {
+          "ply": 46,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "a6a1",
+          "fenBefore": "1k6/3Q4/r7/1K6/8/8/8/8 b - - 45 23",
+          "fenAfter": "1k6/3Q4/8/1K6/8/8/8/r7 w - - 46 24"
+        },
+        {
+          "ply": 47,
+          "mover": "white",
+          "moveSan": "Qe8+",
+          "moveUci": "d7e8",
+          "fenBefore": "1k6/3Q4/8/1K6/8/8/8/r7 w - - 46 24",
+          "fenAfter": "1k2Q3/8/8/1K6/8/8/8/r7 b - - 47 24"
+        },
+        {
+          "ply": 48,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b8b7",
+          "fenBefore": "1k2Q3/8/8/1K6/8/8/8/r7 b - - 47 24",
+          "fenAfter": "4Q3/1k6/8/1K6/8/8/8/r7 w - - 48 25"
+        },
+        {
+          "ply": 49,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "e8e4",
+          "fenBefore": "4Q3/1k6/8/1K6/8/8/8/r7 w - - 48 25",
+          "fenAfter": "8/1k6/8/1K6/4Q3/8/8/r7 b - - 49 25"
+        },
+        {
+          "ply": 50,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b7c8",
+          "fenBefore": "8/1k6/8/1K6/4Q3/8/8/r7 b - - 49 25",
+          "fenAfter": "2k5/8/8/1K6/4Q3/8/8/r7 w - - 50 26"
+        },
+        {
+          "ply": 51,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "2k5/8/8/1K6/4Q3/8/8/r7 w - - 50 26",
+          "fenAfter": "2k5/8/1K6/8/4Q3/8/8/r7 b - - 51 26"
+        },
+        {
+          "ply": 52,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "2k5/8/1K6/8/4Q3/8/8/r7 b - - 51 26",
+          "fenAfter": "8/3k4/1K6/8/4Q3/8/8/r7 w - - 52 27"
+        },
+        {
+          "ply": 53,
+          "mover": "white",
+          "moveSan": "Qd4+",
+          "moveUci": "e4d4",
+          "fenBefore": "8/3k4/1K6/8/4Q3/8/8/r7 w - - 52 27",
+          "fenAfter": "8/3k4/1K6/8/3Q4/8/8/r7 b - - 53 27"
+        },
+        {
+          "ply": 54,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3k4/1K6/8/3Q4/8/8/r7 b - - 53 27",
+          "fenAfter": "8/4k3/1K6/8/3Q4/8/8/r7 w - - 54 28"
+        },
+        {
+          "ply": 55,
+          "mover": "white",
+          "moveSan": "Qxa1",
+          "moveUci": "d4a1",
+          "fenBefore": "8/4k3/1K6/8/3Q4/8/8/r7 w - - 54 28",
+          "fenAfter": "8/4k3/1K6/8/8/8/8/Q7 b - - 0 28"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "rook-defended-by-king-near-an-edge",
+      "name": "Rook Defended by King, Near an Edge",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Defended by King, Near an Edge — the rook is won in 22 moves (43 plies), verified safely under the 50-move rule.",
+      "startFen": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qg7+",
+          "moveUci": "g2g7",
+          "fenBefore": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
+          "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1",
+          "fenAfter": "8/6Q1/3kr3/8/8/2K5/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/6Q1/3kr3/8/8/2K5/8/8 w - - 2 2",
+          "fenAfter": "8/6Q1/3kr3/8/3K4/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/6Q1/3kr3/8/3K4/8/8/8 b - - 3 2",
+          "fenAfter": "8/6Q1/2k1r3/8/3K4/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qg2+",
+          "moveUci": "g7g2",
+          "fenBefore": "8/6Q1/2k1r3/8/3K4/8/8/8 w - - 4 3",
+          "fenAfter": "8/8/2k1r3/8/3K4/8/6Q1/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "8/8/2k1r3/8/3K4/8/6Q1/8 b - - 5 3",
+          "fenAfter": "8/3k4/4r3/8/3K4/8/6Q1/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qg4",
+          "moveUci": "g2g4",
+          "fenBefore": "8/3k4/4r3/8/3K4/8/6Q1/8 w - - 6 4",
+          "fenAfter": "8/3k4/4r3/8/3K2Q1/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3k4/4r3/8/3K2Q1/8/8/8 b - - 7 4",
+          "fenAfter": "8/8/3kr3/8/3K2Q1/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qg3+",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/3kr3/8/3K2Q1/8/8/8 w - - 8 5",
+          "fenAfter": "8/8/3kr3/8/3K4/6Q1/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/3kr3/8/3K4/6Q1/8/8 b - - 9 5",
+          "fenAfter": "8/8/2k1r3/8/3K4/6Q1/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qf3+",
+          "moveUci": "g3f3",
+          "fenBefore": "8/8/2k1r3/8/3K4/6Q1/8/8 w - - 10 6",
+          "fenAfter": "8/8/2k1r3/8/3K4/5Q2/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "8/8/2k1r3/8/3K4/5Q2/8/8 b - - 11 6",
+          "fenAfter": "8/3k4/4r3/8/3K4/5Q2/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qf7+",
+          "moveUci": "f3f7",
+          "fenBefore": "8/3k4/4r3/8/3K4/5Q2/8/8 w - - 12 7",
+          "fenAfter": "8/3k1Q2/4r3/8/3K4/8/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Re7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/3k1Q2/4r3/8/3K4/8/8/8 b - - 13 7",
+          "fenAfter": "8/3krQ2/8/8/3K4/8/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Qf5+",
+          "moveUci": "f7f5",
+          "fenBefore": "8/3krQ2/8/8/3K4/8/8/8 w - - 14 8",
+          "fenAfter": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8",
+          "fenAfter": "8/2k1r3/8/5Q2/3K4/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/2k1r3/8/5Q2/3K4/8/8/8 w - - 16 9",
+          "fenAfter": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9",
+          "fenAfter": "8/2kr4/8/2K2Q2/8/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Qf4+",
+          "moveUci": "f5f4",
+          "fenBefore": "8/2kr4/8/2K2Q2/8/8/8/8 w - - 18 10",
+          "fenAfter": "8/2kr4/8/2K5/5Q2/8/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c7b7",
+          "fenBefore": "8/2kr4/8/2K5/5Q2/8/8/8 b - - 19 10",
+          "fenAfter": "8/1k1r4/8/2K5/5Q2/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "f4e4",
+          "fenBefore": "8/1k1r4/8/2K5/5Q2/8/8/8 w - - 20 11",
+          "fenAfter": "8/1k1r4/8/2K5/4Q3/8/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b7c8",
+          "fenBefore": "8/1k1r4/8/2K5/4Q3/8/8/8 b - - 21 11",
+          "fenAfter": "2k5/3r4/8/2K5/4Q3/8/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Qa8+",
+          "moveUci": "e4a8",
+          "fenBefore": "2k5/3r4/8/2K5/4Q3/8/8/8 w - - 22 12",
+          "fenAfter": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "c8c7",
+          "fenBefore": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12",
+          "fenAfter": "Q7/2kr4/8/2K5/8/8/8/8 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Qe8",
+          "moveUci": "a8e8",
+          "fenBefore": "Q7/2kr4/8/2K5/8/8/8/8 w - - 24 13",
+          "fenAfter": "4Q3/2kr4/8/2K5/8/8/8/8 b - - 25 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d7d1",
+          "fenBefore": "4Q3/2kr4/8/2K5/8/8/8/8 b - - 25 13",
+          "fenAfter": "4Q3/2k5/8/2K5/8/8/8/3r4 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Qe5+",
+          "moveUci": "e8e5",
+          "fenBefore": "4Q3/2k5/8/2K5/8/8/8/3r4 w - - 26 14",
+          "fenAfter": "8/2k5/8/2K1Q3/8/8/8/3r4 b - - 27 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/2k5/8/2K1Q3/8/8/8/3r4 b - - 27 14",
+          "fenAfter": "8/3k4/8/2K1Q3/8/8/8/3r4 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Qf5+",
+          "moveUci": "e5f5",
+          "fenBefore": "8/3k4/8/2K1Q3/8/8/8/3r4 w - - 28 15",
+          "fenAfter": "8/3k4/8/2K2Q2/8/8/8/3r4 b - - 29 15"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3k4/8/2K2Q2/8/8/8/3r4 b - - 29 15",
+          "fenAfter": "8/4k3/8/2K2Q2/8/8/8/3r4 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "f5e4",
+          "fenBefore": "8/4k3/8/2K2Q2/8/8/8/3r4 w - - 30 16",
+          "fenAfter": "8/4k3/8/2K5/4Q3/8/8/3r4 b - - 31 16"
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e7d8",
+          "fenBefore": "8/4k3/8/2K5/4Q3/8/8/3r4 b - - 31 16",
+          "fenAfter": "3k4/8/8/2K5/4Q3/8/8/3r4 w - - 32 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "Qh4+",
+          "moveUci": "e4h4",
+          "fenBefore": "3k4/8/8/2K5/4Q3/8/8/3r4 w - - 32 17",
+          "fenAfter": "3k4/8/8/2K5/7Q/8/8/3r4 b - - 33 17"
+        },
+        {
+          "ply": 34,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3k4/8/8/2K5/7Q/8/8/3r4 b - - 33 17",
+          "fenAfter": "8/2k5/8/2K5/7Q/8/8/3r4 w - - 34 18"
+        },
+        {
+          "ply": 35,
+          "mover": "white",
+          "moveSan": "Qf4+",
+          "moveUci": "h4f4",
+          "fenBefore": "8/2k5/8/2K5/7Q/8/8/3r4 w - - 34 18",
+          "fenAfter": "8/2k5/8/2K5/5Q2/8/8/3r4 b - - 35 18"
+        },
+        {
+          "ply": 36,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c7d8",
+          "fenBefore": "8/2k5/8/2K5/5Q2/8/8/3r4 b - - 35 18",
+          "fenAfter": "3k4/8/8/2K5/5Q2/8/8/3r4 w - - 36 19"
+        },
+        {
+          "ply": 37,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "3k4/8/8/2K5/5Q2/8/8/3r4 w - - 36 19",
+          "fenAfter": "3k4/8/2K5/8/5Q2/8/8/3r4 b - - 37 19"
+        },
+        {
+          "ply": 38,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/2K5/8/5Q2/8/8/3r4 b - - 37 19",
+          "fenAfter": "8/4k3/2K5/8/5Q2/8/8/3r4 w - - 38 20"
+        },
+        {
+          "ply": 39,
+          "mover": "white",
+          "moveSan": "Qe3+",
+          "moveUci": "f4e3",
+          "fenBefore": "8/4k3/2K5/8/5Q2/8/8/3r4 w - - 38 20",
+          "fenAfter": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20"
+        },
+        {
+          "ply": 40,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e7f6",
+          "fenBefore": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20",
+          "fenAfter": "8/8/2K2k2/8/8/4Q3/8/3r4 w - - 40 21"
+        },
+        {
+          "ply": 41,
+          "mover": "white",
+          "moveSan": "Qf3+",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/2K2k2/8/8/4Q3/8/3r4 w - - 40 21",
+          "fenAfter": "8/8/2K2k2/8/8/5Q2/8/3r4 b - - 41 21"
+        },
+        {
+          "ply": 42,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/2K2k2/8/8/5Q2/8/3r4 b - - 41 21",
+          "fenAfter": "8/8/2K5/4k3/8/5Q2/8/3r4 w - - 42 22"
+        },
+        {
+          "ply": 43,
+          "mover": "white",
+          "moveSan": "Qxd1",
+          "moveUci": "f3d1",
+          "fenBefore": "8/8/2K5/4k3/8/5Q2/8/3r4 w - - 42 22",
+          "fenAfter": "8/8/2K5/4k3/8/8/8/3Q4 b - - 0 22"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "rook-cut-off-from-its-king",
+      "name": "Rook Cut Off From Its King",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Cut Off From Its King — the rook is won in 2 moves (3 plies), verified safely under the 50-move rule.",
+      "startFen": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qe8+",
+          "moveUci": "h8e8",
+          "fenBefore": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
+          "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1",
+          "fenAfter": "4Q3/8/8/3K1k2/r7/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qxa4",
+          "moveUci": "e8a4",
+          "fenBefore": "4Q3/8/8/3K1k2/r7/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/8/3K1k2/Q7/8/8/8 b - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "rook-defended-by-king-corner-defence",
+      "name": "Rook Defended by King, Corner Defence",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Defended by King, Corner Defence — the rook is won in 27 moves (53 plies), verified safely under the 50-move rule.",
+      "startFen": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qh7+",
+          "moveUci": "h6h7",
+          "fenBefore": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
+          "fenAfter": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1",
+          "fenAfter": "8/7Q/1rk5/8/8/8/4K3/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/7Q/1rk5/8/8/8/4K3/8 w - - 2 2",
+          "fenAfter": "8/7Q/1rk5/8/8/3K4/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rb5",
+          "moveUci": "b6b5",
+          "fenBefore": "8/7Q/1rk5/8/8/3K4/8/8 b - - 3 2",
+          "fenAfter": "8/7Q/2k5/1r6/8/3K4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "h7e4",
+          "fenBefore": "8/7Q/2k5/1r6/8/3K4/8/8 w - - 4 3",
+          "fenAfter": "8/8/2k5/1r6/4Q3/3K4/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/8/2k5/1r6/4Q3/3K4/8/8 b - - 5 3",
+          "fenAfter": "8/8/1k6/1r6/4Q3/3K4/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qe6+",
+          "moveUci": "e4e6",
+          "fenBefore": "8/8/1k6/1r6/4Q3/3K4/8/8 w - - 6 4",
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 7 4",
+          "fenAfter": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qc4+",
+          "moveUci": "e6c4",
+          "fenBefore": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 9 5",
+          "fenAfter": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qe6+",
+          "moveUci": "c4e6",
+          "fenBefore": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 10 6",
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 11 6",
+          "fenAfter": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qc4+",
+          "moveUci": "e6c4",
+          "fenBefore": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 12 7",
+          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 13 7",
+          "fenAfter": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Qe6+",
+          "moveUci": "c4e6",
+          "fenBefore": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 14 8",
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ka5",
+          "moveUci": "b6a5",
+          "fenBefore": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 15 8",
+          "fenAfter": "8/8/4Q3/kr6/8/3K4/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Qe7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/4Q3/kr6/8/3K4/8/8 w - - 16 9",
+          "fenAfter": "8/4Q3/8/kr6/8/3K4/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rb4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/4Q3/8/kr6/8/3K4/8/8 b - - 17 9",
+          "fenAfter": "8/4Q3/8/k7/1r6/3K4/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "d3c3",
+          "fenBefore": "8/4Q3/8/k7/1r6/3K4/8/8 w - - 18 10",
+          "fenAfter": "8/4Q3/8/k7/1r6/2K5/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rb6",
+          "moveUci": "b4b6",
+          "fenBefore": "8/4Q3/8/k7/1r6/2K5/8/8 b - - 19 10",
+          "fenAfter": "8/4Q3/1r6/k7/8/2K5/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Qc5+",
+          "moveUci": "e7c5",
+          "fenBefore": "8/4Q3/1r6/k7/8/2K5/8/8 w - - 20 11",
+          "fenAfter": "8/8/1r6/k1Q5/8/2K5/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/1r6/k1Q5/8/2K5/8/8 b - - 21 11",
+          "fenAfter": "8/8/kr6/2Q5/8/2K5/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "c3c4",
+          "fenBefore": "8/8/kr6/2Q5/8/2K5/8/8 w - - 22 12",
+          "fenAfter": "8/8/kr6/2Q5/2K5/8/8/8 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Rb1",
+          "moveUci": "b6b1",
+          "fenBefore": "8/8/kr6/2Q5/2K5/8/8/8 b - - 23 12",
+          "fenAfter": "8/8/k7/2Q5/2K5/8/8/1r6 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Qc6+",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/k7/2Q5/2K5/8/8/1r6 w - - 24 13",
+          "fenAfter": "8/8/k1Q5/8/2K5/8/8/1r6 b - - 25 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/k1Q5/8/2K5/8/8/1r6 b - - 25 13",
+          "fenAfter": "8/k7/2Q5/8/2K5/8/8/1r6 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Qe4",
+          "moveUci": "c6e4",
+          "fenBefore": "8/k7/2Q5/8/2K5/8/8/1r6 w - - 26 14",
+          "fenAfter": "8/k7/8/8/2K1Q3/8/8/1r6 b - - 27 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Rb8",
+          "moveUci": "b1b8",
+          "fenBefore": "8/k7/8/8/2K1Q3/8/8/1r6 b - - 27 14",
+          "fenAfter": "1r6/k7/8/8/2K1Q3/8/8/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "1r6/k7/8/8/2K1Q3/8/8/8 w - - 28 15",
+          "fenAfter": "1r6/k7/8/2K5/4Q3/8/8/8 b - - 29 15"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Rc8+",
+          "moveUci": "b8c8",
+          "fenBefore": "1r6/k7/8/2K5/4Q3/8/8/8 b - - 29 15",
+          "fenAfter": "2r5/k7/8/2K5/4Q3/8/8/8 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c5b5",
+          "fenBefore": "2r5/k7/8/2K5/4Q3/8/8/8 w - - 30 16",
+          "fenAfter": "2r5/k7/8/1K6/4Q3/8/8/8 b - - 31 16"
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Rc7",
+          "moveUci": "c8c7",
+          "fenBefore": "2r5/k7/8/1K6/4Q3/8/8/8 b - - 31 16",
+          "fenAfter": "8/k1r5/8/1K6/4Q3/8/8/8 w - - 32 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "Qd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/k1r5/8/1K6/4Q3/8/8/8 w - - 32 17",
+          "fenAfter": "8/k1r5/8/1K1Q4/8/8/8/8 b - - 33 17"
+        },
+        {
+          "ply": 34,
+          "mover": "black",
+          "moveSan": "Rh7",
+          "moveUci": "c7h7",
+          "fenBefore": "8/k1r5/8/1K1Q4/8/8/8/8 b - - 33 17",
+          "fenAfter": "8/k6r/8/1K1Q4/8/8/8/8 w - - 34 18"
+        },
+        {
+          "ply": 35,
+          "mover": "white",
+          "moveSan": "Qd4+",
+          "moveUci": "d5d4",
+          "fenBefore": "8/k6r/8/1K1Q4/8/8/8/8 w - - 34 18",
+          "fenAfter": "8/k6r/8/1K6/3Q4/8/8/8 b - - 35 18"
+        },
+        {
+          "ply": 36,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/k6r/8/1K6/3Q4/8/8/8 b - - 35 18",
+          "fenAfter": "1k6/7r/8/1K6/3Q4/8/8/8 w - - 36 19"
+        },
+        {
+          "ply": 37,
+          "mover": "white",
+          "moveSan": "Qd6+",
+          "moveUci": "d4d6",
+          "fenBefore": "1k6/7r/8/1K6/3Q4/8/8/8 w - - 36 19",
+          "fenAfter": "1k6/7r/3Q4/1K6/8/8/8/8 b - - 37 19"
+        },
+        {
+          "ply": 38,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b8b7",
+          "fenBefore": "1k6/7r/3Q4/1K6/8/8/8/8 b - - 37 19",
+          "fenAfter": "8/1k5r/3Q4/1K6/8/8/8/8 w - - 38 20"
+        },
+        {
+          "ply": 39,
+          "mover": "white",
+          "moveSan": "Qc6+",
+          "moveUci": "d6c6",
+          "fenBefore": "8/1k5r/3Q4/1K6/8/8/8/8 w - - 38 20",
+          "fenAfter": "8/1k5r/2Q5/1K6/8/8/8/8 b - - 39 20"
+        },
+        {
+          "ply": 40,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b7a7",
+          "fenBefore": "8/1k5r/2Q5/1K6/8/8/8/8 b - - 39 20",
+          "fenAfter": "8/k6r/2Q5/1K6/8/8/8/8 w - - 40 21"
+        },
+        {
+          "ply": 41,
+          "mover": "white",
+          "moveSan": "Qb6+",
+          "moveUci": "c6b6",
+          "fenBefore": "8/k6r/2Q5/1K6/8/8/8/8 w - - 40 21",
+          "fenAfter": "8/k6r/1Q6/1K6/8/8/8/8 b - - 41 21"
+        },
+        {
+          "ply": 42,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k6r/1Q6/1K6/8/8/8/8 b - - 41 21",
+          "fenAfter": "k7/7r/1Q6/1K6/8/8/8/8 w - - 42 22"
+        },
+        {
+          "ply": 43,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b5a6",
+          "fenBefore": "k7/7r/1Q6/1K6/8/8/8/8 w - - 42 22",
+          "fenAfter": "k7/7r/KQ6/8/8/8/8/8 b - - 43 22"
+        },
+        {
+          "ply": 44,
+          "mover": "black",
+          "moveSan": "Rc7",
+          "moveUci": "h7c7",
+          "fenBefore": "k7/7r/KQ6/8/8/8/8/8 b - - 43 22",
+          "fenAfter": "k7/2r5/KQ6/8/8/8/8/8 w - - 44 23"
+        },
+        {
+          "ply": 45,
+          "mover": "white",
+          "moveSan": "Qd4",
+          "moveUci": "b6d4",
+          "fenBefore": "k7/2r5/KQ6/8/8/8/8/8 w - - 44 23",
+          "fenAfter": "k7/2r5/K7/8/3Q4/8/8/8 b - - 45 23"
+        },
+        {
+          "ply": 46,
+          "mover": "black",
+          "moveSan": "Rc6+",
+          "moveUci": "c7c6",
+          "fenBefore": "k7/2r5/K7/8/3Q4/8/8/8 b - - 45 23",
+          "fenAfter": "k7/8/K1r5/8/3Q4/8/8/8 w - - 46 24"
+        },
+        {
+          "ply": 47,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "a6b5",
+          "fenBefore": "k7/8/K1r5/8/3Q4/8/8/8 w - - 46 24",
+          "fenAfter": "k7/8/2r5/1K6/3Q4/8/8/8 b - - 47 24"
+        },
+        {
+          "ply": 48,
+          "mover": "black",
+          "moveSan": "Rh6",
+          "moveUci": "c6h6",
+          "fenBefore": "k7/8/2r5/1K6/3Q4/8/8/8 b - - 47 24",
+          "fenAfter": "k7/8/7r/1K6/3Q4/8/8/8 w - - 48 25"
+        },
+        {
+          "ply": 49,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "d4e4",
+          "fenBefore": "k7/8/7r/1K6/3Q4/8/8/8 w - - 48 25",
+          "fenAfter": "k7/8/7r/1K6/4Q3/8/8/8 b - - 49 25"
+        },
+        {
+          "ply": 50,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/7r/1K6/4Q3/8/8/8 b - - 49 25",
+          "fenAfter": "1k6/8/7r/1K6/4Q3/8/8/8 w - - 50 26"
+        },
+        {
+          "ply": 51,
+          "mover": "white",
+          "moveSan": "Qf4+",
+          "moveUci": "e4f4",
+          "fenBefore": "1k6/8/7r/1K6/4Q3/8/8/8 w - - 50 26",
+          "fenAfter": "1k6/8/7r/1K6/5Q2/8/8/8 b - - 51 26"
+        },
+        {
+          "ply": 52,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/7r/1K6/5Q2/8/8/8 b - - 51 26",
+          "fenAfter": "2k5/8/7r/1K6/5Q2/8/8/8 w - - 52 27"
+        },
+        {
+          "ply": 53,
+          "mover": "white",
+          "moveSan": "Qxh6",
+          "moveUci": "f4h6",
+          "fenBefore": "2k5/8/7r/1K6/5Q2/8/8/8 w - - 52 27",
+          "fenAfter": "2k5/8/7Q/1K6/8/8/8/8 b - - 0 27"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "rook-shielding-on-a-central-file",
+      "name": "Rook Shielding on a Central File",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Shielding on a Central File — the rook is won in 12 moves (23 plies), verified safely under the 50-move rule.",
+      "startFen": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
+          "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rg5",
+          "moveUci": "e5g5",
+          "fenBefore": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1",
+          "fenAfter": "8/8/4k3/6r1/3K4/8/8/7Q w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qh6+",
+          "moveUci": "h1h6",
+          "fenBefore": "8/8/4k3/6r1/3K4/8/8/7Q w - - 2 2",
+          "fenAfter": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2",
+          "fenAfter": "8/8/7Q/5kr1/3K4/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qf8+",
+          "moveUci": "h6f8",
+          "fenBefore": "8/8/7Q/5kr1/3K4/8/8/8 w - - 4 3",
+          "fenAfter": "5Q2/8/8/5kr1/3K4/8/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "5Q2/8/8/5kr1/3K4/8/8/8 b - - 5 3",
+          "fenAfter": "5Q2/8/6k1/6r1/3K4/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "5Q2/8/6k1/6r1/3K4/8/8/8 w - - 6 4",
+          "fenAfter": "5Q2/8/6k1/6r1/4K3/8/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g6h7",
+          "fenBefore": "5Q2/8/6k1/6r1/4K3/8/8/8 b - - 7 4",
+          "fenAfter": "5Q2/7k/8/6r1/4K3/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "5Q2/7k/8/6r1/4K3/8/8/8 w - - 8 5",
+          "fenAfter": "5Q2/7k/8/6r1/5K2/8/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "g5g8",
+          "fenBefore": "5Q2/7k/8/6r1/5K2/8/8/8 b - - 9 5",
+          "fenAfter": "5Qr1/7k/8/8/5K2/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qf7+",
+          "moveUci": "f8f7",
+          "fenBefore": "5Qr1/7k/8/8/5K2/8/8/8 w - - 10 6",
+          "fenAfter": "6r1/5Q1k/8/8/5K2/8/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "h7h8",
+          "fenBefore": "6r1/5Q1k/8/8/5K2/8/8/8 b - - 11 6",
+          "fenAfter": "6rk/5Q2/8/8/5K2/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qh5+",
+          "moveUci": "f7h5",
+          "fenBefore": "6rk/5Q2/8/8/5K2/8/8/8 w - - 12 7",
+          "fenAfter": "6rk/8/8/7Q/5K2/8/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "6rk/8/8/7Q/5K2/8/8/8 b - - 13 7",
+          "fenAfter": "6r1/6k1/8/7Q/5K2/8/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kg5",
+          "moveUci": "f4g5",
+          "fenBefore": "6r1/6k1/8/7Q/5K2/8/8/8 w - - 14 8",
+          "fenAfter": "6r1/6k1/8/6KQ/8/8/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "g8a8",
+          "fenBefore": "6r1/6k1/8/6KQ/8/8/8/8 b - - 15 8",
+          "fenAfter": "r7/6k1/8/6KQ/8/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Qg6+",
+          "moveUci": "h5g6",
+          "fenBefore": "r7/6k1/8/6KQ/8/8/8/8 w - - 16 9",
+          "fenAfter": "r7/6k1/6Q1/6K1/8/8/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g7f8",
+          "fenBefore": "r7/6k1/6Q1/6K1/8/8/8/8 b - - 17 9",
+          "fenAfter": "r4k2/8/6Q1/6K1/8/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Qf6+",
+          "moveUci": "g6f6",
+          "fenBefore": "r4k2/8/6Q1/6K1/8/8/8/8 w - - 18 10",
+          "fenAfter": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10",
+          "fenAfter": "r3k3/8/5Q2/6K1/8/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Qc6+",
+          "moveUci": "f6c6",
+          "fenBefore": "r3k3/8/5Q2/6K1/8/8/8/8 w - - 20 11",
+          "fenAfter": "r3k3/8/2Q5/6K1/8/8/8/8 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "r3k3/8/2Q5/6K1/8/8/8/8 b - - 21 11",
+          "fenAfter": "r2k4/8/2Q5/6K1/8/8/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Qxa8+",
+          "moveUci": "c6a8",
+          "fenBefore": "r2k4/8/2Q5/6K1/8/8/8/8 w - - 22 12",
+          "fenAfter": "Q2k4/8/8/6K1/8/8/8/8 b - - 0 12"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "rook-far-from-both-kings",
+      "name": "Rook Far From Both Kings",
+      "techniqueSummary": "Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.",
+      "distinctnessNote": "Rook Far From Both Kings — the rook is won in 21 moves (41 plies), verified safely under the 50-move rule.",
+      "startFen": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qg7+",
+          "moveUci": "a1g7",
+          "fenBefore": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
+          "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "g5f4",
+          "fenBefore": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1",
+          "fenAfter": "8/6Q1/8/1r6/5k2/8/5K2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qd4+",
+          "moveUci": "g7d4",
+          "fenBefore": "8/6Q1/8/1r6/5k2/8/5K2/8 w - - 2 2",
+          "fenAfter": "8/8/8/1r6/3Q1k2/8/5K2/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "f4g5",
+          "fenBefore": "8/8/8/1r6/3Q1k2/8/5K2/8 b - - 3 2",
+          "fenAfter": "8/8/8/1r4k1/3Q4/8/5K2/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qd2+",
+          "moveUci": "d4d2",
+          "fenBefore": "8/8/8/1r4k1/3Q4/8/5K2/8 w - - 4 3",
+          "fenAfter": "8/8/8/1r4k1/8/8/3Q1K2/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/8/8/1r4k1/8/8/3Q1K2/8 b - - 5 3",
+          "fenAfter": "8/8/6k1/1r6/8/8/3Q1K2/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qd6+",
+          "moveUci": "d2d6",
+          "fenBefore": "8/8/6k1/1r6/8/8/3Q1K2/8 w - - 6 4",
+          "fenAfter": "8/8/3Q2k1/1r6/8/8/5K2/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "g6h5",
+          "fenBefore": "8/8/3Q2k1/1r6/8/8/5K2/8 b - - 7 4",
+          "fenAfter": "8/8/3Q4/1r5k/8/8/5K2/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/3Q4/1r5k/8/8/5K2/8 w - - 8 5",
+          "fenAfter": "8/2Q5/8/1r5k/8/8/5K2/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rf5+",
+          "moveUci": "b5f5",
+          "fenBefore": "8/2Q5/8/1r5k/8/8/5K2/8 b - - 9 5",
+          "fenAfter": "8/2Q5/8/5r1k/8/8/5K2/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "f2g3",
+          "fenBefore": "8/2Q5/8/5r1k/8/8/5K2/8 w - - 10 6",
+          "fenAfter": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "h5g6",
+          "fenBefore": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6",
+          "fenAfter": "8/2Q5/6k1/5r2/8/6K1/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qd8",
+          "moveUci": "c7d8",
+          "fenBefore": "8/2Q5/6k1/5r2/8/6K1/8/8 w - - 12 7",
+          "fenAfter": "3Q4/8/6k1/5r2/8/6K1/8/8 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "3Q4/8/6k1/5r2/8/6K1/8/8 b - - 13 7",
+          "fenAfter": "3Q4/5k2/8/5r2/8/6K1/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "g3g4",
+          "fenBefore": "3Q4/5k2/8/5r2/8/6K1/8/8 w - - 14 8",
+          "fenAfter": "3Q4/5k2/8/5r2/6K1/8/8/8 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Re5",
+          "moveUci": "f5e5",
+          "fenBefore": "3Q4/5k2/8/5r2/6K1/8/8/8 b - - 15 8",
+          "fenAfter": "3Q4/5k2/8/4r3/6K1/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "g4f4",
+          "fenBefore": "3Q4/5k2/8/4r3/6K1/8/8/8 w - - 16 9",
+          "fenAfter": "3Q4/5k2/8/4r3/5K2/8/8/8 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Re1",
+          "moveUci": "e5e1",
+          "fenBefore": "3Q4/5k2/8/4r3/5K2/8/8/8 b - - 17 9",
+          "fenAfter": "3Q4/5k2/8/8/5K2/8/8/4r3 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Qd7+",
+          "moveUci": "d8d7",
+          "fenBefore": "3Q4/5k2/8/8/5K2/8/8/4r3 w - - 18 10",
+          "fenAfter": "8/3Q1k2/8/8/5K2/8/8/4r3 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "f7f8",
+          "fenBefore": "8/3Q1k2/8/8/5K2/8/8/4r3 b - - 19 10",
+          "fenAfter": "5k2/3Q4/8/8/5K2/8/8/4r3 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Qd4",
+          "moveUci": "d7d4",
+          "fenBefore": "5k2/3Q4/8/8/5K2/8/8/4r3 w - - 20 11",
+          "fenAfter": "5k2/8/8/8/3Q1K2/8/8/4r3 b - - 21 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Rf1+",
+          "moveUci": "e1f1",
+          "fenBefore": "5k2/8/8/8/3Q1K2/8/8/4r3 b - - 21 11",
+          "fenAfter": "5k2/8/8/8/3Q1K2/8/8/5r2 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kg5",
+          "moveUci": "f4g5",
+          "fenBefore": "5k2/8/8/8/3Q1K2/8/8/5r2 w - - 22 12",
+          "fenAfter": "5k2/8/8/6K1/3Q4/8/8/5r2 b - - 23 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/8/6K1/3Q4/8/8/5r2 b - - 23 12",
+          "fenAfter": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Qe3+",
+          "moveUci": "d4e3",
+          "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 24 13",
+          "fenAfter": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13",
+          "fenAfter": "8/5k2/8/6K1/8/4Q3/8/5r2 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Qd4",
+          "moveUci": "e3d4",
+          "fenBefore": "8/5k2/8/6K1/8/4Q3/8/5r2 w - - 26 14",
+          "fenAfter": "8/5k2/8/6K1/3Q4/8/8/5r2 b - - 27 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/5k2/8/6K1/3Q4/8/8/5r2 b - - 27 14",
+          "fenAfter": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "d4e4",
+          "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 28 15",
+          "fenAfter": "4k3/8/8/6K1/4Q3/8/8/5r2 b - - 29 15"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4k3/8/8/6K1/4Q3/8/8/5r2 b - - 29 15",
+          "fenAfter": "5k2/8/8/6K1/4Q3/8/8/5r2 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Qb4+",
+          "moveUci": "e4b4",
+          "fenBefore": "5k2/8/8/6K1/4Q3/8/8/5r2 w - - 30 16",
+          "fenAfter": "5k2/8/8/6K1/1Q6/8/8/5r2 b - - 31 16"
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f8g7",
+          "fenBefore": "5k2/8/8/6K1/1Q6/8/8/5r2 b - - 31 16",
+          "fenAfter": "8/6k1/8/6K1/1Q6/8/8/5r2 w - - 32 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "Qd4+",
+          "moveUci": "b4d4",
+          "fenBefore": "8/6k1/8/6K1/1Q6/8/8/5r2 w - - 32 17",
+          "fenAfter": "8/6k1/8/6K1/3Q4/8/8/5r2 b - - 33 17"
+        },
+        {
+          "ply": 34,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g7f8",
+          "fenBefore": "8/6k1/8/6K1/3Q4/8/8/5r2 b - - 33 17",
+          "fenAfter": "5k2/8/8/6K1/3Q4/8/8/5r2 w - - 34 18"
+        },
+        {
+          "ply": 35,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "5k2/8/8/6K1/3Q4/8/8/5r2 w - - 34 18",
+          "fenAfter": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18"
+        },
+        {
+          "ply": 36,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18",
+          "fenAfter": "4k3/8/6K1/8/3Q4/8/8/5r2 w - - 36 19"
+        },
+        {
+          "ply": 37,
+          "mover": "white",
+          "moveSan": "Qe4+",
+          "moveUci": "d4e4",
+          "fenBefore": "4k3/8/6K1/8/3Q4/8/8/5r2 w - - 36 19",
+          "fenAfter": "4k3/8/6K1/8/4Q3/8/8/5r2 b - - 37 19"
+        },
+        {
+          "ply": 38,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e8d7",
+          "fenBefore": "4k3/8/6K1/8/4Q3/8/8/5r2 b - - 37 19",
+          "fenAfter": "8/3k4/6K1/8/4Q3/8/8/5r2 w - - 38 20"
+        },
+        {
+          "ply": 39,
+          "mover": "white",
+          "moveSan": "Qd3+",
+          "moveUci": "e4d3",
+          "fenBefore": "8/3k4/6K1/8/4Q3/8/8/5r2 w - - 38 20",
+          "fenAfter": "8/3k4/6K1/8/8/3Q4/8/5r2 b - - 39 20"
+        },
+        {
+          "ply": 40,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/3k4/6K1/8/8/3Q4/8/5r2 b - - 39 20",
+          "fenAfter": "8/8/2k3K1/8/8/3Q4/8/5r2 w - - 40 21"
+        },
+        {
+          "ply": 41,
+          "mover": "white",
+          "moveSan": "Qxf1",
+          "moveUci": "d3f1",
+          "fenBefore": "8/8/2k3K1/8/8/3Q4/8/5r2 w - - 40 21",
+          "fenAfter": "8/8/2k3K1/8/8/8/8/5Q2 b - - 0 21"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    }
+  ]
+}
