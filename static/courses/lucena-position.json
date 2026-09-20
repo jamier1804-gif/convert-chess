@@ -20,7 +20,8 @@
           "moveUci": "a1e1",
           "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
           "fenAfter": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "First job: keep the defending king away from the queening file so it can never come around to stop the pawn. Play Re1."
         },
         {
           "ply": 2,
@@ -69,7 +70,8 @@
           "moveUci": "d8e8",
           "fenBefore": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4",
           "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "The king isn't doing any more good sitting in front of its own pawn — walk it out and let the rook take over the shielding. Play Ke8."
         },
         {
           "ply": 8,
@@ -134,7 +136,8 @@
           "moveUci": "f7f4",
           "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8",
           "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "Now build the bridge: drop the rook onto the 4th rank so it can block any check along the pawn's path to promotion. Play Rf4."
         },
         {
           "ply": 16,
@@ -246,7 +249,8 @@
           "moveSan": "d8=Q+",
           "moveUci": "d7d8q",
           "fenBefore": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15",
-          "fenAfter": "3Q4/2K5/8/6k1/2R5/8/3r4/8 b - - 0 15"
+          "fenAfter": "3Q4/2K5/8/6k1/2R5/8/3r4/8 b - - 0 15",
+          "coachText": "The bridge held, the king's clear, and the pawn queens with check to finish it off. Play d8=Q+."
         }
       ],
       "planCheckpoints": [
@@ -458,7 +462,8 @@
           "moveUci": "a1e1",
           "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
           "fenAfter": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "Same idea as always — cut the king off before it can interfere. Play Re1."
         },
         {
           "ply": 2,
@@ -491,7 +496,8 @@
           "moveUci": "d8e8",
           "fenBefore": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3",
           "fenAfter": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "Bring the king out from behind the pawn; it's done its job there. Play Ke8."
         },
         {
           "ply": 6,
@@ -524,7 +530,8 @@
           "moveUci": "f1f4",
           "fenBefore": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5",
           "fenAfter": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "The defending rook is checking along a rank this time instead of the pawn's file, but it's coming from the same side your king walked out on — the bridge on the 4th rank blocks it exactly the same way. Play Rf4."
         },
         {
           "ply": 10,
@@ -684,7 +691,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15",
-          "fenAfter": "3Q4/2K5/8/8/8/5k2/8/r7 b - - 0 15"
+          "fenAfter": "3Q4/2K5/8/8/8/5k2/8/r7 b - - 0 15",
+          "coachText": "Nothing left to stop the pawn now — it queens clean. Play d8=Q."
         }
       ],
       "planCheckpoints": [
@@ -896,7 +904,8 @@
           "moveUci": "a1e1",
           "fenBefore": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
           "fenAfter": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "Cut the king off first, as always. Play Re1."
         },
         {
           "ply": 2,
@@ -929,7 +938,8 @@
           "moveUci": "f8e8",
           "fenBefore": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3",
           "fenAfter": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "Time to bring the king out into the open. Play Ke8."
         },
         {
           "ply": 6,
@@ -962,7 +972,8 @@
           "moveUci": "h1h4",
           "fenBefore": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5",
           "fenAfter": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "This time the checks are coming from the far side, away from your king — the bridge still needs to sit on the 4th rank, just over on that side instead. Play Rh4."
         },
         {
           "ply": 10,
@@ -1074,7 +1085,8 @@
           "moveSan": "f8=Q+",
           "moveUci": "f7f8q",
           "fenBefore": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12",
-          "fenAfter": "5QK1/6R1/3k4/8/8/5r2/8/8 b - - 0 12"
+          "fenAfter": "5QK1/6R1/3k4/8/8/5r2/8/8 b - - 0 12",
+          "coachText": "The bridge covers this direction of check too — the pawn queens with check. Play f8=Q+."
         }
       ],
       "planCheckpoints": [
@@ -1257,7 +1269,8 @@
           "moveSan": "Rc1+",
           "moveUci": "h1c1",
           "fenBefore": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
-          "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1"
+          "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
+          "coachText": "With a rook pawn and the king cut off only two files away, there just isn't room to force a win here — this check is the best try, slowing the king down while it's still possible. Play Rc1+."
         },
         {
           "ply": 2,
@@ -1313,7 +1326,8 @@
           "moveSan": "Kc8",
           "moveUci": "d7c8",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
-          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 8 5"
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 8 5",
+          "coachText": "The defending king slips into the corner just in time — with a rook pawn this close, that's enough to hold the draw. Play Kc8."
         }
       ],
       "planCheckpoints": [],
@@ -1399,7 +1413,8 @@
           "moveUci": "a8b7",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
           "fenAfter": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "Same rook pawn as the last position, but the defending king is cut off one file further this time — just enough room to actually win it. Start by bringing your king out. Play Kb7."
         },
         {
           "ply": 2,
@@ -1496,7 +1511,8 @@
           "moveUci": "h1d1",
           "fenBefore": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7",
           "fenAfter": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "Now cut the defending king off so it can't come back and help. Play Rd1."
         },
         {
           "ply": 14,
@@ -1513,7 +1529,8 @@
           "moveUci": "d1d4",
           "fenBefore": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8",
           "fenAfter": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "Build the bridge on the 4th rank to shield the pawn's path. Play Rd4."
         },
         {
           "ply": 16,
@@ -1641,7 +1658,8 @@
           "moveSan": "a8=Q",
           "moveUci": "a7a8q",
           "fenBefore": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16",
-          "fenAfter": "Q5r1/1K6/8/8/5k2/R7/8/8 b - - 0 16"
+          "fenAfter": "Q5r1/1K6/8/8/5k2/R7/8/8 b - - 0 16",
+          "coachText": "One extra file of cutoff was all it took — the pawn queens. Play a8=Q."
         }
       ],
       "planCheckpoints": [
@@ -1790,7 +1808,8 @@
           "moveUci": "a8b8",
           "fenBefore": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
           "fenAfter": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "The defending rook is sitting right next to its own king here instead of out on a file or rank — walk your king out and see how it plays. Play Kb8."
         },
         {
           "ply": 2,
@@ -1823,7 +1842,8 @@
           "moveUci": "h1b1",
           "fenBefore": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3",
           "fenAfter": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "Cut the king off before it can cause any trouble. Play Rb1."
         },
         {
           "ply": 6,
@@ -1840,7 +1860,8 @@
           "moveUci": "b1b4",
           "fenBefore": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4",
           "fenAfter": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "Build the bridge on the 4th rank — even this close to the edge, the same shield works. Play Rb4."
         },
         {
           "ply": 8,
@@ -2064,7 +2085,8 @@
           "moveSan": "a8=Q",
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/1K6/8/8/6R1/1k6 w - - 21 18",
-          "fenAfter": "Q7/8/8/1K6/8/8/6R1/1k6 b - - 0 18"
+          "fenAfter": "Q7/8/8/1K6/8/8/6R1/1k6 b - - 0 18",
+          "coachText": "The pawn queens — the technique holds just as well tucked in the corner. Play a8=Q."
         }
       ],
       "planCheckpoints": [
@@ -2240,7 +2262,8 @@
           "moveSan": "Kc6",
           "moveUci": "c5c6",
           "fenBefore": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
-          "fenAfter": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1"
+          "fenAfter": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
+          "coachText": "Before any of the usual technique can start, your king has to walk in from further away first. Play Kc6."
         },
         {
           "ply": 2,
@@ -2289,7 +2312,8 @@
           "moveUci": "c7d8",
           "fenBefore": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4",
           "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
-          "checkpointId": "king-to-queening-square"
+          "checkpointId": "king-to-queening-square",
+          "coachText": "Get the king to the queening square, right in front of the pawn. Play Kd8."
         },
         {
           "ply": 8,
@@ -2306,7 +2330,8 @@
           "moveUci": "a1f1",
           "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5",
           "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
-          "checkpointId": "cut-off-king"
+          "checkpointId": "cut-off-king",
+          "coachText": "Now cut the defending king off. Play Rf1."
         },
         {
           "ply": 10,
@@ -2323,7 +2348,8 @@
           "moveUci": "f1f4",
           "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6",
           "fenAfter": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "And build the bridge on the 4th rank. Play Rf4."
         },
         {
           "ply": 12,
@@ -2395,7 +2421,8 @@
           "moveSan": "Rd3",
           "moveUci": "d1d3",
           "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
-          "fenAfter": "4K3/3P1R2/6k1/8/8/3r4/8/8 w - - 20 11"
+          "fenAfter": "4K3/3P1R2/6k1/8/8/3r4/8/8 w - - 20 11",
+          "coachText": "Black's rook shuffles back to keep checking from behind, but the position has fully arrived at the standard technique now — ready to convert from here. Play Rd3."
         }
       ],
       "planCheckpoints": [
@@ -2579,7 +2606,8 @@
           "moveUci": "e1e4",
           "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
           "fenAfter": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
-          "checkpointId": "build-bridge"
+          "checkpointId": "build-bridge",
+          "coachText": "The king's already cut off here — swing the rook to the 4th rank early to get the bridge ready. Play Re4."
         },
         {
           "ply": 2,
@@ -2595,7 +2623,8 @@
           "moveSan": "Rf4+",
           "moveUci": "e4f4",
           "fenBefore": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3",
-          "fenAfter": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3"
+          "fenAfter": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
+          "coachText": "Here's the trap: retreating the rook quietly would let the king creep up and pick it off. Checking first keeps everything under control. Play Rf4+."
         },
         {
           "ply": 4,
@@ -2612,7 +2641,8 @@
           "moveUci": "d8e7",
           "fenBefore": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4",
           "fenAfter": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
-          "checkpointId": "king-out"
+          "checkpointId": "king-out",
+          "coachText": "Now the king can come out safely. Play Ke7."
         },
         {
           "ply": 6,
@@ -2652,7 +2682,8 @@
           "moveSan": "Rd3",
           "moveUci": "d1d3",
           "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
-          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 w - - 12 7"
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 w - - 12 7",
+          "coachText": "Black keeps shuffling the rook to check from behind, but with the bridge and the king both in place, there's nothing more it can do. Play Rd3."
         }
       ],
       "planCheckpoints": [

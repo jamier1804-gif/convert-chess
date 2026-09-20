@@ -17,7 +17,10 @@
 
 // A reasonably move-shaped token: optional piece letter, optional capture,
 // destination square, optional promotion/check/mate suffix, or castling.
-const MOVE_TOKEN_RE = /\b(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)\b/g;
+// No trailing \b: a move ending in +/# is followed by punctuation (e.g.
+// "d8=Q+." or "Rc1+,"), and \b can't match between two non-word characters
+// — it would silently drop the +/# and truncate the match instead.
+const MOVE_TOKEN_RE = /\b(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)/g;
 
 const BAD_VERDICTS = new Set(['only draws', 'throws the win away', 'lets the defender escape with a draw']);
 const DOWNGRADE_WORDS = /\b(only|draw|draws|throw|throws|away|not|instead|trap|worse|loses|gives up|slip)\b/i;
