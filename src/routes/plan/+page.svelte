@@ -3,10 +3,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ForensicFindingCard from '$lib/components/ForensicFindingCard.svelte';
   import { diagnosis } from '$lib/import/diagnosisStore';
   import { startReplaySession } from '$lib/import/replayStore';
   import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
   import { diagnoseMechanism } from '$lib/import/mechanism';
+  import { diagnoseForensicPattern } from '$lib/import/forensic';
+  import type { ReplayableEndgame } from '$lib/import/types';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
@@ -45,6 +48,7 @@
   $: trainingAccuracy = trainingAttempts ? Math.round((trainingCorrect / trainingAttempts) * 100) : null;
   $: mechanismBreakdown = stored ? diagnoseMechanism(stored.positions, stored.unexplained) : [];
   $: topMechanism = mechanismBreakdown[0] ?? null;
+  $: forensicFinding = stored ? diagnoseForensicPattern(stored.positions) : null;
   let checkoutWelcome = false;
   let activationPending = false;
 
@@ -52,7 +56,12 @@
     if (stored && category) {
       ensureRepairPlan({ diagnosisAt: stored.storedAt, username: stored.username, category });
     }
-    track('repair_plan_viewed', { category, has_diagnosis: !!stored });
+    track('repair_plan_viewed', {
+      category,
+      has_diagnosis: !!stored,
+      forensic_pattern: forensicFinding?.pattern ?? null,
+      forensic_evidence: forensicFinding?.count ?? 0,
+    });
     checkoutWelcome = $page.url.searchParams.get('welcome') === 'premium';
     const timers: ReturnType<typeof setTimeout>[] = [];
     if (checkoutWelcome && $currentUser?.id) {
@@ -87,14 +96,14 @@
     goto(`/train?category=${category}&plan=1&session=${current}`);
   }
 
-  function replayMistakes() {
-    if (!stored || !category || stored.positions.length === 0) return;
-    startReplaySession(stored.positions, {
+  function replayMistakes(positions: ReplayableEndgame[] = stored?.positions ?? []) {
+    if (!stored || !category || positions.length === 0) return;
+    startReplaySession(positions, {
       username: stored.username,
       source: '/plan',
       focusCategory: category,
     });
-    track('repair_plan_replay_clicked', { category, positions: stored.positions.length });
+    track('repair_plan_replay_clicked', { category, positions: positions.length, forensic: positions !== stored.positions });
     goto('/replay');
   }
 </script>
@@ -117,11 +126,15 @@
   {:else}
     <header class="plan-header">
       <div>
-        <span class="eyebrow">Your endgame repair plan</span>
-        <h1>{categoryLabel}</h1>
+        <span class="eyebrow">{forensicFinding ? 'Your recurring endgame habit' : 'Your endgame repair plan'}</span>
+        <h1>{forensicFinding?.headline ?? categoryLabel}</h1>
         <p>
-          Built from {stored.gamesPulled} recent {stored.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games for
-          <strong>{stored.username}</strong>. Short prescribed sessions replace random practice.
+          {#if forensicFinding}
+            Found across multiple verified turning points in {stored.username}&rsquo;s recent games. This is the decision your plan will keep in view while you train.
+          {:else}
+            Built from {stored.gamesPulled} recent {stored.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games for
+            <strong>{stored.username}</strong>. Short prescribed sessions replace random practice.
+          {/if}
         </p>
       </div>
       <div class="progress-ring" style={`--progress: ${progressPct * 3.6}deg`} aria-label={`${complete} of ${REPAIR_PLAN_SESSIONS} sessions complete`}>
@@ -162,6 +175,13 @@
         <span>{trainingAccuracy == null ? 'Training accuracy after session one' : 'Accuracy in completed sessions'}</span>
       </div>
     </section>
+
+    {#if forensicFinding}
+      <ForensicFindingCard finding={forensicFinding} />
+      <button class="forensic-cta" on:click={() => replayMistakes(forensicFinding!.evidence.map((item) => item.position))}>
+        Replay only these {forensicFinding.count} moments →
+      </button>
+    {/if}
 
     {#if topMechanism}
       <section class="why-card">
@@ -208,6 +228,9 @@
           <span class="duration">≈ 10 min</span>
         </div>
         <p class="today-copy">{today.description}</p>
+        {#if forensicFinding}
+          <p class="habit-cue"><strong>Your cue:</strong> {forensicFinding.prescription}</p>
+        {/if}
         <p class="rhythm"><strong>Recommended rhythm:</strong> 3–4 short sessions each week. Consistency matters more than cramming.</p>
 
         <div class="prescription">
@@ -248,7 +271,7 @@
         <h2>Your real-game rematches</h2>
         {#if stored.positions.length > 0}
           <p>{stored.positions.length} turning point{stored.positions.length === 1 ? '' : 's'} from your games can be replayed from immediately before the mistake.</p>
-          <button class="secondary-button" on:click={replayMistakes}>Replay my mistakes →</button>
+          <button class="secondary-button" on:click={() => replayMistakes()}>Replay my mistakes →</button>
         {:else}
           <p>We found the weakness pattern, but none of these games had one clean move where the result changed. Your plan uses verified training positions instead.</p>
         {/if}
@@ -312,6 +335,9 @@
     border: 1px solid #2c2a25; border-radius: 20px;
   }
   .why-card { padding: 22px 25px; margin: 0 0 20px; }
+  :global(.forensic) { margin-bottom: 12px; }
+  .forensic-cta { width: 100%; margin: 0 0 20px; padding: 13px 18px; border: 1px solid rgba(67,199,106,0.3); border-radius: 12px; background: rgba(67,199,106,0.09); color: #62db84; font: inherit; font-size: 0.9rem; font-weight: 900; cursor: pointer; }
+  .forensic-cta:hover { background: rgba(67,199,106,0.14); }
   .why-card h2 { margin: 7px 0 0; font-size: 1.2rem; letter-spacing: -0.01em; }
   .why-card p { color: #aaa79f; line-height: 1.6; margin: 10px 0 0; }
   .mechanism-list { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid #232219; display: flex; flex-direction: column; gap: 8px; }
@@ -344,6 +370,8 @@
   .today-card h2, .evidence-card h2, .roadmap-card h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -0.02em; }
   .duration { color: #8b8880; border: 1px solid #34322d; border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
   .today-copy { color: #aaa79f; font-size: 1rem; line-height: 1.6; margin: 12px 0 22px; }
+  .habit-cue { margin: -9px 0 19px; padding: 11px 13px; color: #b9caae; background: rgba(67,199,106,0.07); border-left: 3px solid #43c76a; border-radius: 0 9px 9px 0; font-size: 0.82rem; line-height: 1.5; }
+  .habit-cue strong { color: #e4e1da; }
   .rhythm { margin: -10px 0 20px; color: #77746d; font-size: 0.8rem; line-height: 1.5; }
   .rhythm strong { color: #aaa79f; }
   .prescription { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }

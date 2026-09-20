@@ -111,6 +111,10 @@ export interface ReplayableEndgame {
   /** The move the player actually played from `fen` that dropped the band. */
   blunderUci?: string;
   blunderSan?: string;
+  /** Engine/tablebase best move from the same pre-blunder position. Stored so
+   * the product can explain the repeated decision, not merely say "blunder". */
+  bestMoveUci?: string;
+  bestMoveSan?: string;
   /** Side the player had in the original game — the side they replay. */
   playerColor: 'white' | 'black';
   /** How the game originally ended for the player. */

@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ForensicFindingCard from '$lib/components/ForensicFindingCard.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
@@ -16,6 +17,7 @@
   } from '$lib/training/repairPlan';
   import { diagnosisHistory, recordSnapshot, previousCategoryStat } from '$lib/import/diagnosisHistory';
   import { sweepEndgames } from '$lib/import/blunderScan';
+  import { diagnoseForensicPattern } from '$lib/import/forensic';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { AccountAnalysis } from '$lib/import';
   import type { Platform, ReplayableEndgame, UnexplainedLoss } from '$lib/import/types';
@@ -35,6 +37,7 @@
 
   $: stored = $diagnosis;
   $: premium = $isPremium;
+  $: forensicFinding = stored ? diagnoseForensicPattern(stored.positions) : null;
 
   $: weakestStat =
     stored?.diagnosis.weakest
@@ -131,6 +134,7 @@
       }
       const positions = weakest ? allPositions.filter((p) => p.category === weakest) : allPositions;
       const unexplained = weakest ? allUnexplained.filter((u) => u.category === weakest) : allUnexplained;
+      const forensic = diagnoseForensicPattern(positions);
 
       saveDiagnosis(
         analysis, positions, unexplained,
@@ -149,6 +153,8 @@
         weakest: analysis.diagnosis.weakest,
         scanned: sweepTotal,
         blunders_found: positions.length,
+        forensic_pattern: forensic?.pattern ?? null,
+        forensic_evidence: forensic?.count ?? 0,
       });
     } catch {
       error = 'Something went wrong. Try again.';
@@ -222,10 +228,10 @@
 </script>
 
 <svelte:head>
-  <title>ConvertChess — Train the endgames you actually lose</title>
-  <meta name="description" content="Connect your Lichess or Chess.com account. We scan your recent rated games, find the endgame type you lose most often, and build you a plan to fix it." />
-  <meta property="og:title" content="ConvertChess — Train the endgames you actually lose" />
-  <meta property="og:description" content="Connect your Lichess or Chess.com account and find the endgame type you lose most often." />
+  <title>ConvertChess — Find the endgame mistake you keep making</title>
+  <meta name="description" content="Connect your Lichess or Chess.com account. ConvertChess compares verified turning points from your games and finds the endgame decision you repeat." />
+  <meta property="og:title" content="The endgame mistake you don’t know you keep making" />
+  <meta property="og:description" content="See the repeated decision in your own games, the move you played, and the move that held the result." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -259,22 +265,30 @@
         {:else}
           {#if weakestStat}
             <h1 class="diag-title">
-              {weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: {weakestStat.label.toLowerCase()}
+              {forensicFinding?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
             </h1>
             <p class="diag-lead">
-              Out of your last {stored.reachedEndgame} endgame game{stored.reachedEndgame === 1 ? '' : 's'},
-              {weakestStat.reached} {weakestStat.reached === 1 ? 'was' : 'were'} {weakestStat.label.toLowerCase()}
-              — and you {weakestStat.lost === weakestStat.reached ? 'lost every one of them' : `lost ${weakestStat.lost} of them`},
-              a {weakestStat.lossRate}% loss rate
-              {#if weakestConfidence === 'soft'}
-                — close to your {stored.diagnosis.weaknesses[0].baselinePct}% average, but still your worst.
-                Nothing dramatic, but worth a look.
+              {#if forensicFinding}
+                We found the same decision in {forensicFinding.count} separate {weakestStat.label.toLowerCase()} turning points.
+                Every one changed the engine&rsquo;s verdict. Here is the evidence from your games.
               {:else}
-                versus your {stored.diagnosis.weaknesses[0].baselinePct}% average across all endgames.
-                Let&rsquo;s fix that.
+                Out of your last {stored.reachedEndgame} endgame game{stored.reachedEndgame === 1 ? '' : 's'},
+                {weakestStat.reached} {weakestStat.reached === 1 ? 'was' : 'were'} {weakestStat.label.toLowerCase()}
+                — and you {weakestStat.lost === weakestStat.reached ? 'lost every one of them' : `lost ${weakestStat.lost} of them`},
+                a {weakestStat.lossRate}% loss rate
+                {#if weakestConfidence === 'soft'}
+                  — close to your {stored.diagnosis.weaknesses[0].baselinePct}% average, but still your worst.
+                  Nothing dramatic, but worth a look.
+                {:else}
+                  versus your {stored.diagnosis.weaknesses[0].baselinePct}% average across all endgames.
+                  Let&rsquo;s fix that.
+                {/if}
+                {#if otherWeaknessLabels} Also showing up: {otherWeaknessLabels}.{/if}
               {/if}
-              {#if otherWeaknessLabels} Also showing up: {otherWeaknessLabels}.{/if}
             </p>
+            {#if forensicFinding}
+              <ForensicFindingCard finding={forensicFinding} compact={true} />
+            {/if}
             {#if previousWeakest}
               <p
                 class="diag-trend"
@@ -339,11 +353,11 @@
     {:else}
       <!-- ─────────────────────── Connect hero ───────────────────────────── -->
       <div class="connect">
-        <h1 class="connect-title">Train the endgames you actually lose.</h1>
+        <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
         <p class="connect-sub">
-          Connect your Lichess or Chess.com account. We scan your recent rated games,
-          find the endgame types you keep drawing and losing, and point you at the one
-          mode that fixes it. Usually under a minute — no install, no sign-up.
+          Enter your Lichess or Chess.com username. We compare the critical moments in
+          your recent games and show the decision pattern costing you points — with the
+          positions to prove it. Usually under a minute. No install or sign-up.
         </p>
 
         <div class="conn-form">
@@ -362,7 +376,7 @@
             on:keydown={(e) => e.key === 'Enter' && analyze()}
           />
           <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
-            {phase === 'analyzing' ? 'Analyzing…' : 'Analyze my games'}
+            {phase === 'analyzing' ? 'Analyzing…' : 'Find my recurring mistake'}
             {#if phase !== 'analyzing'}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             {/if}
@@ -373,7 +387,7 @@
           <div class="conn-status">
             <span class="spinner" aria-hidden="true"></span>
             {#if sweepTotal > 0}
-              Pinpointing your endgame mistakes… {sweepDone} / {sweepTotal}
+              Comparing your critical decisions… {sweepDone} / {sweepTotal}
             {:else}
               Reading your recent games…
             {/if}

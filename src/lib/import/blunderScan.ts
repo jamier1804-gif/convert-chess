@@ -11,6 +11,7 @@
 // behind a progress bar. Games with no clean "was winning/holding, then
 // blundered" moment are dropped.
 
+import { Chess } from 'chess.js';
 import type { DefenderMoveOptions } from '$lib/engine/convertDefense';
 import { evalPosition } from '$lib/engine/convertDefense';
 import type { StockfishClient } from '$lib/engine/stockfishClient';
@@ -46,6 +47,8 @@ export interface BlunderFinding {
   fen: string;            // position to replay from (before the blunder)
   blunderUci: string;
   blunderSan: string;
+  bestMoveUci: string | null;
+  bestMoveSan: string | null;
   ply: number;
   moveNumber: number;
   bandBefore: Exclude<EvalBand, 'losing'>;
@@ -58,6 +61,8 @@ export interface BlunderFinding {
 export interface EvalResult {
   cp: number | null;
   exact: boolean;
+  /** Best move for this exact position, when the evaluator returned one. */
+  uci?: string | null;
 }
 export type EvalFen = (fen: string) => Promise<EvalResult>;
 
@@ -79,8 +84,9 @@ export function makeEvalFen(
         .then((r): EvalResult => ({
           cp: r.whiteCp == null ? null : playerColor === 'white' ? r.whiteCp : -r.whiteCp,
           exact: !!r.exact,
+          uci: r.uci,
         }))
-        .catch((): EvalResult => ({ cp: null, exact: false }));
+        .catch((): EvalResult => ({ cp: null, exact: false, uci: null }));
       cache.set(fen, p);
     }
     return p;
@@ -162,6 +168,8 @@ export async function walkCandidate(
         fen: line[k].fen,
         blunderUci: line[k].uci,
         blunderSan: line[k].san,
+        bestMoveUci: before.uci ?? null,
+        bestMoveSan: sanForUci(line[k].fen, before.uci ?? null),
         ply: line[k].ply,
         moveNumber: Math.floor(line[k].ply / 2) + 1,
         bandBefore,
@@ -174,6 +182,19 @@ export async function walkCandidate(
     };
   }
   return { finding: null, sawEdge, sawAnyEval };
+}
+
+function sanForUci(fen: string, uci: string | null): string | null {
+  if (!uci) return null;
+  try {
+    const chess = new Chess(fen);
+    return chess.move({
+      from: uci.slice(0, 2), to: uci.slice(2, 4),
+      promotion: uci.length > 4 ? uci[4] : 'q',
+    })?.san ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function scanCandidateForBlunder(
@@ -211,6 +232,8 @@ function toReplayable(cand: EndgameSweepCandidate, f: BlunderFinding): Replayabl
     cpBefore: f.cpBefore,
     blunderUci: f.blunderUci,
     blunderSan: f.blunderSan,
+    bestMoveUci: f.bestMoveUci ?? undefined,
+    bestMoveSan: f.bestMoveSan ?? undefined,
     playerColor: cand.playerColor,
     originalResult: cand.playerResult,
     originalPlies: cand.line.length,

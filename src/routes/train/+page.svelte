@@ -26,6 +26,7 @@
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { diagnosis } from '$lib/import/diagnosisStore';
+  import { diagnoseForensicPattern } from '$lib/import/forensic';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -91,6 +92,7 @@
   $: bar = masteryFor($mastery, category, since);
   $: pct = Math.round((bar.score / MASTERY_TARGET) * 100);
   $: sessionAcc = sessionAttempts ? Math.round((sessionCorrect / sessionAttempts) * 100) : 0;
+  $: forensicFinding = $diagnosis ? diagnoseForensicPattern($diagnosis.positions) : null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -642,6 +644,13 @@
           </p>
         </div>
 
+        {#if planMode && forensicFinding}
+          <div class="habit-cue">
+            <span>Habit to catch</span>
+            <p>{forensicFinding.prescription}</p>
+          </div>
+        {/if}
+
         {#if drill}
           <div class="kind-row">
             <span class="kind-tag">{KIND_LABEL[drill.kind]}</span>
@@ -782,6 +791,9 @@
   .prompt { font-size: 1rem; color: #e6e3db; line-height: 1.5; margin: 0; }
   .prompt strong { color: #fff; }
   .sub-prompt { font-size: 0.88rem; color: #8f8c85; margin: 0; }
+  .habit-cue { margin: -4px 0 18px; padding: 11px 13px; background: rgba(67,199,106,0.07); border: 1px solid rgba(67,199,106,0.2); border-radius: 10px; }
+  .habit-cue span { display: block; margin-bottom: 3px; color: #62db84; font-size: 0.64rem; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+  .habit-cue p { margin: 0; color: #b9caae; font-size: 0.78rem; line-height: 1.45; }
 
   .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
   .ans {
