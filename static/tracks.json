@@ -33,7 +33,7 @@
           "id": "rook-behind-the-passed-pawn",
           "title": "Rook Behind the Passed Pawn",
           "description": "Why the rook belongs behind a passed pawn — for either side — and what goes wrong when it doesn't.",
-          "available": false
+          "available": true
         },
         {
           "id": "cutting-off-the-king",

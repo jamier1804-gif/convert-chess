@@ -152,8 +152,13 @@ export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, l
   // draw is typically dtz 0 or null) — a variant just needs to still BE a
   // draw. For 'win' lines, keep the DTZ-similarity band so a variant is
   // still a comparable difficulty, not a trivial or absurdly long win.
-  const dtzLo = Math.max(2, Math.floor(Math.abs(canonicalDtz ?? 0) * 0.4));
-  const dtzHi = Math.ceil(Math.abs(canonicalDtz ?? 0) * 3);
+  const absDtz = Math.abs(canonicalDtz ?? 1) || 1;
+  // The lower bound must never exceed the canonical position's own dtz —
+  // otherwise a fast canonical win (e.g. dtz 1) makes every variant
+  // reject, since nothing can be "faster" than the position it's a
+  // variant of.
+  const dtzLo = Math.min(absDtz, Math.max(1, Math.floor(absDtz * 0.4)));
+  const dtzHi = Math.ceil(absDtz * 3);
 
   const accepted = [];
   const seen = new Set([canonicalFen.split(' ')[0]]);
