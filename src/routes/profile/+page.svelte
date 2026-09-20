@@ -9,6 +9,11 @@
   import { authedFetch } from '$lib/authedFetch';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
+  import { diagnosis } from '$lib/import/diagnosisStore';
+  import { diagnosisHistory, previousCategoryStat } from '$lib/import/diagnosisHistory';
+  import { diagnosisOutcome } from '$lib/import/diagnosisOutcome';
+  import { CATEGORY_LABEL } from '$lib/endgame/categories';
+  import { repairPlan, completedSessionCount, currentSessionNumber, REPAIR_PLAN_SESSIONS } from '$lib/training/repairPlan';
   import '$lib/styles/theme.css';
 
   onMount(() => {
@@ -34,6 +39,27 @@
   let endgameWeakest: string | null = null;
   let endgameMinAttempts = 8;
   let endgameLoaded = false;
+
+  $: storedDiagnosis = $diagnosis;
+  $: diagnosedCategory = storedDiagnosis?.diagnosis.weakest ?? null;
+  $: profileOutcome = storedDiagnosis && diagnosedCategory
+    ? diagnosisOutcome(storedDiagnosis.positions, storedDiagnosis.unexplained, CATEGORY_LABEL[diagnosedCategory])
+    : null;
+  $: diagnosedStat = diagnosedCategory
+    ? storedDiagnosis?.diagnosis.categories.find((c) => c.category === diagnosedCategory) ?? null
+    : null;
+  $: previousDiagnosisStat = storedDiagnosis && diagnosedCategory
+    ? previousCategoryStat($diagnosisHistory, storedDiagnosis.username, diagnosedCategory, storedDiagnosis.storedAt)
+    : null;
+  $: diagnosisDelta = diagnosedStat?.lossRate != null && previousDiagnosisStat?.stat.lossRate != null
+    ? diagnosedStat.lossRate - previousDiagnosisStat.stat.lossRate
+    : null;
+  $: diagnosisDays = previousDiagnosisStat && storedDiagnosis
+    ? Math.max(1, Math.round((Date.parse(storedDiagnosis.storedAt) - Date.parse(previousDiagnosisStat.storedAt)) / 86_400_000))
+    : 0;
+  $: activePlan = $repairPlan?.diagnosisAt === storedDiagnosis?.storedAt ? $repairPlan : null;
+  $: planComplete = completedSessionCount(activePlan);
+  $: nextPlanSession = currentSessionNumber(activePlan);
 
   $: endgameWeakestStat = endgameStats.find((c) => c.category === endgameWeakest) ?? null;
 
@@ -190,7 +216,7 @@
 
 <div class="page">
 
-  <Navbar backHref="/" backLabel="Back" centerBrand={true} sticky={true} />
+  <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
 
@@ -210,10 +236,10 @@
         {#if !$currentUser}
           <button class="guest-banner" on:click={showSignInModal}>
             <div class="guest-banner-text">
-              <strong>This progress only lives on this device.</strong>
-              <span>Sign in to sync it across devices and never lose a streak.</span>
+              <strong>Save your progress</strong>
+              <span>Create a free account to sync this diagnosis, plan and streak across devices.</span>
             </div>
-            <span class="guest-banner-cta">Sign in →</span>
+            <span class="guest-banner-cta">Create free account →</span>
           </button>
         {/if}
         <div class="id-top-row">
@@ -276,11 +302,11 @@
               </div>
             {:else}
               <div class="id-name-row">
-                <h1 class="id-name">{$userName}</h1>
+                <h1 class="id-name">{$currentUser ? $userName : 'Local player'}</h1>
                 <button class="id-edit-btn" on:click={startEditName} title="Edit name" aria-label="Edit name">✎</button>
               </div>
             {/if}
-            <p class="id-since">Member since {$memberSince || 'recently'}</p>
+            <p class="id-since">{$currentUser ? `Member since ${$memberSince || 'recently'}` : 'Progress stored on this device'}</p>
             {#if $currentUser}
               <div class="auth-row">
                 <a class="account-link" href="/account">Account settings →</a>
@@ -309,8 +335,10 @@
           {/each}
         </div>
 
-        <!-- Appearance -->
-        <div class="appearance-inline">
+        <!-- Appearance is useful, but secondary to diagnosis and training. -->
+        <details class="preferences">
+          <summary><span>Appearance preferences</span><small>Pieces and board theme</small></summary>
+          <div class="appearance-inline">
           <div class="settings-row">
             <div class="settings-label">Piece Style</div>
             <div class="piece-toggle">
@@ -370,8 +398,55 @@
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
       </div>
+
+      <section class="diagnosis-card card">
+        {#if storedDiagnosis && diagnosedCategory && profileOutcome}
+          <span class="profile-kicker">Latest game diagnosis</span>
+          <h2>{profileOutcome.headline}</h2>
+          <p>{profileOutcome.explanation}</p>
+          {#if diagnosisDelta != null}
+            <div class="diagnosis-trend" class:improving={diagnosisDelta < 0} class:worsening={diagnosisDelta > 0}>
+              <strong>
+                {diagnosisDelta < 0 ? '↓' : diagnosisDelta > 0 ? '↑' : '→'}
+                {Math.abs(Math.round(diagnosisDelta))} percentage points
+              </strong>
+              <span>{diagnosisDelta < 0 ? 'fewer losses' : diagnosisDelta > 0 ? 'more losses' : 'no change'} than your analysis {diagnosisDays} {diagnosisDays === 1 ? 'day' : 'days'} ago</span>
+            </div>
+          {:else}
+            <div class="diagnosis-trend baseline">
+              <strong>Your baseline</strong>
+              <span>Re-analyse after more games to measure whether this leak improves.</span>
+            </div>
+          {/if}
+          <div class="diagnosis-meta">
+            <span><strong>{storedDiagnosis.gamesPulled}</strong> games read</span>
+            <span><strong>{storedDiagnosis.reachedEndgame}</strong> endings reached</span>
+            <span><strong>{storedDiagnosis.positions.length}</strong> verified turns</span>
+          </div>
+          {#if profileOutcome.canPrescribe}
+            <a class="diagnosis-action" href="/plan">
+              <span>
+                <small>{planComplete ? `Session ${nextPlanSession}` : 'Your prescribed work'}</small>
+                <strong>{planComplete ? 'Continue your repair plan' : 'Start your repair plan'}</strong>
+              </span>
+              <span>{planComplete}/{REPAIR_PLAN_SESSIONS} →</span>
+            </a>
+          {:else}
+            <div class="no-plan-note"><strong>No programme prescribed</strong><span>Your evidence does not support selling you endgame repair yet.</span></div>
+            <a class="text-action" href="/">Re-analyse after more games →</a>
+          {/if}
+        {:else}
+          <span class="profile-kicker">Personal diagnosis</span>
+          <h2>Find the decision you repeat.</h2>
+          <p>Connect a Lichess or Chess.com username. We will compare verified turning points and tell you whether there is enough evidence for a plan.</p>
+          <a class="diagnosis-action empty-action" href="/">
+            <span><small>No sign-up required</small><strong>Analyse my games</strong></span><span>→</span>
+          </a>
+        {/if}
+      </section>
 
     </div>
 
@@ -442,20 +517,21 @@
          browser engine for the blunder sweep, which this page can't run).
          Pointing there beats a second, weaker import path that produced
          replay positions with no "you were winning, then blundered" gate. -->
-    <a class="replay-band" href="/">
+    <a class="replay-band" href={storedDiagnosis?.positions.length ? '/plan' : '/'}>
       <div class="rb-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
         </svg>
       </div>
       <div class="rb-text">
-        <span class="rb-title">Replay your mistakes</span>
+        <span class="rb-title">{storedDiagnosis?.positions.length ? 'Replay your verified turning points' : 'Analyse your recent games'}</span>
         <span class="rb-desc">
-          Analyse your Lichess or Chess.com games on the homepage to find the endgames
-          you threw away — then play them again from the move before the slip.
+          {storedDiagnosis?.positions.length
+            ? `${storedDiagnosis.positions.length} position${storedDiagnosis.positions.length === 1 ? '' : 's'} ready from immediately before the result changed.`
+            : 'Find out whether your losses contain a repeatable endgame decision — and only get a programme when the evidence supports one.'}
         </span>
       </div>
-      <span class="rb-cta">Go to analysis →</span>
+      <span class="rb-cta">{storedDiagnosis?.positions.length ? 'Open evidence →' : 'Go to analysis →'}</span>
     </a>
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
@@ -530,7 +606,7 @@
     font-size: 0.85rem;
   }
   .guest-banner-text span {
-    color: #666;
+    color: #8f8c85;
     font-size: 0.78rem;
   }
   .guest-banner-cta { color: #44cc44; font-weight: 800; font-size: 0.85rem; white-space: nowrap; }
@@ -560,7 +636,7 @@
 
   /* ── CONTENT ─────────────────────────────────────────────────────────────── */
   .content {
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 48px 48px 80px;
     display: flex;
@@ -579,8 +655,9 @@
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 24px;
+    align-items: stretch;
   }
 
   /* Identity card */
@@ -589,6 +666,32 @@
     flex-direction: column;
     gap: 24px;
   }
+  .diagnosis-card { display: flex; flex-direction: column; justify-content: center; background: radial-gradient(circle at 100% 0%, rgba(67,199,106,0.1), transparent 43%), linear-gradient(150deg, #151712, #0d0e0c); border-color: rgba(67,199,106,0.22); }
+  .profile-kicker { color: #62db84; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+  .diagnosis-card h2 { margin: 10px 0; color: #f3f1eb; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.1; letter-spacing: -0.035em; }
+  .diagnosis-card > p { margin: 0; color: #aaa79f; line-height: 1.62; }
+  .diagnosis-trend { display: flex; flex-direction: column; gap: 3px; margin-top: 17px; padding: 12px 13px; color: #a8a49c; background: rgba(255,255,255,0.025); border: 1px solid #292923; border-radius: 10px; }
+  .diagnosis-trend strong { color: #d8d5ce; font-size: 0.84rem; }
+  .diagnosis-trend span { font-size: 0.7rem; line-height: 1.4; }
+  .diagnosis-trend.improving { border-color: rgba(67,199,106,0.27); background: rgba(67,199,106,0.06); }
+  .diagnosis-trend.improving strong { color: #62db84; }
+  .diagnosis-trend.worsening { border-color: rgba(224,113,92,0.27); background: rgba(224,113,92,0.055); }
+  .diagnosis-trend.worsening strong { color: #ee8a75; }
+  .diagnosis-trend.baseline strong { color: #bfdbfe; }
+  .diagnosis-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+  .diagnosis-meta span { display: flex; flex-direction: column; gap: 3px; padding: 11px; color: #77746d; background: rgba(0,0,0,0.2); border: 1px solid #272821; border-radius: 10px; font-size: 0.67rem; }
+  .diagnosis-meta strong { color: #dedbd4; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+  .diagnosis-action { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 18px; padding: 15px 16px; color: #62db84; text-decoration: none; background: rgba(67,199,106,0.08); border: 1px solid rgba(67,199,106,0.28); border-radius: 12px; font-weight: 900; }
+  .diagnosis-action > span:first-child { display: flex; flex-direction: column; gap: 3px; }
+  .diagnosis-action small { color: #78a881; font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .diagnosis-action strong { color: #e9e6df; font-size: 0.9rem; }
+  .diagnosis-action:hover { border-color: rgba(67,199,106,0.55); background: rgba(67,199,106,0.12); }
+  .empty-action { margin-top: 25px; }
+  .no-plan-note { display: flex; flex-direction: column; gap: 3px; margin-top: 20px; padding: 13px 14px; background: rgba(96,165,250,0.06); border: 1px solid rgba(96,165,250,0.24); border-radius: 11px; }
+  .no-plan-note strong { color: #bfdbfe; font-size: 0.82rem; }
+  .no-plan-note span { color: #8f969b; font-size: 0.72rem; line-height: 1.4; }
+  .text-action { display: inline-block; margin-top: 14px; color: #b7b4ac; font-size: 0.8rem; font-weight: 800; text-decoration: none; }
+  .text-action:hover { color: #fff; }
   .id-top-row {
     display: flex;
     align-items: center;
@@ -755,7 +858,7 @@
     width: 100%;
     font-family: inherit;
   }
-  .id-since { font-size: 0.88rem; color: #555; margin: 0; }
+  .id-since { font-size: 0.88rem; color: #85827a; margin: 0; }
 
   .id-streak {
     display: flex;
@@ -770,15 +873,21 @@
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15);filter:brightness(1.3)} }
   .streak-big { font-size: 3.2rem; font-weight: 900; color: #FF8800; line-height: 1; letter-spacing: -2px; text-shadow: 0 0 30px rgba(255,136,0,0.4); }
   .streak-label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: #FF8800; text-transform: uppercase; }
-  .streak-sub { display: block; font-size: 0.78rem; color: #555; margin-top: 2px; }
+  .streak-sub { display: block; font-size: 0.78rem; color: #85827a; margin-top: 2px; }
 
   .cal-row { display: flex; gap: 6px; }
   .cal-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
   .cal-dot { width: 32px; height: 32px; border-radius: 50%; background: #1a1917; border: 2px solid #222; transition: all 0.2s; }
   .cal-dot.active { background: #FF8800; border-color: #FF8800; box-shadow: 0 0 12px rgba(255,136,0,0.4); }
-  .cal-label { font-size: 0.62rem; color: #444; font-weight: 700; }
+  .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
 
-  .appearance-inline { margin-top: 20px; border-top: 1px solid #1e1e1c; padding-top: 20px; display: flex; flex-direction: column; gap: 20px; }
+  .preferences { margin-top: 2px; padding-top: 15px; border-top: 1px solid #25241f; }
+  .preferences summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #b7b4ac; cursor: pointer; list-style: none; font-size: 0.8rem; font-weight: 800; }
+  .preferences summary::-webkit-details-marker { display: none; }
+  .preferences summary small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
+  .preferences summary::after { content: '+'; color: #62db84; font-size: 1.05rem; line-height: 1; }
+  .preferences[open] summary::after { content: '−'; }
+  .appearance-inline { margin-top: 18px; display: flex; flex-direction: column; gap: 20px; }
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 
   /* Replay-your-mistakes pointer → the homepage analysis flow. */

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { page } from '$app/stores';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { diagnosis } from '$lib/import/diagnosisStore';
@@ -13,6 +14,18 @@
   export let centerBrand: boolean = false;
   // sticky: sticky + backdrop blur nav
   export let sticky: boolean = false;
+
+  $: lostTurningPoints = $diagnosis?.positions.filter((p) => p.tier === 'lost').length ?? 0;
+  $: slowBleeds = $diagnosis?.unexplained.filter((u) => u.reason === 'slow_bleed').length ?? 0;
+  $: alreadyBehind = $diagnosis?.unexplained.filter((u) => u.reason === 'already_behind').length ?? 0;
+  $: unexplainedTotal = slowBleeds + alreadyBehind;
+  // Mirrors diagnosisOutcome's prescription gate without importing chess.js
+  // into the global navbar bundle: 2+ verified turns, or repeated gradual
+  // drift that is not mostly games already lost before the ending.
+  $: hasPrescribedPlan = !!$diagnosis?.diagnosis.weakest && (
+    lostTurningPoints >= 2 ||
+    (lostTurningPoints === 0 && slowBleeds >= 2 && (!unexplainedTotal || alreadyBehind / unexplainedTotal < 0.5))
+  );
 </script>
 
 <nav class="navbar" class:navbar-sticky={sticky}>
@@ -56,14 +69,14 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
-      <a href="/" class="nav-link home-link">Home</a>
-      {#if $diagnosis?.diagnosis.weakest}
-        <a href="/plan" class="nav-link plan-link">My plan</a>
+      <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
+      {#if hasPrescribedPlan}
+        <a href="/plan" class="nav-link plan-link" class:active={$page.url.pathname === '/plan'} aria-current={$page.url.pathname === '/plan' ? 'page' : undefined}>My plan</a>
       {/if}
       {#if $currentUser}
-        <a href="/profile" class="nav-link">Progress</a>
+        <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Progress</a>
       {:else}
-        <a href="/pricing" class="nav-link">Pricing</a>
+        <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
       {/if}
       {#if $currentUser && $tierState.loaded && !$isPremium}
         <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">
@@ -201,6 +214,8 @@
     transition: color 0.2s;
   }
   .nav-link:hover { color: #fff; }
+  .nav-link.active { color: #f2f0ec; }
+  .nav-link.active::after { content: ''; display: block; height: 2px; margin-top: 5px; border-radius: 999px; background: #43c76a; }
 
   /* Leaderboard button */
   .lb-btn {

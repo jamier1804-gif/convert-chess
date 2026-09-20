@@ -3,6 +3,7 @@
   import GameCard from '$lib/components/GameCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import ForensicFindingCard from '$lib/components/ForensicFindingCard.svelte';
+  import DiagnosisPreview from '$lib/components/DiagnosisPreview.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
@@ -18,6 +19,7 @@
   import { diagnosisHistory, recordSnapshot, previousCategoryStat } from '$lib/import/diagnosisHistory';
   import { sweepEndgames } from '$lib/import/blunderScan';
   import { diagnoseForensicPattern } from '$lib/import/forensic';
+  import { diagnosisOutcome } from '$lib/import/diagnosisOutcome';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { AccountAnalysis } from '$lib/import';
   import type { Platform, ReplayableEndgame, UnexplainedLoss } from '$lib/import/types';
@@ -37,7 +39,6 @@
 
   $: stored = $diagnosis;
   $: premium = $isPremium;
-  $: forensicFinding = stored ? diagnoseForensicPattern(stored.positions) : null;
 
   $: weakestStat =
     stored?.diagnosis.weakest
@@ -46,6 +47,9 @@
   // 'strong' = a real, disproportionate leak. 'soft' = still their worst
   // bucket, just not dramatically so — the copy below softens accordingly.
   $: weakestConfidence = stored?.diagnosis.weaknesses[0]?.confidence ?? null;
+  $: outcome = stored && weakestStat
+    ? diagnosisOutcome(stored.positions, stored.unexplained, weakestStat.label)
+    : null;
   $: activeRepairPlan = $repairPlan?.diagnosisAt === stored?.storedAt ? $repairPlan : null;
   $: repairSessionsComplete = completedSessionCount(activeRepairPlan);
   $: nextRepairSession = currentSessionNumber(activeRepairPlan);
@@ -70,6 +74,22 @@
     .slice(1)
     .map((w) => w.label.toLowerCase())
     .join(', ');
+  $: analysisStage = sweepTotal === 0
+    ? 0
+    : sweepDone < Math.max(1, sweepTotal * 0.25)
+      ? 1
+      : sweepDone < Math.max(1, sweepTotal * 0.65)
+        ? 2
+        : sweepDone < sweepTotal
+          ? 3
+          : 4;
+  const ANALYSIS_STAGES = [
+    'Reading your recent games',
+    'Finding endgame turning points',
+    'Comparing the moves you chose',
+    'Checking for repeated habits',
+    'Building your report',
+  ];
 
   async function analyze() {
     const name = usernameInput.trim();
@@ -265,12 +285,11 @@
         {:else}
           {#if weakestStat}
             <h1 class="diag-title">
-              {forensicFinding?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
+              {outcome?.headline ?? `${weakestConfidence === 'soft' ? 'Your softest spot' : 'Your weak spot'}: ${weakestStat.label.toLowerCase()}`}
             </h1>
             <p class="diag-lead">
-              {#if forensicFinding}
-                We found the same decision in {forensicFinding.count} separate {weakestStat.label.toLowerCase()} turning points.
-                Every one changed the engine&rsquo;s verdict. Here is the evidence from your games.
+              {#if outcome}
+                {outcome.explanation}
               {:else}
                 Out of your last {stored.reachedEndgame} endgame game{stored.reachedEndgame === 1 ? '' : 's'},
                 {weakestStat.reached} {weakestStat.reached === 1 ? 'was' : 'were'} {weakestStat.label.toLowerCase()}
@@ -286,10 +305,10 @@
                 {#if otherWeaknessLabels} Also showing up: {otherWeaknessLabels}.{/if}
               {/if}
             </p>
-            {#if forensicFinding}
-              <ForensicFindingCard finding={forensicFinding} compact={true} />
+            {#if outcome?.forensic}
+              <ForensicFindingCard finding={outcome.forensic} compact={true} />
             {/if}
-            {#if previousWeakest}
+            {#if previousWeakest && outcome?.canPrescribe}
               <p
                 class="diag-trend"
                 class:trend-up={weakestStat.lossRate! > previousWeakest.stat.lossRate!}
@@ -317,7 +336,7 @@
             </p>
           {/if}
 
-          {#if weakestStat}
+          {#if weakestStat && outcome?.canPrescribe}
             <a class="repair-cta" href="/plan" on:click={() => track('repair_plan_opened', { source: 'diagnosis', category: weakestStat?.category, completed_sessions: repairSessionsComplete })}>
               <span class="repair-icon" aria-hidden="true">{repairSessionsComplete}/{REPAIR_PLAN_SESSIONS}</span>
               <span class="repair-copy">
@@ -341,6 +360,21 @@
               </span>
               <span class="repair-arrow" aria-hidden="true">→</span>
             </a>
+          {:else if outcome?.kind === 'single_turning_point'}
+            <a class="repair-cta review-only" href="/plan" on:click={() => track('single_turning_point_opened', { category: weakestStat?.category })}>
+              <span class="repair-icon">1</span>
+              <span class="repair-copy">
+                <span class="repair-eyebrow">One verified moment</span>
+                <strong>Replay it before calling it a weakness</strong>
+                <span>Review the position from immediately before the result changed.</span>
+              </span>
+              <span class="repair-arrow" aria-hidden="true">→</span>
+            </a>
+          {:else if outcome}
+            <div class="honest-result">
+              <span class="honest-icon" aria-hidden="true">✓</span>
+              <div><strong>No programme prescribed</strong><span>We will not sell you endgame training when your game evidence points somewhere else.</span></div>
+            </div>
           {/if}
 
           <div class="diag-mini">
@@ -353,64 +387,91 @@
     {:else}
       <!-- ─────────────────────── Connect hero ───────────────────────────── -->
       <div class="connect">
-        <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
-        <p class="connect-sub">
-          Enter your Lichess or Chess.com username. We compare the critical moments in
-          your recent games and show the decision pattern costing you points — with the
-          positions to prove it. Usually under a minute. No install or sign-up.
-        </p>
+        <div class="connect-copy">
+          <span class="connect-eyebrow">Your games. Your recurring decisions.</span>
+          <h1 class="connect-title">Find the endgame mistake you keep making.</h1>
+          <p class="connect-sub">
+            We compare critical moments from your recent games and show the exact
+            decision pattern costing you points — with the positions to prove it.
+          </p>
 
-        <div class="conn-form">
-          <div class="seg" role="group" aria-label="Platform">
-            <button class="seg-btn" class:seg-on={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
-            <button class="seg-btn" class:seg-on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
+          <div class="conn-form">
+            <div class="seg" role="group" aria-label="Platform">
+              <button class="seg-btn" class:seg-on={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
+              <button class="seg-btn" class:seg-on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
+            </div>
+            <input
+              class="conn-input"
+              type="text"
+              placeholder="Your {platformLabel} username"
+              bind:value={usernameInput}
+              autocomplete="off"
+              spellcheck="false"
+              disabled={phase === 'analyzing'}
+              on:keydown={(e) => e.key === 'Enter' && analyze()}
+            />
+            <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
+              {phase === 'analyzing' ? 'Analyzing…' : 'Find my pattern'}
+              {#if phase !== 'analyzing'}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              {/if}
+            </button>
           </div>
-          <input
-            class="conn-input"
-            type="text"
-            placeholder="Your {platformLabel} username"
-            bind:value={usernameInput}
-            autocomplete="off"
-            spellcheck="false"
-            disabled={phase === 'analyzing'}
-            on:keydown={(e) => e.key === 'Enter' && analyze()}
-          />
-          <button class="conn-btn" on:click={analyze} disabled={phase === 'analyzing' || !usernameInput.trim()}>
-            {phase === 'analyzing' ? 'Analyzing…' : 'Find my recurring mistake'}
-            {#if phase !== 'analyzing'}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            {/if}
-          </button>
-        </div>
 
-        {#if phase === 'analyzing'}
-          <div class="conn-status">
-            <span class="spinner" aria-hidden="true"></span>
-            {#if sweepTotal > 0}
-              Comparing your critical decisions… {sweepDone} / {sweepTotal}
-            {:else}
-              Reading your recent games…
-            {/if}
+          <div class="trust-row" aria-label="Analysis details">
+            <span>✓ No password</span><span>✓ No account required</span><span>✓ Analysis stays in this browser</span>
           </div>
-          {#if sweepTotal > 0}
-            <div class="sweep-bar"><span class="sweep-fill" style="width: {Math.round((sweepDone / sweepTotal) * 100)}%"></span></div>
+
+          {#if phase === 'analyzing'}
+            <div class="analysis-progress">
+              <div class="conn-status"><span class="spinner" aria-hidden="true"></span><strong>{ANALYSIS_STAGES[analysisStage]}</strong>{#if sweepTotal > 0}<span>{sweepDone} / {sweepTotal}</span>{/if}</div>
+              <div class="stage-row">
+                {#each ANALYSIS_STAGES as stage, i}
+                  <span class:active={i === analysisStage} class:done={i < analysisStage}>{i < analysisStage ? '✓' : i + 1}<small>{stage}</small></span>
+                {/each}
+              </div>
+              <div class="sweep-bar"><span class="sweep-fill" style="width: {sweepTotal ? Math.max(8, Math.round((sweepDone / sweepTotal) * 100)) : 8}%"></span></div>
+            </div>
+          {:else if error}
+            <p class="conn-error">{error}</p>
           {/if}
-        {:else if error}
-          <p class="conn-error">{error}</p>
-        {/if}
 
-        <button class="conn-skip" on:click={browseModes}>Just want to browse? Jump to the modes ↓</button>
+          <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
+        </div>
+        <DiagnosisPreview />
       </div>
     {/if}
   </section>
 
-  <!-- ── Training area — free practice, not tied to the diagnosis ────────── -->
-  <section class="arcade" bind:this={modesEl}>
+  <section class="how-it-works" aria-labelledby="how-it-works-heading">
+    <div class="how-copy">
+      <span class="how-eyebrow">From games to a fix</span>
+      <h2 id="how-it-works-heading">Not another generic puzzle list.</h2>
+      <p>ConvertChess starts with the decisions you actually made, then prescribes practice only when the evidence supports it.</p>
+    </div>
+    <div class="how-steps">
+      <article>
+        <span>01</span>
+        <div><strong>Detect</strong><p>Scan your recent rated games for endgame turning points.</p></div>
+      </article>
+      <article>
+        <span>02</span>
+        <div><strong>Prove</strong><p>Find the decision pattern that repeats, with positions from your games.</p></div>
+      </article>
+      <article>
+        <span>03</span>
+        <div><strong>Repair</strong><p>Train a short adaptive programme and measure whether the leak improves.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ── Practice modes — free practice, not tied to the diagnosis ───────── -->
+  <section class="arcade" id="practice" bind:this={modesEl}>
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Training area</span>
+        <span class="arcade-label">Practice modes</span>
         <span class="arcade-sub">
-          Free practice on random endgame positions — play any of these any time.
+          Supporting drills for free practice. Your diagnosis and prescribed work come first.
         </span>
       </div>
       {#if $currentUser}
@@ -448,21 +509,23 @@
       radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
   }
 
-  .hero { padding: clamp(28px, 5vw, 56px) 0 clamp(24px, 4vw, 40px); border-bottom: 1px solid #1a1917; }
+  .hero { padding: clamp(28px, 4vw, 52px) 0 clamp(26px, 3vw, 38px); border-bottom: 1px solid #1f1e1a; }
 
   /* ── Connect hero ─────────────────────────────────────────────────────── */
-  .connect { max-width: 620px; margin: 0 auto; text-align: center; }
+  .connect { width: 100%; display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(390px, 0.97fr); align-items: center; gap: clamp(34px, 5vw, 64px); margin: 0 auto; }
+  .connect-copy { min-width: 0; }
+  .connect-eyebrow { display: block; margin-bottom: 12px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
   .connect-title {
-    font-size: clamp(2.1rem, 4.6vw, 2.9rem); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 1.1; margin: 0 auto 14px;
+    font-size: clamp(2.35rem, 4.6vw, 3.55rem); font-weight: 900; letter-spacing: -0.045em;
+    line-height: 1.02; margin: 0 0 17px; max-width: 12ch;
     background: linear-gradient(180deg, #ffffff, #cfcdc6);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .connect-sub { color: #9a978f; font-size: 1.02rem; line-height: 1.6; margin: 0 auto 26px; max-width: 54ch; }
+  .connect-sub { color: #b1aea6; font-size: 1.02rem; line-height: 1.65; margin: 0 0 27px; max-width: 52ch; }
 
   .conn-form {
-    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
-    max-width: 560px; margin: 0 auto;
+    display: grid; grid-template-columns: auto minmax(170px, 1fr); gap: 10px;
+    max-width: 580px; margin: 0;
   }
   .seg { display: inline-flex; background: #151412; border: 1px solid #2a2928; border-radius: 12px; padding: 3px; }
   .seg-btn {
@@ -484,12 +547,23 @@
     box-shadow: 0 10px 26px -12px rgba(67, 199, 106, 0.6);
     transition: background 0.2s ease, transform 0.2s cubic-bezier(0.2,0.7,0.3,1);
   }
+  .conn-form .conn-btn { grid-column: 1 / -1; justify-content: center; min-height: 48px; }
   .conn-btn svg { width: 15px; height: 15px; }
   .conn-btn:hover:not(:disabled) { background: #56d67d; transform: translateY(-2px); }
   .conn-btn:disabled { opacity: 0.55; cursor: default; }
 
-  .conn-status { margin: 16px 0 0; color: #9a978f; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; }
-  .sweep-bar { max-width: 320px; margin: 10px auto 0; height: 5px; border-radius: 999px; background: #26252280; overflow: hidden; }
+  .trust-row { display: flex; flex-wrap: wrap; gap: 7px 15px; margin-top: 13px; color: #777b73; font-size: 0.69rem; font-weight: 650; }
+  .trust-row span::first-letter { color: #43c76a; }
+  .analysis-progress { margin-top: 17px; padding: 15px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
+  .conn-status { color: #aaa79f; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; }
+  .conn-status strong { color: #ddd9d1; }
+  .conn-status > span:last-child:not(.spinner) { margin-left: auto; color: #73716a; font-variant-numeric: tabular-nums; }
+  .stage-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 14px; }
+  .stage-row > span { display: flex; align-items: center; justify-content: center; height: 25px; border-radius: 999px; color: #57554f; background: #171613; border: 1px solid #292823; font-size: 0.65rem; font-weight: 900; }
+  .stage-row > span.active { color: #06140a; background: #43c76a; border-color: #43c76a; }
+  .stage-row > span.done { color: #62db84; background: #142319; border-color: #254c30; }
+  .stage-row small { display: none; }
+  .sweep-bar { margin: 11px 0 0; height: 4px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .sweep-fill { display: block; height: 100%; background: #43c76a; border-radius: 999px; transition: width 0.3s ease; }
   .conn-error { margin: 16px 0 0; color: #f48080; font-size: 0.9rem; }
   .spinner {
@@ -500,8 +574,8 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .conn-skip {
-    display: block; margin: 22px auto 0; background: none; border: none; cursor: pointer;
-    color: #6f6c66; font: inherit; font-size: 0.85rem; font-weight: 600;
+    display: block; margin: 20px 0 0; padding: 0; background: none; border: none; cursor: pointer;
+    color: #85827a; font: inherit; font-size: 0.85rem; font-weight: 600;
     transition: color 0.15s;
   }
   .conn-skip:hover { color: #a8a49c; text-decoration: underline; }
@@ -539,6 +613,9 @@
     border: 1px solid rgba(67,199,106,0.32); transition: transform 0.18s, border-color 0.18s;
   }
   .repair-cta:hover { transform: translateY(-2px); border-color: rgba(67,199,106,0.55); }
+  .repair-cta.review-only { border-color: rgba(167,139,250,0.35); background: linear-gradient(135deg, rgba(167,139,250,0.11), rgba(167,139,250,0.03)); }
+  .repair-cta.review-only .repair-icon { color: #c4b5fd; background: rgba(167,139,250,0.13); box-shadow: inset 0 0 0 1px rgba(167,139,250,0.28); }
+  .repair-cta.review-only .repair-eyebrow, .repair-cta.review-only .repair-arrow { color: #c4b5fd; }
   .repair-icon {
     width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center;
     border-radius: 50%; background: #18341f; color: #53d278; font-size: 0.9rem; font-weight: 900;
@@ -549,17 +626,39 @@
   .repair-copy strong { color: #f2f0ec; font-size: 0.98rem; }
   .repair-copy > span:last-child { color: #8f8c85; font-size: 0.8rem; line-height: 1.45; }
   .repair-arrow { color: #53d278; font-size: 1.3rem; font-weight: 900; }
+  .honest-result { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding: 16px 17px; border: 1px solid rgba(96,165,250,0.28); border-radius: 15px; background: rgba(96,165,250,0.055); }
+  .honest-icon { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; border-radius: 50%; color: #93c5fd; background: rgba(96,165,250,0.12); font-weight: 900; }
+  .honest-result div { display: flex; flex-direction: column; gap: 3px; }
+  .honest-result strong { color: #e7e5df; font-size: 0.88rem; }
+  .honest-result div span { color: #96938b; font-size: 0.77rem; line-height: 1.45; }
+
+  /* ── How it works ───────────────────────────────────────────────────── */
+  .how-it-works {
+    display: grid; grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.7fr); gap: clamp(30px, 6vw, 76px);
+    align-items: center; width: 100%; max-width: 1040px; margin: 0 auto; padding: 42px 0;
+    border-bottom: 1px solid #1f1e1a;
+  }
+  .how-eyebrow { color: #62db84; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+  .how-copy h2 { margin: 9px 0 10px; color: #f2f0ea; font-size: clamp(1.45rem, 2.7vw, 2rem); line-height: 1.12; letter-spacing: -0.035em; }
+  .how-copy p { margin: 0; color: #aaa79f; font-size: 0.88rem; line-height: 1.6; }
+  .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .how-steps article { min-width: 0; padding: 17px; background: rgba(255,255,255,0.025); border: 1px solid #292823; border-radius: 13px; }
+  .how-steps article > span { display: block; margin-bottom: 18px; color: #62db84; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; }
+  .how-steps strong { display: block; color: #e9e6df; font-size: 0.92rem; }
+  .how-steps p { margin: 5px 0 0; color: #918e86; font-size: 0.76rem; line-height: 1.5; }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
-  .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 22px 0 0; scroll-margin-top: 16px; }
+  .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 36px 0 0; scroll-margin-top: 16px; }
   .arcade-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
   .arcade-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .arcade-label {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #5c5a55;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #77746d;
   }
-  .arcade-sub { font-size: 0.86rem; color: #6f6c66; line-height: 1.45; }
+  .arcade-sub { font-size: 0.86rem; color: #918e86; line-height: 1.45; }
   .arcade-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
   .arcade-grid > :global(*) { flex: 1 1 calc(33.333% - 12px); max-width: calc(33.333% - 12px); }
+  .arcade-grid > :global(.game-card) { min-height: 196px; padding: 22px; opacity: 0.88; }
+  .arcade-grid > :global(.game-card:hover) { opacity: 1; }
   @media (max-width: 900px) { .arcade-grid > :global(*) { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); } }
   @media (max-width: 560px) { .arcade-grid > :global(*) { flex-basis: 100%; max-width: 100%; } }
 
@@ -569,7 +668,7 @@
   .app-footer {
     border-top: 1px solid #1a1917; padding: 26px 4px; margin-top: 44px;
     display: flex; justify-content: space-between; align-items: center;
-    color: #4a4843; font-size: 0.8rem; font-weight: 500;
+    color: #747169; font-size: 0.8rem; font-weight: 500;
   }
   .footer-links { display: flex; gap: 24px; }
   .footer-links a { color: inherit; text-decoration: none; }
@@ -582,5 +681,18 @@
     .seg { justify-content: center; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
+  }
+  @media (max-width: 900px) {
+    .connect { grid-template-columns: 1fr; max-width: 650px; }
+    .connect-title { max-width: 14ch; }
+    .how-it-works { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .conn-form { display: flex; flex-direction: column; }
+    .conn-form .conn-btn { min-height: 46px; }
+    .stage-row { gap: 5px; }
+    .how-steps { grid-template-columns: 1fr; }
+    .how-steps article { display: flex; gap: 14px; }
+    .how-steps article > span { margin: 2px 0 0; }
   }
 </style>

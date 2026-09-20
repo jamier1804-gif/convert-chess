@@ -9,6 +9,7 @@
   import { asEndgameCategory, CATEGORY_LABEL } from '$lib/endgame/categories';
   import { diagnoseMechanism } from '$lib/import/mechanism';
   import { diagnoseForensicPattern } from '$lib/import/forensic';
+  import { diagnosisOutcome } from '$lib/import/diagnosisOutcome';
   import type { ReplayableEndgame } from '$lib/import/types';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { currentUser } from '$lib/stores/auth';
@@ -49,11 +50,15 @@
   $: mechanismBreakdown = stored ? diagnoseMechanism(stored.positions, stored.unexplained) : [];
   $: topMechanism = mechanismBreakdown[0] ?? null;
   $: forensicFinding = stored ? diagnoseForensicPattern(stored.positions) : null;
+  $: outcome = stored && category
+    ? diagnosisOutcome(stored.positions, stored.unexplained, categoryLabel)
+    : null;
   let checkoutWelcome = false;
   let activationPending = false;
+  let roadmapExpanded = false;
 
   onMount(() => {
-    if (stored && category) {
+    if (stored && category && outcome?.canPrescribe) {
       ensureRepairPlan({ diagnosisAt: stored.storedAt, username: stored.username, category });
     }
     track('repair_plan_viewed', {
@@ -91,7 +96,7 @@
   });
 
   function startToday() {
-    if (!stored || !category || !sessionUnlocked || planFinished) return;
+    if (!stored || !category || !outcome?.canPrescribe || !sessionUnlocked || planFinished) return;
     track('repair_session_started', { category, session: current, focus: today.focus });
     goto(`/train?category=${category}&plan=1&session=${current}`);
   }
@@ -126,22 +131,61 @@
   {:else}
     <header class="plan-header">
       <div>
-        <span class="eyebrow">{forensicFinding ? 'Your recurring endgame habit' : 'Your endgame repair plan'}</span>
-        <h1>{forensicFinding?.headline ?? categoryLabel}</h1>
+        <span class="eyebrow">{outcome?.canPrescribe ? (forensicFinding ? 'Your recurring endgame habit' : 'Your endgame repair plan') : 'Your honest diagnosis'}</span>
+        <h1>{outcome?.headline ?? categoryLabel}</h1>
         <p>
-          {#if forensicFinding}
-            Found across multiple verified turning points in {stored.username}&rsquo;s recent games. This is the decision your plan will keep in view while you train.
+          {#if outcome}
+            {outcome.explanation}
           {:else}
             Built from {stored.gamesPulled} recent {stored.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games for
             <strong>{stored.username}</strong>. Short prescribed sessions replace random practice.
           {/if}
         </p>
       </div>
-      <div class="progress-ring" style={`--progress: ${progressPct * 3.6}deg`} aria-label={`${complete} of ${REPAIR_PLAN_SESSIONS} sessions complete`}>
-        <div><strong>{complete}</strong><span>of {REPAIR_PLAN_SESSIONS}</span></div>
-      </div>
+      {#if outcome?.canPrescribe}
+        <div class="progress-ring" style={`--progress: ${progressPct * 3.6}deg`} aria-label={`${complete} of ${REPAIR_PLAN_SESSIONS} sessions complete`}>
+          <div><strong>{complete}</strong><span>of {REPAIR_PLAN_SESSIONS}</span></div>
+        </div>
+      {:else}
+        <span class="no-plan-badge">No plan prescribed</span>
+      {/if}
     </header>
 
+    {#if outcome && !outcome.canPrescribe}
+      <section class="honest-card">
+        <span class="section-label">What the evidence supports</span>
+        {#if outcome.kind === 'decided_earlier'}
+          <h2>Do not train the wrong problem.</h2>
+          <p>
+            Reaching a {categoryLabel.toLowerCase()} position does not mean the ending caused the loss.
+            Your evaluated games were mostly worse before that phase began, so a fourteen-session
+            {categoryLabel.toLowerCase()} programme would be false precision.
+          </p>
+        {:else if outcome.kind === 'single_turning_point'}
+          <h2>Useful evidence, but not a recurring weakness.</h2>
+          <p>One position is worth reviewing. It is not enough to justify a complete programme or a confident habit label.</p>
+        {:else}
+          <h2>Play more games before treating this as a weakness.</h2>
+          <p>The category numbers are an early signal, not yet a defensible prescription.</p>
+        {/if}
+
+        {#if mechanismBreakdown.length > 0}
+          <div class="honest-breakdown">
+            {#each mechanismBreakdown as m}
+              <div><strong>{m.pct}%</strong><span>{m.label}</span></div>
+            {/each}
+          </div>
+        {/if}
+
+        <div class="honest-actions">
+          {#if stored.positions.length === 1}
+            <button class="primary-button" on:click={() => replayMistakes()}>Replay the verified moment →</button>
+          {/if}
+          <a class="secondary-link" href="/">Re-analyse after more games</a>
+          <a class="secondary-link" href="/#practice">Practise freely instead</a>
+        </div>
+      </section>
+    {:else}
     {#if checkoutWelcome}
       <aside class="checkout-welcome" class:pending={activationPending && !$isPremium}>
         <strong>{$isPremium ? 'Premium unlocked' : 'Activating Premium…'}</strong>
@@ -266,22 +310,20 @@
     {/if}
 
     <div class="lower-grid">
-      <section class="evidence-card">
-        <span class="section-label">The evidence</span>
-        <h2>Your real-game rematches</h2>
-        {#if stored.positions.length > 0}
+      {#if stored.positions.length > 0}
+        <section class="evidence-card">
+          <span class="section-label">The evidence</span>
+          <h2>Your real-game rematches</h2>
           <p>{stored.positions.length} turning point{stored.positions.length === 1 ? '' : 's'} from your games can be replayed from immediately before the mistake.</p>
           <button class="secondary-button" on:click={() => replayMistakes()}>Replay my mistakes →</button>
-        {:else}
-          <p>We found the weakness pattern, but none of these games had one clean move where the result changed. Your plan uses verified training positions instead.</p>
-        {/if}
-      </section>
+        </section>
+      {/if}
 
       <section class="roadmap-card">
         <span class="section-label">The programme</span>
         <h2>What comes next</h2>
         <ol class="roadmap">
-          {#each Array.from({ length: REPAIR_PLAN_SESSIONS }, (_, i) => sessionSpec(i + 1, plan)) as item}
+          {#each Array.from({ length: roadmapExpanded ? REPAIR_PLAN_SESSIONS : 3 }, (_, i) => sessionSpec(i + 1, plan)) as item}
             <li class:done={!!plan?.sessions[String(item.number)]?.completedAt} class:active={item.number === current}>
               <span class="roadmap-index">{plan?.sessions[String(item.number)]?.completedAt ? '✓' : item.number}</span>
               <span><strong>{item.label}</strong><small>{item.focus === 'baseline' ? 'Assessment' : item.focus}</small></span>
@@ -289,8 +331,12 @@
             </li>
           {/each}
         </ol>
+        <button class="roadmap-toggle" on:click={() => (roadmapExpanded = !roadmapExpanded)}>
+          {roadmapExpanded ? 'Show less ↑' : `See all ${REPAIR_PLAN_SESSIONS} sessions ↓`}
+        </button>
       </section>
     </div>
+    {/if}
   {/if}
 </main>
 
@@ -310,6 +356,7 @@
   .plan-header h1 { margin: 8px 0 10px; font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.045em; }
   .plan-header p { max-width: 62ch; margin: 0; color: #aaa79f; font-size: 1rem; line-height: 1.65; }
   .plan-header p strong { color: #d8d5ce; }
+  .no-plan-badge { flex: 0 0 auto; padding: 8px 12px; color: #93c5fd; background: rgba(96,165,250,0.08); border: 1px solid rgba(96,165,250,0.25); border-radius: 999px; font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
   .progress-ring {
     width: 118px; height: 118px; border-radius: 50%; flex: 0 0 118px;
     display: grid; place-items: center;
@@ -335,6 +382,18 @@
     border: 1px solid #2c2a25; border-radius: 20px;
   }
   .why-card { padding: 22px 25px; margin: 0 0 20px; }
+  .honest-card { padding: clamp(24px, 4vw, 38px); background: radial-gradient(circle at 100% 0%, rgba(96,165,250,0.09), transparent 40%), linear-gradient(150deg, #171815, #10110f); border: 1px solid rgba(96,165,250,0.28); border-radius: 20px; }
+  .honest-card .section-label { color: #93c5fd; }
+  .honest-card h2 { margin: 8px 0 10px; font-size: clamp(1.45rem, 3vw, 2rem); }
+  .honest-card > p { max-width: 70ch; margin: 0; color: #aaa79f; line-height: 1.65; }
+  .honest-breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 24px; }
+  .honest-breakdown div { display: flex; gap: 10px; align-items: baseline; padding: 13px 14px; background: rgba(0,0,0,0.2); border: 1px solid #292a26; border-radius: 11px; }
+  .honest-breakdown strong { color: #bfdbfe; font-size: 1rem; }
+  .honest-breakdown span { color: #918e86; font-size: 0.78rem; line-height: 1.4; }
+  .honest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 25px; }
+  .honest-actions .primary-button { width: auto; }
+  .secondary-link { color: #b8b5ad; text-decoration: none; font-size: 0.84rem; font-weight: 800; padding: 10px 4px; }
+  .secondary-link:hover { color: #fff; }
   :global(.forensic) { margin-bottom: 12px; }
   .forensic-cta { width: 100%; margin: 0 0 20px; padding: 13px 18px; border: 1px solid rgba(67,199,106,0.3); border-radius: 12px; background: rgba(67,199,106,0.09); color: #62db84; font: inherit; font-size: 0.9rem; font-weight: 900; cursor: pointer; }
   .forensic-cta:hover { background: rgba(67,199,106,0.14); }
@@ -396,6 +455,7 @@
   .unlock-box a { flex-shrink: 0; color: #43c76a; font-weight: 900; text-decoration: none; }
 
   .lower-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 20px; }
+  .lower-grid > .roadmap-card:only-child { grid-column: 1 / -1; }
   .evidence-card, .roadmap-card { padding: 25px; }
   .evidence-card p { color: #96938b; line-height: 1.6; margin: 12px 0 20px; }
   .secondary-button { padding: 11px 16px; background: #24221e; border: 1px solid #36332d; color: #ddd9d1; }
@@ -409,6 +469,8 @@
   .roadmap strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; }
   .roadmap small { color: #5e5b55; font-size: 0.68rem; text-transform: capitalize; }
   .lock-mark { margin-left: auto; color: #4d5943; font-size: 0.55rem; }
+  .roadmap-toggle { margin: 13px 0 0; padding: 4px 0; border: none; background: none; color: #8f8c84; font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer; }
+  .roadmap-toggle:hover { color: #d4d1ca; }
   .empty-card { max-width: 620px; margin: 8vh auto; padding: 38px; text-align: center; }
   .empty-card h1 { font-size: 2rem; margin: 9px 0 10px; }
   .empty-card p { color: #99968f; line-height: 1.6; margin: 0 0 22px; }

@@ -27,6 +27,7 @@
   import { CATEGORY_LABEL, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { diagnosis } from '$lib/import/diagnosisStore';
   import { diagnoseForensicPattern } from '$lib/import/forensic';
+  import { diagnosisOutcome } from '$lib/import/diagnosisOutcome';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -541,6 +542,14 @@
 
   onMount(async () => {
     track('train_session_opened', { category, repair_plan: planMode, plan_session: planMode ? planSession : null });
+    if (planMode && $diagnosis) {
+      const outcome = diagnosisOutcome($diagnosis.positions, $diagnosis.unexplained, CATEGORY_LABEL[category]);
+      if (!outcome.canPrescribe) {
+        track('repair_session_blocked', { category, session: planSession, source: 'unsupported_diagnosis' });
+        await goto('/plan', { replaceState: true });
+        return;
+      }
+    }
     if (planMode && !canAccessRepairSession(planSession, get(isPremium))) {
       await waitForTier();
       if (!canAccessRepairSession(planSession, get(isPremium))) {
