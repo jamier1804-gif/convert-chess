@@ -25,6 +25,14 @@
     comingSoon: { id: string; title: string; description: string }[];
   }
   let trackSections: TrackSection[] = [];
+  let expandedTracks = new Set<string>();
+
+  function toggleTrack(id: string) {
+    if (expandedTracks.has(id)) expandedTracks.delete(id);
+    else expandedTracks.add(id);
+    expandedTracks = expandedTracks; // trigger reactivity
+    track('home_track_toggled', { track_id: id, expanded: expandedTracks.has(id) });
+  }
 
   async function loadTracks() {
     try {
@@ -62,6 +70,10 @@
         });
       }
       trackSections = sections;
+      // Collapsed by default, except the first track — gives a sense of
+      // what a course card looks like without the page opening onto a
+      // huge wall of them once there are several tracks.
+      if (sections[0]) expandedTracks = new Set([sections[0].id]);
     } catch { /* tracks not available yet */ }
   }
 
@@ -147,30 +159,41 @@
     </div>
     {#if trackSections.length}
       {#each trackSections as t (t.id)}
+        {@const expanded = expandedTracks.has(t.id)}
+        {@const totalCourses = t.courses.length + t.comingSoon.length}
         <div class="track-section">
-          <div class="track-head">
+          <button
+            type="button"
+            class="track-head"
+            aria-expanded={expanded}
+            on:click={() => toggleTrack(t.id)}
+          >
+            <span class="track-chevron" class:open={expanded}>›</span>
             <h2 class="track-title">{t.title}</h2>
-          </div>
-          <div class="courses-grid">
-            {#each t.courses as c (c.id)}
-              <CourseCard
-                title={c.title}
-                description={c.description}
-                startFen={c.startFen}
-                linesTotal={c.linesTotal}
-                linesLearned={c.linesLearned}
-                href={c.href}
-                ctaLabel={c.ctaLabel}
-              />
-            {/each}
-            {#each t.comingSoon as c (c.id)}
-              <div class="course-card-soon">
-                <span class="course-card-badge">Coming soon</span>
-                <h3 class="course-card-title">{c.title}</h3>
-                <p class="course-card-desc">{c.description}</p>
-              </div>
-            {/each}
-          </div>
+            <span class="track-count">{totalCourses} {totalCourses === 1 ? 'course' : 'courses'}</span>
+          </button>
+          {#if expanded}
+            <div class="courses-grid">
+              {#each t.courses as c (c.id)}
+                <CourseCard
+                  title={c.title}
+                  description={c.description}
+                  startFen={c.startFen}
+                  linesTotal={c.linesTotal}
+                  linesLearned={c.linesLearned}
+                  href={c.href}
+                  ctaLabel={c.ctaLabel}
+                />
+              {/each}
+              {#each t.comingSoon as c (c.id)}
+                <div class="course-card-soon">
+                  <span class="course-card-badge">Coming soon</span>
+                  <h3 class="course-card-title">{c.title}</h3>
+                  <p class="course-card-desc">{c.description}</p>
+                </div>
+              {/each}
+            </div>
+          {/if}
         </div>
       {/each}
     {:else}
@@ -256,11 +279,22 @@
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
-  .track-section { margin: 0 0 40px; }
+  .track-section { margin: 0 0 14px; }
   .track-section:last-child { margin-bottom: 0; }
-  .track-head { margin: 0 0 18px; }
-  .track-title { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0; }
-  .courses-grid { display: flex; flex-wrap: wrap; gap: 22px; }
+  .track-head {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    margin: 0 0 18px; padding: 14px 4px; border: none; background: none; cursor: pointer;
+    text-align: left; border-bottom: 1px solid #211f1c;
+  }
+  .track-head:hover .track-title { color: #ffffff; }
+  .track-chevron {
+    flex-shrink: 0; display: inline-block; font-size: 1.3rem; color: #6f6c66;
+    transition: transform 0.18s ease;
+  }
+  .track-chevron.open { transform: rotate(90deg); }
+  .track-title { flex: 1; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0; transition: color 0.15s; }
+  .track-count { flex-shrink: 0; font-size: 0.82rem; font-weight: 700; color: #6f6c66; }
+  .courses-grid { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 26px; }
   .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); }
   .course-card-soon {
     flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); min-height: 240px;
