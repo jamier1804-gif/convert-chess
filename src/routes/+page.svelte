@@ -136,8 +136,7 @@
   <section class="hero">
     <div class="connect">
       <span class="connect-eyebrow">Endgames, actually explained</span>
-      <h1 class="connect-title">Learn the endgame. Then prove it.</h1>
-      <p class="connect-sub">Step-by-step courses on the techniques that decide games, plus free practice modes to keep your instincts sharp.</p>
+      <h1 class="connect-sub">Step-by-step courses on the techniques that decide games, plus free practice modes to keep your instincts sharp.</h1>
     </div>
   </section>
 
@@ -249,18 +248,12 @@
       radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
   }
 
-  .hero { padding: clamp(24px, 3.5vw, 42px) 0 24px; }
+  .hero { padding: clamp(12px, 2vw, 20px) 0 12px; }
 
   /* ── Hero ──────────────────────────────────────────────────────────────── */
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .connect-eyebrow { display: block; margin-bottom: 14px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
-  .connect-title {
-    font-size: clamp(1.4rem, 2vw, 1.7rem); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 1.15; margin: 0 0 12px; max-width: 26ch;
-    background: linear-gradient(180deg, #ffffff, #cfcdc6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px; max-width: 42ch; }
+  .connect-eyebrow { display: block; margin-bottom: 10px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0; max-width: 42ch; font-weight: 500; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
