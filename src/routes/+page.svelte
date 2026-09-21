@@ -11,8 +11,6 @@
   import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
-  let modesEl: HTMLElement | null = null;
-
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
 
   interface CourseCardData {
@@ -75,11 +73,6 @@
       // huge wall of them once there are several tracks.
       if (sections[0]) expandedTracks = new Set([sections[0].id]);
     } catch { /* tracks not available yet */ }
-  }
-
-  function browseModes() {
-    track('home_browse_modes_clicked');
-    modesEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ───────────────────────── Mode grid stat badges ─────────────────────── */
@@ -145,7 +138,26 @@
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1 class="connect-title">Learn the endgame. Then prove it.</h1>
       <p class="connect-sub">Step-by-step courses on the techniques that decide games, plus free practice modes to keep your instincts sharp.</p>
-      <button class="conn-skip" on:click={browseModes}>Just want to practise? Browse the modes ↓</button>
+    </div>
+  </section>
+
+  <!-- ── Practice modes — free practice, not tied to any course ──────────── -->
+  <section class="arcade" id="practice">
+    <div class="arcade-head">
+      <div class="arcade-head-text">
+        <span class="arcade-label">Training area</span>
+        <span class="arcade-sub">
+          Free practice on random endgame positions — play any of these any time.
+        </span>
+      </div>
+      {#if $currentUser}
+        <a class="progress-link" href="/profile">Your stats →</a>
+      {/if}
+    </div>
+    <div class="arcade-grid">
+      {#each GAMES as game (game.key)}
+        <GameCard {game} stat={statByGame[game.key]} />
+      {/each}
     </div>
   </section>
 
@@ -213,26 +225,6 @@
     {/if}
   </section>
 
-  <!-- ── Practice modes — free practice, not tied to any course ──────────── -->
-  <section class="arcade" id="practice" bind:this={modesEl}>
-    <div class="arcade-head">
-      <div class="arcade-head-text">
-        <span class="arcade-label">Training area</span>
-        <span class="arcade-sub">
-          Free practice on random endgame positions — play any of these any time.
-        </span>
-      </div>
-      {#if $currentUser}
-        <a class="progress-link" href="/profile">Your stats →</a>
-      {/if}
-    </div>
-    <div class="arcade-grid">
-      {#each GAMES as game (game.key)}
-        <GameCard {game} stat={statByGame[game.key]} />
-      {/each}
-    </div>
-  </section>
-
   <footer class="app-footer">
     <div class="footer-links">
       <a href="/privacy">Privacy Policy</a>
@@ -269,13 +261,6 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px; max-width: 42ch; }
-
-  .conn-skip {
-    display: block; margin: 0; padding: 0; background: none; border: none; cursor: pointer;
-    color: #85827a; font: inherit; font-size: 0.85rem; font-weight: 600;
-    transition: color 0.15s;
-  }
-  .conn-skip:hover { color: #a8a49c; text-decoration: underline; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
