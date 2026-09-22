@@ -51,7 +51,7 @@ type Validator = {
 // boolean + the position's endgame `category` from its static pool entry. The
 // server still stamps user_id and dedupes per (game, content) so a single
 // position can't be farmed to skew accuracy.
-const CLIENT_GRADED = new Set<GameKey>(['countdown', 'convert-it', 'hold-the-draw']);
+const CLIENT_GRADED = new Set<GameKey>(['countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
 
 const VALIDATORS: Partial<Record<GameKey, Validator>> = {
   'safe-or-blunder': {

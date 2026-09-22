@@ -211,6 +211,8 @@
           gameKey: 'safe-or-blunder',
           contentId: numericId,
           answer: judgeAnswer,
+          correct,
+          category,
         });
       }
     }

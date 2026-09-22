@@ -8,6 +8,8 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
+  import { recordSkillAttempt } from '$lib/skill/record';
+  import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -74,6 +76,8 @@
   let boardLocked = false;
   let roundOutcome: RoundOutcome | null = null;
   let lastRoundScore = 0;
+  let roundContentId = '';
+  let roundCategory: EndgameCategory | null = null;
 
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let botThinkStartMs = 0;
@@ -155,6 +159,10 @@
     currentType = roundPlan[roundIdx].type;
     currentDefenderPiece = roundPlan[roundIdx].defenderPiece;
     const { fen, playerColor } = generateEndgamePosition(currentType, currentDefenderPiece);
+    let hash = 2166136261;
+    for (let i = 0; i < fen.length; i++) hash = Math.imul(hash ^ fen.charCodeAt(i), 16777619);
+    roundContentId = `${currentType}-${currentDefenderPiece ?? 'none'}-${(hash >>> 0).toString(36)}`;
+    roundCategory = classifyEndgame(fen);
 
     engine.cancelPremove(); // drop any premove left over from the previous round
     engine.loadFen(fen);
@@ -304,6 +312,17 @@
       { type: currentType!, defenderPiece: currentDefenderPiece, outcome, elapsedMs: finalElapsed, moveCount, score },
     ];
     totalScore += score;
+
+    if (roundContentId && roundCategory) {
+      recordSkillAttempt({
+        gameKey: 'mate-rush',
+        contentId: roundContentId,
+        answer: outcome === 'mated',
+        correct: outcome === 'mated',
+        category: roundCategory,
+        responseMs: finalElapsed,
+      });
+    }
 
     playSound(outcome === 'mated' ? 'success' : 'fail');
     if (score > 0) popScore(`+${score}`, { color: mrGame.accent, big: score >= 90 });

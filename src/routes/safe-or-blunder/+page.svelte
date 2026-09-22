@@ -14,6 +14,7 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain, userName, avatarPiece } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
+  import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
   import { get } from 'svelte/store';
   import { celebratePersonalBest } from '$lib/confetti';
@@ -473,7 +474,13 @@
 
     // Authoritative skill evidence (real answers only, not timeouts).
     if (!timedOut) {
-      recordSkillAttempt({ gameKey: 'safe-or-blunder', contentId: drill.id, answer: guessedSafe });
+      recordSkillAttempt({
+        gameKey: 'safe-or-blunder',
+        contentId: drill.id,
+        answer: guessedSafe,
+        correct,
+        category: asEndgameCategory(drill.endgame_category) ?? classifyEndgame(drill.fen),
+      });
     }
 
     if (correct) {

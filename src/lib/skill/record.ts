@@ -12,6 +12,7 @@
 import { browser } from '$app/environment';
 import type { GameKey } from '$lib/data/skills';
 import type { EndgameCategory } from '$lib/endgame/categories';
+import { recordLocalDiagnosticAttempt } from './diagnostics';
 
 export interface SkillAttemptInput {
   gameKey: GameKey;
@@ -21,6 +22,8 @@ export interface SkillAttemptInput {
    *   safe-or-blunder   → boolean (guessed safe?)
    *   countdown         → boolean (solved cleanly first try? — client-graded) */
   answer: boolean | string;
+  /** Client-known correctness, used only for the guest/local diagnosis. */
+  correct?: boolean;
   /** Known puzzle difficulty (Lichess rating). Only used by client-graded
    *  games like Countdown, where the server can't derive it from a drill row. */
   difficulty?: number | null;
@@ -32,6 +35,12 @@ export interface SkillAttemptInput {
 
 export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void> {
   if (!browser) return;
+  recordLocalDiagnosticAttempt({
+    gameKey: input.gameKey,
+    contentId: input.contentId,
+    category: input.category,
+    correct: input.correct ?? (typeof input.answer === 'boolean' ? input.answer : undefined),
+  });
   try {
     const { supabase } = await import('$lib/supabase');
     const { data } = await supabase.auth.getSession();

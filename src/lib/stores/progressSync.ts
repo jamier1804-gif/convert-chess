@@ -14,7 +14,7 @@ import { loginDates } from './progress';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
-  'sob-stats', 'mate-rush-stats', 'convert-it-stats',
+  'sob-stats', 'mate-rush-stats', 'convert-it-stats', 'hold-the-draw-stats',
 ];
 // Endgame Rush bests are stored under `countdown-best-mixed--<time>`.
 const COUNTDOWN_PREFIX = 'countdown-best-';

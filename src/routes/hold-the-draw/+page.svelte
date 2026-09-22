@@ -587,6 +587,7 @@
         gameKey: 'hold-the-draw',
         contentId: roundContentId,
         answer: held,
+        correct: held,
         category: roundCategory,
       });
     }

@@ -104,7 +104,9 @@ export const GAMES: GameDef[] = [
     description:
       'Mate a perfectly-defending lone king. Ten rounds, scored on speed.',
     available: true,
-    producesReliableEvidence: false, // speed/entertainment scoring, not diagnostic
+    // Each generated mating position records whether the player converted it,
+    // bucketed by its queen/rook material for the profile diagnosis.
+    producesReliableEvidence: true,
     gameType: 'competitive',
     statKey: 'mate-rush-stats',
   },

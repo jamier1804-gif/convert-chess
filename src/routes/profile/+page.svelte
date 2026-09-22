@@ -9,6 +9,8 @@
   import { authedFetch } from '$lib/authedFetch';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
+  import { COURSE_RECOMMENDATION, readLocalDiagnostics } from '$lib/skill/diagnostics';
+  import { asEndgameCategory } from '$lib/endgame/categories';
   import '$lib/styles/theme.css';
 
   onMount(() => {
@@ -18,6 +20,7 @@
       if (u?.id) loadUserTier(u.id);
       gameCards = buildGameCards(); // refresh arcade stats from localStorage
       if (u?.id) void loadEndgameStats();
+      else loadLocalEndgameStats();
     });
     return unsub;
   });
@@ -36,6 +39,16 @@
   let endgameLoaded = false;
 
   $: endgameWeakestStat = endgameStats.find((c) => c.category === endgameWeakest) ?? null;
+  $: weakestCategoryKey = asEndgameCategory(endgameWeakest);
+  $: endgameRecommendation = weakestCategoryKey ? COURSE_RECOMMENDATION[weakestCategoryKey] : null;
+
+  function loadLocalEndgameStats() {
+    const d = readLocalDiagnostics();
+    endgameStats = d.categories;
+    endgameWeakest = d.weakestCategory;
+    endgameMinAttempts = d.minAttempts;
+    endgameLoaded = true;
+  }
 
   async function loadEndgameStats() {
     try {
@@ -48,8 +61,6 @@
     } catch { /* offline — leave empty */ }
     endgameLoaded = true;
   }
-
-  $: endgamePlayed = endgameStats.some((c) => c.attempts > 0);
 
   // ── PER-GAME ARCADE STATS ─────────────────────────────────────────────────
   // One uniform stat card per minigame, built from each game's localStorage
@@ -379,21 +390,31 @@
     </div>
 
     <!-- ── ENDGAME ACCURACY BY TYPE ───────────────────────────────────────── -->
-    {#if endgameLoaded && endgamePlayed}
+    {#if endgameLoaded}
       <section class="eg-stats">
         <h2 class="gs-title">Endgame strengths &amp; weaknesses</h2>
         <p class="eg-sub">
-          First-try accuracy by ending type, pooled across Safe or Blunder, Puzzle Rush,
-          Convert It and Hold the Draw. A type needs {endgameMinAttempts} first-time attempts
+          First-try accuracy by ending type, pooled across all five minigames.
+          A type needs {endgameMinAttempts} first-time attempts
           before it shows a real number.
         </p>
 
         {#if endgameWeakestStat}
           <div class="eg-callout">
-            <span class="eg-callout-k">Weakest area</span>
-            <span class="eg-callout-v">
-              {endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try
-            </span>
+            <div class="eg-callout-copy">
+              <span class="eg-callout-k">Weakest area</span>
+              <span class="eg-callout-v">
+                {endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try
+              </span>
+              {#if endgameRecommendation}
+                <span class="eg-recommend-reason">{endgameRecommendation.reason}</span>
+              {/if}
+            </div>
+            {#if endgameRecommendation}
+              <a class="eg-course-cta" href="/courses/{endgameRecommendation.courseId}">
+                Try {endgameRecommendation.title} →
+              </a>
+            {/if}
           </div>
         {:else}
           <div class="eg-callout eg-callout-muted">
@@ -779,15 +800,22 @@
   .eg-sub { font-size: 0.85rem; color: #8a8a92; margin: 0 0 16px; line-height: 1.5; }
 
   .eg-callout {
-    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-    margin-bottom: 16px; padding: 10px 14px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    margin-bottom: 16px; padding: 14px 16px; border-radius: 12px;
     background: rgba(255, 180, 84, 0.10); border: 1px solid rgba(255, 180, 84, 0.3);
   }
+  .eg-callout-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .eg-callout-k {
     font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
     color: #ffb454;
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
+  .eg-recommend-reason { max-width: 62ch; font-size: 0.78rem; line-height: 1.4; color: #aaa7a0; }
+  .eg-course-cta {
+    flex-shrink: 0; padding: 9px 13px; border-radius: 9px; text-decoration: none;
+    background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
+  }
+  .eg-course-cta:hover { background: #56d67d; }
   .eg-callout-muted { background: rgba(255, 255, 255, 0.03); border-color: #2e2e33; }
   .eg-callout-muted .eg-callout-k { color: #8a8a92; }
   .eg-callout-muted .eg-callout-v { color: #9a9aa2; font-weight: 600; }
@@ -812,6 +840,8 @@
   .eg-trend.down { color: #ff6b6b; }
   .eg-trend.flat { color: #7d7d84; }
   @media (max-width: 560px) {
+    .eg-callout { align-items: stretch; flex-direction: column; }
+    .eg-course-cta { text-align: center; }
     .eg-row { grid-template-columns: 110px 1fr auto; gap: 10px; }
     .eg-label { font-size: 0.82rem; }
   }

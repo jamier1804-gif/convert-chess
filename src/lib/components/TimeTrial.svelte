@@ -327,6 +327,7 @@
           gameKey: 'countdown',
           contentId: currentDrill.id,
           answer: !hasWrongedCurrentPuzzle,
+          correct: !hasWrongedCurrentPuzzle,
           difficulty: rating,
           category: classifyEndgame(currentDrill.fen, (currentDrill as any).themes ?? []),
         });

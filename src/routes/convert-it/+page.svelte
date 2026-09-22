@@ -712,6 +712,7 @@
         gameKey: 'convert-it',
         contentId: roundContentId,
         answer: outcome === 'converted',
+        correct: outcome === 'converted',
         category: roundCategory,
       });
     }
