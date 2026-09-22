@@ -2075,6 +2075,141 @@
       "variants": []
     },
     {
+      "id": "win-king-d5-knight-h5-white-king-d8-rook-b1--8",
+      "name": "king d5, knight h5, White king d8, rook b1 (win for White)",
+      "techniqueSummary": "Rook vs knight: a draw as long as the knight stays close to its own king — losable the moment it doesn't.",
+      "distinctnessNote": "king d5, knight h5, White king d8, rook b1 (win for White)",
+      "startFen": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
+          "coachText": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
+          "fenAfter": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxh5",
+          "moveUci": "b5h5",
+          "fenBefore": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2",
+          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2",
+          "fenAfter": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3",
+          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "h5b5",
+          "fenBefore": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4",
+          "fenAfter": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4",
+          "fenAfter": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5",
+          "fenAfter": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5",
+          "fenAfter": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "b5b1",
+          "fenBefore": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6",
+          "fenAfter": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6",
+          "fenAfter": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7",
+          "fenAfter": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7",
+          "fenAfter": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra1#",
+          "moveUci": "b1a1",
+          "fenBefore": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8",
+          "fenAfter": "8/k1K5/8/8/8/8/8/R7 b - - 12 8",
+          "coachText": "Play Ra1#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
       "id": "win-king-d5-knight-a8-white-king-d8-rook-b1--1",
       "name": "king d5, knight a8, White king d8, rook b1 (win for White)",
       "techniqueSummary": "Rook vs knight: a draw as long as the knight stays close to its own king — losable the moment it doesn't.",
@@ -3518,141 +3653,6 @@
           "fenBefore": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12",
           "fenAfter": "8/2K5/k7/5R2/8/8/8/8 w - - 21 13",
           "coachText": "Play Ka6."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "win-king-d5-knight-h5-white-king-d8-rook-b1--8",
-      "name": "king d5, knight h5, White king d8, rook b1 (win for White)",
-      "techniqueSummary": "Rook vs knight: a draw as long as the knight stays close to its own king — losable the moment it doesn't.",
-      "distinctnessNote": "king d5, knight h5, White king d8, rook b1 (win for White)",
-      "startFen": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rb5+",
-          "moveUci": "b1b5",
-          "fenBefore": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
-          "fenAfter": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
-          "coachText": "The knight starts cut off from its own king — a separated knight has no safe squares forever, and the rook will round it up. Play Rb5+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "d5c6",
-          "fenBefore": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
-          "fenAfter": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rxh5",
-          "moveUci": "b5h5",
-          "fenBefore": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2",
-          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "c6b6",
-          "fenBefore": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2",
-          "fenAfter": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d8d7",
-          "fenBefore": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3",
-          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rb5+",
-          "moveUci": "h5b5",
-          "fenBefore": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4",
-          "fenAfter": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "b7a6",
-          "fenBefore": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4",
-          "fenAfter": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "d7c6",
-          "fenBefore": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5",
-          "fenAfter": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5",
-          "fenAfter": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rb1",
-          "moveUci": "b5b1",
-          "fenBefore": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6",
-          "fenAfter": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ka8",
-          "moveUci": "a7a8",
-          "fenBefore": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6",
-          "fenAfter": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kc7",
-          "moveUci": "c6c7",
-          "fenBefore": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7",
-          "fenAfter": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "a8a7",
-          "fenBefore": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7",
-          "fenAfter": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ra1#",
-          "moveUci": "b1a1",
-          "fenBefore": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8",
-          "fenAfter": "8/k1K5/8/8/8/8/8/R7 b - - 12 8",
-          "coachText": "Play Ra1#."
         }
       ],
       "planCheckpoints": [],

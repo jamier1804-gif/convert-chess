@@ -5,6 +5,342 @@
   "description": "When a lone knight can stop a passed pawn — and the rook-pawn cases where it can't.",
   "lines": [
     {
+      "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7",
+      "name": "Black a2 pawn, White knight on b2 (draw for White)",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "Black a2 pawn, White knight on b2 (draw for White)",
+      "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Nc4+",
+          "moveUci": "b2c4",
+          "fenBefore": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "a3b4",
+          "fenBefore": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb2",
+          "moveUci": "c2b2",
+          "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "a1=R",
+          "moveUci": "a2a1r",
+          "fenBefore": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
+          "fenAfter": "8/8/8/8/1kN5/8/1K6/r7 w - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-1",
+          "fen": "8/8/8/8/8/1k6/1pNK4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-2",
+          "fen": "8/8/8/8/8/2k5/2pNK3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-3",
+          "fen": "8/8/8/8/8/3k4/3pNK2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-4",
+          "fen": "8/8/8/8/8/4k3/4pNK1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-5",
+          "fen": "8/8/8/8/8/7k/5KNp/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-6",
+          "fen": "8/8/8/8/8/4k3/2KNp3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-7",
+          "fen": "8/8/8/8/8/5k2/3KNp2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-8",
+          "fen": "8/8/8/8/8/6k1/4KNp1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-9",
+          "fen": "8/8/8/8/k7/8/pNK5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-10",
+          "fen": "8/8/8/k7/8/8/pNK5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-11",
+          "fen": "8/8/8/8/8/8/pNK5/k7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-12",
+          "fen": "8/8/8/8/2k5/8/2pNK3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-13",
+          "fen": "8/8/8/8/8/1k6/2pNK3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
+      "name": "Black a2 pawn, White knight on b1 (draw for White)",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "Black a2 pawn, White knight on b1 (draw for White)",
+      "startFen": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc1+",
+          "moveUci": "c2c1",
+          "fenBefore": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Nd2+",
+          "moveUci": "b1d2",
+          "fenBefore": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b3a3",
+          "fenBefore": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/k7/p2N4/2K5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Nc4+",
+          "moveUci": "d2c4",
+          "fenBefore": "8/8/8/8/8/k7/p2N4/2K5 w - - 4 3",
+          "fenAfter": "8/8/8/8/2N5/k7/p7/2K5 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/2N5/k7/p7/2K5 b - - 5 3",
+          "fenAfter": "8/8/8/8/2N5/1k6/p7/2K5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Nd2+",
+          "moveUci": "c4d2",
+          "fenBefore": "8/8/8/8/2N5/1k6/p7/2K5 w - - 6 4",
+          "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/8/1k6/p2N4/2K5 b - - 7 4",
+          "fenAfter": "8/8/8/8/1k6/8/p2N4/2K5 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb2",
+          "moveUci": "c1b2",
+          "fenBefore": "8/8/8/8/1k6/8/p2N4/2K5 w - - 8 5",
+          "fenAfter": "8/8/8/8/1k6/8/pK1N4/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "a1=R",
+          "moveUci": "a2a1r",
+          "fenBefore": "8/8/8/8/1k6/8/pK1N4/8 b - - 9 5",
+          "fenAfter": "8/8/8/8/1k6/8/1K1N4/r7 w - - 0 6"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-1",
+          "fen": "8/8/8/8/8/1k6/1p1K4/2N5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-2",
+          "fen": "8/8/8/8/8/2k5/2p1K3/3N4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-3",
+          "fen": "8/8/8/8/8/3k4/3p1K2/4N3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-4",
+          "fen": "8/8/8/8/8/7k/5K1p/6N1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-5",
+          "fen": "8/8/8/8/8/4k3/2K1p3/3N4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-6",
+          "fen": "8/8/8/8/8/5k2/3K1p2/4N3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-7",
+          "fen": "8/8/8/8/8/6k1/4K1p1/5N2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-8",
+          "fen": "8/8/8/8/k7/8/p1K5/1N6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-9",
+          "fen": "8/8/8/8/1k6/8/p1K5/1N6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-10",
+          "fen": "8/8/8/k7/8/8/p1K5/1N6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-11",
+          "fen": "8/8/8/8/8/8/p1K5/kN6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-12",
+          "fen": "8/8/8/8/1k6/8/1p1K4/2N5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-13",
+          "fen": "8/8/8/8/8/k7/1p1K4/2N5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-14",
+          "fen": "8/8/8/8/2k5/8/2p1K3/3N4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-15",
+          "fen": "8/8/8/8/8/1k6/2p1K3/3N4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
       "id": "holds-black-a2-pawn-white-knight-on-a1-draw-fo-1",
       "name": "Black a2 pawn, White knight on a1 (draw for White)",
       "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
@@ -206,6 +542,229 @@
         {
           "id": "holds-black-a2-pawn-white-knight-on-a1-draw-fo-1-variant-14",
           "fen": "8/8/8/8/8/1k6/2p1K3/2N5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9",
+      "name": "Black a2 pawn, White knight on b3 (draw for White)",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
+      "startFen": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "c2c3",
+          "fenBefore": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/kNK5/p7/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka4",
+          "moveUci": "a3a4",
+          "fenBefore": "8/8/8/8/8/kNK5/p7/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/k7/1NK5/p7/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "c3c4",
+          "fenBefore": "8/8/8/8/k7/1NK5/p7/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/k1K5/1N6/p7/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/8/8/8/k1K5/1N6/p7/8 b - - 3 2",
+          "fenAfter": "8/8/8/8/2K5/kN6/p7/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Na1",
+          "moveUci": "b3a1",
+          "fenBefore": "8/8/8/8/2K5/kN6/p7/8 w - - 4 3",
+          "fenAfter": "8/8/8/8/2K5/k7/p7/N7 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "a3b2",
+          "fenBefore": "8/8/8/8/2K5/k7/p7/N7 b - - 5 3",
+          "fenAfter": "8/8/8/8/2K5/8/pk6/N7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "c4d3",
+          "fenBefore": "8/8/8/8/2K5/8/pk6/N7 w - - 6 4",
+          "fenAfter": "8/8/8/8/8/3K4/pk6/N7 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "b2c1",
+          "fenBefore": "8/8/8/8/8/3K4/pk6/N7 b - - 7 4",
+          "fenAfter": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "d3e2",
+          "fenBefore": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5",
+          "fenAfter": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "c1b1",
+          "fenBefore": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5",
+          "fenAfter": "8/8/8/8/8/8/p3K3/Nk6 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/8/8/8/8/8/p3K3/Nk6 w - - 10 6",
+          "fenAfter": "8/8/8/8/8/3K4/p7/Nk6 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kxa1",
+          "moveUci": "b1a1",
+          "fenBefore": "8/8/8/8/8/3K4/p7/Nk6 b - - 11 6",
+          "fenAfter": "8/8/8/8/8/3K4/p7/k7 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "d3c2",
+          "fenBefore": "8/8/8/8/8/3K4/p7/k7 w - - 0 7",
+          "fenAfter": "8/8/8/8/8/8/p1K5/k7 b - - 1 7"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-1",
+          "fen": "8/8/8/8/8/1kN5/1p1K4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-2",
+          "fen": "8/8/8/8/8/2kN4/2p1K3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-3",
+          "fen": "8/8/8/8/8/3kN3/3p1K2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-4",
+          "fen": "8/8/8/8/8/4kN2/4p1K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-5",
+          "fen": "8/8/8/8/8/6Nk/5K1p/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-6",
+          "fen": "8/8/8/8/8/3Nk3/2K1p3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-7",
+          "fen": "8/8/8/8/8/4Nk2/3K1p2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-8",
+          "fen": "8/8/8/8/8/5Nk1/4K1p1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-9",
+          "fen": "8/8/8/8/k7/1N6/p1K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-10",
+          "fen": "8/8/8/8/1k6/1N6/p1K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-11",
+          "fen": "8/8/8/8/8/1N6/p1K5/k7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-12",
+          "fen": "8/8/8/8/1k6/2N5/1p1K4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-13",
+          "fen": "8/8/8/8/8/k1N5/1p1K4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-14",
+          "fen": "8/8/8/8/2k5/3N4/2p1K3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-15",
+          "fen": "8/8/8/8/8/1k1N4/2p1K3/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk--1,0"
@@ -1287,342 +1846,6 @@
       ]
     },
     {
-      "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
-      "name": "Black a2 pawn, White knight on b1 (draw for White)",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "Black a2 pawn, White knight on b1 (draw for White)",
-      "startFen": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc1+",
-          "moveUci": "c2c1",
-          "fenBefore": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a3b3",
-          "fenBefore": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Nd2+",
-          "moveUci": "b1d2",
-          "fenBefore": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka3",
-          "moveUci": "b3a3",
-          "fenBefore": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/k7/p2N4/2K5 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Nc4+",
-          "moveUci": "d2c4",
-          "fenBefore": "8/8/8/8/8/k7/p2N4/2K5 w - - 4 3",
-          "fenAfter": "8/8/8/8/2N5/k7/p7/2K5 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a3b3",
-          "fenBefore": "8/8/8/8/2N5/k7/p7/2K5 b - - 5 3",
-          "fenAfter": "8/8/8/8/2N5/1k6/p7/2K5 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Nd2+",
-          "moveUci": "c4d2",
-          "fenBefore": "8/8/8/8/2N5/1k6/p7/2K5 w - - 6 4",
-          "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/8/8/1k6/p2N4/2K5 b - - 7 4",
-          "fenAfter": "8/8/8/8/1k6/8/p2N4/2K5 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "c1b2",
-          "fenBefore": "8/8/8/8/1k6/8/p2N4/2K5 w - - 8 5",
-          "fenAfter": "8/8/8/8/1k6/8/pK1N4/8 b - - 9 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "a1=R",
-          "moveUci": "a2a1r",
-          "fenBefore": "8/8/8/8/1k6/8/pK1N4/8 b - - 9 5",
-          "fenAfter": "8/8/8/8/1k6/8/1K1N4/r7 w - - 0 6"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-1",
-          "fen": "8/8/8/8/8/1k6/1p1K4/2N5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-2",
-          "fen": "8/8/8/8/8/2k5/2p1K3/3N4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-3",
-          "fen": "8/8/8/8/8/3k4/3p1K2/4N3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-4",
-          "fen": "8/8/8/8/8/7k/5K1p/6N1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-5",
-          "fen": "8/8/8/8/8/4k3/2K1p3/3N4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-6",
-          "fen": "8/8/8/8/8/5k2/3K1p2/4N3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-7",
-          "fen": "8/8/8/8/8/6k1/4K1p1/5N2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-8",
-          "fen": "8/8/8/8/k7/8/p1K5/1N6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-9",
-          "fen": "8/8/8/8/1k6/8/p1K5/1N6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-10",
-          "fen": "8/8/8/k7/8/8/p1K5/1N6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-11",
-          "fen": "8/8/8/8/8/8/p1K5/kN6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-12",
-          "fen": "8/8/8/8/1k6/8/1p1K4/2N5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-13",
-          "fen": "8/8/8/8/8/k7/1p1K4/2N5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-14",
-          "fen": "8/8/8/8/2k5/8/2p1K3/3N4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6-variant-15",
-          "fen": "8/8/8/8/8/1k6/2p1K3/3N4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7",
-      "name": "Black a2 pawn, White knight on b2 (draw for White)",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "Black a2 pawn, White knight on b2 (draw for White)",
-      "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Nc4+",
-          "moveUci": "b2c4",
-          "fenBefore": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "a3b4",
-          "fenBefore": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "c2b2",
-          "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "a1=R",
-          "moveUci": "a2a1r",
-          "fenBefore": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "fenAfter": "8/8/8/8/1kN5/8/1K6/r7 w - - 0 3"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-1",
-          "fen": "8/8/8/8/8/1k6/1pNK4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-2",
-          "fen": "8/8/8/8/8/2k5/2pNK3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-3",
-          "fen": "8/8/8/8/8/3k4/3pNK2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-4",
-          "fen": "8/8/8/8/8/4k3/4pNK1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-5",
-          "fen": "8/8/8/8/8/7k/5KNp/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-6",
-          "fen": "8/8/8/8/8/4k3/2KNp3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-7",
-          "fen": "8/8/8/8/8/5k2/3KNp2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-8",
-          "fen": "8/8/8/8/8/6k1/4KNp1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-9",
-          "fen": "8/8/8/8/k7/8/pNK5/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-10",
-          "fen": "8/8/8/k7/8/8/pNK5/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-11",
-          "fen": "8/8/8/8/8/8/pNK5/k7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-12",
-          "fen": "8/8/8/8/2k5/8/2pNK3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7-variant-13",
-          "fen": "8/8/8/8/8/1k6/2pNK3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-8",
       "name": "Black a2 pawn, White knight on b3 (draw for White)",
       "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
@@ -1902,229 +2125,6 @@
         {
           "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-8-variant-16",
           "fen": "8/8/8/8/8/1k1N4/2p5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9",
-      "name": "Black a2 pawn, White knight on b3 (draw for White)",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
-      "startFen": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "c2c3",
-          "fenBefore": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/kNK5/p7/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a3a4",
-          "fenBefore": "8/8/8/8/8/kNK5/p7/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/k7/1NK5/p7/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c3c4",
-          "fenBefore": "8/8/8/8/k7/1NK5/p7/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/k1K5/1N6/p7/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka3",
-          "moveUci": "a4a3",
-          "fenBefore": "8/8/8/8/k1K5/1N6/p7/8 b - - 3 2",
-          "fenAfter": "8/8/8/8/2K5/kN6/p7/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Na1",
-          "moveUci": "b3a1",
-          "fenBefore": "8/8/8/8/2K5/kN6/p7/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/2K5/k7/p7/N7 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb2",
-          "moveUci": "a3b2",
-          "fenBefore": "8/8/8/8/2K5/k7/p7/N7 b - - 5 3",
-          "fenAfter": "8/8/8/8/2K5/8/pk6/N7 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kd3",
-          "moveUci": "c4d3",
-          "fenBefore": "8/8/8/8/2K5/8/pk6/N7 w - - 6 4",
-          "fenAfter": "8/8/8/8/8/3K4/pk6/N7 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc1",
-          "moveUci": "b2c1",
-          "fenBefore": "8/8/8/8/8/3K4/pk6/N7 b - - 7 4",
-          "fenAfter": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Ke2",
-          "moveUci": "d3e2",
-          "fenBefore": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5",
-          "fenAfter": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kb1",
-          "moveUci": "c1b1",
-          "fenBefore": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5",
-          "fenAfter": "8/8/8/8/8/8/p3K3/Nk6 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kd3",
-          "moveUci": "e2d3",
-          "fenBefore": "8/8/8/8/8/8/p3K3/Nk6 w - - 10 6",
-          "fenAfter": "8/8/8/8/8/3K4/p7/Nk6 b - - 11 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kxa1",
-          "moveUci": "b1a1",
-          "fenBefore": "8/8/8/8/8/3K4/p7/Nk6 b - - 11 6",
-          "fenAfter": "8/8/8/8/8/3K4/p7/k7 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "d3c2",
-          "fenBefore": "8/8/8/8/8/3K4/p7/k7 w - - 0 7",
-          "fenAfter": "8/8/8/8/8/8/p1K5/k7 b - - 1 7"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-1",
-          "fen": "8/8/8/8/8/1kN5/1p1K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-2",
-          "fen": "8/8/8/8/8/2kN4/2p1K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-3",
-          "fen": "8/8/8/8/8/3kN3/3p1K2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-4",
-          "fen": "8/8/8/8/8/4kN2/4p1K1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-5",
-          "fen": "8/8/8/8/8/6Nk/5K1p/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-6",
-          "fen": "8/8/8/8/8/3Nk3/2K1p3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-7",
-          "fen": "8/8/8/8/8/4Nk2/3K1p2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-8",
-          "fen": "8/8/8/8/8/5Nk1/4K1p1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-9",
-          "fen": "8/8/8/8/k7/1N6/p1K5/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-10",
-          "fen": "8/8/8/8/1k6/1N6/p1K5/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-11",
-          "fen": "8/8/8/8/8/1N6/p1K5/k7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-12",
-          "fen": "8/8/8/8/1k6/2N5/1p1K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-13",
-          "fen": "8/8/8/8/8/k1N5/1p1K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-14",
-          "fen": "8/8/8/8/2k5/3N4/2p1K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9-variant-15",
-          "fen": "8/8/8/8/8/1k1N4/2p1K3/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk--1,0"
@@ -2962,6 +2962,67 @@
       ]
     },
     {
+      "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4",
+      "name": "Black a3 pawn, White knight on d3 (win for White)",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "Black a3 pawn, White knight on d3 (win for White)",
+      "startFen": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/p2N4/2K5/k7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Nc1",
+          "moveUci": "d3c1",
+          "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "a2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/8/8/p7/2K5/k1N5 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Nb3#",
+          "moveUci": "c1b3",
+          "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 3",
+          "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4-variant-1",
+          "fen": "8/8/8/8/8/4NK1p/7k/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
       "id": "wins-black-a3-pawn-white-knight-on-a4-win-for-1",
       "name": "Black a3 pawn, White knight on a4 (win for White)",
       "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
@@ -3305,63 +3366,755 @@
       ]
     },
     {
-      "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4",
-      "name": "Black a3 pawn, White knight on d3 (win for White)",
+      "id": "fails-white-a5-pawn-queens-despite-the-defendi-3",
+      "name": "White a5 pawn queens despite the defending knight on b6 (...",
       "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "Black a3 pawn, White knight on d3 (win for White)",
-      "startFen": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
+      "distinctnessNote": "White a5 pawn queens despite the defending knight on b6 (win for White)",
+      "startFen": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1"
+          "moveSan": "axb6",
+          "moveUci": "a5b6",
+          "fenBefore": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1"
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Ka1",
-          "moveUci": "a2a1",
-          "fenBefore": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/p2N4/2K5/k7 w - - 2 2"
+          "moveSan": "Kb3",
+          "moveUci": "a4b3",
+          "fenBefore": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/1P6/2K5/8/1k6/8/8 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Nc1",
-          "moveUci": "d3c1",
-          "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 3 2"
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1P6/2K5/8/1k6/8/8 w - - 1 2",
+          "fenAfter": "8/1P6/8/2K5/8/1k6/8/8 b - - 0 2"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "a2",
-          "moveUci": "a3a2",
-          "fenBefore": "8/8/8/8/8/p7/2K5/k1N5 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 3"
+          "moveSan": "Kc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/1P6/8/2K5/8/1k6/8/8 b - - 0 2",
+          "fenAfter": "8/1P6/8/2K5/8/8/2k5/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Nb3#",
-          "moveUci": "c1b3",
-          "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 3",
-          "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 3"
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/1P6/8/2K5/8/8/2k5/8 w - - 1 3",
+          "fenAfter": "8/1P6/8/8/3K4/8/2k5/8 b - - 2 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "c2d1",
+          "fenBefore": "8/1P6/8/8/3K4/8/2k5/8 b - - 2 3",
+          "fenAfter": "8/1P6/8/8/3K4/8/8/3k4 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/8/8/3K4/8/8/3k4 w - - 3 4",
+          "fenAfter": "1Q6/8/8/8/3K4/8/8/3k4 b - - 0 4"
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4-variant-1",
-          "fen": "8/8/8/8/8/4NK1p/7k/8 w - - 0 1",
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-1",
+          "fen": "8/8/2n5/1P1K4/1k6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-2",
+          "fen": "8/8/3n4/2P1K3/2k5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-3",
+          "fen": "8/8/4n3/3P1K2/3k4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-4",
+          "fen": "8/8/5n2/4P1K1/4k3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-5",
+          "fen": "8/8/6n1/5K1P/7k/8/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-6",
+          "fen": "8/8/3n4/2K1P3/4k3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-7",
+          "fen": "8/8/4n3/3K1P2/5k2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-8",
+          "fen": "8/8/5n2/4K1P1/6k1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-9",
+          "fen": "8/8/1n6/P1K5/8/k7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-10",
+          "fen": "8/8/1n6/P1K5/8/1k6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-11",
+          "fen": "8/8/1n6/P1K5/8/8/k7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-12",
+          "fen": "8/8/2n5/1P1K4/8/1k6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-13",
+          "fen": "8/8/2n5/1P1K4/k7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-14",
+          "fen": "8/8/3n4/2P1K3/8/2k5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-15",
+          "fen": "8/8/3n4/2P1K3/1k6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
+      "name": "White c5 pawn queens despite the defending knight on b6 (...",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "White c5 pawn queens despite the defending knight on b6 (win for White)",
+      "startFen": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "cxb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/1P6/K7/8/3k4/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/1P6/K7/8/3k4/8/8 w - - 1 2",
+          "fenAfter": "8/8/KP6/8/8/3k4/8/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/8/KP6/8/8/3k4/8/8 b - - 2 2",
+          "fenAfter": "8/8/KP6/8/3k4/8/8/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/KP6/8/3k4/8/8/8 w - - 3 3",
+          "fenAfter": "8/1P6/K7/8/3k4/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "8/1P6/K7/8/3k4/8/8/8 b - - 0 3",
+          "fenAfter": "8/1P6/K7/8/8/4k3/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/K7/8/8/4k3/8/8 w - - 1 4",
+          "fenAfter": "1Q6/8/K7/8/8/4k3/8/8 b - - 0 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-1",
+          "fen": "8/8/2n5/1K1P4/4k3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-2",
+          "fen": "8/8/3n4/2K1P3/5k2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-3",
+          "fen": "8/8/4n3/3K1P2/6k1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-4",
+          "fen": "8/8/5n2/4K1P1/7k/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-5",
+          "fen": "8/8/6n1/5P1K/4k3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-6",
+          "fen": "8/8/3n4/2P1K3/1k6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-7",
+          "fen": "8/8/4n3/3P1K2/2k5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-8",
+          "fen": "8/8/5n2/4P1K1/3k4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-9",
+          "fen": "8/8/1n6/K1P5/4k3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-10",
+          "fen": "8/8/1n6/K1P5/2k5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-11",
+          "fen": "8/8/1n6/K1Pk4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-12",
+          "fen": "8/8/1n6/K1P5/8/3k4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-13",
+          "fen": "8/8/1n6/K1P1k3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-14",
+          "fen": "8/8/1n6/K1P5/8/2k5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-15",
+          "fen": "8/8/1n6/K1P5/8/4k3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-16",
+          "fen": "8/8/1n6/K1P5/5k2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-17",
+          "fen": "8/8/1n6/K1P5/8/8/3k4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-18",
+          "fen": "8/8/2n5/1K1Pk3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-19",
+          "fen": "8/8/2n5/1K1P4/8/4k3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-20",
+          "fen": "8/8/2n5/1K1P4/5k2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-21",
+          "fen": "8/8/2n5/1K1P4/3k4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-22",
+          "fen": "8/8/3n4/2K1Pk2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-23",
+          "fen": "8/8/3n4/2K1P3/8/5k2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-24",
+          "fen": "8/8/3n4/2K1P3/6k1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "fails-white-a5-pawn-queens-despite-the-defendi-4",
+      "name": "White a5 pawn queens despite the defending knight on d8 (...",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "White a5 pawn queens despite the defending knight on d8 (win for White)",
+      "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
+          "fenAfter": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ne6+",
+          "moveUci": "d8e6",
+          "fenBefore": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2",
+          "fenAfter": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Nd4",
+          "moveUci": "e6d4",
+          "fenBefore": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2",
+          "fenAfter": "8/8/PK6/8/k2n4/8/8/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/PK6/8/k2n4/8/8/8 w - - 3 3",
+          "fenAfter": "8/P7/1K6/8/k2n4/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a4b3",
+          "fenBefore": "8/P7/1K6/8/k2n4/8/8/8 b - - 0 3",
+          "fenAfter": "8/P7/1K6/8/3n4/1k6/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/P7/1K6/8/3n4/1k6/8/8 w - - 1 4",
+          "fenAfter": "8/P7/8/2K5/3n4/1k6/8/8 b - - 2 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/P7/8/2K5/3n4/1k6/8/8 b - - 2 4",
+          "fenAfter": "8/P7/8/2K5/3n4/2k5/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P7/8/2K5/3n4/2k5/8/8 w - - 3 5",
+          "fenAfter": "Q7/8/8/2K5/3n4/2k5/8/8 b - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-1",
+          "fen": "4n3/8/8/5K1P/7k/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-2",
+          "fen": "3n4/8/8/P1K5/8/k7/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-3",
+          "fen": "3n4/8/8/P1K5/8/1k6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-4",
+          "fen": "3n4/8/8/P1K5/8/8/k7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-5",
+          "fen": "4n3/8/8/1P1K4/8/1k6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-6",
+          "fen": "5n2/8/8/2P1K3/8/2k5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "fails-white-c3-pawn-queens-despite-the-defendi-7",
+      "name": "White c3 pawn queens despite the defending knight on b4 (...",
+      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
+      "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
+      "startFen": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "cxb4",
+          "moveUci": "c3b4",
+          "fenBefore": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "b2b3",
+          "fenBefore": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1",
+          "fenAfter": "8/8/8/8/1P6/1k6/3K4/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/8/1P6/1k6/3K4/8 w - - 1 2",
+          "fenAfter": "8/8/8/1P6/8/1k6/3K4/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/1P6/8/1k6/3K4/8 b - - 0 2",
+          "fenAfter": "8/8/8/1P6/1k6/8/3K4/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/8/1P6/1k6/8/3K4/8 w - - 1 3",
+          "fenAfter": "8/8/1P6/8/1k6/8/3K4/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b4c5",
+          "fenBefore": "8/8/1P6/8/1k6/8/3K4/8 b - - 0 3",
+          "fenAfter": "8/8/1P6/2k5/8/8/3K4/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1P6/2k5/8/8/3K4/8 w - - 1 4",
+          "fenAfter": "8/1P6/8/2k5/8/8/3K4/8 b - - 0 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/1P6/8/2k5/8/8/3K4/8 b - - 0 4",
+          "fenAfter": "8/1P6/2k5/8/8/8/3K4/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/2k5/8/8/8/3K4/8 w - - 1 5",
+          "fenAfter": "1Q6/8/2k5/8/8/8/3K4/8 b - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-1",
+          "fen": "8/8/8/8/n7/1P6/k1K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-2",
+          "fen": "8/8/8/8/2n5/3P4/2k1K3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-3",
+          "fen": "8/8/8/8/3n4/4P3/3k1K2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-4",
+          "fen": "8/8/8/8/4n3/5P2/4k1K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-5",
+          "fen": "8/8/8/8/5n2/6P1/5k1K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-6",
+          "fen": "8/8/8/8/6n1/5P2/4K1k1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-7",
+          "fen": "8/8/8/8/3n4/2P5/1K1k4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-8",
+          "fen": "8/8/8/8/4n3/3P4/2K1k3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-9",
+          "fen": "8/8/8/8/5n2/4P3/3K1k2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-10",
+          "fen": "8/8/8/8/7n/6P1/5K1k/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-11",
+          "fen": "8/8/8/8/1n6/2P5/k2K4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-12",
+          "fen": "8/8/8/8/1n6/2P5/3K4/1k6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-13",
+          "fen": "8/8/8/8/1n6/2P5/3K4/k7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-14",
+          "fen": "8/8/8/8/n7/1P6/2K5/k7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-15",
+          "fen": "8/8/8/8/2n5/3P4/4K3/2k5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-16",
+          "fen": "8/8/8/8/2n5/3P4/1k2K3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-17",
+          "fen": "8/8/8/8/3n4/4P3/5K2/3k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        },
+        {
+          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-18",
+          "fen": "8/8/8/8/3n4/4P3/2k2K2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk--1,0"
         }
       ]
     },
@@ -3854,309 +4607,6 @@
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "fails-white-a5-pawn-queens-despite-the-defendi-3",
-      "name": "White a5 pawn queens despite the defending knight on b6 (...",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "White a5 pawn queens despite the defending knight on b6 (win for White)",
-      "startFen": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "axb6",
-          "moveUci": "a5b6",
-          "fenBefore": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a4b3",
-          "fenBefore": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1",
-          "fenAfter": "8/8/1P6/2K5/8/1k6/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "b7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1P6/2K5/8/1k6/8/8 w - - 1 2",
-          "fenAfter": "8/1P6/8/2K5/8/1k6/8/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc2",
-          "moveUci": "b3c2",
-          "fenBefore": "8/1P6/8/2K5/8/1k6/8/8 b - - 0 2",
-          "fenAfter": "8/1P6/8/2K5/8/8/2k5/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "c5d4",
-          "fenBefore": "8/1P6/8/2K5/8/8/2k5/8 w - - 1 3",
-          "fenAfter": "8/1P6/8/8/3K4/8/2k5/8 b - - 2 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd1",
-          "moveUci": "c2d1",
-          "fenBefore": "8/1P6/8/8/3K4/8/2k5/8 b - - 2 3",
-          "fenAfter": "8/1P6/8/8/3K4/8/8/3k4 w - - 3 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "b8=Q",
-          "moveUci": "b7b8q",
-          "fenBefore": "8/1P6/8/8/3K4/8/8/3k4 w - - 3 4",
-          "fenAfter": "1Q6/8/8/8/3K4/8/8/3k4 b - - 0 4"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-1",
-          "fen": "8/8/2n5/1P1K4/1k6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-2",
-          "fen": "8/8/3n4/2P1K3/2k5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-3",
-          "fen": "8/8/4n3/3P1K2/3k4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-4",
-          "fen": "8/8/5n2/4P1K1/4k3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-5",
-          "fen": "8/8/6n1/5K1P/7k/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-6",
-          "fen": "8/8/3n4/2K1P3/4k3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-7",
-          "fen": "8/8/4n3/3K1P2/5k2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-8",
-          "fen": "8/8/5n2/4K1P1/6k1/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-9",
-          "fen": "8/8/1n6/P1K5/8/k7/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-10",
-          "fen": "8/8/1n6/P1K5/8/1k6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-11",
-          "fen": "8/8/1n6/P1K5/8/8/k7/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-12",
-          "fen": "8/8/2n5/1P1K4/8/1k6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-13",
-          "fen": "8/8/2n5/1P1K4/k7/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-14",
-          "fen": "8/8/3n4/2P1K3/8/2k5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-3-variant-15",
-          "fen": "8/8/3n4/2P1K3/1k6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "fails-white-a5-pawn-queens-despite-the-defendi-4",
-      "name": "White a5 pawn queens despite the defending knight on d8 (...",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "White a5 pawn queens despite the defending knight on d8 (win for White)",
-      "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
-          "fenAfter": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ne6+",
-          "moveUci": "d8e6",
-          "fenBefore": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1",
-          "fenAfter": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "c5b6",
-          "fenBefore": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2",
-          "fenAfter": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Nd4",
-          "moveUci": "e6d4",
-          "fenBefore": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2",
-          "fenAfter": "8/8/PK6/8/k2n4/8/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/8/PK6/8/k2n4/8/8/8 w - - 3 3",
-          "fenAfter": "8/P7/1K6/8/k2n4/8/8/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a4b3",
-          "fenBefore": "8/P7/1K6/8/k2n4/8/8/8 b - - 0 3",
-          "fenAfter": "8/P7/1K6/8/3n4/1k6/8/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "b6c5",
-          "fenBefore": "8/P7/1K6/8/3n4/1k6/8/8 w - - 1 4",
-          "fenAfter": "8/P7/8/2K5/3n4/1k6/8/8 b - - 2 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc3",
-          "moveUci": "b3c3",
-          "fenBefore": "8/P7/8/2K5/3n4/1k6/8/8 b - - 2 4",
-          "fenAfter": "8/P7/8/2K5/3n4/2k5/8/8 w - - 3 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "a8=Q",
-          "moveUci": "a7a8q",
-          "fenBefore": "8/P7/8/2K5/3n4/2k5/8/8 w - - 3 5",
-          "fenAfter": "Q7/8/8/2K5/3n4/2k5/8/8 b - - 0 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-1",
-          "fen": "4n3/8/8/5K1P/7k/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-2",
-          "fen": "3n4/8/8/P1K5/8/k7/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-3",
-          "fen": "3n4/8/8/P1K5/8/1k6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-4",
-          "fen": "3n4/8/8/P1K5/8/8/k7/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-5",
-          "fen": "4n3/8/8/1P1K4/8/1k6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-a5-pawn-queens-despite-the-defendi-4-variant-6",
-          "fen": "5n2/8/8/2P1K3/8/2k5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,-1"
         }
       ]
     },
@@ -4684,218 +5134,6 @@
         {
           "id": "fails-white-c2-pawn-queens-despite-the-defendi-6-variant-13",
           "fen": "8/8/8/8/8/3n4/4P3/2k2K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "fails-white-c3-pawn-queens-despite-the-defendi-7",
-      "name": "White c3 pawn queens despite the defending knight on b4 (...",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
-      "startFen": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "cxb4",
-          "moveUci": "c3b4",
-          "fenBefore": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "b2b3",
-          "fenBefore": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/1k6/3K4/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "b5",
-          "moveUci": "b4b5",
-          "fenBefore": "8/8/8/8/1P6/1k6/3K4/8 w - - 1 2",
-          "fenAfter": "8/8/8/1P6/8/1k6/3K4/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/1P6/8/1k6/3K4/8 b - - 0 2",
-          "fenAfter": "8/8/8/1P6/1k6/8/3K4/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "b6",
-          "moveUci": "b5b6",
-          "fenBefore": "8/8/8/1P6/1k6/8/3K4/8 w - - 1 3",
-          "fenAfter": "8/8/1P6/8/1k6/8/3K4/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "b4c5",
-          "fenBefore": "8/8/1P6/8/1k6/8/3K4/8 b - - 0 3",
-          "fenAfter": "8/8/1P6/2k5/8/8/3K4/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "b7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1P6/2k5/8/8/3K4/8 w - - 1 4",
-          "fenAfter": "8/1P6/8/2k5/8/8/3K4/8 b - - 0 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/1P6/8/2k5/8/8/3K4/8 b - - 0 4",
-          "fenAfter": "8/1P6/2k5/8/8/8/3K4/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "b8=Q",
-          "moveUci": "b7b8q",
-          "fenBefore": "8/1P6/2k5/8/8/8/3K4/8 w - - 1 5",
-          "fenAfter": "1Q6/8/2k5/8/8/8/3K4/8 b - - 0 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-1",
-          "fen": "8/8/8/8/n7/1P6/k1K5/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-2",
-          "fen": "8/8/8/8/2n5/3P4/2k1K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-3",
-          "fen": "8/8/8/8/3n4/4P3/3k1K2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-4",
-          "fen": "8/8/8/8/4n3/5P2/4k1K1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-5",
-          "fen": "8/8/8/8/5n2/6P1/5k1K/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-6",
-          "fen": "8/8/8/8/6n1/5P2/4K1k1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-7",
-          "fen": "8/8/8/8/3n4/2P5/1K1k4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-8",
-          "fen": "8/8/8/8/4n3/3P4/2K1k3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-9",
-          "fen": "8/8/8/8/5n2/4P3/3K1k2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-10",
-          "fen": "8/8/8/8/7n/6P1/5K1k/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-11",
-          "fen": "8/8/8/8/1n6/2P5/k2K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-12",
-          "fen": "8/8/8/8/1n6/2P5/3K4/1k6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-13",
-          "fen": "8/8/8/8/1n6/2P5/3K4/k7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-14",
-          "fen": "8/8/8/8/n7/1P6/2K5/k7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-15",
-          "fen": "8/8/8/8/2n5/3P4/4K3/2k5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-16",
-          "fen": "8/8/8/8/2n5/3P4/1k2K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-17",
-          "fen": "8/8/8/8/3n4/4P3/5K2/3k4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c3-pawn-queens-despite-the-defendi-7-variant-18",
-          "fen": "8/8/8/8/3n4/4P3/2k2K2/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"
@@ -5555,244 +5793,6 @@
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "White c5 pawn queens despite the defending knight on b6 (...",
-      "techniqueSummary": "A lone knight against a passed pawn: catching it, winning it, or failing to stop it.",
-      "distinctnessNote": "White c5 pawn queens despite the defending knight on b6 (win for White)",
-      "startFen": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "cxb6",
-          "moveUci": "c5b6",
-          "fenBefore": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "d4d3",
-          "fenBefore": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1",
-          "fenAfter": "8/8/1P6/K7/8/3k4/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ka6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/8/1P6/K7/8/3k4/8/8 w - - 1 2",
-          "fenAfter": "8/8/KP6/8/8/3k4/8/8 b - - 2 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "d3d4",
-          "fenBefore": "8/8/KP6/8/8/3k4/8/8 b - - 2 2",
-          "fenAfter": "8/8/KP6/8/3k4/8/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "b7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/KP6/8/3k4/8/8/8 w - - 3 3",
-          "fenAfter": "8/1P6/K7/8/3k4/8/8/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "d4e3",
-          "fenBefore": "8/1P6/K7/8/3k4/8/8/8 b - - 0 3",
-          "fenAfter": "8/1P6/K7/8/8/4k3/8/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "b8=Q",
-          "moveUci": "b7b8q",
-          "fenBefore": "8/1P6/K7/8/8/4k3/8/8 w - - 1 4",
-          "fenAfter": "1Q6/8/K7/8/8/4k3/8/8 b - - 0 4"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-1",
-          "fen": "8/8/2n5/1K1P4/4k3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-2",
-          "fen": "8/8/3n4/2K1P3/5k2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-3",
-          "fen": "8/8/4n3/3K1P2/6k1/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-4",
-          "fen": "8/8/5n2/4K1P1/7k/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-5",
-          "fen": "8/8/6n1/5P1K/4k3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-6",
-          "fen": "8/8/3n4/2P1K3/1k6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-7",
-          "fen": "8/8/4n3/3P1K2/2k5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-8",
-          "fen": "8/8/5n2/4P1K1/3k4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-9",
-          "fen": "8/8/1n6/K1P5/4k3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-10",
-          "fen": "8/8/1n6/K1P5/2k5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-11",
-          "fen": "8/8/1n6/K1Pk4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-12",
-          "fen": "8/8/1n6/K1P5/8/3k4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-13",
-          "fen": "8/8/1n6/K1P1k3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-14",
-          "fen": "8/8/1n6/K1P5/8/2k5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-15",
-          "fen": "8/8/1n6/K1P5/8/4k3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-16",
-          "fen": "8/8/1n6/K1P5/5k2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-17",
-          "fen": "8/8/1n6/K1P5/8/8/3k4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-18",
-          "fen": "8/8/2n5/1K1Pk3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-19",
-          "fen": "8/8/2n5/1K1P4/8/4k3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-20",
-          "fen": "8/8/2n5/1K1P4/5k2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-21",
-          "fen": "8/8/2n5/1K1P4/3k4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-22",
-          "fen": "8/8/3n4/2K1Pk2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-23",
-          "fen": "8/8/3n4/2K1P3/8/5k2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,-1"
-        },
-        {
-          "id": "fails-white-c5-pawn-queens-despite-the-defendi-10-variant-24",
-          "fen": "8/8/3n4/2K1P3/6k1/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-1,0"
         }
       ]
     }

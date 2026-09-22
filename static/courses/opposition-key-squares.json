@@ -5,6 +5,947 @@
   "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
   "lines": [
     {
+      "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5",
+      "name": "e5 pawn, king d6 vs king d8, White to move (win)",
+      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
+      "distinctnessNote": "e5 pawn, king d6 vs king d8, White to move (win)",
+      "startFen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "fenAfter": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/3KPk2/8/8/8/8/8/8 b - - 2 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "8/3KPk2/8/8/8/8/8/8 b - - 2 3",
+          "fenAfter": "8/3KP3/6k1/8/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/3KP3/6k1/8/8/8/8/8 w - - 3 4",
+          "fenAfter": "4Q3/3K4/6k1/8/8/8/8/8 b - - 0 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-1",
+          "fen": "k7/8/K7/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-2",
+          "fen": "1k6/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-3",
+          "fen": "2k5/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-4",
+          "fen": "4k3/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-5",
+          "fen": "5k2/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-6",
+          "fen": "4k3/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-7",
+          "fen": "2k5/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-8",
+          "fen": "3k4/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-9",
+          "fen": "5k2/8/5K2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-10",
+          "fen": "6k1/8/6K1/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-11",
+          "fen": "7k/8/7K/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+3"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-12",
+          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-13",
+          "fen": "2k5/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-14",
+          "fen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-15",
+          "fen": "1k6/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-16",
+          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-17",
+          "fen": "k7/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-18",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-19",
+          "fen": "1k6/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-20",
+          "fen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-21",
+          "fen": "3k4/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-22",
+          "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-23",
+          "fen": "4k3/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
+      "name": "e5 pawn, king d6 vs king f8, White to move (win)",
+      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
+      "distinctnessNote": "e5 pawn, king d6 vs king f8, White to move (win)",
+      "startFen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "fenAfter": "5k2/8/3KP3/8/8/8/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5k2/8/3KP3/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "6k1/8/3KP3/8/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "6k1/8/3KP3/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "6k1/2K5/4P3/8/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/2K5/4P3/8/8/8/8/8 b - - 2 2",
+          "fenAfter": "5k2/2K5/4P3/8/8/8/8/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "5k2/2K5/4P3/8/8/8/8/8 w - - 3 3",
+          "fenAfter": "5k2/3K4/4P3/8/8/8/8/8 b - - 4 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f8g7",
+          "fenBefore": "5k2/3K4/4P3/8/8/8/8/8 b - - 4 3",
+          "fenAfter": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 4",
+          "fenAfter": "8/3KP1k1/8/8/8/8/8/8 b - - 0 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/3KP1k1/8/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "8/3KP3/5k2/8/8/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "e8=Q",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/3KP3/5k2/8/8/8/8/8 w - - 1 5",
+          "fenAfter": "4Q3/3K4/5k2/8/8/8/8/8 b - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-1",
+          "fen": "2k5/8/K7/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-2",
+          "fen": "3k4/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-3",
+          "fen": "4k3/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-4",
+          "fen": "6k1/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-5",
+          "fen": "7k/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-6",
+          "fen": "2k5/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-7",
+          "fen": "k7/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-8",
+          "fen": "1k6/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-9",
+          "fen": "3k4/8/5K2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-10",
+          "fen": "4k3/8/6K1/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-11",
+          "fen": "5k2/8/7K/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+3"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-12",
+          "fen": "6k1/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-13",
+          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-14",
+          "fen": "8/5k2/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-15",
+          "fen": "8/6k1/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-16",
+          "fen": "7k/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-17",
+          "fen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-18",
+          "fen": "8/8/3K1k2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-19",
+          "fen": "8/3k4/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-0,-1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-20",
+          "fen": "4k3/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-21",
+          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk--1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-22",
+          "fen": "8/4k3/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,-1"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-23",
+          "fen": "5k2/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-24",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11",
+      "name": "c4 pawn, king d6 vs king c8, White to move (win)",
+      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
+      "distinctnessNote": "c4 pawn, king d6 vs king c8, White to move (win)",
+      "startFen": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
+          "fenAfter": "2k5/8/3K4/2P5/8/8/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "c8b8",
+          "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 b - - 0 1",
+          "fenAfter": "1k6/8/3K4/2P5/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "1k6/8/3K4/2P5/8/8/8/8 w - - 1 2",
+          "fenAfter": "1k6/8/2PK4/8/8/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k6/8/2PK4/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "8/k7/2PK4/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/k7/2PK4/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/k1P5/3K4/8/8/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a7b7",
+          "fenBefore": "8/k1P5/3K4/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "8/1kP5/3K4/8/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1kP5/3K4/8/8/8/8/8 w - - 1 4",
+          "fenAfter": "8/1kPK4/8/8/8/8/8/8 b - - 2 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/1kPK4/8/8/8/8/8/8 b - - 2 4",
+          "fenAfter": "8/2PK4/k7/8/8/8/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c8=Q+",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2PK4/k7/8/8/8/8/8 w - - 3 5",
+          "fenAfter": "2Q5/3K4/k7/8/8/8/8/8 b - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-1",
+          "fen": "1k6/8/2K5/8/1P6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-2",
+          "fen": "3k4/8/4K3/8/3P4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-3",
+          "fen": "4k3/8/5K2/8/4P3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-4",
+          "fen": "5k2/8/6K1/8/5P2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-5",
+          "fen": "6k1/8/7K/8/6P1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-6",
+          "fen": "5k2/8/4K3/8/5P2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-7",
+          "fen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-8",
+          "fen": "3k4/8/2K5/8/3P4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-9",
+          "fen": "4k3/8/3K4/8/4P3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-10",
+          "fen": "6k1/8/5K2/8/6P1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-11",
+          "fen": "3k4/8/3K4/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-12",
+          "fen": "1k6/8/3K4/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-13",
+          "fen": "8/1k6/3K4/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-14",
+          "fen": "4k3/8/3K4/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-15",
+          "fen": "k7/8/3K4/8/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-16",
+          "fen": "2k5/8/2K5/8/1P6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-17",
+          "fen": "k7/8/2K5/8/1P6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk--1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-18",
+          "fen": "4k3/8/4K3/8/3P4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-19",
+          "fen": "2k5/8/4K3/8/3P4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-20",
+          "fen": "5k2/8/5K2/8/4P3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-1,0"
+        },
+        {
+          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-21",
+          "fen": "3k4/8/5K2/8/4P3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8",
+      "name": "f5 pawn, king f6 vs king f8, White to move (win)",
+      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
+      "distinctnessNote": "f5 pawn, king f6 vs king f8, White to move (win)",
+      "startFen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f6g6",
+          "fenBefore": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
+          "fenAfter": "5k2/8/6K1/5P2/8/8/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5k2/8/6K1/5P2/8/8/8/8 b - - 1 1",
+          "fenAfter": "6k1/8/6K1/5P2/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "6k1/8/6K1/5P2/8/8/8/8 w - - 2 2",
+          "fenAfter": "6k1/8/5K2/5P2/8/8/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/8/5K2/5P2/8/8/8/8 b - - 3 2",
+          "fenAfter": "7k/8/5K2/5P2/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "7k/8/5K2/5P2/8/8/8/8 w - - 4 3",
+          "fenAfter": "7k/8/4K3/5P2/8/8/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7k/8/4K3/5P2/8/8/8/8 b - - 5 3",
+          "fenAfter": "8/6k1/4K3/5P2/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "f6+",
+          "moveUci": "f5f6",
+          "fenBefore": "8/6k1/4K3/5P2/8/8/8/8 w - - 6 4",
+          "fenAfter": "8/6k1/4KP2/8/8/8/8/8 b - - 0 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "8/6k1/4KP2/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "8/7k/4KP2/8/8/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "f7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/7k/4KP2/8/8/8/8/8 w - - 1 5",
+          "fenAfter": "8/5P1k/4K3/8/8/8/8/8 b - - 0 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "h7g7",
+          "fenBefore": "8/5P1k/4K3/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/5Pk1/4K3/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/5Pk1/4K3/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/4KPk1/8/8/8/8/8/8 b - - 2 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "8/4KPk1/8/8/8/8/8/8 b - - 2 6",
+          "fenAfter": "8/4KP2/6k1/8/8/8/8/8 w - - 3 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "f8=Q",
+          "moveUci": "f7f8q",
+          "fenBefore": "8/4KP2/6k1/8/8/8/8/8 w - - 3 7",
+          "fenAfter": "5Q2/4K3/6k1/8/8/8/8/8 b - - 0 7"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-1",
+          "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--4"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-2",
+          "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-3",
+          "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-4",
+          "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-5",
+          "fen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-6",
+          "fen": "6k1/8/5K2/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-7",
+          "fen": "4k3/8/5K2/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-8",
+          "fen": "7k/8/5K2/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-9",
+          "fen": "3k4/8/5K2/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-10",
+          "fen": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-11",
+          "fen": "2k5/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk--1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-12",
+          "fen": "5k2/8/4K3/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-13",
+          "fen": "3k4/8/4K3/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk--1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-14",
+          "fen": "7k/8/6K1/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-15",
+          "fen": "5k2/8/6K1/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
       "id": "win-e3-pawn-king-e4-vs-king-e7-white-to-move-1",
       "name": "e3 pawn, king e4 vs king e7, White to move (win)",
       "techniqueSummary": "King and pawn vs king: opposition and key squares.",
@@ -1373,491 +2314,6 @@
       ]
     },
     {
-      "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5",
-      "name": "e5 pawn, king d6 vs king d8, White to move (win)",
-      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
-      "distinctnessNote": "e5 pawn, king d6 vs king d8, White to move (win)",
-      "startFen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "e6",
-          "moveUci": "e5e6",
-          "fenBefore": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "fenAfter": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "d8e8",
-          "fenBefore": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
-          "fenAfter": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "e7",
-          "moveUci": "e6e7",
-          "fenBefore": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2",
-          "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "e8f7",
-          "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2",
-          "fenAfter": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/3KPk2/8/8/8/8/8/8 b - - 2 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "f7g6",
-          "fenBefore": "8/3KPk2/8/8/8/8/8/8 b - - 2 3",
-          "fenAfter": "8/3KP3/6k1/8/8/8/8/8 w - - 3 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "e8=Q+",
-          "moveUci": "e7e8q",
-          "fenBefore": "8/3KP3/6k1/8/8/8/8/8 w - - 3 4",
-          "fenAfter": "4Q3/3K4/6k1/8/8/8/8/8 b - - 0 4"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-1",
-          "fen": "k7/8/K7/1P6/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-2",
-          "fen": "1k6/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-3",
-          "fen": "2k5/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-4",
-          "fen": "4k3/8/4K3/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-5",
-          "fen": "5k2/8/5K2/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-6",
-          "fen": "4k3/8/4K3/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-7",
-          "fen": "2k5/8/2K5/1P6/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-8",
-          "fen": "3k4/8/3K4/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-9",
-          "fen": "5k2/8/5K2/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-10",
-          "fen": "6k1/8/6K1/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-11",
-          "fen": "7k/8/7K/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-12",
-          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-13",
-          "fen": "2k5/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-14",
-          "fen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-15",
-          "fen": "1k6/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-16",
-          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-17",
-          "fen": "k7/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-18",
-          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-19",
-          "fen": "1k6/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-20",
-          "fen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-21",
-          "fen": "3k4/8/4K3/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-22",
-          "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5-variant-23",
-          "fen": "4k3/8/5K2/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
-      "name": "e5 pawn, king d6 vs king f8, White to move (win)",
-      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
-      "distinctnessNote": "e5 pawn, king d6 vs king f8, White to move (win)",
-      "startFen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "e6",
-          "moveUci": "e5e6",
-          "fenBefore": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "fenAfter": "5k2/8/3KP3/8/8/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "f8g8",
-          "fenBefore": "5k2/8/3KP3/8/8/8/8/8 b - - 0 1",
-          "fenAfter": "6k1/8/3KP3/8/8/8/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kc7",
-          "moveUci": "d6c7",
-          "fenBefore": "6k1/8/3KP3/8/8/8/8/8 w - - 1 2",
-          "fenAfter": "6k1/2K5/4P3/8/8/8/8/8 b - - 2 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "g8f8",
-          "fenBefore": "6k1/2K5/4P3/8/8/8/8/8 b - - 2 2",
-          "fenAfter": "5k2/2K5/4P3/8/8/8/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "c7d7",
-          "fenBefore": "5k2/2K5/4P3/8/8/8/8/8 w - - 3 3",
-          "fenAfter": "5k2/3K4/4P3/8/8/8/8/8 b - - 4 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "f8g7",
-          "fenBefore": "5k2/3K4/4P3/8/8/8/8/8 b - - 4 3",
-          "fenAfter": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "e7",
-          "moveUci": "e6e7",
-          "fenBefore": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 4",
-          "fenAfter": "8/3KP1k1/8/8/8/8/8/8 b - - 0 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/3KP1k1/8/8/8/8/8/8 b - - 0 4",
-          "fenAfter": "8/3KP3/5k2/8/8/8/8/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "e8=Q",
-          "moveUci": "e7e8q",
-          "fenBefore": "8/3KP3/5k2/8/8/8/8/8 w - - 1 5",
-          "fenAfter": "4Q3/3K4/5k2/8/8/8/8/8 b - - 0 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-1",
-          "fen": "2k5/8/K7/1P6/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-2",
-          "fen": "3k4/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-3",
-          "fen": "4k3/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-4",
-          "fen": "6k1/8/4K3/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-5",
-          "fen": "7k/8/5K2/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-6",
-          "fen": "2k5/8/4K3/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-7",
-          "fen": "k7/8/2K5/1P6/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-8",
-          "fen": "1k6/8/3K4/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-9",
-          "fen": "3k4/8/5K2/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-10",
-          "fen": "4k3/8/6K1/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-11",
-          "fen": "5k2/8/7K/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-12",
-          "fen": "6k1/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-13",
-          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-14",
-          "fen": "8/5k2/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-15",
-          "fen": "8/6k1/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-16",
-          "fen": "7k/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-17",
-          "fen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-18",
-          "fen": "8/8/3K1k2/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-19",
-          "fen": "8/3k4/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-20",
-          "fen": "4k3/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-21",
-          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-22",
-          "fen": "8/4k3/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-23",
-          "fen": "5k2/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6-variant-24",
-          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
       "id": "win-e5-pawn-king-d5-vs-king-d8-white-to-move-7",
       "name": "e5 pawn, king d5 vs king d8, White to move (win)",
       "techniqueSummary": "King and pawn vs king: opposition and key squares.",
@@ -2196,229 +2652,6 @@
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8",
-      "name": "f5 pawn, king f6 vs king f8, White to move (win)",
-      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
-      "distinctnessNote": "f5 pawn, king f6 vs king f8, White to move (win)",
-      "startFen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kg6",
-          "moveUci": "f6g6",
-          "fenBefore": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
-          "fenAfter": "5k2/8/6K1/5P2/8/8/8/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "f8g8",
-          "fenBefore": "5k2/8/6K1/5P2/8/8/8/8 b - - 1 1",
-          "fenAfter": "6k1/8/6K1/5P2/8/8/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g6f6",
-          "fenBefore": "6k1/8/6K1/5P2/8/8/8/8 w - - 2 2",
-          "fenAfter": "6k1/8/5K2/5P2/8/8/8/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kh8",
-          "moveUci": "g8h8",
-          "fenBefore": "6k1/8/5K2/5P2/8/8/8/8 b - - 3 2",
-          "fenAfter": "7k/8/5K2/5P2/8/8/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "f6e6",
-          "fenBefore": "7k/8/5K2/5P2/8/8/8/8 w - - 4 3",
-          "fenAfter": "7k/8/4K3/5P2/8/8/8/8 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/8/4K3/5P2/8/8/8/8 b - - 5 3",
-          "fenAfter": "8/6k1/4K3/5P2/8/8/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "f6+",
-          "moveUci": "f5f6",
-          "fenBefore": "8/6k1/4K3/5P2/8/8/8/8 w - - 6 4",
-          "fenAfter": "8/6k1/4KP2/8/8/8/8/8 b - - 0 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "g7h7",
-          "fenBefore": "8/6k1/4KP2/8/8/8/8/8 b - - 0 4",
-          "fenAfter": "8/7k/4KP2/8/8/8/8/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "f7",
-          "moveUci": "f6f7",
-          "fenBefore": "8/7k/4KP2/8/8/8/8/8 w - - 1 5",
-          "fenAfter": "8/5P1k/4K3/8/8/8/8/8 b - - 0 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h7g7",
-          "fenBefore": "8/5P1k/4K3/8/8/8/8/8 b - - 0 5",
-          "fenAfter": "8/5Pk1/4K3/8/8/8/8/8 w - - 1 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "e6e7",
-          "fenBefore": "8/5Pk1/4K3/8/8/8/8/8 w - - 1 6",
-          "fenAfter": "8/4KPk1/8/8/8/8/8/8 b - - 2 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "g7g6",
-          "fenBefore": "8/4KPk1/8/8/8/8/8/8 b - - 2 6",
-          "fenAfter": "8/4KP2/6k1/8/8/8/8/8 w - - 3 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "f8=Q",
-          "moveUci": "f7f8q",
-          "fenBefore": "8/4KP2/6k1/8/8/8/8/8 w - - 3 7",
-          "fenAfter": "5Q2/4K3/6k1/8/8/8/8/8 b - - 0 7"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-1",
-          "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--4"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-2",
-          "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-3",
-          "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-4",
-          "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-5",
-          "fen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-6",
-          "fen": "6k1/8/5K2/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-7",
-          "fen": "4k3/8/5K2/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-8",
-          "fen": "7k/8/5K2/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-9",
-          "fen": "3k4/8/5K2/5P2/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-10",
-          "fen": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-11",
-          "fen": "2k5/8/3K4/3P4/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-12",
-          "fen": "5k2/8/4K3/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-13",
-          "fen": "3k4/8/4K3/4P3/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-14",
-          "fen": "7k/8/6K1/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8-variant-15",
-          "fen": "5k2/8/6K1/6P1/8/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
         }
       ]
     },
@@ -3058,239 +3291,6 @@
         {
           "id": "win-c3-pawn-king-c5-vs-king-c7-white-to-move-10-variant-21",
           "fen": "8/3k4/8/4K3/8/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11",
-      "name": "c4 pawn, king d6 vs king c8, White to move (win)",
-      "techniqueSummary": "King and pawn vs king: opposition and key squares.",
-      "distinctnessNote": "c4 pawn, king d6 vs king c8, White to move (win)",
-      "startFen": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "c5",
-          "moveUci": "c4c5",
-          "fenBefore": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "2k5/8/3K4/2P5/8/8/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "c8b8",
-          "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 b - - 0 1",
-          "fenAfter": "1k6/8/3K4/2P5/8/8/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "1k6/8/3K4/2P5/8/8/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/2PK4/8/8/8/8/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b8a7",
-          "fenBefore": "1k6/8/2PK4/8/8/8/8/8 b - - 0 2",
-          "fenAfter": "8/k7/2PK4/8/8/8/8/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/k7/2PK4/8/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/k1P5/3K4/8/8/8/8/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a7b7",
-          "fenBefore": "8/k1P5/3K4/8/8/8/8/8 b - - 0 3",
-          "fenAfter": "8/1kP5/3K4/8/8/8/8/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/1kP5/3K4/8/8/8/8/8 w - - 1 4",
-          "fenAfter": "8/1kPK4/8/8/8/8/8/8 b - - 2 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "b7a6",
-          "fenBefore": "8/1kPK4/8/8/8/8/8/8 b - - 2 4",
-          "fenAfter": "8/2PK4/k7/8/8/8/8/8 w - - 3 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "c8=Q+",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2PK4/k7/8/8/8/8/8 w - - 3 5",
-          "fenAfter": "2Q5/3K4/k7/8/8/8/8/8 b - - 0 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-1",
-          "fen": "1k6/8/2K5/8/1P6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-2",
-          "fen": "3k4/8/4K3/8/3P4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-3",
-          "fen": "4k3/8/5K2/8/4P3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-4",
-          "fen": "5k2/8/6K1/8/5P2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-5",
-          "fen": "6k1/8/7K/8/6P1/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-6",
-          "fen": "5k2/8/4K3/8/5P2/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-7",
-          "fen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-8",
-          "fen": "3k4/8/2K5/8/3P4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-9",
-          "fen": "4k3/8/3K4/8/4P3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-10",
-          "fen": "6k1/8/5K2/8/6P1/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-11",
-          "fen": "3k4/8/3K4/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-12",
-          "fen": "1k6/8/3K4/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-13",
-          "fen": "8/1k6/3K4/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-14",
-          "fen": "4k3/8/3K4/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-15",
-          "fen": "k7/8/3K4/8/2P5/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-16",
-          "fen": "2k5/8/2K5/8/1P6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-17",
-          "fen": "k7/8/2K5/8/1P6/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-18",
-          "fen": "4k3/8/4K3/8/3P4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-19",
-          "fen": "2k5/8/4K3/8/3P4/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-20",
-          "fen": "5k2/8/5K2/8/4P3/8/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-1,0"
-        },
-        {
-          "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11-variant-21",
-          "fen": "3k4/8/5K2/8/4P3/8/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"

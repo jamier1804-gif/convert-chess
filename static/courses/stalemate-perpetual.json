@@ -5,181 +5,6 @@
   "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
   "lines": [
     {
-      "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
-      "name": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
-      "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
-      "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rc2+",
-          "moveUci": "a2c2",
-          "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
-          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c3d4",
-          "fenBefore": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "c2d2",
-          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2",
-          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d4e5",
-          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
-          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "d2e2",
-          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3",
-          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e5f6",
-          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
-          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "e2f2",
-          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4",
-          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "f6e6",
-          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
-          "fenAfter": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "f2e2",
-          "fenBefore": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5",
-          "fenAfter": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "e6f5",
-          "fenBefore": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
-          "fenAfter": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "e2f2",
-          "fenBefore": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6",
-          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "f5g4",
-          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
-          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rg2+",
-          "moveUci": "f2g2",
-          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7",
-          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g4f5",
-          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
-          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "g2f2",
-          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8",
-          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "f5e4",
-          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
-          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "f2e2",
-          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9",
-          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e4d4",
-          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
-          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "e2d2",
-          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
-          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d4c4",
-          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
-          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
       "name": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
       "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
@@ -349,181 +174,6 @@
           "fenBefore": "8/8/1K6/8/6k1/8/8/8 b - - 17 10",
           "fenAfter": "8/8/1K6/8/8/5k2/8/8 w - - 18 11",
           "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf3."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
-      "name": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
-      "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
-      "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rb2+",
-          "moveUci": "a2b2",
-          "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
-          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb2+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Qc2",
-          "moveUci": "b3c2",
-          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra2",
-          "moveUci": "b2a2",
-          "fenBefore": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Qxa2+",
-          "moveUci": "c2a2",
-          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kxa2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 3",
-          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke2",
-          "moveUci": "d2e2",
-          "fenBefore": "8/8/8/8/8/8/K2k4/8 b - - 0 3",
-          "fenAfter": "8/8/8/8/8/8/K3k3/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ka3",
-          "moveUci": "a2a3",
-          "fenBefore": "8/8/8/8/8/8/K3k3/8 w - - 1 4",
-          "fenAfter": "8/8/8/8/8/K7/4k3/8 b - - 2 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "e2e3",
-          "fenBefore": "8/8/8/8/8/K7/4k3/8 b - - 2 4",
-          "fenAfter": "8/8/8/8/8/K3k3/8/8 w - - 3 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kb4",
-          "moveUci": "a3b4",
-          "fenBefore": "8/8/8/8/8/K3k3/8/8 w - - 3 5",
-          "fenAfter": "8/8/8/8/1K6/4k3/8/8 b - - 4 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e3d4",
-          "fenBefore": "8/8/8/8/1K6/4k3/8/8 b - - 4 5",
-          "fenAfter": "8/8/8/8/1K1k4/8/8/8 w - - 5 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kb3",
-          "moveUci": "b4b3",
-          "fenBefore": "8/8/8/8/1K1k4/8/8/8 w - - 5 6",
-          "fenAfter": "8/8/8/8/3k4/1K6/8/8 b - - 6 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "d4d3",
-          "fenBefore": "8/8/8/8/3k4/1K6/8/8 b - - 6 6",
-          "fenAfter": "8/8/8/8/8/1K1k4/8/8 w - - 7 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Ka4",
-          "moveUci": "b3a4",
-          "fenBefore": "8/8/8/8/8/1K1k4/8/8 w - - 7 7",
-          "fenAfter": "8/8/8/8/K7/3k4/8/8 b - - 8 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d3e4",
-          "fenBefore": "8/8/8/8/K7/3k4/8/8 b - - 8 7",
-          "fenAfter": "8/8/8/8/K3k3/8/8/8 w - - 9 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kb3",
-          "moveUci": "a4b3",
-          "fenBefore": "8/8/8/8/K3k3/8/8/8 w - - 9 8",
-          "fenAfter": "8/8/8/8/4k3/1K6/8/8 b - - 10 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "e4d5",
-          "fenBefore": "8/8/8/8/4k3/1K6/8/8 b - - 10 8",
-          "fenAfter": "8/8/8/3k4/8/1K6/8/8 w - - 11 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "b3c3",
-          "fenBefore": "8/8/8/3k4/8/1K6/8/8 w - - 11 9",
-          "fenAfter": "8/8/8/3k4/8/2K5/8/8 b - - 12 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d5e5",
-          "fenBefore": "8/8/8/3k4/8/2K5/8/8 b - - 12 9",
-          "fenAfter": "8/8/8/4k3/8/2K5/8/8 w - - 13 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/8/8/4k3/8/2K5/8/8 w - - 13 10",
-          "fenAfter": "8/8/8/4k3/8/8/2K5/8 b - - 14 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/8/8/4k3/8/8/2K5/8 b - - 14 10",
-          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 15 11",
-          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Ke4."
         }
       ],
       "planCheckpoints": [],
@@ -705,63 +355,700 @@
       "variants": []
     },
     {
-      "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
-      "name": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
+      "name": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
       "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
-      "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
-      "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+      "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "a2e2",
-          "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
-          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Re2+."
+          "moveSan": "Rxb3+",
+          "moveUci": "b1b3",
+          "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxb3+."
         },
         {
           "ply": 2,
           "mover": "black",
+          "moveSan": "Kxb3",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/1k6/8/K7 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "8/8/8/8/8/1k6/8/K7 w - - 0 2",
+          "fenAfter": "8/8/8/8/8/1k6/8/1K6 b - - 1 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/8/1k6/8/1K6 b - - 1 2",
+          "fenAfter": "8/8/8/8/1k6/8/8/1K6 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/8/8/8/1k6/8/8/1K6 w - - 2 3",
+          "fenAfter": "8/8/8/8/1k6/8/1K6/8 b - - 3 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/8/8/1k6/8/1K6/8 b - - 3 3",
+          "fenAfter": "8/8/8/8/2k5/8/1K6/8 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ka2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/2k5/8/1K6/8 w - - 4 4",
+          "fenAfter": "8/8/8/8/2k5/8/K7/8 b - - 5 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/8/8/2k5/8/K7/8 b - - 5 4",
+          "fenAfter": "8/8/8/8/3k4/8/K7/8 w - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb2",
+          "moveUci": "a2b2",
+          "fenBefore": "8/8/8/8/3k4/8/K7/8 w - - 6 5",
+          "fenAfter": "8/8/8/8/3k4/8/1K6/8 b - - 7 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/8/8/3k4/8/1K6/8 b - - 7 5",
+          "fenAfter": "8/8/8/3k4/8/8/1K6/8 w - - 8 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "b2b3",
+          "fenBefore": "8/8/8/3k4/8/8/1K6/8 w - - 8 6",
+          "fenAfter": "8/8/8/3k4/8/1K6/8/8 b - - 9 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/8/3k4/8/1K6/8/8 b - - 9 6",
+          "fenAfter": "8/8/8/4k3/8/1K6/8/8 w - - 10 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/4k3/8/1K6/8/8 w - - 10 7",
+          "fenAfter": "8/8/8/4k3/8/2K5/8/8 b - - 11 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/8/4k3/8/2K5/8/8 b - - 11 7",
+          "fenAfter": "8/8/8/8/4k3/2K5/8/8 w - - 12 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "c3c4",
+          "fenBefore": "8/8/8/8/4k3/2K5/8/8 w - - 12 8",
+          "fenAfter": "8/8/8/8/2K1k3/8/8/8 b - - 13 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/8/8/2K1k3/8/8/8 b - - 13 8",
+          "fenAfter": "8/8/8/4k3/2K5/8/8/8 w - - 14 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/8/4k3/2K5/8/8/8 w - - 14 9",
+          "fenAfter": "8/8/8/2K1k3/8/8/8/8 b - - 15 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/8/2K1k3/8/8/8/8 b - - 15 9",
+          "fenAfter": "8/8/8/2K5/5k2/8/8/8 w - - 16 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/8/8/2K5/5k2/8/8/8 w - - 16 10",
+          "fenAfter": "8/8/1K6/8/5k2/8/8/8 b - - 17 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/1K6/8/5k2/8/8/8 b - - 17 10",
+          "fenAfter": "8/8/1K6/5k2/8/8/8/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
+      "name": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
+      "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxc1",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
+          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxc1",
+          "moveUci": "d2c1",
+          "fenBefore": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/8/K1k5 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ka2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/8/K1k5 w - - 0 2",
+          "fenAfter": "8/8/8/8/8/8/K7/2k5 b - - 1 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
           "moveSan": "Kd1",
-          "moveUci": "e1d1",
-          "fenBefore": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2"
+          "moveUci": "c1d1",
+          "fenBefore": "8/8/8/8/8/8/K7/2k5 b - - 1 2",
+          "fenAfter": "8/8/8/8/8/8/K7/3k4 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "a2b3",
+          "fenBefore": "8/8/8/8/8/8/K7/3k4 w - - 2 3",
+          "fenAfter": "8/8/8/8/8/1K6/8/3k4 b - - 3 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/8/8/8/1K6/8/3k4 b - - 3 3",
+          "fenAfter": "8/8/8/8/8/1K6/3k4/8 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ka4",
+          "moveUci": "b3a4",
+          "fenBefore": "8/8/8/8/8/1K6/3k4/8 w - - 4 4",
+          "fenAfter": "8/8/8/8/K7/8/3k4/8 b - - 5 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/8/K7/8/3k4/8 b - - 5 4",
+          "fenAfter": "8/8/8/8/K7/4k3/8/8 w - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/8/8/8/K7/4k3/8/8 w - - 6 5",
+          "fenAfter": "8/8/8/K7/8/4k3/8/8 b - - 7 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e3d4",
+          "fenBefore": "8/8/8/K7/8/4k3/8/8 b - - 7 5",
+          "fenAfter": "8/8/8/K7/3k4/8/8/8 w - - 8 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a5b6",
+          "fenBefore": "8/8/8/K7/3k4/8/8/8 w - - 8 6",
+          "fenAfter": "8/8/1K6/8/3k4/8/8/8 b - - 9 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/1K6/8/3k4/8/8/8 b - - 9 6",
+          "fenAfter": "8/8/1K6/3k4/8/8/8/8 w - - 10 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1K6/3k4/8/8/8/8 w - - 10 7",
+          "fenAfter": "8/1K6/8/3k4/8/8/8/8 b - - 11 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/1K6/8/3k4/8/8/8/8 b - - 11 7",
+          "fenAfter": "8/1K6/8/8/4k3/8/8/8 w - - 12 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "8/1K6/8/8/4k3/8/8/8 w - - 12 8",
+          "fenAfter": "8/8/2K5/8/4k3/8/8/8 b - - 13 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/2K5/8/4k3/8/8/8 b - - 13 8",
+          "fenAfter": "8/8/2K5/4k3/8/8/8/8 w - - 14 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2K5/4k3/8/8/8/8 w - - 14 9",
+          "fenAfter": "8/2K5/8/4k3/8/8/8/8 b - - 15 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/2K5/8/4k3/8/8/8/8 b - - 15 9",
+          "fenAfter": "8/2K5/5k2/8/8/8/8/8 w - - 16 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c7b7",
+          "fenBefore": "8/2K5/5k2/8/8/8/8/8 w - - 16 10",
+          "fenAfter": "8/1K6/5k2/8/8/8/8/8 b - - 17 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/1K6/5k2/8/8/8/8/8 b - - 17 10",
+          "fenAfter": "8/1K3k2/8/8/8/8/8/8 w - - 18 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf7."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
+      "name": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
           "moveSan": "Rd2+",
-          "moveUci": "e2d2",
-          "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2"
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kc1",
-          "moveUci": "d1c1",
-          "fenBefore": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3"
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rc2+",
-          "moveUci": "d2c2",
-          "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
-          "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3"
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3"
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Qxc2",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
+          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
+          "fenAfter": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5",
+          "fenAfter": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f5g4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
+          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kc4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
+      "name": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Rb2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Qc2",
           "moveUci": "b3c2",
-          "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
-          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4",
-          "coachText": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
+          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Qxa2+",
+          "moveUci": "c2a2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxa2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 3",
+          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/8/8/8/K2k4/8 b - - 0 3",
+          "fenAfter": "8/8/8/8/8/8/K3k3/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ka3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/8/8/8/8/K3k3/8 w - - 1 4",
+          "fenAfter": "8/8/8/8/8/K7/4k3/8 b - - 2 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/8/8/8/K7/4k3/8 b - - 2 4",
+          "fenAfter": "8/8/8/8/8/K3k3/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "a3b4",
+          "fenBefore": "8/8/8/8/8/K3k3/8/8 w - - 3 5",
+          "fenAfter": "8/8/8/8/1K6/4k3/8/8 b - - 4 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e3d4",
+          "fenBefore": "8/8/8/8/1K6/4k3/8/8 b - - 4 5",
+          "fenAfter": "8/8/8/8/1K1k4/8/8/8 w - - 5 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1K1k4/8/8/8 w - - 5 6",
+          "fenAfter": "8/8/8/8/3k4/1K6/8/8 b - - 6 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "8/8/8/8/3k4/1K6/8/8 b - - 6 6",
+          "fenAfter": "8/8/8/8/8/1K1k4/8/8 w - - 7 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ka4",
+          "moveUci": "b3a4",
+          "fenBefore": "8/8/8/8/8/1K1k4/8/8 w - - 7 7",
+          "fenAfter": "8/8/8/8/K7/3k4/8/8 b - - 8 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/8/8/8/K7/3k4/8/8 b - - 8 7",
+          "fenAfter": "8/8/8/8/K3k3/8/8/8 w - - 9 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "a4b3",
+          "fenBefore": "8/8/8/8/K3k3/8/8/8 w - - 9 8",
+          "fenAfter": "8/8/8/8/4k3/1K6/8/8 b - - 10 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/8/8/8/4k3/1K6/8/8 b - - 10 8",
+          "fenAfter": "8/8/8/3k4/8/1K6/8/8 w - - 11 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/3k4/8/1K6/8/8 w - - 11 9",
+          "fenAfter": "8/8/8/3k4/8/2K5/8/8 b - - 12 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/8/3k4/8/2K5/8/8 b - - 12 9",
+          "fenAfter": "8/8/8/4k3/8/2K5/8/8 w - - 13 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/4k3/8/2K5/8/8 w - - 13 10",
+          "fenAfter": "8/8/8/4k3/8/8/2K5/8 b - - 14 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/8/4k3/8/8/2K5/8 b - - 14 10",
+          "fenAfter": "8/8/8/8/4k3/8/2K5/8 w - - 15 11",
+          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Ke4."
         }
       ],
       "planCheckpoints": [],
@@ -943,181 +1230,6 @@
       "variants": []
     },
     {
-      "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
-      "name": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
-      "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
-      "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxb3+",
-          "moveUci": "b1b3",
-          "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxb3+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kxb3",
-          "moveUci": "c3b3",
-          "fenBefore": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "fenAfter": "8/8/8/8/8/1k6/8/K7 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb1",
-          "moveUci": "a1b1",
-          "fenBefore": "8/8/8/8/8/1k6/8/K7 w - - 0 2",
-          "fenAfter": "8/8/8/8/8/1k6/8/1K6 b - - 1 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/8/8/1k6/8/1K6 b - - 1 2",
-          "fenAfter": "8/8/8/8/1k6/8/8/1K6 w - - 2 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "b1b2",
-          "fenBefore": "8/8/8/8/1k6/8/8/1K6 w - - 2 3",
-          "fenAfter": "8/8/8/8/1k6/8/1K6/8 b - - 3 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "b4c4",
-          "fenBefore": "8/8/8/8/1k6/8/1K6/8 b - - 3 3",
-          "fenAfter": "8/8/8/8/2k5/8/1K6/8 w - - 4 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ka2",
-          "moveUci": "b2a2",
-          "fenBefore": "8/8/8/8/2k5/8/1K6/8 w - - 4 4",
-          "fenAfter": "8/8/8/8/2k5/8/K7/8 b - - 5 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c4d4",
-          "fenBefore": "8/8/8/8/2k5/8/K7/8 b - - 5 4",
-          "fenAfter": "8/8/8/8/3k4/8/K7/8 w - - 6 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "a2b2",
-          "fenBefore": "8/8/8/8/3k4/8/K7/8 w - - 6 5",
-          "fenAfter": "8/8/8/8/3k4/8/1K6/8 b - - 7 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/8/8/8/3k4/8/1K6/8 b - - 7 5",
-          "fenAfter": "8/8/8/3k4/8/8/1K6/8 w - - 8 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kb3",
-          "moveUci": "b2b3",
-          "fenBefore": "8/8/8/3k4/8/8/1K6/8 w - - 8 6",
-          "fenAfter": "8/8/8/3k4/8/1K6/8/8 b - - 9 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d5e5",
-          "fenBefore": "8/8/8/3k4/8/1K6/8/8 b - - 9 6",
-          "fenAfter": "8/8/8/4k3/8/1K6/8/8 w - - 10 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "b3c3",
-          "fenBefore": "8/8/8/4k3/8/1K6/8/8 w - - 10 7",
-          "fenAfter": "8/8/8/4k3/8/2K5/8/8 b - - 11 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/8/8/4k3/8/2K5/8/8 b - - 11 7",
-          "fenAfter": "8/8/8/8/4k3/2K5/8/8 w - - 12 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c3c4",
-          "fenBefore": "8/8/8/8/4k3/2K5/8/8 w - - 12 8",
-          "fenAfter": "8/8/8/8/2K1k3/8/8/8 b - - 13 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "e4e5",
-          "fenBefore": "8/8/8/8/2K1k3/8/8/8 b - - 13 8",
-          "fenAfter": "8/8/8/4k3/2K5/8/8/8 w - - 14 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c4c5",
-          "fenBefore": "8/8/8/4k3/2K5/8/8/8 w - - 14 9",
-          "fenAfter": "8/8/8/2K1k3/8/8/8/8 b - - 15 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "e5f4",
-          "fenBefore": "8/8/8/2K1k3/8/8/8/8 b - - 15 9",
-          "fenAfter": "8/8/8/2K5/5k2/8/8/8 w - - 16 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "c5b6",
-          "fenBefore": "8/8/8/2K5/5k2/8/8/8 w - - 16 10",
-          "fenAfter": "8/8/1K6/8/5k2/8/8/8 b - - 17 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "f4f5",
-          "fenBefore": "8/8/1K6/8/5k2/8/8/8 b - - 17 10",
-          "fenAfter": "8/8/1K6/5k2/8/8/8/8 w - - 18 11",
-          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf5."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
       "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
       "name": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
       "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
@@ -1287,181 +1399,6 @@
           "fenBefore": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
           "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11",
           "coachText": "The rook just keeps finding a new checking square — the queen never gets the king pinned down long enough to force anything. Play Kd5."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
-      "name": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
-      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
-      "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
-      "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxc1",
-          "moveUci": "b1c1",
-          "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
-          "coachText": "Here the resource is simplest of all: trade the rook right back for the queen, even walking it somewhere it can be recaptured — once it's bare king vs bare king, nothing is left to win with. Play Rxc1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kxc1",
-          "moveUci": "d2c1",
-          "fenBefore": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/8/K1k5 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/8/8/8/8/K1k5 w - - 0 2",
-          "fenAfter": "8/8/8/8/8/8/K7/2k5 b - - 1 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd1",
-          "moveUci": "c1d1",
-          "fenBefore": "8/8/8/8/8/8/K7/2k5 b - - 1 2",
-          "fenAfter": "8/8/8/8/8/8/K7/3k4 w - - 2 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kb3",
-          "moveUci": "a2b3",
-          "fenBefore": "8/8/8/8/8/8/K7/3k4 w - - 2 3",
-          "fenAfter": "8/8/8/8/8/1K6/8/3k4 b - - 3 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd2",
-          "moveUci": "d1d2",
-          "fenBefore": "8/8/8/8/8/1K6/8/3k4 b - - 3 3",
-          "fenAfter": "8/8/8/8/8/1K6/3k4/8 w - - 4 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ka4",
-          "moveUci": "b3a4",
-          "fenBefore": "8/8/8/8/8/1K6/3k4/8 w - - 4 4",
-          "fenAfter": "8/8/8/8/K7/8/3k4/8 b - - 5 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "d2e3",
-          "fenBefore": "8/8/8/8/K7/8/3k4/8 b - - 5 4",
-          "fenAfter": "8/8/8/8/K7/4k3/8/8 w - - 6 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Ka5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/8/8/8/K7/4k3/8/8 w - - 6 5",
-          "fenAfter": "8/8/8/K7/8/4k3/8/8 b - - 7 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e3d4",
-          "fenBefore": "8/8/8/K7/8/4k3/8/8 b - - 7 5",
-          "fenAfter": "8/8/8/K7/3k4/8/8/8 w - - 8 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "8/8/8/K7/3k4/8/8/8 w - - 8 6",
-          "fenAfter": "8/8/1K6/8/3k4/8/8/8 b - - 9 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/8/1K6/8/3k4/8/8/8 b - - 9 6",
-          "fenAfter": "8/8/1K6/3k4/8/8/8/8 w - - 10 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1K6/3k4/8/8/8/8 w - - 10 7",
-          "fenAfter": "8/1K6/8/3k4/8/8/8/8 b - - 11 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "8/1K6/8/3k4/8/8/8/8 b - - 11 7",
-          "fenAfter": "8/1K6/8/8/4k3/8/8/8 w - - 12 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "8/1K6/8/8/4k3/8/8/8 w - - 12 8",
-          "fenAfter": "8/8/2K5/8/4k3/8/8/8 b - - 13 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "e4e5",
-          "fenBefore": "8/8/2K5/8/4k3/8/8/8 b - - 13 8",
-          "fenAfter": "8/8/2K5/4k3/8/8/8/8 w - - 14 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kc7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/8/2K5/4k3/8/8/8/8 w - - 14 9",
-          "fenAfter": "8/2K5/8/4k3/8/8/8/8 b - - 15 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e5f6",
-          "fenBefore": "8/2K5/8/4k3/8/8/8/8 b - - 15 9",
-          "fenAfter": "8/2K5/5k2/8/8/8/8/8 w - - 16 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "c7b7",
-          "fenBefore": "8/2K5/5k2/8/8/8/8/8 w - - 16 10",
-          "fenAfter": "8/1K6/5k2/8/8/8/8/8 b - - 17 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "f6f7",
-          "fenBefore": "8/1K6/5k2/8/8/8/8/8 b - - 17 10",
-          "fenAfter": "8/1K3k2/8/8/8/8/8/8 w - - 18 11",
-          "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kf7."
         }
       ],
       "planCheckpoints": [],
@@ -1987,6 +1924,69 @@
           "fenBefore": "8/8/8/6K1/8/3k4/8/8 b - - 16 10",
           "fenAfter": "8/8/8/6K1/8/8/3k4/8 w - - 17 11",
           "coachText": "Bare king vs bare king — the draw was already settled the moment the pieces came off. Play Kd2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
+      "name": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "techniqueSummary": "Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "a2e2",
+          "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "coachText": "Keep the rook giving checks from a safe distance and never let the king get pinned down — the queen alone can't force a breakthrough if the king always has an escape square. Play Re2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "e1d1",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Qxc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4",
+          "coachText": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
         }
       ],
       "planCheckpoints": [],

@@ -5,6 +5,1439 @@
   "description": "When the defending king holds the front door, go around the side instead.",
   "lines": [
     {
+      "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16",
+      "name": "d3 pawn, king d4 vs king e6 — outflanking required",
+      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "distinctnessNote": "d3 pawn, king d4 vs king e6 — outflanking required",
+      "startFen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
+          "fenAfter": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "d4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2",
+          "fenAfter": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2",
+          "fenAfter": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3",
+          "fenAfter": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3",
+          "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4",
+          "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e7f6",
+          "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
+          "fenAfter": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5",
+          "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f6g7",
+          "fenBefore": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5",
+          "fenAfter": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6",
+          "fenAfter": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6",
+          "fenAfter": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7",
+          "fenAfter": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "h7g6",
+          "fenBefore": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7",
+          "fenAfter": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "d5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8",
+          "fenAfter": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "g6h5",
+          "fenBefore": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8",
+          "fenAfter": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9",
+          "fenAfter": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kh4",
+          "moveUci": "h5h4",
+          "fenBefore": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9",
+          "fenAfter": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e7f6",
+          "fenBefore": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10",
+          "fenAfter": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10",
+          "fenAfter": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11",
+          "fenAfter": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "h5g4",
+          "fenBefore": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11",
+          "fenAfter": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12",
+          "fenAfter": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "g4f3",
+          "fenBefore": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12",
+          "fenAfter": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13",
+          "fenAfter": "3Q4/8/8/4K3/8/5k2/8/8 b - - 0 13"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-1",
+          "fen": "8/8/2k5/8/1K6/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-2",
+          "fen": "8/8/3k4/8/2K5/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-3",
+          "fen": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-4",
+          "fen": "8/8/6k1/8/5K2/5P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-5",
+          "fen": "8/8/7k/8/6K1/6P1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-6",
+          "fen": "8/8/3k4/8/4K3/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-7",
+          "fen": "8/8/k7/8/1K6/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-8",
+          "fen": "8/8/1k6/8/2K5/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-9",
+          "fen": "8/8/2k5/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-10",
+          "fen": "8/8/4k3/8/5K2/5P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-11",
+          "fen": "8/8/5k2/8/6K1/6P1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-12",
+          "fen": "8/8/5k2/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-13",
+          "fen": "8/4k3/8/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-14",
+          "fen": "8/5k2/8/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-15",
+          "fen": "8/8/8/5k2/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-16",
+          "fen": "8/3k4/8/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-17",
+          "fen": "8/8/6k1/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-18",
+          "fen": "4k3/8/8/8/3K4/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-19",
+          "fen": "8/2k5/8/8/1K6/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-20",
+          "fen": "8/8/3k4/8/1K6/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-21",
+          "fen": "8/3k4/8/8/2K5/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-22",
+          "fen": "8/8/4k3/8/2K5/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-23",
+          "fen": "8/5k2/8/8/4K3/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-24",
+          "fen": "8/8/6k1/8/4K3/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
+      "name": "d3 pawn, king b5 vs king c6 — outflanking required",
+      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "distinctnessNote": "d3 pawn, king b5 vs king c6 — outflanking required",
+      "startFen": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "b5c4",
+          "fenBefore": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
+          "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
+          "fenAfter": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2",
+          "fenAfter": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b6a7",
+          "fenBefore": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2",
+          "fenAfter": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ka5",
+          "moveUci": "b4a5",
+          "fenBefore": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3",
+          "fenAfter": "8/k7/8/K7/8/3P4/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/8/K7/8/3P4/8/8 b - - 5 3",
+          "fenAfter": "k7/8/8/K7/8/3P4/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a5b6",
+          "fenBefore": "k7/8/8/K7/8/3P4/8/8 w - - 6 4",
+          "fenAfter": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4",
+          "fenAfter": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "d4",
+          "moveUci": "d3d4",
+          "fenBefore": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5",
+          "fenAfter": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5",
+          "fenAfter": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6",
+          "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6",
+          "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7",
+          "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7",
+          "fenAfter": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "d5",
+          "moveUci": "d4d5",
+          "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8",
+          "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c8b7",
+          "fenBefore": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8",
+          "fenAfter": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9",
+          "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "b7b6",
+          "fenBefore": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9",
+          "fenAfter": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10",
+          "fenAfter": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10",
+          "fenAfter": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d6e7",
+          "fenBefore": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11",
+          "fenAfter": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b5a6",
+          "fenBefore": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11",
+          "fenAfter": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12",
+          "fenAfter": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a6b7",
+          "fenBefore": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12",
+          "fenAfter": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13",
+          "fenAfter": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13",
+          "fenAfter": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14",
+          "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-1",
+          "fen": "8/2k5/8/1K6/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-2",
+          "fen": "8/3k4/8/1K6/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-3",
+          "fen": "8/1k6/8/1K6/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-4",
+          "fen": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-5",
+          "fen": "2k5/8/8/1K6/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-6",
+          "fen": "8/1k6/8/K7/8/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-7",
+          "fen": "8/3k4/8/2K5/8/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-8",
+          "fen": "8/4k3/8/3K4/8/5P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3",
+      "name": "d3 pawn, king b3 vs king e6 — outflanking required",
+      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "distinctnessNote": "d3 pawn, king b3 vs king e6 — outflanking required",
+      "startFen": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "b3c4",
+          "fenBefore": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
+          "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2",
+          "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2",
+          "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3",
+          "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3",
+          "fenAfter": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c6c5",
+          "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4",
+          "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e5f5",
+          "fenBefore": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4",
+          "fenAfter": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c5d5",
+          "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
+          "fenAfter": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "d4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
+          "fenAfter": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6",
+          "fenAfter": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7",
+          "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7",
+          "fenAfter": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8",
+          "fenAfter": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g6h7",
+          "fenBefore": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8",
+          "fenAfter": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "d5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9",
+          "fenAfter": "8/7k/8/3PK3/8/8/8/8 b - - 0 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h7g8",
+          "fenBefore": "8/7k/8/3PK3/8/8/8/8 b - - 0 9",
+          "fenAfter": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10",
+          "fenAfter": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10",
+          "fenAfter": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11",
+          "fenAfter": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11",
+          "fenAfter": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12",
+          "fenAfter": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12",
+          "fenAfter": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13",
+          "fenAfter": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13",
+          "fenAfter": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14",
+          "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/2kPK3/8/8/8/8/8/8 b - - 2 14",
+          "fenAfter": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15",
+          "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 15"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-1",
+          "fen": "8/8/3k4/8/8/K1P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-2",
+          "fen": "8/8/5k2/8/8/2K1P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-3",
+          "fen": "8/8/6k1/8/8/3K1P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-4",
+          "fen": "8/8/7k/8/8/4K1P1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-5",
+          "fen": "8/8/3k4/8/8/4P1K1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-6",
+          "fen": "8/8/k7/8/8/1P1K4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-7",
+          "fen": "8/8/1k6/8/8/2P1K3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-8",
+          "fen": "8/8/2k5/8/8/3P1K2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-9",
+          "fen": "8/8/4k3/8/8/5P1K/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-10",
+          "fen": "8/8/5k2/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-11",
+          "fen": "8/4k3/8/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-12",
+          "fen": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-13",
+          "fen": "8/5k2/8/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-14",
+          "fen": "8/8/8/5k2/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-15",
+          "fen": "8/8/6k1/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-16",
+          "fen": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-17",
+          "fen": "4k3/8/8/8/8/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-18",
+          "fen": "8/8/8/8/4k3/1K1P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-19",
+          "fen": "8/3k4/8/8/8/K1P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-20",
+          "fen": "8/8/8/3k4/8/K1P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,-1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-21",
+          "fen": "8/8/4k3/8/8/K1P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-22",
+          "fen": "8/5k2/8/8/8/2K1P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-23",
+          "fen": "8/8/8/5k2/8/2K1P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-24",
+          "fen": "8/8/6k1/8/8/2K1P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
+      "name": "d3 pawn, king c5 vs king d6 — outflanking required",
+      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "distinctnessNote": "d3 pawn, king c5 vs king d6 — outflanking required",
+      "startFen": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
+          "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
+          "fenAfter": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
+          "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2",
+          "fenAfter": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3",
+          "fenAfter": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d7e8",
+          "fenBefore": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3",
+          "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4",
+          "fenAfter": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4",
+          "fenAfter": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5",
+          "fenAfter": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5",
+          "fenAfter": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6",
+          "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6",
+          "fenAfter": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "d4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7",
+          "fenAfter": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "e7f8",
+          "fenBefore": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7",
+          "fenAfter": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8",
+          "fenAfter": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8",
+          "fenAfter": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9",
+          "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9",
+          "fenAfter": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10",
+          "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10",
+          "fenAfter": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11",
+          "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11",
+          "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "d5",
+          "moveUci": "d4d5",
+          "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12",
+          "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12",
+          "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "d6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13",
+          "fenAfter": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e7f6",
+          "fenBefore": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13",
+          "fenAfter": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14",
+          "fenAfter": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "f6g5",
+          "fenBefore": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14",
+          "fenAfter": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15",
+          "fenAfter": "3Q4/8/2K5/6k1/8/8/8/8 b - - 0 15"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-1",
+          "fen": "8/8/4k3/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-2",
+          "fen": "8/3k4/8/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-3",
+          "fen": "8/4k3/8/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-4",
+          "fen": "8/8/8/2K1k3/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-5",
+          "fen": "8/2k5/8/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-6",
+          "fen": "8/8/5k2/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-7",
+          "fen": "3k4/8/8/2K5/8/3P4/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-8",
+          "fen": "8/1k6/8/K7/8/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-9",
+          "fen": "8/8/2k5/K7/8/1P6/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-10",
+          "fen": "8/2k5/8/1K6/8/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-11",
+          "fen": "8/8/3k4/1K6/8/2P5/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-12",
+          "fen": "8/4k3/8/3K4/8/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-13",
+          "fen": "8/8/5k2/3K4/8/4P3/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-14",
+          "fen": "8/5k2/8/4K3/8/5P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-15",
+          "fen": "8/8/6k1/4K3/8/5P2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-1,0"
+        }
+      ]
+    },
+    {
       "id": "d3-pawn-king-b3-vs-king-e5-outflanking-r-1",
       "name": "d3 pawn, king b3 vs king e5 — outflanking required",
       "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
@@ -789,420 +2222,6 @@
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3",
-      "name": "d3 pawn, king b3 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
-      "distinctnessNote": "d3 pawn, king b3 vs king e6 — outflanking required",
-      "startFen": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "b3c4",
-          "fenBefore": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
-          "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "e6e7",
-          "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c4c5",
-          "fenBefore": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2",
-          "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "e7e6",
-          "fenBefore": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2",
-          "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3",
-          "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "e6e5",
-          "fenBefore": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3",
-          "fenAfter": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c6c5",
-          "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4",
-          "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "e5f5",
-          "fenBefore": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4",
-          "fenAfter": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "c5d5",
-          "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "f5f4",
-          "fenBefore": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
-          "fenAfter": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "d4",
-          "moveUci": "d3d4",
-          "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
-          "fenAfter": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "f4f5",
-          "fenBefore": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6",
-          "fenAfter": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7",
-          "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "f5g6",
-          "fenBefore": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7",
-          "fenAfter": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "d6e5",
-          "fenBefore": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8",
-          "fenAfter": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "g6h7",
-          "fenBefore": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8",
-          "fenAfter": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "d5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9",
-          "fenAfter": "8/7k/8/3PK3/8/8/8/8 b - - 0 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "h7g8",
-          "fenBefore": "8/7k/8/3PK3/8/8/8/8 b - - 0 9",
-          "fenAfter": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "d6",
-          "moveUci": "d5d6",
-          "fenBefore": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10",
-          "fenAfter": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "g8f8",
-          "fenBefore": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10",
-          "fenAfter": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "e5f6",
-          "fenBefore": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11",
-          "fenAfter": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11"
-        },
-        {
-          "ply": 22,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "f8e8",
-          "fenBefore": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11",
-          "fenAfter": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12"
-        },
-        {
-          "ply": 23,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "f6e6",
-          "fenBefore": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12",
-          "fenAfter": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12"
-        },
-        {
-          "ply": 24,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "e8d8",
-          "fenBefore": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12",
-          "fenAfter": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13"
-        },
-        {
-          "ply": 25,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13",
-          "fenAfter": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13"
-        },
-        {
-          "ply": 26,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "d8c7",
-          "fenBefore": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13",
-          "fenAfter": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14"
-        },
-        {
-          "ply": 27,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "e6e7",
-          "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14",
-          "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 14"
-        },
-        {
-          "ply": 28,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "c7c6",
-          "fenBefore": "8/2kPK3/8/8/8/8/8/8 b - - 2 14",
-          "fenAfter": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15"
-        },
-        {
-          "ply": 29,
-          "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15",
-          "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 15"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-1",
-          "fen": "8/8/3k4/8/8/K1P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-2",
-          "fen": "8/8/5k2/8/8/2K1P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-3",
-          "fen": "8/8/6k1/8/8/3K1P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-4",
-          "fen": "8/8/7k/8/8/4K1P1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-5",
-          "fen": "8/8/3k4/8/8/4P1K1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-6",
-          "fen": "8/8/k7/8/8/1P1K4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-7",
-          "fen": "8/8/1k6/8/8/2P1K3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-8",
-          "fen": "8/8/2k5/8/8/3P1K2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-9",
-          "fen": "8/8/4k3/8/8/5P1K/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-10",
-          "fen": "8/8/5k2/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-11",
-          "fen": "8/4k3/8/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-12",
-          "fen": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-13",
-          "fen": "8/5k2/8/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-14",
-          "fen": "8/8/8/5k2/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-15",
-          "fen": "8/8/6k1/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-16",
-          "fen": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-17",
-          "fen": "4k3/8/8/8/8/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-18",
-          "fen": "8/8/8/8/4k3/1K1P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-19",
-          "fen": "8/3k4/8/8/8/K1P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-20",
-          "fen": "8/8/8/3k4/8/K1P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-21",
-          "fen": "8/8/4k3/8/8/K1P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-22",
-          "fen": "8/5k2/8/8/8/2K1P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-23",
-          "fen": "8/8/8/5k2/8/2K1P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3-variant-24",
-          "fen": "8/8/6k1/8/8/2K1P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
         }
       ]
     },
@@ -2424,292 +3443,6 @@
         {
           "id": "d3-pawn-king-b5-vs-king-e5-outflanking-r-6-variant-24",
           "fen": "8/8/6k1/3K4/8/5P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,1"
-        }
-      ]
-    },
-    {
-      "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
-      "name": "d3 pawn, king b5 vs king c6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
-      "distinctnessNote": "d3 pawn, king b5 vs king c6 — outflanking required",
-      "startFen": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "b5c4",
-          "fenBefore": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
-          "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "c6b6",
-          "fenBefore": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "fenAfter": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb4",
-          "moveUci": "c4b4",
-          "fenBefore": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2",
-          "fenAfter": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b6a7",
-          "fenBefore": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2",
-          "fenAfter": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ka5",
-          "moveUci": "b4a5",
-          "fenBefore": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3",
-          "fenAfter": "8/k7/8/K7/8/3P4/8/8 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ka8",
-          "moveUci": "a7a8",
-          "fenBefore": "8/k7/8/K7/8/3P4/8/8 b - - 5 3",
-          "fenAfter": "k7/8/8/K7/8/3P4/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "k7/8/8/K7/8/3P4/8/8 w - - 6 4",
-          "fenAfter": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4",
-          "fenAfter": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "d4",
-          "moveUci": "d3d4",
-          "fenBefore": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5",
-          "fenAfter": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "b8c8",
-          "fenBefore": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5",
-          "fenAfter": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "b6c6",
-          "fenBefore": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6",
-          "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "c8d8",
-          "fenBefore": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6",
-          "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "c6d6",
-          "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7",
-          "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "d8c8",
-          "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7",
-          "fenAfter": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "d5",
-          "moveUci": "d4d5",
-          "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8",
-          "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "c8b7",
-          "fenBefore": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8",
-          "fenAfter": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b7b6",
-          "fenBefore": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9",
-          "fenAfter": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "d7d6",
-          "fenBefore": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10",
-          "fenAfter": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b6b5",
-          "fenBefore": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10",
-          "fenAfter": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "d6e7",
-          "fenBefore": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11",
-          "fenAfter": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11"
-        },
-        {
-          "ply": 22,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "b5a6",
-          "fenBefore": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11",
-          "fenAfter": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12"
-        },
-        {
-          "ply": 23,
-          "mover": "white",
-          "moveSan": "d6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12",
-          "fenAfter": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12"
-        },
-        {
-          "ply": 24,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a6b7",
-          "fenBefore": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12",
-          "fenAfter": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13"
-        },
-        {
-          "ply": 25,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13",
-          "fenAfter": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13"
-        },
-        {
-          "ply": 26,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13",
-          "fenAfter": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14"
-        },
-        {
-          "ply": 27,
-          "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14",
-          "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-1",
-          "fen": "8/2k5/8/1K6/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-2",
-          "fen": "8/3k4/8/1K6/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-3",
-          "fen": "8/1k6/8/1K6/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-4",
-          "fen": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-5",
-          "fen": "2k5/8/8/1K6/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-6",
-          "fen": "8/1k6/8/K7/8/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-7",
-          "fen": "8/3k4/8/2K5/8/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7-variant-8",
-          "fen": "8/4k3/8/3K4/8/5P2/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk-0,1"
@@ -4827,357 +5560,6 @@
       ]
     },
     {
-      "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
-      "name": "d3 pawn, king c5 vs king d6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
-      "distinctnessNote": "d3 pawn, king c5 vs king d6 — outflanking required",
-      "startFen": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "c5d4",
-          "fenBefore": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "fenAfter": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "d4e4",
-          "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
-          "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e6d7",
-          "fenBefore": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2",
-          "fenAfter": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "e4e5",
-          "fenBefore": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3",
-          "fenAfter": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "d7e8",
-          "fenBefore": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3",
-          "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "e5e4",
-          "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4",
-          "fenAfter": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "e8d8",
-          "fenBefore": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4",
-          "fenAfter": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "e4d4",
-          "fenBefore": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5",
-          "fenAfter": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "d8e8",
-          "fenBefore": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5",
-          "fenAfter": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "d4e5",
-          "fenBefore": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6",
-          "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "e8e7",
-          "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6",
-          "fenAfter": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "d4",
-          "moveUci": "d3d4",
-          "fenBefore": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7",
-          "fenAfter": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "e7f8",
-          "fenBefore": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7",
-          "fenAfter": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e5d6",
-          "fenBefore": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8",
-          "fenAfter": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "f8e8",
-          "fenBefore": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8",
-          "fenAfter": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9",
-          "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "e8d8",
-          "fenBefore": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9",
-          "fenAfter": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10",
-          "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "d8c8",
-          "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10",
-          "fenAfter": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "d6c6",
-          "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11",
-          "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11"
-        },
-        {
-          "ply": 22,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "c8d8",
-          "fenBefore": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11",
-          "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12"
-        },
-        {
-          "ply": 23,
-          "mover": "white",
-          "moveSan": "d5",
-          "moveUci": "d4d5",
-          "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12",
-          "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12"
-        },
-        {
-          "ply": 24,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "d8e7",
-          "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12",
-          "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13"
-        },
-        {
-          "ply": 25,
-          "mover": "white",
-          "moveSan": "d6+",
-          "moveUci": "d5d6",
-          "fenBefore": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13",
-          "fenAfter": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13"
-        },
-        {
-          "ply": 26,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e7f6",
-          "fenBefore": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13",
-          "fenAfter": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14"
-        },
-        {
-          "ply": 27,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14",
-          "fenAfter": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14"
-        },
-        {
-          "ply": 28,
-          "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f6g5",
-          "fenBefore": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14",
-          "fenAfter": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15"
-        },
-        {
-          "ply": 29,
-          "mover": "white",
-          "moveSan": "d8=Q+",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15",
-          "fenAfter": "3Q4/8/2K5/6k1/8/8/8/8 b - - 0 15"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-1",
-          "fen": "8/8/4k3/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-2",
-          "fen": "8/3k4/8/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-3",
-          "fen": "8/4k3/8/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-4",
-          "fen": "8/8/8/2K1k3/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-5",
-          "fen": "8/2k5/8/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-6",
-          "fen": "8/8/5k2/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-7",
-          "fen": "3k4/8/8/2K5/8/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-8",
-          "fen": "8/1k6/8/K7/8/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-9",
-          "fen": "8/8/2k5/K7/8/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-10",
-          "fen": "8/2k5/8/1K6/8/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-11",
-          "fen": "8/8/3k4/1K6/8/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-12",
-          "fen": "8/4k3/8/3K4/8/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-13",
-          "fen": "8/8/5k2/3K4/8/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-14",
-          "fen": "8/5k2/8/4K3/8/5P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13-variant-15",
-          "fen": "8/8/6k1/4K3/8/5P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-1,0"
-        }
-      ]
-    },
-    {
       "id": "d3-pawn-king-d4-vs-king-c5-outflanking-r-14",
       "name": "d3 pawn, king d4 vs king c5 — outflanking required",
       "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
@@ -5871,388 +6253,6 @@
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+2+nudge-bk-1,0"
-        }
-      ]
-    },
-    {
-      "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16",
-      "name": "d3 pawn, king d4 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
-      "distinctnessNote": "d3 pawn, king d4 vs king e6 — outflanking required",
-      "startFen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "d4c4",
-          "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
-          "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "e6f7",
-          "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "fenAfter": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "d4",
-          "moveUci": "d3d4",
-          "fenBefore": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2",
-          "fenAfter": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "f7e8",
-          "fenBefore": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2",
-          "fenAfter": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c4c5",
-          "fenBefore": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3",
-          "fenAfter": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "e8e7",
-          "fenBefore": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3",
-          "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4",
-          "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e7f6",
-          "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "fenAfter": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "c6d6",
-          "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5",
-          "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "f6g7",
-          "fenBefore": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5",
-          "fenAfter": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6",
-          "fenAfter": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "g7h7",
-          "fenBefore": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6",
-          "fenAfter": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "d7e7",
-          "fenBefore": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7",
-          "fenAfter": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "h7g6",
-          "fenBefore": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7",
-          "fenAfter": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "d5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8",
-          "fenAfter": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kh5",
-          "moveUci": "g6h5",
-          "fenBefore": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8",
-          "fenAfter": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "d6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kh4",
-          "moveUci": "h5h4",
-          "fenBefore": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9",
-          "fenAfter": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "e7f6",
-          "fenBefore": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10",
-          "fenAfter": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kh5",
-          "moveUci": "h4h5",
-          "fenBefore": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10",
-          "fenAfter": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11",
-          "fenAfter": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11"
-        },
-        {
-          "ply": 22,
-          "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "h5g4",
-          "fenBefore": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11",
-          "fenAfter": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12"
-        },
-        {
-          "ply": 23,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12",
-          "fenAfter": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12"
-        },
-        {
-          "ply": 24,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "g4f3",
-          "fenBefore": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12",
-          "fenAfter": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13"
-        },
-        {
-          "ply": 25,
-          "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13",
-          "fenAfter": "3Q4/8/8/4K3/8/5k2/8/8 b - - 0 13"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-1",
-          "fen": "8/8/2k5/8/1K6/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-2",
-          "fen": "8/8/3k4/8/2K5/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-3",
-          "fen": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-4",
-          "fen": "8/8/6k1/8/5K2/5P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-5",
-          "fen": "8/8/7k/8/6K1/6P1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-6",
-          "fen": "8/8/3k4/8/4K3/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-7",
-          "fen": "8/8/k7/8/1K6/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-8",
-          "fen": "8/8/1k6/8/2K5/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-9",
-          "fen": "8/8/2k5/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-10",
-          "fen": "8/8/4k3/8/5K2/5P2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-11",
-          "fen": "8/8/5k2/8/6K1/6P1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-12",
-          "fen": "8/8/5k2/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-13",
-          "fen": "8/4k3/8/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-14",
-          "fen": "8/5k2/8/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-15",
-          "fen": "8/8/8/5k2/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-16",
-          "fen": "8/3k4/8/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-17",
-          "fen": "8/8/6k1/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-18",
-          "fen": "4k3/8/8/8/3K4/3P4/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-19",
-          "fen": "8/2k5/8/8/1K6/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-20",
-          "fen": "8/8/3k4/8/1K6/1P6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-21",
-          "fen": "8/3k4/8/8/2K5/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-22",
-          "fen": "8/8/4k3/8/2K5/2P5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-23",
-          "fen": "8/5k2/8/8/4K3/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16-variant-24",
-          "fen": "8/8/6k1/8/4K3/4P3/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
         }
       ]
     },

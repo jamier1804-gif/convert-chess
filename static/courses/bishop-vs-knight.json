@@ -5,6 +5,107 @@
   "description": "The one thing that IS tablebase-verifiable here: structures where the piece type itself decides the result.",
   "lines": [
     {
+      "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
+      "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
+      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
+      "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kxa6",
+          "moveUci": "b5a6",
+          "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
+          "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
+          "fenAfter": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2",
+          "fenAfter": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2",
+          "fenAfter": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3",
+          "fenAfter": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3",
+          "fenAfter": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4",
+          "fenAfter": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4",
+          "fenAfter": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5",
+          "fenAfter": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5",
+          "fenAfter": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "a8=Q+",
+          "moveUci": "a7a8q",
+          "fenBefore": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6",
+          "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-1",
       "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
       "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
@@ -172,6 +273,179 @@
           "moveUci": "f5f4",
           "fenBefore": "8/P7/1K6/5k2/3N4/8/8/8 b - - 2 10",
           "fenAfter": "8/P7/1K6/8/3N1k2/8/8/8 w - - 3 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
+      "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
+      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
+      "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kxa6",
+          "moveUci": "b5a6",
+          "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
+          "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
+          "fenAfter": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Nc2",
+          "moveUci": "e3c2",
+          "fenBefore": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2",
+          "fenAfter": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2",
+          "fenAfter": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Nd4",
+          "moveUci": "c2d4",
+          "fenBefore": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3",
+          "fenAfter": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3",
+          "fenAfter": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4",
+          "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4",
+          "fenAfter": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Nb5",
+          "moveUci": "d4b5",
+          "fenBefore": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5",
+          "fenAfter": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5",
+          "fenAfter": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6",
+          "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6",
+          "fenAfter": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Nd6",
+          "moveUci": "b5d6",
+          "fenBefore": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7",
+          "fenAfter": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7",
+          "fenAfter": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8",
+          "fenAfter": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8",
+          "fenAfter": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9",
+          "fenAfter": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9",
+          "fenAfter": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10",
+          "fenAfter": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "f6g5",
+          "fenBefore": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10",
+          "fenAfter": "8/P7/3N4/2K3k1/8/8/8/8 w - - 1 11"
         }
       ],
       "planCheckpoints": [],
@@ -392,280 +666,6 @@
           "transform": "shift-+2+nudge-bk--1,0"
         }
       ]
-    },
-    {
-      "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
-      "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
-      "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
-      "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kxa6",
-          "moveUci": "b5a6",
-          "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
-          "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
-          "fenAfter": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Nc2",
-          "moveUci": "e3c2",
-          "fenBefore": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "b8c7",
-          "fenBefore": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2",
-          "fenAfter": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Nd4",
-          "moveUci": "c2d4",
-          "fenBefore": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3",
-          "fenAfter": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "c7d6",
-          "fenBefore": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3",
-          "fenAfter": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a6b6",
-          "fenBefore": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4",
-          "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d6e5",
-          "fenBefore": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4",
-          "fenAfter": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Nb5",
-          "moveUci": "d4b5",
-          "fenBefore": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5",
-          "fenAfter": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5",
-          "fenAfter": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "b6c5",
-          "fenBefore": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6",
-          "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6"
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "e4e5",
-          "fenBefore": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6",
-          "fenAfter": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Nd6",
-          "moveUci": "b5d6",
-          "fenBefore": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7",
-          "fenAfter": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7"
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "e5f4",
-          "fenBefore": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7",
-          "fenAfter": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "a5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8",
-          "fenAfter": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8"
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "f4e5",
-          "fenBefore": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8",
-          "fenAfter": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9"
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e5f6",
-          "fenBefore": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9",
-          "fenAfter": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10"
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f6g5",
-          "fenBefore": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10",
-          "fenAfter": "8/P7/3N4/2K3k1/8/8/8/8 w - - 1 11"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
-      "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
-      "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
-      "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kxa6",
-          "moveUci": "b5a6",
-          "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
-          "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1"
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
-          "fenAfter": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a6b6",
-          "fenBefore": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2"
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka8",
-          "moveUci": "b8a8",
-          "fenBefore": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2",
-          "fenAfter": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "a5",
-          "moveUci": "a4a5",
-          "fenBefore": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3",
-          "fenAfter": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3"
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3",
-          "fenAfter": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4",
-          "fenAfter": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4"
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "b8c8",
-          "fenBefore": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4",
-          "fenAfter": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5",
-          "fenAfter": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5"
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "c8d8",
-          "fenBefore": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5",
-          "fenAfter": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "a8=Q+",
-          "moveUci": "a7a8q",
-          "fenBefore": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6",
-          "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
     },
     {
       "id": "c4-pawn-with-a-knight-this-wins-with-a-b-5",

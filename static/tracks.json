@@ -1,49 +1,6 @@
 {
   "tracks": [
     {
-      "id": "rook-endgames",
-      "title": "Rook Endgame Essentials",
-      "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
-      "courses": [
-        {
-          "id": "lucena-position",
-          "title": "The Lucena Position",
-          "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
-          "available": true
-        },
-        {
-          "id": "philidor-position",
-          "title": "The Philidor Position",
-          "description": "The key drawing technique when the defending king reaches the third rank in time.",
-          "available": true
-        },
-        {
-          "id": "vancura-position",
-          "title": "The Vancura Defense",
-          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
-          "available": true
-        },
-        {
-          "id": "short-side-defense",
-          "title": "Short-Side Defense",
-          "description": "Defending rook endgames by giving checks from the short side.",
-          "available": true
-        },
-        {
-          "id": "rook-behind-the-passed-pawn",
-          "title": "Rook Behind the Passed Pawn",
-          "description": "Why the rook belongs behind a passed pawn — for either side — and what goes wrong when it doesn't.",
-          "available": true
-        },
-        {
-          "id": "cutting-off-the-king",
-          "title": "Cutting Off the King",
-          "description": "Using the rook to wall the enemy king off a file or rank, away from the action.",
-          "available": true
-        }
-      ]
-    },
-    {
       "id": "pawn-endgame-foundations",
       "title": "Pawn Endgame Foundations",
       "description": "The core rules of king-and-pawn endings, building from opposition up to the rook-ending decisions that turn into them.",
@@ -93,6 +50,49 @@
       ]
     },
     {
+      "id": "rook-endgames",
+      "title": "Rook Endgame Essentials",
+      "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
+      "courses": [
+        {
+          "id": "cutting-off-the-king",
+          "title": "Cutting Off the King",
+          "description": "Using the rook to wall the enemy king off a file or rank, away from the action.",
+          "available": true
+        },
+        {
+          "id": "rook-behind-the-passed-pawn",
+          "title": "Rook Behind the Passed Pawn",
+          "description": "Why the rook belongs behind a passed pawn — for either side — and what goes wrong when it doesn't.",
+          "available": true
+        },
+        {
+          "id": "lucena-position",
+          "title": "The Lucena Position",
+          "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
+          "available": true
+        },
+        {
+          "id": "philidor-position",
+          "title": "The Philidor Position",
+          "description": "The key drawing technique when the defending king reaches the third rank in time.",
+          "available": true
+        },
+        {
+          "id": "vancura-position",
+          "title": "The Vancura Defense",
+          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
+          "available": true
+        },
+        {
+          "id": "short-side-defense",
+          "title": "Short-Side Defense",
+          "description": "Defending rook endgames by giving checks from the short side.",
+          "available": true
+        }
+      ]
+    },
+    {
       "id": "minor-piece-endgames",
       "title": "Minor Piece Endgames",
       "description": "Bishops, knights, and the basic checkmate every player has to learn eventually.",
@@ -101,6 +101,18 @@
           "id": "bishop-knight-mate",
           "title": "Bishop and Knight Mate",
           "description": "The classic hardest-to-learn basic checkmate — driving the lone king to the corner the bishop controls.",
+          "available": true
+        },
+        {
+          "id": "knight-vs-pawns",
+          "title": "Knight vs Pawns",
+          "description": "When a lone knight can stop a passed pawn — and the rook-pawn cases where it can't.",
+          "available": true
+        },
+        {
+          "id": "bishop-vs-pawns",
+          "title": "Bishop vs Pawns",
+          "description": "When a lone bishop can stop a passed pawn — and when the wrong colour means it never could.",
           "available": true
         },
         {
@@ -119,18 +131,6 @@
           "id": "bishop-vs-knight",
           "title": "Bishop vs Knight",
           "description": "The one thing that IS tablebase-verifiable here: structures where the piece type itself decides the result.",
-          "available": true
-        },
-        {
-          "id": "knight-vs-pawns",
-          "title": "Knight vs Pawns",
-          "description": "When a lone knight can stop a passed pawn — and the rook-pawn cases where it can't.",
-          "available": true
-        },
-        {
-          "id": "bishop-vs-pawns",
-          "title": "Bishop vs Pawns",
-          "description": "When a lone bishop can stop a passed pawn — and when the wrong colour means it never could.",
           "available": true
         },
         {
@@ -159,6 +159,12 @@
           "available": true
         },
         {
+          "id": "stalemate-perpetual",
+          "title": "Stalemate and Perpetual Resources",
+          "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
+          "available": true
+        },
+        {
           "id": "queen-pawn-vs-queen",
           "title": "Queen and Pawn vs Queen",
           "description": "Why an extra pawn with queens still on often isn't enough to win.",
@@ -174,12 +180,6 @@
           "id": "rook-vs-knight",
           "title": "Rook vs Knight",
           "description": "A draw when the knight stays close to its king — a loss the moment it gets cut off.",
-          "available": true
-        },
-        {
-          "id": "stalemate-perpetual",
-          "title": "Stalemate and Perpetual Resources",
-          "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
           "available": true
         }
       ]
