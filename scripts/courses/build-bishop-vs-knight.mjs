@@ -15,7 +15,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Same pawn structure, different minor piece: sometimes the piece type alone decides the result.';
+const techniqueSummary = "Same structure, different minor piece — and a different result.";
 
 await buildFromReport({
   reportSlug: 'bishop-vs-knight',

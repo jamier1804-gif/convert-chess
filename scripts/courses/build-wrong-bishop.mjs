@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'King, bishop and rook pawn vs king: whether the bishop controls the queening square.';
+const techniqueSummary = "Control the promotion square — or settle for a draw.";
 
 await buildFromReport({
   sources: [

@@ -7,7 +7,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-1",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -349,7 +349,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-2",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -691,7 +691,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-3",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1033,7 +1033,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-4",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1361,7 +1361,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-5",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1703,7 +1703,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-6",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2024,7 +2024,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-7",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2366,7 +2366,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-8",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2708,7 +2708,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-9",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
       "sideToMove": "white",
@@ -3050,7 +3050,7 @@
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-10",
       "name": "b3 pawn, rooks on the a-file — trading wins",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
       "sideToMove": "white",
@@ -3392,7 +3392,7 @@
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-10",
       "name": "f6 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
       "sideToMove": "white",
@@ -3579,7 +3579,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-6",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
       "sideToMove": "white",
@@ -3846,7 +3846,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-1",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
       "sideToMove": "white",
@@ -4139,7 +4139,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-2",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
       "sideToMove": "white",
@@ -4432,7 +4432,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-3",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
       "sideToMove": "white",
@@ -4732,7 +4732,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-4",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
       "sideToMove": "white",
@@ -5032,7 +5032,7 @@
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-5",
       "name": "f5 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
       "sideToMove": "white",
@@ -5339,7 +5339,7 @@
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-7",
       "name": "f6 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
       "sideToMove": "white",
@@ -5639,7 +5639,7 @@
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-8",
       "name": "f6 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
       "sideToMove": "white",
@@ -5939,7 +5939,7 @@
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-9",
       "name": "f6 pawn, rooks on the h-file — trading throws it away",
-      "techniqueSummary": "Rook endgame decision: trade into the pawn ending, or keep the rooks on.",
+      "techniqueSummary": "Know when a rook trade wins — and when it draws.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",
       "sideToMove": "white",

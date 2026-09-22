@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'A passed pawn racing the lone defending king — the rule of the square.';
+const techniqueSummary = "Use the square to see if the king catches the pawn.";
 
 await buildFromReport({
   sources: [

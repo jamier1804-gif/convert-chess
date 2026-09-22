@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Same minor piece on both sides, one extra pawn: when it\'s enough, and when a blockade holds.';
+const techniqueSummary = "Convert the extra pawn — or break the blockade.";
 
 await buildFromReport({
   sources: [

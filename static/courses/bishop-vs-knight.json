@@ -7,7 +7,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
       "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "techniqueSummary": "Same structure, different minor piece — and a different result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -108,7 +108,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-1",
       "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "techniqueSummary": "Same structure, different minor piece — and a different result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -281,7 +281,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
       "name": "a4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "techniqueSummary": "Same structure, different minor piece — and a different result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -454,7 +454,7 @@
     {
       "id": "a4-pawn-with-a-bishop-this-wins-with-a-k-2",
       "name": "a4 pawn — with a bishop this wins, with a knight in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "techniqueSummary": "Same structure, different minor piece — and a different result.",
       "distinctnessNote": "a4 pawn — with a bishop this wins, with a knight in the same spot it only draws",
       "startFen": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -670,7 +670,7 @@
     {
       "id": "c4-pawn-with-a-knight-this-wins-with-a-b-5",
       "name": "c4 pawn — with a knight this wins, with a bishop in the s...",
-      "techniqueSummary": "Same pawn structure, different minor piece: sometimes the piece type alone decides the result.",
+      "techniqueSummary": "Same structure, different minor piece — and a different result.",
       "distinctnessNote": "c4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
       "sideToMove": "white",

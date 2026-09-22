@@ -16,11 +16,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary =
-  'Rook vs rook and pawn, pawn not a rook pawn. Attack the pawn from the side rank instead of blockading in ' +
-  'front of it — the attacking king can never both defend the pawn and escort it, and once the attacking rook ' +
-  'has to step in front to shield the pawn from your side-attack, you start checking it from a distance, ' +
-  'forever.';
+const techniqueSummary = "Attack the pawn from the side, then check from afar.";
 
 await buildFromReport({
   reportSlug: 'vancura-position',

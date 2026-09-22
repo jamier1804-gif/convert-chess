@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Rook vs bishop: usually a draw, but the wrong corner is a real losing trap for the defender.';
+const techniqueSummary = "Hold the right corner; avoid the losing one.";
 
 await buildFromReport({
   sources: [

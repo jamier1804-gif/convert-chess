@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Opposite-coloured bishops: why being up a pawn often still isn\'t enough to win.';
+const techniqueSummary = "An extra pawn may not beat the opposite-coloured bishop.";
 
 await buildFromReport({
   sources: [

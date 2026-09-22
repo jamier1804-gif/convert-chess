@@ -17,7 +17,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Rook endgame decision: trade into the pawn ending, or keep the rooks on.';
+const techniqueSummary = "Know when a rook trade wins — and when it draws.";
 
 await buildFromReport({
   reportSlug: 'trade-or-dont-trade',

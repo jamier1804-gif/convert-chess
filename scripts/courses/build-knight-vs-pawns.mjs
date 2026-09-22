@@ -15,7 +15,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'A lone knight against a passed pawn: catching it, winning it, or failing to stop it.';
+const techniqueSummary = "Catch the passed pawn — or watch it queen.";
 
 await buildFromReport({
   sources: [

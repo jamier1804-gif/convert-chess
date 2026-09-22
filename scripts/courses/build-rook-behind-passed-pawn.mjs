@@ -22,10 +22,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary =
-  'Your rook sits behind your own passed pawn, not in front of it or beside it. Every step the pawn takes, the ' +
-  'rook is already covering the square behind — a defending rook has nowhere useful to check from, and a lone ' +
-  'king can\'t stop a pawn with a rook shielding it from behind.';
+const techniqueSummary = "Get behind the passed pawn and drive it forward.";
 
 const extraLines = [
   {

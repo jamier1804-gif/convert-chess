@@ -7,7 +7,7 @@
     {
       "id": "light-squared-bishop-king-h1",
       "name": "Light-Squared Bishop, King on h1",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h1 — checkmate in 15 moves (29 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
       "sideToMove": "white",
@@ -252,7 +252,7 @@
     {
       "id": "light-squared-bishop-king-g3",
       "name": "Light-Squared Bishop, King on g3",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g3 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -513,7 +513,7 @@
     {
       "id": "light-squared-bishop-king-h2",
       "name": "Light-Squared Bishop, King on h2",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h2 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
       "sideToMove": "white",
@@ -774,7 +774,7 @@
     {
       "id": "light-squared-bishop-king-g1",
       "name": "Light-Squared Bishop, King on g1",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g1 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
       "sideToMove": "white",
@@ -1035,7 +1035,7 @@
     {
       "id": "light-squared-bishop-king-f4",
       "name": "Light-Squared Bishop, King on f4",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on f4 — checkmate in 24 moves (47 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1424,7 +1424,7 @@
     {
       "id": "light-squared-bishop-king-e4",
       "name": "Light-Squared Bishop, King on e4",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on e4 — checkmate in 26 moves (51 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1845,7 +1845,7 @@
     {
       "id": "dark-squared-bishop-king-g8",
       "name": "Dark-Squared Bishop, King on g8",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g8 — checkmate in 18 moves (35 plies), verified safely under the 50-move rule.",
       "startFen": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2138,7 +2138,7 @@
     {
       "id": "dark-squared-bishop-king-g2",
       "name": "Dark-Squared Bishop, King on g2",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g2 — checkmate in 27 moves (53 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
       "sideToMove": "white",
@@ -2575,7 +2575,7 @@
     {
       "id": "dark-squared-bishop-king-e4",
       "name": "Dark-Squared Bishop, King on e4",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on e4 — checkmate in 29 moves (57 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3044,7 +3044,7 @@
     {
       "id": "dark-squared-bishop-king-f3",
       "name": "Dark-Squared Bishop, King on f3",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f3 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3577,7 +3577,7 @@
     {
       "id": "dark-squared-bishop-king-h1",
       "name": "Dark-Squared Bishop, King on h1",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on h1 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
       "sideToMove": "white",
@@ -4110,7 +4110,7 @@
     {
       "id": "dark-squared-bishop-king-f4",
       "name": "Dark-Squared Bishop, King on f4",
-      "techniqueSummary": "King, bishop and knight vs a lone king: driving it to the corner the bishop controls, then delivering mate.",
+      "techniqueSummary": "Drive the king to your bishop’s corner, then deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f4 — checkmate in 36 moves (71 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
       "sideToMove": "white",

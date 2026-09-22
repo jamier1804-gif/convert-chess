@@ -16,11 +16,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary =
-  'The defending king is stuck on the short side of the board, away from the pawn, with the attacking rook ' +
-  'cutting it off from crossing back. Instead of trying to get back, the defending rook checks from that same ' +
-  'short side — there\'s too little room over there for the attacking king to hide, so it eventually has to ' +
-  'block with its own rook, trading into a drawn king-and-pawn ending or losing the pawn outright.';
+const techniqueSummary = "Check from the short side to hold the draw.";
 
 await buildFromReport({
   reportSlug: 'short-side-defense',

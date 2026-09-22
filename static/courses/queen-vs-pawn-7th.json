@@ -7,7 +7,7 @@
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--6",
       "name": "e2 pawn, defending king e1, White king e7, queen g4 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen g4 (win for White)",
       "startFen": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
       "sideToMove": "white",
@@ -241,7 +241,7 @@
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--8",
       "name": "e2 pawn, defending king e1, White king e7, queen h5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen h5 (win for White)",
       "startFen": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
       "sideToMove": "white",
@@ -523,7 +523,7 @@
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d8--10",
       "name": "d2 pawn, defending king d1, White king d8, queen d5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d8, queen d5 (win for White)",
       "startFen": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -798,7 +798,7 @@
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d7--2",
       "name": "d2 pawn, defending king d1, White king d7, queen d5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d7, queen d5 (win for White)",
       "startFen": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -1105,7 +1105,7 @@
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--5",
       "name": "b2 pawn, defending king b1, White king b7, queen g4 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen g4 (win for White)",
       "startFen": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
       "sideToMove": "white",
@@ -1409,7 +1409,7 @@
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--1",
       "name": "b2 pawn, defending king b1, White king b7, queen d5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen d5 (win for White)",
       "startFen": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
       "sideToMove": "white",
@@ -1749,7 +1749,7 @@
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--3",
       "name": "e2 pawn, defending king e1, White king e7, queen d5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen d5 (win for White)",
       "startFen": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
       "sideToMove": "white",
@@ -2103,7 +2103,7 @@
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--4",
       "name": "e2 pawn, defending king e1, White king e7, queen e4 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen e4 (win for White)",
       "startFen": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
       "sideToMove": "white",
@@ -2450,7 +2450,7 @@
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--7",
       "name": "b2 pawn, defending king b1, White king b7, queen h5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen h5 (win for White)",
       "startFen": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
       "sideToMove": "white",
@@ -2762,7 +2762,7 @@
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b8--9",
       "name": "b2 pawn, defending king b1, White king b8, queen d5 (win ...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b8, queen d5 (win for White)",
       "startFen": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
       "sideToMove": "white",
@@ -3102,7 +3102,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--3",
       "name": "a2 pawn, defending king a1, White king a7, queen g4 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen g4 (draw for White)",
       "startFen": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3194,7 +3194,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--1",
       "name": "a2 pawn, defending king a1, White king a7, queen d5 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen d5 (draw for White)",
       "startFen": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3323,7 +3323,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--7",
       "name": "a2 pawn, defending king a1, White king a8, queen h5 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen h5 (draw for White)",
       "startFen": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3447,7 +3447,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-b7--8",
       "name": "a2 pawn, defending king a1, White king b7, queen d5 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king b7, queen d5 (draw for White)",
       "startFen": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3592,7 +3592,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--2",
       "name": "a2 pawn, defending king a1, White king a7, queen e4 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen e4 (draw for White)",
       "startFen": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3746,7 +3746,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--5",
       "name": "a2 pawn, defending king a1, White king a8, queen e4 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen e4 (draw for White)",
       "startFen": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -3916,7 +3916,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--4",
       "name": "a2 pawn, defending king a1, White king a7, queen h5 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen h5 (draw for White)",
       "startFen": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -4104,7 +4104,7 @@
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--6",
       "name": "a2 pawn, defending king a1, White king a8, queen g4 (draw...",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen g4 (draw for White)",
       "startFen": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
       "sideToMove": "white",
@@ -4388,7 +4388,7 @@
     {
       "id": "bishop-pawn-draw-1",
       "name": "Bishop-Pawn Draw (Queen on the Long Diagonal)",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "A b-file (bishop) pawn with the defending king on a1 — the drawing zone exists here too, not just for rook pawns, but needs this specific king square.",
       "startFen": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
       "sideToMove": "white",
@@ -4441,7 +4441,7 @@
     {
       "id": "bishop-pawn-draw-2",
       "name": "Bishop-Pawn Draw, Central Attacking King",
-      "techniqueSummary": "Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.",
+      "techniqueSummary": "Stop the pawn — unless a rook or bishop pawn draws.",
       "distinctnessNote": "Same bishop-pawn drawing setup with the attacking king centralised instead of in the corner — confirms the draw doesn't depend on the attacking king's exact square once it's too far to help.",
       "startFen": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
       "sideToMove": "white",

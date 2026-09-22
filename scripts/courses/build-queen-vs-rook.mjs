@@ -97,7 +97,7 @@ async function main() {
     const moves = Math.ceil(result.plies / 2);
     lineReports.push({
       id, name: setup.label,
-      techniqueSummary: 'Queen vs rook: using checks and the threat of forking king and rook to win the rook outright.',
+      techniqueSummary: "Use forcing checks to fork the king and rook.",
       distinctnessNote: `${setup.label} — the rook is won in ${moves} moves (${result.plies} plies), verified safely under the 50-move rule.`,
       startFen: realFen,
       expectedResult: 'win',

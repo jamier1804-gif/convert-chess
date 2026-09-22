@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Rook vs knight: a draw as long as the knight stays close to its own king — losable the moment it doesn\'t.';
+const techniqueSummary = "Keep the knight close to its king to hold.";
 
 await buildFromReport({
   sources: [

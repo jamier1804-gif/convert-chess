@@ -11,7 +11,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Queen and an extra pawn vs queen: check the resulting pawn ending before trading queens — the extra pawn alone often isn\'t enough.';
+const techniqueSummary = "Check the pawn ending before trading queens.";
 
 await buildFromReport({
   sources: [

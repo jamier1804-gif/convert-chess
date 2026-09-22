@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Rook vs queen: hopeless material, held by trading down to bare kings, an unbreakable checking fortress, or outright stalemate.';
+const techniqueSummary = "Save the draw with checks, trades or stalemate.";
 
 await buildFromReport({
   reportSlug: 'stalemate-perpetual',

@@ -7,7 +7,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16",
       "name": "d3 pawn, king d4 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king d4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -389,7 +389,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
       "name": "d3 pawn, king b5 vs king c6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b5 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -675,7 +675,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3",
       "name": "d3 pawn, king b3 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1089,7 +1089,7 @@
     {
       "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
       "name": "d3 pawn, king c5 vs king d6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king c5 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1440,7 +1440,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-e5-outflanking-r-1",
       "name": "d3 pawn, king b3 vs king e5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1862,7 +1862,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-c6-outflanking-r-2",
       "name": "d3 pawn, king b3 vs king c6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2228,7 +2228,7 @@
     {
       "id": "d3-pawn-king-b4-vs-king-e5-outflanking-r-4",
       "name": "d3 pawn, king b4 vs king e5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2650,7 +2650,7 @@
     {
       "id": "d3-pawn-king-b4-vs-king-c6-outflanking-r-5",
       "name": "d3 pawn, king b4 vs king c6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b4 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3030,7 +3030,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-e5-outflanking-r-6",
       "name": "d3 pawn, king b5 vs king e5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b5 vs king e5 — outflanking required",
       "startFen": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3452,7 +3452,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-e6-outflanking-r-8",
       "name": "d3 pawn, king b5 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king b5 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3874,7 +3874,7 @@
     {
       "id": "d3-pawn-king-c3-vs-king-d6-outflanking-r-9",
       "name": "d3 pawn, king c3 vs king d6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king c3 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4296,7 +4296,7 @@
     {
       "id": "d3-pawn-king-c3-vs-king-e5-outflanking-r-10",
       "name": "d3 pawn, king c3 vs king e5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king c3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4718,7 +4718,7 @@
     {
       "id": "d3-pawn-king-c4-vs-king-d6-outflanking-r-11",
       "name": "d3 pawn, king c4 vs king d6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king c4 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5140,7 +5140,7 @@
     {
       "id": "d3-pawn-king-c4-vs-king-e6-outflanking-r-12",
       "name": "d3 pawn, king c4 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king c4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5562,7 +5562,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-c5-outflanking-r-14",
       "name": "d3 pawn, king d4 vs king c5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king d4 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5907,7 +5907,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-e5-outflanking-r-15",
       "name": "d3 pawn, king d4 vs king e5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king d4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6259,7 +6259,7 @@
     {
       "id": "d3-pawn-king-d5-vs-king-c5-outflanking-r-17",
       "name": "d3 pawn, king d5 vs king c5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king d5 vs king c5 — outflanking required",
       "startFen": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6576,7 +6576,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-c5-outflanking-r-18",
       "name": "d3 pawn, king e3 vs king c5 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king e3 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6998,7 +6998,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-c6-outflanking-r-19",
       "name": "d3 pawn, king e3 vs king c6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king e3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -7420,7 +7420,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-e6-outflanking-r-20",
       "name": "d3 pawn, king e3 vs king e6 — outflanking required",
-      "techniqueSummary": "King and pawn vs king: going around the defending king when the frontal approach fails.",
+      "techniqueSummary": "Go around the king when the direct route fails.",
       "distinctnessNote": "d3 pawn, king e3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",

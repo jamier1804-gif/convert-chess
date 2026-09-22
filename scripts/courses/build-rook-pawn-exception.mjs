@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'King and pawn vs king with a rook pawn: the corner changes everything.';
+const techniqueSummary = "The corner decides whether the rook pawn queens.";
 
 await buildFromReport({
   sources: [

@@ -17,10 +17,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary =
-  'Your rook holds a file or a rank between the enemy king and your pawn — it can never cross to help or ' +
-  'blockade. With the enemy king shut out, your own king and rook escort the pawn home, whether or not the ' +
-  'defender has a rook of their own to fight back with.';
+const techniqueSummary = "Cut the king off, then escort the pawn home.";
 
 await buildFromReport({
   reportSlug: 'cutting-off-the-king',

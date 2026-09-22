@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'A pawn majority breaking through by sacrificing one pawn to clear the way for the other.';
+const techniqueSummary = "Sacrifice one pawn to clear the other’s path.";
 
 await buildFromReport({
   reportSlug: 'breakthrough',

@@ -18,7 +18,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'King and pawn vs king: opposition and key squares.';
+const techniqueSummary = "Take the opposition and reach the key squares.";
 
 await buildFromReport({
   sources: [

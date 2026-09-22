@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'King and pawn vs king: winning by triangulating to lose a tempo.';
+const techniqueSummary = "Lose a tempo to force the king aside.";
 
 await buildFromReport({
   reportSlug: 'triangulation',

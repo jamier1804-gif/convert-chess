@@ -14,7 +14,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'King and pawn vs king: going around the defending king when the frontal approach fails.';
+const techniqueSummary = "Go around the king when the direct route fails.";
 
 await buildFromReport({
   reportSlug: 'outflanking',

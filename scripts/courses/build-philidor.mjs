@@ -21,10 +21,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary =
-  'Rook vs rook and pawn, defending king reaches the queening square in time. Keep the rook patrolling the 3rd ' +
-  'rank — the attacking king can\'t cross it. Once the pawn is forced past the 3rd rank, drop the rook back to ' +
-  'check from behind instead: the attacking king can never escape the checks without giving up the pawn.';
+const techniqueSummary = "Hold the third rank, then check from behind.";
 
 const extraLines = [
   {

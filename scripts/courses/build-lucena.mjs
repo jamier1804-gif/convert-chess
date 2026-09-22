@@ -17,9 +17,7 @@ const lineSpecs = [
     id: 'checks-from-behind',
     name: 'Checks From Behind',
     techniqueSummary:
-      'Rook and pawn vs rook, pawn on the 7th with your king in front of it. Cut the defending king off, ' +
-      'walk your king out to a safer file, then build a rook bridge on the 4th rank to shield it from checks ' +
-      'while the pawn queens.',
+      "Build a rook bridge to block checks from behind.",
     distinctnessNote:
       "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the " +
       "defending rook checking from directly behind the pawn along its file. Every other line in this course " +
@@ -34,8 +32,7 @@ const lineSpecs = [
     id: 'checks-from-the-side-same-side',
     name: 'Checks From the Side',
     techniqueSummary:
-      'The defending rook checks along a rank instead of the pawn\'s file, from the same side the defending ' +
-      'king is cut off toward — the bridge has to shield a different direction of check.',
+      "Shift the bridge to block checks from the side.",
     distinctnessNote:
       'Rook checks from the side (a rank, not the pawn\'s file), on the SAME side as the king\'s cutoff — a ' +
       'genuinely different first phase than "Checks From Behind" since the checks come from a different direction.',
@@ -47,8 +44,7 @@ const lineSpecs = [
     id: 'checks-from-the-side-opposite-side',
     name: 'Checks From the Opposite Side',
     techniqueSummary:
-      'The defending rook checks from the side opposite the king\'s cutoff — rook and king aren\'t coordinating ' +
-      'from the same flank, which changes how the bridge has to be built.',
+      "Rebuild the bridge against checks from the opposite flank.",
     distinctnessNote:
       'Rook checks from the side, OPPOSITE the king\'s cutoff direction — a third check-direction pattern distinct ' +
       'from both "Checks From Behind" and "Checks From the Side".',
@@ -60,8 +56,7 @@ const lineSpecs = [
     id: 'rook-pawn-draw',
     name: 'The Rook-Pawn Exception',
     techniqueSummary:
-      'A rook pawn (a- or h-file) with the defending king cut off only 2 files away is NOT a win — there isn\'t ' +
-      'enough room to build the bridge, and the defending king reaches the corner in time.',
+      "Two-file cutoff: the rook pawn still draws.",
     distinctnessNote:
       'A rook-pawn (a-file) with the king cut off only 2 files does NOT win — the only line in this course with ' +
       'a different expected result. Taught immediately before the next line as a direct contrast: same pawn, ' +
@@ -74,8 +69,7 @@ const lineSpecs = [
     id: 'rook-pawn-win',
     name: 'The Rook-Pawn Exception — Just Enough Room',
     techniqueSummary:
-      'The same a-file pawn as the previous line, but the defending king is cut off one file further — just ' +
-      'enough room to win. Cutoff distance decides the result here, not just the technique\'s timing.',
+      "Three-file cutoff: now the rook pawn wins.",
     distinctnessNote:
       'Same pawn file and same rook style as "The Rook-Pawn Exception", only the cutoff distance differs (3 files ' +
       'instead of 2) — this is the exact boundary case where the result flips from draw to win.',
@@ -87,8 +81,7 @@ const lineSpecs = [
     id: 'beside-own-king',
     name: 'Checks From Beside Its Own King',
     techniqueSummary:
-      'The defending rook starts right next to its own king rather than committed to a file or a rank — only a ' +
-      'real test near the board edge, where there\'s less room to maneuver.',
+      "Make room to escape checks near the board’s edge.",
     distinctnessNote:
       'Defending rook checks from directly beside its own king — a pattern that only produced real (non-trivial) ' +
       'content at the board edge; every central-file attempt at this placement was too easy to be worth teaching.',
@@ -100,8 +93,7 @@ const lineSpecs = [
     id: 'approach',
     name: 'Reaching the Position',
     techniqueSummary:
-      'Before the technique can start, the attacking king often has to walk in from further away while dodging ' +
-      'checks. This line starts before the Lucena structure is set up — the first task is reaching it.',
+      "Dodge the checks and reach the Lucena setup.",
     distinctnessNote:
       'The attacking king starts away from the queening square entirely (not yet in the standard setup) — every ' +
       'other line in this course begins with the king already in position. Verified: the tablebase\'s own best ' +
@@ -116,8 +108,7 @@ const lineSpecs = [
     id: 'spot-the-check',
     name: 'Spot the Check',
     techniqueSummary:
-      'A short, sharp decision point: after cutting the king off once, the natural-looking rook retreat actually ' +
-      'throws the win away. Only the check keeps it.',
+      "Find the only check that keeps the win.",
     distinctnessNote:
       'A short "spot the mistake" line starting 2 plies into the position (after 1.Re1 Rc2) — the tablebase ' +
       'confirms the tempting Re2 throws the win away, where the correct Rf1+ keeps it. A genuinely different start ' +

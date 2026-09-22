@@ -16,7 +16,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = 'Queen vs a pawn one square from queening: usually wins outright, but rook and bishop pawns can draw.';
+const techniqueSummary = "Stop the pawn — unless a rook or bishop pawn draws.";
 
 const extraLines = [
   {
