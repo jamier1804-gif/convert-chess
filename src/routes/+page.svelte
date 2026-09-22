@@ -252,7 +252,7 @@
 
   /* ── Hero ──────────────────────────────────────────────────────────────── */
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .connect-eyebrow { display: block; margin-bottom: 10px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
+  .connect-eyebrow { display: block; margin-bottom: 12px; color: #62db84; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
   .connect-sub {
     color: #d8d5cd; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
     line-height: 1.4; margin: 0; max-width: 34ch;
