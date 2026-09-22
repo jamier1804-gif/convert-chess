@@ -253,7 +253,10 @@
   /* ── Hero ──────────────────────────────────────────────────────────────── */
   .connect { width: 100%; max-width: 620px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .connect-eyebrow { display: block; margin-bottom: 10px; color: #62db84; font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; }
-  .connect-sub { color: #b1aea6; font-size: 1.05rem; line-height: 1.6; margin: 0; max-width: 42ch; font-weight: 500; }
+  .connect-sub {
+    color: #d8d5cd; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+    line-height: 1.4; margin: 0; max-width: 34ch;
+  }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
