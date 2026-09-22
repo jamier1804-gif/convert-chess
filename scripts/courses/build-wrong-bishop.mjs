@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Control the promotion square — or settle for a draw.";
+const techniqueSummary = "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.";
 
 await buildFromReport({
   sources: [

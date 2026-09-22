@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Use the square to see if the king catches the pawn.";
+const techniqueSummary = "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.";
 
 await buildFromReport({
   sources: [

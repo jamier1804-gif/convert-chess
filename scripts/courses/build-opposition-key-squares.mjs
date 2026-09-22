@@ -18,7 +18,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Take the opposition and reach the key squares.";
+const techniqueSummary = "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.";
 
 await buildFromReport({
   sources: [

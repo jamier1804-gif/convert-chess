@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "An extra pawn may not beat the opposite-coloured bishop.";
+const techniqueSummary = "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.";
 
 await buildFromReport({
   sources: [

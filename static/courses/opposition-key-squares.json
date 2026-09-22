@@ -7,7 +7,7 @@
     {
       "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5",
       "name": "e5 pawn, king d6 vs king d8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d6 vs king d8, White to move (win)",
       "startFen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -238,7 +238,7 @@
     {
       "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
       "name": "e5 pawn, king d6 vs king f8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d6 vs king f8, White to move (win)",
       "startFen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -492,7 +492,7 @@
     {
       "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11",
       "name": "c4 pawn, king d6 vs king c8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c4 pawn, king d6 vs king c8, White to move (win)",
       "startFen": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -725,7 +725,7 @@
     {
       "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8",
       "name": "f5 pawn, king f6 vs king f8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f5 pawn, king f6 vs king f8, White to move (win)",
       "startFen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -948,7 +948,7 @@
     {
       "id": "win-e3-pawn-king-e4-vs-king-e7-white-to-move-1",
       "name": "e3 pawn, king e4 vs king e7, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1290,7 +1290,7 @@
     {
       "id": "win-e3-pawn-king-e4-vs-king-f6-white-to-move-2",
       "name": "e3 pawn, king e4 vs king f6, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king f6, White to move (win)",
       "startFen": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1632,7 +1632,7 @@
     {
       "id": "win-e3-pawn-king-e5-vs-king-e7-white-to-move-3",
       "name": "e3 pawn, king e5 vs king e7, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e5 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/4K3/8/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1974,7 +1974,7 @@
     {
       "id": "win-e3-pawn-king-d4-vs-king-e7-white-to-move-4",
       "name": "e3 pawn, king d4 vs king e7, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/3K4/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2316,7 +2316,7 @@
     {
       "id": "win-e5-pawn-king-d5-vs-king-d8-white-to-move-7",
       "name": "e5 pawn, king d5 vs king d8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d5 vs king d8, White to move (win)",
       "startFen": "3k4/8/8/3KP3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2658,7 +2658,7 @@
     {
       "id": "win-f5-pawn-king-g6-vs-king-f8-white-to-move-9",
       "name": "f5 pawn, king g6 vs king f8, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f5 pawn, king g6 vs king f8, White to move (win)",
       "startFen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2979,7 +2979,7 @@
     {
       "id": "win-c3-pawn-king-c5-vs-king-c7-white-to-move-10",
       "name": "c3 pawn, king c5 vs king c7, White to move (win)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c3 pawn, king c5 vs king c7, White to move (win)",
       "startFen": "8/2k5/8/2K5/8/2P5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3300,7 +3300,7 @@
     {
       "id": "draw-e3-pawn-king-e4-vs-king-e6-white-to-move-1",
       "name": "e3 pawn, king e4 vs king e6, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king e6, White to move (draw)",
       "startFen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3523,7 +3523,7 @@
     {
       "id": "draw-e3-pawn-king-d4-vs-king-d6-white-to-move-2",
       "name": "e3 pawn, king d4 vs king d6, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d4 vs king d6, White to move (draw)",
       "startFen": "8/8/3k4/8/3K4/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3788,7 +3788,7 @@
     {
       "id": "draw-e3-pawn-king-e6-vs-king-e4-white-to-move-3",
       "name": "e3 pawn, king e6 vs king e4, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e6 vs king e4, White to move (draw)",
       "startFen": "8/8/4K3/8/4k3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4095,7 +4095,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e5-black-to-move-4",
       "name": "e3 pawn, king d3 vs king e5, Black to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -4402,7 +4402,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e7-black-to-move-5",
       "name": "e3 pawn, king d3 vs king e7, Black to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king e7, Black to move (draw)",
       "startFen": "8/4k3/8/8/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -4709,7 +4709,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-d6-black-to-move-6",
       "name": "e3 pawn, king d3 vs king d6, Black to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king d6, Black to move (draw)",
       "startFen": "8/8/3k4/8/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -4981,7 +4981,7 @@
     {
       "id": "draw-e4-pawn-king-e5-vs-king-e7-white-to-move-7",
       "name": "e4 pawn, king e5 vs king e7, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e4 pawn, king e5 vs king e7, White to move (draw)",
       "startFen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5204,7 +5204,7 @@
     {
       "id": "draw-e5-pawn-king-f5-vs-king-e8-black-to-move-8",
       "name": "e5 pawn, king f5 vs king e8, Black to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king f5 vs king e8, Black to move (draw)",
       "startFen": "4k3/8/8/4PK2/8/8/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -5427,7 +5427,7 @@
     {
       "id": "draw-d3-pawn-king-c4-vs-king-c6-white-to-move-9",
       "name": "d3 pawn, king c4 vs king c6, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "d3 pawn, king c4 vs king c6, White to move (draw)",
       "startFen": "8/8/2k5/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5685,7 +5685,7 @@
     {
       "id": "draw-f3-pawn-king-g3-vs-king-f7-white-to-move-10",
       "name": "f3 pawn, king g3 vs king f7, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f3 pawn, king g3 vs king f7, White to move (draw)",
       "startFen": "8/5k2/8/8/8/5PK1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5964,7 +5964,7 @@
     {
       "id": "draw-c5-pawn-king-c8-vs-king-c6-white-to-move-11",
       "name": "c5 pawn, king c8 vs king c6, White to move (draw)",
-      "techniqueSummary": "Take the opposition and reach the key squares.",
+      "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c5 pawn, king c8 vs king c6, White to move (draw)",
       "startFen": "2K5/8/2k5/2P5/8/8/8/8 w - - 0 1",
       "sideToMove": "white",

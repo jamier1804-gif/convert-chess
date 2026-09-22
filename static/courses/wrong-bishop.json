@@ -7,7 +7,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a8-dark-squared--1",
       "name": "a3 pawn, king a1 vs king a8 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -223,7 +223,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a7-dark-squared--2",
       "name": "a3 pawn, king a1 vs king a7 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -453,7 +453,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b8-dark-squared--3",
       "name": "a3 pawn, king a1 vs king b8 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — dark-squared bishop is draw",
       "startFen": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -683,7 +683,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b7-dark-squared--4",
       "name": "a3 pawn, king a1 vs king b7 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — dark-squared bishop is draw",
       "startFen": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -934,7 +934,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a6-dark-squared--5",
       "name": "a3 pawn, king a1 vs king a6 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — dark-squared bishop is draw",
       "startFen": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -1171,7 +1171,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b6-dark-squared--6",
       "name": "a3 pawn, king a1 vs king b6 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — dark-squared bishop is draw",
       "startFen": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -1429,7 +1429,7 @@
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a8-dark-squared--7",
       "name": "a3 pawn, king a2 vs king a8 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
@@ -1645,7 +1645,7 @@
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a7-dark-squared--8",
       "name": "a3 pawn, king a2 vs king a7 — dark-squared bishop is draw",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
@@ -1875,7 +1875,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a8-light-squared-1",
       "name": "a3 pawn, king a1 vs king a8 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2182,7 +2182,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a7-light-squared-2",
       "name": "a3 pawn, king a1 vs king a7 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2517,7 +2517,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b8-light-squared-3",
       "name": "a3 pawn, king a1 vs king b8 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — light-squared bishop is win",
       "startFen": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2838,7 +2838,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b7-light-squared-4",
       "name": "a3 pawn, king a1 vs king b7 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — light-squared bishop is win",
       "startFen": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3180,7 +3180,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a6-light-squared-5",
       "name": "a3 pawn, king a1 vs king a6 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — light-squared bishop is win",
       "startFen": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3515,7 +3515,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b6-light-squared-6",
       "name": "a3 pawn, king a1 vs king b6 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — light-squared bishop is win",
       "startFen": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3857,7 +3857,7 @@
     {
       "id": "win-a3-pawn-king-a2-vs-king-a8-light-squared-7",
       "name": "a3 pawn, king a2 vs king a8 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",
@@ -4164,7 +4164,7 @@
     {
       "id": "win-a3-pawn-king-a2-vs-king-a7-light-squared-8",
       "name": "a3 pawn, king a2 vs king a7 — light-squared bishop is win",
-      "techniqueSummary": "Control the promotion square — or settle for a draw.",
+      "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",

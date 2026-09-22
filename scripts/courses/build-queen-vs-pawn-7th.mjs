@@ -16,7 +16,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Stop the pawn — unless a rook or bishop pawn draws.";
+const techniqueSummary = "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.";
 
 const extraLines = [
   {

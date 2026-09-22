@@ -22,7 +22,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary = "Get behind the passed pawn and drive it forward.";
+const techniqueSummary = "Place your rook behind the passed pawn so every advance gains space while the rook stays active.";
 
 const extraLines = [
   {

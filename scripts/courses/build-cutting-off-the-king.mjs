@@ -17,7 +17,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary = "Cut the king off, then escort the pawn home.";
+const techniqueSummary = "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.";
 
 await buildFromReport({
   reportSlug: 'cutting-off-the-king',

@@ -96,7 +96,7 @@ async function main() {
       const moves = Math.ceil(result.mateInPlies / 2);
       lineReports.push({
         id, name,
-        techniqueSummary: "Drive the king to your bishop’s corner, then deliver mate.",
+        techniqueSummary: "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
         distinctnessNote: `${setup.label}, defending king starting on ${bkSq} — checkmate in ${moves} moves (${result.mateInPlies} plies), verified safely under the 50-move rule.`,
         startFen: fen,
         expectedResult: 'win',

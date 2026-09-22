@@ -15,7 +15,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Catch the passed pawn — or watch it queen.";
+const techniqueSummary = "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.";
 
 await buildFromReport({
   sources: [

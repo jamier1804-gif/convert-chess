@@ -7,7 +7,7 @@
     {
       "id": "e-file-pawn-on-the-6th-typical-attacking-1",
       "name": "e-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -317,7 +317,7 @@
     {
       "id": "e-file-pawn-on-the-7th-about-to-queen-at-2",
       "name": "e-file — pawn on the 7th (about to queen), attacking rook...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "4r3/1R2p3/4k3/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -620,7 +620,7 @@
     {
       "id": "d-file-pawn-on-the-6th-typical-attacking-3",
       "name": "d-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "d-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -930,7 +930,7 @@
     {
       "id": "d-file-pawn-on-the-7th-about-to-queen-at-4",
       "name": "d-file — pawn on the 7th (about to queen), attacking rook...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "d-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "3r4/3p4/3k4/6R1/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1240,7 +1240,7 @@
     {
       "id": "c-file-pawn-on-the-5th-earlier-attacking-6",
       "name": "c-file — pawn on the 5th (earlier), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 5th (earlier), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/8/2r5/2p5/2k5/6R1/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1550,7 +1550,7 @@
     {
       "id": "c-file-pawn-on-the-6th-typical-attacking-5",
       "name": "c-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/2r5/2p3R1/2k5/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1860,7 +1860,7 @@
     {
       "id": "c-file-pawn-on-the-7th-about-to-queen-at-7",
       "name": "c-file — pawn on the 7th (about to queen), attacking rook...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "2r5/2p3R1/2k5/8/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2170,7 +2170,7 @@
     {
       "id": "f-file-pawn-on-the-6th-typical-attacking-8",
       "name": "f-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "f-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -2480,7 +2480,7 @@
     {
       "id": "b-file-pawn-on-the-5th-earlier-attacking-11",
       "name": "b-file — pawn on the 5th (earlier), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (earlier), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/8/1r6/1p4R1/1k6/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2790,7 +2790,7 @@
     {
       "id": "b-file-pawn-on-the-6th-typical-attacking-9",
       "name": "b-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/1r6/1p4R1/1k6/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -3100,7 +3100,7 @@
     {
       "id": "b-file-pawn-on-the-6th-typical-attacking-10",
       "name": "b-file — pawn on the 6th (typical), attacking rook alread...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/1r6/1p6/1k6/6R1/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -3410,7 +3410,7 @@
     {
       "id": "b-file-pawn-on-the-7th-about-to-queen-at-12",
       "name": "b-file — pawn on the 7th (about to queen), attacking rook...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "1r6/1p4R1/1k6/8/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -3699,7 +3699,7 @@
     {
       "id": "b-file-pawn-on-the-7th-about-to-queen-at-13",
       "name": "b-file — pawn on the 7th (about to queen), attacking rook...",
-      "techniqueSummary": "Attack the pawn from the side, then check from afar.",
+      "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "1r6/1p6/1k6/6R1/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",

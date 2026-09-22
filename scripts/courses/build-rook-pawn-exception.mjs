@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "The corner decides whether the rook pawn queens.";
+const techniqueSummary = "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.";
 
 await buildFromReport({
   sources: [

@@ -7,7 +7,7 @@
     {
       "id": "c4-pawn-king-b7-vs-king-c8-triangulation-11",
       "name": "c4 pawn, king b7 vs king c8 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king c8 — triangulation required",
       "startFen": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -167,7 +167,7 @@
     {
       "id": "c4-pawn-king-d5-vs-king-b7-triangulation-20",
       "name": "c4 pawn, king d5 vs king b7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king d5 vs king b7 — triangulation required",
       "startFen": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -453,7 +453,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-d6-triangulation-19",
       "name": "c4 pawn, king c7 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king d6 — triangulation required",
       "startFen": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -684,7 +684,7 @@
     {
       "id": "c4-pawn-king-a5-vs-king-d6-triangulation-2",
       "name": "c4 pawn, king a5 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1036,7 +1036,7 @@
     {
       "id": "c4-pawn-king-a6-vs-king-d6-triangulation-3",
       "name": "c4 pawn, king a6 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a6 vs king d6 — triangulation required",
       "startFen": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1404,7 +1404,7 @@
     {
       "id": "c4-pawn-king-b7-vs-king-d6-triangulation-12",
       "name": "c4 pawn, king b7 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king d6 — triangulation required",
       "startFen": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1788,7 +1788,7 @@
     {
       "id": "c4-pawn-king-b4-vs-king-d6-triangulation-4",
       "name": "c4 pawn, king b4 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b4 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2202,7 +2202,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-c8-triangulation-16",
       "name": "c4 pawn, king c6 vs king c8 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c8 — triangulation required",
       "startFen": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2553,7 +2553,7 @@
     {
       "id": "c4-pawn-king-a5-vs-king-d7-triangulation-1",
       "name": "c4 pawn, king a5 vs king d7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2968,7 +2968,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-c7-triangulation-5",
       "name": "c4 pawn, king b5 vs king c7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king c7 — triangulation required",
       "startFen": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3383,7 +3383,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-d7-triangulation-6",
       "name": "c4 pawn, king b5 vs king d7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3805,7 +3805,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-d6-triangulation-7",
       "name": "c4 pawn, king b5 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4227,7 +4227,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-d7-triangulation-8",
       "name": "c4 pawn, king b6 vs king d7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d7 — triangulation required",
       "startFen": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4649,7 +4649,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-c8-triangulation-9",
       "name": "c4 pawn, king b6 vs king c8 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king c8 — triangulation required",
       "startFen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5050,7 +5050,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-d6-triangulation-10",
       "name": "c4 pawn, king b6 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d6 — triangulation required",
       "startFen": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5472,7 +5472,7 @@
     {
       "id": "c4-pawn-king-c5-vs-king-d6-triangulation-13",
       "name": "c4 pawn, king c5 vs king d6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5810,7 +5810,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-c7-triangulation-14",
       "name": "c4 pawn, king c6 vs king c7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c7 — triangulation required",
       "startFen": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6120,7 +6120,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-b7-triangulation-15",
       "name": "c4 pawn, king c6 vs king b7 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king b7 — triangulation required",
       "startFen": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6444,7 +6444,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-c8-triangulation-17",
       "name": "c4 pawn, king c7 vs king c8 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king c8 — triangulation required",
       "startFen": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6712,7 +6712,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-b6-triangulation-18",
       "name": "c4 pawn, king c7 vs king b6 — triangulation required",
-      "techniqueSummary": "Lose a tempo to force the king aside.",
+      "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king b6 — triangulation required",
       "startFen": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",

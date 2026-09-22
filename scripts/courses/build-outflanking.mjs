@@ -14,7 +14,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Go around the king when the direct route fails.";
+const techniqueSummary = "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.";
 
 await buildFromReport({
   reportSlug: 'outflanking',

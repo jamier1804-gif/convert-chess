@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Lose a tempo to force the king aside.";
+const techniqueSummary = "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.";
 
 await buildFromReport({
   reportSlug: 'triangulation',

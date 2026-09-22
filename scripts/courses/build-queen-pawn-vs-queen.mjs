@@ -11,7 +11,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Check the pawn ending before trading queens.";
+const techniqueSummary = "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.";
 
 await buildFromReport({
   sources: [

@@ -16,7 +16,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary = "Attack the pawn from the side, then check from afar.";
+const techniqueSummary = "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.";
 
 await buildFromReport({
   reportSlug: 'vancura-position',

@@ -11,7 +11,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Stop the pawn by controlling its promotion square.";
+const techniqueSummary = "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.";
 
 // No 'bishop-vs-pawns-win' source: 0 candidates found. Makes structural
 // sense — a bishop capturing the pawn leaves K+B vs K, insufficient

@@ -7,7 +7,7 @@
     {
       "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3",
       "name": "b+c6 pawns vs c7 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "b+c6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -122,7 +122,7 @@
     {
       "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7",
       "name": "c+d6 pawns vs c7 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -272,7 +272,7 @@
     {
       "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8",
       "name": "c+d6 pawns vs d7 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -422,7 +422,7 @@
     {
       "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12",
       "name": "d+e6 pawns vs d7 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -586,7 +586,7 @@
     {
       "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1",
       "name": "a+b5 pawns vs b6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "a+b5 pawns vs b6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -682,7 +682,7 @@
     {
       "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2",
       "name": "b+c5 pawns vs c6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "b+c5 pawns vs c6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -813,7 +813,7 @@
     {
       "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6",
       "name": "c+d5 pawns vs d6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -979,7 +979,7 @@
     {
       "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11",
       "name": "d+e5 pawns vs d6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1159,7 +1159,7 @@
     {
       "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16",
       "name": "f+g5 pawns vs g6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "f+g5 pawns vs g6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1290,7 +1290,7 @@
     {
       "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4",
       "name": "c+d4 pawns vs c5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d4 pawns vs c5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1472,7 +1472,7 @@
     {
       "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5",
       "name": "c+d4 pawns vs d5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1654,7 +1654,7 @@
     {
       "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13",
       "name": "d+e6 pawns vs e7 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e6 pawns vs e7 blocker — breakthrough sacrifice",
       "startFen": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1850,7 +1850,7 @@
     {
       "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14",
       "name": "e+f5 pawns vs f6 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "e+f5 pawns vs f6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2032,7 +2032,7 @@
     {
       "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9",
       "name": "d+e4 pawns vs d5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -2244,7 +2244,7 @@
     {
       "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
       "name": "f+g4 pawns vs f5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "f+g4 pawns vs f5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2407,7 +2407,7 @@
     {
       "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
       "name": "g+h4 pawns vs h5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "g+h4 pawns vs h5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2567,7 +2567,7 @@
     {
       "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10",
       "name": "d+e4 pawns vs e5 blocker — breakthrough sacrifice",
-      "techniqueSummary": "Sacrifice one pawn to clear the other’s path.",
+      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e4 pawns vs e5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
       "sideToMove": "white",

@@ -7,7 +7,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-1",
       "name": "c5 pawn, queens a5/c7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -389,7 +389,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-2",
       "name": "c5 pawn, queens a5/c7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -771,7 +771,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-3",
       "name": "c5 pawn, queens a5/c7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -1132,7 +1132,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-4",
       "name": "c5 pawn, queens a5/c7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -1514,7 +1514,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-5",
       "name": "c5 pawn, queens a5/c8 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -1861,7 +1861,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-6",
       "name": "c5 pawn, queens a5/c8 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -2222,7 +2222,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-7",
       "name": "c5 pawn, queens a5/c8 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -2569,7 +2569,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-8",
       "name": "c5 pawn, queens a5/c8 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -2930,7 +2930,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-a7-draw-9",
       "name": "c5 pawn, queens a5/a7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (draw)",
       "startFen": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -3284,7 +3284,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-e7-draw-10",
       "name": "c5 pawn, queens a5/e7 (draw)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/e7 (draw)",
       "startFen": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3652,7 +3652,7 @@
     {
       "id": "win-c5-pawn-queens-a5-a7-win-1",
       "name": "c5 pawn, queens a5/a7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (win)",
       "startFen": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3801,7 +3801,7 @@
     {
       "id": "win-c5-pawn-queens-e5-e7-win-2",
       "name": "c5 pawn, queens e5/e7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens e5/e7 (win)",
       "startFen": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3964,7 +3964,7 @@
     {
       "id": "win-d5-pawn-queens-d3-d2-win-5",
       "name": "d5 pawn, queens d3/d2 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
       "sideToMove": "white",
@@ -4190,7 +4190,7 @@
     {
       "id": "win-e5-pawn-queens-g5-g7-win-8",
       "name": "e5 pawn, queens g5/g7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4353,7 +4353,7 @@
     {
       "id": "win-d5-pawn-queens-d3-d2-win-6",
       "name": "d5 pawn, queens d3/d2 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
       "sideToMove": "white",
@@ -4588,7 +4588,7 @@
     {
       "id": "win-e5-pawn-queens-e3-e2-win-10",
       "name": "e5 pawn, queens e3/e2 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens e3/e2 (win)",
       "startFen": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
       "sideToMove": "white",
@@ -4876,7 +4876,7 @@
     {
       "id": "win-e5-pawn-queens-g5-g7-win-9",
       "name": "e5 pawn, queens g5/g7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5165,7 +5165,7 @@
     {
       "id": "win-d5-pawn-queens-b5-f7-win-3",
       "name": "d5 pawn, queens b5/f7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens b5/f7 (win)",
       "startFen": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5453,7 +5453,7 @@
     {
       "id": "win-d5-pawn-queens-f5-f7-win-4",
       "name": "d5 pawn, queens f5/f7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens f5/f7 (win)",
       "startFen": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5814,7 +5814,7 @@
     {
       "id": "win-d5-pawn-queens-c4-f7-win-7",
       "name": "d5 pawn, queens c4/f7 (win)",
-      "techniqueSummary": "Check the pawn ending before trading queens.",
+      "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens c4/f7 (win)",
       "startFen": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
       "sideToMove": "white",

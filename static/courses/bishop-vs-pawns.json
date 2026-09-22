@@ -7,7 +7,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10",
       "name": "Black a2 pawn, White bishop on b6 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b6 (draw for White)",
       "startFen": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -142,7 +142,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11",
       "name": "Black a2 pawn, White bishop on c3 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c3 (draw for White)",
       "startFen": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -270,7 +270,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8",
       "name": "Black a2 pawn, White bishop on b4 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b4 (draw for White)",
       "startFen": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -414,7 +414,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12",
       "name": "Black a2 pawn, White bishop on c5 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c5 (draw for White)",
       "startFen": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -544,7 +544,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a5-draw-fo-3",
       "name": "Black a2 pawn, White bishop on a5 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a5 (draw for White)",
       "startFen": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -697,7 +697,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-6",
       "name": "Black a2 pawn, White bishop on b1 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
       "sideToMove": "white",
@@ -959,7 +959,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a1-draw-fo-1",
       "name": "Black a2 pawn, White bishop on a1 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
       "sideToMove": "white",
@@ -1238,7 +1238,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a4-draw-fo-2",
       "name": "Black a2 pawn, White bishop on a4 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a4 (draw for White)",
       "startFen": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1517,7 +1517,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-4",
       "name": "Black a2 pawn, White bishop on b1 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
       "sideToMove": "white",
@@ -1824,7 +1824,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-5",
       "name": "Black a2 pawn, White bishop on b1 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
       "sideToMove": "white",
@@ -2075,7 +2075,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b3-draw-fo-7",
       "name": "Black a2 pawn, White bishop on b3 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -2361,7 +2361,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b5-draw-fo-9",
       "name": "Black a2 pawn, White bishop on b5 (draw for White)",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b5 (draw for White)",
       "startFen": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2668,7 +2668,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-7",
       "name": "White c5 pawn queens despite the defending bishop on a3 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2729,7 +2729,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-8",
       "name": "White c5 pawn queens despite the defending bishop on a3 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2848,7 +2848,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-9",
       "name": "White c5 pawn queens despite the defending bishop on a3 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2976,7 +2976,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-3",
       "name": "White c2 pawn queens despite the defending bishop on b3 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b3 (win for White)",
       "startFen": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
       "sideToMove": "white",
@@ -3201,7 +3201,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-1",
       "name": "White c2 pawn queens despite the defending bishop on b2 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
       "sideToMove": "white",
@@ -3515,7 +3515,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-2",
       "name": "White c2 pawn queens despite the defending bishop on b2 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -3801,7 +3801,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-4",
       "name": "White c2 pawn queens despite the defending bishop on d3 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on d3 (win for White)",
       "startFen": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
       "sideToMove": "white",
@@ -4073,7 +4073,7 @@
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-5",
       "name": "White c3 pawn queens despite the defending bishop on b4 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c3 pawn queens despite the defending bishop on b4 (win for White)",
       "startFen": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
       "sideToMove": "white",
@@ -4387,7 +4387,7 @@
     {
       "id": "fails-white-c4-pawn-queens-despite-the-defendi-6",
       "name": "White c4 pawn queens despite the defending bishop on b5 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c4 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4708,7 +4708,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
       "name": "White c5 pawn queens despite the defending bishop on b5 (...",
-      "techniqueSummary": "Stop the pawn by controlling its promotion square.",
+      "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
       "sideToMove": "white",

@@ -21,7 +21,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary = "Hold the third rank, then check from behind.";
+const techniqueSummary = "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.";
 
 const extraLines = [
   {

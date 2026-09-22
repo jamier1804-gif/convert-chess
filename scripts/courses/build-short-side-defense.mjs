@@ -16,7 +16,7 @@
 
 import { buildFromReport } from './build-from-report.mjs';
 
-const techniqueSummary = "Check from the short side to hold the draw.";
+const techniqueSummary = "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.";
 
 await buildFromReport({
   reportSlug: 'short-side-defense',

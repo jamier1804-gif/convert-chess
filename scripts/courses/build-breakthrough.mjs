@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Sacrifice one pawn to clear the other’s path.";
+const techniqueSummary = "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.";
 
 await buildFromReport({
   reportSlug: 'breakthrough',

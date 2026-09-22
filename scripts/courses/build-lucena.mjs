@@ -17,7 +17,7 @@ const lineSpecs = [
     id: 'checks-from-behind',
     name: 'Checks From Behind',
     techniqueSummary:
-      "Build a rook bridge to block checks from behind.",
+      "Build the classic Lucena bridge, shielding your king from rear checks so the pawn can promote.",
     distinctnessNote:
       "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the " +
       "defending rook checking from directly behind the pawn along its file. Every other line in this course " +
@@ -32,7 +32,7 @@ const lineSpecs = [
     id: 'checks-from-the-side-same-side',
     name: 'Checks From the Side',
     techniqueSummary:
-      "Shift the bridge to block checks from the side.",
+      "When checks come across the rank, reposition your rook to shield your king and keep the winning plan alive.",
     distinctnessNote:
       'Rook checks from the side (a rank, not the pawn\'s file), on the SAME side as the king\'s cutoff — a ' +
       'genuinely different first phase than "Checks From Behind" since the checks come from a different direction.',
@@ -44,7 +44,7 @@ const lineSpecs = [
     id: 'checks-from-the-side-opposite-side',
     name: 'Checks From the Opposite Side',
     techniqueSummary:
-      "Rebuild the bridge against checks from the opposite flank.",
+      "Adapt the bridge when the rook checks from the opposite flank, where your king needs a different escape route.",
     distinctnessNote:
       'Rook checks from the side, OPPOSITE the king\'s cutoff direction — a third check-direction pattern distinct ' +
       'from both "Checks From Behind" and "Checks From the Side".',
@@ -56,7 +56,7 @@ const lineSpecs = [
     id: 'rook-pawn-draw',
     name: 'The Rook-Pawn Exception',
     techniqueSummary:
-      "Two-file cutoff: the rook pawn still draws.",
+      "With only a two-file cutoff, there is no room to build the bridge and the defending king reaches the corner.",
     distinctnessNote:
       'A rook-pawn (a-file) with the king cut off only 2 files does NOT win — the only line in this course with ' +
       'a different expected result. Taught immediately before the next line as a direct contrast: same pawn, ' +
@@ -69,7 +69,7 @@ const lineSpecs = [
     id: 'rook-pawn-win',
     name: 'The Rook-Pawn Exception — Just Enough Room',
     techniqueSummary:
-      "Three-file cutoff: now the rook pawn wins.",
+      "Push the defending king one file farther away, creating just enough room to build the bridge and promote.",
     distinctnessNote:
       'Same pawn file and same rook style as "The Rook-Pawn Exception", only the cutoff distance differs (3 files ' +
       'instead of 2) — this is the exact boundary case where the result flips from draw to win.',
@@ -81,7 +81,7 @@ const lineSpecs = [
     id: 'beside-own-king',
     name: 'Checks From Beside Its Own King',
     techniqueSummary:
-      "Make room to escape checks near the board’s edge.",
+      "When the rook checks beside its own king near the board edge, create space before starting the bridge.",
     distinctnessNote:
       'Defending rook checks from directly beside its own king — a pattern that only produced real (non-trivial) ' +
       'content at the board edge; every central-file attempt at this placement was too easy to be worth teaching.',
@@ -93,7 +93,7 @@ const lineSpecs = [
     id: 'approach',
     name: 'Reaching the Position',
     techniqueSummary:
-      "Dodge the checks and reach the Lucena setup.",
+      "Dodge the defender’s checks and walk your king into position before beginning the Lucena bridge.",
     distinctnessNote:
       'The attacking king starts away from the queening square entirely (not yet in the standard setup) — every ' +
       'other line in this course begins with the king already in position. Verified: the tablebase\'s own best ' +
@@ -108,7 +108,7 @@ const lineSpecs = [
     id: 'spot-the-check',
     name: 'Spot the Check',
     techniqueSummary:
-      "Find the only check that keeps the win.",
+      "At the critical moment, find the only rook check that preserves the win instead of letting it slip away.",
     distinctnessNote:
       'A short "spot the mistake" line starting 2 plies into the position (after 1.Re1 Rc2) — the tablebase ' +
       'confirms the tempting Re2 throws the win away, where the correct Rf1+ keeps it. A genuinely different start ' +

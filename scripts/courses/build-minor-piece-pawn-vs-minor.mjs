@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Convert the extra pawn — or break the blockade.";
+const techniqueSummary = "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.";
 
 await buildFromReport({
   sources: [

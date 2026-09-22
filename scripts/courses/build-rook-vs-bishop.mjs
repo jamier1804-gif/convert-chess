@@ -12,7 +12,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Hold the right corner; avoid the losing one.";
+const techniqueSummary = "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.";
 
 await buildFromReport({
   sources: [

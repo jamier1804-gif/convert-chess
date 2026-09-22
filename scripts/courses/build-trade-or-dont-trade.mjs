@@ -17,7 +17,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Know when a rook trade wins — and when it draws.";
+const techniqueSummary = "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.";
 
 await buildFromReport({
   reportSlug: 'trade-or-dont-trade',

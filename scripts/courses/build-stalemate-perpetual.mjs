@@ -13,7 +13,7 @@ import { setTablebaseBackend } from './lib/tablebase.mjs';
 
 setTablebaseBackend('local');
 
-const techniqueSummary = "Save the draw with checks, trades or stalemate.";
+const techniqueSummary = "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.";
 
 await buildFromReport({
   reportSlug: 'stalemate-perpetual',
