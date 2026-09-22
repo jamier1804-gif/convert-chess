@@ -9,6 +9,7 @@
   export let href: string;
   export let ctaLabel: string = 'Start learning';
   export let badge: string | null = null; // e.g. 'New'
+  export let completed: boolean = false;
 
   $: pct = linesTotal > 0 ? Math.round((linesLearned / linesTotal) * 100) : 0;
 </script>
@@ -20,6 +21,7 @@
   <div class="cc-body">
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
+      {#if completed}<span class="cc-complete" aria-label="Course completed">✓</span>{/if}
       {#if badge}<span class="cc-badge">{badge}</span>{/if}
     </div>
     <p class="cc-desc">{description}</p>
@@ -78,6 +80,10 @@
     padding: 3px 8px;
     border-radius: 999px;
   }
+  .cc-complete {
+    width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: 50%; background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 1000;
+  }
   .cc-desc {
     margin: 0;
     color: #918e86;
@@ -110,6 +116,7 @@
     border-radius: 999px;
     transition: width 0.3s ease;
   }
+  .course-card:has(.cc-complete) .cc-bar-fill { background: #43c76a; }
   .cc-cta {
     font-size: 0.92rem;
     font-weight: 800;

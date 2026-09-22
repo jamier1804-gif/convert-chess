@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "knight-win-b5-pawn-knights-on-d5-c7-win-4",
-      "name": "b5 pawn, knights on d5/c7 (win)",
+      "name": "Level 1 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b5 pawn, knights on d5/c7 (win)",
       "startFen": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
@@ -263,7 +263,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-1",
-      "name": "b4 pawn, knights on d4/c6 (win)",
+      "name": "Level 2 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -588,7 +588,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-2",
-      "name": "b4 pawn, knights on d4/c6 (win)",
+      "name": "Level 3 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -927,7 +927,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-3",
-      "name": "b4 pawn, knights on d4/c6 (win)",
+      "name": "Level 4 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
@@ -1252,7 +1252,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-5",
-      "name": "d4 pawn, knights on b4/c6 (win)",
+      "name": "Level 5 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
@@ -1605,7 +1605,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-6",
-      "name": "d4 pawn, knights on b4/c6 (win)",
+      "name": "Level 6 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
@@ -1958,7 +1958,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-f4-e6-win-7",
-      "name": "d4 pawn, knights on f4/e6 (win)",
+      "name": "Level 7 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on f4/e6 (win)",
       "startFen": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
@@ -2332,7 +2332,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-1",
-      "name": "b4 pawn, knights on b2/b6 (draw)",
+      "name": "Level 8 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -2706,7 +2706,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-2",
-      "name": "b4 pawn, knights on b2/b6 (draw)",
+      "name": "Level 9 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3066,7 +3066,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-3",
-      "name": "b4 pawn, knights on b2/b6 (draw)",
+      "name": "Level 10 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3440,7 +3440,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-4",
-      "name": "b4 pawn, knights on b2/b6 (draw)",
+      "name": "Level 11 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3814,7 +3814,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-5",
-      "name": "b4 pawn, knights on b2/b7 (draw)",
+      "name": "Level 12 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4188,7 +4188,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-6",
-      "name": "b4 pawn, knights on b2/b7 (draw)",
+      "name": "Level 13 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4541,7 +4541,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-7",
-      "name": "b4 pawn, knights on b2/a6 (draw)",
+      "name": "Level 14 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4915,7 +4915,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-8",
-      "name": "b4 pawn, knights on b2/a6 (draw)",
+      "name": "Level 15 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -5261,7 +5261,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-2",
-      "name": "b4 pawn, bishops on d4/b6 (win)",
+      "name": "Level 16 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
@@ -5553,7 +5553,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-1",
-      "name": "b4 pawn, bishops on d4/b6 (win)",
+      "name": "Level 17 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
@@ -5885,7 +5885,7 @@
     },
     {
       "id": "bishop-win-e4-pawn-bishops-on-g4-e6-win-3",
-      "name": "e4 pawn, bishops on g4/e6 (win)",
+      "name": "Level 18 — Break the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "e4 pawn, bishops on g4/e6 (win)",
       "startFen": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
@@ -6210,7 +6210,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1",
-      "name": "b4 pawn, bishops on b2/b6 (draw)",
+      "name": "Level 19 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6584,7 +6584,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-2",
-      "name": "b4 pawn, bishops on b2/b6 (draw)",
+      "name": "Level 20 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6937,7 +6937,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-3",
-      "name": "b4 pawn, bishops on b2/b6 (draw)",
+      "name": "Level 21 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7311,7 +7311,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-4",
-      "name": "b4 pawn, bishops on b2/b6 (draw)",
+      "name": "Level 22 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7685,7 +7685,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-5",
-      "name": "b4 pawn, bishops on b2/b7 (draw)",
+      "name": "Level 23 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8031,7 +8031,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-6",
-      "name": "b4 pawn, bishops on b2/b7 (draw)",
+      "name": "Level 24 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8405,7 +8405,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-7",
-      "name": "b4 pawn, bishops on b2/b7 (draw)",
+      "name": "Level 25 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8758,7 +8758,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-c6-draw-8",
-      "name": "b4 pawn, bishops on b2/c6 (draw)",
+      "name": "Level 26 — Hold the Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/c6 (draw)",
       "startFen": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",

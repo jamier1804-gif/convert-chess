@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--9",
-      "name": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 1 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
@@ -276,7 +276,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-3--20",
-      "name": "file-cutoff, e-file pawn on rank 3, gap 3 — against a bar...",
+      "name": "Level 2 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
@@ -562,7 +562,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--12",
-      "name": "file-cutoff, e-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 3 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
@@ -864,7 +864,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--1",
-      "name": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 4 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
@@ -1174,7 +1174,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--2",
-      "name": "file-cutoff, e-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 5 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
@@ -1484,7 +1484,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--3",
-      "name": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 6 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--4",
-      "name": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 7 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1",
@@ -2104,7 +2104,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--7",
-      "name": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 8 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--8",
-      "name": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bar...",
+      "name": "Level 9 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/4k3/8/2P5/2K5/2R5 w - - 0 1",
@@ -2724,7 +2724,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--11",
-      "name": "file-cutoff, d-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 10 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
@@ -3034,7 +3034,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--13",
-      "name": "file-cutoff, c-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 11 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
@@ -3344,7 +3344,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--15",
-      "name": "file-cutoff, d-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 12 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
@@ -3654,7 +3654,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--16",
-      "name": "file-cutoff, e-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 13 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/6k1/8/4P3/4K3/4R3 w - - 0 1",
@@ -3964,7 +3964,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--17",
-      "name": "file-cutoff, f-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 14 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "7r/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
@@ -4267,7 +4267,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--18",
-      "name": "file-cutoff, f-file pawn on rank 3, gap 2 — against a def...",
+      "name": "Level 15 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "3r4/8/8/3k4/8/5P2/5K2/5R2 w - - 0 1",
@@ -4577,7 +4577,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-3--19",
-      "name": "file-cutoff, d-file pawn on rank 3, gap 3 — against a bar...",
+      "name": "Level 16 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
@@ -4887,7 +4887,7 @@
     },
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-2--5",
-      "name": "rank-cutoff, d-file pawn on rank 2, gap 2 — against a bar...",
+      "name": "Level 17 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
@@ -5197,7 +5197,7 @@
     },
     {
       "id": "rank-cutoff-e-file-pawn-on-rank-2-gap-2--6",
-      "name": "rank-cutoff, e-file pawn on rank 2, gap 2 — against a bar...",
+      "name": "Level 18 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, e-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1",
@@ -5507,7 +5507,7 @@
     },
     {
       "id": "rank-cutoff-c-file-pawn-on-rank-2-gap-2--10",
-      "name": "rank-cutoff, c-file pawn on rank 2, gap 2 — against a bar...",
+      "name": "Level 19 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, c-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/1R6/8/2P5/2K5 w - - 0 1",
@@ -5817,7 +5817,7 @@
     },
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-3--14",
-      "name": "rank-cutoff, d-file pawn on rank 2, gap 3 — against a bar...",
+      "name": "Level 20 — Shut Out the King",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 3 — against a bare king",
       "startFen": "8/2k5/8/1R6/8/8/3P4/3K4 w - - 0 1",

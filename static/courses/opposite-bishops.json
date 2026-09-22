@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a3-c6-draw-1",
-      "name": "c4 pawn, bishops b1/a1, kings a3/c6 (draw)",
+      "name": "Level 1 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a3/c6 (draw)",
       "startFen": "8/8/2k5/8/2P5/K7/8/bB6 w - - 0 1",
@@ -348,7 +348,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a3-c7-draw-2",
-      "name": "c4 pawn, bishops b1/a1, kings a3/c7 (draw)",
+      "name": "Level 2 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a3/c7 (draw)",
       "startFen": "8/2k5/8/8/2P5/K7/8/bB6 w - - 0 1",
@@ -690,7 +690,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a3-c8-draw-3",
-      "name": "c4 pawn, bishops b1/a1, kings a3/c8 (draw)",
+      "name": "Level 3 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a3/c8 (draw)",
       "startFen": "2k5/8/8/8/2P5/K7/8/bB6 w - - 0 1",
@@ -1018,7 +1018,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a3-b7-draw-4",
-      "name": "c4 pawn, bishops b1/a1, kings a3/b7 (draw)",
+      "name": "Level 4 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a3/b7 (draw)",
       "startFen": "8/1k6/8/8/2P5/K7/8/bB6 w - - 0 1",
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a3-d7-draw-5",
-      "name": "c4 pawn, bishops b1/a1, kings a3/d7 (draw)",
+      "name": "Level 5 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a3/d7 (draw)",
       "startFen": "8/3k4/8/8/2P5/K7/8/bB6 w - - 0 1",
@@ -1702,7 +1702,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a4-c6-draw-6",
-      "name": "c4 pawn, bishops b1/a1, kings a4/c6 (draw)",
+      "name": "Level 6 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a4/c6 (draw)",
       "startFen": "8/8/2k5/8/K1P5/8/8/bB6 w - - 0 1",
@@ -2044,7 +2044,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a4-c7-draw-7",
-      "name": "c4 pawn, bishops b1/a1, kings a4/c7 (draw)",
+      "name": "Level 7 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a4/c7 (draw)",
       "startFen": "8/2k5/8/8/K1P5/8/8/bB6 w - - 0 1",
@@ -2386,7 +2386,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a4-c8-draw-8",
-      "name": "c4 pawn, bishops b1/a1, kings a4/c8 (draw)",
+      "name": "Level 8 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a4/c8 (draw)",
       "startFen": "2k5/8/8/8/K1P5/8/8/bB6 w - - 0 1",
@@ -2714,7 +2714,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a4-b7-draw-9",
-      "name": "c4 pawn, bishops b1/a1, kings a4/b7 (draw)",
+      "name": "Level 9 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a4/b7 (draw)",
       "startFen": "8/1k6/8/8/K1P5/8/8/bB6 w - - 0 1",
@@ -3056,7 +3056,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a5-c6-draw-10",
-      "name": "c4 pawn, bishops b1/a1, kings a5/c6 (draw)",
+      "name": "Level 10 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a5/c6 (draw)",
       "startFen": "8/8/2k5/K7/2P5/8/8/bB6 w - - 0 1",
@@ -3384,7 +3384,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a5-c7-draw-11",
-      "name": "c4 pawn, bishops b1/a1, kings a5/c7 (draw)",
+      "name": "Level 11 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a5/c7 (draw)",
       "startFen": "8/2k5/8/K7/2P5/8/8/bB6 w - - 0 1",
@@ -3726,7 +3726,7 @@
     },
     {
       "id": "draw-c4-pawn-bishops-b1-a1-kings-a5-c8-draw-12",
-      "name": "c4 pawn, bishops b1/a1, kings a5/c8 (draw)",
+      "name": "Level 12 — Build the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a5/c8 (draw)",
       "startFen": "2k5/8/8/K7/2P5/8/8/bB6 w - - 0 1",
@@ -4054,7 +4054,7 @@
     },
     {
       "id": "win-c5-pawn-bishops-b1-a1-kings-d6-d8-win-7",
-      "name": "c5 pawn, bishops b1/a1, kings d6/d8 (win)",
+      "name": "Level 13 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c5 pawn, bishops b1/a1, kings d6/d8 (win)",
       "startFen": "3k4/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
@@ -4159,7 +4159,7 @@
     },
     {
       "id": "win-c5-pawn-bishops-c2-b2-kings-d6-b8-win-8",
-      "name": "c5 pawn, bishops c2/b2, kings d6/b8 (win)",
+      "name": "Level 14 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c5 pawn, bishops c2/b2, kings d6/b8 (win)",
       "startFen": "1k6/8/3K4/2P5/8/8/1bB5/8 w - - 0 1",
@@ -4264,7 +4264,7 @@
     },
     {
       "id": "win-c5-pawn-bishops-b1-a1-kings-d6-c8-win-5",
-      "name": "c5 pawn, bishops b1/a1, kings d6/c8 (win)",
+      "name": "Level 15 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c5 pawn, bishops b1/a1, kings d6/c8 (win)",
       "startFen": "2k5/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
@@ -4392,7 +4392,7 @@
     },
     {
       "id": "win-c5-pawn-bishops-b1-a1-kings-d6-b8-win-6",
-      "name": "c5 pawn, bishops b1/a1, kings d6/b8 (win)",
+      "name": "Level 16 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c5 pawn, bishops b1/a1, kings d6/b8 (win)",
       "startFen": "1k6/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
@@ -4527,7 +4527,7 @@
     },
     {
       "id": "win-c4-pawn-bishops-b1-a1-kings-a2-c6-win-1",
-      "name": "c4 pawn, bishops b1/a1, kings a2/c6 (win)",
+      "name": "Level 17 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a2/c6 (win)",
       "startFen": "8/8/2k5/8/2P5/8/K7/bB6 w - - 0 1",
@@ -4855,7 +4855,7 @@
     },
     {
       "id": "win-c4-pawn-bishops-b1-a1-kings-a2-c8-win-2",
-      "name": "c4 pawn, bishops b1/a1, kings a2/c8 (win)",
+      "name": "Level 18 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a2/c8 (win)",
       "startFen": "2k5/8/8/8/2P5/8/K7/bB6 w - - 0 1",
@@ -5183,7 +5183,7 @@
     },
     {
       "id": "win-c4-pawn-bishops-b1-a1-kings-a2-b7-win-3",
-      "name": "c4 pawn, bishops b1/a1, kings a2/b7 (win)",
+      "name": "Level 19 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops b1/a1, kings a2/b7 (win)",
       "startFen": "8/1k6/8/8/2P5/8/K7/bB6 w - - 0 1",
@@ -5525,7 +5525,7 @@
     },
     {
       "id": "win-c4-pawn-bishops-c2-b2-kings-a2-b7-win-4",
-      "name": "c4 pawn, bishops c2/b2, kings a2/b7 (win)",
+      "name": "Level 20 — Break the Fortress",
       "techniqueSummary": "Test whether the king can break the blockade, or whether opposite-coloured bishops make the extra pawn irrelevant.",
       "distinctnessNote": "c4 pawn, bishops c2/b2, kings a2/b7 (win)",
       "startFen": "8/1k6/8/8/2P5/8/KbB5/8 w - - 0 1",

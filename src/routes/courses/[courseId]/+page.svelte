@@ -4,7 +4,7 @@
   import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
-  import { readLineProgress, isPracticeUnlocked } from '$lib/courses/progress';
+  import { COURSE_PRACTICE_LINE_ID, readLineProgress } from '$lib/courses/progress';
   import type { Course, Line } from '$lib/courses/types';
 
   const courseId = $page.params.courseId as string;
@@ -15,11 +15,10 @@
 
   interface LineRow {
     line: Line;
-    learned: boolean;
-    perfected: boolean;
-    unlocked: boolean;
+    completed: boolean;
   }
   let rows: LineRow[] = [];
+  let practiceCompleted = false;
 
   onMount(async () => {
     try {
@@ -31,11 +30,10 @@
         const p = readLineProgress(course!.id, line.id);
         return {
           line,
-          learned: !!p.learnCompletedAt,
-          perfected: !!p.practicePerfectedAt,
-          unlocked: isPracticeUnlocked(course!.id, line.id),
+          completed: !!p.learnCompletedAt,
         };
       });
+      practiceCompleted = !!readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt;
       phase = 'ready';
     } catch {
       phase = 'not-found';
@@ -65,33 +63,31 @@
     </header>
 
     <div class="lines-list">
-      {#each rows as row, i (row.line.id)}
-        <div class="line-row">
+      {#each rows as row (row.line.id)}
+        <a class="line-row" href="/courses/{course.id}/{row.line.id}/learn">
           <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
           <div class="line-info">
             <div class="line-name-row">
-              <span class="line-index">{i + 1}</span>
               <span class="line-name">{row.line.name}</span>
-              {#if row.perfected}<span class="line-tag tag-perfected">Perfected</span>
-              {:else if row.learned}<span class="line-tag tag-learned">Learned</span>{/if}
+              {#if row.completed}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
             </div>
             <p class="line-desc">{row.line.techniqueSummary}</p>
           </div>
-          <div class="line-actions">
-            <a class="line-btn" href="/courses/{course.id}/{row.line.id}/learn">
-              {row.learned ? 'Review' : 'Learn'}
-            </a>
-            <a
-              class="line-btn"
-              class:disabled={!row.unlocked}
-              href={row.unlocked ? `/courses/${course.id}/${row.line.id}/practice` : undefined}
-              aria-disabled={!row.unlocked}
-            >
-              Practice
-            </a>
-          </div>
-        </div>
+          <span class="line-arrow" aria-hidden="true">›</span>
+        </a>
       {/each}
+
+      <a class="line-row practice-row" href="/courses/{course.id}/practice">
+        <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
+        <div class="line-info">
+          <div class="line-name-row">
+            <span class="line-name">Level {course.lines.length + 1} — Course Practice</span>
+            {#if practiceCompleted}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
+          </div>
+          <p class="line-desc">Face every course position without guidance. Reveal a hint only when you need one.</p>
+        </div>
+        <span class="line-arrow" aria-hidden="true">›</span>
+      </a>
     </div>
   {/if}
 </div>
@@ -121,35 +117,25 @@
     display: flex; align-items: center; gap: 20px; padding: 18px 22px;
     border-radius: 16px; border: 1px solid #2b2925;
     background: linear-gradient(158deg, #1d1c19, #151310);
+    color: inherit; text-decoration: none;
+    transition: border-color 0.18s ease, transform 0.18s ease;
   }
+  .line-row:hover { border-color: rgba(67,199,106,0.55); transform: translateY(-1px); }
+  .practice-row { border-color: rgba(67,199,106,0.28); }
   .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
   .line-info { min-width: 0; flex: 1; }
   .line-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .line-index {
-    width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center;
-    border-radius: 50%; background: #26252280; color: #a8a49c; font-size: 0.8rem; font-weight: 800;
-  }
   .line-name { font-size: 1.15rem; font-weight: 800; color: #f2f0ec; }
-  .line-tag {
-    font-size: 0.65rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 3px 9px; border-radius: 999px;
+  .completion-tick {
+    width: 23px; height: 23px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: 50%; color: #06140a; background: #43c76a; font-size: 0.82rem; font-weight: 1000;
   }
-  .tag-learned { color: #93c5fd; background: rgba(96,165,250,0.14); border: 1px solid rgba(96,165,250,0.32); }
-  .tag-perfected { color: #62db84; background: rgba(67,199,106,0.14); border: 1px solid rgba(67,199,106,0.32); }
   .line-desc { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
-
-  .line-actions { display: flex; gap: 10px; flex-shrink: 0; }
-  .line-btn {
-    padding: 10px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 800;
-    color: #e6e3db; background: rgba(255,255,255,0.05); border: 1px solid #2f2d29; text-decoration: none;
-    white-space: nowrap;
-  }
-  .line-btn:hover { background: rgba(255,255,255,0.09); }
-  .line-btn.disabled { opacity: 0.4; pointer-events: none; }
+  .line-arrow { flex-shrink: 0; color: #6f6c66; font-size: 1.8rem; line-height: 1; }
 
   @media (max-width: 640px) {
     .page-root { padding: 24px 16px 48px; }
-    .line-row { flex-wrap: wrap; }
-    .line-actions { width: 100%; justify-content: flex-end; }
+    .line-row { gap: 14px; padding: 14px; }
+    .line-board { display: none; }
   }
 </style>

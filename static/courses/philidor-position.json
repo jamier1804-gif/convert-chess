@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "third-rank-defense",
-      "name": "Third Rank Defense",
+      "name": "Level 1 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "The baseline Philidor setup: a central pawn on the 5th, defending king already on the queening square, defending rook already free on the 3rd rank from the start (not scrambling there, and not yet at the rank-6 critical moment) — a configuration the file-limited search space didn't produce.",
       "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
@@ -309,7 +309,7 @@
     },
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-3",
-      "name": "e-file — pawn still on the 4th (early), defending king al...",
+      "name": "Level 2 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
@@ -563,7 +563,7 @@
     },
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-4",
-      "name": "e-file — pawn still on the 4th (early), defending king on...",
+      "name": "Level 3 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
@@ -785,7 +785,7 @@
     },
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-1",
-      "name": "e-file — pawn on the 5th (typical), defending king alread...",
+      "name": "Level 4 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
@@ -1032,7 +1032,7 @@
     },
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-2",
-      "name": "e-file — pawn on the 5th (typical), defending king one st...",
+      "name": "Level 5 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--5",
-      "name": "e-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 6 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
@@ -1575,7 +1575,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--6",
-      "name": "e-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 7 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
@@ -1885,7 +1885,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--7",
-      "name": "e-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 8 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
@@ -2146,7 +2146,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--8",
-      "name": "e-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 9 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
@@ -2407,7 +2407,7 @@
     },
     {
       "id": "d-file-pawn-already-on-the-6th-critical--9",
-      "name": "d-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 10 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "d-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
@@ -2661,7 +2661,7 @@
     },
     {
       "id": "c-file-pawn-still-on-the-4th-early-defen-11",
-      "name": "c-file — pawn still on the 4th (early), defending king al...",
+      "name": "Level 11 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
@@ -2901,7 +2901,7 @@
     },
     {
       "id": "c-file-pawn-on-the-5th-typical-defending-10",
-      "name": "c-file — pawn on the 5th (typical), defending king one st...",
+      "name": "Level 12 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
@@ -3095,7 +3095,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--12",
-      "name": "c-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 13 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
@@ -3398,7 +3398,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--13",
-      "name": "c-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 14 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
@@ -3708,7 +3708,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--14",
-      "name": "c-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 15 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
@@ -3955,7 +3955,7 @@
     },
     {
       "id": "f-file-pawn-still-on-the-4th-early-defen-16",
-      "name": "f-file — pawn still on the 4th (early), defending king on...",
+      "name": "Level 16 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
@@ -4195,7 +4195,7 @@
     },
     {
       "id": "f-file-pawn-on-the-5th-typical-defending-15",
-      "name": "f-file — pawn on the 5th (typical), defending king alread...",
+      "name": "Level 17 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
@@ -4435,7 +4435,7 @@
     },
     {
       "id": "f-file-pawn-already-on-the-6th-critical--17",
-      "name": "f-file — pawn already on the 6th (critical moment), defen...",
+      "name": "Level 18 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
@@ -4696,7 +4696,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-18",
-      "name": "b-file — pawn on the 5th (typical), defending king alread...",
+      "name": "Level 19 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
@@ -4892,7 +4892,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-19",
-      "name": "b-file — pawn on the 5th (typical), defending king one st...",
+      "name": "Level 20 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
@@ -5167,7 +5167,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-20",
-      "name": "b-file — pawn on the 5th (typical), defending king one st...",
+      "name": "Level 21 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
@@ -5368,7 +5368,7 @@
     },
     {
       "id": "rook-pawn-corner",
-      "name": "Rook-Pawn Corner",
+      "name": "Level 22 — Hold the Philidor Draw",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "A rook-pawn (a-file) version of the Philidor defense — the search space excluded a/h files by design, so this is the only line confirming the technique still holds right in the corner.",
       "startFen": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",

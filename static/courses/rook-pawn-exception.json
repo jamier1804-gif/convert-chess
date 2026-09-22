@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1",
-      "name": "a2 pawn, king a1 vs king a3, White to move (draw)",
+      "name": "Level 1 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
@@ -306,7 +306,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2",
-      "name": "a2 pawn, king a1 vs king a4, White to move (draw)",
+      "name": "Level 2 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
@@ -634,7 +634,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a6-black-to-move-3",
-      "name": "a2 pawn, king a1 vs king a6, Black to move (draw)",
+      "name": "Level 3 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a6, Black to move (draw)",
       "startFen": "8/8/k7/8/8/8/P7/K7 b - - 0 1",
@@ -969,7 +969,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a7-black-to-move-4",
-      "name": "a2 pawn, king a1 vs king a7, Black to move (draw)",
+      "name": "Level 4 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a7, Black to move (draw)",
       "startFen": "8/k7/8/8/8/8/P7/K7 b - - 0 1",
@@ -1283,7 +1283,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5",
-      "name": "a2 pawn, king a1 vs king a8, Black to move (draw)",
+      "name": "Level 5 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a8, Black to move (draw)",
       "startFen": "k7/8/8/8/8/8/P7/K7 b - - 0 1",
@@ -1513,7 +1513,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
-      "name": "a2 pawn, king a1 vs king b3, White to move (draw)",
+      "name": "Level 6 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b3, White to move (draw)",
       "startFen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
@@ -1820,7 +1820,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b7-white-to-move-7",
-      "name": "a2 pawn, king a1 vs king b7, White to move (draw)",
+      "name": "Level 7 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b7, White to move (draw)",
       "startFen": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
@@ -2148,7 +2148,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-d4-white-to-move-8",
-      "name": "a2 pawn, king a1 vs king d4, White to move (draw)",
+      "name": "Level 8 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d4, White to move (draw)",
       "startFen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
@@ -2406,7 +2406,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
-      "name": "a2 pawn, king a1 vs king e2, Black to move (draw)",
+      "name": "Level 9 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king e2, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/P3k3/K7 b - - 0 1",
@@ -2608,7 +2608,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
-      "name": "a2 pawn, king a3 vs king b5, Black to move (draw)",
+      "name": "Level 10 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king b5, Black to move (draw)",
       "startFen": "8/8/8/1k6/8/K7/P7/8 b - - 0 1",
@@ -2859,7 +2859,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
-      "name": "a2 pawn, king a3 vs king e5, Black to move (draw)",
+      "name": "Level 11 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/K7/P7/8 b - - 0 1",
@@ -3089,7 +3089,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
-      "name": "a2 pawn, king a4 vs king b2, Black to move (draw)",
+      "name": "Level 12 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, Black to move (draw)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
@@ -3262,7 +3262,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
-      "name": "a2 pawn, king b2 vs king b4, White to move (draw)",
+      "name": "Level 13 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
@@ -3555,7 +3555,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
-      "name": "a2 pawn, king b3 vs king c5, White to move (draw)",
+      "name": "Level 14 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
@@ -3806,7 +3806,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
-      "name": "a2 pawn, king b4 vs king c6, Black to move (draw)",
+      "name": "Level 15 — Reach the Safe Corner",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
@@ -4043,7 +4043,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
-      "name": "a2 pawn, king a1 vs king c2, White to move (win)",
+      "name": "Level 16 — Force the Pawn Through",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
-      "name": "a2 pawn, king a1 vs king d2, White to move (win)",
+      "name": "Level 17 — Force the Pawn Through",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
@@ -4583,7 +4583,7 @@
     },
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
-      "name": "a2 pawn, king a3 vs king e3, White to move (win)",
+      "name": "Level 18 — Force the Pawn Through",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
@@ -4925,7 +4925,7 @@
     },
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
-      "name": "a2 pawn, king a4 vs king b2, White to move (win)",
+      "name": "Level 19 — Force the Pawn Through",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
@@ -5225,7 +5225,7 @@
     },
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
-      "name": "a2 pawn, king b4 vs king b2, White to move (win)",
+      "name": "Level 20 — Force the Pawn Through",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7",
-      "name": "Black a2 pawn, White knight on b2 (draw for White)",
+      "name": "Level 1 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b2 (draw for White)",
       "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
@@ -143,7 +143,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
-      "name": "Black a2 pawn, White knight on b1 (draw for White)",
+      "name": "Level 2 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
@@ -342,7 +342,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a1-draw-fo-1",
-      "name": "Black a2 pawn, White knight on a1 (draw for White)",
+      "name": "Level 3 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
@@ -550,7 +550,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9",
-      "name": "Black a2 pawn, White knight on b3 (draw for White)",
+      "name": "Level 4 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
@@ -773,7 +773,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-2",
-      "name": "Black a2 pawn, White knight on a4 (draw for White)",
+      "name": "Level 5 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
@@ -1052,7 +1052,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-3",
-      "name": "Black a2 pawn, White knight on a4 (draw for White)",
+      "name": "Level 6 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
@@ -1289,7 +1289,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a5-draw-fo-4",
-      "name": "Black a2 pawn, White knight on a5 (draw for White)",
+      "name": "Level 7 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a5 (draw for White)",
       "startFen": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
@@ -1547,7 +1547,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a6-draw-fo-5",
-      "name": "Black a2 pawn, White knight on a6 (draw for White)",
+      "name": "Level 8 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a6 (draw for White)",
       "startFen": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
@@ -1847,7 +1847,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-8",
-      "name": "Black a2 pawn, White knight on b3 (draw for White)",
+      "name": "Level 9 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
@@ -2133,7 +2133,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-10",
-      "name": "Black a2 pawn, White knight on b4 (draw for White)",
+      "name": "Level 10 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
@@ -2433,7 +2433,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-11",
-      "name": "Black a2 pawn, White knight on b4 (draw for White)",
+      "name": "Level 11 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
@@ -2684,7 +2684,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-12",
-      "name": "Black a2 pawn, White knight on b4 (draw for White)",
+      "name": "Level 12 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
@@ -2963,7 +2963,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4",
-      "name": "Black a3 pawn, White knight on d3 (win for White)",
+      "name": "Level 13 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on d3 (win for White)",
       "startFen": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
@@ -3024,7 +3024,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-a4-win-for-1",
-      "name": "Black a3 pawn, White knight on a4 (win for White)",
+      "name": "Level 14 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on a4 (win for White)",
       "startFen": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
@@ -3117,7 +3117,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b1-win-for-2",
-      "name": "Black a3 pawn, White knight on b1 (win for White)",
+      "name": "Level 15 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
@@ -3242,7 +3242,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b3-win-for-3",
-      "name": "Black a3 pawn, White knight on b3 (win for White)",
+      "name": "Level 16 — Catch the Passed Pawn",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
@@ -3367,7 +3367,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-3",
-      "name": "White a5 pawn queens despite the defending knight on b6 (...",
+      "name": "Level 17 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
@@ -3542,7 +3542,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "White c5 pawn queens despite the defending knight on b6 (...",
+      "name": "Level 18 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
@@ -3780,7 +3780,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-4",
-      "name": "White a5 pawn queens despite the defending knight on d8 (...",
+      "name": "Level 19 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on d8 (win for White)",
       "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
@@ -3908,7 +3908,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-7",
-      "name": "White c3 pawn queens despite the defending knight on b4 (...",
+      "name": "Level 20 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
@@ -4120,7 +4120,7 @@
     },
     {
       "id": "fails-white-a2-pawn-queens-despite-the-defendi-1",
-      "name": "White a2 pawn queens despite the defending knight on b3 (...",
+      "name": "Level 21 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
@@ -4340,7 +4340,7 @@
     },
     {
       "id": "fails-white-a3-pawn-queens-despite-the-defendi-2",
-      "name": "White a3 pawn queens despite the defending knight on b4 (...",
+      "name": "Level 22 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
@@ -4612,7 +4612,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-5",
-      "name": "White c2 pawn queens despite the defending knight on b1 (...",
+      "name": "Level 23 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
@@ -4877,7 +4877,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-6",
-      "name": "White c2 pawn queens despite the defending knight on b3 (...",
+      "name": "Level 24 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
@@ -5142,7 +5142,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-8",
-      "name": "White c3 pawn queens despite the defending knight on b4 (...",
+      "name": "Level 25 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
@@ -5456,7 +5456,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-9",
-      "name": "White c3 pawn queens despite the defending knight on b4 (...",
+      "name": "Level 26 — Race to Promotion",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",

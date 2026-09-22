@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "d-file-defending-king-rook-confined-to-t-1",
-      "name": "d-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 1 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -246,7 +246,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-2",
-      "name": "c-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 2 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
@@ -507,7 +507,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-3",
-      "name": "c-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 3 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -733,7 +733,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-4",
-      "name": "e-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 4 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
@@ -945,7 +945,7 @@
     },
     {
       "id": "d-file-defending-king-rook-confined-to-t-5",
-      "name": "d-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 5 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -1171,7 +1171,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-6",
-      "name": "e-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 6 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
@@ -1383,7 +1383,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-7",
-      "name": "c-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 7 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -1616,7 +1616,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-8",
-      "name": "c-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 8 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
       "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
@@ -1905,7 +1905,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-10",
-      "name": "c-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 9 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
@@ -2152,7 +2152,7 @@
     },
     {
       "id": "f-file-defending-king-rook-confined-to-t-11",
-      "name": "f-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 10 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
@@ -2357,7 +2357,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-12",
-      "name": "e-file — defending king/rook confined to the kingside (sh...",
+      "name": "Level 11 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
       "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
@@ -2569,7 +2569,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-13",
-      "name": "e-file — defending king/rook confined to the queenside (s...",
+      "name": "Level 12 — Check from the Short Side",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
       "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",

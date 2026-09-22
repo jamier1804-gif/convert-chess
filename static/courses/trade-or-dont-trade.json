@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-1",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 1 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
@@ -348,7 +348,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-2",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 2 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
@@ -690,7 +690,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-3",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 3 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1032,7 +1032,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-4",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 4 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-5",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 5 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1702,7 +1702,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-6",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 6 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -2023,7 +2023,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-7",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 7 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
@@ -2365,7 +2365,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-8",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 8 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
@@ -2707,7 +2707,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-9",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 9 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
@@ -3049,7 +3049,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-10",
-      "name": "b3 pawn, rooks on the a-file — trading wins",
+      "name": "Level 10 — Trade into the Win",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
@@ -3391,7 +3391,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-10",
-      "name": "f6 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 11 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
@@ -3578,7 +3578,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-6",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 12 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
@@ -3845,7 +3845,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-1",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 13 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
@@ -4138,7 +4138,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-2",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 14 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
@@ -4431,7 +4431,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-3",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 15 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
@@ -4731,7 +4731,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-4",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 16 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
@@ -5031,7 +5031,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-5",
-      "name": "f5 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 17 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
@@ -5338,7 +5338,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-7",
-      "name": "f6 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 18 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
@@ -5638,7 +5638,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-8",
-      "name": "f6 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 19 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
@@ -5938,7 +5938,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-9",
-      "name": "f6 pawn, rooks on the h-file — trading throws it away",
+      "name": "Level 20 — Keep the Rooks On",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",

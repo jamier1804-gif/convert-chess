@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-b5-pawn-defending-king-on-a4-white-to-mo-8",
-      "name": "b5 pawn, defending king on a4, White to move (win)",
+      "name": "Level 1 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a4, White to move (win)",
       "startFen": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
@@ -102,7 +102,7 @@
     },
     {
       "id": "win-b4-pawn-defending-king-on-b3-white-to-mo-7",
-      "name": "b4 pawn, defending king on b3, White to move (win)",
+      "name": "Level 2 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on b3, White to move (win)",
       "startFen": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
@@ -256,7 +256,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-b1-white-to-mo-3",
-      "name": "b2 pawn, defending king on b1, White to move (win)",
+      "name": "Level 3 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
@@ -405,7 +405,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g7-white-to-mo-9",
-      "name": "b5 pawn, defending king on g7, White to move (win)",
+      "name": "Level 4 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g7, White to move (win)",
       "startFen": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
@@ -603,7 +603,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a2-white-to-mo-2",
-      "name": "b2 pawn, defending king on a2, White to move (win)",
+      "name": "Level 5 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a2, White to move (win)",
       "startFen": "8/8/8/8/8/8/kP6/7K w - - 0 1",
@@ -733,7 +733,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a1-white-to-mo-1",
-      "name": "b2 pawn, defending king on a1, White to move (win)",
+      "name": "Level 6 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
@@ -879,7 +879,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d1-white-to-mo-4",
-      "name": "b2 pawn, defending king on d1, White to move (win)",
+      "name": "Level 7 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d2-white-to-mo-5",
-      "name": "b2 pawn, defending king on d2, White to move (win)",
+      "name": "Level 8 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-g8-white-to-mo-6",
-      "name": "b2 pawn, defending king on g8, White to move (win)",
+      "name": "Level 9 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
@@ -1508,7 +1508,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g8-white-to-mo-10",
-      "name": "b5 pawn, defending king on g8, White to move (win)",
+      "name": "Level 10 — Win the Pawn Race",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
@@ -1734,7 +1734,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a1-black-to-mo-1",
-      "name": "b2 pawn, defending king on a1, Black to move (draw)",
+      "name": "Level 11 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/1P6/k6K b - - 0 1",
@@ -1883,7 +1883,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
-      "name": "b2 pawn, defending king on a3, White to move (draw)",
+      "name": "Level 12 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
@@ -2067,7 +2067,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3",
-      "name": "b2 pawn, defending king on a4, White to move (draw)",
+      "name": "Level 13 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
@@ -2265,7 +2265,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-b5-white-to-mo-4",
-      "name": "b2 pawn, defending king on b5, White to move (draw)",
+      "name": "Level 14 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b5, White to move (draw)",
       "startFen": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
@@ -2526,7 +2526,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5",
-      "name": "b2 pawn, defending king on c5, Black to move (draw)",
+      "name": "Level 15 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c5, Black to move (draw)",
       "startFen": "8/8/8/2k5/8/8/1P6/7K b - - 0 1",
@@ -2801,7 +2801,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c6-black-to-mo-6",
-      "name": "b2 pawn, defending king on c6, Black to move (draw)",
+      "name": "Level 16 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/8/8/1P6/7K b - - 0 1",
@@ -3076,7 +3076,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e4-black-to-mo-7",
-      "name": "b2 pawn, defending king on e4, Black to move (draw)",
+      "name": "Level 17 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/8/1P6/7K b - - 0 1",
@@ -3344,7 +3344,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e6-white-to-mo-8",
-      "name": "b2 pawn, defending king on e6, White to move (draw)",
+      "name": "Level 18 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e6, White to move (draw)",
       "startFen": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
@@ -3619,7 +3619,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9",
-      "name": "b3 pawn, defending king on a4, White to move (draw)",
+      "name": "Level 19 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
@@ -3810,7 +3810,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10",
-      "name": "b3 pawn, defending king on d4, Black to move (draw)",
+      "name": "Level 20 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on d4, Black to move (draw)",
       "startFen": "8/8/8/8/3k4/1P6/8/7K b - - 0 1",
@@ -4078,7 +4078,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11",
-      "name": "b3 pawn, defending king on e4, Black to move (draw)",
+      "name": "Level 21 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/1P6/8/7K b - - 0 1",
@@ -4346,7 +4346,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-f6-white-to-mo-12",
-      "name": "b3 pawn, defending king on f6, White to move (draw)",
+      "name": "Level 22 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on f6, White to move (draw)",
       "startFen": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
@@ -4614,7 +4614,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-a3-black-to-mo-13",
-      "name": "b4 pawn, defending king on a3, Black to move (draw)",
+      "name": "Level 23 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on a3, Black to move (draw)",
       "startFen": "8/8/8/8/1P6/k7/8/7K b - - 0 1",
@@ -4770,7 +4770,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14",
-      "name": "b4 pawn, defending king on d4, White to move (draw)",
+      "name": "Level 24 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on d4, White to move (draw)",
       "startFen": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
@@ -5003,7 +5003,7 @@
     },
     {
       "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15",
-      "name": "b5 pawn, defending king on a5, White to move (draw)",
+      "name": "Level 25 — Catch the Pawn",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a5, White to move (draw)",
       "startFen": "8/8/8/kP6/8/8/8/7K w - - 0 1",

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-1",
-      "name": "defending king in the a8 corner, bishop a7, rook a1 (draw...",
+      "name": "Level 1 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook a1 (draw for White)",
       "startFen": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
@@ -213,7 +213,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-2",
-      "name": "defending king in the a8 corner, bishop a7, rook h1 (draw...",
+      "name": "Level 2 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook h1 (draw for White)",
       "startFen": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
@@ -420,7 +420,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-3",
-      "name": "defending king in the a8 corner, bishop a7, rook d4 (draw...",
+      "name": "Level 3 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook d4 (draw for White)",
       "startFen": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
@@ -627,7 +627,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-4",
-      "name": "defending king in the a8 corner, bishop a7, rook e4 (draw...",
+      "name": "Level 4 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook e4 (draw for White)",
       "startFen": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
@@ -834,7 +834,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-5",
-      "name": "defending king in the a8 corner, bishop b8, rook a1 (draw...",
+      "name": "Level 5 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
       "startFen": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
@@ -1041,7 +1041,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-6",
-      "name": "defending king in the a8 corner, bishop b8, rook a1 (draw...",
+      "name": "Level 6 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
       "startFen": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-7",
-      "name": "defending king in the a8 corner, bishop b8, rook h1 (draw...",
+      "name": "Level 7 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (draw for White)",
       "startFen": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
@@ -1455,7 +1455,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-8",
-      "name": "defending king in the a8 corner, bishop b8, rook d4 (draw...",
+      "name": "Level 8 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook d4 (draw for White)",
       "startFen": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
@@ -1662,7 +1662,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-9",
-      "name": "defending king in the a8 corner, bishop b8, rook e4 (draw...",
+      "name": "Level 9 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook e4 (draw for White)",
       "startFen": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
@@ -1869,7 +1869,7 @@
     },
     {
       "id": "draw-defending-king-in-the-h8-corner-bishop-g-10",
-      "name": "defending king in the h8 corner, bishop g7, rook h1 (draw...",
+      "name": "Level 10 — Find the Safe Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the h8 corner, bishop g7, rook h1 (draw for White)",
       "startFen": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
@@ -2076,7 +2076,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-b-1",
-      "name": "defending king in the a8 corner, bishop b7, rook h1 (win ...",
+      "name": "Level 11 — Exploit the Wrong Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b7, rook h1 (win for White)",
       "startFen": "k7/1b6/1K6/8/8/8/8/7R w - - 0 1",
@@ -2115,7 +2115,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-a-2",
-      "name": "defending king in the a8 corner, bishop a6, rook a1 (win ...",
+      "name": "Level 12 — Exploit the Wrong Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a6, rook a1 (win for White)",
       "startFen": "k7/8/b1K5/8/8/8/8/R7 w - - 0 1",
@@ -2170,7 +2170,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-a-3",
-      "name": "defending king in the a8 corner, bishop a6, rook h1 (win ...",
+      "name": "Level 13 — Exploit the Wrong Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a6, rook h1 (win for White)",
       "startFen": "k7/8/b1K5/8/8/8/8/7R w - - 0 1",
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-b-4",
-      "name": "defending king in the a8 corner, bishop b8, rook h1 (win ...",
+      "name": "Level 14 — Exploit the Wrong Corner",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (win for White)",
       "startFen": "kb6/8/1K6/8/8/8/8/7R w - - 0 1",

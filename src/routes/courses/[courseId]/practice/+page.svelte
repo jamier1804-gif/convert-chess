@@ -1,9 +1,7 @@
 <script lang="ts">
-  // Practice mode: no hints, defender plays its tablebase-best (randomised
-  // among equally good replies), and any move that changes the objective
-  // result fails the attempt. A move that keeps the win but skips a
-  // still-unmet plan checkpoint gets a soft note, not a failure. Locked
-  // until Learn has been completed once for this line.
+  // Final course level: every lesson appears once in a shuffled run. The
+  // board starts without coaching; the player can reveal the lesson text
+  // with Hint when needed.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
   import { Chess } from 'chess.js';
@@ -13,9 +11,8 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { isPracticeUnlocked, markPracticePerfected } from '$lib/courses/progress';
+  import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
-  import { CHECKPOINTS, evaluateCheckpoints, nextUnmetCheckpoint } from '$lib/courses/checkpoints';
   import type { Course, Line } from '$lib/courses/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -23,53 +20,47 @@
   import '$lib/styles/board-theme.css';
 
   const courseId = $page.params.courseId as string;
-  const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'locked' | 'thinking' | 'playing' | 'failed' | 'complete' | 'error';
+  type Phase = 'loading' | 'not-found' | 'locked' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
   let phase: Phase = 'loading';
 
   let course: Course | null = null;
   let line: Line | null = null;
+  let queue: Line[] = [];
+  let queueIndex = 0;
+  let hintVisible = false;
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
   let rootLookup: TablebaseLookup | null = null;
-  let pawnFileIdx: number | null = null;
-  let achieved = new Set<string>();
   let hadFailure = false;
   let moveCount = 0;
 
-  let softNote: string | null = null;
   let failInfo: { correctSan: string | null } | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-
-  function detectPawnFile(fen: string): number | null {
-    const chess = new Chess(fen);
-    const board = chess.board();
-    for (let r = 0; r < 8; r++) {
-      for (let f = 0; f < 8; f++) {
-        const sq = board[r][f];
-        if (sq && sq.color === 'w' && (sq.type === 'p' || sq.type === 'q')) return f;
-      }
-    }
-    return null;
-  }
 
   function pickStartFen(l: Line): string {
     const pool = [l.startFen, ...l.variants.map((v) => v.fen)];
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
+  function shuffle<T>(items: T[]): T[] {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
   async function startAttempt() {
     if (!line) return;
     const startFen = pickStartFen(line);
-    pawnFileIdx = line.planCheckpoints.length ? detectPawnFile(startFen) : null;
-    achieved = new Set();
     hadFailure = false;
     moveCount = 0;
-    softNote = null;
     failInfo = null;
+    hintVisible = false;
     engine.loadFen(startFen);
     engine.setOrientation('white');
     engine.syncBoard();
@@ -125,36 +116,8 @@
       }
       failInfo = { correctSan };
       phase = 'failed';
-      track('course_practice_failed', { courseId, lineId });
+      track('course_final_practice_failed', { courseId, line_id: line.id });
       return;
-    }
-
-    // Soft note: did this move skip a still-unmet checkpoint that another
-    // preserving move would have achieved? Only meaningful for lines that
-    // actually define checkpoints (Lucena's technique) — every other
-    // course's lines ship an empty planCheckpoints, so this is skipped.
-    softNote = null;
-    if (line.planCheckpoints.length && pawnFileIdx != null) {
-      const target = nextUnmetCheckpoint(achieved);
-      const fenAfter = engine.getFen();
-      const cpsAfter = evaluateCheckpoints(fenAfter, pawnFileIdx);
-      if (target && !cpsAfter[target]) {
-        const otherAchieves = rootLookup.moves.some((m) => {
-          if (m.verdict !== 'loss' || m.uci === found.uci) return false;
-          try {
-            const c = new Chess(fenBefore);
-            const mv = c.move({ from: m.uci.slice(0, 2), to: m.uci.slice(2, 4), promotion: m.uci.length > 4 ? m.uci[4] : 'q' });
-            if (!mv) return false;
-            return evaluateCheckpoints(c.fen(), pawnFileIdx)[target];
-          } catch { return false; }
-        });
-        if (otherAchieves) {
-          const label = CHECKPOINTS.find((c) => c.id === target)?.label ?? target;
-          softNote = `Still winning — but there was a cleaner move there for "${label}".`;
-        }
-      } else if (target && cpsAfter[target]) {
-        achieved.add(target);
-      }
     }
 
     // Win lines finish at checkmate. Draw lines have no such natural end —
@@ -162,13 +125,7 @@
     // draw) is the win condition instead.
     const drawHeldLongEnough = line.expectedResult === 'draw' && (engine.isDraw() || moveCount >= 30);
     if (engine.isCheckmate() || drawHeldLongEnough) {
-      phase = 'complete';
-      if (!hadFailure) {
-        markPracticePerfected(courseId, lineId);
-        track('course_practice_perfected', { courseId, lineId, moves: moveCount });
-      } else {
-        track('course_practice_completed_with_slip', { courseId, lineId });
-      }
+      phase = 'round-complete';
       return;
     }
 
@@ -208,11 +165,7 @@
       // (repetition, insufficient material) is the expected, successful
       // ending. For a win line this shouldn't happen from a genuinely
       // losing position, but handle it rather than getting stuck.
-      phase = 'complete';
-      if (line.expectedResult === 'draw' && !hadFailure) {
-        markPracticePerfected(courseId, lineId);
-        track('course_practice_perfected', { courseId, lineId, moves: moveCount });
-      }
+      phase = 'round-complete';
       return;
     }
 
@@ -220,14 +173,19 @@
   }
 
   onMount(async () => {
-    track('course_practice_opened', { courseId, lineId });
-    if (!isPracticeUnlocked(courseId, lineId)) { phase = 'locked'; return; }
+    track('course_final_practice_opened', { courseId });
     try {
       const res = await fetch(`/courses/${courseId}.json`);
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
-      line = course?.lines.find((l) => l.id === lineId) ?? null;
-      if (!line) { phase = 'not-found'; return; }
+      if (!course?.lines.length) { phase = 'not-found'; return; }
+      if (courseLinesLearned(course.id, course.lines.map((item) => item.id)) < course.lines.length) {
+        phase = 'locked';
+        return;
+      }
+      queue = shuffle(course.lines);
+      queueIndex = 0;
+      line = queue[queueIndex];
 
       // Board only exists in the DOM once phase leaves 'loading' — flip
       // first, then tick, so boardEl is actually bound before we mount.
@@ -241,10 +199,23 @@
   });
 
   onDestroy(() => engine.destroy());
+
+  async function nextLevel() {
+    if (!course) return;
+    if (queueIndex >= queue.length - 1) {
+      markLearnComplete(course.id, COURSE_PRACTICE_LINE_ID);
+      track('course_final_practice_completed', { courseId, levels: queue.length });
+      phase = 'complete';
+      return;
+    }
+    queueIndex++;
+    line = queue[queueIndex];
+    await startAttempt();
+  }
 </script>
 
 <svelte:head>
-  <title>{line ? `Practice: ${line.name}` : 'Practice'} — ConvertChess</title>
+  <title>{course ? `${course.title}: Final Practice` : 'Course Practice'} — ConvertChess</title>
 </svelte:head>
 
 <div class="page">
@@ -263,8 +234,8 @@
     <div class="wrap">
       <div class="empty">
         <h1>Practice is locked</h1>
-        <p>Finish Learn mode for this line first — Practice plays with no hints and a real defender.</p>
-        <a class="empty-cta" href="/courses/{courseId}/{lineId}/learn">Go to Learn →</a>
+        <p>Complete every course level first. The final level mixes all of them together.</p>
+        <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
       </div>
     </div>
   {:else if phase === 'error'}
@@ -291,7 +262,8 @@
 
       <div class="arena-panel">
         <div class="lesson-head">
-          <span class="lesson-name">Practice — {line?.name}</span>
+          <span class="lesson-name">Level {queue.length + 1} — Course Practice</span>
+          <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
         </div>
 
         {#if phase === 'failed'}
@@ -301,26 +273,34 @@
               {#if failInfo?.correctSan}<p>The move that kept it was <strong>{failInfo.correctSan}</strong>.</p>{/if}
             </div>
           </div>
-          <button class="btn btn-primary" on:click={() => startAttempt()}>Try again →</button>
-          <a class="btn btn-ghost" href="/">Back to home</a>
-        {:else if phase === 'complete'}
-          <div class="bubble" class:bubble-complete={!hadFailure} class:bubble-wrong={hadFailure}>
+          <button class="btn btn-primary" on:click={() => startAttempt()}>Try this position again →</button>
+          <a class="btn btn-ghost" href="/courses/{courseId}">Back to course</a>
+        {:else if phase === 'round-complete'}
+          <div class="bubble bubble-complete">
             <div class="bubble-text">
-              {#if hadFailure}
-                <strong>{line?.expectedResult === 'draw' ? 'Held it — with a slip along the way.' : 'Converted — with a slip along the way.'}</strong>
-                <p>{line?.expectedResult === 'draw' ? "You still held the draw, but it wasn't clean this time." : "You still found the mate, but the win wasn't clean this time."} Try again for a perfect run.</p>
-              {:else}
-                <strong>{line?.expectedResult === 'draw' ? 'Clean hold.' : 'Clean conversion.'}</strong>
-                <p>{line?.expectedResult === 'draw' ? 'Every move held the draw.' : 'Every move kept the win.'} This line is perfected.</p>
-              {/if}
+              <strong>{line?.expectedResult === 'draw' ? 'Draw held.' : 'Position converted.'}</strong>
+              <p>{queueIndex + 1} of {queue.length} course levels complete.</p>
             </div>
           </div>
-          <button class="btn btn-primary" on:click={() => startAttempt()}>Practice again →</button>
+          <button class="btn btn-primary" on:click={() => nextLevel()}>
+            {queueIndex === queue.length - 1 ? 'Finish course →' : 'Next position →'}
+          </button>
+        {:else if phase === 'complete'}
+          <div class="bubble bubble-complete">
+            <div class="bubble-text">
+              <strong>Course complete.</strong>
+              <p>You completed every guided level and the full practice run.</p>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>
         {:else}
-          {#if softNote}
+          {#if hintVisible}
             <div class="bubble bubble-soft">
-              <div class="bubble-text"><p>{softNote}</p></div>
+              <div class="bubble-text">
+                <strong>{line?.name}</strong>
+                <p>{line?.mainLine[0]?.coachText ?? line?.techniqueSummary}</p>
+              </div>
             </div>
           {/if}
           <div class="status-line">
@@ -330,6 +310,9 @@
               <span>Your move.</span>
             {/if}
           </div>
+          <button class="btn btn-ghost hint-btn" on:click={() => hintVisible = true} disabled={hintVisible}>
+            {hintVisible ? 'Hint shown' : 'Hint'}
+          </button>
         {/if}
       </div>
     </div>
@@ -361,6 +344,7 @@
 
   .lesson-head { display: flex; align-items: baseline; justify-content: space-between; }
   .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #a78bfa; }
+  .lesson-count { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
 
   .status-line { color: #8f8c85; font-size: 0.9rem; }
 
@@ -384,6 +368,8 @@
   .btn-primary:hover { background: #56d67d; }
   .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
   .btn-ghost:hover { color: #d8d4cb; }
+  .btn:disabled { opacity: 0.55; cursor: default; }
+  .hint-btn { margin-top: auto; }
 
   @media (max-width: 1000px) {
     .arena-grid { grid-template-columns: 1fr; }

@@ -7,7 +7,7 @@
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { courseLinesLearned } from '$lib/courses/progress';
+  import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, isCourseComplete, readLineProgress } from '$lib/courses/progress';
   import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
@@ -15,7 +15,7 @@
 
   interface CourseCardData {
     id: string; title: string; description: string; startFen: string;
-    linesTotal: number; linesLearned: number; href: string; ctaLabel: string;
+    linesTotal: number; linesLearned: number; completed: boolean; href: string; ctaLabel: string;
   }
   interface TrackSection {
     id: string; title: string; description: string;
@@ -47,15 +47,18 @@
             const course: Course = await cRes.json();
             const firstLine = course.lines[0];
             const learned = courseLinesLearned(course.id, course.lines.map((l) => l.id));
+            const completed = isCourseComplete(course.id, course.lines.map((l) => l.id));
+            const practiceLearned = readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt ? 1 : 0;
             courses.push({
               id: course.id,
               title: course.title,
               description: course.description,
               startFen: firstLine?.startFen ?? 'start',
-              linesTotal: course.lines.length,
-              linesLearned: learned,
+              linesTotal: course.lines.length + 1,
+              linesLearned: learned + practiceLearned,
+              completed,
               href: `/courses/${course.id}`,
-              ctaLabel: learned > 0 ? 'Continue' : 'Start learning',
+              ctaLabel: completed ? 'Review course' : learned > 0 ? 'Continue' : 'Start learning',
             });
           } catch { /* skip */ }
         }
@@ -192,6 +195,7 @@
                   startFen={c.startFen}
                   linesTotal={c.linesTotal}
                   linesLearned={c.linesLearned}
+                  completed={c.completed}
                   href={c.href}
                   ctaLabel={c.ctaLabel}
                 />

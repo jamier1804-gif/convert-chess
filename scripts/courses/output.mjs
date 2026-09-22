@@ -43,8 +43,54 @@ export function buildLineJson({ id, name, techniqueSummary, distinctnessNote, st
   };
 }
 
+const LEVEL_THEMES = {
+  'bishop-knight-mate': () => 'Build the Mating Net',
+  'bishop-vs-knight': () => 'Test the Minor Piece',
+  'bishop-vs-pawns': (line) => line.expectedResult === 'draw' ? 'Stop the Passed Pawn' : 'Break Through with the Pawn',
+  breakthrough: () => 'Create the Passed Pawn',
+  'cutting-off-the-king': () => 'Shut Out the King',
+  'knight-vs-pawns': (line) => line.name.includes('queens despite') ? 'Race to Promotion' : 'Catch the Passed Pawn',
+  'minor-piece-pawn-vs-minor': (line) => line.expectedResult === 'draw' ? 'Hold the Blockade' : 'Break the Blockade',
+  'opposite-bishops': (line) => line.expectedResult === 'draw' ? 'Build the Fortress' : 'Break the Fortress',
+  'opposition-key-squares': (line) => line.expectedResult === 'draw' ? 'Hold the Key Squares' : 'Win the Opposition',
+  outflanking: () => 'Take the Long Way Around',
+  'philidor-position': () => 'Hold the Philidor Draw',
+  'queen-pawn-vs-queen': (line) => line.expectedResult === 'draw' ? 'Save the Queen Ending' : 'Convert the Extra Pawn',
+  'queen-vs-pawn-7th': (line) => line.expectedResult === 'draw' ? 'Build the Pawn Fortress' : 'Stop the Pawn',
+  'rook-behind-the-passed-pawn': () => 'Drive the Passed Pawn Home',
+  'rook-pawn-exception': (line) => line.expectedResult === 'draw' ? 'Reach the Safe Corner' : 'Force the Pawn Through',
+  'rook-vs-bishop': (line) => line.expectedResult === 'draw' ? 'Find the Safe Corner' : 'Exploit the Wrong Corner',
+  'rook-vs-knight': (line) => line.expectedResult === 'draw' ? 'Keep the Knight Close' : 'Cut Off the Knight',
+  'short-side-defense': () => 'Check from the Short Side',
+  'square-of-the-pawn': (line) => line.expectedResult === 'draw' ? 'Catch the Pawn' : 'Win the Pawn Race',
+  'stalemate-perpetual': () => 'Find the Saving Resource',
+  'trade-or-dont-trade': (line) => line.name.includes('throws it away') ? 'Keep the Rooks On' : 'Trade into the Win',
+  triangulation: () => 'Lose a Tempo to Win',
+  'vancura-position': () => 'Attack from the Side',
+  'wrong-bishop': (line) => line.expectedResult === 'draw' ? 'Hold the Wrong-Bishop Draw' : 'Control the Queening Square',
+};
+
+const KEEP_SCENARIO_NAME = new Set([
+  'lucena-position',
+  'queen-vs-rook',
+]);
+
+/** Turns generator-facing position labels into player-facing level names. */
+export function levelNameFor(courseId, line, index) {
+  const level = `Level ${index + 1}`;
+  if (KEEP_SCENARIO_NAME.has(courseId)) return `${level} — ${line.name.replace(/^Level \d+ — /, '')}`;
+  const theme = LEVEL_THEMES[courseId]?.(line) ?? 'Master the Position';
+  return `${level} — ${theme}`;
+}
+
 export function buildCourseJson({ id, trackId, title, description, lines }) {
-  return { id, trackId, title, description, lines };
+  return {
+    id,
+    trackId,
+    title,
+    description,
+    lines: lines.map((line, index) => ({ ...line, name: levelNameFor(id, line, index) })),
+  };
 }
 
 export function writeCourseJson(path, courseJson) {

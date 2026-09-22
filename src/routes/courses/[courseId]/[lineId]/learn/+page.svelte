@@ -3,8 +3,7 @@
   // replies (mainLine steps where mover === 'black') play automatically;
   // the player supplies every White (attacking) move. A wrong move gets a
   // gentle nudge and a retry; the hint button reveals the target square
-  // first, then the move itself on a second ask. Finishing the line
-  // unlocks Practice for this line.
+  // first, then the move itself on a second ask.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -197,10 +196,10 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Lesson complete.</strong>
-              <p>You've played through "{line?.name}". Practice mode is unlocked — no hints there, and the opponent plays its best.</p>
+              <p>You’ve completed “{line?.name}”. Keep going through the course or replay this level any time.</p>
             </div>
           </div>
-          <a class="btn btn-primary" href="/courses/{courseId}/{lineId}/practice">Start Practice →</a>
+          <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>

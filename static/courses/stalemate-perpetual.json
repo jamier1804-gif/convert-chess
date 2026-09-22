@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
-      "name": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
+      "name": "Level 1 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
@@ -181,7 +181,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-d-4",
-      "name": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
+      "name": "Level 2 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
@@ -356,7 +356,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
-      "name": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
+      "name": "Level 3 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
@@ -531,7 +531,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
-      "name": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
+      "name": "Level 4 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
@@ -706,7 +706,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
-      "name": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
+      "name": "Level 5 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
@@ -881,7 +881,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
-      "name": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
+      "name": "Level 6 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
@@ -1056,7 +1056,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
-      "name": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
+      "name": "Level 7 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
       "startFen": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
@@ -1231,7 +1231,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
-      "name": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
+      "name": "Level 8 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
@@ -1406,7 +1406,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
-      "name": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
+      "name": "Level 9 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
@@ -1581,7 +1581,7 @@
     },
     {
       "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
-      "name": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
+      "name": "Level 10 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
@@ -1756,7 +1756,7 @@
     },
     {
       "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
-      "name": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
+      "name": "Level 11 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
@@ -1931,7 +1931,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
-      "name": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "name": "Level 12 — Find the Saving Resource",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",

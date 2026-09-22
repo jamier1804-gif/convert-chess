@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "escort-to-promotion",
-      "name": "Escort to Promotion, vs a Defending Rook",
+      "name": "Level 1 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "Pawn already on the 6th with the rook right behind it, against a defending ROOK (not a bare king) trying to check from the side — the search's accepted set turned out to be entirely bare-king positions, so this is the only line showing the technique against real resistance.",
       "startFen": "8/1P6/1R6/2k5/8/8/8/K6r w - - 0 1",
@@ -65,7 +65,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-6",
-      "name": "g-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 2 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
@@ -335,7 +335,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-3",
-      "name": "f-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 3 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k3P2/8/5R2/1K6 w - - 0 1",
@@ -621,7 +621,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-7",
-      "name": "f-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 4 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/1k6/8/5P2/8/5R2/1K6 w - - 0 1",
@@ -907,7 +907,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-15",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 5 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/6k1/8/3P4/8/3R2K1/8 w - - 0 1",
@@ -1193,7 +1193,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-2",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 6 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/3P2k1/8/3R4/6K1 w - - 0 1",
@@ -1495,7 +1495,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-4",
-      "name": "h-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 7 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
@@ -1783,7 +1783,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-5",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 8 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/3P4/8/3R4/6K1 w - - 0 1",
@@ -2085,7 +2085,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-1",
-      "name": "b-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 9 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P4k1/8/1R6/6K1 w - - 0 1",
@@ -2395,7 +2395,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-8",
-      "name": "b-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 10 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P3k2/8/1R6/6K1 w - - 0 1",
@@ -2705,7 +2705,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-9",
-      "name": "f-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 11 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k2P2/8/5R2/1K6 w - - 0 1",
@@ -3015,7 +3015,7 @@
     },
     {
       "id": "a-file-pawn-on-the-4-rook-already-behind-10",
-      "name": "a-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 12 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "a-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/P4k2/8/R7/6K1 w - - 0 1",
@@ -3325,7 +3325,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-11",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 13 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R4/6K1 w - - 0 1",
@@ -3635,7 +3635,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-12",
-      "name": "h-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 14 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/7R/1K6 w - - 0 1",
@@ -3945,7 +3945,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-13",
-      "name": "g-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 15 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/2k5/8/6P1/8/6R1/1K6 w - - 0 1",
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-14",
-      "name": "b-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 16 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/1P6/8/1R4K1/8 w - - 0 1",
@@ -4565,7 +4565,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-16",
-      "name": "h-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 17 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k4P/8/1K5R/8 w - - 0 1",
@@ -4854,7 +4854,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-17",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 18 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R2K1/8 w - - 0 1",
@@ -5164,7 +5164,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-18",
-      "name": "h-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 19 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/1K5R/8 w - - 0 1",
@@ -5474,7 +5474,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-19",
-      "name": "d-file, pawn on the 4 — rook already behind the pawn, aga...",
+      "name": "Level 20 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/5k2/8/3P4/8/3R2K1/8 w - - 0 1",
@@ -5784,7 +5784,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-not-yet-behind-20",
-      "name": "g-file, pawn on the 4 — rook not yet behind — has to get ...",
+      "name": "Level 21 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook not yet behind — has to get there first, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k4P1/8/8/RK6 w - - 0 1",
@@ -6038,7 +6038,7 @@
     },
     {
       "id": "outrunning-the-cutoff",
-      "name": "Outrunning the Cutoff, vs a Defending Rook",
+      "name": "Level 22 — Drive the Passed Pawn Home",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "A less-advanced pawn (4th rank) with a defending ROOK cutting the king off along the a-file rather than blockading — the second (and only other) defending-rook demonstration in this course.",
       "startFen": "r7/8/8/3P4/8/8/3R4/k5K1 w - - 0 1",
