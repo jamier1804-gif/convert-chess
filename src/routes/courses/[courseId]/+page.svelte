@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
+  import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { readLineProgress, isPracticeUnlocked } from '$lib/courses/progress';
@@ -66,7 +67,7 @@
     <div class="lines-list">
       {#each rows as row, i (row.line.id)}
         <div class="line-row">
-          <div class="line-board"><MiniBoard fen={row.line.startFen} size={64} /></div>
+          <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
           <div class="line-info">
             <div class="line-name-row">
               <span class="line-index">{i + 1}</span>
@@ -115,31 +116,31 @@
   }
   .course-desc { color: #918e86; font-size: 0.95rem; line-height: 1.55; max-width: 65ch; margin: 0; }
 
-  .lines-list { display: flex; flex-direction: column; gap: 12px; }
+  .lines-list { display: flex; flex-direction: column; gap: 14px; }
   .line-row {
-    display: flex; align-items: center; gap: 16px; padding: 14px 18px;
-    border-radius: 14px; border: 1px solid #2b2925;
+    display: flex; align-items: center; gap: 20px; padding: 18px 22px;
+    border-radius: 16px; border: 1px solid #2b2925;
     background: linear-gradient(158deg, #1d1c19, #151310);
   }
-  .line-board { flex-shrink: 0; border-radius: 6px; overflow: hidden; }
+  .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
   .line-info { min-width: 0; flex: 1; }
-  .line-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .line-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .line-index {
-    width: 22px; height: 22px; flex-shrink: 0; display: grid; place-items: center;
-    border-radius: 50%; background: #26252280; color: #918e86; font-size: 0.72rem; font-weight: 800;
+    width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center;
+    border-radius: 50%; background: #26252280; color: #a8a49c; font-size: 0.8rem; font-weight: 800;
   }
-  .line-name { font-size: 1rem; font-weight: 800; color: #f2f0ec; }
+  .line-name { font-size: 1.15rem; font-weight: 800; color: #f2f0ec; }
   .line-tag {
-    font-size: 0.6rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 2px 8px; border-radius: 999px;
+    font-size: 0.65rem; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px;
   }
   .tag-learned { color: #93c5fd; background: rgba(96,165,250,0.14); border: 1px solid rgba(96,165,250,0.32); }
   .tag-perfected { color: #62db84; background: rgba(67,199,106,0.14); border: 1px solid rgba(67,199,106,0.32); }
-  .line-desc { margin: 4px 0 0; color: #918e86; font-size: 0.82rem; line-height: 1.45; }
+  .line-desc { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
 
-  .line-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .line-actions { display: flex; gap: 10px; flex-shrink: 0; }
   .line-btn {
-    padding: 8px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 800;
+    padding: 10px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 800;
     color: #e6e3db; background: rgba(255,255,255,0.05); border: 1px solid #2f2d29; text-decoration: none;
     white-space: nowrap;
   }
