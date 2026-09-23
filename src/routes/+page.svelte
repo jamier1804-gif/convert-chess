@@ -9,7 +9,7 @@
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, isCourseComplete, readLineProgress } from '$lib/courses/progress';
+  import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
   import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
@@ -27,6 +27,7 @@
   let trackSections: TrackSection[] = [];
   let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
   let expandedTracks = new Set<string>();
+  let continueLearningHref = DEFAULT_COURSE_HREF;
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -119,6 +120,9 @@
 
   onMount(() => {
     track('home_viewed');
+    continueLearningHref = readLastCourseHref();
+    const refreshContinueHref = () => { continueLearningHref = readLastCourseHref(); };
+    window.addEventListener('cc-progress-synced', refreshContinueHref);
     try {
       const key = 'cc_first_seen_at';
       const firstSeen = Number(localStorage.getItem(key));
@@ -140,6 +144,7 @@
     // a module-level singleton, so a mode page's own call later is a no-op
     // if this already finished (or just awaits the same in-flight init).
     getSharedStockfish();
+    return () => window.removeEventListener('cc-progress-synced', refreshContinueHref);
   });
 </script>
 
@@ -161,19 +166,16 @@
       <div class="hero-actions">
         <a
           class="hero-cta"
-          href="/courses/opposition-key-squares/win-e5-pawn-king-d6-vs-king-d8-white-to-move-5/learn"
-          on:click={() => track('hero_free_lesson_clicked', { course_id: 'opposition-key-squares' })}
-        >Try a free 3-minute lesson</a>
-        <a class="hero-secondary" href="#courses">See the learning path</a>
+          href={continueLearningHref}
+          on:click={() => track('hero_continue_learning_clicked', { href: continueLearningHref })}
+        >Continue Learning</a>
+        <a
+          class="hero-secondary"
+          href="#practice"
+          on:click={() => track('hero_training_clicked')}
+        >Play Training</a>
       </div>
-      <span class="hero-proof">No account needed · 26 guided courses · Stockfish and tablebase verified</span>
     </div>
-  </section>
-
-  <section class="method" aria-label="How ConvertChess works">
-    <div><strong>1. Learn</strong><span>See the idea move by move.</span></div>
-    <div><strong>2. Practise</strong><span>Play it with hints when needed.</span></div>
-    <div><strong>3. Prove it</strong><span>Beat a defence that fights back.</span></div>
   </section>
 
   <!-- ── Courses ───────────────────────────────────────────────────────── -->
@@ -245,9 +247,9 @@
   <section class="arcade" id="practice">
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Prove it under pressure</span>
+        <span class="arcade-label">Training games</span>
         <span class="arcade-sub">
-          Try one complete run without an account. Free members get five runs per mode every day.
+          Play focused endgame challenges that track your graded attempts, build your technique profile, and reveal the weaknesses you should train next.
         </span>
       </div>
       {#if $currentUser}
@@ -295,17 +297,8 @@
   .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .hero-cta, .hero-secondary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
   .hero-cta { color: #071009; background: #44cc44; }
-  .hero-secondary { color: #cbc8c0; border: 1px solid #34322e; background: #151412; }
-  .hero-proof { display: block; margin-top: 14px; color: #747169; font-size: 0.74rem; line-height: 1.5; }
-
-  .method {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-    margin: 8px auto 24px; width: 100%; max-width: 820px;
-    overflow: hidden; border: 1px solid #292720; border-radius: 14px; background: #292720;
-  }
-  .method div { display: flex; flex-direction: column; gap: 5px; padding: 16px 20px; background: #141310; }
-  .method strong { color: #dcebb8; font-size: 0.82rem; }
-  .method span { color: #8f8c85; font-size: 0.78rem; line-height: 1.4; }
+  .hero-secondary { color: #1a0d02; border: 1px solid #ffad55; background: #fb923c; }
+  .hero-secondary:hover { background: #ffa353; border-color: #ffb66c; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
@@ -401,7 +394,6 @@
     .page-root { padding: 0 16px; }
     .hero { padding-top: 28px; }
     .hero-copy h1 { font-size: clamp(2.35rem, 13vw, 3.5rem); }
-    .method { grid-template-columns: 1fr; }
     .arcade-grid { gap: 14px; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }

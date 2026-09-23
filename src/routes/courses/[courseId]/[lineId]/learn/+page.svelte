@@ -12,7 +12,8 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { markLearnComplete } from '$lib/courses/progress';
+  import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
+  import { displayCoachText } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
@@ -76,6 +77,11 @@
       phase = 'complete';
       if (line) {
         markLearnComplete(courseId, lineId);
+        const completedIndex = course?.lines.findIndex((candidate) => candidate.id === lineId) ?? -1;
+        const followingLine = completedIndex >= 0 ? course?.lines[completedIndex + 1] : null;
+        rememberCourseHref(followingLine
+          ? `/courses/${courseId}/${followingLine.id}/learn`
+          : `/courses/${courseId}/practice`);
         track('course_learn_completed', { courseId, lineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: lineId });
       }
@@ -150,6 +156,7 @@
       course = await res.json();
       line = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!line) { phase = 'not-found'; return; }
+      rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
       userSteps = line.mainLine.filter((s) => s.mover === 'white');
 
       // Board only exists in the DOM once phase leaves 'loading' — flip
@@ -180,9 +187,12 @@
   // ever evaluates once and then goes stale forever. Passing them as
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
-  $: coachText = step?.coachText ?? (step && step.mover === 'white'
-    ? `Play ${step.moveSan}.`
-    : null);
+  $: coachText = step?.coachText
+    ? displayCoachText(step.coachText, step.moveSan, {
+        isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === 'white'),
+        isCheckpoint: !!step.checkpointId,
+      })
+    : (step && step.mover === 'white' ? `Play ${step.moveSan}.` : null);
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;

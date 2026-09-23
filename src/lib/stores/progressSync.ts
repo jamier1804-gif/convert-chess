@@ -30,6 +30,7 @@ const MODE_HISTORY_CAP = 60;
 // mergeProgress() below (once set, a completion timestamp never needs to
 // move backwards, and "prefer server" on a rare same-tick race is harmless).
 const COURSE_PROGRESS_KEY = 'cc-course-progress';
+const COURSE_RESUME_KEY = 'cc-last-course-href';
 
 interface HistoryPoint { t: string; v: number; }
 type ModeHistory = Record<string, HistoryPoint[]>;
@@ -59,11 +60,25 @@ interface ProgressBlob {
   countdownBests?: Record<string, number>;
   modeHistory?: ModeHistory;
   courses?: Record<string, unknown>;
+  courseResume?: CourseResume | null;
 }
+
+interface CourseResume { href: string; at: string; }
 
 function readModeHistory(): ModeHistory {
   const v = readJson(MODE_HISTORY_KEY);
   return v && typeof v === 'object' ? (v as ModeHistory) : {};
+}
+
+function readCourseResume(): CourseResume | null {
+  const value = readJson(COURSE_RESUME_KEY) as CourseResume | null;
+  return value && typeof value.href === 'string' && typeof value.at === 'string' ? value : null;
+}
+
+export function mergeCourseResume(local: CourseResume | null, server: CourseResume | null): CourseResume | null {
+  if (!local) return server;
+  if (!server) return local;
+  return Date.parse(local.at) >= Date.parse(server.at) ? local : server;
 }
 
 // Arrays of {t, v} points need dedupe-by-timestamp + re-cap to the most
@@ -93,6 +108,7 @@ export function buildProgressBlob(): ProgressBlob {
     countdownBests: countdownBests(),
     modeHistory:    readModeHistory(),
     courses:        (readJson(COURSE_PROGRESS_KEY) as Record<string, unknown> | null) ?? {},
+    courseResume:   readCourseResume(),
   };
 }
 
@@ -134,6 +150,10 @@ function applyBlob(blob: ProgressBlob): void {
   if (blob.courses && typeof blob.courses === 'object') {
     try { localStorage.setItem(COURSE_PROGRESS_KEY, JSON.stringify(blob.courses)); } catch { /* quota */ }
   }
+  if (blob.courseResume && typeof blob.courseResume.href === 'string' && typeof blob.courseResume.at === 'string') {
+    try { localStorage.setItem(COURSE_RESUME_KEY, JSON.stringify(blob.courseResume)); } catch { /* quota */ }
+  }
+  window.dispatchEvent(new CustomEvent('cc-progress-synced'));
 }
 
 /** Pull the server blob, union it with local, apply, and write the union back. */
@@ -152,6 +172,7 @@ export async function pullProgress(): Promise<void> {
         // {t,v} point arrays (no dedupe-by-timestamp, no re-cap) — replace
         // whatever it produced for this field with the dedicated merge.
         merged.modeHistory = mergeModeHistory(local.modeHistory ?? {}, server.modeHistory ?? {});
+        merged.courseResume = mergeCourseResume(local.courseResume ?? null, server.courseResume ?? null);
         applyBlob(merged);
       }
     }

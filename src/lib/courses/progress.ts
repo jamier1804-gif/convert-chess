@@ -13,9 +13,16 @@
 import { browser } from '$app/environment';
 
 const KEY = 'cc-course-progress';
+const LAST_COURSE_HREF_KEY = 'cc-last-course-href';
+export const DEFAULT_COURSE_HREF = '/courses/opposition-key-squares/win-e5-pawn-king-d6-vs-king-d8-white-to-move-5/learn';
 
 export interface LineProgress {
   learnCompletedAt?: string;
+}
+
+interface CourseResume {
+  href: string;
+  at: string;
 }
 
 export type CourseProgressMap = Record<string, LineProgress>; // key = `${courseId}.${lineId}`
@@ -75,6 +82,29 @@ export function markLearnComplete(courseId: string, lineId: string): void {
   if (all[key]?.learnCompletedAt) return; // already recorded — keep the original timestamp
   all[key] = { ...all[key], learnCompletedAt: new Date().toISOString() };
   writeAll(all);
+}
+
+/** Remember the exact lesson/practice destination a learner should resume. */
+export function rememberCourseHref(href: string): void {
+  if (!browser) return;
+  if (!/^\/courses\/[^/]+\/(?:[^/]+\/learn|practice)$/.test(href)) return;
+  const resume: CourseResume = { href, at: new Date().toISOString() };
+  try { localStorage.setItem(LAST_COURSE_HREF_KEY, JSON.stringify(resume)); } catch { return; }
+  import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
+}
+
+export function readLastCourseHref(): string {
+  if (!browser) return DEFAULT_COURSE_HREF;
+  try {
+    const raw = localStorage.getItem(LAST_COURSE_HREF_KEY) ?? '';
+    // Accept the short-lived plain-string format written before resume state
+    // gained a timestamp for cross-device conflict resolution.
+    let href = raw;
+    try { href = (JSON.parse(raw) as CourseResume)?.href ?? raw; } catch { /* legacy string */ }
+    return /^\/courses\/[^/]+\/(?:[^/]+\/learn|practice)$/.test(href) ? href : DEFAULT_COURSE_HREF;
+  } catch {
+    return DEFAULT_COURSE_HREF;
+  }
 }
 
 /** Lines learned (Learn completed) out of `lineIds.length` for one course. */

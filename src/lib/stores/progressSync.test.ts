@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mergeProgress, mergeModeHistory } from './progressSync';
+import { mergeProgress, mergeModeHistory, mergeCourseResume } from './progressSync';
 
 // mergeProgress is the correctness-critical piece: when a user signs in on a
 // device that already has local progress, it must UNION local with the server
@@ -45,6 +45,21 @@ describe('mergeProgress — cross-device union', () => {
   it('empty local + populated server = full server (fresh device, returning user)', () => {
     const server = { loginDates: ['a', 'b', 'c'], countdownBests: { 'countdown-best-x': 20 } };
     expect(mergeProgress({ loginDates: [], countdownBests: {} }, server)).toEqual(server);
+  });
+});
+
+describe('mergeCourseResume — latest course location wins', () => {
+  const older = { href: '/courses/a/one/learn', at: '2026-09-20T10:00:00.000Z' };
+  const newer = { href: '/courses/b/two/learn', at: '2026-09-21T10:00:00.000Z' };
+
+  it('uses the most recently visited lesson across devices', () => {
+    expect(mergeCourseResume(newer, older)).toEqual(newer);
+    expect(mergeCourseResume(older, newer)).toEqual(newer);
+  });
+
+  it('handles a device with no resume state', () => {
+    expect(mergeCourseResume(null, newer)).toEqual(newer);
+    expect(mergeCourseResume(older, null)).toEqual(older);
   });
 });
 
