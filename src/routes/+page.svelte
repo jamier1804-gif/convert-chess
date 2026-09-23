@@ -23,6 +23,7 @@
     comingSoon: { id: string; title: string; description: string }[];
   }
   let trackSections: TrackSection[] = [];
+  let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
   let expandedTracks = new Set<string>();
 
   function toggleTrack(id: string) {
@@ -33,23 +34,25 @@
   }
 
   async function loadTracks() {
+    tracksState = 'loading';
     try {
       const res = await fetch('/tracks.json');
-      if (!res.ok) return;
+      if (!res.ok) throw new Error('tracks unavailable');
       const data: TracksFile = await res.json();
-      const sections: TrackSection[] = [];
-      for (const t of data.tracks) {
-        const courses: CourseCardData[] = [];
-        for (const c of t.courses.filter((c) => c.available)) {
+      // Course JSON used to load one file at a time. With 26 courses that made
+      // a refresh sit on the placeholder for several seconds. Fetch every
+      // course concurrently, while preserving the order from tracks.json.
+      const sections = await Promise.all(data.tracks.map(async (t): Promise<TrackSection> => {
+        const loaded = await Promise.all(t.courses.filter((c) => c.available).map(async (c) => {
           try {
             const cRes = await fetch(`/courses/${c.id}.json`);
-            if (!cRes.ok) continue;
+            if (!cRes.ok) return null;
             const course: Course = await cRes.json();
             const firstLine = course.lines[0];
             const learned = courseLinesLearned(course.id, course.lines.map((l) => l.id));
             const completed = isCourseComplete(course.id, course.lines.map((l) => l.id));
             const practiceLearned = readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt ? 1 : 0;
-            courses.push({
+            return {
               id: course.id,
               title: course.title,
               description: course.description,
@@ -59,23 +62,26 @@
               completed,
               href: `/courses/${course.id}`,
               ctaLabel: completed ? 'Review course' : learned > 0 ? 'Continue' : 'Start learning',
-            });
-          } catch { /* skip */ }
-        }
-        sections.push({
+            } satisfies CourseCardData;
+          } catch { return null; }
+        }));
+        return {
           id: t.id,
           title: t.title,
           description: t.description,
-          courses,
+          courses: loaded.filter((course): course is CourseCardData => course !== null),
           comingSoon: t.courses.filter((c) => !c.available),
-        });
-      }
+        };
+      }));
       trackSections = sections;
       // Collapsed by default, except the first track — gives a sense of
       // what a course card looks like without the page opening onto a
       // huge wall of them once there are several tracks.
       if (sections[0]) expandedTracks = new Set([sections[0].id]);
-    } catch { /* tracks not available yet */ }
+      tracksState = 'loaded';
+    } catch {
+      tracksState = 'error';
+    }
   }
 
   /* ───────────────────────── Mode grid stat badges ─────────────────────── */
@@ -211,19 +217,18 @@
           {/if}
         </div>
       {/each}
-    {:else}
-      <div class="track-section">
-        <div class="track-head">
-          <h2 class="track-title">Rook Endgame Essentials</h2>
-          <p class="track-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
-        </div>
+    {:else if tracksState === 'loading'}
+      <div class="course-loading" aria-live="polite" aria-label="Loading courses">
+        <div class="course-loading-head skeleton"></div>
         <div class="courses-grid">
-          <div class="course-card-soon">
-            <span class="course-card-badge">Coming soon</span>
-            <h3 class="course-card-title">Rook Endgame Essentials</h3>
-            <p class="course-card-desc">Lucena, Philidor, and the other rook-endgame techniques every improving player needs.</p>
-          </div>
+          <div class="course-loading-card skeleton"></div>
+          <div class="course-loading-card skeleton"></div>
         </div>
+      </div>
+    {:else}
+      <div class="course-load-error">
+        <span>Courses couldn’t load.</span>
+        <button type="button" on:click={() => void loadTracks()}>Try again</button>
       </div>
     {/if}
   </section>
@@ -295,9 +300,34 @@
   }
   .course-card-title { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.95rem; line-height: 1.5; }
+  .course-loading { min-height: 330px; }
+  .skeleton {
+    position: relative; overflow: hidden; background: #191816; border: 1px solid #24221f;
+  }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.035), transparent);
+    animation: course-shimmer 1.25s infinite;
+  }
+  .course-loading-head { width: 100%; height: 64px; margin-bottom: 18px; border-radius: 10px; }
+  .course-loading-card {
+    flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); min-height: 240px; border-radius: 18px;
+  }
+  .course-load-error {
+    min-height: 160px; display: flex; align-items: center; justify-content: center; gap: 12px;
+    color: #8f8c85; font-size: 0.9rem;
+  }
+  .course-load-error button {
+    border: 1px solid #34312c; border-radius: 9px; padding: 8px 12px; cursor: pointer;
+    background: #1d1b18; color: #d8d5cd; font: inherit; font-weight: 700;
+  }
+  .course-load-error button:hover { border-color: #4a4640; color: #fff; }
+  @keyframes course-shimmer { to { transform: translateX(100%); } }
   @media (max-width: 700px) {
     .courses-grid > :global(.course-card),
-    .course-card-soon { flex-basis: 100%; max-width: 100%; }
+    .course-card-soon,
+    .course-loading-card { flex-basis: 100%; max-width: 100%; }
+    .course-loading-card:nth-child(2) { display: none; }
   }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
