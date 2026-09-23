@@ -16,6 +16,8 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
+  import { requestArcadeRun } from '$lib/arcadeSession';
+  import { track } from '$lib/analytics';
   import { get } from 'svelte/store';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
@@ -752,22 +754,13 @@
   let sobSessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
 
-  // Returns true when play should be blocked. authedFetch opens the correct
-  // auth or upgrade modal for 401/429 responses.
+  // Returns true when play should be blocked. The shared helper grants one
+  // guest run, then opens auth; signed-in users keep the server quota path.
   async function fetchLeaderboardSession(): Promise<boolean> {
     sobSessionToken = null;
-    try {
-      const { authedFetch } = await import('$lib/authedFetch');
-      const res = await authedFetch('/api/arcade/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'safe-or-blunder' }),
-      });
-      if (!res.ok) return true;
-      const d = await res.json();
-      sobSessionToken = d?.token ?? null;
-      return !sobSessionToken;
-    } catch { return true; }
+    const access = await requestArcadeRun('safe-or-blunder');
+    sobSessionToken = access.token;
+    return !access.allowed;
   }
 
   async function submitRunScore() {
@@ -801,6 +794,7 @@
       try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
     }
     recordModeScore('safe-or-blunder', runScore);
+    track('activation_completed', { kind: 'arcade', mode: 'safe-or-blunder', score: runScore });
     if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
     void submitRunScore();
   }

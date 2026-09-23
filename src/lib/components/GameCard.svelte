@@ -11,7 +11,7 @@
   export let stat: string | null = null;
 
   function onStart() {
-    track('skill_game_started', {
+    track('mode_card_clicked', {
       game_key: game.key,
       game_type: game.gameType,
       produces_evidence: game.producesReliableEvidence,

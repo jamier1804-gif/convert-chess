@@ -50,7 +50,7 @@
 <main class="page">
   <header>
     <h1>Sales funnel</h1>
-    <p class="sub">Pricing → checkout → trial → paid, by distinct visitor.</p>
+    <p class="sub">Landing → first value → account → pricing → paid, by distinct visitor.</p>
     <div class="controls">
       <label for="days">Window</label>
       <select id="days" bind:value={days} on:change={load}>

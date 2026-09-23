@@ -70,18 +70,20 @@
   });
 
   const FEATURES = [
-    'Unlimited runs across all five specialized endgame modes',
-    'Full access to all 26 guided courses and course practice',
-    'Technique-level progress, synced stats, and personalized recommendations',
+    'The complete 26-course path from pawn endings to defensive fortresses',
+    'Guided lessons, unguided course tests, and engine-backed practice',
+    'Technique-level progress that shows exactly what to learn next',
+    'Unlimited runs across all five pressure-training modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Runs per mode / day', free: '5', premium: 'Unlimited' },
     { feature: 'Guided course library', free: '4 starter courses', premium: 'All 26 courses' },
-    { feature: 'Technique recommendations', free: 'Basic', premium: 'Full' },
+    { feature: 'Course tests', free: 'Starter courses', premium: 'Every course' },
+    { feature: 'What to learn next', free: 'Basic', premium: 'Technique-level' },
+    { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },
     { feature: 'Progress across devices', free: 'Included', premium: 'Included' },
   ];
 
@@ -98,17 +100,17 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Unlimited daily practice across every ConvertChess training mode, plus full access to courses as they launch. 7 days free." />
+  <meta name="description" content="Master practical chess endgames with the complete 26-course learning path, engine tests, and technique-level progress. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Unlimited daily practice across every ConvertChess training mode." />
+  <meta property="og:description" content="The complete guided path for mastering practical chess endgames." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
 <div class="page">
   <header class="header">
-    <h1>Stop losing the same endgames.</h1>
-    <p class="sub">Unlimited daily practice across every mode, with full access to courses as they launch. 7 days free.</p>
+    <h1>Master the endgames that decide your games.</h1>
+    <p class="sub">Follow a complete learning path, prove each technique without guidance, and always know what to train next. 7 days free.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -181,13 +183,13 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      Premium is the complete ConvertChess training system: every guided course,
-      every practice level, unlimited specialized runs, and the progress data that
-      shows which endgame technique to train next.
+      Knowing an endgame rule is not the same as being able to play it. Premium
+      takes you from an explained position to an unguided test, then reinforces
+      the same ideas in pressure modes against an active defence.
     </p>
     <p>
-      The free tier gives you five runs per mode each day and four complete starter
-      courses, so you can experience the training before committing.
+      The free tier includes one complete starter course in each track and five
+      daily runs per mode, so you can judge the teaching before committing.
     </p>
   </section>
 
@@ -195,7 +197,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Five runs in every practice mode each day, four starter courses, synced progress, and basic stats.</dd>
+      <dd>Four complete starter courses, their final practice tests, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>

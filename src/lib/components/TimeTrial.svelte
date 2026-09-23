@@ -15,6 +15,8 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
+  import { requestArcadeRun } from '$lib/arcadeSession';
+  import { track } from '$lib/analytics';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -139,23 +141,10 @@
     sessionToken = null;
     startingRun = true;
 
-    // Must await this: it's also where the free-tier daily cap is enforced
-    // (server throws a 429 quota_exceeded, which authedFetch turns into the
-    // paywall modal). If we don't wait, a capped user's game starts before
-    // we know they're over the limit.
-    const { authedFetch } = await import('$lib/authedFetch');
     try {
-      const res = await authedFetch('/api/arcade/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mode: 'countdown' }),
-      });
-      if (!res.ok) return; // 401 opens auth; 429 opens the paywall
-      const d = await res.json();
-      if (!d?.token) return;
-      sessionToken = d.token;
-    } catch {
-      return;
+      const access = await requestArcadeRun('countdown');
+      if (!access.allowed) return;
+      sessionToken = access.token;
     } finally {
       startingRun = false;
     }
@@ -379,7 +368,10 @@
     endedManually = manual;
     savePersonalBest(score);
     // Per-mode progress graph (Countdown mixed run → one point per run).
-    if (courseId === 'mixed') recordModeScore('countdown', score);
+    if (courseId === 'mixed') {
+      recordModeScore('countdown', score);
+      track('activation_completed', { kind: 'arcade', mode: 'countdown', score, manual });
+    }
     // Record the current drill (not yet recorded by loadNextPuzzle)
     if (currentDrill !== null) {
       drillHistory = [...drillHistory, { drill: currentDrill, solved: currentDrillSolved, wrongMoves: currentDrillWrongMoves, hints: currentDrillHints, hintDetails: currentDrillHintDetails, orientation: playerColor }];

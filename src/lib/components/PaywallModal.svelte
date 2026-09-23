@@ -33,6 +33,7 @@
     countdown:         'Puzzle Rush',
     'mate-rush':       'Mate Rush',
     'convert-it':      'Convert It',
+    'hold-the-draw':   'Hold the Draw',
   };
 
   // When the server says used=0 limit=0, we're gating a Premium-only feature,
@@ -97,9 +98,9 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>All 26 guided endgame courses and course practice</li>
-            <li>Technique-level progress and personalized recommendations</li>
-            <li>Unlimited runs on every training mode</li>
+            <li>The complete 26-course endgame learning path</li>
+            <li>Unguided course tests and technique-level recommendations</li>
+            <li>Unlimited pressure training against active defence</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
           <p class="pw-fineprint">{displayedPrice} after the trial.</p>

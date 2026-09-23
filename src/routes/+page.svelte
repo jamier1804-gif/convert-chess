@@ -119,6 +119,16 @@
 
   onMount(() => {
     track('home_viewed');
+    try {
+      const key = 'cc_first_seen_at';
+      const firstSeen = Number(localStorage.getItem(key));
+      if (!firstSeen) {
+        localStorage.setItem(key, String(Date.now()));
+      } else {
+        const daysSinceFirst = Math.floor((Date.now() - firstSeen) / 86_400_000);
+        if (daysSinceFirst >= 1) track('return_visit', { days_since_first: daysSinceFirst });
+      }
+    } catch { /* analytics storage is best-effort */ }
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
@@ -135,9 +145,9 @@
 
 <svelte:head>
   <title>ConvertChess — Learn and drill chess endgames</title>
-  <meta name="description" content="Structured endgame courses with step-by-step coaching, plus free practice modes for rook endgames, mating patterns, and more." />
+  <meta name="description" content="Master the endgames that decide your games with short guided lessons, engine practice, and technique-level progress." />
   <meta property="og:title" content="ConvertChess — Learn and drill chess endgames" />
-  <meta property="og:description" content="Structured endgame courses with step-by-step coaching, plus free practice modes for rook endgames, mating patterns, and more." />
+  <meta property="og:description" content="Master the endgames that decide your games with short guided lessons and engine practice." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -147,33 +157,23 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Learn the techniques that decide games, then prove them against an engine that fights back.</p>
+      <p>Master one technique at a time, practise it with guidance, then prove you can convert it against an engine that fights back.</p>
       <div class="hero-actions">
-        <a class="hero-cta" href="#practice">Start training</a>
-        <a class="hero-secondary" href="#courses">Browse courses</a>
+        <a
+          class="hero-cta"
+          href="/courses/opposition-key-squares/win-e5-pawn-king-d6-vs-king-d8-white-to-move-5/learn"
+          on:click={() => track('hero_free_lesson_clicked', { course_id: 'opposition-key-squares' })}
+        >Try a free 3-minute lesson</a>
+        <a class="hero-secondary" href="#courses">See the learning path</a>
       </div>
-      <span class="hero-proof">26 guided courses · 5 specialized modes · Stockfish and tablebase verified</span>
+      <span class="hero-proof">No account needed · 26 guided courses · Stockfish and tablebase verified</span>
     </div>
   </section>
 
-  <!-- ── Practice modes — free practice, not tied to any course ──────────── -->
-  <section class="arcade" id="practice">
-    <div class="arcade-head">
-      <div class="arcade-head-text">
-        <span class="arcade-label">Training area</span>
-        <span class="arcade-sub">
-          Free practice on random endgame positions — play any of these any time.
-        </span>
-      </div>
-      {#if $currentUser}
-        <a class="progress-link" href="/profile">Your stats →</a>
-      {/if}
-    </div>
-    <div class="arcade-grid">
-      {#each GAMES as game (game.key)}
-        <GameCard {game} stat={statByGame[game.key]} />
-      {/each}
-    </div>
+  <section class="method" aria-label="How ConvertChess works">
+    <div><strong>1. Learn</strong><span>See the idea move by move.</span></div>
+    <div><strong>2. Practise</strong><span>Play it with hints when needed.</span></div>
+    <div><strong>3. Prove it</strong><span>Beat a defence that fights back.</span></div>
   </section>
 
   <!-- ── Courses ───────────────────────────────────────────────────────── -->
@@ -241,6 +241,26 @@
     {/if}
   </section>
 
+  <!-- Practice modes reinforce the guided path after the visitor understands it. -->
+  <section class="arcade" id="practice">
+    <div class="arcade-head">
+      <div class="arcade-head-text">
+        <span class="arcade-label">Prove it under pressure</span>
+        <span class="arcade-sub">
+          Try one complete run without an account. Free members get five runs per mode every day.
+        </span>
+      </div>
+      {#if $currentUser}
+        <a class="progress-link" href="/profile">Your stats →</a>
+      {/if}
+    </div>
+    <div class="arcade-grid">
+      {#each GAMES as game (game.key)}
+        <GameCard {game} stat={statByGame[game.key]} />
+      {/each}
+    </div>
+  </section>
+
   <footer class="app-footer">
     <div class="footer-links">
       <a href="/privacy">Privacy Policy</a>
@@ -277,6 +297,15 @@
   .hero-cta { color: #071009; background: #44cc44; }
   .hero-secondary { color: #cbc8c0; border: 1px solid #34322e; background: #151412; }
   .hero-proof { display: block; margin-top: 14px; color: #747169; font-size: 0.74rem; line-height: 1.5; }
+
+  .method {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    margin: 8px auto 24px; width: 100%; max-width: 820px;
+    overflow: hidden; border: 1px solid #292720; border-radius: 14px; background: #292720;
+  }
+  .method div { display: flex; flex-direction: column; gap: 5px; padding: 16px 20px; background: #141310; }
+  .method strong { color: #dcebb8; font-size: 0.82rem; }
+  .method span { color: #8f8c85; font-size: 0.78rem; line-height: 1.4; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
@@ -372,6 +401,7 @@
     .page-root { padding: 0 16px; }
     .hero { padding-top: 28px; }
     .hero-copy h1 { font-size: clamp(2.35rem, 13vw, 3.5rem); }
+    .method { grid-template-columns: 1fr; }
     .arcade-grid { gap: 14px; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }

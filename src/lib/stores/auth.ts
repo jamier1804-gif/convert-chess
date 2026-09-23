@@ -7,6 +7,10 @@ import type { User } from '@supabase/supabase-js';
 export const currentUser = writable<User | null | undefined>(undefined);
 export const authLoading = writable<boolean>(true);
 export const isGuest = writable<boolean>(false);
+// Separate an explicit user action ("save progress", gated replay, profile)
+// from the automatic route guard. Public routes suppress the latter, but must
+// still be able to open auth when the visitor asks for an account-bound action.
+export const authModalRequested = writable<boolean>(false);
 
 // Return the user to wherever they triggered sign-in from (e.g. /pricing),
 // not always the homepage — otherwise a signed-out visitor starting a
@@ -31,19 +35,22 @@ export async function signInWithEmail(email: string): Promise<{ error: string | 
 }
 
 export function continueAsGuest(): void {
-  localStorage.setItem('guestMode', 'true');
+  try { localStorage.setItem('guestMode', 'true'); } catch { /* private/storage-restricted browser */ }
   isGuest.set(true);
+  authModalRequested.set(false);
 }
 
 export function showSignInModal(): void {
-  localStorage.removeItem('guestMode');
+  try { localStorage.removeItem('guestMode'); } catch { /* private/storage-restricted browser */ }
   isGuest.set(false);
+  authModalRequested.set(true);
 }
 
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
   localStorage.removeItem('guestMode');
   isGuest.set(false);
+  authModalRequested.set(false);
   // currentUser will be updated by onAuthStateChange listener
 }
 
@@ -67,6 +74,7 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
       if (user) {
         localStorage.removeItem('guestMode');
         isGuest.set(false);
+        authModalRequested.set(false);
         onUserReady(user.id);
       }
     }

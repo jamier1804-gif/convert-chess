@@ -15,7 +15,7 @@
   import { markLearnComplete } from '$lib/courses/progress';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
-  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
@@ -77,6 +77,7 @@
       if (line) {
         markLearnComplete(courseId, lineId);
         track('course_learn_completed', { courseId, lineId });
+        track('activation_completed', { kind: 'course', course_id: courseId, line_id: lineId });
       }
       return;
     }
@@ -131,8 +132,12 @@
     engine.syncBoard();
   }
 
+  function promptSaveProgress() {
+    track('authentication_prompted', { trigger: 'course_completion', course_id: courseId, line_id: lineId });
+    showSignInModal();
+  }
+
   onMount(async () => {
-    track('course_learn_opened', { courseId, lineId });
     try {
       if (!isFreeCourse(courseId)) {
         await waitForAuth();
@@ -155,6 +160,11 @@
       engine.loadFen(line.startFen);
       engine.setOrientation('white');
       engine.syncBoard();
+      // Count a real activation only after entitlement, content loading and
+      // board mounting have all succeeded. Page hits and locked previews are
+      // deliberately excluded.
+      track('course_learn_opened', { courseId, lineId, accessible: true });
+      track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
       await playAutoSteps();
     } catch {
       phase = 'not-found';
@@ -242,9 +252,14 @@
               {/if}
             </div>
           </div>
+          {#if !$currentUser}
+            <button class="btn btn-primary" on:click={promptSaveProgress}>Save my progress free →</button>
+            <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning without an account</a>
+          {:else}
           <!-- The next lesson uses the same dynamic route component. Force a
                fresh mount so its captured line id and chess engine reset. -->
-          <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
+            <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
+          {/if}
           <a class="btn btn-ghost" href="/courses/{courseId}">Course overview</a>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>

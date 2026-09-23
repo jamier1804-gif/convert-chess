@@ -152,12 +152,10 @@ export interface EnforceArgs {
   forceTier?: Tier;
 }
 
-// Throws a structured 429 when blocked. Returns the allowed result for
-// the happy path. Anon users (null userId) are treated as free-tier;
-// their counters are tracked under the special user_id 'anon:<ip-or-uid>'
-// — but we don't have a UID for them yet, so we skip the counter and
-// just allow if the free limit permits "0 used" (which it always does
-// for endpoints that have a free allowance).
+// Throws a structured 429 when blocked. Returns the allowed result for the
+// happy path. Arcade's one-run guest preview is client-only and never calls
+// this entitlement boundary; API callers without an authenticated user are
+// therefore rejected here.
 export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult> {
   const { userId, endpoint, countOnly } = args;
   // Counter + reporting key. When a subKey is given, the counter is per-subKey

@@ -6,7 +6,7 @@
   import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import { page } from '$app/stores';
-  import { initAuth, currentUser, authLoading, isGuest } from '$lib/stores/auth';
+  import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
@@ -82,7 +82,7 @@
   );
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
   let showModal = $derived(
-    !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested)
+    !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested || $authModalRequested)
   );
 </script>
 

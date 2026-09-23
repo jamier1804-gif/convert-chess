@@ -98,7 +98,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock all 26 guided courses, full technique recommendations, and unlimited practice across every mode. Try Premium free for 7 days.
+        Finish the complete 26-course path, test every technique without guidance, and see exactly what to learn next. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
