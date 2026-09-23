@@ -20,7 +20,7 @@
           "moveUci": "a2a6",
           "fenBefore": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c7 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "a6a3",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/3k4/8/8/8/RP6/8/K7 b - - 2 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
+          "coachText": "Kd7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Ra3 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/8/3k4/8/8/RP6/8/K7 w - - 3 3",
           "fenAfter": "8/8/3k4/R7/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra5."
+          "coachText": "Kd6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ra5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "a5a7",
           "fenBefore": "8/2k5/8/R7/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/R1k5/8/8/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra7+."
+          "coachText": "Black shuffles with Kc7, unable to create any real counterplay with just a lone king on the board. Ra7+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "a7d7",
           "fenBefore": "1k6/R7/8/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "1k6/3R4/8/8/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd7."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rd7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "d7h7",
           "fenBefore": "2k5/3R4/8/8/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "2k5/7R/8/8/8/1P6/8/K7 b - - 10 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Reposition the rook while preserving checks and distance.\n\nPlay Rh7."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Rh7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "a1a2",
           "fenBefore": "1k6/7R/8/8/8/1P6/8/K7 w - - 11 7",
           "fenAfter": "1k6/7R/8/8/8/1P6/K7/8 b - - 12 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Ka2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "h7f7",
           "fenBefore": "2k5/7R/8/8/8/1P6/K7/8 w - - 13 8",
           "fenAfter": "2k5/5R2/8/8/8/1P6/K7/8 b - - 14 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf7."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Rf7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "a2b1",
           "fenBefore": "1k6/5R2/8/8/8/1P6/K7/8 w - - 15 9",
           "fenAfter": "1k6/5R2/8/8/8/1P6/8/1K6 b - - 16 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Kb1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "f7h7",
           "fenBefore": "k7/5R2/8/8/8/1P6/8/1K6 w - - 17 10",
           "fenAfter": "k7/7R/8/8/8/1P6/8/1K6 b - - 18 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rh7."
+          "coachText": "With Ka8, Black's king retreats toward the rim of the board — exactly where you want it. Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 20,
@@ -372,7 +372,7 @@
           "moveUci": "a2a6",
           "fenBefore": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c8 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -389,7 +389,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/R2k4/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra7+."
+          "coachText": "Black shuffles with Kd7, unable to create any real counterplay with just a lone king on the board. Ra7+ comes with check, herding Black's king further toward the corner it can't escape."
         },
         {
           "ply": 4,
@@ -406,7 +406,7 @@
           "moveUci": "a7f7",
           "fenBefore": "8/R7/3k4/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/5R2/3k4/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf7."
+          "coachText": "Kd6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 6,
@@ -423,7 +423,7 @@
           "moveUci": "f7d7",
           "fenBefore": "8/5R2/8/2k5/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/3R4/8/2k5/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd7."
+          "coachText": "Kc5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rd7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 8,
@@ -440,7 +440,7 @@
           "moveUci": "d7d5",
           "fenBefore": "8/3R4/1k6/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "8/8/1k6/3R4/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Reposition the rook while preserving checks and distance.\n\nPlay Rd5."
+          "coachText": "Black shuffles with Kb6, unable to create any real counterplay with just a lone king on the board. Rd5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 10,
@@ -457,7 +457,7 @@
           "moveUci": "d5d1",
           "fenBefore": "8/k7/8/3R4/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "8/k7/8/8/8/1P6/8/K2R4 b - - 10 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd1."
+          "coachText": "Ka7 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rd1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 12,
@@ -474,7 +474,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/8/8/1P6/8/K2R4 w - - 11 7",
           "fenAfter": "8/1k6/8/8/8/1P6/8/1K1R4 b - - 12 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Black shuffles with Kb7, unable to create any real counterplay with just a lone king on the board. Kb1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 14,
@@ -491,7 +491,7 @@
           "moveUci": "d1d3",
           "fenBefore": "8/8/1k6/8/8/1P6/8/1K1R4 w - - 13 8",
           "fenAfter": "8/8/1k6/8/8/1P1R4/8/1K6 b - - 14 8",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd3."
+          "coachText": "Kb6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rd3 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 16,
@@ -508,7 +508,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/k7/8/8/1P1R4/8/1K6 w - - 15 9",
           "fenAfter": "8/8/k7/8/8/1P1R4/1K6/8 b - - 16 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Ka6 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 18,
@@ -525,7 +525,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/8/8/1k6/8/1P1R4/1K6/8 w - - 17 10",
           "fenAfter": "8/8/8/1k6/8/KP1R4/8/8 b - - 18 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
+          "coachText": "Black shuffles with Kb5, unable to create any real counterplay with just a lone king on the board. Ka3 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 20,
@@ -724,7 +724,7 @@
           "moveUci": "a2a7",
           "fenBefore": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/R1k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa7+."
+          "coachText": "Black's rook on a7 is undefended — the king on c7 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa7+ takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -741,7 +741,7 @@
           "moveUci": "a7f7",
           "fenBefore": "8/R7/1k6/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/5R2/1k6/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf7."
+          "coachText": "Black shuffles with Kb6, unable to create any real counterplay with just a lone king on the board. Rf7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 4,
@@ -758,7 +758,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/5R2/2k5/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/5R2/2k5/8/8/1P6/K7/8 b - - 4 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Kc6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Ka2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 6,
@@ -775,7 +775,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/5R2/8/3k4/8/1P6/K7/8 w - - 5 4",
           "fenAfter": "8/5R2/8/3k4/1P6/8/K7/8 b - - 0 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "Kd5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. b4 advances the pawn — with no black pieces left to challenge it, every push is safe."
         },
         {
           "ply": 8,
@@ -792,7 +792,7 @@
           "moveUci": "f7c7",
           "fenBefore": "8/5R2/8/8/1P1k4/8/K7/8 w - - 1 5",
           "fenAfter": "8/2R5/8/8/1P1k4/8/K7/8 b - - 2 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc7."
+          "coachText": "Black shuffles with Kd4, unable to create any real counterplay with just a lone king on the board. Rc7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 10,
@@ -809,7 +809,7 @@
           "moveUci": "c7c2",
           "fenBefore": "8/2R5/8/8/1P6/4k3/K7/8 w - - 3 6",
           "fenAfter": "8/8/8/8/1P6/4k3/K1R5/8 b - - 4 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc2."
+          "coachText": "Ke3 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rc2 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 12,
@@ -826,7 +826,7 @@
           "moveUci": "c2c5",
           "fenBefore": "8/8/8/8/1P6/5k2/K1R5/8 w - - 5 7",
           "fenAfter": "8/8/8/2R5/1P6/5k2/K7/8 b - - 6 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc5."
+          "coachText": "Black shuffles with Kf3, unable to create any real counterplay with just a lone king on the board. Rc5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -843,7 +843,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/2R5/1P2k3/8/K7/8 w - - 7 8",
           "fenAfter": "8/8/8/2R5/1P2k3/K7/8/8 b - - 8 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Ke4 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Ka3 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 16,
@@ -860,7 +860,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2R5/1P3k2/K7/8/8 w - - 9 9",
           "fenAfter": "8/8/8/3R4/1P3k2/K7/8/8 b - - 10 9",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd5."
+          "coachText": "Kf4 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rd5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 18,
@@ -877,7 +877,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/3R4/1P6/K5k1/8/8 w - - 11 10",
           "fenAfter": "8/8/8/4R3/1P6/K5k1/8/8 b - - 12 10",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re5."
+          "coachText": "Black shuffles with Kg3, unable to create any real counterplay with just a lone king on the board. Re5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 20,
@@ -1076,7 +1076,7 @@
           "moveUci": "a2a7",
           "fenBefore": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/R7/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa7."
+          "coachText": "Black's rook on a7 is undefended — the king on c8 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa7 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -1093,7 +1093,7 @@
           "moveUci": "a7g7",
           "fenBefore": "1k6/R7/8/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "1k6/6R1/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg7."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 4,
@@ -1110,7 +1110,7 @@
           "moveUci": "b3b4",
           "fenBefore": "k7/6R1/8/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "k7/6R1/8/8/1P6/8/8/K7 b - - 0 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "With Ka8, Black's king retreats toward the rim of the board — exactly where you want it. b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 6,
@@ -1127,7 +1127,7 @@
           "moveUci": "a1b2",
           "fenBefore": "1k6/6R1/8/8/1P6/8/8/K7 w - - 1 4",
           "fenAfter": "1k6/6R1/8/8/1P6/8/1K6/8 b - - 2 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Kb2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 8,
@@ -1144,7 +1144,7 @@
           "moveUci": "b4b5",
           "fenBefore": "2k5/6R1/8/8/1P6/8/1K6/8 w - - 3 5",
           "fenAfter": "2k5/6R1/8/1P6/8/8/1K6/8 b - - 0 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 10,
@@ -1161,7 +1161,7 @@
           "moveUci": "g7h7",
           "fenBefore": "1k6/6R1/8/1P6/8/8/1K6/8 w - - 1 6",
           "fenAfter": "1k6/7R/8/1P6/8/8/1K6/8 b - - 2 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 12,
@@ -1178,7 +1178,7 @@
           "moveUci": "b5b6",
           "fenBefore": "k7/7R/8/1P6/8/8/1K6/8 w - - 3 7",
           "fenAfter": "k7/7R/1P6/8/8/8/1K6/8 b - - 0 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "Ka8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. b6 advances the pawn — with no black pieces left to challenge it, every push is safe."
         },
         {
           "ply": 14,
@@ -1195,7 +1195,7 @@
           "moveUci": "b2b3",
           "fenBefore": "1k6/7R/1P6/8/8/8/1K6/8 w - - 1 8",
           "fenAfter": "1k6/7R/1P6/8/8/1K6/8/8 b - - 2 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Kb3 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 16,
@@ -1212,7 +1212,7 @@
           "moveUci": "h7c7",
           "fenBefore": "2k5/7R/1P6/8/8/1K6/8/8 w - - 3 9",
           "fenAfter": "2k5/2R5/1P6/8/8/1K6/8/8 b - - 4 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc7+."
+          "coachText": "Kc8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rc7+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 18,
@@ -1229,7 +1229,7 @@
           "moveUci": "b3a4",
           "fenBefore": "1k6/2R5/1P6/8/8/1K6/8/8 w - - 5 10",
           "fenAfter": "1k6/2R5/1P6/8/K7/8/8/8 b - - 6 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Ka4 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 20,
@@ -1414,7 +1414,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R7/2k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa8."
+          "coachText": "Black's rook on a8 is undefended — the king on c7 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa8 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -1431,7 +1431,7 @@
           "moveUci": "b3b4",
           "fenBefore": "R7/8/3k4/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "R7/8/3k4/8/1P6/8/8/K7 b - - 0 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "Kd6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. b4 advances the pawn — with no black pieces left to challenge it, every push is safe."
         },
         {
           "ply": 4,
@@ -1448,7 +1448,7 @@
           "moveUci": "a1a2",
           "fenBefore": "R7/8/8/3k4/1P6/8/8/K7 w - - 1 3",
           "fenAfter": "R7/8/8/3k4/1P6/8/K7/8 b - - 2 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "Kd5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ka2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 6,
@@ -1465,7 +1465,7 @@
           "moveUci": "a8a7",
           "fenBefore": "R7/8/2k5/8/1P6/8/K7/8 w - - 3 4",
           "fenAfter": "8/R7/2k5/8/1P6/8/K7/8 b - - 4 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
+          "coachText": "Black shuffles with Kc6, unable to create any real counterplay with just a lone king on the board. Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 8,
@@ -1482,7 +1482,7 @@
           "moveUci": "a7e7",
           "fenBefore": "8/R7/1k6/8/1P6/8/K7/8 w - - 5 5",
           "fenAfter": "8/4R3/1k6/8/1P6/8/K7/8 b - - 6 5",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re7."
+          "coachText": "Kb6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Re7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 10,
@@ -1499,7 +1499,7 @@
           "moveUci": "e7b7",
           "fenBefore": "8/4R3/8/1k6/1P6/8/K7/8 w - - 7 6",
           "fenAfter": "8/1R6/8/1k6/1P6/8/K7/8 b - - 8 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rb7+."
+          "coachText": "Kb5 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rb7+ comes with check, herding Black's king further toward the corner it can't escape."
         },
         {
           "ply": 12,
@@ -1516,7 +1516,7 @@
           "moveUci": "b7b8",
           "fenBefore": "8/1R6/8/8/1Pk5/8/K7/8 w - - 9 7",
           "fenAfter": "1R6/8/8/8/1Pk5/8/K7/8 b - - 10 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb8."
+          "coachText": "Kc4 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rb8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 14,
@@ -1533,7 +1533,7 @@
           "moveUci": "a2a1",
           "fenBefore": "1R6/8/8/8/1P6/3k4/K7/8 w - - 11 8",
           "fenAfter": "1R6/8/8/8/1P6/3k4/8/K7 b - - 12 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka1."
+          "coachText": "Black shuffles with Kd3, unable to create any real counterplay with just a lone king on the board. Ka1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 16,
@@ -1550,7 +1550,7 @@
           "moveUci": "a1b1",
           "fenBefore": "1R6/8/8/8/1Pk5/8/8/K7 w - - 13 9",
           "fenAfter": "1R6/8/8/8/1Pk5/8/8/1K6 b - - 14 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Kc4 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kb1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 18,
@@ -1567,7 +1567,7 @@
           "moveUci": "b8b5",
           "fenBefore": "1R6/8/8/8/1P6/1k6/8/1K6 w - - 15 10",
           "fenAfter": "8/8/8/1R6/1P6/1k6/8/1K6 b - - 16 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Rb5."
+          "coachText": "Kb3 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rb5 lines the rook up on the same file b as Black's king, cutting it off and shrinking its box for the next check."
         },
         {
           "ply": 20,
@@ -1766,7 +1766,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R1k5/8/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa8+."
+          "coachText": "Black's rook on a8 is undefended — the king on c8 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa8+ takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -1783,7 +1783,7 @@
           "moveUci": "a8f8",
           "fenBefore": "R7/2k5/8/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "5R2/2k5/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf8."
+          "coachText": "Black shuffles with Kc7, unable to create any real counterplay with just a lone king on the board. Rf8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 4,
@@ -1800,7 +1800,7 @@
           "moveUci": "f8f4",
           "fenBefore": "5R2/3k4/8/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/3k4/8/8/5R2/1P6/8/K7 b - - 4 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf4."
+          "coachText": "Kd7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rf4 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 6,
@@ -1817,7 +1817,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/4k3/8/5R2/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/8/4k3/8/5R2/1P6/K7/8 b - - 6 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Ke6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ka2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 8,
@@ -1834,7 +1834,7 @@
           "moveUci": "f4f2",
           "fenBefore": "8/8/8/3k4/5R2/1P6/K7/8 w - - 7 5",
           "fenAfter": "8/8/8/3k4/8/1P6/K4R2/8 b - - 8 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rf2."
+          "coachText": "Black shuffles with Kd5, unable to create any real counterplay with just a lone king on the board. Rf2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 10,
@@ -1851,7 +1851,7 @@
           "moveUci": "f2h2",
           "fenBefore": "8/8/8/8/3k4/1P6/K4R2/8 w - - 9 6",
           "fenAfter": "8/8/8/8/3k4/1P6/K6R/8 b - - 10 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh2."
+          "coachText": "Black shuffles with Kd4, unable to create any real counterplay with just a lone king on the board. Rh2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 12,
@@ -1868,7 +1868,7 @@
           "moveUci": "h2h8",
           "fenBefore": "8/8/8/8/8/1P1k4/K6R/8 w - - 11 7",
           "fenAfter": "7R/8/8/8/8/1P1k4/K7/8 b - - 12 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh8."
+          "coachText": "Kd3 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rh8 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 14,
@@ -1885,7 +1885,7 @@
           "moveUci": "a2b2",
           "fenBefore": "7R/8/8/8/8/1P6/K2k4/8 w - - 13 8",
           "fenAfter": "7R/8/8/8/8/1P6/1K1k4/8 b - - 14 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Kd2 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 16,
@@ -1902,7 +1902,7 @@
           "moveUci": "b2b1",
           "fenBefore": "7R/8/8/8/8/1P6/1K6/4k3 w - - 15 9",
           "fenAfter": "7R/8/8/8/8/1P6/8/1K2k3 b - - 16 9",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
+          "coachText": "Ke1 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Kb1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 18,
@@ -1919,7 +1919,7 @@
           "moveUci": "h8h3",
           "fenBefore": "7R/8/8/8/8/1P6/8/1K3k2 w - - 17 10",
           "fenAfter": "8/8/8/8/8/1P5R/8/1K3k2 b - - 18 10",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
+          "coachText": "Kf1 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rh3 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 20,
@@ -2097,7 +2097,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c7 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -2114,7 +2114,7 @@
           "moveUci": "a6g6",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/3k4/6R1/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg6."
+          "coachText": "Kd7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rg6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 4,
@@ -2131,7 +2131,7 @@
           "moveUci": "g6c6",
           "fenBefore": "2k5/8/6R1/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "2k5/8/2R5/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the check to gain a tempo and tighten the net.\n\nPlay Rc6+."
+          "coachText": "Kc8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rc6+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 6,
@@ -2148,7 +2148,7 @@
           "moveUci": "c6f6",
           "fenBefore": "8/3k4/2R5/8/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/3k4/5R2/8/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rf6."
+          "coachText": "Kd7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rf6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 8,
@@ -2165,7 +2165,7 @@
           "moveUci": "f6a6",
           "fenBefore": "8/4k3/5R2/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "8/4k3/R7/8/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra6."
+          "coachText": "Black shuffles with Ke7, unable to create any real counterplay with just a lone king on the board. Ra6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 10,
@@ -2182,7 +2182,7 @@
           "moveUci": "b3b4",
           "fenBefore": "4k3/8/R7/8/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "4k3/8/R7/8/1P6/8/8/K7 b - - 0 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "With Ke8, Black's king retreats toward the rim of the board — exactly where you want it. b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 12,
@@ -2199,7 +2199,7 @@
           "moveUci": "a6f6",
           "fenBefore": "8/3k4/R7/8/1P6/8/8/K7 w - - 1 7",
           "fenAfter": "8/3k4/5R2/8/1P6/8/8/K7 b - - 2 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf6."
+          "coachText": "Black shuffles with Kd7, unable to create any real counterplay with just a lone king on the board. Rf6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -2216,7 +2216,7 @@
           "moveUci": "f6f7",
           "fenBefore": "2k5/8/5R2/8/1P6/8/8/K7 w - - 3 8",
           "fenAfter": "2k5/5R2/8/8/1P6/8/8/K7 b - - 4 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Rf7."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 16,
@@ -2233,7 +2233,7 @@
           "moveUci": "b4b5",
           "fenBefore": "1k6/5R2/8/8/1P6/8/8/K7 w - - 5 9",
           "fenAfter": "1k6/5R2/8/1P6/8/8/8/K7 b - - 0 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 18,
@@ -2250,7 +2250,7 @@
           "moveUci": "b5b6",
           "fenBefore": "k7/5R2/8/1P6/8/8/8/K7 w - - 1 10",
           "fenAfter": "k7/5R2/1P6/8/8/8/8/K7 b - - 0 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "With Ka8, Black's king retreats toward the rim of the board — exactly where you want it. b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 20,
@@ -2449,7 +2449,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c8 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -2466,7 +2466,7 @@
           "moveUci": "a6c6",
           "fenBefore": "3k4/8/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "3k4/8/2R5/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc6."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. Rc6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 4,
@@ -2483,7 +2483,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2R5/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "4k3/2R5/8/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rc7."
+          "coachText": "With Ke8, Black's king retreats toward the rim of the board — exactly where you want it. Rc7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 6,
@@ -2500,7 +2500,7 @@
           "moveUci": "c7c3",
           "fenBefore": "3k4/2R5/8/8/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "3k4/8/8/8/8/1PR5/8/K7 b - - 6 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc3."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. Rc3 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 8,
@@ -2517,7 +2517,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/4k3/8/8/8/1PR5/8/K7 w - - 7 5",
           "fenAfter": "8/4k3/8/8/8/1PR5/1K6/8 b - - 8 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ke7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 10,
@@ -2534,7 +2534,7 @@
           "moveUci": "c3e3",
           "fenBefore": "8/8/3k4/8/8/1PR5/1K6/8 w - - 9 6",
           "fenAfter": "8/8/3k4/8/8/1P2R3/1K6/8 b - - 10 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re3."
+          "coachText": "Kd6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Re3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 12,
@@ -2551,7 +2551,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/8/8/1P2R3/1K6/8 w - - 11 7",
           "fenAfter": "8/8/2k5/8/4R3/1P6/1K6/8 b - - 12 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Re4."
+          "coachText": "Black shuffles with Kc6, unable to create any real counterplay with just a lone king on the board. Re4 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -2568,7 +2568,7 @@
           "moveUci": "e4e2",
           "fenBefore": "8/3k4/8/8/4R3/1P6/1K6/8 w - - 13 8",
           "fenAfter": "8/3k4/8/8/8/1P6/1K2R3/8 b - - 14 8",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re2."
+          "coachText": "Kd7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Re2 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 16,
@@ -2585,7 +2585,7 @@
           "moveUci": "e2c2",
           "fenBefore": "8/8/2k5/8/8/1P6/1K2R3/8 w - - 15 9",
           "fenAfter": "8/8/2k5/8/8/1P6/1KR5/8 b - - 16 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc2+."
+          "coachText": "Kc6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rc2+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 18,
@@ -2602,7 +2602,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/8/1P6/1KR5/8 w - - 17 10",
           "fenAfter": "8/8/1k6/8/1P6/8/1KR5/8 b - - 0 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
+          "coachText": "Black shuffles with Kb6, unable to create any real counterplay with just a lone king on the board. b4 advances the pawn — with no black pieces left to challenge it, every push is safe."
         },
         {
           "ply": 20,
@@ -2801,7 +2801,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c7 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -2818,7 +2818,7 @@
           "moveUci": "a6e6",
           "fenBefore": "8/1k6/R7/8/8/1P6/K7/8 w - - 1 2",
           "fenAfter": "8/1k6/4R3/8/8/1P6/K7/8 b - - 2 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Re6."
+          "coachText": "Kb7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Re6 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 4,
@@ -2835,7 +2835,7 @@
           "moveUci": "e6e7",
           "fenBefore": "1k6/8/4R3/8/8/1P6/K7/8 w - - 3 3",
           "fenAfter": "1k6/4R3/8/8/8/1P6/K7/8 b - - 4 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re7."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Re7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 6,
@@ -2852,7 +2852,7 @@
           "moveUci": "e7a7",
           "fenBefore": "2k5/4R3/8/8/8/1P6/K7/8 w - - 5 4",
           "fenAfter": "2k5/R7/8/8/8/1P6/K7/8 b - - 6 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
+          "coachText": "Kc8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 8,
@@ -2869,7 +2869,7 @@
           "moveUci": "a7h7",
           "fenBefore": "1k6/R7/8/8/8/1P6/K7/8 w - - 7 5",
           "fenAfter": "1k6/7R/8/8/8/1P6/K7/8 b - - 8 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 10,
@@ -2886,7 +2886,7 @@
           "moveUci": "b3b4",
           "fenBefore": "k7/7R/8/8/8/1P6/K7/8 w - - 9 6",
           "fenAfter": "k7/7R/8/8/1P6/8/K7/8 b - - 0 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "With Ka8, Black's king retreats toward the rim of the board — exactly where you want it. b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 12,
@@ -2903,7 +2903,7 @@
           "moveUci": "h7g7",
           "fenBefore": "1k6/7R/8/8/1P6/8/K7/8 w - - 1 7",
           "fenAfter": "1k6/6R1/8/8/1P6/8/K7/8 b - - 2 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg7."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 14,
@@ -2920,7 +2920,7 @@
           "moveUci": "a2b3",
           "fenBefore": "2k5/6R1/8/8/1P6/8/K7/8 w - - 3 8",
           "fenAfter": "2k5/6R1/8/8/1P6/1K6/8/8 b - - 4 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Kb3 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 16,
@@ -2937,7 +2937,7 @@
           "moveUci": "b4b5",
           "fenBefore": "3k4/6R1/8/8/1P6/1K6/8/8 w - - 5 9",
           "fenAfter": "3k4/6R1/8/1P6/8/1K6/8/8 b - - 0 9",
-          "coachText": "Simplify only when the resulting pawn race favours you. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 18,
@@ -2954,7 +2954,7 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/6R1/8/1P6/8/1K6/8/8 w - - 1 10",
           "fenAfter": "2k5/6R1/1P6/8/8/1K6/8/8 b - - 0 10",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 20,
@@ -3153,7 +3153,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
+          "coachText": "Black's rook on a6 is undefended — the king on c8 is too far away to guard it, and nothing else in this position covers that square. That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. From here the plan is simple technique: use the rook to cut Black's king off from open space and drive it toward the edge, bring White's own king up in support, and either mate with king and rook or usher the pawn home — whichever comes first. Rxa6 takes the free material and starts that process immediately."
         },
         {
           "ply": 2,
@@ -3170,7 +3170,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/3k4/R7/8/8/1P6/K7/8 w - - 1 2",
           "fenAfter": "8/3k4/R7/8/8/KP6/8/8 b - - 2 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
+          "coachText": "Kd7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ka3 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 4,
@@ -3187,7 +3187,7 @@
           "moveUci": "a6a7",
           "fenBefore": "2k5/8/R7/8/8/KP6/8/8 w - - 3 3",
           "fenAfter": "2k5/R7/8/8/8/KP6/8/8 b - - 4 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
+          "coachText": "Kc8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 6,
@@ -3204,7 +3204,7 @@
           "moveUci": "a7h7",
           "fenBefore": "1k6/R7/8/8/8/KP6/8/8 w - - 5 4",
           "fenAfter": "1k6/7R/8/8/8/KP6/8/8 b - - 6 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
+          "coachText": "Kb8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 8,
@@ -3221,7 +3221,7 @@
           "moveUci": "h7g7",
           "fenBefore": "k7/7R/8/8/8/KP6/8/8 w - - 7 5",
           "fenAfter": "k7/6R1/8/8/8/KP6/8/8 b - - 8 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Rg7."
+          "coachText": "Ka8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 10,
@@ -3238,7 +3238,7 @@
           "moveUci": "b3b4",
           "fenBefore": "1k6/6R1/8/8/8/KP6/8/8 w - - 9 6",
           "fenAfter": "1k6/6R1/8/8/1P6/K7/8/8 b - - 0 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 12,
@@ -3255,7 +3255,7 @@
           "moveUci": "b4b5",
           "fenBefore": "2k5/6R1/8/8/1P6/K7/8/8 w - - 1 7",
           "fenAfter": "2k5/6R1/8/1P6/8/K7/8/8 b - - 0 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 14,
@@ -3272,7 +3272,7 @@
           "moveUci": "a3a4",
           "fenBefore": "3k4/6R1/8/1P6/8/K7/8/8 w - - 1 8",
           "fenAfter": "3k4/6R1/8/1P6/K7/8/8/8 b - - 2 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. Ka4 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 16,
@@ -3289,7 +3289,7 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/6R1/8/1P6/K7/8/8/8 w - - 3 9",
           "fenAfter": "2k5/6R1/1P6/8/K7/8/8/8 b - - 0 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 18,
@@ -3306,7 +3306,7 @@
           "moveUci": "a4a5",
           "fenBefore": "1k6/6R1/1P6/8/K7/8/8/8 w - - 1 10",
           "fenAfter": "1k6/6R1/1P6/K7/8/8/8/8 b - - 2 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Ka5 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 20,
@@ -3505,7 +3505,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
+          "coachText": "White's pawn is already on f6, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -3522,7 +3522,7 @@
           "moveUci": "h2h8",
           "fenBefore": "7r/5Pk1/8/8/8/8/4K2R/8 w - - 1 2",
           "fenAfter": "7R/5Pk1/8/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh8."
+          "coachText": "Kg7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win."
         },
         {
           "ply": 4,
@@ -3539,7 +3539,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "7k/5P2/8/8/8/8/4K3/8 w - - 0 3",
           "fenAfter": "5Q1k/8/8/8/8/8/4K3/8 b - - 0 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q+."
+          "coachText": "Kxh8 wins back a pawn, a fair trade Black had to make; it doesn't change what happens next. f8=Q+ promotes — the pawn's run was never in danger once the rook was off the board, and now White finishes with a brand new queen."
         }
       ],
       "planCheckpoints": [],
@@ -3695,7 +3695,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/4K3/8 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -3712,7 +3712,7 @@
           "moveUci": "h3h8",
           "fenBefore": "5k1r/8/5P2/8/8/7R/4K3/8 w - - 1 2",
           "fenAfter": "5k1R/8/5P2/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh8+."
+          "coachText": "Kf8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king."
         },
         {
           "ply": 4,
@@ -3729,7 +3729,7 @@
           "moveUci": "e2f3",
           "fenBefore": "7R/5k2/5P2/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "7R/5k2/5P2/8/8/5K2/8/8 b - - 2 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Kf7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kf3 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 6,
@@ -3746,7 +3746,7 @@
           "moveUci": "h8a8",
           "fenBefore": "7R/8/5Pk1/8/8/5K2/8/8 w - - 3 4",
           "fenAfter": "R7/8/5Pk1/8/8/5K2/8/8 b - - 4 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra8."
+          "coachText": "Black shuffles with Kg6, unable to create any real counterplay with just a lone king on the board. Ra8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 8,
@@ -3763,7 +3763,7 @@
           "moveUci": "f3f2",
           "fenBefore": "R7/5k2/5P2/8/8/5K2/8/8 w - - 5 5",
           "fenAfter": "R7/5k2/5P2/8/8/8/5K2/8 b - - 6 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Kf7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kf2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 10,
@@ -3780,7 +3780,7 @@
           "moveUci": "f2f1",
           "fenBefore": "R7/8/5Pk1/8/8/8/5K2/8 w - - 7 6",
           "fenAfter": "R7/8/5Pk1/8/8/8/8/5K2 b - - 8 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Kg6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kf1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 12,
@@ -3797,7 +3797,7 @@
           "moveUci": "f6f7",
           "fenBefore": "R7/7k/5P2/8/8/8/8/5K2 w - - 9 7",
           "fenAfter": "R7/5P1k/8/8/8/8/8/5K2 b - - 0 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Gain a rank with the pawn, but keep the escort close.\n\nPlay f7."
+          "coachText": "With Kh7, Black's king retreats toward the rim of the board — exactly where you want it. f7 pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 14,
@@ -3814,7 +3814,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "R7/5Pk1/8/8/8/8/8/5K2 w - - 1 8",
           "fenAfter": "R4Q2/6k1/8/8/8/8/8/5K2 b - - 0 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q+."
+          "coachText": "Black shuffles with Kg7, unable to create any real counterplay with just a lone king on the board. f8=Q+ promotes — the pawn's run was never in danger once the rook was off the board, and now White finishes with a brand new queen."
         }
       ],
       "planCheckpoints": [],
@@ -3970,7 +3970,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -3987,7 +3987,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/8/4K2R w - - 1 2",
           "fenAfter": "6kr/5P2/8/8/8/8/8/4K2R b - - 0 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay f7+."
+          "coachText": "With Kg8, Black's king retreats toward the rim of the board — exactly where you want it. f7+ pushes the pawn another step closer to queening while Black's bare king has no way to intervene."
         },
         {
           "ply": 4,
@@ -4004,7 +4004,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5Pk1/8/8/8/8/8/4K2R w - - 1 3",
           "fenAfter": "7R/5Pk1/8/8/8/8/8/4K3 b - - 0 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh8."
+          "coachText": "Kg7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king."
         },
         {
           "ply": 6,
@@ -4021,7 +4021,7 @@
           "moveUci": "e1f2",
           "fenBefore": "7R/5k2/8/8/8/8/8/4K3 w - - 0 4",
           "fenAfter": "7R/5k2/8/8/8/8/5K2/8 b - - 1 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Black's Kxf7 snaps up the pawn, but that barely matters — the material still left on the board is a textbook win. Kf2 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 8,
@@ -4038,7 +4038,7 @@
           "moveUci": "h8a8",
           "fenBefore": "7R/4k3/8/8/8/8/5K2/8 w - - 2 5",
           "fenAfter": "R7/4k3/8/8/8/8/5K2/8 b - - 3 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra8."
+          "coachText": "Ke7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ra8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 10,
@@ -4055,7 +4055,7 @@
           "moveUci": "a8d8",
           "fenBefore": "R7/8/4k3/8/8/8/5K2/8 w - - 4 6",
           "fenAfter": "3R4/8/4k3/8/8/8/5K2/8 b - - 5 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Reposition the rook while preserving checks and distance.\n\nPlay Rd8."
+          "coachText": "Ke6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rd8 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 12,
@@ -4072,7 +4072,7 @@
           "moveUci": "d8d1",
           "fenBefore": "3R4/5k2/8/8/8/8/5K2/8 w - - 6 7",
           "fenAfter": "8/5k2/8/8/8/8/5K2/3R4 b - - 7 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd1."
+          "coachText": "Kf7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rd1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 14,
@@ -4089,7 +4089,7 @@
           "moveUci": "d1h1",
           "fenBefore": "8/8/4k3/8/8/8/5K2/3R4 w - - 8 8",
           "fenAfter": "8/8/4k3/8/8/8/5K2/7R b - - 9 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
+          "coachText": "Black shuffles with Ke6, unable to create any real counterplay with just a lone king on the board. Rh1 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 16,
@@ -4106,7 +4106,7 @@
           "moveUci": "h1e1",
           "fenBefore": "8/5k2/8/8/8/8/5K2/7R w - - 10 9",
           "fenAfter": "8/5k2/8/8/8/8/5K2/4R3 b - - 11 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re1."
+          "coachText": "Kf7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Re1 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 18,
@@ -4123,7 +4123,7 @@
           "moveUci": "f2f1",
           "fenBefore": "8/8/5k2/8/8/8/5K2/4R3 w - - 12 10",
           "fenAfter": "8/8/5k2/8/8/8/8/4RK2 b - - 13 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
+          "coachText": "Kf6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kf1 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 20,
@@ -4273,7 +4273,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -4290,7 +4290,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/5P2/8/8/8/4K3/7R w - - 1 2",
           "fenAfter": "7R/5k2/5P2/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh8."
+          "coachText": "Kf7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win."
         },
         {
           "ply": 4,
@@ -4307,7 +4307,7 @@
           "moveUci": "h8c8",
           "fenBefore": "7R/8/4kP2/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "2R5/8/4kP2/8/8/8/4K3/8 b - - 2 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc8."
+          "coachText": "Ke6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rc8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 6,
@@ -4324,7 +4324,7 @@
           "moveUci": "e2e1",
           "fenBefore": "2R5/8/5P2/3k4/8/8/4K3/8 w - - 3 4",
           "fenAfter": "2R5/8/5P2/3k4/8/8/8/4K3 b - - 4 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Improve the king and tighten the position one square at a time.\n\nPlay Ke1."
+          "coachText": "Black shuffles with Kd5, unable to create any real counterplay with just a lone king on the board. Ke1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 8,
@@ -4341,7 +4341,7 @@
           "moveUci": "c8a8",
           "fenBefore": "2R5/8/4kP2/8/8/8/8/4K3 w - - 5 5",
           "fenAfter": "R7/8/4kP2/8/8/8/8/4K3 b - - 6 5",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Reposition the rook while preserving checks and distance.\n\nPlay Ra8."
+          "coachText": "Ke6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Ra8 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 10,
@@ -4358,7 +4358,7 @@
           "moveUci": "a8h8",
           "fenBefore": "R7/8/5k2/8/8/8/8/4K3 w - - 0 6",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh8."
+          "coachText": "Black's Kxf6 snaps up the pawn, but that barely matters — the material still left on the board is a textbook win. Rh8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 12,
@@ -4375,7 +4375,7 @@
           "moveUci": "e1d2",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 2 7",
           "fenAfter": "7R/4k3/8/8/8/8/3K4/8 b - - 3 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Ke7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kd2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 14,
@@ -4392,7 +4392,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7R/8/5k2/8/8/8/3K4/8 w - - 4 8",
           "fenAfter": "4R3/8/5k2/8/8/8/3K4/8 b - - 5 8",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re8."
+          "coachText": "Kf6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Re8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 16,
@@ -4409,7 +4409,7 @@
           "moveUci": "e8e6",
           "fenBefore": "4R3/6k1/8/8/8/8/3K4/8 w - - 6 9",
           "fenAfter": "8/6k1/4R3/8/8/8/3K4/8 b - - 7 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Re6."
+          "coachText": "Black shuffles with Kg7, unable to create any real counterplay with just a lone king on the board. Re6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 18,
@@ -4426,7 +4426,7 @@
           "moveUci": "e6e5",
           "fenBefore": "5k2/8/4R3/8/8/8/3K4/8 w - - 8 10",
           "fenAfter": "5k2/8/8/4R3/8/8/3K4/8 b - - 9 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re5."
+          "coachText": "With Kf8, Black's king retreats toward the rim of the board — exactly where you want it. Re5 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 20,
@@ -4576,7 +4576,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -4593,7 +4593,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/8/5P2/8/8/8/7R/4K3 w - - 1 2",
           "fenAfter": "5k1R/8/5P2/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh8+."
+          "coachText": "With Kf8, Black's king retreats toward the rim of the board — exactly where you want it. Rxh8+ scoops up Black's last rook with check — the king has to move, and there's no piece left to fight back with."
         },
         {
           "ply": 4,
@@ -4610,7 +4610,7 @@
           "moveUci": "e1d1",
           "fenBefore": "7R/5k2/5P2/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "7R/5k2/5P2/8/8/8/8/3K4 b - - 2 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
+          "coachText": "Kf7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kd1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 6,
@@ -4627,7 +4627,7 @@
           "moveUci": "d1e1",
           "fenBefore": "7R/8/5k2/8/8/8/8/3K4 w - - 0 4",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke1."
+          "coachText": "Black's Kxf6 snaps up the pawn, but that barely matters — the material still left on the board is a textbook win. Ke1 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 8,
@@ -4644,7 +4644,7 @@
           "moveUci": "e1d1",
           "fenBefore": "7R/8/8/4k3/8/8/8/4K3 w - - 2 5",
           "fenAfter": "7R/8/8/4k3/8/8/8/3K4 b - - 3 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd1."
+          "coachText": "Black shuffles with Ke5, unable to create any real counterplay with just a lone king on the board. Kd1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 10,
@@ -4661,7 +4661,7 @@
           "moveUci": "d1d2",
           "fenBefore": "7R/8/8/5k2/8/8/8/3K4 w - - 4 6",
           "fenAfter": "7R/8/8/5k2/8/8/3K4/8 b - - 5 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Kf5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kd2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 12,
@@ -4678,7 +4678,7 @@
           "moveUci": "h8f8",
           "fenBefore": "7R/8/8/6k1/8/8/3K4/8 w - - 6 7",
           "fenAfter": "5R2/8/8/6k1/8/8/3K4/8 b - - 7 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf8."
+          "coachText": "Black shuffles with Kg5, unable to create any real counterplay with just a lone king on the board. Rf8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -4695,7 +4695,7 @@
           "moveUci": "f8g8",
           "fenBefore": "5R2/8/7k/8/8/8/3K4/8 w - - 8 8",
           "fenAfter": "6R1/8/7k/8/8/8/3K4/8 b - - 9 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rg8."
+          "coachText": "Kh6 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rg8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 16,
@@ -4712,7 +4712,7 @@
           "moveUci": "g8g2",
           "fenBefore": "6R1/7k/8/8/8/8/3K4/8 w - - 10 9",
           "fenAfter": "8/7k/8/8/8/8/3K2R1/8 b - - 11 9",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg2."
+          "coachText": "Kh7 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rg2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 18,
@@ -4729,7 +4729,7 @@
           "moveUci": "g2g4",
           "fenBefore": "8/8/7k/8/8/8/3K2R1/8 w - - 12 10",
           "fenAfter": "8/8/7k/8/6R1/8/3K4/8 b - - 13 10",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg4."
+          "coachText": "Kh6 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rg4 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 20,
@@ -4886,7 +4886,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -4903,7 +4903,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K2R/8 w - - 1 2",
           "fenAfter": "6kr/5P2/8/8/8/8/4K2R/8 b - - 0 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the check to gain a tempo and tighten the net.\n\nPlay f7+."
+          "coachText": "Kg8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. f7+ advances the pawn — with no black pieces left to challenge it, every push is safe."
         },
         {
           "ply": 4,
@@ -4920,7 +4920,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/5P2/8/8/8/8/4K2R/8 w - - 1 3",
           "fenAfter": "5k1R/5P2/8/8/8/8/4K3/8 b - - 0 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh8+."
+          "coachText": "Kf8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king."
         },
         {
           "ply": 6,
@@ -4937,7 +4937,7 @@
           "moveUci": "h8h1",
           "fenBefore": "7R/5k2/8/8/8/8/4K3/8 w - - 0 4",
           "fenAfter": "8/5k2/8/8/8/8/4K3/7R b - - 1 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh1."
+          "coachText": "Kxf7 wins back a pawn, a fair trade Black had to make; it doesn't change what happens next. Rh1 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 8,
@@ -4954,7 +4954,7 @@
           "moveUci": "e2f2",
           "fenBefore": "8/8/6k1/8/8/8/4K3/7R w - - 2 5",
           "fenAfter": "8/8/6k1/8/8/8/5K2/7R b - - 3 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Kg6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kf2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 10,
@@ -4971,7 +4971,7 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/5k2/8/8/5K2/7R w - - 4 6",
           "fenAfter": "8/8/8/5k2/8/8/4K3/7R b - - 5 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
+          "coachText": "Kf5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Ke2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 12,
@@ -4988,7 +4988,7 @@
           "moveUci": "h1c1",
           "fenBefore": "8/8/5k2/8/8/8/4K3/7R w - - 6 7",
           "fenAfter": "8/8/5k2/8/8/8/4K3/2R5 b - - 7 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Reposition the rook while preserving checks and distance.\n\nPlay Rc1."
+          "coachText": "Black shuffles with Kf6, unable to create any real counterplay with just a lone king on the board. Rc1 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -5005,7 +5005,7 @@
           "moveUci": "c1g1",
           "fenBefore": "8/8/4k3/8/8/8/4K3/2R5 w - - 8 8",
           "fenAfter": "8/8/4k3/8/8/8/4K3/6R1 b - - 9 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg1."
+          "coachText": "Ke6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rg1 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 16,
@@ -5022,7 +5022,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/4k3/8/8/4K3/6R1 w - - 10 9",
           "fenAfter": "8/8/8/4k3/8/8/8/5KR1 b - - 11 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
+          "coachText": "Ke5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kf1 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 18,
@@ -5039,7 +5039,7 @@
           "moveUci": "g1g6",
           "fenBefore": "8/8/8/3k4/8/8/8/5KR1 w - - 12 10",
           "fenAfter": "8/8/6R1/3k4/8/8/8/5K2 b - - 13 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg6."
+          "coachText": "Black shuffles with Kd5, unable to create any real counterplay with just a lone king on the board. Rg6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 20,
@@ -5196,7 +5196,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/8/4K3 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
+          "coachText": "White's pawn is already on f5, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -5213,7 +5213,7 @@
           "moveUci": "h3h8",
           "fenBefore": "7r/5k2/5P2/8/8/7R/8/4K3 w - - 1 2",
           "fenAfter": "7R/5k2/5P2/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh8."
+          "coachText": "Kf7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king."
         },
         {
           "ply": 4,
@@ -5230,7 +5230,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7R/8/4kP2/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "4R3/8/4kP2/8/8/8/8/4K3 b - - 2 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Re8+."
+          "coachText": "Ke6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Re8+ comes with check, herding Black's king further toward the corner it can't escape."
         },
         {
           "ply": 6,
@@ -5247,7 +5247,7 @@
           "moveUci": "e8h8",
           "fenBefore": "4R3/8/5k2/8/8/8/8/4K3 w - - 0 4",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh8."
+          "coachText": "Black's Kxf6 snaps up the pawn, but that barely matters — the material still left on the board is a textbook win. Rh8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 8,
@@ -5264,7 +5264,7 @@
           "moveUci": "h8h4",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 2 5",
           "fenAfter": "8/4k3/8/8/7R/8/8/4K3 b - - 3 5",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh4."
+          "coachText": "Ke7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rh4 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 10,
@@ -5281,7 +5281,7 @@
           "moveUci": "h4d4",
           "fenBefore": "8/3k4/8/8/7R/8/8/4K3 w - - 4 6",
           "fenAfter": "8/3k4/8/8/3R4/8/8/4K3 b - - 5 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd4+."
+          "coachText": "Kd7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rd4+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 12,
@@ -5298,7 +5298,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/8/8/3R4/8/8/4K3 w - - 6 7",
           "fenAfter": "8/4k3/8/3R4/8/8/8/4K3 b - - 7 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd5."
+          "coachText": "Ke7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rd5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 14,
@@ -5315,7 +5315,7 @@
           "moveUci": "d5b5",
           "fenBefore": "8/8/4k3/3R4/8/8/8/4K3 w - - 8 8",
           "fenAfter": "8/8/4k3/1R6/8/8/8/4K3 b - - 9 8",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb5."
+          "coachText": "Black shuffles with Ke6, unable to create any real counterplay with just a lone king on the board. Rb5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 16,
@@ -5332,7 +5332,7 @@
           "moveUci": "b5d5",
           "fenBefore": "8/3k4/8/1R6/8/8/8/4K3 w - - 10 9",
           "fenAfter": "8/3k4/8/3R4/8/8/8/4K3 b - - 11 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the check to gain a tempo and tighten the net.\n\nPlay Rd5+."
+          "coachText": "Kd7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rd5+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 18,
@@ -5349,7 +5349,7 @@
           "moveUci": "d5d3",
           "fenBefore": "4k3/8/8/3R4/8/8/8/4K3 w - - 12 10",
           "fenAfter": "4k3/8/8/8/8/3R4/8/4K3 b - - 13 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Reposition the rook while preserving checks and distance.\n\nPlay Rd3."
+          "coachText": "Ke8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rd3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 20,
@@ -5513,7 +5513,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
+          "coachText": "White's pawn is already on f6, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -5530,7 +5530,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/8/8/8/8/8/4K2R w - - 0 2",
           "fenAfter": "7R/5k2/8/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh8."
+          "coachText": "Kxf7 wins back a pawn, a fair trade Black had to make; it doesn't change what happens next. Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win."
         },
         {
           "ply": 4,
@@ -5547,7 +5547,7 @@
           "moveUci": "h8h3",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "8/4k3/8/8/8/7R/8/4K3 b - - 2 3",
-          "coachText": "Simplify only when the resulting pawn race favours you. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
+          "coachText": "Ke7 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rh3 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 6,
@@ -5564,7 +5564,7 @@
           "moveUci": "h3h1",
           "fenBefore": "8/5k2/8/8/8/7R/8/4K3 w - - 3 4",
           "fenAfter": "8/5k2/8/8/8/8/8/4K2R b - - 4 4",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
+          "coachText": "Kf7 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rh1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 8,
@@ -5581,7 +5581,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/8/5k2/8/8/8/8/4K2R w - - 5 5",
           "fenAfter": "8/8/5k2/8/8/8/8/5K1R b - - 6 5",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
+          "coachText": "Black shuffles with Kf6, unable to create any real counterplay with just a lone king on the board. Kf1 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 10,
@@ -5598,7 +5598,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/4k3/8/8/8/8/5K1R w - - 7 6",
           "fenAfter": "8/8/4k3/8/8/8/6K1/7R b - - 8 6",
-          "coachText": "Simplify only when the resulting pawn race favours you. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg2."
+          "coachText": "Ke6 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kg2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 12,
@@ -5615,7 +5615,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/8/6K1/7R w - - 9 7",
           "fenAfter": "8/8/5k2/8/8/8/6KR/8 b - - 10 7",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh2."
+          "coachText": "Black shuffles with Kf6, unable to create any real counterplay with just a lone king on the board. Rh2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 14,
@@ -5632,7 +5632,7 @@
           "moveUci": "h2h6",
           "fenBefore": "8/8/4k3/8/8/8/6KR/8 w - - 11 8",
           "fenAfter": "8/8/4k2R/8/8/8/6K1/8 b - - 12 8",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the check to gain a tempo and tighten the net.\n\nPlay Rh6+."
+          "coachText": "Ke6 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Rh6+ comes with check, herding Black's king further toward the corner it can't escape."
         },
         {
           "ply": 16,
@@ -5649,7 +5649,7 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/7R/4k3/8/8/6K1/8 w - - 13 9",
           "fenAfter": "8/8/7R/4k3/8/7K/8/8 b - - 14 9",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
+          "coachText": "Ke5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Kh3 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 18,
@@ -5666,7 +5666,7 @@
           "moveUci": "h6e6",
           "fenBefore": "8/8/7R/8/5k2/7K/8/8 w - - 15 10",
           "fenAfter": "8/8/4R3/8/5k2/7K/8/8 b - - 16 10",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re6."
+          "coachText": "Black shuffles with Kf4, unable to create any real counterplay with just a lone king on the board. Re6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 20,
@@ -5823,7 +5823,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
+          "coachText": "White's pawn is already on f6, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -5840,7 +5840,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/8/8/8/8/4K3/7R w - - 0 2",
           "fenAfter": "7R/5k2/8/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Simplify only when the resulting pawn race favours you. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh8."
+          "coachText": "Black's Kxf7 snaps up the pawn, but that barely matters — the material still left on the board is a textbook win. Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king."
         },
         {
           "ply": 4,
@@ -5857,7 +5857,7 @@
           "moveUci": "h8h4",
           "fenBefore": "7R/8/4k3/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "8/8/4k3/8/7R/8/4K3/8 b - - 2 3",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh4."
+          "coachText": "Black shuffles with Ke6, unable to create any real counterplay with just a lone king on the board. Rh4 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 6,
@@ -5874,7 +5874,7 @@
           "moveUci": "e2e1",
           "fenBefore": "8/8/8/3k4/7R/8/4K3/8 w - - 3 4",
           "fenAfter": "8/8/8/3k4/7R/8/8/4K3 b - - 4 4",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke1."
+          "coachText": "Kd5 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Ke1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 8,
@@ -5891,7 +5891,7 @@
           "moveUci": "h4h3",
           "fenBefore": "8/8/8/2k5/7R/8/8/4K3 w - - 5 5",
           "fenAfter": "8/8/8/2k5/8/7R/8/4K3 b - - 6 5",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
+          "coachText": "Kc5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rh3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 10,
@@ -5908,7 +5908,7 @@
           "moveUci": "h3h6",
           "fenBefore": "8/8/8/3k4/8/7R/8/4K3 w - - 7 6",
           "fenAfter": "8/8/7R/3k4/8/8/8/4K3 b - - 8 6",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh6."
+          "coachText": "Kd5 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rh6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 12,
@@ -5925,7 +5925,7 @@
           "moveUci": "h6c6",
           "fenBefore": "8/8/7R/8/2k5/8/8/4K3 w - - 9 7",
           "fenAfter": "8/8/2R5/8/2k5/8/8/4K3 b - - 10 7",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the check to gain a tempo and tighten the net.\n\nPlay Rc6+."
+          "coachText": "Black shuffles with Kc4, unable to create any real counterplay with just a lone king on the board. Rc6+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 14,
@@ -5942,7 +5942,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/8/2R5/8/3k4/8/8/4K3 w - - 11 8",
           "fenAfter": "8/8/2R5/8/3k4/8/8/5K2 b - - 12 8",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
+          "coachText": "Kd4 is about the only try Black has — there's no real threat in it, just a king looking for room that isn't there. Kf1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in."
         },
         {
           "ply": 16,
@@ -5959,7 +5959,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2R5/8/4k3/8/8/5K2 w - - 13 9",
           "fenAfter": "8/8/8/2R5/4k3/8/8/5K2 b - - 14 9",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc5."
+          "coachText": "Ke4 keeps Black's king active on paper, but it has nothing to attack and nowhere safe to run. Rc5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 18,
@@ -5976,7 +5976,7 @@
           "moveUci": "c5g5",
           "fenBefore": "8/8/8/2R5/3k4/8/8/5K2 w - - 15 10",
           "fenAfter": "8/8/8/6R1/3k4/8/8/5K2 b - - 16 10",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg5."
+          "coachText": "Black shuffles with Kd4, unable to create any real counterplay with just a lone king on the board. Rg5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help."
         },
         {
           "ply": 20,
@@ -6133,7 +6133,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
+          "coachText": "White's pawn is already on f6, one square from checking Black's king, while Black's rook sits on h8 defended only by that same king. The point of this whole sequence is that whatever comes out the other side — the rook staying on the board, or everything reducing to a pure king-and-pawn ending — is winning cleanly, because White's king is close enough and the pawn isn't a rook pawn, so none of the usual corner-drawing tricks apply. So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now."
         },
         {
           "ply": 2,
@@ -6150,7 +6150,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/5P2/8/8/8/8/7R/4K3 w - - 1 2",
           "fenAfter": "5k1R/5P2/8/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh8+."
+          "coachText": "Kf8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king."
         },
         {
           "ply": 4,
@@ -6167,7 +6167,7 @@
           "moveUci": "h8h7",
           "fenBefore": "7R/5k2/8/8/8/8/8/4K3 w - - 0 3",
           "fenAfter": "8/5k1R/8/8/8/8/8/4K3 b - - 1 3",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh7+."
+          "coachText": "Kxf7 wins back a pawn, a fair trade Black had to make; it doesn't change what happens next. Rh7+ checks and shoves the king one more square toward the edge, tightening the net."
         },
         {
           "ply": 6,
@@ -6184,7 +6184,7 @@
           "moveUci": "h7a7",
           "fenBefore": "5k2/7R/8/8/8/8/8/4K3 w - - 2 4",
           "fenAfter": "5k2/R7/8/8/8/8/8/4K3 b - - 3 4",
-          "coachText": "Simplify only when the resulting pawn race favours you. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra7."
+          "coachText": "Kf8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Ra7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 8,
@@ -6201,7 +6201,7 @@
           "moveUci": "e1f2",
           "fenBefore": "4k3/R7/8/8/8/8/8/4K3 w - - 4 5",
           "fenAfter": "4k3/R7/8/8/8/8/5K2/8 b - - 5 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Ke8 is Black's king running out of central squares, forced closer to the edge where mating nets close fastest. Kf2 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 10,
@@ -6218,7 +6218,7 @@
           "moveUci": "a7f7",
           "fenBefore": "3k4/R7/8/8/8/8/5K2/8 w - - 6 6",
           "fenAfter": "3k4/5R2/8/8/8/8/5K2/8 b - - 7 6",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf7."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 12,
@@ -6235,7 +6235,7 @@
           "moveUci": "f2g3",
           "fenBefore": "2k5/5R2/8/8/8/8/5K2/8 w - - 8 7",
           "fenAfter": "2k5/5R2/8/8/8/6K1/8/8 b - - 9 7",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Kg3 brings White's king up to support the mating net, since the rook can't finish the job alone."
         },
         {
           "ply": 14,
@@ -6252,7 +6252,7 @@
           "moveUci": "g3g2",
           "fenBefore": "3k4/5R2/8/8/8/6K1/8/8 w - - 10 8",
           "fenAfter": "3k4/5R2/8/8/8/8/6K1/8 b - - 11 8",
-          "coachText": "Keep pieces on when the trade would hand the defender an easy setup. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg2."
+          "coachText": "With Kd8, Black's king retreats toward the rim of the board — exactly where you want it. Kg2 advances the king a step, adding support before the decisive checks."
         },
         {
           "ply": 16,
@@ -6269,7 +6269,7 @@
           "moveUci": "f7f2",
           "fenBefore": "2k5/5R2/8/8/8/8/6K1/8 w - - 12 9",
           "fenAfter": "2k5/8/8/8/8/8/5RK1/8 b - - 13 9",
-          "coachText": "Evaluate the king-and-pawn ending before exchanging anything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
+          "coachText": "With Kc8, Black's king retreats toward the rim of the board — exactly where you want it. Rf2 shifts the rook to prepare the next cut-off, patiently tightening the position."
         },
         {
           "ply": 18,
@@ -6286,7 +6286,7 @@
           "moveUci": "f2f4",
           "fenBefore": "1k6/8/8/8/8/8/5RK1/8 w - - 14 10",
           "fenAfter": "1k6/8/8/8/5R2/8/6K1/8 b - - 15 10",
-          "coachText": "Simplify only when the resulting pawn race favours you. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf4."
+          "coachText": "With Kb8, Black's king retreats toward the rim of the board — exactly where you want it. Rf4 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all."
         },
         {
           "ply": 20,

@@ -20,7 +20,7 @@
           "moveUci": "b6c7",
           "fenBefore": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay bxc7."
+          "coachText": "White's pawns on b6 and c6 are one step from breaking through, but Black's pawn on c7 sits right in front of the c-pawn and blocks it cold. That blocker can only cover one square, though, and capturing it with bxc7 leaves a fresh White pawn on c7 with nothing at all ahead of it. This is a clean win: Black's king is stuck on h8, four ranks and several files away, with no chance of getting back in time to help. bxc7 removes the blocker and starts the winning pawn on its way. Play bxc7."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P4k/2P5/8/8/8/8/7K w - - 1 2",
           "fenAfter": "2Q5/7k/2P5/8/8/8/8/7K b - - 0 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
+          "coachText": "Kh7 brings Black's king one step closer, but one step is nowhere near enough — h7 is still three ranks and multiple files from c8. c8=Q queens the pawn right now, before the king could ever get within range. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -137,7 +137,7 @@
           "moveUci": "d6c7",
           "fenBefore": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxc7."
+          "coachText": "White has pawns on c6 and d6, and Black's pawn on c7 blocks only the c-pawn's path — the d-pawn's own advance isn't the problem, but taking with dxc7 is still the cleanest way through, since it removes the blocker completely and leaves a pawn on c7 with an open road to c8. Black's king on h8 is much too far away to contest anything here; this is a straightforward win from a completely safe capture. dxc7 clears the last obstacle. Play dxc7."
         },
         {
           "ply": 2,
@@ -154,7 +154,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P3k1/2P5/8/8/8/8/7K w - - 1 2",
           "fenAfter": "2Q5/6k1/2P5/8/8/8/8/7K b - - 0 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q."
+          "coachText": "Kg7 edges Black's king toward the center, but g7 is still nowhere near c8. c8=Q promotes immediately — the king never had a realistic chance to interfere. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -289,7 +289,7 @@
           "moveUci": "c6d7",
           "fenBefore": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay cxd7."
+          "coachText": "White's pawns on c6 and d6 face a blocker on d7 that's sitting directly in the d-pawn's path. Since the blocker can't stop a diagonal capture, cxd7 removes it outright and leaves White with a pawn on d7 one step from queening, while Black's king is still parked on h8. Nothing can reach d8 in time to stop this — the win is simply a matter of walking the pawn home. cxd7 does the job. Play cxd7."
         },
         {
           "ply": 2,
@@ -306,7 +306,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
           "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay d8=Q."
+          "coachText": "Kg7 is Black's best try, but it doesn't come close to closing the distance to d8. d8=Q promotes at once. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -441,7 +441,7 @@
           "moveUci": "e6d7",
           "fenBefore": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd7."
+          "coachText": "White has pawns on d6 and e6, with Black's pawn on d7 blocking only the d-pawn directly in front of it. Capturing with exd7 clears that blocker and puts a pawn on d7 that's completely free to run to d8 next move, while Black's king sits helplessly on h8. There's no way for the king to reach the queenside in time, so this is already a win. exd7 removes the last defender. Play exd7."
         },
         {
           "ply": 2,
@@ -458,7 +458,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
           "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay d8=Q."
+          "coachText": "Kg7 brings the king toward the center, but it's still worlds away from d8. d8=Q promotes before the king can ever get involved. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -607,7 +607,7 @@
           "moveUci": "a5b6",
           "fenBefore": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay axb6."
+          "coachText": "White's pawns on a5 and b5 are opposed by a single blocker on b6, which only gets in the way of the b-pawn. axb6 removes it and leaves a pawn on b6 that's now completely free — the a-pawn becomes irrelevant, since one clear runner is all this position needs. Black's king starts on h8, five files and two ranks from the action, so there's no realistic way to catch this pawn before it queens. axb6 is the move that wins the game outright. Play axb6."
         },
         {
           "ply": 2,
@@ -624,7 +624,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/6k1/1P6/1P6/8/8/8/7K w - - 1 2",
           "fenAfter": "8/1P4k1/8/1P6/8/8/8/7K b - - 0 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kg7 is a step closer, but g7 to b8 is still a long way to travel in only two more moves. b7 pushes the pawn to the seventh rank, one step from promoting and completely out of the king's reach. Play b7."
         },
         {
           "ply": 4,
@@ -641,7 +641,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/6k1/1P6/8/8/8/7K w - - 1 3",
           "fenAfter": "1Q6/8/6k1/1P6/8/8/8/7K b - - 0 3",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
+          "coachText": "Kg6 keeps drifting toward the center rather than the queenside, which only confirms the king was never going to make it in time. b8=Q completes the promotion. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -706,7 +706,7 @@
           "moveUci": "b5c6",
           "fenBefore": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay bxc6."
+          "coachText": "White has pawns on b5 and c5, and Black's c6 pawn blocks only the c-pawn. bxc6 captures it, leaving a fresh pawn on c6 with a totally open road ahead — the b-pawn no longer matters since the winning plan only needs one runner. Black's king is still on h8, nowhere near close enough to intervene before this pawn queens. bxc6 is the move that settles the position. Play bxc6."
         },
         {
           "ply": 2,
@@ -723,7 +723,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/7k/2P5/2P5/8/8/8/7K w - - 1 2",
           "fenAfter": "8/2P4k/8/2P5/8/8/8/7K b - - 0 2",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
+          "coachText": "Kh7 nudges the king toward the center, but it's still far short of anywhere useful. c7 advances the pawn to the seventh rank, one push from queening. Play c7."
         },
         {
           "ply": 4,
@@ -740,7 +740,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/6k1/2P5/8/8/8/7K w - - 1 3",
           "fenAfter": "2Q5/8/6k1/2P5/8/8/8/7K b - - 0 3",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
+          "coachText": "Kg6 continues drifting toward the middle of the board rather than racing for c8, which was never going to work anyway. c8=Q promotes the pawn and finishes the job. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -840,7 +840,7 @@
           "moveUci": "c5d6",
           "fenBefore": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay cxd6."
+          "coachText": "White's pawns on c5 and d5 face a single blocker on d6 that only stops the d-pawn. cxd6 takes it, and the surviving pawn on d6 has nothing left in front of it — the c-pawn's fate stops mattering the moment this capture happens. Black's king is stuck on h8, much too far to ever reach the queening square in time. cxd6 wins the race before it even starts. Play cxd6."
         },
         {
           "ply": 2,
@@ -857,7 +857,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
           "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Advance the pawn while the pieces still support its route.\n\nPlay d7."
+          "coachText": "Kh7 brings the king a step closer, but that's not nearly enough ground covered. d7 pushes on to the seventh rank, completely out of the king's reach. Play d7."
         },
         {
           "ply": 4,
@@ -874,7 +874,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/6k1/3P4/8/8/8/7K w - - 1 3",
           "fenAfter": "3Q4/8/6k1/3P4/8/8/8/7K b - - 0 3",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
+          "coachText": "Kg6 heads for the center instead of the d-file, which wouldn't have helped regardless. d8=Q promotes and ends the contest. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1009,7 +1009,7 @@
           "moveUci": "e5d6",
           "fenBefore": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd6."
+          "coachText": "White has pawns on d5 and e5, and Black's blocker on d6 only stands in front of the d-pawn. exd6 removes it, handing White a pawn on d6 with a clear path to promotion — the e-pawn's role ends there, since only one runner is needed to win. Black's king on h8 is nowhere near fast enough to stop this. exd6 decides the position outright. Play exd6."
         },
         {
           "ply": 2,
@@ -1026,7 +1026,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
           "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
+          "coachText": "Kh7 edges the king closer to the center, but it's still hopelessly far from the d-file. d7 advances the pawn to the seventh rank. Play d7."
         },
         {
           "ply": 4,
@@ -1043,7 +1043,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "6k1/3P4/8/3P4/8/8/8/7K w - - 1 3",
           "fenAfter": "3Q2k1/8/8/3P4/8/8/8/7K b - - 0 3",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay d8=Q+."
+          "coachText": "Kg8 heads for the back rank instead, which puts the king directly in line with c8 through d8 — meaning when the pawn promotes, it'll do so with check. d8=Q+ queens the pawn and delivers that check. Play d8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1192,7 +1192,7 @@
           "moveUci": "f5g6",
           "fenBefore": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay fxg6."
+          "coachText": "White's pawns on f5 and g5 are opposed only by a blocker on g6, which stops the g-pawn but not the f-pawn's underlying threat to take it. fxg6 captures it, leaving a pawn on g6 with an open road to g8, and the f-pawn's job is already done. Black's king starts on a8, the far corner of the board, about as far from g8 as it's possible to be. fxg6 wins on the spot. Play fxg6."
         },
         {
           "ply": 2,
@@ -1209,7 +1209,7 @@
           "moveUci": "g6g7",
           "fenBefore": "8/k7/6P1/6P1/8/8/8/K7 w - - 1 2",
           "fenAfter": "8/k5P1/8/6P1/8/8/8/K7 b - - 0 2",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Gain a rank with the pawn, but keep the escort close.\n\nPlay g7."
+          "coachText": "Ka7 shuffles the king one square, going nowhere useful — the kingside is simply out of reach from the a-file. g7 pushes on to the seventh rank, one step from queening. Play g7."
         },
         {
           "ply": 4,
@@ -1226,7 +1226,7 @@
           "moveUci": "g7g8q",
           "fenBefore": "8/6P1/1k6/6P1/8/8/8/K7 w - - 1 3",
           "fenAfter": "6Q1/8/1k6/6P1/8/8/8/K7 b - - 0 3",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay g8=Q."
+          "coachText": "Kb6 continues to drift along the queenside, confirming there was never any hope of reaching the other side of the board in time. g8=Q promotes and finishes it. Play g8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1326,7 +1326,7 @@
           "moveUci": "d4c5",
           "fenBefore": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxc5."
+          "coachText": "White's pawns on c4 and d4 are blocked only on the c-file, where Black's pawn sits on c5. dxc5 captures it with the d-pawn, leaving doubled pawns on c4 and c5 — the front one on c5 is what matters, since it now has a completely open path up the board. Black's king is still all the way back on h8, several moves from anywhere near the queenside. dxc5 opens the road and the win takes care of itself from here. Play dxc5."
         },
         {
           "ply": 2,
@@ -1343,7 +1343,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/6k1/8/2P5/2P5/8/8/7K w - - 1 2",
           "fenAfter": "8/6k1/2P5/8/2P5/8/8/7K b - - 0 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
+          "coachText": "Kg7 brings the king toward the center, but the queenside is still a long trek away. c6 pushes the front pawn on toward promotion. Play c6."
         },
         {
           "ply": 4,
@@ -1360,7 +1360,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/5k2/2P5/8/2P5/8/8/7K w - - 1 3",
           "fenAfter": "8/2P2k2/8/8/2P5/8/8/7K b - - 0 3",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Advance the pawn while the pieces still support its route.\n\nPlay c7."
+          "coachText": "Kf7 keeps heading toward the center-left rather than racing all the way to the c-file, which is already too little too late. c7 puts the pawn one step from queening. Play c7."
         },
         {
           "ply": 6,
@@ -1377,7 +1377,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/6k1/8/2P5/8/8/7K w - - 1 4",
           "fenAfter": "2Q5/8/6k1/8/2P5/8/8/7K b - - 0 4",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
+          "coachText": "Kg6 confirms the king never had a path to the c-file in time. c8=Q completes the promotion. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1512,7 +1512,7 @@
           "moveUci": "c4c5",
           "fenBefore": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay c5."
+          "coachText": "White has pawns on c4 and d4, and Black's pawn on d5 blocks the d-pawn — but it does nothing to the c-pawn, which was never in its way at all. That means there's no need to capture anything: c5 simply advances the free pawn up an open file while the d5 blocker sits stuck and irrelevant behind it. Black's king on h8 is on the opposite side of the board from where this pawn is heading. c5 starts the winning run without giving up a thing. Play c5."
         },
         {
           "ply": 2,
@@ -1529,7 +1529,7 @@
           "moveUci": "c5c6",
           "fenBefore": "6k1/8/8/2Pp4/3P4/8/8/7K w - - 1 2",
           "fenAfter": "6k1/8/2P5/3p4/3P4/8/8/7K b - - 0 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Advance the pawn while the pieces still support its route.\n\nPlay c6."
+          "coachText": "Kg8 shifts the king toward the queenside side of the back rank, trying to get in front of the runaway pawn, but it's starting from much too far away. c6 continues the pawn's march, still untouched by anything Black has. Play c6."
         },
         {
           "ply": 4,
@@ -1546,7 +1546,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/5k2/2P5/3p4/3P4/8/8/7K w - - 1 3",
           "fenAfter": "8/2P2k2/8/3p4/3P4/8/8/7K b - - 0 3",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
+          "coachText": "Kf7 keeps coming, but every step the king takes, the pawn is taking one too — and it started closer. c7 puts the pawn on the seventh rank, one move from queening. Play c7."
         },
         {
           "ply": 6,
@@ -1563,7 +1563,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "4k3/2P5/8/3p4/3P4/8/8/7K w - - 1 4",
           "fenAfter": "2Q1k3/8/8/3p4/3P4/8/8/7K b - - 0 4",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q+."
+          "coachText": "Ke8 finally reaches the back rank in an attempt to guard the corner, landing on the same rank as the queening square. c8=Q+ promotes with check, since the new queen shares the eighth rank with Black's king. Play c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1698,7 +1698,7 @@
           "moveUci": "d6d7",
           "fenBefore": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay d7."
+          "coachText": "White's pawns on d6 and e6 are only half-blocked: Black's pawn on e7 gets in the way of the e-pawn, but the d-pawn is completely free, and e7 can never touch d8 even after the pawn arrives there — a black pawn on e7 only guards d6 and f6, not the square in front of it. That means d7 needs no capture at all; it just advances into the clear. Black's king is still on h8, with no way to reach the queenside before this pawn queens. d7 puts White one push from winning. Play d7."
         },
         {
           "ply": 2,
@@ -1715,7 +1715,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/3Pp1k1/4P3/8/8/8/8/7K w - - 1 2",
           "fenAfter": "8/3Pp1k1/4P3/8/8/8/7K/8 b - - 2 2",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Kg7 brings the king toward the center, but the pawn on d7 is already untouchable — there's no rush to cash it in, so Kh2 simply improves the king while the win waits patiently. Play Kh2."
         },
         {
           "ply": 4,
@@ -1732,7 +1732,7 @@
           "moveUci": "h2g3",
           "fenBefore": "8/3Pp3/4Pk2/8/8/8/7K/8 w - - 3 3",
           "fenAfter": "8/3Pp3/4Pk2/8/8/6K1/8/8 b - - 4 3",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
+          "coachText": "Kf6 continues Black's king toward the pawns without any way to actually stop them. Kg3 keeps centralizing calmly; d7 could promote whenever it likes. Play Kg3."
         },
         {
           "ply": 6,
@@ -1749,7 +1749,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3Pp3/4P3/4k3/8/6K1/8/8 w - - 5 4",
           "fenAfter": "3Q4/4p3/4P3/4k3/8/6K1/8/8 b - - 0 4",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
+          "coachText": "Ke5 finally reaches the center, but it's still not close enough to touch d7 or d8. d8=Q promotes the pawn without any resistance at all. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1898,7 +1898,7 @@
           "moveUci": "e5f6",
           "fenBefore": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exf6."
+          "coachText": "White has pawns on e5 and f5, and Black's blocker on f6 only stands in the f-pawn's way. exf6 captures it, leaving doubled pawns on f5 and f6 — the front one is now completely free to run, and that's all this position needs. Black's king is tucked away on a8, the farthest possible square from where this pawn is headed. exf6 wins the game immediately. Play exf6."
         },
         {
           "ply": 2,
@@ -1915,7 +1915,7 @@
           "moveUci": "a1a2",
           "fenBefore": "1k6/8/5P2/5P2/8/8/8/K7 w - - 1 2",
           "fenAfter": "1k6/8/5P2/5P2/8/8/K7/8 b - - 2 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Kb8 shuffles along the back rank, nowhere near the kingside. Ka2 simply brings White's king off the corner square while the winning pawn waits its turn. Play Ka2."
         },
         {
           "ply": 4,
@@ -1932,7 +1932,7 @@
           "moveUci": "f6f7",
           "fenBefore": "2k5/8/5P2/5P2/8/8/K7/8 w - - 3 3",
           "fenAfter": "2k5/5P2/8/5P2/8/8/K7/8 b - - 0 3",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Move the pawn while the defender is tied to stopping it.\n\nPlay f7."
+          "coachText": "Kc8 keeps drifting along the same rank, still hopelessly far from the f-file. f7 pushes the pawn to the seventh rank, one step from queening. Play f7."
         },
         {
           "ply": 6,
@@ -1949,7 +1949,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "8/2k2P2/8/5P2/8/8/K7/8 w - - 1 4",
           "fenAfter": "5Q2/2k5/8/5P2/8/8/K7/8 b - - 0 4",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q."
+          "coachText": "Kc7 finally steps forward but is still an entire side of the board away. f8=Q promotes and ends it. Play f8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2084,7 +2084,7 @@
           "moveUci": "e4d5",
           "fenBefore": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd5."
+          "coachText": "White's pawns on d4 and e4 meet a blocker on d5 that only stands in front of the d-pawn. exd5 captures it with the e-pawn, creating doubled pawns on d4 and d5 — the front one on d5 is already a clear runner, and the rear one will simply follow along later with nothing to stop it either. Black's king on h8 is on the wrong side of the board entirely. exd5 opens the road to promotion — this is a clean win. Play exd5."
         },
         {
           "ply": 2,
@@ -2101,7 +2101,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/7k/8/3P4/3P4/8/8/7K w - - 1 2",
           "fenAfter": "8/7k/3P4/8/3P4/8/8/7K b - - 0 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Move the pawn while the defender is tied to stopping it.\n\nPlay d6."
+          "coachText": "Kh7 edges toward the center, but the pawn is already moving faster than the king can compensate for. d6 advances the front pawn another step. Play d6."
         },
         {
           "ply": 4,
@@ -2118,7 +2118,7 @@
           "moveUci": "d6d7",
           "fenBefore": "6k1/8/3P4/8/3P4/8/8/7K w - - 1 3",
           "fenAfter": "6k1/3P4/8/8/3P4/8/8/7K b - - 0 3",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Advance the pawn while the pieces still support its route.\n\nPlay d7."
+          "coachText": "Kg8 heads back toward the corner instead of chasing, which changes nothing — the queenside was never reachable in time anyway. d7 puts the front pawn one step from queening. Play d7."
         },
         {
           "ply": 6,
@@ -2135,7 +2135,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/3P2k1/8/8/3P4/8/8/7K w - - 1 4",
           "fenAfter": "8/3P2k1/8/3P4/8/8/8/7K b - - 0 4",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
+          "coachText": "Kg7 still isn't anywhere near stopping this. There's no rush now, so d5 simply brings the rear pawn along for free — it can't be caught either, and it costs nothing to advance it before finishing the job. Play d5."
         },
         {
           "ply": 8,
@@ -2152,7 +2152,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/7k/3P4/8/8/8/7K w - - 1 5",
           "fenAfter": "3Q4/8/7k/3P4/8/8/8/7K b - - 0 5",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
+          "coachText": "Kh6 is Black's last try, wandering further from the action rather than closer to it. d8=Q promotes the front pawn and wins. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2301,7 +2301,7 @@
           "moveUci": "g4f5",
           "fenBefore": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay gxf5."
+          "coachText": "White has pawns on f4 and g4, and Black's blocker on f5 only gets in the way of the f-pawn. gxf5 captures it with the g-pawn, leaving doubled pawns on f4 and f5 — the front pawn on f5 is already free to run all the way home. Black's king is stuck on a8, as far from the kingside as it can be. gxf5 wins the race before Black's king takes a single step toward it. Play gxf5."
         },
         {
           "ply": 2,
@@ -2318,7 +2318,7 @@
           "moveUci": "f5f6",
           "fenBefore": "8/1k6/8/5P2/5P2/8/8/K7 w - - 1 2",
           "fenAfter": "8/1k6/5P2/8/5P2/8/8/K7 b - - 0 2",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Advance the pawn while the pieces still support its route.\n\nPlay f6."
+          "coachText": "Kb7 edges off the back rank, still miles from the kingside. f6 pushes the front pawn on toward promotion. Play f6."
         },
         {
           "ply": 4,
@@ -2335,7 +2335,7 @@
           "moveUci": "f6f7",
           "fenBefore": "8/k7/5P2/8/5P2/8/8/K7 w - - 1 3",
           "fenAfter": "8/k4P2/8/8/5P2/8/8/K7 b - - 0 3",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay f7."
+          "coachText": "Ka7 wanders back toward the corner rather than racing across the board, which was hopeless regardless. f7 puts the front pawn one step from queening. Play f7."
         },
         {
           "ply": 6,
@@ -2352,7 +2352,7 @@
           "moveUci": "f4f5",
           "fenBefore": "8/5P2/1k6/8/5P2/8/8/K7 w - - 1 4",
           "fenAfter": "8/5P2/1k6/5P2/8/8/8/K7 b - - 0 4",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay f5."
+          "coachText": "Kb6 still hasn't made any real progress toward the kingside. There's no urgency left, so f5 simply brings the rear pawn up for free — it was never going to be caught either. Play f5."
         },
         {
           "ply": 8,
@@ -2369,7 +2369,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "8/5P2/8/1k3P2/8/8/8/K7 w - - 1 5",
           "fenAfter": "5Q2/8/8/1k3P2/8/8/8/K7 b - - 0 5",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q."
+          "coachText": "Kb5 is Black's final attempt, and it's nowhere close. f8=Q promotes and finishes the game. Play f8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2469,7 +2469,7 @@
           "moveUci": "g4h5",
           "fenBefore": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/8/7P/7P/8/8/K7 b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay gxh5."
+          "coachText": "White's pawns on g4 and h4 face a blocker on h5 that only stops the h-pawn. gxh5 captures it, leaving doubled pawns on h4 and h5 — the front pawn is already a free runner, and Black's king sits all the way over on a8, on the exact opposite side of the board. gxh5 makes this a completely won race that Black's king can never even reach in time to contest. Taking the blocker wins the whole game right here. Play gxh5."
         },
         {
           "ply": 2,
@@ -2486,7 +2486,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/7P/7P/8/8/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/7P/7P/8/8/1K6 b - - 2 2",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Kb7 is nowhere near the kingside and never will be in time. Since there's no threat to answer, Kb1 simply tucks the king in safely while the winning plan runs on its own. Play Kb1."
         },
         {
           "ply": 4,
@@ -2503,7 +2503,7 @@
           "moveUci": "h5h6",
           "fenBefore": "8/2k5/8/7P/7P/8/8/1K6 w - - 3 3",
           "fenAfter": "8/2k5/7P/8/7P/8/8/1K6 b - - 0 3",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay h6."
+          "coachText": "Kc7 keeps wandering along the queenside with no hope of crossing the board fast enough. h6 pushes the front pawn on, still completely untouchable. Play h6."
         },
         {
           "ply": 6,
@@ -2520,7 +2520,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/1k6/7P/8/7P/8/8/1K6 w - - 1 4",
           "fenAfter": "8/1k6/7P/8/7P/8/8/2K5 b - - 2 4",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
+          "coachText": "Kb7 continues the same fruitless shuffle. Kc1 is another free improving move — nothing Black does here changes the outcome. Play Kc1."
         },
         {
           "ply": 8,
@@ -2537,7 +2537,7 @@
           "moveUci": "h4h5",
           "fenBefore": "8/8/2k4P/8/7P/8/8/2K5 w - - 3 5",
           "fenAfter": "8/8/2k4P/7P/8/8/8/2K5 b - - 0 5",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Advance the pawn while the pieces still support its route.\n\nPlay h5."
+          "coachText": "Kc6 finally starts to commit toward the center, far too late to matter. With no rush, h5 brings the rear pawn along for a free tempo — it can't be caught any more than its partner could. Play h5."
         },
         {
           "ply": 10,
@@ -2554,7 +2554,7 @@
           "moveUci": "h6h7",
           "fenBefore": "8/8/3k3P/7P/8/8/8/2K5 w - - 1 6",
           "fenAfter": "8/7P/3k4/7P/8/8/8/2K5 b - - 0 6",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Push the passer and make the promotion threat a little less theoretical.\n\nPlay h7."
+          "coachText": "Kd6 keeps closing in on the center but is still an entire board away from the h-file. h7 puts the front pawn one step from queening. Play h7."
         },
         {
           "ply": 12,
@@ -2571,7 +2571,7 @@
           "moveUci": "h7h8q",
           "fenBefore": "8/7P/4k3/7P/8/8/8/2K5 w - - 1 7",
           "fenAfter": "7Q/8/4k3/7P/8/8/8/2K5 b - - 0 7",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay h8=Q."
+          "coachText": "Ke6 is Black's last gasp, still nowhere close. h8=Q promotes and wins. Play h8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2636,7 +2636,7 @@
           "moveUci": "d4e5",
           "fenBefore": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1",
-          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxe5."
+          "coachText": "White's pawns on d4 and e4 meet a blocker on e5 that only stands in front of the e-pawn. dxe5 captures it with the d-pawn, leaving doubled pawns on e4 and e5 — since both pawns are stuck on the same file, the front one on e5 needs the king's help to actually promote, so this win comes from a king march, not a pure foot race. The key squares in front of that pawn are d6, e6 and f6; reaching any one of them with the king wins outright, and since the e-file is blocked by White's own pawns, the route runs around the kingside. dxe5 sets up exactly that plan. Play dxe5."
         },
         {
           "ply": 2,
@@ -2653,7 +2653,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/6k1/8/4P3/4P3/8/8/7K w - - 1 2",
           "fenAfter": "8/6k1/8/4P3/4P3/8/6K1/8 b - - 2 2",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Kg7 brings Black's king toward the pawns to try to hold the blockade. Kg2 starts the march around the kingside, heading for f6 since the e-file itself is closed off. Play Kg2."
         },
         {
           "ply": 4,
@@ -2670,7 +2670,7 @@
           "moveUci": "g2f2",
           "fenBefore": "5k2/8/8/4P3/4P3/8/6K1/8 w - - 3 3",
           "fenAfter": "5k2/8/8/4P3/4P3/8/5K2/8 b - - 4 3",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
+          "coachText": "Kf8 retreats toward the back rank rather than committing to guard d6-e6-f6. Kf2 keeps circling toward the target squares from the side. Play Kf2."
         },
         {
           "ply": 6,
@@ -2687,7 +2687,7 @@
           "moveUci": "f2g3",
           "fenBefore": "8/4k3/8/4P3/4P3/8/5K2/8 w - - 5 4",
           "fenAfter": "8/4k3/8/4P3/4P3/6K1/8/8 b - - 6 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Ke7 finally returns to block the approach to the pawn, but it can only cover one flank at a time. Kg3 continues the outflanking route around the kingside. Play Kg3."
         },
         {
           "ply": 8,
@@ -2704,7 +2704,7 @@
           "moveUci": "g3g4",
           "fenBefore": "8/5k2/8/4P3/4P3/6K1/8/8 w - - 7 5",
           "fenAfter": "8/5k2/8/4P3/4P1K1/8/8/8 b - - 8 5",
-          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Improve the king and tighten the position one square at a time.\n\nPlay Kg4."
+          "coachText": "Kf7 shifts back to defend the kingside approach. Kg4 keeps advancing along that same route, gaining ground toward f6. Play Kg4."
         },
         {
           "ply": 10,
@@ -2721,7 +2721,7 @@
           "moveUci": "g4f4",
           "fenBefore": "8/8/4k3/4P3/4P1K1/8/8/8 w - - 9 6",
           "fenAfter": "8/8/4k3/4P3/4PK2/8/8/8 b - - 10 6",
-          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Ke6 comes back to guard the center squares directly in front of the pawns. Kf4 presses forward, now just two squares from f6 and still coming around the side Black's king can't fully cover. Play Kf4."
         },
         {
           "ply": 12,
@@ -2738,7 +2738,7 @@
           "moveUci": "f4g5",
           "fenBefore": "8/3k4/8/4P3/4PK2/8/8/8 w - - 11 7",
           "fenAfter": "8/3k4/8/4P1K1/4P3/8/8/8 b - - 12 7",
-          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg5."
+          "coachText": "Kd7 abandons the kingside again to shadow the pawns from the other side. Kg5 arrives one step from f6 — once White's king reaches that key square, Black's king cannot hold both the blockade and the flank at once. Play Kg5."
         },
         {
           "ply": 14,

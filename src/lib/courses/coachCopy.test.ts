@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { displayCoachText } from './coachCopy';
 
 describe('displayCoachText', () => {
-  it('keeps only the move-specific sentence for a routine move', () => {
+  it('keeps the changed-position context and move-specific reason for a routine move', () => {
     expect(displayCoachText(
       'Use the rook to deny a rank or file. Move the pawn while the defender is tied to stopping it.\n\nPlay e7.',
       'e7',
-    )).toBe('Move the pawn while the defender is tied to stopping it.\n\nPlay e7.');
+    )).toBe('Use the rook to deny a rank or file. Move the pawn while the defender is tied to stopping it.\n\nPlay e7.');
   });
 
   it('keeps added context for an opening move', () => {
@@ -15,6 +15,14 @@ describe('displayCoachText', () => {
       'Re4',
       { isOpeningMove: true },
     )).toBe('This is the Lucena position. Build a bridge before the side checks begin.\n\nPlay Re4.');
+  });
+
+  it('keeps a complete four-part opening explanation', () => {
+    expect(displayCoachText(
+      'White has a king and pawn; Black has a lone king. White has a forced win. The plan is to take the opposition. Kd6 reaches a key square. Play Kd6.',
+      'Kd6',
+      { isOpeningMove: true },
+    )).toBe('White has a king and pawn; Black has a lone king. White has a forced win. The plan is to take the opposition. Kd6 reaches a key square.\n\nPlay Kd6.');
   });
 
   it('always repairs the move prompt from verified SAN', () => {

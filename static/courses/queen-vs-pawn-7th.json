@@ -20,7 +20,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/8/4K3/8/6Q1/8/4p3/4k3 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Ke6."
+          "coachText": "White's king is still all the way back on e7 while the queen on g4 already keeps an eye on e2 along the diagonal, and Black's king on e1 is doing nothing but babysitting that pawn one square from queening. This is the plain central-pawn version of the ending: no rook- or bishop-pawn tricks here, just a forced win once the king walks up to help the queen finish the job. The plan is to keep the queen watching the pawn while the king closes the distance, then use checks near the end to box the king in for mate. There's nothing urgent yet, so start the walk with Ke6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/6Q1/8/4p3/3k4 w - - 2 2",
           "fenAfter": "8/8/8/3K4/6Q1/8/4p3/3k4 b - - 3 2",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Black's king shuffled over to d1, still stuck babysitting the pawn since there's nowhere better to go. Kd5 keeps the king marching up the board — every step now brings the mating net closer."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/6Q1/8/4p3/4k3 w - - 4 3",
           "fenAfter": "8/8/8/8/4K1Q1/8/4p3/4k3 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Black just walked back to e1, right in front of the pawn again, with no real alternative. Ke4 continues the approach; the king is getting close enough to start deciding things."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "g4g2",
           "fenBefore": "8/8/8/8/4K1Q1/8/3kp3/8 w - - 6 4",
           "fenAfter": "8/8/8/8/4K3/8/3kp1Q1/8 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qg2."
+          "coachText": "Black's king ducked sideways to d2, and the queen still bears down on e2 so the pawn isn't moving. Qg2 improves the queen's square and keeps circling while the king finishes its walk."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "g2f3",
           "fenBefore": "8/8/8/8/4K3/8/4p1Q1/3k4 w - - 8 5",
           "fenAfter": "8/8/8/8/4K3/5Q2/4p3/3k4 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qf3."
+          "coachText": "Black just retreated to d1 with the same problem as ever. Qf3 keeps watching e2 and lines the queen up to grab it with check the moment the king edges aside."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4K3/5Q2/4p3/4k3 w - - 10 6",
           "fenAfter": "8/8/8/8/8/3K1Q2/4p3/4k3 b - - 11 6",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Black cycled back to e1 again, out of better ideas. Kd3 finishes the king's walk — it's now close enough to support the queen when the pawn falls."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/8/8/3K1Q2/4p3/3k4 w - - 12 7",
           "fenAfter": "8/8/8/8/8/3K4/4Q3/3k4 b - - 0 7",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxe2+."
+          "coachText": "Black returned to d1 once more, and now the king on d3 guards e2 in advance. Qxe2+ scoops up the pawn with check for free — Black can't recapture, and the king has no safe square nearby."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "e2c2",
           "fenBefore": "8/8/8/8/8/3K4/4Q3/2k5 w - - 1 8",
           "fenAfter": "8/8/8/8/8/3K4/2Q5/2k5 b - - 2 8",
-          "coachText": "The king finally ran out of squares — checkmate. Play Qc2#."
+          "coachText": "Black's king fled to c1, its only real option. Qc2# covers b1, b2 and d1 while the king on d3 blocks d2, so there's no square left — checkmate."
         }
       ],
       "planCheckpoints": [],
@@ -260,7 +260,7 @@
           "moveUci": "h5h2",
           "fenBefore": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/8/8/4p2Q/4k3 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qh2."
+          "coachText": "White's king is on e7 and the queen on h5, well off to the side, while Black's king on e1 shelters a pawn one step from queening on e1's own square. It's the same central-pawn win as ever: the checks alone can't finish it, so the job is to needle the king with the queen while the king strolls up the board. Qh2 starts by bringing the queen closer to the action, still watching e2 and f2 along the way. Play Qh2 and begin the approach."
         },
         {
           "ply": 2,
@@ -277,7 +277,7 @@
           "moveUci": "h2g2",
           "fenBefore": "8/4K3/8/8/8/8/3kp2Q/8 w - - 2 2",
           "fenAfter": "8/4K3/8/8/8/8/3kp1Q1/8 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qg2."
+          "coachText": "Black's king ducked to d2, still guarding its pawn. Qg2 keeps an eye on e2 and stays flexible for the next check — nothing has changed strategically, but the queen is better placed."
         },
         {
           "ply": 4,
@@ -294,7 +294,7 @@
           "moveUci": "g2g1",
           "fenBefore": "8/4K3/8/8/8/4k3/4p1Q1/8 w - - 4 3",
           "fenAfter": "8/4K3/8/8/8/4k3/4p3/6Q1 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qg1+."
+          "coachText": "Black wandered to e3, straying from the pawn since it has nothing productive to do. Qg1+ catches it with check, covering f2 so the king has to pick a new square under pressure."
         },
         {
           "ply": 6,
@@ -311,7 +311,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/4K3/8/8/5k2/8/4p3/6Q1 w - - 6 4",
           "fenAfter": "8/8/3K4/8/5k2/8/4p3/6Q1 b - - 7 4",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Black's king had to run to f4 to escape the check. Kd6 uses the free tempo to keep closing the king's own walk toward the pawn."
         },
         {
           "ply": 8,
@@ -328,7 +328,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/3K4/8/4k3/8/4p3/6Q1 w - - 8 5",
           "fenAfter": "8/8/3K4/8/4k3/8/4pQ2/8 b - - 9 5",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf2."
+          "coachText": "Black came back down to e4, still with nowhere useful to be. Qf2 repositions the queen onto squares that bracket d4 and f4/f5, tightening things ahead of the next check."
         },
         {
           "ply": 10,
@@ -345,7 +345,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/8/3k4/4pQ2/8 w - - 10 6",
           "fenAfter": "8/8/8/3K4/8/3k4/4pQ2/8 b - - 11 6",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Black slid to d3, edging toward the queenside. Kd5 keeps the White king's approach going in step with the queen's control of d4."
         },
         {
           "ply": 12,
@@ -362,7 +362,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/8/3kpQ2/8 w - - 12 7",
           "fenAfter": "8/8/8/8/3K4/8/3kpQ2/8 b - - 13 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Black dropped back to d2, right in front of the pawn again. Kd4 brings the king another step closer, now watching c3/d3/e3 alongside the queen."
         },
         {
           "ply": 14,
@@ -379,7 +379,7 @@
           "moveUci": "d4d3",
           "fenBefore": "8/8/8/8/3K4/8/4pQ2/3k4 w - - 14 8",
           "fenAfter": "8/8/8/8/8/3K4/4pQ2/3k4 b - - 15 8",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Black retreated to d1. Kd3 completes the walk-up — the king now covers c2, d2 and e2, boxing the defender in tight around its pawn."
         },
         {
           "ply": 16,
@@ -396,7 +396,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/8/8/3K4/5Q2/3kn3 w - - 0 9",
           "fenAfter": "8/8/8/8/3K4/8/5Q2/3kn3 b - - 1 9",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "With the king cornered, Black had no real move and simply pushed the pawn to e1, promoting to a knight with check rather than losing it outright. Kd4 steps out of the check calmly — the new knight has no real safety net with the king this close."
         },
         {
           "ply": 18,
@@ -413,7 +413,7 @@
           "moveUci": "d4c3",
           "fenBefore": "8/8/8/8/3K4/8/2n2Q2/3k4 w - - 2 10",
           "fenAfter": "8/8/8/8/8/2K5/2n2Q2/3k4 b - - 3 10",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Black's knight jumped to c2 with check, its only try for counterplay. Kc3 walks toward it — the knight is about to run out of squares."
         },
         {
           "ply": 20,
@@ -430,7 +430,7 @@
           "moveUci": "f2d2",
           "fenBefore": "8/8/8/8/8/2K5/5Q2/n2k4 w - - 4 11",
           "fenAfter": "8/8/8/8/8/2K5/3Q4/n2k4 b - - 5 11",
-          "coachText": "The king finally ran out of squares — checkmate. Play Qd2#."
+          "coachText": "The knight fled to a1, its last corner. Qd2# covers c1, c2 and e1/e2 while the king seals c2 and d2, so Black's king on d1 has no escape — checkmate."
         }
       ],
       "planCheckpoints": [],
@@ -551,7 +551,7 @@
           "moveUci": "d5c4",
           "fenBefore": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "3K4/8/8/8/2Q5/8/3p4/3k4 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc4."
+          "coachText": "White's king is far back on d8 while the queen on d5 already sits on the pawn's own file, staring straight down at d2 and the king shielding it on d1. This is a clean central-pawn win: the pawn can't be defended forever, and once the king walks up the checks turn into mate. The technique is to keep nudging the king off the d-file with checks while the White king closes in, then finish with the queen alone once it's close enough. Qc4 starts that process by stepping off the file to prepare a check from the side."
         },
         {
           "ply": 2,
@@ -568,7 +568,7 @@
           "moveUci": "c4e6",
           "fenBefore": "3K4/8/8/8/2Q5/8/3p4/4k3 w - - 2 2",
           "fenAfter": "3K4/8/4Q3/8/8/8/3p4/4k3 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe6+."
+          "coachText": "Black had to leave d1 for e1 since nothing else made sense with the queen bearing down the file. Qe6+ catches the king there and forces it to move again."
         },
         {
           "ply": 4,
@@ -585,7 +585,7 @@
           "moveUci": "e6d5",
           "fenBefore": "3K4/8/4Q3/8/8/8/3p1k2/8 w - - 4 3",
           "fenAfter": "3K4/8/8/3Q4/8/8/3p1k2/8 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qd5."
+          "coachText": "Black's king was pushed to f2, further from its pawn than ever. Qd5 returns the queen to the d-file, once again pinning the pawn and cutting off d1/d2 as safe squares."
         },
         {
           "ply": 6,
@@ -602,7 +602,7 @@
           "moveUci": "d5d1",
           "fenBefore": "3K4/8/8/3Q4/8/8/5k2/3n4 w - - 0 4",
           "fenAfter": "3K4/8/8/8/8/8/5k2/3Q4 b - - 0 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Qxd1."
+          "coachText": "With no way to stop the queen and no check to answer, Black shoved the pawn to d1, promoting under fire to a knight rather than simply losing it. Qxd1 just takes the new piece for free — there was never any defense of that square."
         },
         {
           "ply": 8,
@@ -619,7 +619,7 @@
           "moveUci": "d1e1",
           "fenBefore": "3K4/8/8/8/8/4k3/8/3Q4 w - - 1 5",
           "fenAfter": "3K4/8/8/8/8/4k3/8/4Q3 b - - 2 5",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe1+."
+          "coachText": "Black's king ran to e3, now with nothing left to protect. Qe1+ picks it off with a check that also keeps the king boxed away from the center."
         },
         {
           "ply": 10,
@@ -636,7 +636,7 @@
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/8/8/8/5k2/8/4Q3 w - - 3 6",
           "fenAfter": "8/3K4/8/8/8/5k2/8/4Q3 b - - 4 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Black had to step to f3 to escape. Kd7 uses the tempo to keep closing the distance — the king is now doing the real work since the pawn is gone."
         },
         {
           "ply": 12,
@@ -653,7 +653,7 @@
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/8/8/5k2/8/8/4Q3 w - - 5 7",
           "fenAfter": "8/8/4K3/8/5k2/8/8/4Q3 b - - 6 7",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Black wandered to f4, with no threats to worry about. Ke6 keeps the king's walk going in step with the queen."
         },
         {
           "ply": 14,
@@ -670,7 +670,7 @@
           "moveUci": "e1e3",
           "fenBefore": "8/8/4K3/8/6k1/8/8/4Q3 w - - 7 8",
           "fenAfter": "8/8/4K3/8/6k1/4Q3/8/8 b - - 8 8",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
+          "coachText": "Black slid to g4, trying to find any safety. Qe3 repositions to cover more of the board around the king as it gets boxed toward the corner."
         },
         {
           "ply": 16,
@@ -687,7 +687,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/7k/8/4Q3/8/8 w - - 9 9",
           "fenAfter": "8/8/8/5K1k/8/4Q3/8/8 b - - 10 9",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Black ran to h5, deep in the corner now. Kf5 brings the king right up alongside, ready to help finish the mate."
         },
         {
           "ply": 18,
@@ -704,7 +704,7 @@
           "moveUci": "e3b3",
           "fenBefore": "8/8/8/5K2/7k/4Q3/8/8 w - - 11 10",
           "fenAfter": "8/8/8/5K2/7k/1Q6/8/8 b - - 12 10",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qb3."
+          "coachText": "Black had to retreat to h4. Qb3 lines the queen up on the long diagonal, ready to deliver the final check next."
         },
         {
           "ply": 20,
@@ -721,7 +721,7 @@
           "moveUci": "b3h3",
           "fenBefore": "8/8/8/5K1k/8/1Q6/8/8 w - - 13 11",
           "fenAfter": "8/8/8/5K1k/8/7Q/8/8 b - - 14 11",
-          "coachText": "The king finally ran out of squares — checkmate. Play Qh3#."
+          "coachText": "With the king back on h5 and nowhere else to go, Qh3# checks along the third rank while the king on f5 covers g4, g5 and g6 — there's no escape square left. Checkmate."
         }
       ],
       "planCheckpoints": [],
@@ -835,7 +835,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "8/3K4/2Q5/8/8/8/3p4/3k4 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc6."
+          "coachText": "White's king on d7 is much closer than in the last position, and the queen on d5 already sits on the pawn's file, so this version should go faster. Black's king on d1 is guarding d2, one step from promoting, but with the king this near there's no time for the defense to hold. The plan is the same as always — use checks to keep pushing the king around while walking the king in to finish — but here the king barely needs to move before mate is close. Qc6 steps the queen off the file to prepare the first check."
         },
         {
           "ply": 2,
@@ -852,7 +852,7 @@
           "moveUci": "c6e6",
           "fenBefore": "8/3K4/2Q5/8/8/8/3p4/4k3 w - - 2 2",
           "fenAfter": "8/3K4/4Q3/8/8/8/3p4/4k3 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qe6+."
+          "coachText": "Black had to abandon d1 for e1, since the queen no longer pins the file. Qe6+ catches it there with check."
         },
         {
           "ply": 4,
@@ -869,7 +869,7 @@
           "moveUci": "e6c4",
           "fenBefore": "8/3K4/4Q3/8/8/8/3p4/5k2 w - - 4 3",
           "fenAfter": "8/3K4/8/8/2Q5/8/3p4/5k2 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc4+."
+          "coachText": "Black's king fled to f1, trying to escape toward the kingside. Qc4+ cuts across and checks again, herding it back."
         },
         {
           "ply": 6,
@@ -886,7 +886,7 @@
           "moveUci": "c4h4",
           "fenBefore": "8/3K4/8/8/2Q5/8/3p4/4k3 w - - 6 4",
           "fenAfter": "8/3K4/8/8/7Q/8/3p4/4k3 b - - 7 4",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh4+."
+          "coachText": "Black had to return to e1. Qh4+ swings the queen to the far side and checks once more, keeping the king from settling anywhere."
         },
         {
           "ply": 8,
@@ -903,7 +903,7 @@
           "moveUci": "h4e4",
           "fenBefore": "8/3K4/8/8/7Q/8/3pk3/8 w - - 8 5",
           "fenAfter": "8/3K4/8/8/4Q3/8/3pk3/8 b - - 9 5",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
+          "coachText": "Black's king stepped to e2, right next to its own pawn. Qe4+ checks yet again, denying it any rest."
         },
         {
           "ply": 10,
@@ -920,7 +920,7 @@
           "moveUci": "e4d3",
           "fenBefore": "8/3K4/8/8/4Q3/8/3p4/5k2 w - - 10 6",
           "fenAfter": "8/3K4/8/8/8/3Q4/3p4/5k2 b - - 11 6",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qd3+."
+          "coachText": "Black had to go back to f1. Qd3+ keeps the pressure on with another check from a new angle."
         },
         {
           "ply": 12,
@@ -937,7 +937,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/3K4/8/8/8/3Q4/3p2k1/8 w - - 12 7",
           "fenAfter": "8/3K4/8/8/8/8/3Q2k1/8 b - - 0 7",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Qxd2+."
+          "coachText": "Black's only square was g2, well away from the pawn now. Qxd2+ simply takes the undefended pawn with check — there was nothing left guarding it."
         },
         {
           "ply": 14,
@@ -954,7 +954,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/8/8/6k1/3Q4/8 w - - 1 8",
           "fenAfter": "8/8/2K5/8/8/6k1/3Q4/8 b - - 2 8",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Black's king had to run to g3, with no material left to protect. Kc6 starts the king's walk now that the position is just about mopping up."
         },
         {
           "ply": 16,
@@ -971,7 +971,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/6k1/8/3Q4/8 w - - 3 9",
           "fenAfter": "8/8/8/3K4/6k1/8/3Q4/8 b - - 4 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Black wandered to g4. Kd5 keeps the king marching toward the action."
         },
         {
           "ply": 18,
@@ -988,7 +988,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/8/6k1/3Q4/8 w - - 5 10",
           "fenAfter": "8/8/8/8/4K3/6k1/3Q4/8 b - - 6 10",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
+          "coachText": "Black went back to g3, still just dodging checks with nowhere better to go. Ke4 continues closing the distance so the king can soon help finish the mate."
         },
         {
           "ply": 20,
@@ -1005,7 +1005,7 @@
           "moveUci": "d2g2",
           "fenBefore": "8/8/8/8/4K2k/8/3Q4/8 w - - 7 11",
           "fenAfter": "8/8/8/8/4K2k/8/6Q1/8 b - - 8 11",
-          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg2."
+          "coachText": "Black's king had to step to h4, running out of board. Qg2 keeps it boxed in from a safe distance, watching the whole kingside."
         },
         {
           "ply": 22,
@@ -1022,7 +1022,7 @@
           "moveUci": "e4f5",
           "fenBefore": "8/8/8/7k/4K3/8/6Q1/8 w - - 9 12",
           "fenAfter": "8/8/8/5K1k/8/8/6Q1/8 b - - 10 12",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Black fled to h5. Kf5 brings the king right up next to the action, ready to help deliver mate."
         },
         {
           "ply": 24,
@@ -1039,7 +1039,7 @@
           "moveUci": "g2g6",
           "fenBefore": "8/8/7k/5K2/8/8/6Q1/8 w - - 11 13",
           "fenAfter": "8/8/6Qk/5K2/8/8/8/8 b - - 12 13",
-          "coachText": "The king finally ran out of squares — checkmate. Play Qg6#."
+          "coachText": "Black had to go to h6, its last real square. Qg6# checks while covering g5, g7, h5 and h7, and the king on f5 backs up g5 and g6, so it's checkmate."
         }
       ],
       "planCheckpoints": [],
@@ -1153,7 +1153,7 @@
           "moveUci": "g4g5",
           "fenBefore": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/8/6Q1/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qg5."
+          "coachText": "White's king on b7 is close to the action while the queen sits on g4, well off to the side of Black's king on b1 and its pawn on b2. Even though b2 is a bishop-pawn in this course's terms, the White king is close enough that this is a clean forced win, not one of the drawing exceptions. The technique is the same as with a central pawn — keep checking to bounce the king around while the king walks over, then finish with mate once everything is in place. Qg5 begins repositioning the queen toward the middle of the board."
         },
         {
           "ply": 2,
@@ -1170,7 +1170,7 @@
           "moveUci": "g5e5",
           "fenBefore": "8/1K6/8/6Q1/8/8/1p6/k7 w - - 2 2",
           "fenAfter": "8/1K6/8/4Q3/8/8/1p6/k7 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe5."
+          "coachText": "Black's king had to duck into the corner on a1, its safest-looking square. Qe5 keeps the queen central, ready to swing toward the action from either side."
         },
         {
           "ply": 4,
@@ -1187,7 +1187,7 @@
           "moveUci": "e5e2",
           "fenBefore": "8/1K6/8/4Q3/8/8/kp6/8 w - - 4 3",
           "fenAfter": "8/1K6/8/8/8/8/kp2Q3/8 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe2."
+          "coachText": "Black slid to a2, right next to its own pawn. Qe2 lines the queen up to keep watching b2 while staying flexible."
         },
         {
           "ply": 6,
@@ -1204,7 +1204,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/1K6/8/8/8/k7/1p2Q3/8 w - - 6 4",
           "fenAfter": "8/1K6/8/8/8/k3Q3/1p6/8 b - - 7 4",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qe3+."
+          "coachText": "Black had to step to a3, further from any real safety. Qe3+ catches it with check, forcing another move."
         },
         {
           "ply": 8,
@@ -1221,7 +1221,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/1K6/8/8/k7/4Q3/1p6/8 w - - 8 5",
           "fenAfter": "8/1K6/8/8/k4Q2/8/1p6/8 b - - 9 5",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf4+."
+          "coachText": "Black's only square was a4. Qf4+ checks again, continuing to push the king wherever it can be pushed."
         },
         {
           "ply": 10,
@@ -1238,7 +1238,7 @@
           "moveUci": "f4d4",
           "fenBefore": "8/1K6/8/1k6/5Q2/8/1p6/8 w - - 10 6",
           "fenAfter": "8/1K6/8/1k6/3Q4/8/1p6/8 b - - 11 6",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd4."
+          "coachText": "Black ran to b5, trying to find shelter near the center. Qd4 repositions to cover a4, b4 and the approach squares around the king."
         },
         {
           "ply": 12,
@@ -1255,7 +1255,7 @@
           "moveUci": "d4b6",
           "fenBefore": "8/1K6/8/1k6/3Q4/8/8/1q6 w - - 0 7",
           "fenAfter": "8/1K6/1Q6/1k6/8/8/8/1q6 b - - 1 7",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb6+."
+          "coachText": "With no check available and nothing else to do, Black pushed the pawn through to b1, promoting to a queen. Qb6+ meets the new queen immediately with check rather than letting it get comfortable."
         },
         {
           "ply": 14,
@@ -1272,7 +1272,7 @@
           "moveUci": "b6b1",
           "fenBefore": "8/1K6/1Q6/8/2k5/8/8/1q6 w - - 2 8",
           "fenAfter": "8/1K6/8/8/2k5/8/8/1Q6 b - - 0 8",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxb1."
+          "coachText": "Black's king had to step to c4, leaving its new queen on b1 undefended. Qxb1 simply takes it for free — the king was too far away to protect it."
         },
         {
           "ply": 16,
@@ -1289,7 +1289,7 @@
           "moveUci": "b1e1",
           "fenBefore": "8/1K6/8/8/3k4/8/8/1Q6 w - - 1 9",
           "fenAfter": "8/1K6/8/8/3k4/8/8/4Q3 b - - 2 9",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qe1."
+          "coachText": "Black's king wandered to d4 with nothing left to fight for. Qe1 repositions the queen to start closing in for mate."
         },
         {
           "ply": 18,
@@ -1306,7 +1306,7 @@
           "moveUci": "e1e3",
           "fenBefore": "8/1K6/8/3k4/8/8/8/4Q3 w - - 3 10",
           "fenAfter": "8/1K6/8/3k4/8/4Q3/8/8 b - - 4 10",
-          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
+          "coachText": "Black slid to d5. Qe3 keeps tightening the net from a safe distance."
         },
         {
           "ply": 20,
@@ -1323,7 +1323,7 @@
           "moveUci": "e3g5",
           "fenBefore": "8/1K6/3k4/8/8/4Q3/8/8 w - - 5 11",
           "fenAfter": "8/1K6/3k4/6Q1/8/8/8/8 b - - 6 11",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qg5."
+          "coachText": "Black ran to d6. Qg5 covers more of the board around the king as it's pushed toward the edge."
         },
         {
           "ply": 22,
@@ -1340,7 +1340,7 @@
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/4k3/6Q1/8/8/8/8 w - - 7 12",
           "fenAfter": "8/2K5/4k3/6Q1/8/8/8/8 b - - 8 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Black had to go to e6. Kc7 brings the White king into the mating attack now that the queen has things under control."
         },
         {
           "ply": 24,
@@ -1357,7 +1357,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K2k2/8/6Q1/8/8/8/8 w - - 9 13",
           "fenAfter": "8/5k2/3K4/6Q1/8/8/8/8 b - - 10 13",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Black's king fled to f7, but the queen already has the pawn covered from a5, so nothing was gained. Kd6 keeps White's king marching up to help finish the job."
         },
         {
           "ply": 26,
@@ -1374,7 +1374,7 @@
           "moveUci": "d6e6",
           "fenBefore": "5k2/8/3K4/6Q1/8/8/8/8 w - - 11 14",
           "fenAfter": "5k2/8/4K3/6Q1/8/8/8/8 b - - 12 14",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
+          "coachText": "Black's only square was f8. Ke6 brings the king right next to the action."
         },
         {
           "ply": 28,
@@ -1391,7 +1391,7 @@
           "moveUci": "g5g8",
           "fenBefore": "4k3/8/4K3/6Q1/8/8/8/8 w - - 13 15",
           "fenAfter": "4k1Q1/8/4K3/8/8/8/8/8 b - - 14 15",
-          "coachText": "The king finally ran out of squares — checkmate. Play Qg8#."
+          "coachText": "Black had no choice but e8, walking straight into the corner. Qg8# checks while the king on e6 covers d7, e7 and f7, leaving no escape — checkmate."
         }
       ],
       "planCheckpoints": [],
@@ -1470,7 +1470,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/2Q5/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc6."
+          "coachText": "White's king on b7 is well placed and the queen on d5 already sits centrally, facing Black's king on b1 and its pawn on b2. As with the other bishop-pawn win in this course, the White king is close enough that there's no drawing trick available to Black — this converts just like a central pawn. The plan is checks to herd the king, then the king's own march up the board, finishing with mate or picking off any pawn that queens. Qc6 starts repositioning the queen toward the action."
         },
         {
           "ply": 2,
@@ -1487,7 +1487,7 @@
           "moveUci": "c6f6",
           "fenBefore": "8/1K6/2Q5/8/8/8/1p6/k7 w - - 2 2",
           "fenAfter": "8/1K6/5Q2/8/8/8/1p6/k7 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf6."
+          "coachText": "Black tucked into the corner on a1. Qf6 keeps the queen centralized and ready to check from either wing."
         },
         {
           "ply": 4,
@@ -1504,7 +1504,7 @@
           "moveUci": "f6a6",
           "fenBefore": "8/1K6/5Q2/8/8/8/kp6/8 w - - 4 3",
           "fenAfter": "8/1K6/Q7/8/8/8/kp6/8 b - - 5 3",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qa6+."
+          "coachText": "Black slid to a2, next to its pawn. Qa6+ swings across and checks immediately."
         },
         {
           "ply": 6,
@@ -1521,7 +1521,7 @@
           "moveUci": "a6a4",
           "fenBefore": "8/1K6/Q7/8/8/8/1p6/1k6 w - - 6 4",
           "fenAfter": "8/1K6/8/8/Q7/8/1p6/1k6 b - - 7 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qa4."
+          "coachText": "Black had to step to b1, back where it started. Qa4 lines the queen up on the a-file and diagonal, keeping the pressure on."
         },
         {
           "ply": 8,
@@ -1538,7 +1538,7 @@
           "moveUci": "a4c4",
           "fenBefore": "8/1K6/8/8/Q7/8/1p6/2k5 w - - 8 5",
           "fenAfter": "8/1K6/8/8/2Q5/8/1p6/2k5 b - - 9 5",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc4+."
+          "coachText": "Black went to c1, trying to escape toward the center. Qc4+ checks again, cutting off that idea."
         },
         {
           "ply": 10,
@@ -1555,7 +1555,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/1K6/8/8/2Q5/8/1p6/3k4 w - - 10 6",
           "fenAfter": "8/1K6/8/8/8/3Q4/1p6/3k4 b - - 11 6",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd3+."
+          "coachText": "Black had to go to d1. Qd3+ keeps the king on the move with another check."
         },
         {
           "ply": 12,
@@ -1572,7 +1572,7 @@
           "moveUci": "d3f1",
           "fenBefore": "8/1K6/8/8/8/3Q4/1p6/2k5 w - - 12 7",
           "fenAfter": "8/1K6/8/8/8/8/1p6/2k2Q2 b - - 13 7",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf1+."
+          "coachText": "Black's only square was c1. Qf1+ checks from the far side, continuing to deny it any rest."
         },
         {
           "ply": 14,
@@ -1589,7 +1589,7 @@
           "moveUci": "f1f5",
           "fenBefore": "8/1K6/8/8/8/8/1p1k4/5Q2 w - - 14 8",
           "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 15 8",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qf5."
+          "coachText": "Black had to step to d2. Qf5 repositions rather than forcing another check, keeping watch on c2 and d3."
         },
         {
           "ply": 16,
@@ -1606,7 +1606,7 @@
           "moveUci": "f5e4",
           "fenBefore": "8/1K6/8/5Q2/8/2k5/1p6/8 w - - 16 9",
           "fenAfter": "8/1K6/8/8/4Q3/2k5/1p6/8 b - - 17 9",
-          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
+          "coachText": "Black wandered to c3, trying to find activity. Qe4 keeps the queen central and flexible."
         },
         {
           "ply": 18,
@@ -1623,7 +1623,7 @@
           "moveUci": "e4b1",
           "fenBefore": "8/1K6/8/8/4Q3/8/1p1k4/8 w - - 18 10",
           "fenAfter": "8/1K6/8/8/8/8/1p1k4/1Q6 b - - 19 10",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qb1."
+          "coachText": "Black went back to d2. Qb1 repositions toward the queenside where the pawn eventually needs dealing with."
         },
         {
           "ply": 20,
@@ -1640,7 +1640,7 @@
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/8/1p2k3/1Q6 w - - 20 11",
           "fenAfter": "8/K7/8/8/8/8/1p2k3/1Q6 b - - 21 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Black slid to e2, drifting away from any real safety. Ka7 starts the king's own walk now that the queen has things covered."
         },
         {
           "ply": 22,
@@ -1657,7 +1657,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/8/5k2/1p6/1Q6 w - - 22 12",
           "fenAfter": "8/8/K7/8/8/5k2/1p6/1Q6 b - - 23 12",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
+          "coachText": "Black went to f3. Ka6 keeps the king marching toward the middle of the board."
         },
         {
           "ply": 24,
@@ -1674,7 +1674,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/K7/8/8/8/1p2k3/1Q6 w - - 24 13",
           "fenAfter": "8/8/K7/8/8/8/1pQ1k3/8 b - - 25 13",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc2+."
+          "coachText": "Black's king reached e2 again. Qc2+ checks it, using the moment to also eye the b2 pawn."
         },
         {
           "ply": 26,
@@ -1691,7 +1691,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/K7/8/8/8/1pQ5/5k2 w - - 26 14",
           "fenAfter": "8/8/K7/8/8/8/1Q6/5k2 b - - 0 14",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb2."
+          "coachText": "Black had to run to f1, leaving the pawn on b2 undefended. Qxb2 simply takes it for free — there's no material left for Black at all."
         },
         {
           "ply": 28,
@@ -1708,7 +1708,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/8/K7/8/8/8/1Q6/6k1 w - - 1 15",
           "fenAfter": "8/8/8/1K6/8/8/1Q6/6k1 b - - 2 15",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Black fled to g1, with nothing left to play for. Kb5 brings the king into the mating attack to finish things off."
         },
         {
           "ply": 30,
@@ -1824,7 +1824,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/3Q4/8/8/8/4p3/4k3 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qd6."
+          "coachText": "White's king on e7 and queen on d5 both already face Black's king on e1 and its pawn on e2, similar to the very first position but with the queen approaching from a different angle. It's the same central-pawn technique, and a forced win: checks to move the king around, then the king's own walk up, finishing in mate. Qd6 begins repositioning the queen to keep an eye on d1 and d2 while staying flexible for a check. Play Qd6 to start."
         },
         {
           "ply": 2,
@@ -1841,7 +1841,7 @@
           "moveUci": "d6d3",
           "fenBefore": "8/4K3/3Q4/8/8/8/4p3/5k2 w - - 2 2",
           "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 3 2",
-          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd3."
+          "coachText": "Black had to run to f1, off the d-file. Qd3 follows across, keeping watch on e2 so the pawn is still frozen."
         },
         {
           "ply": 4,
@@ -1858,7 +1858,7 @@
           "moveUci": "d3f5",
           "fenBefore": "8/4K3/8/8/8/3Q4/4pk2/8 w - - 4 3",
           "fenAfter": "8/4K3/8/5Q2/8/8/4pk2/8 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf5+."
+          "coachText": "Black's only square was f2, right next to its own king's escape routes. Qf5+ checks immediately, denying it any rest."
         },
         {
           "ply": 6,
@@ -1875,7 +1875,7 @@
           "moveUci": "f5d5",
           "fenBefore": "8/4K3/8/5Q2/8/8/4p3/4k3 w - - 6 4",
           "fenAfter": "8/4K3/8/3Q4/8/8/4p3/4k3 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd5."
+          "coachText": "Black had to go back to e1. Qd5 returns to a central square, still watching d1 and d2."
         },
         {
           "ply": 8,
@@ -1892,7 +1892,7 @@
           "moveUci": "d5d2",
           "fenBefore": "8/4K3/8/3Q4/8/8/4pk2/8 w - - 8 5",
           "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd2."
+          "coachText": "Black slid to f2 again. Qd2 repositions to keep the king boxed near its pawn without needing to check yet."
         },
         {
           "ply": 10,
@@ -1909,7 +1909,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/8/5k2/3Qp3/8 w - - 10 6",
           "fenAfter": "8/8/4K3/8/8/5k2/3Qp3/8 b - - 11 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Black wandered to f3, trying to find some freedom. Ke6 uses the tempo to bring the White king closer."
         },
         {
           "ply": 12,
@@ -1926,7 +1926,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/8/8/8/3Qpk2/8 w - - 12 7",
           "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 13 7",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Black's king shuffled back to f2, still babysitting the pawn with no real improvement. Ke5 continues the king's approach toward the action."
         },
         {
           "ply": 14,
@@ -1943,7 +1943,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 14 8",
           "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 15 8",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf4+."
+          "coachText": "Black had to step to f1. Qf4+ catches it with check from close range."
         },
         {
           "ply": 16,
@@ -1960,7 +1960,7 @@
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/4K3/5Q2/8/4p1k1/8 w - - 16 9",
           "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 17 9",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe3."
+          "coachText": "Black's only square was g2, drifting further from its pawn. Qe3 repositions rather than checking, keeping the king boxed in."
         },
         {
           "ply": 18,
@@ -1977,7 +1977,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/4K3/8/4Q3/4p3/5k2 w - - 18 10",
           "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 19 10",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf3+."
+          "coachText": "Black went back to f1. Qf3+ checks again, using the queen's new square."
         },
         {
           "ply": 20,
@@ -1994,7 +1994,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4K3/8/5Q2/4p3/4k3 w - - 20 11",
           "fenAfter": "8/8/8/8/3K4/5Q2/4p3/4k3 b - - 21 11",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Black had to run to e1. Kd4 brings the king in for the final approach."
         },
         {
           "ply": 22,
@@ -2011,7 +2011,7 @@
           "moveUci": "f3d3",
           "fenBefore": "8/8/8/8/3K4/5Q2/3kp3/8 w - - 22 12",
           "fenAfter": "8/8/8/8/3K4/3Q4/3kp3/8 b - - 23 12",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd3+."
+          "coachText": "Black's king went to d2, right next to the White king. Qd3+ checks it, with the king on d4 backing up the queen."
         },
         {
           "ply": 24,
@@ -2028,7 +2028,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3K4/3Q4/4p3/4k3 w - - 24 13",
           "fenAfter": "8/8/8/8/8/3QK3/4p3/4k3 b - - 25 13",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
+          "coachText": "Black had no choice but e1. Ke3 closes the last of the distance."
         },
         {
           "ply": 26,
@@ -2045,7 +2045,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3QK3/4p3/5k2 w - - 26 14",
           "fenAfter": "8/8/8/8/8/4K3/4Q3/5k2 b - - 0 14",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxe2+."
+          "coachText": "Black had to step to f1, leaving e2 undefended. Qxe2+ takes the pawn with check for free — there's nothing left to defend it."
         },
         {
           "ply": 28,
@@ -2062,7 +2062,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/8/8/4K3/4Q3/6k1 w - - 1 15",
           "fenAfter": "8/8/8/8/8/5K2/4Q3/6k1 b - - 2 15",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
+          "coachText": "Black's only square left was g1. Kf3 tightens the box around the king, setting up mate next."
         },
         {
           "ply": 30,
@@ -2192,7 +2192,7 @@
           "moveUci": "e4a4",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/Q7/8/4p3/4k3 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qa4."
+          "coachText": "White's king on e7 and queen on e4 both bear down on Black's king on e1 and its pawn on e2, with the queen directly in front on the same file. It's the same central-pawn plan as before, and still a forced win: checks to shuffle the king, then the king walks up to finish. Qa4 steps the queen off the file first, since e4 doesn't have a useful check available yet and repositioning keeps the options open. Play Qa4 to begin."
         },
         {
           "ply": 2,
@@ -2209,7 +2209,7 @@
           "moveUci": "a4c4",
           "fenBefore": "8/4K3/8/8/Q7/8/4p3/5k2 w - - 2 2",
           "fenAfter": "8/4K3/8/8/2Q5/8/4p3/5k2 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc4."
+          "coachText": "Black had to leave for f1, off the e-file. Qc4 keeps the queen active, still watching e2."
         },
         {
           "ply": 4,
@@ -2226,7 +2226,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/4K3/8/8/2Q5/8/4p3/4k3 w - - 4 3",
           "fenAfter": "8/4K3/8/8/3Q4/8/4p3/4k3 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd4."
+          "coachText": "Black went back to e1. Qd4 repositions again, staying ready to check the moment a real one appears."
         },
         {
           "ply": 6,
@@ -2243,7 +2243,7 @@
           "moveUci": "d4f4",
           "fenBefore": "8/4K3/8/8/3Q4/8/4p3/5k2 w - - 6 4",
           "fenAfter": "8/4K3/8/8/5Q2/8/4p3/5k2 b - - 7 4",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
+          "coachText": "Black had to step to f1 once more. Qf4+ finally delivers a check from the queen's new square."
         },
         {
           "ply": 8,
@@ -2260,7 +2260,7 @@
           "moveUci": "f4e4",
           "fenBefore": "8/4K3/8/8/5Q2/8/4p1k1/8 w - - 8 5",
           "fenAfter": "8/4K3/8/8/4Q3/8/4p1k1/8 b - - 9 5",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
+          "coachText": "Black's only escape was g2, well off to the side. Qe4+ checks again, denying it any rest."
         },
         {
           "ply": 10,
@@ -2277,7 +2277,7 @@
           "moveUci": "e4f5",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/5k2 w - - 10 6",
           "fenAfter": "8/4K3/8/5Q2/8/8/4p3/5k2 b - - 11 6",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qf5+."
+          "coachText": "Black had to run back to f1. Qf5+ checks once more, keeping the king from settling."
         },
         {
           "ply": 12,
@@ -2294,7 +2294,7 @@
           "moveUci": "f5c2",
           "fenBefore": "8/4K3/8/5Q2/8/8/4p3/4k3 w - - 12 7",
           "fenAfter": "8/4K3/8/8/8/8/2Q1p3/4k3 b - - 13 7",
-          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
+          "coachText": "Black went to e1. Qc2 repositions rather than checking, staying flexible near the pawn."
         },
         {
           "ply": 14,
@@ -2311,7 +2311,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/4K3/8/8/8/8/2Q1p3/5k2 w - - 14 8",
           "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 15 8",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd3."
+          "coachText": "Black had to go to f1 again. Qd3 keeps watching e2 while waiting for the king to move again."
         },
         {
           "ply": 16,
@@ -2328,7 +2328,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/4K3/8/8/8/3Q4/4pk2/8 w - - 16 9",
           "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 17 9",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd2."
+          "coachText": "Black's king wandered to f2. Qd2 keeps the pawn pinned in place."
         },
         {
           "ply": 18,
@@ -2345,7 +2345,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/4K3/8/8/8/5k2/3Qp3/8 w - - 18 10",
           "fenAfter": "8/8/3K4/8/8/5k2/3Qp3/8 b - - 19 10",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Black went to f3, trying to escape toward the kingside. Kd6 uses the free move to bring the White king closer."
         },
         {
           "ply": 20,
@@ -2362,7 +2362,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/3K4/8/8/8/3Qpk2/8 w - - 20 11",
           "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 21 11",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Black had to step back to f2. Ke5 continues the king's approach."
         },
         {
           "ply": 22,
@@ -2379,7 +2379,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 22 12",
           "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 23 12",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
+          "coachText": "Black's king slid to f1, still stuck guarding the pawn with no safe square nearby. Qf4+ checks again from close range, keeping the pressure on."
         },
         {
           "ply": 24,
@@ -2396,7 +2396,7 @@
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/4K3/5Q2/8/4p1k1/8 w - - 24 13",
           "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 25 13",
-          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qe3."
+          "coachText": "Black's only square was g2. Qe3 repositions, keeping the king boxed in without needing an immediate check."
         },
         {
           "ply": 26,
@@ -2413,7 +2413,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/4K3/8/4Q3/4p3/5k2 w - - 26 14",
           "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 27 14",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf3+."
+          "coachText": "Black had to go back to f1. Qf3+ checks once more, tightening things further."
         },
         {
           "ply": 28,
@@ -2430,7 +2430,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K3/8/5Q2/4p3/4k3 w - - 28 15",
           "fenAfter": "8/8/8/8/4K3/5Q2/4p3/4k3 b - - 29 15",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Black went to e1, its last real refuge. Ke4 brings the king right up next to the action, ready to finish soon."
         },
         {
           "ply": 30,
@@ -2553,7 +2553,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/6Q1/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qg6+."
+          "coachText": "White's king on b7 and queen on h5 both already threaten Black's king on b1 and its bishop-pawn on b2, with the queen's first move giving check right away. This king is close enough that, despite b2 being a bishop-pawn, there's no drawing trick for Black — it converts like any other. The plan is the usual mix of checks and king marching, finishing with mate. Qg6+ opens with an immediate check, so play that first."
         },
         {
           "ply": 2,
@@ -2570,7 +2570,7 @@
           "moveUci": "g6e6",
           "fenBefore": "8/1K6/6Q1/8/8/8/kp6/8 w - - 2 2",
           "fenAfter": "8/1K6/4Q3/8/8/8/kp6/8 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qe6+."
+          "coachText": "Black had to run to a2, next to its own pawn. Qe6+ checks again from a new angle."
         },
         {
           "ply": 4,
@@ -2587,7 +2587,7 @@
           "moveUci": "e6e4",
           "fenBefore": "8/1K6/4Q3/8/8/8/1p6/1k6 w - - 4 3",
           "fenAfter": "8/1K6/8/8/4Q3/8/1p6/1k6 b - - 5 3",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
+          "coachText": "Black's only square was b1, back where it started. Qe4+ checks once more, giving it no rest."
         },
         {
           "ply": 6,
@@ -2604,7 +2604,7 @@
           "moveUci": "e4e1",
           "fenBefore": "8/1K6/8/8/4Q3/8/1p6/2k5 w - - 6 4",
           "fenAfter": "8/1K6/8/8/8/8/1p6/2k1Q3 b - - 7 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe1+."
+          "coachText": "Black had to step to c1. Qe1+ checks from the far side, continuing the chase."
         },
         {
           "ply": 8,
@@ -2621,7 +2621,7 @@
           "moveUci": "e1f2",
           "fenBefore": "8/1K6/8/8/8/8/1pk5/4Q3 w - - 8 5",
           "fenAfter": "8/1K6/8/8/8/8/1pk2Q2/8 b - - 9 5",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qf2+."
+          "coachText": "Black's only escape was c2. Qf2+ checks again, keeping the pressure constant."
         },
         {
           "ply": 10,
@@ -2638,7 +2638,7 @@
           "moveUci": "f2c5",
           "fenBefore": "8/1K6/8/8/8/2k5/1p3Q2/8 w - - 10 6",
           "fenAfter": "8/1K6/8/2Q5/8/2k5/1p6/8 b - - 11 6",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc5+."
+          "coachText": "Black had to run to c3. Qc5+ checks once more, following the king wherever it goes."
         },
         {
           "ply": 12,
@@ -2655,7 +2655,7 @@
           "moveUci": "c5f5",
           "fenBefore": "8/1K6/8/2Q5/8/8/1p1k4/8 w - - 12 7",
           "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 13 7",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf5."
+          "coachText": "Black's only square was d2. Qf5 repositions rather than checking, since the king has nowhere useful to run anyway."
         },
         {
           "ply": 14,
@@ -2672,7 +2672,7 @@
           "moveUci": "f5c8",
           "fenBefore": "8/1K6/8/5Q2/8/8/1p6/2k5 w - - 14 8",
           "fenAfter": "2Q5/1K6/8/8/8/8/1p6/2k5 b - - 15 8",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc8+."
+          "coachText": "Black went to c1. Qc8+ checks from all the way across the board, using the long diagonal."
         },
         {
           "ply": 16,
@@ -2689,7 +2689,7 @@
           "moveUci": "c8c4",
           "fenBefore": "2Q5/1K6/8/8/8/8/1p6/1k6 w - - 16 9",
           "fenAfter": "8/1K6/8/8/2Q5/8/1p6/1k6 b - - 17 9",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc4."
+          "coachText": "Black had to step to b1 again. Qc4 repositions, staying central and flexible."
         },
         {
           "ply": 18,
@@ -2706,7 +2706,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/1K6/8/8/2Q5/8/1p6/k7 w - - 18 10",
           "fenAfter": "8/1K6/8/8/8/2Q5/1p6/k7 b - - 19 10",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc3."
+          "coachText": "Black went back to a1, its safest corner. Qc3 keeps watching b2 while waiting for the next opportunity."
         },
         {
           "ply": 20,
@@ -2723,7 +2723,7 @@
           "moveUci": "c3d2",
           "fenBefore": "8/1K6/8/8/8/2Q5/kp6/8 w - - 20 11",
           "fenAfter": "8/1K6/8/8/8/8/kp1Q4/8 b - - 21 11",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd2."
+          "coachText": "Black slid to a2, right next to its pawn again. Qd2 keeps the pressure on without needing to check."
         },
         {
           "ply": 22,
@@ -2740,7 +2740,7 @@
           "moveUci": "d2d1",
           "fenBefore": "8/1K6/8/8/8/k7/1p1Q4/8 w - - 22 12",
           "fenAfter": "8/1K6/8/8/8/k7/1p6/3Q4 b - - 23 12",
-          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd1."
+          "coachText": "Black had to go to a3. Qd1 repositions, still tracking the king's limited options."
         },
         {
           "ply": 24,
@@ -2757,7 +2757,7 @@
           "moveUci": "d1c2",
           "fenBefore": "8/1K6/8/8/8/8/kp6/3Q4 w - - 24 13",
           "fenAfter": "8/1K6/8/8/8/8/kpQ5/8 b - - 25 13",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc2."
+          "coachText": "Black went back to a2. Qc2 keeps close watch on the king and its pawn."
         },
         {
           "ply": 26,
@@ -2774,7 +2774,7 @@
           "moveUci": "c2a4",
           "fenBefore": "8/1K6/8/8/8/8/1pQ5/k7 w - - 26 14",
           "fenAfter": "8/1K6/8/8/Q7/8/1p6/k7 b - - 27 14",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qa4+."
+          "coachText": "Black's only square was a1. Qa4+ finally checks again, using the queen's new angle."
         },
         {
           "ply": 28,
@@ -2791,7 +2791,7 @@
           "moveUci": "a4f4",
           "fenBefore": "8/1K6/8/8/Q7/8/1p6/1k6 w - - 28 15",
           "fenAfter": "8/1K6/8/8/5Q2/8/1p6/1k6 b - - 29 15",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf4."
+          "coachText": "Black had to step to b1. Qf4 sets up the mating net from a safe distance, ready to finish next."
         },
         {
           "ply": 30,
@@ -2879,7 +2879,7 @@
           "moveUci": "d5c4",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "1K6/8/8/8/2Q5/8/1p6/1k6 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc4."
+          "coachText": "White's king is all the way on b8, further from the action than usual, while the queen on d5 faces Black's king on b1 and its bishop-pawn on b2. The king is still close enough to help in time, so this is a genuine win rather than one of the drawing exceptions — it will just take a little longer for the king to arrive. Qc4 starts by repositioning the queen to keep watching the king's limited squares. Play Qc4 to begin."
         },
         {
           "ply": 2,
@@ -2896,7 +2896,7 @@
           "moveUci": "c4c3",
           "fenBefore": "1K6/8/8/8/2Q5/8/1p6/k7 w - - 2 2",
           "fenAfter": "1K6/8/8/8/8/2Q5/1p6/k7 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qc3."
+          "coachText": "Black tucked into the corner on a1. Qc3 keeps the queen close, watching b2 the whole time."
         },
         {
           "ply": 4,
@@ -2913,7 +2913,7 @@
           "moveUci": "c3c2",
           "fenBefore": "1K6/8/8/8/8/2Q5/kp6/8 w - - 4 3",
           "fenAfter": "1K6/8/8/8/8/8/kpQ5/8 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qc2."
+          "coachText": "Black slid to a2, right next to its pawn. Qc2 keeps up the pressure from nearby."
         },
         {
           "ply": 6,
@@ -2930,7 +2930,7 @@
           "moveUci": "c2a4",
           "fenBefore": "1K6/8/8/8/8/8/1pQ5/k7 w - - 6 4",
           "fenAfter": "1K6/8/8/8/Q7/8/1p6/k7 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qa4+."
+          "coachText": "Black's king had to go back to a1, the only square available. Qa4+ checks it directly, herding it toward the mating net."
         },
         {
           "ply": 8,
@@ -2947,7 +2947,7 @@
           "moveUci": "a4c6",
           "fenBefore": "1K6/8/8/8/Q7/8/1p6/1k6 w - - 8 5",
           "fenAfter": "1K6/8/2Q5/8/8/8/1p6/1k6 b - - 9 5",
-          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc6."
+          "coachText": "Black had to step to b1. Qc6 repositions, staying central while the king is still too far away to help."
         },
         {
           "ply": 10,
@@ -2964,7 +2964,7 @@
           "moveUci": "c6a6",
           "fenBefore": "1K6/8/2Q5/8/8/8/kp6/8 w - - 10 6",
           "fenAfter": "1K6/8/Q7/8/8/8/kp6/8 b - - 11 6",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa6+."
+          "coachText": "Black's king went to a2, right next to its own pawn but still exposed. Qa6+ checks again from the a-file, forcing it back once more."
         },
         {
           "ply": 12,
@@ -2981,7 +2981,7 @@
           "moveUci": "a6f1",
           "fenBefore": "1K6/8/Q7/8/8/1k6/1p6/8 w - - 12 7",
           "fenAfter": "1K6/8/8/8/8/1k6/1p6/5Q2 b - - 13 7",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qf1."
+          "coachText": "Black's only square was b3, drifting away from its pawn. Qf1 repositions to a quieter square, since there's no immediate check."
         },
         {
           "ply": 14,
@@ -2998,7 +2998,7 @@
           "moveUci": "f1g2",
           "fenBefore": "1K6/8/8/8/8/8/kp6/5Q2 w - - 14 8",
           "fenAfter": "1K6/8/8/8/8/8/kp4Q1/8 b - - 15 8",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qg2."
+          "coachText": "Black went back to a2. Qg2 keeps watching b2 from a different angle."
         },
         {
           "ply": 16,
@@ -3015,7 +3015,7 @@
           "moveUci": "g2a8",
           "fenBefore": "1K6/8/8/8/8/8/1p4Q1/k7 w - - 16 9",
           "fenAfter": "QK6/8/8/8/8/8/1p6/k7 b - - 17 9",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qa8+."
+          "coachText": "Black's king had to return to a1, out of better options. Qa8+ checks from the far corner, tightening the net even further."
         },
         {
           "ply": 18,
@@ -3032,7 +3032,7 @@
           "moveUci": "a8d5",
           "fenBefore": "QK6/8/8/8/8/8/1p6/1k6 w - - 18 10",
           "fenAfter": "1K6/8/8/3Q4/8/8/1p6/1k6 b - - 19 10",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd5."
+          "coachText": "Black had to step to b1. Qd5 repositions again, since the king is still on its way."
         },
         {
           "ply": 20,
@@ -3049,7 +3049,7 @@
           "moveUci": "d5c6",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/2k5 w - - 20 11",
           "fenAfter": "1K6/8/2Q5/8/8/8/1p6/2k5 b - - 21 11",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
+          "coachText": "Black went to c1, trying to find some activity. Qc6+ checks it there."
         },
         {
           "ply": 22,
@@ -3066,7 +3066,7 @@
           "moveUci": "c6a4",
           "fenBefore": "1K6/8/2Q5/8/8/8/1p6/3k4 w - - 22 12",
           "fenAfter": "1K6/8/8/8/Q7/8/1p6/3k4 b - - 23 12",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qa4+."
+          "coachText": "Black had to run to d1. Qa4+ checks once more, keeping it on the move."
         },
         {
           "ply": 24,
@@ -3083,7 +3083,7 @@
           "moveUci": "a4e4",
           "fenBefore": "1K6/8/8/8/Q7/8/1p1k4/8 w - - 24 13",
           "fenAfter": "1K6/8/8/8/4Q3/8/1p1k4/8 b - - 25 13",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
+          "coachText": "Black's only square was d2. Qe4 repositions rather than checking, since the pawn on b2 is finally within reach."
         },
         {
           "ply": 26,
@@ -3100,7 +3100,7 @@
           "moveUci": "e4b1",
           "fenBefore": "1K6/8/8/8/4Q3/8/3k4/1r6 w - - 0 14",
           "fenAfter": "1K6/8/8/8/8/8/3k4/1Q6 b - - 0 14",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb1."
+          "coachText": "With nothing else to try, Black pushed the pawn to b1, promoting under fire to a rook with check. Qxb1 simply captures the new piece — there was no defense of that square."
         },
         {
           "ply": 28,
@@ -3117,7 +3117,7 @@
           "moveUci": "b1e4",
           "fenBefore": "1K6/8/8/8/8/8/4k3/1Q6 w - - 1 15",
           "fenAfter": "1K6/8/8/8/4Q3/8/4k3/8 b - - 2 15",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
+          "coachText": "Black's king had to step to e2. Qe4+ checks it again, and with material gone the mating net is closing fast."
         },
         {
           "ply": 30,
@@ -3233,7 +3233,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/K7/8/6Q1/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka6."
+          "coachText": "Black's king on a1 is tucked into the very corner, shielding its a-pawn on a2 which is one step from queening, while White's king is stuck all the way back on a7 and the queen on g4 is nowhere near close enough to help either. This is exactly the drawing exception this course warns about: a rook-pawn defended in the corner is a theoretical draw whenever the attacking king can't reach in time, no matter how well the queen checks. The realistic plan is just to walk the king toward the action and see what Black actually allows, without expecting checks alone to achieve anything. Ka6 starts that walk."
         },
         {
           "ply": 2,
@@ -3250,7 +3250,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/6Q1/8/pk6/8 w - - 2 2",
           "fenAfter": "8/8/1K6/8/6Q1/8/pk6/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Black slipped to b2, stepping just off the corner since nothing forced it to stay. Kb6 continues bringing the king closer, though it's still much too far to change the outcome here."
         },
         {
           "ply": 4,
@@ -3267,7 +3267,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/8/6Q1/8/p1k5/8 w - - 4 3",
           "fenAfter": "8/8/8/2K5/6Q1/8/p1k5/8 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Black went to c2, wandering away from the pawn entirely since there's no threat to answer. Kc5 keeps closing the gap, but Black is simply going to walk the pawn home before the king can matter."
         },
         {
           "ply": 6,
@@ -3327,7 +3327,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka8."
+          "coachText": "Black's king on a1 guards its a-pawn from the very corner, and White's king on a7 is far too distant to help despite the queen on d5 already eyeing a2. This is the classic rook-pawn draw: with the king this far away, no sequence of checks lets the queen actually win the pawn or force mate, since Black's king always has the corner to return to. The right approach is to bring the king in anyway and avoid any tactic that could actually cost the queen, since a draw is the best realistic outcome. Ka8 starts the long walk."
         },
         {
           "ply": 2,
@@ -3344,7 +3344,7 @@
           "moveUci": "d5b7",
           "fenBefore": "K7/8/8/3Q4/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "K7/1Q6/8/8/8/8/p7/1k6 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qb7+."
+          "coachText": "Black had to step to b1, its only real square. Qb7+ checks it there, though it doesn't change the fundamental picture."
         },
         {
           "ply": 4,
@@ -3361,7 +3361,7 @@
           "moveUci": "b7g7",
           "fenBefore": "K7/1Q6/8/8/8/8/p7/k7 w - - 4 3",
           "fenAfter": "K7/6Q1/8/8/8/8/p7/k7 b - - 5 3",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg7+."
+          "coachText": "Black went back to a1. Qg7+ checks again from the other side of the board, still without any way to make real progress."
         },
         {
           "ply": 6,
@@ -3378,7 +3378,7 @@
           "moveUci": "a8a7",
           "fenBefore": "K7/6Q1/8/8/8/8/p7/1k6 w - - 6 4",
           "fenAfter": "8/K5Q1/8/8/8/8/p7/1k6 b - - 7 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
+          "coachText": "Black had to return to b1. Ka7 continues the king's walk since the checks aren't achieving anything on their own."
         },
         {
           "ply": 8,
@@ -3459,7 +3459,7 @@
           "moveUci": "h5d5",
           "fenBefore": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qd5."
+          "coachText": "White's king starts on a8, the far corner, while Black's king sits on a1 guarding its pawn and the queen on h5 is on the opposite side of the board entirely. With the king this far from the action, this is another instance of the rook-pawn draw — the queen simply can't do the job alone, and Black will get the pawn through. Qd5 begins by centralizing the queen, both to keep some pressure on and to stay ready if the king ever wanders too far. Play Qd5."
         },
         {
           "ply": 2,
@@ -3476,7 +3476,7 @@
           "moveUci": "d5b5",
           "fenBefore": "K7/8/8/3Q4/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "K7/8/8/1Q6/8/8/p7/1k6 b - - 3 2",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
+          "coachText": "Black had to step to b1. Qb5+ checks it there, though it's mostly just keeping the position honest rather than making progress."
         },
         {
           "ply": 4,
@@ -3493,7 +3493,7 @@
           "moveUci": "b5e2",
           "fenBefore": "K7/8/8/1Q6/8/8/p7/k7 w - - 4 3",
           "fenAfter": "K7/8/8/8/8/8/p3Q3/k7 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe2."
+          "coachText": "Black went back to a1. Qe2 repositions to also watch b2, in case Black's king ever strays from the corner."
         },
         {
           "ply": 6,
@@ -3510,7 +3510,7 @@
           "moveUci": "e2e1",
           "fenBefore": "K7/8/8/8/8/8/p3Q3/1k6 w - - 6 4",
           "fenAfter": "K7/8/8/8/8/8/p7/1k2Q3 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe1+."
+          "coachText": "Black had to return to b1, its only real option. Qe1+ checks again from a new angle."
         },
         {
           "ply": 8,
@@ -3527,7 +3527,7 @@
           "moveUci": "a8b8",
           "fenBefore": "K7/8/8/8/8/8/pk6/4Q3 w - - 8 5",
           "fenAfter": "1K6/8/8/8/8/8/pk6/4Q3 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kb8."
+          "coachText": "Black's only square was b2, right next to its pawn. Kb8 finally starts the long walk with the White king, since the queen alone was never going to be enough."
         },
         {
           "ply": 10,
@@ -3587,7 +3587,7 @@
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka8."
+          "coachText": "White's king on b7 is closer than in some of these positions, but Black's king is still tucked safely on a1 with its pawn on a2, and this specific configuration is still a theoretical draw. Even a nearer king can't overturn the rook-pawn fortress once Black knows to shuttle between a1 and b1. The plan is to probe with checks and bring the king in as far as it safely can, while accepting that Black will eventually get the pawn to the board. Ka8 starts the approach."
         },
         {
           "ply": 2,
@@ -3604,7 +3604,7 @@
           "moveUci": "d5d2",
           "fenBefore": "K7/8/8/3Q4/8/8/pk6/8 w - - 2 2",
           "fenAfter": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
+          "coachText": "Black had to step to b2, next to its pawn. Qd2+ checks it immediately."
         },
         {
           "ply": 4,
@@ -3621,7 +3621,7 @@
           "moveUci": "d2d1",
           "fenBefore": "K7/8/8/8/8/8/p2Q4/1k6 w - - 4 3",
           "fenAfter": "K7/8/8/8/8/8/p7/1k1Q4 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd1+."
+          "coachText": "Black went to b1. Qd1+ checks again, keeping it from settling."
         },
         {
           "ply": 6,
@@ -3638,7 +3638,7 @@
           "moveUci": "d1d4",
           "fenBefore": "K7/8/8/8/8/8/pk6/3Q4 w - - 6 4",
           "fenAfter": "K7/8/8/8/3Q4/8/pk6/8 b - - 7 4",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qd4+."
+          "coachText": "Black had to return to b2. Qd4+ checks once more from a different square."
         },
         {
           "ply": 8,
@@ -3655,7 +3655,7 @@
           "moveUci": "d4f6",
           "fenBefore": "K7/8/8/8/3Q4/8/p7/1k6 w - - 8 5",
           "fenAfter": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf6."
+          "coachText": "Black's only square was b1 again. Qf6 repositions instead of checking, watching a1 and b2 in case the corner shuffle ever breaks down."
         },
         {
           "ply": 10,
@@ -3736,7 +3736,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/1K6/8/4Q3/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb6."
+          "coachText": "White's king on a7 and queen on e4 both face Black's king on a1 and its a-pawn, but the king is still too far away for this to be anything but a draw — the classic rook-pawn fortress holds regardless of which square the queen starts on. Kb6 begins the king's walk, since checks by themselves won't be enough to change the result."
         },
         {
           "ply": 2,
@@ -3753,7 +3753,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/1K6/8/4Q3/8/pk6/8 w - - 2 2",
           "fenAfter": "8/8/1K6/8/3Q4/8/pk6/8 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd4+."
+          "coachText": "Black's king had to step to b2, the only square that didn't lose the pawn immediately. Qd4+ checks it there, but the corner trick keeps this drawn."
         },
         {
           "ply": 4,
@@ -3770,7 +3770,7 @@
           "moveUci": "d4b4",
           "fenBefore": "8/8/1K6/8/3Q4/8/p7/1k6 w - - 4 3",
           "fenAfter": "8/8/1K6/8/1Q6/8/p7/1k6 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qb4+."
+          "coachText": "Black's king went to b1, shielding the pawn as best it can. Qb4+ checks again from the b-file, though the draw holds regardless."
         },
         {
           "ply": 6,
@@ -3787,7 +3787,7 @@
           "moveUci": "b4f4",
           "fenBefore": "8/8/1K6/8/1Q6/8/p7/k7 w - - 6 4",
           "fenAfter": "8/8/1K6/8/5Q2/8/p7/k7 b - - 7 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf4."
+          "coachText": "Black had to return to a1, its safest square. Qf4 repositions rather than checking, since there's no way to make real progress from here."
         },
         {
           "ply": 8,
@@ -3804,7 +3804,7 @@
           "moveUci": "f4d2",
           "fenBefore": "8/8/1K6/8/5Q2/8/pk6/8 w - - 8 5",
           "fenAfter": "8/8/1K6/8/8/8/pk1Q4/8 b - - 9 5",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
+          "coachText": "Black's king slid back to b2 again, repeating the only safe square available. Qd2+ checks it once more, but nothing has actually changed."
         },
         {
           "ply": 10,
@@ -3821,7 +3821,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/p2Q4/1k6 w - - 10 6",
           "fenAfter": "8/8/2K5/8/8/8/p2Q4/1k6 b - - 11 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Black had to go to b1. Kc6 keeps the king's walk going, for whatever it's still worth."
         },
         {
           "ply": 12,
@@ -3895,7 +3895,7 @@
           "moveUci": "e4g2",
           "fenBefore": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/8/8/8/p5Q1/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qg2."
+          "coachText": "White's king starts centralized rather than in a corner this time, on a8, while Black's king still shelters on a1 with its pawn on a2 and the queen sits on e4. Even with the king out in the open, the distance is what matters, and it's still too far to turn this into anything but a draw. Qg2 repositions the queen to keep pressure on both a2 and b2 while there's no check available yet. Play Qg2."
         },
         {
           "ply": 2,
@@ -3912,7 +3912,7 @@
           "moveUci": "g2g6",
           "fenBefore": "K7/8/8/8/8/8/p5Q1/1k6 w - - 2 2",
           "fenAfter": "K7/8/6Q1/8/8/8/p7/1k6 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qg6+."
+          "coachText": "Black's king had to step to b1 to avoid losing the pawn outright. Qg6+ checks it there, though the a-pawn's drawing trick is still intact."
         },
         {
           "ply": 4,
@@ -3929,7 +3929,7 @@
           "moveUci": "g6h6",
           "fenBefore": "K7/8/6Q1/8/8/8/p7/2k5 w - - 4 3",
           "fenAfter": "K7/8/7Q/8/8/8/p7/2k5 b - - 5 3",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qh6+."
+          "coachText": "Black went to c1, trying to wander further from the corner. Qh6+ checks again, following the king."
         },
         {
           "ply": 6,
@@ -3946,7 +3946,7 @@
           "moveUci": "h6h2",
           "fenBefore": "K7/8/7Q/8/8/8/p1k5/8 w - - 6 4",
           "fenAfter": "K7/8/8/8/8/8/p1k4Q/8 b - - 7 4",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh2+."
+          "coachText": "Black had to go to c2. Qh2+ checks once more from a new angle."
         },
         {
           "ply": 8,
@@ -3963,7 +3963,7 @@
           "moveUci": "h2b8",
           "fenBefore": "K7/8/8/8/8/8/p6Q/1k6 w - - 8 5",
           "fenAfter": "KQ6/8/8/8/8/8/p7/1k6 b - - 9 5",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qb8+."
+          "coachText": "Black's only square was b1. Qb8+ checks yet again, using the long file."
         },
         {
           "ply": 10,
@@ -3980,7 +3980,7 @@
           "moveUci": "b8e5",
           "fenBefore": "KQ6/8/8/8/8/8/p1k5/8 w - - 10 6",
           "fenAfter": "K7/8/8/4Q3/8/8/p1k5/8 b - - 11 6",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qe5."
+          "coachText": "Black went to c2. Qe5 repositions, watching both b2 and c3 without needing an immediate check."
         },
         {
           "ply": 12,
@@ -3997,7 +3997,7 @@
           "moveUci": "e5g7",
           "fenBefore": "K7/8/8/4Q3/8/8/p7/1k6 w - - 12 7",
           "fenAfter": "K7/6Q1/8/8/8/8/p7/1k6 b - - 13 7",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg7."
+          "coachText": "Black had to return to b1, back to the corner shuffle. Qg7 keeps watching a1 and b2, though the fortress holds regardless."
         },
         {
           "ply": 14,
@@ -4071,7 +4071,7 @@
           "moveUci": "h5d5",
           "fenBefore": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "8/K7/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qd5."
+          "coachText": "White's king on a7 and queen on h5 are on opposite sides of the board from Black's cornered king on a1 and its pawn on a2. This is another rook-pawn fortress: the king is too far to help, so no amount of checking wins the pawn outright. Qd5 centralizes the queen first, keeping an eye on a2 while there's nothing forcing yet. Play Qd5."
         },
         {
           "ply": 2,
@@ -4088,7 +4088,7 @@
           "moveUci": "d5b5",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "8/K7/8/1Q6/8/8/p7/1k6 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
+          "coachText": "Black's king had to step to b1, the only move that doesn't drop the pawn. Qb5+ checks it immediately, but the corner still holds the draw."
         },
         {
           "ply": 4,
@@ -4105,7 +4105,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/K7/8/1Q6/8/8/p7/k7 w - - 4 3",
           "fenAfter": "8/K7/2Q5/8/8/8/p7/k7 b - - 5 3",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qc6."
+          "coachText": "Black went back to a1. Qc6 repositions rather than checking, since the corner shuffle continues either way."
         },
         {
           "ply": 6,
@@ -4122,7 +4122,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/K7/2Q5/8/8/8/pk6/8 w - - 6 4",
           "fenAfter": "8/KQ6/8/8/8/8/pk6/8 b - - 7 4",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qb7+."
+          "coachText": "Black had to return to b2, next to its pawn. Qb7+ checks it there."
         },
         {
           "ply": 8,
@@ -4139,7 +4139,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/KQ6/8/8/8/8/p1k5/8 w - - 8 5",
           "fenAfter": "8/K7/Q7/8/8/8/p1k5/8 b - - 9 5",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qa6."
+          "coachText": "Black went to c2, wandering slightly further out. Qa6 keeps the queen active without needing to check yet."
         },
         {
           "ply": 10,
@@ -4156,7 +4156,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/K7/Q7/8/8/8/pk6/8 w - - 10 6",
           "fenAfter": "8/K7/8/1Q6/8/8/pk6/8 b - - 11 6",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
+          "coachText": "Black's king slid back to b2, cycling through the same safe squares as before. Qb5+ checks again, but this position was always going to hold."
         },
         {
           "ply": 12,
@@ -4173,7 +4173,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/K7/8/1Q6/8/8/p7/2k5 w - - 12 7",
           "fenAfter": "8/K7/8/8/2Q5/8/p7/2k5 b - - 13 7",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
+          "coachText": "Black had to go to c1. Qc4+ checks once more, following the king."
         },
         {
           "ply": 14,
@@ -4190,7 +4190,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/2Q5/8/pk6/8 w - - 14 8",
           "fenAfter": "8/8/1K6/8/2Q5/8/pk6/8 b - - 15 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Black's only square was b2. Kb6 finally brings the king in, for what little difference it makes at this distance."
         },
         {
           "ply": 16,
@@ -4207,7 +4207,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/1K6/8/2Q5/8/p7/1k6 w - - 16 9",
           "fenAfter": "8/8/1K6/8/8/2Q5/p7/1k6 b - - 17 9",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc3."
+          "coachText": "Black had to step to b1, back to the familiar corner shuffle. Qc3 keeps watching the key squares, though the draw holds regardless."
         },
         {
           "ply": 18,
@@ -4267,7 +4267,7 @@
           "moveUci": "g4g5",
           "fenBefore": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/6Q1/8/8/p7/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qg5."
+          "coachText": "White's king is on a8 and the queen on g4, both distant from Black's king on a1 and its pawn on a2 — the same drawing fortress as the other rook-pawn lines. Qg5 repositions the queen first, since there isn't a useful check available yet. Play Qg5 to begin."
         },
         {
           "ply": 2,
@@ -4284,7 +4284,7 @@
           "moveUci": "g5g1",
           "fenBefore": "K7/8/8/6Q1/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "K7/8/8/8/8/8/p7/1k4Q1 b - - 3 2",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qg1+."
+          "coachText": "Black's king had to step to b1 to keep the pawn defended. Qg1+ checks it there, though the drawing mechanism is unaffected."
         },
         {
           "ply": 4,
@@ -4301,7 +4301,7 @@
           "moveUci": "g1f2",
           "fenBefore": "K7/8/8/8/8/8/pk6/6Q1 w - - 4 3",
           "fenAfter": "K7/8/8/8/8/8/pk3Q2/8 b - - 5 3",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qf2+."
+          "coachText": "Black went to b2, next to its pawn. Qf2+ checks again from a new square."
         },
         {
           "ply": 6,
@@ -4318,7 +4318,7 @@
           "moveUci": "f2a2",
           "fenBefore": "K7/8/8/8/8/8/p4Q2/1k6 w - - 6 4",
           "fenAfter": "K7/8/8/8/8/8/Q7/1k6 b - - 0 4",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Make the capture and remove one of the defender’s useful resources.\n\nPlay Qxa2+."
+          "coachText": "Black had to return to b1. This is the moment the drawing trap this course keeps warning about actually appears: Qxa2+ grabs the pawn with check, but the king on a8 is nowhere near close enough to support the queen on a2, so it isn't actually safe there."
         },
         {
           "ply": 8,
@@ -4335,7 +4335,7 @@
           "moveUci": "a8b8",
           "fenBefore": "K7/8/8/8/8/8/k7/8 w - - 0 5",
           "fenAfter": "1K6/8/8/8/8/8/k7/8 b - - 1 5",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb8."
+          "coachText": "Just as the trap threatens, Black's king simply captures the queen on a2 — a reminder that scooping up a rook-pawn with check only works when your own king is close enough to guard the capturing square. Since this position was already a theoretical draw, losing the queen here costs nothing extra; Kb8 just continues the game with kings only."
         },
         {
           "ply": 10,
@@ -4352,7 +4352,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1K6/8/8/8/8/8/1k6/8 w - - 2 6",
           "fenAfter": "8/1K6/8/8/8/8/1k6/8 b - - 3 6",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
+          "coachText": "With both queen and pawn gone, this is now a bare king ending with no way for either side to make progress. Kb7 simply continues walking, since there's nothing left to fight over."
         },
         {
           "ply": 12,
@@ -4369,7 +4369,7 @@
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/1k6/8/8 w - - 4 7",
           "fenAfter": "8/K7/8/8/8/1k6/8/8 b - - 5 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Black's king wandered off toward the queenside. Ka7 keeps shadowing it, though neither side can achieve anything concrete now."
         },
         {
           "ply": 14,
@@ -4386,7 +4386,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/1k6/8/8/8 w - - 6 8",
           "fenAfter": "8/8/1K6/8/1k6/8/8/8 b - - 7 8",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Black continued drifting. Kb6 keeps pace, purely for the sake of playing the position out."
         },
         {
           "ply": 16,
@@ -4403,7 +4403,7 @@
           "moveUci": "b6c7",
           "fenBefore": "8/8/1K6/8/k7/8/8/8 w - - 8 9",
           "fenAfter": "8/2K5/8/8/k7/8/8/8 b - - 9 9",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
+          "coachText": "Black's king kept moving without purpose, since neither side has any material to convert. Kc7 mirrors it."
         },
         {
           "ply": 18,
@@ -4420,7 +4420,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K5/8/1k6/8/8/8/8 w - - 10 10",
           "fenAfter": "8/1K6/8/1k6/8/8/8/8 b - - 11 10",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
+          "coachText": "Black went further along. Kb7 keeps the kings near each other, though this is heading nowhere but a draw."
         },
         {
           "ply": 20,
@@ -4437,7 +4437,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/2k5/8/8/8 w - - 12 11",
           "fenAfter": "8/8/K7/8/2k5/8/8/8 b - - 13 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Black's king circled back. Ka6 follows the same shadowing pattern."
         },
         {
           "ply": 22,
@@ -4454,7 +4454,7 @@
           "moveUci": "a6a5",
           "fenBefore": "8/8/K7/2k5/8/8/8/8 w - - 14 12",
           "fenAfter": "8/8/8/K1k5/8/8/8/8 b - - 15 12",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Black continued the aimless dance. Ka5 keeps the two kings close together."
         },
         {
           "ply": 24,
@@ -4471,7 +4471,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K7/2k5/8/8/8 w - - 16 13",
           "fenAfter": "8/8/8/8/K1k5/8/8/8 b - - 17 13",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
+          "coachText": "Black shifted again. Ka4 mirrors the move, with the draw never in doubt."
         },
         {
           "ply": 26,
@@ -4488,7 +4488,7 @@
           "moveUci": "a4b3",
           "fenBefore": "8/8/8/8/K7/3k4/8/8 w - - 18 14",
           "fenAfter": "8/8/8/8/8/1K1k4/8/8 b - - 19 14",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Black's king pushed toward the center, trying something different since the checks led nowhere. Kb3 follows along, staying close enough to stop any real progress."
         },
         {
           "ply": 28,
@@ -4505,7 +4505,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1K2k3/8/8 w - - 20 15",
           "fenAfter": "8/8/8/8/8/4k3/2K5/8 b - - 21 15",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Black went to e3, still with nothing to fight over. Ke4 simply meets it in the center — the position was drawn from the moment the queen was lost, and remains a dead draw now."
         },
         {
           "ply": 30,
@@ -4565,7 +4565,7 @@
           "moveUci": "a8b8",
           "fenBefore": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
           "fenAfter": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qb8."
+          "coachText": "Black's king sits on a2 rather than the very corner, right next to its own bishop-pawn on b2, while White's queen is already on a8 and the king far away on e8. This distinctnessNote-style setup matters: with the defending king on a2 instead of a1, the bishop-pawn fortress still holds as a draw even though the geometry looks slightly different from the rook-pawn cases. Qb8 is the natural try, cutting across toward the pawn, but there is no way to stop Black from simply pushing it through. Play Qb8 and let the position resolve into a draw."
         },
         {
           "ply": 2,
@@ -4618,7 +4618,7 @@
           "moveUci": "h5h3",
           "fenBefore": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
           "fenAfter": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1",
-          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qh3."
+          "coachText": "Here White's king is centralized on e5 rather than tucked in a corner, while Black's king sits on a1 guarding its bishop-pawn on b2 and the queen starts on h5. The point of this position is that the draw doesn't depend on where the attacking king happens to be — even centralized, e5 is still much too far from a1 to matter in time. Qh3 repositions toward the action, but nothing stops Black from queening the pawn next move regardless. Play Qh3."
         },
         {
           "ply": 2,

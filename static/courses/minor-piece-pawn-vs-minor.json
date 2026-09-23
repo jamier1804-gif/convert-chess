@@ -20,7 +20,7 @@
           "moveUci": "d5c7",
           "fenBefore": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
           "fenAfter": "k7/2N5/8/1P6/8/1K6/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc7+."
+          "coachText": "Black's knight on c7 is blockading right next to the king, but it's completely undefended — a fatal flaw for the defense. Nxc7 grabs it while giving check at the same time, since a knight on c7 also attacks a8, so Black's king can't even recapture. That wins a full knight for nothing and leaves Black with a bare king against your knight and pawn — an easy win from here. Play Nxc7+ and the rest is just walking the b-pawn home."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "c7e8",
           "fenBefore": "8/1kN5/8/1P6/8/1K6/8/8 w - - 1 2",
           "fenAfter": "4N3/1k6/8/1P6/8/1K6/8/8 b - - 2 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Ne8."
+          "coachText": "Kb7 moved the king to b7. Ne8 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "b3c4",
           "fenBefore": "2k1N3/8/8/1P6/8/1K6/8/8 w - - 3 3",
           "fenAfter": "2k1N3/8/8/1P6/2K5/8/8/8 b - - 4 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Kc8 shuffled the king to c8. Kc4 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "e8g7",
           "fenBefore": "4N3/3k4/8/1P6/2K5/8/8/8 w - - 5 4",
           "fenAfter": "8/3k2N1/8/1P6/2K5/8/8/8 b - - 6 4",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng7."
+          "coachText": "Kd7 stepped the king to d7. Ng7 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "c4c5",
           "fenBefore": "3k4/6N1/8/1P6/2K5/8/8/8 w - - 7 5",
           "fenAfter": "3k4/6N1/8/1PK5/8/8/8/8 b - - 8 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kd8 brought the king to d8. Kc5 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/3k2N1/8/1PK5/8/8/8/8 w - - 9 6",
           "fenAfter": "8/3k2N1/1P6/2K5/8/8/8/8 b - - 0 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "Kd7 shifted the king to d7. b6 advances the pawn another square, completely safe with the king and knight covering the way."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "g7f5",
           "fenBefore": "3k4/6N1/1P6/2K5/8/8/8/8 w - - 1 7",
           "fenAfter": "3k4/8/1P6/2K2N2/8/8/8/8 b - - 2 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf5."
+          "coachText": "Kd8 moved the king to d8. Nf5 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/3k4/1P6/2K2N2/8/8/8/8 w - - 3 8",
           "fenAfter": "8/1P1k4/8/2K2N2/8/8/8/8 b - - 0 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Advance the pawn while the pieces still support its route.\n\nPlay b7."
+          "coachText": "Kd7 shuffled the king to d7. b7 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "f5d6",
           "fenBefore": "8/1Pk5/8/2K2N2/8/8/8/8 w - - 1 9",
           "fenAfter": "8/1Pk5/3N4/2K5/8/8/8/8 b - - 2 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd6."
+          "coachText": "Kc7 stepped the king to c7. Nd6 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P1k4/3N4/2K5/8/8/8/8 w - - 3 10",
           "fenAfter": "1Q6/3k4/3N4/2K5/8/8/8/8 b - - 0 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
+          "coachText": "Kd7 brought the king to d7. b8=Q promotes the pawn on b8, completing the win outright."
         }
       ],
       "planCheckpoints": [],
@@ -287,7 +287,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
+          "coachText": "Black's knight on c6 looks like it's blockading the b-pawn, but it's sitting on an undefended square right next to your own knight. Nxc6 wins it outright, and the capture comes with check since a knight on c6 also hits a7, so Black's king has to move instead of recapturing. That's a full knight for free — Black is left with a bare king, and this is a completely winning position. Play Nxc6+ first."
         },
         {
           "ply": 2,
@@ -304,7 +304,7 @@
           "moveUci": "c6d4",
           "fenBefore": "8/8/1kN5/8/1P6/3K4/8/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/1P1N4/3K4/8/8 b - - 2 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd4."
+          "coachText": "Kb6 moved the king to b6. Nd4 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -321,7 +321,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/2k5/8/8/1P1N4/3K4/8/8 w - - 3 3",
           "fenAfter": "8/2k5/8/8/1P6/3K4/2N5/8 b - - 4 3",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "Kc7 shuffled the king to c7. Nc2 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 6,
@@ -338,7 +338,7 @@
           "moveUci": "c2a3",
           "fenBefore": "8/8/1k6/8/1P6/3K4/2N5/8 w - - 5 4",
           "fenAfter": "8/8/1k6/8/1P6/N2K4/8/8 b - - 6 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Na3."
+          "coachText": "Kb6 stepped the king to b6. Na3 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -355,7 +355,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/8/2k5/8/1P6/N2K4/8/8 w - - 7 5",
           "fenAfter": "8/8/2k5/8/1P6/N7/3K4/8 b - - 8 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Kc6 brought the king to c6. Kd2 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -372,7 +372,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/3k4/8/1P6/N7/3K4/8 w - - 9 6",
           "fenAfter": "8/8/3k4/1P6/8/N7/3K4/8 b - - 0 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Kd6 shifted the king to d6. b5 advances the pawn another square, completely safe with the king and knight covering the way."
         },
         {
           "ply": 12,
@@ -389,7 +389,7 @@
           "moveUci": "d2d1",
           "fenBefore": "8/8/8/1P2k3/8/N7/3K4/8 w - - 1 7",
           "fenAfter": "8/8/8/1P2k3/8/N7/8/3K4 b - - 2 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
+          "coachText": "Ke5 moved the king to e5. Kd1 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 14,
@@ -406,7 +406,7 @@
           "moveUci": "d1c1",
           "fenBefore": "8/8/8/1P6/5k2/N7/8/3K4 w - - 3 8",
           "fenAfter": "8/8/8/1P6/5k2/N7/8/2K5 b - - 4 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kc1."
+          "coachText": "Kf4 shuffled the king to f4. Kc1 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 16,
@@ -423,7 +423,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/8/1P6/8/N5k1/8/2K5 w - - 5 9",
           "fenAfter": "8/8/8/1P6/8/N5k1/2K5/8 b - - 6 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Kg3 stepped the king to g3. Kc2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 18,
@@ -440,7 +440,7 @@
           "moveUci": "a3b1",
           "fenBefore": "8/8/8/1P6/5k2/N7/2K5/8 w - - 7 10",
           "fenAfter": "8/8/8/1P6/5k2/8/2K5/1N6 b - - 8 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb1."
+          "coachText": "Kf4 brought the king to f4. Nb1 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 20,
@@ -457,7 +457,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/1P6/8/4k3/2K5/1N6 w - - 9 11",
           "fenAfter": "8/8/8/1P6/8/1K2k3/8/1N6 b - - 10 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Ke3 shifted the king to e3. Kb3 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 22,
@@ -474,7 +474,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/1P6/5k2/1K6/8/1N6 w - - 11 12",
           "fenAfter": "8/8/8/1P6/1K3k2/8/8/1N6 b - - 12 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kf4 moved the king to f4. Kb4 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -624,7 +624,7 @@
           "moveUci": "d4c6",
           "fenBefore": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
+          "coachText": "Just like the setup calls for, Black's knight on c6 is undefended and sitting a knight's-hop away from yours. Nxc6 captures it with check, since the knight also covers b8 where Black's king stands, so there's no way to recapture. Winning a whole knight for free turns this into a simple king-and-pawn escort with an extra knight to help — completely winning. Play Nxc6+."
         },
         {
           "ply": 2,
@@ -641,7 +641,7 @@
           "moveUci": "c6e7",
           "fenBefore": "8/1k6/2N5/8/1P6/3K4/8/8 w - - 1 2",
           "fenAfter": "8/1k2N3/8/8/1P6/3K4/8/8 b - - 2 2",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne7."
+          "coachText": "Kb7 moved the king to b7. Ne7 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -658,7 +658,7 @@
           "moveUci": "e7f5",
           "fenBefore": "8/4N3/1k6/8/1P6/3K4/8/8 w - - 3 3",
           "fenAfter": "8/8/1k6/5N2/1P6/3K4/8/8 b - - 4 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf5."
+          "coachText": "Kb6 shuffled the king to b6. Nf5 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 6,
@@ -675,7 +675,7 @@
           "moveUci": "f5d4",
           "fenBefore": "8/8/k7/5N2/1P6/3K4/8/8 w - - 5 4",
           "fenAfter": "8/8/k7/8/1P1N4/3K4/8/8 b - - 6 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the knight’s jump to cover several threats at once.\n\nPlay Nd4."
+          "coachText": "Ka6 stepped the king to a6. Nd4 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -692,7 +692,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/1k6/8/8/1P1N4/3K4/8/8 w - - 7 5",
           "fenAfter": "8/1k6/8/8/1P1N4/8/4K3/8 b - - 8 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
+          "coachText": "Kb7 brought the king to b7. Ke2 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -709,7 +709,7 @@
           "moveUci": "e2e1",
           "fenBefore": "2k5/8/8/8/1P1N4/8/4K3/8 w - - 9 6",
           "fenAfter": "2k5/8/8/8/1P1N4/8/8/4K3 b - - 10 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke1."
+          "coachText": "Kc8 shifted the king to c8. Ke1 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 12,
@@ -726,7 +726,7 @@
           "moveUci": "e1f1",
           "fenBefore": "1k6/8/8/8/1P1N4/8/8/4K3 w - - 11 7",
           "fenAfter": "1k6/8/8/8/1P1N4/8/8/5K2 b - - 12 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Kb8 moved the king to b8. Kf1 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 14,
@@ -743,7 +743,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1P1N4/8/8/5K2 w - - 13 8",
           "fenAfter": "8/2k5/8/1P6/3N4/8/8/5K2 b - - 0 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Kc7 shuffled the king to c7. b5 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 16,
@@ -760,7 +760,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/3k4/8/1P6/3N4/8/8/5K2 w - - 1 9",
           "fenAfter": "8/3k4/8/1P6/8/8/2N5/5K2 b - - 2 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc2."
+          "coachText": "Kd7 stepped the king to d7. Nc2 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 18,
@@ -777,7 +777,7 @@
           "moveUci": "f1e2",
           "fenBefore": "8/4k3/8/1P6/8/8/2N5/5K2 w - - 3 10",
           "fenAfter": "8/4k3/8/1P6/8/8/2N1K3/8 b - - 4 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Ke7 brought the king to e7. Ke2 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 20,
@@ -794,7 +794,7 @@
           "moveUci": "c2e1",
           "fenBefore": "8/8/5k2/1P6/8/8/2N1K3/8 w - - 5 11",
           "fenAfter": "8/8/5k2/1P6/8/8/4K3/4N3 b - - 6 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne1."
+          "coachText": "Kf6 shifted the king to f6. Ne1 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 22,
@@ -811,7 +811,7 @@
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/1P2k3/8/8/4K3/4N3 w - - 7 12",
           "fenAfter": "8/8/8/1P2k3/8/5K2/8/4N3 b - - 8 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Ke5 moved the king to e5. Kf3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -975,7 +975,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
+          "coachText": "Once again, Black's blockading knight on c6 is undefended and exactly a knight's move from yours. Nxc6 wins it with check — the knight also attacks a7, so Black's king must move instead of taking back. With a full knight won for free, Black has nothing left but a bare king, and the pawn will simply walk home from here. Play Nxc6+."
         },
         {
           "ply": 2,
@@ -992,7 +992,7 @@
           "moveUci": "c6e5",
           "fenBefore": "8/8/1kN5/8/1P6/8/1K6/8 w - - 1 2",
           "fenAfter": "8/8/1k6/4N3/1P6/8/1K6/8 b - - 2 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne5."
+          "coachText": "Kb6 moved the king to b6. Ne5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -1009,7 +1009,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/1k2N3/1P6/8/1K6/8 w - - 3 3",
           "fenAfter": "8/8/8/1k2N3/1P6/2K5/8/8 b - - 4 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kb5 shuffled the king to b5. Kc3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 6,
@@ -1026,7 +1026,7 @@
           "moveUci": "e5f7",
           "fenBefore": "8/8/k7/4N3/1P6/2K5/8/8 w - - 5 4",
           "fenAfter": "8/5N2/k7/8/1P6/2K5/8/8 b - - 6 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf7."
+          "coachText": "Ka6 stepped the king to a6. Nf7 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -1043,7 +1043,7 @@
           "moveUci": "f7h8",
           "fenBefore": "8/5N2/1k6/8/1P6/2K5/8/8 w - - 7 5",
           "fenAfter": "7N/8/1k6/8/1P6/2K5/8/8 b - - 8 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nh8."
+          "coachText": "Kb6 brought the king to b6. Nh8 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 10,
@@ -1060,7 +1060,7 @@
           "moveUci": "h8f7",
           "fenBefore": "7N/8/2k5/8/1P6/2K5/8/8 w - - 9 6",
           "fenAfter": "8/5N2/2k5/8/1P6/2K5/8/8 b - - 10 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf7."
+          "coachText": "Kc6 shifted the king to c6. Nf7 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 12,
@@ -1077,7 +1077,7 @@
           "moveUci": "f7h6",
           "fenBefore": "8/1k3N2/8/8/1P6/2K5/8/8 w - - 11 7",
           "fenAfter": "8/1k6/7N/8/1P6/2K5/8/8 b - - 12 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the knight’s jump to cover several threats at once.\n\nPlay Nh6."
+          "coachText": "Kb7 moved the king to b7. Nh6 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 14,
@@ -1094,7 +1094,7 @@
           "moveUci": "h6f5",
           "fenBefore": "2k5/8/7N/8/1P6/2K5/8/8 w - - 13 8",
           "fenAfter": "2k5/8/8/5N2/1P6/2K5/8/8 b - - 14 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf5."
+          "coachText": "Kc8 shuffled the king to c8. Nf5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 16,
@@ -1111,7 +1111,7 @@
           "moveUci": "f5h4",
           "fenBefore": "1k6/8/8/5N2/1P6/2K5/8/8 w - - 15 9",
           "fenAfter": "1k6/8/8/8/1P5N/2K5/8/8 b - - 16 9",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nh4."
+          "coachText": "Kb8 stepped the king to b8. Nh4 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 18,
@@ -1128,7 +1128,7 @@
           "moveUci": "h4f3",
           "fenBefore": "8/1k6/8/8/1P5N/2K5/8/8 w - - 17 10",
           "fenAfter": "8/1k6/8/8/1P6/2K2N2/8/8 b - - 18 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf3."
+          "coachText": "Kb7 brought the king to b7. Nf3 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 20,
@@ -1145,7 +1145,7 @@
           "moveUci": "f3e5",
           "fenBefore": "k7/8/8/8/1P6/2K2N2/8/8 w - - 19 11",
           "fenAfter": "k7/8/8/4N3/1P6/2K5/8/8 b - - 20 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Ne5."
+          "coachText": "Ka8 shifted the king to a8. Ne5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 22,
@@ -1162,7 +1162,7 @@
           "moveUci": "c3d3",
           "fenBefore": "8/1k6/8/4N3/1P6/2K5/8/8 w - - 21 12",
           "fenAfter": "8/1k6/8/4N3/1P6/3K4/8/8 b - - 22 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Kb7 moved the king to b7. Kd3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -1312,7 +1312,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/1K6/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
+          "coachText": "Black's knight on c6 is guarding the d-pawn's path, but it's undefended and sitting right next to your own knight on b4. Nxc6 captures it with check — a knight on c6 also covers d8 — so Black's king has to step aside instead of recapturing. That leaves Black with nothing but a bare king facing your knight and pawn, a straightforward win. Play Nxc6+."
         },
         {
           "ply": 2,
@@ -1329,7 +1329,7 @@
           "moveUci": "b3a2",
           "fenBefore": "4k3/8/2N5/8/3P4/1K6/8/8 w - - 1 2",
           "fenAfter": "4k3/8/2N5/8/3P4/8/K7/8 b - - 2 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Ke8 moved the king to e8. Ka2 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 4,
@@ -1346,7 +1346,7 @@
           "moveUci": "c6b4",
           "fenBefore": "8/3k4/2N5/8/3P4/8/K7/8 w - - 3 3",
           "fenAfter": "8/3k4/8/8/1N1P4/8/K7/8 b - - 4 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb4."
+          "coachText": "Kd7 shuffled the king to d7. Nb4 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 6,
@@ -1363,7 +1363,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/8/8/1N1P4/8/K7/8 w - - 5 4",
           "fenAfter": "3k4/8/2N5/8/3P4/8/K7/8 b - - 6 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Give check and make the king move before it can organise any counterplay.\n\nPlay Nc6+."
+          "coachText": "Kd8 stepped the king to d8. Nc6+ lands with check, gaining a tempo since the bare king can't create any counterplay of its own."
         },
         {
           "ply": 8,
@@ -1380,7 +1380,7 @@
           "moveUci": "c6e5",
           "fenBefore": "8/2k5/2N5/8/3P4/8/K7/8 w - - 7 5",
           "fenAfter": "8/2k5/8/4N3/3P4/8/K7/8 b - - 8 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne5."
+          "coachText": "Kc7 brought the king to c7. Ne5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 10,
@@ -1397,7 +1397,7 @@
           "moveUci": "a2b3",
           "fenBefore": "3k4/8/8/4N3/3P4/8/K7/8 w - - 9 6",
           "fenAfter": "3k4/8/8/4N3/3P4/1K6/8/8 b - - 10 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd8 shifted the king to d8. Kb3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 12,
@@ -1414,7 +1414,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/2k5/8/4N3/3P4/1K6/8/8 w - - 11 7",
           "fenAfter": "8/2k5/8/4N3/3P4/2K5/8/8 b - - 12 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kc7 moved the king to c7. Kc3 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 14,
@@ -1431,7 +1431,7 @@
           "moveUci": "e5d3",
           "fenBefore": "1k6/8/8/4N3/3P4/2K5/8/8 w - - 13 8",
           "fenAfter": "1k6/8/8/8/3P4/2KN4/8/8 b - - 14 8",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Kb8 shuffled the king to b8. Nd3 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 16,
@@ -1448,7 +1448,7 @@
           "moveUci": "d3c5",
           "fenBefore": "8/2k5/8/8/3P4/2KN4/8/8 w - - 15 9",
           "fenAfter": "8/2k5/8/2N5/3P4/2K5/8/8 b - - 16 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc5."
+          "coachText": "Kc7 stepped the king to c7. Nc5 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 18,
@@ -1465,7 +1465,7 @@
           "moveUci": "c3d2",
           "fenBefore": "2k5/8/8/2N5/3P4/2K5/8/8 w - - 17 10",
           "fenAfter": "2k5/8/8/2N5/3P4/8/3K4/8 b - - 18 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Kc8 brought the king to c8. Kd2 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 20,
@@ -1482,7 +1482,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/2k5/8/2N5/3P4/8/3K4/8 w - - 19 11",
           "fenAfter": "8/2k5/8/2N5/3P4/3K4/8/8 b - - 20 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Kc7 shifted the king to c7. Kd3 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 22,
@@ -1499,7 +1499,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/8/2k5/2N5/3P4/3K4/8/8 w - - 21 12",
           "fenAfter": "8/8/2k5/2N5/3P4/8/3K4/8 b - - 22 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Kc6 moved the king to c6. Kd2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -1677,7 +1677,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
+          "coachText": "Same story here: Black's blockading knight on c6 is undefended and a single hop away from yours on b4. Nxc6 wins it for free, and it comes with check since the knight also reaches d8. Down a full piece with a bare king left, Black has no way to stop the pawn or your knight from finishing the job — completely winning. Play Nxc6+."
         },
         {
           "ply": 2,
@@ -1694,7 +1694,7 @@
           "moveUci": "c6b4",
           "fenBefore": "8/2k5/2N5/8/3P4/8/3K4/8 w - - 1 2",
           "fenAfter": "8/2k5/8/8/1N1P4/8/3K4/8 b - - 2 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb4."
+          "coachText": "Kc7 moved the king to c7. Nb4 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -1711,7 +1711,7 @@
           "moveUci": "b4a6",
           "fenBefore": "1k6/8/8/8/1N1P4/8/3K4/8 w - - 3 3",
           "fenAfter": "1k6/8/N7/8/3P4/8/3K4/8 b - - 4 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Give check and make the king move before it can organise any counterplay.\n\nPlay Na6+."
+          "coachText": "Kb8 shuffled the king to b8. Na6+ checks again, and with no pieces left to help, Black's king simply has to keep giving ground."
         },
         {
           "ply": 6,
@@ -1728,7 +1728,7 @@
           "moveUci": "a6b4",
           "fenBefore": "8/k7/N7/8/3P4/8/3K4/8 w - - 5 4",
           "fenAfter": "8/k7/8/8/1N1P4/8/3K4/8 b - - 6 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nb4."
+          "coachText": "Ka7 stepped the king to a7. Nb4 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -1745,7 +1745,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/8/1k6/8/1N1P4/8/3K4/8 w - - 7 5",
           "fenAfter": "8/8/1k6/8/1N1P4/3K4/8/8 b - - 8 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Kb6 brought the king to b6. Kd3 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -1762,7 +1762,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/1k6/8/8/1N1P4/3K4/8/8 w - - 9 6",
           "fenAfter": "8/1k6/8/8/3P4/3K4/N7/8 b - - 10 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Na2."
+          "coachText": "Kb7 shifted the king to b7. Na2 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 12,
@@ -1779,7 +1779,7 @@
           "moveUci": "d4d5",
           "fenBefore": "2k5/8/8/8/3P4/3K4/N7/8 w - - 11 7",
           "fenAfter": "2k5/8/8/3P4/8/3K4/N7/8 b - - 0 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Advance the pawn while the pieces still support its route.\n\nPlay d5."
+          "coachText": "Kc8 moved the king to c8. d5 continues the pawn's march, since the bare king has no way to interfere."
         },
         {
           "ply": 14,
@@ -1796,7 +1796,7 @@
           "moveUci": "d3c2",
           "fenBefore": "1k6/8/8/3P4/8/3K4/N7/8 w - - 1 8",
           "fenAfter": "1k6/8/8/3P4/8/8/N1K5/8 b - - 2 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Kb8 shuffled the king to b8. Kc2 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 16,
@@ -1813,7 +1813,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/2k5/8/3P4/8/8/N1K5/8 w - - 3 9",
           "fenAfter": "8/2k5/8/3P4/8/3K4/N7/8 b - - 4 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Kc7 stepped the king to c7. Kd3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 18,
@@ -1830,7 +1830,7 @@
           "moveUci": "a2c3",
           "fenBefore": "3k4/8/8/3P4/8/3K4/N7/8 w - - 5 10",
           "fenAfter": "3k4/8/8/3P4/8/2NK4/8/8 b - - 6 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc3."
+          "coachText": "Kd8 brought the king to d8. Nc3 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 20,
@@ -1847,7 +1847,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/2k5/8/3P4/8/2NK4/8/8 w - - 7 11",
           "fenAfter": "8/2k5/8/3P4/8/2N5/4K3/8 b - - 8 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kc7 shifted the king to c7. Ke2 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 22,
@@ -1864,7 +1864,7 @@
           "moveUci": "e2f2",
           "fenBefore": "2k5/8/8/3P4/8/2N5/4K3/8 w - - 9 12",
           "fenAfter": "2k5/8/8/3P4/8/2N5/5K2/8 b - - 10 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
+          "coachText": "Kc8 moved the king to c8. Kf2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -2042,7 +2042,7 @@
           "moveUci": "f4e6",
           "fenBefore": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/4N3/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxe6+."
+          "coachText": "Black's knight on e6 is meant to be blockading the d-pawn, but it's undefended and just a knight's move from f4. Nxe6 captures it with check, since the knight also covers d8, so the king can't recapture. Winning that knight outright leaves Black with a bare king against your extra knight and pawn — a clean, easy win. Play Nxe6+."
         },
         {
           "ply": 2,
@@ -2059,7 +2059,7 @@
           "moveUci": "e6f4",
           "fenBefore": "8/3k4/4N3/8/3P4/8/3K4/8 w - - 1 2",
           "fenAfter": "8/3k4/8/8/3P1N2/8/3K4/8 b - - 2 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nf4."
+          "coachText": "Kd7 moved the king to d7. Nf4 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -2076,7 +2076,7 @@
           "moveUci": "d2e1",
           "fenBefore": "8/8/2k5/8/3P1N2/8/3K4/8 w - - 3 3",
           "fenAfter": "8/8/2k5/8/3P1N2/8/8/4K3 b - - 4 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ke1."
+          "coachText": "Kc6 shuffled the king to c6. Ke1 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 6,
@@ -2093,7 +2093,7 @@
           "moveUci": "f4e2",
           "fenBefore": "8/2k5/8/8/3P1N2/8/8/4K3 w - - 5 4",
           "fenAfter": "8/2k5/8/8/3P4/8/4N3/4K3 b - - 6 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the knight’s jump to cover several threats at once.\n\nPlay Ne2."
+          "coachText": "Kc7 stepped the king to c7. Ne2 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 8,
@@ -2110,7 +2110,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/8/3k4/8/3P4/8/4N3/4K3 w - - 7 5",
           "fenAfter": "8/8/3k4/8/3P4/8/4N3/5K2 b - - 8 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf1."
+          "coachText": "Kd6 brought the king to d6. Kf1 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -2127,7 +2127,7 @@
           "moveUci": "f1f2",
           "fenBefore": "8/8/8/3k4/3P4/8/4N3/5K2 w - - 9 6",
           "fenAfter": "8/8/8/3k4/3P4/8/4NK2/8 b - - 10 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Kd5 shifted the king to d5. Kf2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 12,
@@ -2144,7 +2144,7 @@
           "moveUci": "f2g1",
           "fenBefore": "8/8/4k3/8/3P4/8/4NK2/8 w - - 11 7",
           "fenAfter": "8/8/4k3/8/3P4/8/4N3/6K1 b - - 12 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Ke6 moved the king to e6. Kg1 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 14,
@@ -2161,7 +2161,7 @@
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/5k2/3P4/8/4N3/6K1 w - - 13 8",
           "fenAfter": "8/8/8/5k2/3P4/8/4N3/5K2 b - - 14 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
+          "coachText": "Kf5 shuffled the king to f5. Kf1 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 16,
@@ -2178,7 +2178,7 @@
           "moveUci": "f1f2",
           "fenBefore": "8/8/5k2/8/3P4/8/4N3/5K2 w - - 15 9",
           "fenAfter": "8/8/5k2/8/3P4/8/4NK2/8 b - - 16 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
+          "coachText": "Kf6 stepped the king to f6. Kf2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 18,
@@ -2195,7 +2195,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/8/6k1/8/3P4/8/4NK2/8 w - - 17 10",
           "fenAfter": "8/8/6k1/8/3P4/5K2/4N3/8 b - - 18 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Kg6 brought the king to g6. Kf3 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 20,
@@ -2212,7 +2212,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/6k1/3P4/5K2/4N3/8 w - - 19 11",
           "fenAfter": "8/8/8/3P2k1/8/5K2/4N3/8 b - - 0 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
+          "coachText": "Kg5 shifted the king to g5. d5 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 22,
@@ -2229,7 +2229,7 @@
           "moveUci": "f3g2",
           "fenBefore": "8/8/6k1/3P4/8/5K2/4N3/8 w - - 1 12",
           "fenAfter": "8/8/6k1/3P4/8/8/4N1K1/8 b - - 2 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Kg6 moved the king to g6. Kg2 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -2428,7 +2428,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/1n6/1P6/8/3K4/1N6/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay b5."
+          "coachText": "Unlike the winning versions of this setup, your knight starts all the way back on b2 — too far to fork or capture anything immediately, and Black's knight on b6 is solidly defended by the king on b7. That means there's no shortcut here: with accurate defense this position is a genuine draw, and the whole game becomes about whether White can ever force a favorable trade or squeeze past the blockade. b5 pushes the pawn forward regardless, since advancing costs nothing and keeps testing whether Black finds the right responses. From here, the real test is patience."
         },
         {
           "ply": 2,
@@ -2445,7 +2445,7 @@
           "moveUci": "d3c3",
           "fenBefore": "2k5/8/1n6/1P6/8/3K4/1N6/8 w - - 1 2",
           "fenAfter": "2k5/8/1n6/1P6/8/2K5/1N6/8 b - - 2 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kc8 moved the king to c8. Kc3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -2462,7 +2462,7 @@
           "moveUci": "c3c4",
           "fenBefore": "2k5/3n4/8/1P6/8/2K5/1N6/8 w - - 3 3",
           "fenAfter": "2k5/3n4/8/1P6/2K5/8/1N6/8 b - - 4 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Nd7 rerouted the knight to d7. Kc4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -2479,7 +2479,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/1k1n4/8/1P6/2K5/8/1N6/8 w - - 5 4",
           "fenAfter": "8/1k1n4/8/1P6/1K6/8/1N6/8 b - - 6 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kb7 stepped the king to b7. Kb4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -2496,7 +2496,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/3n4/1k6/1P6/1K6/8/1N6/8 w - - 7 5",
           "fenAfter": "8/3n4/1k6/1P6/NK6/8/8/8 b - - 8 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Give check and make the king move before it can organise any counterplay.\n\nPlay Na4+."
+          "coachText": "Kb6 brought the king to b6. Na4+ checks the king, forcing an immediate reply while White keeps probing for any real chance."
         },
         {
           "ply": 10,
@@ -2513,7 +2513,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/k2n4/8/1P6/NK6/8/8/8 w - - 9 6",
           "fenAfter": "8/k2n4/1P6/8/NK6/8/8/8 b - - 0 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the check to gain a tempo and tighten the net.\n\nPlay b6+."
+          "coachText": "Ka7 shifted the king to a7. b6+ gives check, gaining a tempo, though the underlying drawn nature of the position doesn't change."
         },
         {
           "ply": 12,
@@ -2530,7 +2530,7 @@
           "moveUci": "a4b6",
           "fenBefore": "8/k7/1n6/8/NK6/8/8/8 w - - 0 7",
           "fenAfter": "8/k7/1N6/8/1K6/8/8/8 b - - 0 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxb6."
+          "coachText": "Nxb6 grabbed the pawn on b6. Nxb6 captures on b6, and the trade doesn't change the verdict: the position still holds as a draw with accurate play."
         },
         {
           "ply": 14,
@@ -2547,7 +2547,7 @@
           "moveUci": "b4b3",
           "fenBefore": "8/8/1k6/8/1K6/8/8/8 w - - 0 8",
           "fenAfter": "8/8/1k6/8/8/1K6/8/8 b - - 1 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kxb6 grabbed the knight on b6. Kb3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -2564,7 +2564,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/k7/8/1K6/8/8 w - - 2 9",
           "fenAfter": "8/8/8/k7/8/2K5/8/8 b - - 3 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Ka5 stepped the king to a5. Kc3 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -2581,7 +2581,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/1k6/8/2K5/8/8 w - - 4 10",
           "fenAfter": "8/8/8/1k6/8/1K6/8/8 b - - 5 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb5 brought the king to b5. Kb3 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -2598,7 +2598,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/8/8 w - - 6 11",
           "fenAfter": "8/8/8/2k5/8/K7/8/8 b - - 7 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Kc5 shifted the king to c5. Ka3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -2615,7 +2615,7 @@
           "moveUci": "a3a2",
           "fenBefore": "8/8/8/1k6/8/K7/8/8 w - - 8 12",
           "fenAfter": "8/8/8/1k6/8/8/K7/8 b - - 9 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "Kb5 moved the king to b5. Ka2 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -2814,7 +2814,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
+          "coachText": "Black's knight on b6 is defended by the king on a7, and your own knight is still parked on b2, much too far away for any quick tactic. With no free win available, this is a genuine draw if Black defends correctly — the position only tips White's way if Black's pieces ever lose coordination. Kd4 starts by centralizing your king, since there's no rush to commit the knight or pawn yet. The plan from here is simply to improve everything and probe for a mistake."
         },
         {
           "ply": 2,
@@ -2831,7 +2831,7 @@
           "moveUci": "d4e5",
           "fenBefore": "1k6/8/1n6/8/1P1K4/8/1N6/8 w - - 2 2",
           "fenAfter": "1k6/8/1n6/4K3/1P6/8/1N6/8 b - - 3 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kb8 moved the king to b8. Ke5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -2848,7 +2848,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/1n6/4K3/1P6/8/1N6/8 w - - 4 3",
           "fenAfter": "8/2k5/1n6/1P2K3/8/8/1N6/8 b - - 0 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Kc7 shuffled the king to c7. b5 advances the pawn — it costs nothing to keep probing, even though the position remains a draw with correct play."
         },
         {
           "ply": 6,
@@ -2865,7 +2865,7 @@
           "moveUci": "b2d1",
           "fenBefore": "8/1k6/1n6/1P2K3/8/8/1N6/8 w - - 1 4",
           "fenAfter": "8/1k6/1n6/1P2K3/8/8/8/3N4 b - - 2 4",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd1."
+          "coachText": "Kb7 stepped the king to b7. Nd1 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -2882,7 +2882,7 @@
           "moveUci": "e5d6",
           "fenBefore": "k7/8/1n6/1P2K3/8/8/8/3N4 w - - 3 5",
           "fenAfter": "k7/8/1n1K4/1P6/8/8/8/3N4 b - - 4 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Ka8 brought the king to a8. Kd6 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -2899,7 +2899,7 @@
           "moveUci": "d1c3",
           "fenBefore": "8/1k6/1n1K4/1P6/8/8/8/3N4 w - - 5 6",
           "fenAfter": "8/1k6/1n1K4/1P6/8/2N5/8/8 b - - 6 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Nc3."
+          "coachText": "Kb7 shifted the king to b7. Nc3 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -2916,7 +2916,7 @@
           "moveUci": "c3a4",
           "fenBefore": "n7/1k6/3K4/1P6/8/2N5/8/8 w - - 7 7",
           "fenAfter": "n7/1k6/3K4/1P6/N7/8/8/8 b - - 8 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Na4."
+          "coachText": "Na8 hopped the knight to a8. Na4 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -2933,7 +2933,7 @@
           "moveUci": "a4c5",
           "fenBefore": "8/1k6/1n1K4/1P6/N7/8/8/8 w - - 9 8",
           "fenAfter": "8/1k6/1n1K4/1PN5/8/8/8/8 b - - 10 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Give check and make the king move before it can organise any counterplay.\n\nPlay Nc5+."
+          "coachText": "Nb6 rerouted the knight to b6. Nc5+ gives check, gaining a tempo, though the underlying drawn nature of the position doesn't change."
         },
         {
           "ply": 16,
@@ -2950,7 +2950,7 @@
           "moveUci": "d6c6",
           "fenBefore": "1k6/8/1n1K4/1PN5/8/8/8/8 w - - 11 9",
           "fenAfter": "1k6/8/1nK5/1PN5/8/8/8/8 b - - 12 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Kb8 stepped the king to b8. Kc6 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -2967,7 +2967,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/k7/1nK5/1PN5/8/8/8/8 w - - 13 10",
           "fenAfter": "8/k1K5/1n6/1PN5/8/8/8/8 b - - 14 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
+          "coachText": "Ka7 brought the king to a7. Kc7 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -2984,7 +2984,7 @@
           "moveUci": "c7c6",
           "fenBefore": "n7/k1K5/8/1PN5/8/8/8/8 w - - 15 11",
           "fenAfter": "n7/k7/2K5/1PN5/8/8/8/8 b - - 16 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Na8+ landed on a8 with check. Kc6 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -3001,7 +3001,7 @@
           "moveUci": "b5b6",
           "fenBefore": "nk6/8/2K5/1PN5/8/8/8/8 w - - 17 12",
           "fenAfter": "nk6/8/1PK5/2N5/8/8/8/8 b - - 0 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Kb8 moved the king to b8. b6 pushes the pawn forward to keep testing whether Black finds the accurate defensive response."
         },
         {
           "ply": 24,
@@ -3186,7 +3186,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/2k5/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
+          "coachText": "Black's knight on b6 is defended this time by the king on c7, and your knight is still sitting passively on b2. There's no immediate tactic available, so this is a real draw with correct defense — White's only chance is to slowly improve and hope for an inaccuracy. Kd4 begins that process by bringing your king toward the center. Nothing needs to be rushed from here."
         },
         {
           "ply": 2,
@@ -3203,7 +3203,7 @@
           "moveUci": "b2c4",
           "fenBefore": "8/8/1nk5/8/1P1K4/8/1N6/8 w - - 2 2",
           "fenAfter": "8/8/1nk5/8/1PNK4/8/8/8 b - - 3 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc4."
+          "coachText": "Kc6 moved the king to c6. Nc4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 4,
@@ -3220,7 +3220,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/1n6/1k6/1PNK4/8/8/8 w - - 4 3",
           "fenAfter": "8/8/1n6/1k2K3/1PN5/8/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kb5 shuffled the king to b5. Ke5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -3237,7 +3237,7 @@
           "moveUci": "e5d4",
           "fenBefore": "n7/8/8/1k2K3/1PN5/8/8/8 w - - 6 4",
           "fenAfter": "n7/8/8/1k6/1PNK4/8/8/8 b - - 7 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Na8 jumped the knight to a8. Kd4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -3254,7 +3254,7 @@
           "moveUci": "c4b2",
           "fenBefore": "n7/8/8/8/1kNK4/8/8/8 w - - 0 5",
           "fenAfter": "n7/8/8/8/1k1K4/8/1N6/8 b - - 1 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Nb2."
+          "coachText": "Kxb4 grabbed the pawn on b4. Nb2 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 10,
@@ -3271,7 +3271,7 @@
           "moveUci": "d4e5",
           "fenBefore": "n7/8/8/1k6/3K4/8/1N6/8 w - - 2 6",
           "fenAfter": "n7/8/8/1k2K3/8/8/1N6/8 b - - 3 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kb5 shifted the king to b5. Ke5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -3288,7 +3288,7 @@
           "moveUci": "b2d3",
           "fenBefore": "8/2n5/8/1k2K3/8/8/1N6/8 w - - 4 7",
           "fenAfter": "8/2n5/8/1k2K3/8/3N4/8/8 b - - 5 7",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Nc7 hopped the knight to c7. Nd3 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -3305,7 +3305,7 @@
           "moveUci": "d3f4",
           "fenBefore": "8/2n5/8/4K3/2k5/3N4/8/8 w - - 6 8",
           "fenAfter": "8/2n5/8/4K3/2k2N2/8/8/8 b - - 7 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf4."
+          "coachText": "Kc4 shuffled the king to c4. Nf4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 16,
@@ -3322,7 +3322,7 @@
           "moveUci": "f4h5",
           "fenBefore": "8/8/8/1n2K3/2k2N2/8/8/8 w - - 8 9",
           "fenAfter": "8/8/8/1n2K2N/2k5/8/8/8 b - - 9 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the knight’s jump to cover several threats at once.\n\nPlay Nh5."
+          "coachText": "Nb5 jumped the knight to b5. Nh5 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 18,
@@ -3339,7 +3339,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K2N/2k5/n7/8/8 w - - 10 10",
           "fenAfter": "8/8/8/7N/2k1K3/n7/8/8 b - - 11 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Na3 shifted the knight to a3. Ke4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -3356,7 +3356,7 @@
           "moveUci": "h5g3",
           "fenBefore": "8/8/8/7N/2k1K3/8/8/1n6 w - - 12 11",
           "fenAfter": "8/8/8/8/2k1K3/6N1/8/1n6 b - - 13 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng3."
+          "coachText": "Nb1 brought the knight to b1. Ng3 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 22,
@@ -3373,7 +3373,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/8/2k1K3/2n3N1/8/8 w - - 14 12",
           "fenAfter": "8/8/8/4K3/2k5/2n3N1/8/8 b - - 15 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Nc3+ landed on c3 with check. Ke5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -3572,7 +3572,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/8/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
+          "coachText": "Black's knight on b6 is actually undefended here, but that doesn't matter yet — your own knight is stuck on b2, much too far away to exploit it, so there's no free capture available. Both sides need time to maneuver, and if Black regroups the knight to a safer square in time, this holds as a draw. Kd4 starts your king toward the center while the position is still quiet. Watch for a chance to catch that knight if Black is ever too slow to protect it."
         },
         {
           "ply": 2,
@@ -3589,7 +3589,7 @@
           "moveUci": "d4c4",
           "fenBefore": "1k6/3n4/8/8/1P1K4/8/1N6/8 w - - 2 2",
           "fenAfter": "1k6/3n4/8/8/1PK5/8/1N6/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Nd7 hopped the knight to d7. Kc4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -3606,7 +3606,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/k2n4/8/8/1PK5/8/1N6/8 w - - 4 3",
           "fenAfter": "8/k2n4/8/1K6/1P6/8/1N6/8 b - - 5 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Ka7 shuffled the king to a7. Kb5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -3623,7 +3623,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/k7/8/1K2n3/1P6/8/1N6/8 w - - 6 4",
           "fenAfter": "8/k7/8/K3n3/1P6/8/1N6/8 b - - 7 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka5."
+          "coachText": "Ne5 jumped the knight to e5. Ka5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -3640,7 +3640,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/1k6/8/K3n3/1P6/8/1N6/8 w - - 8 5",
           "fenAfter": "8/1k6/8/1K2n3/1P6/8/1N6/8 b - - 9 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kb7 brought the king to b7. Kb5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -3657,7 +3657,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/1k6/2n5/1K6/1P6/8/1N6/8 w - - 10 6",
           "fenAfter": "8/1k6/2n5/1K6/NP6/8/8/8 b - - 11 6",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Na4."
+          "coachText": "Nc6 brought the knight to c6. Na4 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -3674,7 +3674,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/NP1n4/8/8/8 w - - 12 7",
           "fenAfter": "8/1k6/8/K7/NP1n4/8/8/8 b - - 13 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Nd4+ landed on d4 with check. Ka5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 14,
@@ -3691,7 +3691,7 @@
           "moveUci": "a4c3",
           "fenBefore": "8/1k6/4n3/K7/NP6/8/8/8 w - - 14 8",
           "fenAfter": "8/1k6/4n3/K7/1P6/2N5/8/8 b - - 15 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the knight’s jump to cover several threats at once.\n\nPlay Nc3."
+          "coachText": "Ne6 rerouted the knight to e6. Nc3 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 16,
@@ -3708,7 +3708,7 @@
           "moveUci": "b4b5",
           "fenBefore": "3n4/1k6/8/K7/1P6/2N5/8/8 w - - 16 9",
           "fenAfter": "3n4/1k6/8/KP6/8/2N5/8/8 b - - 0 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Nd8 jumped the knight to d8. b5 advances the pawn — it costs nothing to keep probing, even though the position remains a draw with correct play."
         },
         {
           "ply": 18,
@@ -3725,7 +3725,7 @@
           "moveUci": "c3e4",
           "fenBefore": "3n4/k7/8/KP6/8/2N5/8/8 w - - 1 10",
           "fenAfter": "3n4/k7/8/KP6/4N3/8/8/8 b - - 2 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
+          "coachText": "Ka7 brought the king to a7. Ne4 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -3742,7 +3742,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/kn6/8/KP6/4N3/8/8/8 w - - 3 11",
           "fenAfter": "8/kn6/8/1P6/K3N3/8/8/8 b - - 4 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
+          "coachText": "Nb7+ landed on b7 with check. Ka4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -3759,7 +3759,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/1n6/1k6/1P6/K3N3/8/8/8 w - - 5 12",
           "fenAfter": "8/1n6/1k6/1P6/1K2N3/8/8/8 b - - 6 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
+          "coachText": "Kb6 moved the king to b6. Kb4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -3958,7 +3958,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1nk5/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
+          "coachText": "Black's knight on b7 is tucked in next to the king on c7, completely safe for now, while your own knight sits far back on b2 with no target to jump at. This is a genuine draw with accurate play — there's no shortcut like in the winning versions of this structure. Kc4 begins centralizing your king toward the action. From here, both sides maneuver, and White just watches for any careless moment."
         },
         {
           "ply": 2,
@@ -3975,7 +3975,7 @@
           "moveUci": "c4b5",
           "fenBefore": "3n4/2k5/8/8/1PK5/8/1N6/8 w - - 2 2",
           "fenAfter": "3n4/2k5/8/1K6/1P6/8/1N6/8 b - - 3 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Nd8 hopped the knight to d8. Kb5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -3992,7 +3992,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/2k5/2n5/1K6/1P6/8/1N6/8 w - - 4 3",
           "fenAfter": "8/2k5/2n5/1K6/NP6/8/8/8 b - - 5 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Na4."
+          "coachText": "Nc6 rerouted the knight to c6. Na4 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 6,
@@ -4009,7 +4009,7 @@
           "moveUci": "a4c3",
           "fenBefore": "8/3k4/2n5/1K6/NP6/8/8/8 w - - 6 4",
           "fenAfter": "8/3k4/2n5/1K6/1P6/2N5/8/8 b - - 7 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc3."
+          "coachText": "Kd7 stepped the king to d7. Nc3 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -4026,7 +4026,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/2nk4/1K6/1P6/2N5/8/8 w - - 8 5",
           "fenAfter": "8/8/2nk4/8/1PK5/2N5/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kd6 brought the king to d6. Kc4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -4043,7 +4043,7 @@
           "moveUci": "c3e4",
           "fenBefore": "1n6/8/3k4/8/1PK5/2N5/8/8 w - - 10 6",
           "fenAfter": "1n6/8/3k4/8/1PK1N3/8/8/8 b - - 11 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the check to gain a tempo and tighten the net.\n\nPlay Ne4+."
+          "coachText": "Nb8 brought the knight to b8. Ne4+ gives check, gaining a tempo, though the underlying drawn nature of the position doesn't change."
         },
         {
           "ply": 12,
@@ -4060,7 +4060,7 @@
           "moveUci": "b4b5",
           "fenBefore": "1n6/8/2k5/8/1PK1N3/8/8/8 w - - 12 7",
           "fenAfter": "1n6/8/2k5/1P6/2K1N3/8/8/8 b - - 0 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay b5+."
+          "coachText": "Kc6 moved the king to c6. b5+ checks the king, forcing an immediate reply while White keeps probing for any real chance."
         },
         {
           "ply": 14,
@@ -4077,7 +4077,7 @@
           "moveUci": "c4b4",
           "fenBefore": "1n6/2k5/8/1P6/2K1N3/8/8/8 w - - 1 8",
           "fenAfter": "1n6/2k5/8/1P6/1K2N3/8/8/8 b - - 2 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kc7 shuffled the king to c7. Kb4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -4094,7 +4094,7 @@
           "moveUci": "e4c5",
           "fenBefore": "8/2kn4/8/1P6/1K2N3/8/8/8 w - - 3 9",
           "fenAfter": "8/2kn4/8/1PN5/1K6/8/8/8 b - - 4 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
+          "coachText": "Nd7 jumped the knight to d7. Nc5 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 18,
@@ -4111,7 +4111,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/2k5/8/1Pn5/1K6/8/8/8 w - - 0 10",
           "fenAfter": "8/2k5/8/1Pn5/2K5/8/8/8 b - - 1 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Nxc5 grabbed the knight on c5. Kc4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -4128,7 +4128,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/2k5/8/1P6/2K1n3/8/8/8 w - - 2 11",
           "fenAfter": "8/2k5/8/1P6/4n3/1K6/8/8 b - - 3 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Ne4 brought the knight to e4. Kb3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -4145,7 +4145,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/1k6/1P6/4n3/1K6/8/8 w - - 4 12",
           "fenAfter": "8/8/1k6/1P6/4n3/8/2K5/8 b - - 5 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Kb6 moved the king to b6. Kc2 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -4344,7 +4344,7 @@
           "moveUci": "d3c4",
           "fenBefore": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/1n6/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
+          "coachText": "Black's knight on b7 sits right next to the king on b8, well defended, and your knight is still on b2 with nothing to attack. With no immediate tactic on offer, this holds as a draw if Black plays accurately. Kc4 starts bringing your king into the game. The rest is patient maneuvering, watching for any lapse in Black's coordination."
         },
         {
           "ply": 2,
@@ -4361,7 +4361,7 @@
           "moveUci": "c4b5",
           "fenBefore": "1k1n4/8/8/8/1PK5/8/1N6/8 w - - 2 2",
           "fenAfter": "1k1n4/8/8/1K6/1P6/8/1N6/8 b - - 3 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Nd8 hopped the knight to d8. Kb5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -4378,7 +4378,7 @@
           "moveUci": "b2c4",
           "fenBefore": "3n4/1k6/8/1K6/1P6/8/1N6/8 w - - 4 3",
           "fenAfter": "3n4/1k6/8/1K6/1PN5/8/8/8 b - - 5 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc4."
+          "coachText": "Kb7 shuffled the king to b7. Nc4 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 6,
@@ -4395,7 +4395,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/1k6/2n5/1K6/1PN5/8/8/8 w - - 6 4",
           "fenAfter": "8/1k6/2n5/2K5/1PN5/8/8/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Nc6 jumped the knight to c6. Kc5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -4412,7 +4412,7 @@
           "moveUci": "c4d6",
           "fenBefore": "1n6/1k6/8/2K5/1PN5/8/8/8 w - - 8 5",
           "fenAfter": "1n6/1k6/3N4/2K5/1P6/8/8/8 b - - 9 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the check to gain a tempo and tighten the net.\n\nPlay Nd6+."
+          "coachText": "Nb8 shifted the knight to b8. Nd6+ checks the king, forcing an immediate reply while White keeps probing for any real chance."
         },
         {
           "ply": 10,
@@ -4429,7 +4429,7 @@
           "moveUci": "d6f7",
           "fenBefore": "1n6/2k5/3N4/2K5/1P6/8/8/8 w - - 10 6",
           "fenAfter": "1n6/2k2N2/8/2K5/1P6/8/8/8 b - - 11 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the knight’s jump to cover several threats at once.\n\nPlay Nf7."
+          "coachText": "Kc7 shifted the king to c7. Nf7 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -4446,7 +4446,7 @@
           "moveUci": "f7e5",
           "fenBefore": "1n6/1k3N2/8/2K5/1P6/8/8/8 w - - 12 7",
           "fenAfter": "1n6/1k6/8/2K1N3/1P6/8/8/8 b - - 13 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ne5."
+          "coachText": "Kb7 moved the king to b7. Ne5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -4463,7 +4463,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/n7/2K1N3/1P6/8/8/8 w - - 14 8",
           "fenAfter": "8/1k6/n7/1K2N3/1P6/8/8/8 b - - 15 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Na6+ landed on a6 with check. Kb5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -4480,7 +4480,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1kn5/8/1K2N3/1P6/8/8/8 w - - 16 9",
           "fenAfter": "8/1kn5/8/K3N3/1P6/8/8/8 b - - 17 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Nc7+ landed on c7 with check. Ka5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -4497,7 +4497,7 @@
           "moveUci": "e5f3",
           "fenBefore": "8/1k6/8/K2nN3/1P6/8/8/8 w - - 18 10",
           "fenAfter": "8/1k6/8/K2n4/1P6/5N2/8/8 b - - 19 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the knight’s jump to cover several threats at once.\n\nPlay Nf3."
+          "coachText": "Nd5 shifted the knight to d5. Nf3 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -4514,7 +4514,7 @@
           "moveUci": "f3h4",
           "fenBefore": "2k5/8/8/K2n4/1P6/5N2/8/8 w - - 20 11",
           "fenAfter": "2k5/8/8/K2n4/1P5N/8/8/8 b - - 21 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nh4."
+          "coachText": "Kc8 shifted the king to c8. Nh4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 22,
@@ -4531,7 +4531,7 @@
           "moveUci": "h4g6",
           "fenBefore": "1k6/8/8/K2n4/1P5N/8/8/8 w - - 22 12",
           "fenAfter": "1k6/8/6N1/K2n4/1P6/8/8/8 b - - 23 12",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng6."
+          "coachText": "Kb8 moved the king to b8. Ng6 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 24,
@@ -4709,7 +4709,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
+          "coachText": "Black's knight sits on a6 this time, still defended by the king on b7, and your own knight remains on b2 with no immediate way to strike. That means this is another genuine draw with correct defense — no free tactic decides it early. Kc4 starts the same plan as always: bring the king forward and look for chances. Patience is the whole game plan from here."
         },
         {
           "ply": 2,
@@ -4726,7 +4726,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/1kn5/8/8/1PK5/8/1N6/8 w - - 2 2",
           "fenAfter": "8/1kn5/8/2K5/1P6/8/1N6/8 b - - 3 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Nc7 hopped the knight to c7. Kc5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -4743,7 +4743,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/1k6/4n3/2K5/1P6/8/1N6/8 w - - 4 3",
           "fenAfter": "8/1k6/3Kn3/8/1P6/8/1N6/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Ne6+ landed on e6 with check. Kd6 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -4760,7 +4760,7 @@
           "moveUci": "b2c4",
           "fenBefore": "8/1k6/3K4/6n1/1P6/8/1N6/8 w - - 6 4",
           "fenAfter": "8/1k6/3K4/6n1/1PN5/8/8/8 b - - 7 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc4."
+          "coachText": "Ng5 jumped the knight to g5. Nc4 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -4777,7 +4777,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/1k6/3K4/8/1PN1n3/8/8/8 w - - 8 5",
           "fenAfter": "8/1k6/8/3K4/1PN1n3/8/8/8 b - - 9 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Ne4+ landed on e4 with check. Kd5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -4794,7 +4794,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/1k6/8/3K4/1PN5/2n5/8/8 w - - 10 6",
           "fenAfter": "8/1k6/8/2K5/1PN5/2n5/8/8 b - - 11 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Nc3+ landed on c3 with check. Kc5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -4811,7 +4811,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/8/2K5/1PN1n3/8/8/8 w - - 12 7",
           "fenAfter": "8/1k6/8/1K6/1PN1n3/8/8/8 b - - 13 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Ne4+ landed on e4 with check. Kb5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 14,
@@ -4828,7 +4828,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/1PN5/2n5/8/8 w - - 14 8",
           "fenAfter": "8/1k6/8/K7/1PN5/2n5/8/8 b - - 15 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Nc3+ landed on c3 with check. Ka5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -4845,7 +4845,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/1k6/8/K7/1PN1n3/8/8/8 w - - 16 9",
           "fenAfter": "8/1k6/8/8/KPN1n3/8/8/8 b - - 17 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
+          "coachText": "Ne4 jumped the knight to e4. Ka4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -4862,7 +4862,7 @@
           "moveUci": "c4b2",
           "fenBefore": "8/8/2k5/8/KPN1n3/8/8/8 w - - 18 10",
           "fenAfter": "8/8/2k5/8/KP2n3/8/1N6/8 b - - 19 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb2."
+          "coachText": "Kc6 brought the king to c6. Nb2 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -4879,7 +4879,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/2kn4/8/KP6/8/1N6/8 w - - 20 11",
           "fenAfter": "8/8/2kn4/K7/1P6/8/1N6/8 b - - 21 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Nd6 brought the knight to d6. Ka5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -4896,7 +4896,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/1k6/3n4/K7/1P6/8/1N6/8 w - - 22 12",
           "fenAfter": "8/1k6/3n4/K7/NP6/8/8/8 b - - 23 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Na4."
+          "coachText": "Kb7 moved the king to b7. Na4 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 24,
@@ -5095,7 +5095,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
+          "coachText": "Black's knight on a6 is defended by the king right next to it on a7, and your own knight on b2 has no target within reach. Just like the other drawn setups, there's no shortcut — this holds with accurate defense. Kc4 begins centralizing your king toward the action. From here it's a battle of patience and precision on both sides."
         },
         {
           "ply": 2,
@@ -5112,7 +5112,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/8/nk6/8/1PK5/8/1N6/8 w - - 2 2",
           "fenAfter": "8/8/nk6/8/NPK5/8/8/8 b - - 3 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Give check and make the king move before it can organise any counterplay.\n\nPlay Na4+."
+          "coachText": "Kb6 moved the king to b6. Na4+ gives check, gaining a tempo, though the underlying drawn nature of the position doesn't change."
         },
         {
           "ply": 4,
@@ -5129,7 +5129,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/2k5/n7/8/NPK5/8/8/8 w - - 4 3",
           "fenAfter": "8/2k5/n7/1K6/NP6/8/8/8 b - - 5 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Kc7 shuffled the king to c7. Kb5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -5146,7 +5146,7 @@
           "moveUci": "a4c5",
           "fenBefore": "1n6/2k5/8/1K6/NP6/8/8/8 w - - 6 4",
           "fenAfter": "1n6/2k5/8/1KN5/1P6/8/8/8 b - - 7 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the knight’s jump to cover several threats at once.\n\nPlay Nc5."
+          "coachText": "Nb8 jumped the knight to b8. Nc5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -5163,7 +5163,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/2k5/2n5/1KN5/1P6/8/8/8 w - - 8 5",
           "fenAfter": "8/2k5/2n5/1K6/1P6/3N4/8/8 b - - 9 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd3."
+          "coachText": "Nc6 shifted the knight to c6. Nd3 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 10,
@@ -5180,7 +5180,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/1k6/2n5/1K6/1P6/3N4/8/8 w - - 10 6",
           "fenAfter": "8/1k6/2n5/2K5/1P6/3N4/8/8 b - - 11 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kb7 shifted the king to b7. Kc5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -5197,7 +5197,7 @@
           "moveUci": "d3e5",
           "fenBefore": "3n4/1k6/8/2K5/1P6/3N4/8/8 w - - 12 7",
           "fenAfter": "3n4/1k6/8/2K1N3/1P6/8/8/8 b - - 13 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne5."
+          "coachText": "Nd8 hopped the knight to d8. Ne5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -5214,7 +5214,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/1k6/4n3/2K1N3/1P6/8/8/8 w - - 14 8",
           "fenAfter": "8/1k6/3Kn3/4N3/1P6/8/8/8 b - - 15 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Ne6+ landed on e6 with check. Kd6 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -5231,7 +5231,7 @@
           "moveUci": "e5d7",
           "fenBefore": "8/1kn5/3K4/4N3/1P6/8/8/8 w - - 16 9",
           "fenAfter": "8/1knN4/3K4/8/1P6/8/8/8 b - - 17 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd7."
+          "coachText": "Nc7 jumped the knight to c7. Nd7 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 18,
@@ -5248,7 +5248,7 @@
           "moveUci": "d6c5",
           "fenBefore": "4n3/1k1N4/3K4/8/1P6/8/8/8 w - - 18 10",
           "fenAfter": "4n3/1k1N4/8/2K5/1P6/8/8/8 b - - 19 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ne8+ landed on e8 with check. Kc5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -5265,7 +5265,7 @@
           "moveUci": "d7f8",
           "fenBefore": "8/1k1N2n1/8/2K5/1P6/8/8/8 w - - 20 11",
           "fenAfter": "5N2/1k4n1/8/2K5/1P6/8/8/8 b - - 21 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf8."
+          "coachText": "Ng7 brought the knight to g7. Nf8 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 22,
@@ -5282,7 +5282,7 @@
           "moveUci": "f8h7",
           "fenBefore": "4nN2/1k6/8/2K5/1P6/8/8/8 w - - 22 12",
           "fenAfter": "4n3/1k5N/8/2K5/1P6/8/8/8 b - - 23 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the knight’s jump to cover several threats at once.\n\nPlay Nh7."
+          "coachText": "Ne8 hopped the knight to e8. Nh7 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 24,
@@ -5453,7 +5453,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxb6."
+          "coachText": "Black's bishop on b6 is undefended, and it sits on the exact diagonal your own bishop already controls from d4. Bxb6 captures it outright — no trick needed, just a straightforward free piece. That leaves Black with nothing but a bare king facing your bishop and pawn, an easy win from here. Play Bxb6 and then simply escort the pawn home."
         },
         {
           "ply": 2,
@@ -5470,7 +5470,7 @@
           "moveUci": "b6a5",
           "fenBefore": "2k5/8/1B6/8/1P6/8/1K6/8 w - - 1 2",
           "fenAfter": "2k5/8/8/B7/1P6/8/1K6/8 b - - 2 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Ba5."
+          "coachText": "Kc8 moved the king to c8. Ba5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -5487,7 +5487,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/3k4/8/B7/1P6/8/1K6/8 w - - 3 3",
           "fenAfter": "8/3k4/8/B7/1P6/1K6/8/8 b - - 4 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd7 shuffled the king to d7. Kb3 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 6,
@@ -5504,7 +5504,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/4k3/8/B7/1P6/1K6/8/8 w - - 5 4",
           "fenAfter": "8/4k3/8/B7/KP6/8/8/8 b - - 6 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Ke7 stepped the king to e7. Ka4 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 8,
@@ -5521,7 +5521,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/4k3/B7/KP6/8/8/8 w - - 7 5",
           "fenAfter": "8/8/4k3/BP6/K7/8/8/8 b - - 0 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "Ke6 brought the king to e6. b5 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 10,
@@ -5538,7 +5538,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/3k4/BP6/K7/8/8/8 w - - 1 6",
           "fenAfter": "8/8/3k4/BP6/1K6/8/8/8 b - - 2 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kd6 shifted the king to d6. Kb4 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 12,
@@ -5555,7 +5555,7 @@
           "moveUci": "b4c3",
           "fenBefore": "8/8/8/BP1k4/1K6/8/8/8 w - - 3 7",
           "fenAfter": "8/8/8/BP1k4/8/2K5/8/8 b - - 4 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kd5 moved the king to d5. Kc3 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 14,
@@ -5572,7 +5572,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/BPk5/8/2K5/8/8 w - - 5 8",
           "fenAfter": "8/8/1P6/B1k5/8/2K5/8/8 b - - 0 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Kc5 shuffled the king to c5. b6 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 16,
@@ -5589,7 +5589,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/B2k4/8/2K5/8/8 w - - 1 9",
           "fenAfter": "8/1P6/8/B2k4/8/2K5/8/8 b - - 0 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Advance the pawn while the pieces still support its route.\n\nPlay b7."
+          "coachText": "Kd5 stepped the king to d5. b7 advances the pawn another square, completely safe with the king and knight covering the way."
         },
         {
           "ply": 18,
@@ -5606,7 +5606,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/B3k3/8/2K5/8/8 w - - 1 10",
           "fenAfter": "1Q6/8/8/B3k3/8/2K5/8/8 b - - 0 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q+."
+          "coachText": "Ke5 brought the king to e5. b8=Q+ promotes the pawn on b8 with check, completing the win outright."
         }
       ],
       "planCheckpoints": [],
@@ -5755,7 +5755,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxb6."
+          "coachText": "Just as before, Black's bishop on b6 is undefended and sitting right on your bishop's diagonal from d4. Bxb6 wins it for free, with no complications. That's a full piece up against a bare king — a clean, straightforward win. Play Bxb6 first, then walk the pawn home with support from your king and bishop."
         },
         {
           "ply": 2,
@@ -5772,7 +5772,7 @@
           "moveUci": "b6e3",
           "fenBefore": "8/1k6/1B6/8/1P6/3K4/8/8 w - - 1 2",
           "fenAfter": "8/1k6/8/8/1P6/3KB3/8/8 b - - 2 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be3."
+          "coachText": "Kb7 moved the king to b7. Be3 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -5789,7 +5789,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/2k5/8/1P6/3KB3/8/8 w - - 3 3",
           "fenAfter": "8/8/2k5/8/1P1K4/4B3/8/8 b - - 4 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kc6 shuffled the king to c6. Kd4 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 6,
@@ -5806,7 +5806,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/3k4/8/8/1P1K4/4B3/8/8 w - - 5 4",
           "fenAfter": "8/3k4/8/1P6/3K4/4B3/8/8 b - - 0 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "Kd7 stepped the king to d7. b5 continues the pawn's march, since the bare king has no way to interfere."
         },
         {
           "ply": 8,
@@ -5823,7 +5823,7 @@
           "moveUci": "e3c1",
           "fenBefore": "8/8/3k4/1P6/3K4/4B3/8/8 w - - 1 5",
           "fenAfter": "8/8/3k4/1P6/3K4/8/8/2B5 b - - 2 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc1."
+          "coachText": "Kd6 brought the king to d6. Bc1 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 10,
@@ -5840,7 +5840,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/4k3/8/1P6/3K4/8/8/2B5 w - - 3 6",
           "fenAfter": "8/4k3/8/1P6/3K4/8/1B6/8 b - - 4 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb2."
+          "coachText": "Ke7 shifted the king to e7. Bb2 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 12,
@@ -5857,7 +5857,7 @@
           "moveUci": "b2c1",
           "fenBefore": "8/5k2/8/1P6/3K4/8/1B6/8 w - - 5 7",
           "fenAfter": "8/5k2/8/1P6/3K4/8/8/2B5 b - - 6 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc1."
+          "coachText": "Kf7 moved the king to f7. Bc1 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 14,
@@ -5874,7 +5874,7 @@
           "moveUci": "c1g5",
           "fenBefore": "8/8/6k1/1P6/3K4/8/8/2B5 w - - 7 8",
           "fenAfter": "8/8/6k1/1P4B1/3K4/8/8/8 b - - 8 8",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg5."
+          "coachText": "Kg6 shuffled the king to g6. Bg5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 16,
@@ -5891,7 +5891,7 @@
           "moveUci": "g5c1",
           "fenBefore": "8/8/8/1P3kB1/3K4/8/8/8 w - - 9 9",
           "fenAfter": "8/8/8/1P3k2/3K4/8/8/2B5 b - - 10 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc1."
+          "coachText": "Kf5 stepped the king to f5. Bc1 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 18,
@@ -5908,7 +5908,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/8/4k3/1P6/3K4/8/8/2B5 w - - 11 10",
           "fenAfter": "8/8/4k3/1P6/4K3/8/8/2B5 b - - 12 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Ke6 brought the king to e6. Ke4 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 20,
@@ -5925,7 +5925,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/4k3/8/1P6/4K3/8/8/2B5 w - - 13 11",
           "fenAfter": "8/4k3/1P6/8/4K3/8/8/2B5 b - - 0 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Ke7 shifted the king to e7. b6 pushes the pawn forward — with Black down a full piece, nothing on the board can stop it."
         },
         {
           "ply": 22,
@@ -5942,7 +5942,7 @@
           "moveUci": "b6b7",
           "fenBefore": "5k2/8/1P6/8/4K3/8/8/2B5 w - - 1 12",
           "fenAfter": "5k2/1P6/8/8/4K3/8/8/2B5 b - - 0 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Advance the pawn while the pieces still support its route.\n\nPlay b7."
+          "coachText": "Kf8 moved the king to f8. b7 advances the pawn another square, completely safe with the king and knight covering the way."
         },
         {
           "ply": 24,
@@ -6099,7 +6099,7 @@
           "moveUci": "g4e6",
           "fenBefore": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
           "fenAfter": "4k3/8/4B3/8/4P3/2K5/8/8 b - - 0 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxe6."
+          "coachText": "Black's bishop on e6 is undefended, sitting right on the diagonal your bishop already commands from g4. Bxe6 wins it for free, no tricks required. With Black reduced to a bare king against your bishop and pawn, this position is completely winning. Play Bxe6 and then bring the pawn home."
         },
         {
           "ply": 2,
@@ -6116,7 +6116,7 @@
           "moveUci": "e6d5",
           "fenBefore": "5k2/8/4B3/8/4P3/2K5/8/8 w - - 1 2",
           "fenAfter": "5k2/8/8/3B4/4P3/2K5/8/8 b - - 2 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd5."
+          "coachText": "Kf8 moved the king to f8. Bd5 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 4,
@@ -6133,7 +6133,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/6k1/8/3B4/4P3/2K5/8/8 w - - 3 3",
           "fenAfter": "8/6k1/8/8/2B1P3/2K5/8/8 b - - 4 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc4."
+          "coachText": "Kg7 shuffled the king to g7. Bc4 redeploys toward the action; a bare king can't punish any square this piece visits."
         },
         {
           "ply": 6,
@@ -6150,7 +6150,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/7k/8/2B1P3/2K5/8/8 w - - 5 4",
           "fenAfter": "8/8/7k/8/1KB1P3/8/8/8 b - - 6 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kh6 stepped the king to h6. Kb4 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 8,
@@ -6167,7 +6167,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/6k1/8/1KB1P3/8/8/8 w - - 7 5",
           "fenAfter": "8/8/6k1/1K6/2B1P3/8/8/8 b - - 8 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Kg6 brought the king to g6. Kb5 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 10,
@@ -6184,7 +6184,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/6k1/8/1K6/2B1P3/8/8/8 w - - 9 6",
           "fenAfter": "8/6k1/2K5/8/2B1P3/8/8/8 b - - 10 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Kg7 shifted the king to g7. Kc6 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 12,
@@ -6201,7 +6201,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/2K3k1/8/2B1P3/8/8/8 w - - 11 7",
           "fenAfter": "8/8/2K3k1/8/4P3/3B4/8/8 b - - 12 7",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd3."
+          "coachText": "Kg6 moved the king to g6. Bd3 shifts the piece closer to where it can help escort the pawn home."
         },
         {
           "ply": 14,
@@ -6218,7 +6218,7 @@
           "moveUci": "c6b6",
           "fenBefore": "8/5k2/2K5/8/4P3/3B4/8/8 w - - 13 8",
           "fenAfter": "8/5k2/1K6/8/4P3/3B4/8/8 b - - 14 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Kf7 shuffled the king to f7. Kb6 brings your king further into the game — there's nothing for Black's bare king to threaten in return."
         },
         {
           "ply": 16,
@@ -6235,7 +6235,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K3k2/8/4P3/3B4/8/8 w - - 15 9",
           "fenAfter": "8/8/5k2/2K5/4P3/3B4/8/8 b - - 16 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kf6 stepped the king to f6. Kc5 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 18,
@@ -6252,7 +6252,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K3k1/4P3/3B4/8/8 w - - 17 10",
           "fenAfter": "8/8/8/6k1/3KP3/3B4/8/8 b - - 18 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kg5 brought the king to g5. Kd4 continues centralizing your king to help finish the job cleanly."
         },
         {
           "ply": 20,
@@ -6269,7 +6269,7 @@
           "moveUci": "d3b1",
           "fenBefore": "8/8/6k1/8/3KP3/3B4/8/8 w - - 19 11",
           "fenAfter": "8/8/6k1/8/3KP3/8/8/1B6 b - - 20 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb1."
+          "coachText": "Kg6 shifted the king to g6. Bb1 repositions the piece to a more useful square — completely safe, since Black has nothing left to challenge it with."
         },
         {
           "ply": 22,
@@ -6286,7 +6286,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/7k/8/3KP3/8/8/1B6 w - - 21 12",
           "fenAfter": "8/8/7k/2K5/4P3/8/8/1B6 b - - 22 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kh6 moved the king to h6. Kc5 improves your king's position; with Black reduced to a lone king, there's no rush and no danger."
         },
         {
           "ply": 24,
@@ -6436,7 +6436,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/1b6/8/1P6/2K5/1B6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
+          "coachText": "Black's bishop on b6 sits on the same color squares as yours, so trades are possible if the moment is right, but for now it's solidly defended by the king on b7 and your own bishop can't do anything immediate from b2. This is a genuine draw with accurate defense — there's no shortcut like the winning versions of this structure. Kc3 begins the long maneuvering battle by centralizing your king. Patience and probing for a slip is the whole plan from here."
         },
         {
           "ply": 2,
@@ -6453,7 +6453,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1kb5/8/8/1P6/2K5/1B6/8 w - - 2 2",
           "fenAfter": "8/1kb5/8/8/1P6/B1K5/8/8 b - - 3 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba3."
+          "coachText": "Bc7 slid the bishop to c7. Ba3 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 4,
@@ -6470,7 +6470,7 @@
           "moveUci": "b4b5",
           "fenBefore": "1k6/2b5/8/8/1P6/B1K5/8/8 w - - 4 3",
           "fenAfter": "1k6/2b5/8/1P6/8/B1K5/8/8 b - - 0 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kb8 shuffled the king to b8. b5 advances the pawn — it costs nothing to keep probing, even though the position remains a draw with correct play."
         },
         {
           "ply": 6,
@@ -6487,7 +6487,7 @@
           "moveUci": "c3c2",
           "fenBefore": "k7/2b5/8/1P6/8/B1K5/8/8 w - - 1 4",
           "fenAfter": "k7/2b5/8/1P6/8/B7/2K5/8 b - - 2 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Ka8 stepped the king to a8. Kc2 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -6504,7 +6504,7 @@
           "moveUci": "c2d3",
           "fenBefore": "k7/8/8/bP6/8/B7/2K5/8 w - - 3 5",
           "fenAfter": "k7/8/8/bP6/8/B2K4/8/8 b - - 4 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Ba5 moved the bishop to a5. Kd3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -6521,7 +6521,7 @@
           "moveUci": "a3f8",
           "fenBefore": "k7/2b5/8/1P6/8/B2K4/8/8 w - - 5 6",
           "fenAfter": "k4B2/2b5/8/1P6/8/3K4/8/8 b - - 6 6",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf8."
+          "coachText": "Bc7 redeployed the bishop to c7. Bf8 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -6538,7 +6538,7 @@
           "moveUci": "f8b4",
           "fenBefore": "5B2/1kb5/8/1P6/8/3K4/8/8 w - - 7 7",
           "fenAfter": "8/1kb5/8/1P6/1B6/3K4/8/8 b - - 8 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb4."
+          "coachText": "Kb7 moved the king to b7. Bb4 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -6555,7 +6555,7 @@
           "moveUci": "b4f8",
           "fenBefore": "8/1k6/8/1P6/1B3b2/3K4/8/8 w - - 9 8",
           "fenAfter": "5B2/1k6/8/1P6/5b2/3K4/8/8 b - - 10 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf8."
+          "coachText": "Bf4 swung the bishop to f4. Bf8 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 16,
@@ -6572,7 +6572,7 @@
           "moveUci": "f8h6",
           "fenBefore": "5B2/1k6/8/1P2b3/8/3K4/8/8 w - - 11 9",
           "fenAfter": "8/1k6/7B/1P2b3/8/3K4/8/8 b - - 12 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh6."
+          "coachText": "Be5 repositioned the bishop to e5. Bh6 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 18,
@@ -6589,7 +6589,7 @@
           "moveUci": "h6e3",
           "fenBefore": "8/1k6/5b1B/1P6/8/3K4/8/8 w - - 13 10",
           "fenAfter": "8/1k6/5b2/1P6/8/3KB3/8/8 b - - 14 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be3."
+          "coachText": "Bf6 moved the bishop to f6. Be3 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -6606,7 +6606,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/1k6/8/1P6/7b/3KB3/8/8 w - - 15 11",
           "fenAfter": "8/1k6/8/1P6/4K2b/4B3/8/8 b - - 16 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
+          "coachText": "Bh4 redeployed the bishop to h4. Ke4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -6623,7 +6623,7 @@
           "moveUci": "b5b6",
           "fenBefore": "1k6/8/8/1P6/4K2b/4B3/8/8 w - - 17 12",
           "fenAfter": "1k6/8/1P6/8/4K2b/4B3/8/8 b - - 0 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "Kb8 moved the king to b8. b6 pushes the pawn forward to keep testing whether Black finds the accurate defensive response."
         },
         {
           "ply": 24,
@@ -6822,7 +6822,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/k7/1b6/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ke2."
+          "coachText": "Black's bishop on b6 shares your bishop's color complex, so it can in principle be challenged, but right now it's defended by the king on a7 and yours is still far away on b2. With no immediate way to win material, this holds as a draw if Black defends accurately. Ke2 starts by bringing your king toward the center instead of rushing anything. The rest of the game is patient improvement."
         },
         {
           "ply": 2,
@@ -6839,7 +6839,7 @@
           "moveUci": "e2d2",
           "fenBefore": "k7/8/1b6/8/1P6/8/1B2K3/8 w - - 2 2",
           "fenAfter": "k7/8/1b6/8/1P6/8/1B1K4/8 b - - 3 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kd2."
+          "coachText": "Ka8 moved the king to a8. Kd2 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -6856,7 +6856,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/k7/1b6/8/1P6/8/1B1K4/8 w - - 4 3",
           "fenAfter": "8/k7/1b6/8/1P6/2B5/3K4/8 b - - 5 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc3."
+          "coachText": "Ka7 shuffled the king to a7. Bc3 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 6,
@@ -6873,7 +6873,7 @@
           "moveUci": "d2c2",
           "fenBefore": "8/8/kb6/8/1P6/2B5/3K4/8 w - - 6 4",
           "fenAfter": "8/8/kb6/8/1P6/2B5/2K5/8 b - - 7 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Ka6 stepped the king to a6. Kc2 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -6890,7 +6890,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/8/k7/8/1P6/2B1b3/2K5/8 w - - 8 5",
           "fenAfter": "8/8/k7/8/1P6/2B1b3/8/3K4 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
+          "coachText": "Be3 moved the bishop to e3. Kd1 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -6907,7 +6907,7 @@
           "moveUci": "c3d2",
           "fenBefore": "8/b7/k7/8/1P6/2B5/8/3K4 w - - 10 6",
           "fenAfter": "8/b7/k7/8/1P6/8/3B4/3K4 b - - 11 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd2."
+          "coachText": "Ba7 redeployed the bishop to a7. Bd2 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -6924,7 +6924,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/kb6/8/1P6/8/3B4/3K4 w - - 12 7",
           "fenAfter": "8/8/kb6/8/1P6/8/3BK3/8 b - - 13 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke2."
+          "coachText": "Bb6 slid the bishop to b6. Ke2 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 14,
@@ -6941,7 +6941,7 @@
           "moveUci": "e2f2",
           "fenBefore": "8/2b5/k7/8/1P6/8/3BK3/8 w - - 14 8",
           "fenAfter": "8/2b5/k7/8/1P6/8/3B1K2/8 b - - 15 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
+          "coachText": "Bc7 swung the bishop to c7. Kf2 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -6958,7 +6958,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/2b5/8/1k6/1P6/8/3B1K2/8 w - - 16 9",
           "fenAfter": "8/2b5/8/1k6/1P6/5K2/3B4/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Kb5 stepped the king to b5. Kf3 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -6975,7 +6975,7 @@
           "moveUci": "d2e1",
           "fenBefore": "3b4/8/8/1k6/1P6/5K2/3B4/8 w - - 18 10",
           "fenAfter": "3b4/8/8/1k6/1P6/5K2/8/4B3 b - - 19 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be1."
+          "coachText": "Bd8 moved the bishop to d8. Be1 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -6992,7 +6992,7 @@
           "moveUci": "f3f4",
           "fenBefore": "3b4/8/8/8/1Pk5/5K2/8/4B3 w - - 20 11",
           "fenAfter": "3b4/8/8/8/1Pk2K2/8/8/4B3 b - - 21 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Kc4 shifted the king to c4. Kf4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -7009,7 +7009,7 @@
           "moveUci": "f4g4",
           "fenBefore": "3b4/8/8/1k6/1P3K2/8/8/4B3 w - - 22 12",
           "fenAfter": "3b4/8/8/1k6/1P4K1/8/8/4B3 b - - 23 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg4."
+          "coachText": "Kb5 moved the king to b5. Kg4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -7187,7 +7187,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/2k5/1b6/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4."
+          "coachText": "Black's bishop on b6 is on the same color as yours, which is exactly why Bd4 first lines up an attack on it along the long diagonal — next move Bxb6 will trade bishops outright. Even after that trade, the resulting king-and-pawn ending isn't automatically won: Black's king on c7 is close enough to reach the pawn in time, so this still holds as a draw with accurate defense. Bd4 sets up that trade regardless, since simplifying is often the clearest test. From here the position becomes a pure king-and-pawn race."
         },
         {
           "ply": 2,
@@ -7204,7 +7204,7 @@
           "moveUci": "d4b6",
           "fenBefore": "8/1k6/1b6/8/1P1B4/3K4/8/8 w - - 2 2",
           "fenAfter": "8/1k6/1B6/8/1P6/3K4/8/8 b - - 0 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxb6."
+          "coachText": "Kb7 moved the king to b7. Bxb6 trades material off — simplifying like this is exactly how these blockades often resolve into a clean draw."
         },
         {
           "ply": 4,
@@ -7221,7 +7221,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/1k6/8/1P6/3K4/8/8 w - - 0 3",
           "fenAfter": "8/8/1k6/8/1P6/2K5/8/8 b - - 1 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kxb6 grabbed the bishop on b6. Kc3 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -7238,7 +7238,7 @@
           "moveUci": "c3d2",
           "fenBefore": "8/k7/8/8/1P6/2K5/8/8 w - - 2 4",
           "fenAfter": "8/k7/8/8/1P6/8/3K4/8 b - - 3 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Ka7 stepped the king to a7. Kd2 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -7255,7 +7255,7 @@
           "moveUci": "d2c3",
           "fenBefore": "8/1k6/8/8/1P6/8/3K4/8 w - - 4 5",
           "fenAfter": "8/1k6/8/8/1P6/2K5/8/8 b - - 5 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kb7 brought the king to b7. Kc3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -7272,7 +7272,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/1k6/8/1P6/2K5/8/8 w - - 6 6",
           "fenAfter": "8/8/1k6/8/1PK5/8/8/8 b - - 7 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Kb6 shifted the king to b6. Kc4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -7289,7 +7289,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/2k5/8/1PK5/8/8/8 w - - 8 7",
           "fenAfter": "8/8/2k5/1P6/2K5/8/8/8 b - - 0 7",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay b5+."
+          "coachText": "Kc6 moved the king to c6. b5+ checks the king, forcing an immediate reply while White keeps probing for any real chance."
         },
         {
           "ply": 14,
@@ -7306,7 +7306,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/1k6/1P6/2K5/8/8/8 w - - 1 8",
           "fenAfter": "8/8/1k6/1P6/1K6/8/8/8 b - - 2 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Kb6 shuffled the king to b6. Kb4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -7323,7 +7323,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/2k5/8/1P6/1K6/8/8/8 w - - 3 9",
           "fenAfter": "8/2k5/8/1PK5/8/8/8/8 b - - 4 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kc7 stepped the king to c7. Kc5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -7340,7 +7340,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/1k6/8/1PK5/8/8/8/8 w - - 5 10",
           "fenAfter": "8/1k6/8/1P6/3K4/8/8/8 b - - 6 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kb7 brought the king to b7. Kd4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -7357,7 +7357,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/k7/8/1P6/3K4/8/8/8 w - - 7 11",
           "fenAfter": "8/k7/8/1P1K4/8/8/8/8 b - - 8 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Ka7 shifted the king to a7. Kd5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -7374,7 +7374,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/1k6/8/1P1K4/8/8/8/8 w - - 9 12",
           "fenAfter": "8/1k6/8/1P6/2K5/8/8/8 b - - 10 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kb7 moved the king to b7. Kc4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -7573,7 +7573,7 @@
           "moveUci": "b2f6",
           "fenBefore": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/8/1b3B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf6."
+          "coachText": "Black's bishop on b6 is actually undefended right now, sitting on the same color complex as yours, but your bishop is still too far away on b2 to strike immediately. This holds as a draw if Black regroups the bishop in time, so there's no instant win here. Bf6 starts repositioning your bishop toward more active squares while keeping an eye on that loose piece. The maneuvering battle begins from here."
         },
         {
           "ply": 2,
@@ -7590,7 +7590,7 @@
           "moveUci": "f6d4",
           "fenBefore": "1k6/8/5B2/8/1P6/3K4/5b2/8 w - - 2 2",
           "fenAfter": "1k6/8/8/8/1P1B4/3K4/5b2/8 b - - 3 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd4."
+          "coachText": "Bf2 slid the bishop to f2. Bd4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 4,
@@ -7607,7 +7607,7 @@
           "moveUci": "d4c3",
           "fenBefore": "1k6/8/8/8/1P1B4/3K4/8/4b3 w - - 4 3",
           "fenAfter": "1k6/8/8/8/1P6/2BK4/8/4b3 b - - 5 3",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
+          "coachText": "Be1 swung the bishop to e1. Bc3 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 6,
@@ -7624,7 +7624,7 @@
           "moveUci": "d3e3",
           "fenBefore": "1k6/8/8/8/1P6/2bK4/8/8 w - - 0 4",
           "fenAfter": "1k6/8/8/8/1P6/2b1K3/8/8 b - - 1 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
+          "coachText": "Bxc3 grabbed the bishop on c3. Ke3 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -7641,7 +7641,7 @@
           "moveUci": "e3e4",
           "fenBefore": "1k6/8/8/8/1b6/4K3/8/8 w - - 0 5",
           "fenAfter": "1k6/8/8/8/1b2K3/8/8/8 b - - 1 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Bxb4 grabbed the pawn on b4. Ke4 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -7658,7 +7658,7 @@
           "moveUci": "e4f5",
           "fenBefore": "2k5/8/8/8/1b2K3/8/8/8 w - - 2 6",
           "fenAfter": "2k5/8/8/5K2/1b6/8/8/8 b - - 3 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Kc8 shifted the king to c8. Kf5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -7675,7 +7675,7 @@
           "moveUci": "f5e5",
           "fenBefore": "2k5/8/8/5K2/8/8/8/4b3 w - - 4 7",
           "fenAfter": "2k5/8/8/4K3/8/8/8/4b3 b - - 5 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Be1 slid the bishop to e1. Ke5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 14,
@@ -7692,7 +7692,7 @@
           "moveUci": "e5f5",
           "fenBefore": "2k5/8/8/4K3/8/2b5/8/8 w - - 6 8",
           "fenAfter": "2k5/8/8/5K2/8/2b5/8/8 b - - 7 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
+          "coachText": "Bc3+ landed on c3 with check. Kf5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -7709,7 +7709,7 @@
           "moveUci": "f5g6",
           "fenBefore": "2k5/8/8/b4K2/8/8/8/8 w - - 8 9",
           "fenAfter": "2k5/8/6K1/b7/8/8/8/8 b - - 9 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg6."
+          "coachText": "Ba5 repositioned the bishop to a5. Kg6 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -7726,7 +7726,7 @@
           "moveUci": "g6g7",
           "fenBefore": "8/1k6/6K1/b7/8/8/8/8 w - - 10 10",
           "fenAfter": "8/1k4K1/8/b7/8/8/8/8 b - - 11 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg7."
+          "coachText": "Kb7 brought the king to b7. Kg7 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -7743,7 +7743,7 @@
           "moveUci": "g7g6",
           "fenBefore": "8/6K1/2k5/b7/8/8/8/8 w - - 12 11",
           "fenAfter": "8/8/2k3K1/b7/8/8/8/8 b - - 13 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Kc6 shifted the king to c6. Kg6 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -7760,7 +7760,7 @@
           "moveUci": "g6g5",
           "fenBefore": "8/2b5/2k3K1/8/8/8/8/8 w - - 14 12",
           "fenAfter": "8/2b5/2k5/6K1/8/8/8/8 b - - 15 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kg5."
+          "coachText": "Bc7 slid the bishop to c7. Kg5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -7959,7 +7959,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/kb6/8/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4+."
+          "coachText": "Black's bishop on b7 sits on the opposite color complex from yours, which means the two bishops can never directly challenge each other — a classic recipe for a draw no matter how the pawn advances. Bd4 opens with check anyway, gaining a tempo, but the underlying fortress means there's no way to force a real breakthrough with accurate defense. Play Bd4+ and settle in for a long maneuvering battle instead of expecting a quick win. The position holds as a draw either way."
         },
         {
           "ply": 2,
@@ -7976,7 +7976,7 @@
           "moveUci": "d3c2",
           "fenBefore": "8/1b6/k7/8/1P1B4/3K4/8/8 w - - 2 2",
           "fenAfter": "8/1b6/k7/8/1P1B4/8/2K5/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Ka6 moved the king to a6. Kc2 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -7993,7 +7993,7 @@
           "moveUci": "d4e3",
           "fenBefore": "b7/8/k7/8/1P1B4/8/2K5/8 w - - 4 3",
           "fenAfter": "b7/8/k7/8/1P6/4B3/2K5/8 b - - 5 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
+          "coachText": "Ba8 swung the bishop to a8. Be3 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 6,
@@ -8010,7 +8010,7 @@
           "moveUci": "e3c5",
           "fenBefore": "8/1b6/k7/8/1P6/4B3/2K5/8 w - - 6 4",
           "fenAfter": "8/1b6/k7/2B5/1P6/8/2K5/8 b - - 7 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc5."
+          "coachText": "Bb7 repositioned the bishop to b7. Bc5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -8027,7 +8027,7 @@
           "moveUci": "c2d2",
           "fenBefore": "2b5/8/k7/2B5/1P6/8/2K5/8 w - - 8 5",
           "fenAfter": "2b5/8/k7/2B5/1P6/8/3K4/8 b - - 9 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
+          "coachText": "Bc8 moved the bishop to c8. Kd2 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 10,
@@ -8044,7 +8044,7 @@
           "moveUci": "c5e7",
           "fenBefore": "2b5/8/8/1kB5/1P6/8/3K4/8 w - - 10 6",
           "fenAfter": "2b5/4B3/8/1k6/1P6/8/3K4/8 b - - 11 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be7."
+          "coachText": "Kb5 shifted the king to b5. Be7 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -8061,7 +8061,7 @@
           "moveUci": "e7g5",
           "fenBefore": "2b5/4B3/k7/8/1P6/8/3K4/8 w - - 12 7",
           "fenAfter": "2b5/8/k7/6B1/1P6/8/3K4/8 b - - 13 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg5."
+          "coachText": "Ka6 moved the king to a6. Bg5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -8078,7 +8078,7 @@
           "moveUci": "d2e3",
           "fenBefore": "2b5/8/1k6/6B1/1P6/8/3K4/8 w - - 14 8",
           "fenAfter": "2b5/8/1k6/6B1/1P6/4K3/8/8 b - - 15 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Kb6 shuffled the king to b6. Ke3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -8095,7 +8095,7 @@
           "moveUci": "e3f2",
           "fenBefore": "2b5/2k5/8/6B1/1P6/4K3/8/8 w - - 16 9",
           "fenAfter": "2b5/2k5/8/6B1/1P6/8/5K2/8 b - - 17 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
+          "coachText": "Kc7 stepped the king to c7. Kf2 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -8112,7 +8112,7 @@
           "moveUci": "g5h4",
           "fenBefore": "8/2k5/8/5bB1/1P6/8/5K2/8 w - - 18 10",
           "fenAfter": "8/2k5/8/5b2/1P5B/8/5K2/8 b - - 19 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
+          "coachText": "Bf5 moved the bishop to f5. Bh4 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -8129,7 +8129,7 @@
           "moveUci": "f2e3",
           "fenBefore": "8/2k5/8/8/1P5B/7b/5K2/8 w - - 20 11",
           "fenAfter": "8/2k5/8/8/1P5B/4K2b/8/8 b - - 21 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
+          "coachText": "Bh3 redeployed the bishop to h3. Ke3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -8146,7 +8146,7 @@
           "moveUci": "e3d4",
           "fenBefore": "2k5/8/8/8/1P5B/4K2b/8/8 w - - 22 12",
           "fenAfter": "2k5/8/8/8/1P1K3B/7b/8/8 b - - 23 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kc8 moved the king to c8. Kd4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,
@@ -8317,7 +8317,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1bk5/8/8/1PK5/8/1B6/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
+          "coachText": "Black's bishop on b7 is on the opposite color from yours, so the bishops can never trade or block each other directly — that alone makes this a very safe draw for Black with accurate play. Kc4 starts bringing your king into the game, since the bishop alone can't force anything through. From here it's a long test of technique, but the opposite-colored bishops mean a draw is the fair result. Nothing needs to be rushed."
         },
         {
           "ply": 2,
@@ -8334,7 +8334,7 @@
           "moveUci": "b2f6",
           "fenBefore": "8/2k5/8/8/1PK5/8/1B4b1/8 w - - 2 2",
           "fenAfter": "8/2k5/5B2/8/1PK5/8/6b1/8 b - - 3 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf6."
+          "coachText": "Bg2 slid the bishop to g2. Bf6 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 4,
@@ -8351,7 +8351,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/2k5/5B2/8/1PK5/8/8/5b2 w - - 4 3",
           "fenAfter": "8/2k5/5B2/2K5/1P6/8/8/5b2 b - - 5 3",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Bf1+ landed on f1 with check. Kc5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -8368,7 +8368,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/1k6/5B2/2K5/1P6/8/8/5b2 w - - 6 4",
           "fenAfter": "8/1k6/8/2K1B3/1P6/8/8/5b2 b - - 7 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be5."
+          "coachText": "Kb7 stepped the king to b7. Be5 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -8385,7 +8385,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/1k6/8/2K1B3/1P6/8/4b3/8 w - - 8 5",
           "fenAfter": "8/1k6/8/2K5/1P1B4/8/4b3/8 b - - 9 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd4."
+          "coachText": "Be2 moved the bishop to e2. Bd4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 10,
@@ -8402,7 +8402,7 @@
           "moveUci": "d4g1",
           "fenBefore": "8/1k6/8/2K5/1P1B4/8/8/3b4 w - - 10 6",
           "fenAfter": "8/1k6/8/2K5/1P6/8/8/3b2B1 b - - 11 6",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg1."
+          "coachText": "Bd1 redeployed the bishop to d1. Bg1 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 12,
@@ -8419,7 +8419,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/2k5/8/2K5/1P6/8/8/3b2B1 w - - 12 7",
           "fenAfter": "8/2k5/8/3K4/1P6/8/8/3b2B1 b - - 13 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kc7 moved the king to c7. Kd5 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 14,
@@ -8436,7 +8436,7 @@
           "moveUci": "g1a7",
           "fenBefore": "8/2k5/8/3K3b/1P6/8/8/6B1 w - - 14 8",
           "fenAfter": "8/B1k5/8/3K3b/1P6/8/8/8 b - - 15 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Ba7."
+          "coachText": "Bh5 swung the bishop to h5. Ba7 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 16,
@@ -8453,7 +8453,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/B1k2b2/8/3K4/1P6/8/8/8 w - - 16 9",
           "fenAfter": "8/B1k2b2/8/2K5/1P6/8/8/8 b - - 17 9",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bf7+ landed on f7 with check. Kc5 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -8470,7 +8470,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/B1k5/4b3/2K5/1P6/8/8/8 w - - 18 10",
           "fenAfter": "8/B1k5/4b3/8/1P1K4/8/8/8 b - - 19 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Be6 moved the bishop to e6. Kd4 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -8487,7 +8487,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/B1k5/8/5b2/1P1K4/8/8/8 w - - 20 11",
           "fenAfter": "8/B1k5/8/5b2/1P6/4K3/8/8 b - - 21 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Bf5 redeployed the bishop to f5. Ke3 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 22,
@@ -8504,7 +8504,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/B1k5/8/8/1P6/4K2b/8/8 w - - 22 12",
           "fenAfter": "8/B1k5/8/1P6/8/4K2b/8/8 b - - 0 12",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Bh3 slid the bishop to h3. b5 pushes the pawn forward to keep testing whether Black finds the accurate defensive response."
         },
         {
           "ply": 24,
@@ -8703,7 +8703,7 @@
           "moveUci": "d3e2",
           "fenBefore": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/1b6/8/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ke2."
+          "coachText": "Just like the other opposite-colored setups, Black's bishop on b7 and yours on b2 can never meet on the same diagonal, which is normally enough on its own to hold a draw. Ke2 begins centralizing your king regardless, since patient technique is still worth trying. The position remains a draw with accurate defense no matter how far the pieces maneuver. There's no need to force anything early."
         },
         {
           "ply": 2,
@@ -8720,7 +8720,7 @@
           "moveUci": "e2d2",
           "fenBefore": "1k6/8/8/8/1P6/8/1B2K1b1/8 w - - 2 2",
           "fenAfter": "1k6/8/8/8/1P6/8/1B1K2b1/8 b - - 3 2",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Bg2 slid the bishop to g2. Kd2 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 4,
@@ -8737,7 +8737,7 @@
           "moveUci": "d2e3",
           "fenBefore": "8/2k5/8/8/1P6/8/1B1K2b1/8 w - - 4 3",
           "fenAfter": "8/2k5/8/8/1P6/4K3/1B4b1/8 b - - 5 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
+          "coachText": "Kc7 shuffled the king to c7. Ke3 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -8754,7 +8754,7 @@
           "moveUci": "e3f2",
           "fenBefore": "8/2k5/8/3b4/1P6/4K3/1B6/8 w - - 6 4",
           "fenAfter": "8/2k5/8/3b4/1P6/8/1B3K2/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bd5 repositioned the bishop to d5. Kf2 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 8,
@@ -8771,7 +8771,7 @@
           "moveUci": "b2h8",
           "fenBefore": "8/2k5/8/8/1P2b3/8/1B3K2/8 w - - 8 5",
           "fenAfter": "7B/2k5/8/8/1P2b3/8/5K2/8 b - - 9 5",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh8."
+          "coachText": "Be4 moved the bishop to e4. Bh8 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 10,
@@ -8788,7 +8788,7 @@
           "moveUci": "f2e3",
           "fenBefore": "7B/2k4b/8/8/1P6/8/5K2/8 w - - 10 6",
           "fenAfter": "7B/2k4b/8/8/1P6/4K3/8/8 b - - 11 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Bh7 redeployed the bishop to h7. Ke3 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -8805,7 +8805,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7B/7b/2k5/8/1P6/4K3/8/8 w - - 12 7",
           "fenAfter": "8/6Bb/2k5/8/1P6/4K3/8/8 b - - 13 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg7."
+          "coachText": "Kc6 moved the king to c6. Bg7 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -8822,7 +8822,7 @@
           "moveUci": "g7c3",
           "fenBefore": "8/6Bb/8/3k4/1P6/4K3/8/8 w - - 14 8",
           "fenAfter": "8/7b/8/3k4/1P6/2B1K3/8/8 b - - 15 8",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
+          "coachText": "Kd5 shuffled the king to d5. Bc3 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 16,
@@ -8839,7 +8839,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/3k4/1P6/2B1K3/2b5/8 w - - 16 9",
           "fenAfter": "8/8/8/3k4/1P3K2/2B5/2b5/8 b - - 17 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
+          "coachText": "Bc2 repositioned the bishop to c2. Kf4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -8856,7 +8856,7 @@
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/3k4/1P3K2/2Bb4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/3k4/1P6/2BbK3/8/8 b - - 19 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Bd3 moved the bishop to d3. Ke3 repositions your king, watching for any moment Black's pieces lose coordination."
         },
         {
           "ply": 20,
@@ -8873,7 +8873,7 @@
           "moveUci": "c3e1",
           "fenBefore": "8/7b/8/3k4/1P6/2B1K3/8/8 w - - 20 11",
           "fenAfter": "8/7b/8/3k4/1P6/4K3/8/4B3 b - - 21 11",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be1."
+          "coachText": "Bh7 redeployed the bishop to h7. Be1 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 22,
@@ -8890,7 +8890,7 @@
           "moveUci": "e1h4",
           "fenBefore": "8/7b/2k5/8/1P6/4K3/8/4B3 w - - 22 12",
           "fenAfter": "8/7b/2k5/8/1P5B/4K3/8/8 b - - 23 12",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
+          "coachText": "Kc6 moved the king to c6. Bh4 shifts the piece to a new diagonal or square, probing for any inaccuracy from the defense."
         },
         {
           "ply": 24,
@@ -9068,7 +9068,7 @@
           "moveUci": "b2f6",
           "fenBefore": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/2b2B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf6."
+          "coachText": "Black's bishop on c6 sits on the opposite color complex from yours, so direct contact between the bishops is impossible — another classic opposite-colored-bishop draw. Bf6 repositions your bishop to a more active diagonal anyway, since improving your pieces costs nothing. With accurate defense this holds as a draw regardless of how actively White maneuvers. The bishops will simply never meet."
         },
         {
           "ply": 2,
@@ -9085,7 +9085,7 @@
           "moveUci": "f6g5",
           "fenBefore": "1k6/8/2b2B2/8/1P6/3K4/8/8 w - - 2 2",
           "fenAfter": "1k6/8/2b5/6B1/1P6/3K4/8/8 b - - 3 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg5."
+          "coachText": "Kb8 moved the king to b8. Bg5 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 4,
@@ -9102,7 +9102,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/2k5/2b5/6B1/1P6/3K4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/2b5/6B1/1PK5/8/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kc7 shuffled the king to c7. Kc4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 6,
@@ -9119,7 +9119,7 @@
           "moveUci": "g5e3",
           "fenBefore": "8/2k5/8/6B1/1PK5/5b2/8/8 w - - 6 4",
           "fenAfter": "8/2k5/8/8/1PK5/4Bb2/8/8 b - - 7 4",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
+          "coachText": "Bf3 repositioned the bishop to f3. Be3 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 8,
@@ -9136,7 +9136,7 @@
           "moveUci": "b4b5",
           "fenBefore": "1k6/8/8/8/1PK5/4Bb2/8/8 w - - 8 5",
           "fenAfter": "1k6/8/8/1P6/2K5/4Bb2/8/8 b - - 0 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Kb8 brought the king to b8. b5 advances the pawn — it costs nothing to keep probing, even though the position remains a draw with correct play."
         },
         {
           "ply": 10,
@@ -9153,7 +9153,7 @@
           "moveUci": "c4d4",
           "fenBefore": "1k6/8/8/1P6/2K5/4B3/4b3/8 w - - 1 6",
           "fenAfter": "1k6/8/8/1P6/3K4/4B3/4b3/8 b - - 2 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Be2+ landed on e2 with check. Kd4 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 12,
@@ -9170,7 +9170,7 @@
           "moveUci": "e3c1",
           "fenBefore": "1k6/8/8/1b6/3K4/4B3/8/8 w - - 0 7",
           "fenAfter": "1k6/8/8/1b6/3K4/8/8/2B5 b - - 1 7",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc1."
+          "coachText": "Bxb5 grabbed the pawn on b5. Bc1 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 14,
@@ -9187,7 +9187,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/1k6/8/1b6/3K4/8/8/2B5 w - - 2 8",
           "fenAfter": "8/1k6/8/1bK5/8/8/8/2B5 b - - 3 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kb7 shuffled the king to b7. Kc5 continues improving your king's position, patiently looking for any way to unsettle Black's setup."
         },
         {
           "ply": 16,
@@ -9204,7 +9204,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/1k6/8/2K5/8/8/8/2B2b2 w - - 4 9",
           "fenAfter": "8/1k6/3K4/8/8/8/8/2B2b2 b - - 5 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Bf1 repositioned the bishop to f1. Kd6 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 18,
@@ -9221,7 +9221,7 @@
           "moveUci": "c1d2",
           "fenBefore": "8/1k6/3K4/8/8/8/6b1/2B5 w - - 6 10",
           "fenAfter": "8/1k6/3K4/8/8/8/3B2b1/8 b - - 7 10",
-          "coachText": "Restrict the defender’s sacrifice and blockade ideas. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd2."
+          "coachText": "Bg2 moved the bishop to g2. Bd2 redeploys, keeping the pressure on without being able to force anything concrete yet."
         },
         {
           "ply": 20,
@@ -9238,7 +9238,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/1k1K4/8/8/8/3B2b1/8 w - - 8 11",
           "fenAfter": "8/8/1k1K4/8/5B2/8/6b1/8 b - - 9 11",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf4."
+          "coachText": "Kb6 shifted the king to b6. Bf4 repositions the piece, still hunting for a way to unsettle Black's blockade."
         },
         {
           "ply": 22,
@@ -9255,7 +9255,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/8/1k1K4/8/5B2/5b2/8/8 w - - 10 12",
           "fenAfter": "8/8/1k2K3/8/5B2/5b2/8/8 b - - 11 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Bf3 slid the bishop to f3. Ke6 keeps maneuvering your king, since there's no forced win here — only patient pressure."
         },
         {
           "ply": 24,

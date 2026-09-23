@@ -20,7 +20,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on a3 is only 4 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb1 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/8/1k6/8/P7/1K6 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "With Kb4, Black's king closes in on b4, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/P7/2K5/8 b - - 0 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
+          "coachText": "Kc4 keeps Black's king shadowing yours, in no hurry because the corner is never far away. a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/3k4/P7/2K5/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Kd4 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/2k5/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/2k5/8/P7/K7/8 b - - 4 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Black's Kc5 edges the king a step closer to the c5 corner pocket, tightening its grip on the drawing zone. Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/3k4/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/3k4/8/P7/8/1K6 b - - 6 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
+          "coachText": "Kd5 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb1 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/8/8/P7/8/1K6 w - - 7 7",
           "fenAfter": "8/8/4k3/8/8/P7/2K5/8 b - - 8 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Ke6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/3k4/8/P7/2K5/8 w - - 9 8",
           "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Kd5 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kd3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/2k5/8/P2K4/8/8 w - - 11 9",
           "fenAfter": "8/8/8/2k5/8/P1K5/8/8 b - - 12 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Black answers with Kc5, shadowing your king rather than committing to anything. Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/3k4/8/P1K5/8/8 w - - 13 10",
           "fenAfter": "8/8/8/3k4/8/PK6/8/8 b - - 14 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Black answers with Kd5, shadowing your king rather than committing to anything. Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 20,
@@ -330,7 +330,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on a4 is only 3 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb2 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -347,7 +347,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Black answers with Kb4, shadowing your king rather than committing to anything. Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 4,
@@ -364,7 +364,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/2k5/8/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "With Kc5, Black's king closes in on c5, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 6,
@@ -381,7 +381,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/3k4/8/8/1K6/P7/8 w - - 6 4",
           "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 7 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Black just mirrors with Kd6, content to wait since nothing you do can dislodge that king from its safe zone. Kb4 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 8,
@@ -398,7 +398,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1K6/8/P7/8 w - - 8 5",
           "fenAfter": "8/2k5/8/1K6/8/8/P7/8 b - - 9 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "With Kc7, Black's king closes in on c7, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 10,
@@ -415,7 +415,7 @@
           "moveUci": "b5b6",
           "fenBefore": "1k6/8/8/1K6/8/8/P7/8 w - - 10 6",
           "fenAfter": "1k6/8/1K6/8/8/8/P7/8 b - - 11 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Kb8 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 12,
@@ -432,7 +432,7 @@
           "moveUci": "b6a6",
           "fenBefore": "k7/8/1K6/8/8/8/P7/8 w - - 12 7",
           "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Black answers with Ka8, shadowing your king rather than committing to anything. Ka6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 14,
@@ -449,7 +449,7 @@
           "moveUci": "a2a4",
           "fenBefore": "1k6/8/K7/8/8/8/P7/8 w - - 14 8",
           "fenAfter": "1k6/8/K7/8/P7/8/8/8 b - - 0 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "Black answers with Kb8, shadowing your king rather than committing to anything. a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 16,
@@ -466,7 +466,7 @@
           "moveUci": "a6b5",
           "fenBefore": "k7/8/K7/8/P7/8/8/8 w - - 1 9",
           "fenAfter": "k7/8/8/1K6/P7/8/8/8 b - - 2 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Ka8 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 18,
@@ -483,7 +483,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 3 10",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 4 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
+          "coachText": "Black answers with Kb7, shadowing your king rather than committing to anything. Ka5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 20,
@@ -676,7 +676,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a3."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on a5 is only 2 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. a3 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -693,7 +693,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 3",
           "fenAfter": "8/8/8/1k6/8/P7/8/1K6 b - - 2 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Kb5 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 5,
@@ -710,7 +710,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/2k5/8/P7/8/1K6 w - - 3 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 4 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Kc5 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 7,
@@ -727,7 +727,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/8/PK6/8/8 b - - 6 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Black's Kb6 edges the king a step closer to the b6 corner pocket, tightening its grip on the drawing zone. Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 9,
@@ -744,7 +744,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Kb5 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 11,
@@ -761,7 +761,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/8/P1K5/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/1K6/P7/8/8 b - - 10 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Ka6 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 13,
@@ -778,7 +778,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/1K6/P7/8/8 w - - 11 8",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Black just mirrors with Kb6, content to wait since nothing you do can dislodge that king from its safe zone. a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 15,
@@ -795,7 +795,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/PK6/8/8/8 w - - 1 9",
           "fenAfter": "8/2k5/8/P7/1K6/8/8/8 b - - 0 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
+          "coachText": "Black answers with Kc7, shadowing your king rather than committing to anything. a5 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 17,
@@ -812,7 +812,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/P7/1K6/8/8/8 w - - 1 10",
           "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kc6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kc4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 19,
@@ -829,7 +829,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/3k4/P7/2K5/8/8/8 w - - 3 11",
           "fenAfter": "8/8/3k4/PK6/8/8/8/8 b - - 4 11",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Kd6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         }
       ],
       "planCheckpoints": [],
@@ -1021,7 +1021,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on b7 is only 0 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. a4 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -1038,7 +1038,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/2k5/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "8/2k5/8/8/P7/8/8/1K6 b - - 2 3",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
+          "coachText": "Kc7 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 5,
@@ -1055,7 +1055,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/3k4/8/8/P7/8/8/1K6 w - - 3 4",
           "fenAfter": "8/3k4/8/8/P7/8/8/2K5 b - - 4 4",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
+          "coachText": "Black's Kd7 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 7,
@@ -1072,7 +1072,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/2k5/8/P7/8/8/2K5 w - - 5 5",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Black's Kc6 edges the king a step closer to the c6 corner pocket, tightening its grip on the drawing zone. Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 9,
@@ -1089,7 +1089,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/3k4/8/8/P7/8/2K5/8 w - - 7 6",
           "fenAfter": "8/3k4/8/8/P7/2K5/8/8 b - - 8 6",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kd7 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 11,
@@ -1106,7 +1106,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/2k5/8/8/P7/2K5/8/8 w - - 9 7",
           "fenAfter": "8/2k5/8/8/P7/8/2K5/8 b - - 10 7",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Black's Kc7 edges the king a step closer to the c7 corner pocket, tightening its grip on the drawing zone. Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 13,
@@ -1123,7 +1123,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 11 8",
           "fenAfter": "8/1k6/8/8/P7/2K5/8/8 b - - 12 8",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "With Kb7, Black's king closes in on b7, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 15,
@@ -1140,7 +1140,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/k7/8/8/P7/2K5/8/8 w - - 13 9",
           "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Black just mirrors with Ka7, content to wait since nothing you do can dislodge that king from its safe zone. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 17,
@@ -1157,7 +1157,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 16 10",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Black just mirrors with Kb7, content to wait since nothing you do can dislodge that king from its safe zone. Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 19,
@@ -1174,7 +1174,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 17 11",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 18 11",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kb6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         }
       ],
       "planCheckpoints": [],
@@ -1345,7 +1345,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on a7 is only 0 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. a4 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -1362,7 +1362,7 @@
           "moveUci": "a1b2",
           "fenBefore": "k7/8/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "k7/8/8/8/P7/8/1K6/8 b - - 2 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Ka8 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 5,
@@ -1379,7 +1379,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/8/P7/8/1K6/8 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
+          "coachText": "Black answers with Kb7, shadowing your king rather than committing to anything. Ka3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 7,
@@ -1396,7 +1396,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/1k6/8/P7/K7/8/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 6 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 9,
@@ -1413,7 +1413,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/k7/P7/1K6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/k7/P7/K7/8/8 b - - 8 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Black's Ka5 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Ka3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 11,
@@ -1430,7 +1430,7 @@
           "moveUci": "a3b2",
           "fenBefore": "8/8/k7/8/P7/K7/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/P7/8/1K6/8 b - - 10 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Black's Ka6 edges the king a step closer to the a6 corner pocket, tightening its grip on the drawing zone. Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 13,
@@ -1447,7 +1447,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/k7/8/8/P7/8/1K6/8 w - - 11 8",
           "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Black's Ka7 edges the king a step closer to the a7 corner pocket, tightening its grip on the drawing zone. Kb1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 15,
@@ -1464,7 +1464,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/1k6/8/P7/8/8/1K6 w - - 13 9",
           "fenAfter": "8/8/1k6/8/P7/8/2K5/8 b - - 14 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Black's Kb6 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 17,
@@ -1481,7 +1481,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P7/1K6/8/8 b - - 16 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kb7 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 19,
@@ -1498,7 +1498,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 17 11",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 18 11",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Black's Kc6 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         }
       ],
       "planCheckpoints": [],
@@ -1577,7 +1577,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1+."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on b3 is only 4 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb1+ does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -1594,7 +1594,7 @@
           "moveUci": "b1a1",
           "fenBefore": "8/8/8/8/k7/8/P7/1K6 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/P7/K7 b - - 3 2",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
+          "coachText": "With Ka4, Black's king closes in on a4, keeping itself inside the box that makes this pawn undesirable to push carelessly. Ka1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 4,
@@ -1611,7 +1611,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 3",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "With Ka5, Black's king closes in on a5, keeping itself inside the box that makes this pawn undesirable to push carelessly. a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 6,
@@ -1628,7 +1628,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 4",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Kb5 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 8,
@@ -1645,7 +1645,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Black's Ka4 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 10,
@@ -1662,7 +1662,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 0 6",
           "fenAfter": "8/8/8/8/8/k1K5/8/8 b - - 1 6",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Black grabbed the pawn with Kxa3, but a lone king can't do anything against your king once the material's gone — it's still a draw, just now by bare-king agreement instead of a standoff. Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 12,
@@ -1679,7 +1679,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/8/8 w - - 2 7",
           "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Black's Ka4 edges the king a step closer to the a4 corner pocket, tightening its grip on the drawing zone. Kc4 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 14,
@@ -1696,7 +1696,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/k7/2K5/8/8/8 w - - 4 8",
           "fenAfter": "8/8/8/k1K5/8/8/8/8 b - - 5 8",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Black's Ka5 edges the king a step closer to the a5 corner pocket, tightening its grip on the drawing zone. Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 16,
@@ -1713,7 +1713,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/k7/2K5/8/8/8/8 w - - 6 9",
           "fenAfter": "8/8/k1K5/8/8/8/8/8 b - - 7 9",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Black's Ka6 edges the king a step closer to the a6 corner pocket, tightening its grip on the drawing zone. Kc6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 18,
@@ -1730,7 +1730,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/k7/8/8/8/8 w - - 8 10",
           "fenAfter": "8/8/8/k2K4/8/8/8/8 b - - 9 10",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Black's Ka5 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kd5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 20,
@@ -1894,7 +1894,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on b7 is only 0 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb2 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -1911,7 +1911,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/k7/8/8/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Ka6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 4,
@@ -1928,7 +1928,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/1K6/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/PK6/8/8 b - - 0 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
+          "coachText": "Black's Ka5 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 6,
@@ -1945,7 +1945,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Black answers with Kb5, shadowing your king rather than committing to anything. Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 8,
@@ -1962,7 +1962,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k7/P7/K7/8 b - - 4 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "Ka4 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 10,
@@ -1979,7 +1979,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/k7/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "With Ka5, Black's king closes in on a5, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 12,
@@ -1996,7 +1996,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 7 7",
           "fenAfter": "8/8/1k6/8/8/P1K5/8/8 b - - 8 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kb6 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 14,
@@ -2013,7 +2013,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/k7/8/P1K5/8/8 w - - 9 8",
           "fenAfter": "8/8/8/k7/8/P7/2K5/8 b - - 10 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Ka5 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 16,
@@ -2030,7 +2030,7 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/1k6/8/8/P7/2K5/8 w - - 11 9",
           "fenAfter": "8/8/1k6/8/8/P7/8/2K5 b - - 12 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
+          "coachText": "Black's Kb6 edges the king a step closer to the b6 corner pocket, tightening its grip on the drawing zone. Kc1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 18,
@@ -2047,7 +2047,7 @@
           "moveUci": "c1b1",
           "fenBefore": "8/8/8/k7/8/P7/8/2K5 w - - 13 10",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Ka5 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 20,
@@ -2232,7 +2232,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a3."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on d4 is only 3 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. a3 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -2249,7 +2249,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/8/8/P1k5/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/P1k5/K7/8 b - - 2 2",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Black's Kc3 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 4,
@@ -2266,7 +2266,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/2k5/P7/K7/8 w - - 3 3",
           "fenAfter": "8/8/8/8/2k5/P7/1K6/8 b - - 4 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "With Kc4, Black's king closes in on c4, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 6,
@@ -2283,7 +2283,7 @@
           "moveUci": "b2c1",
           "fenBefore": "8/8/8/1k6/8/P7/1K6/8 w - - 5 4",
           "fenAfter": "8/8/8/1k6/8/P7/8/2K5 b - - 6 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
+          "coachText": "Black's Kb5 edges the king a step closer to the b5 corner pocket, tightening its grip on the drawing zone. Kc1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 8,
@@ -2300,7 +2300,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/k7/8/8/P7/8/2K5 w - - 7 5",
           "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka6 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 10,
@@ -2317,7 +2317,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/k7/8/P7/1K6/8 w - - 9 6",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 10 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Ka5 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 12,
@@ -2334,7 +2334,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/1k6/8/P7/8/1K6 w - - 11 7",
           "fenAfter": "8/8/8/1k6/8/P7/2K5/8 b - - 12 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Kb5 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 14,
@@ -2351,7 +2351,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/k7/8/8/P7/2K5/8 w - - 13 8",
           "fenAfter": "8/8/k7/8/8/PK6/8/8 b - - 14 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Black's Ka6 edges the king a step closer to the a6 corner pocket, tightening its grip on the drawing zone. Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 16,
@@ -2368,7 +2368,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 15 9",
           "fenAfter": "8/8/8/1k6/P7/1K6/8/8 b - - 0 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Give check and make the king move before it can organise any counterplay.\n\nPlay a4+."
+          "coachText": "Black's Kb5 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. a4+ pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 18,
@@ -2385,7 +2385,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/P7/1K6/8/8 w - - 1 10",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 2 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kb6 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 20,
@@ -2508,7 +2508,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
+          "coachText": "White has a king on a1 and a pawn on a2; Black's king on d3 is only 4 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb2 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -2525,7 +2525,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/4k3/8/PK6/8 w - - 3 3",
           "fenAfter": "8/8/8/8/4k3/1K6/P7/8 b - - 4 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Black's Ke4 edges the king a step closer to the e4 corner pocket, tightening its grip on the drawing zone. Kb3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 5,
@@ -2542,7 +2542,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/3k4/8/1K6/P7/8 w - - 5 4",
           "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Kd5 shortens the distance back to the corner — Black is not letting go of its lifeline there. Ka4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 7,
@@ -2559,7 +2559,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/4k3/8/K7/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/4k3/K7/8/8/P7/8 b - - 8 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Black's Ke6 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 9,
@@ -2576,7 +2576,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/3k4/8/K7/8/8/P7/8 w - - 9 6",
           "fenAfter": "8/3k4/1K6/8/8/8/P7/8 b - - 10 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "With Kd7, Black's king closes in on d7, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 11,
@@ -2593,7 +2593,7 @@
           "moveUci": "b6a7",
           "fenBefore": "2k5/8/1K6/8/8/8/P7/8 w - - 11 7",
           "fenAfter": "2k5/K7/8/8/8/8/P7/8 b - - 12 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
+          "coachText": "Black's Kc8 edges the king a step closer to the c8 corner pocket, tightening its grip on the drawing zone. Ka7 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 13,
@@ -2610,7 +2610,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K1k5/8/8/8/8/P7/8 w - - 13 8",
           "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Kc7 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Ka6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 15,
@@ -2627,7 +2627,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K1k5/8/8/8/P7/8 w - - 15 9",
           "fenAfter": "8/8/K1k5/8/8/P7/8/8 b - - 0 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
+          "coachText": "Black just mirrors with Kc6, content to wait since nothing you do can dislodge that king from its safe zone. a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 17,
@@ -2644,7 +2644,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/2k5/K7/8/8/P7/8/8 w - - 1 10",
           "fenAfter": "8/2k5/8/1K6/8/P7/8/8 b - - 2 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Black just mirrors with Kc7, content to wait since nothing you do can dislodge that king from its safe zone. Kb5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 19,
@@ -2661,7 +2661,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/8/P7/8/8 w - - 3 11",
           "fenAfter": "8/1k6/8/K7/8/P7/8/8 b - - 4 11",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
+          "coachText": "Black's Kb7 edges the king a step closer to the b7 corner pocket, tightening its grip on the drawing zone. Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         }
       ],
       "planCheckpoints": [],
@@ -2720,7 +2720,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb3."
+          "coachText": "White has a king on a3 and a pawn on a2; Black's king on a5 is only 2 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb3 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -2737,7 +2737,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/1k6/8/1K6/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/1k6/8/PK6/8/8 b - - 0 3",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Black just mirrors with Kb5, content to wait since nothing you do can dislodge that king from its safe zone. a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 5,
@@ -2754,7 +2754,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/2k5/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Black just mirrors with Kc5, content to wait since nothing you do can dislodge that king from its safe zone. Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 7,
@@ -2771,7 +2771,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/2k5/8/8/P1K5/8/8 b - - 4 5",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kc6 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 9,
@@ -2788,7 +2788,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/1k6/8/8/P1K5/8/8 w - - 5 6",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 6 6",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Black just mirrors with Kb6, content to wait since nothing you do can dislodge that king from its safe zone. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 11,
@@ -2805,7 +2805,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 7 7",
           "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Black just mirrors with Kc6, content to wait since nothing you do can dislodge that king from its safe zone. Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 13,
@@ -2822,7 +2822,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/8/2K5/P7/8/8 w - - 9 8",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 0 8",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "With Kb7, Black's king closes in on b7, keeping itself inside the box that makes this pawn undesirable to push carelessly. a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 15,
@@ -2839,7 +2839,7 @@
           "moveUci": "c4b4",
           "fenBefore": "1k6/8/8/8/P1K5/8/8/8 w - - 1 9",
           "fenAfter": "1k6/8/8/8/PK6/8/8/8 b - - 2 9",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
+          "coachText": "Kb8 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 17,
@@ -2856,7 +2856,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 3 10",
           "fenAfter": "8/k7/8/1K6/P7/8/8/8 b - - 4 10",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Ka7 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 19,
@@ -2873,7 +2873,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 5 11",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Kb7 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         }
       ],
       "planCheckpoints": [],
@@ -2981,7 +2981,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka4."
+          "coachText": "White has a king on a3 and a pawn on a2; Black's king on d6 is only 2 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Ka4 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -2998,7 +2998,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/2k5/K7/8/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/K1k5/8/8/P7/8 b - - 4 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Black answers with Kc5, shadowing your king rather than committing to anything. Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 5,
@@ -3015,7 +3015,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/2k5/8/P7/8 w - - 5 4",
           "fenAfter": "8/8/1K6/8/2k5/8/P7/8 b - - 6 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Black's Kc4 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 7,
@@ -3032,7 +3032,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/1k6/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/K7/8/1k6/8/P7/8 b - - 8 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka6."
+          "coachText": "Black just mirrors with Kb4, content to wait since nothing you do can dislodge that king from its safe zone. Ka6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 9,
@@ -3049,7 +3049,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K7/8/k7/8/P7/8 w - - 9 6",
           "fenAfter": "8/8/K7/8/k7/P7/8/8 b - - 0 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Black answers with Ka4, shadowing your king rather than committing to anything. a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 11,
@@ -3066,7 +3066,7 @@
           "moveUci": "a6a5",
           "fenBefore": "8/8/K7/8/8/k7/8/8 w - - 0 7",
           "fenAfter": "8/8/8/K7/8/k7/8/8 b - - 1 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Black grabbed the pawn with Kxa3, but a lone king can't do anything against your king once the material's gone — it's still a draw, just now by bare-king agreement instead of a standoff. Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 13,
@@ -3083,7 +3083,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/8/1k6/8/8 w - - 2 8",
           "fenAfter": "8/8/1K6/8/8/1k6/8/8 b - - 3 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Kb3 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 15,
@@ -3100,7 +3100,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1K6/8/2k5/8/8/8 w - - 4 9",
           "fenAfter": "8/1K6/8/8/2k5/8/8/8 b - - 5 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
+          "coachText": "Kc4 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb7 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 17,
@@ -3117,7 +3117,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/8/3k4/8/8 w - - 6 10",
           "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Kd3 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Ka6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 19,
@@ -3134,7 +3134,7 @@
           "moveUci": "a6b7",
           "fenBefore": "8/8/K7/8/8/8/2k5/8 w - - 8 11",
           "fenAfter": "8/1K6/8/8/8/8/2k5/8 b - - 9 11",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Black's Kc2 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kb7 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         }
       ],
       "planCheckpoints": [],
@@ -3221,7 +3221,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
           "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb5."
+          "coachText": "White has a king on a4 and a pawn on null; Black's king on a2 is only 5 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kb5 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -3238,7 +3238,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/1k6/8/8 w - - 2 3",
           "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 3 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "With Kb3, Black's king closes in on b3, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kc5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 5,
@@ -3255,7 +3255,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2K5/8/2k5/8/8 w - - 4 4",
           "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 5 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kc3 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kd6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 7,
@@ -3272,7 +3272,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/8/3k4/8/8/8 w - - 6 5",
           "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Kd4 shortens the distance back to the corner — Black is not letting go of its lifeline there. Ke6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 9,
@@ -3289,7 +3289,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/4k3/8/8/8 w - - 8 6",
           "fenAfter": "8/8/3K4/8/4k3/8/8/8 b - - 9 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Black answers with Ke4, shadowing your king rather than committing to anything. Kd6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 11,
@@ -3306,7 +3306,7 @@
           "moveUci": "d6c5",
           "fenBefore": "8/8/3K4/8/5k2/8/8/8 w - - 10 7",
           "fenAfter": "8/8/8/2K5/5k2/8/8/8 b - - 11 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Black's Kf4 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 13,
@@ -3323,7 +3323,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2K3k1/8/8/8/8 w - - 12 8",
           "fenAfter": "8/8/8/6k1/2K5/8/8/8 b - - 13 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Black's Kg5 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 15,
@@ -3340,7 +3340,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/6k1/8/2K5/8/8/8 w - - 14 9",
           "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Kg6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kd3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 17,
@@ -3357,7 +3357,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/8/8/3K4/8/8 w - - 16 10",
           "fenAfter": "8/5k2/8/8/3K4/8/8/8 b - - 17 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Black's Kf7 edges the king a step closer to the f7 corner pocket, tightening its grip on the drawing zone. Kd4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 19,
@@ -3374,7 +3374,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/6k1/8/8/3K4/8/8/8 w - - 18 11",
           "fenAfter": "8/6k1/8/4K3/8/8/8/8 b - - 19 11",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kg7 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Ke5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         }
       ],
       "planCheckpoints": [],
@@ -3396,7 +3396,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc2."
+          "coachText": "White has a king on b2 and a pawn on a2; Black's king on b4 is only 3 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Kc2 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -3413,7 +3413,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/2k5/8/PK6/8 b - - 3 2",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Black just mirrors with Kc4, content to wait since nothing you do can dislodge that king from its safe zone. Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 4,
@@ -3430,7 +3430,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/2K5/P7/8 b - - 5 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kc5 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 6,
@@ -3447,7 +3447,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/1k6/8/2K5/P7/8 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Black answers with Kb5, shadowing your king rather than committing to anything. Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 8,
@@ -3464,7 +3464,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/k7/8/8/8/P1K5/8 w - - 8 5",
           "fenAfter": "8/8/k7/8/P7/8/2K5/8 b - - 0 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "Ka6 shortens the distance back to the corner — Black is not letting go of its lifeline there. a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 10,
@@ -3481,7 +3481,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/1k6/8/P7/8/2K5/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kb6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 12,
@@ -3498,7 +3498,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/2k5/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/8/2k5/P7/1K6/8/8 b - - 4 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kc5 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 14,
@@ -3515,7 +3515,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 5 8",
           "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Black's Kc6 edges the king a step closer to the c6 corner pocket, tightening its grip on the drawing zone. Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 16,
@@ -3532,7 +3532,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/P7/8/1K6/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 18,
@@ -3549,7 +3549,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/k7/8/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/k7/8/8/P7/2K5/8/8 b - - 10 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Black's Ka7 edges the king a step closer to the a7 corner pocket, tightening its grip on the drawing zone. Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 20,
@@ -3699,7 +3699,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka3."
+          "coachText": "White has a king on b3 and a pawn on a2; Black's king on c5 is only 2 moves from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. Ka3 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 2,
@@ -3716,7 +3716,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/K7/P7/8 w - - 2 2",
           "fenAfter": "8/8/1k6/8/K7/8/P7/8 b - - 3 2",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Black's Kb6 edges the king a step closer to the b6 corner pocket, tightening its grip on the drawing zone. Ka4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 4,
@@ -3733,7 +3733,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/k7/8/K7/8/P7/8 w - - 4 3",
           "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Ka6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 6,
@@ -3750,7 +3750,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 6 4",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 0 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
+          "coachText": "Kb6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 8,
@@ -3767,7 +3767,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 1 5",
           "fenAfter": "8/8/2k5/8/PK6/8/8/8 b - - 0 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Kc6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless."
         },
         {
           "ply": 10,
@@ -3784,7 +3784,7 @@
           "moveUci": "b4c3",
           "fenBefore": "8/8/1k6/8/PK6/8/8/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Black answers with Kb6, shadowing your king rather than committing to anything. Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 12,
@@ -3801,7 +3801,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Ka6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 14,
@@ -3818,7 +3818,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 5 8",
           "fenAfter": "8/k7/8/8/P1K5/8/8/8 b - - 6 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "With Ka7, Black's king closes in on a7, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 16,
@@ -3835,7 +3835,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kb6 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 18,
@@ -3852,7 +3852,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/k7/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/8/k7/8/P1K5/8/8/8 b - - 10 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ka6 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kc4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 20,
@@ -3968,7 +3968,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
+          "coachText": "White has a king on b4 and a pawn on a2; Black's king on b6 is only 1 move from the drawing corner (a7, a8, b7 or b8). That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. There's no way to shoulder Black out of a corner it can already reach, so the honest plan is just to probe safely — advance the king, keep the pawn defended, and never let it get picked off for free — while accepting the draw the position actually gives. a4 does exactly that, making useful progress without giving anything away."
         },
         {
           "ply": 3,
@@ -3985,7 +3985,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 1 3",
           "fenAfter": "8/1k6/8/1K6/P7/8/8/8 b - - 2 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Kb7 shortens the distance back to the corner — Black is not letting go of its lifeline there. Kb5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 5,
@@ -4002,7 +4002,7 @@
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K6/P7/8/8/8 w - - 3 4",
           "fenAfter": "2k5/8/2K5/8/P7/8/8/8 b - - 4 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kc8 steps out for a look at your king, but the corner is close enough behind that Black loses nothing by wandering. Kc6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 7,
@@ -4019,7 +4019,7 @@
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/8/P7/8/8/8 w - - 5 5",
           "fenAfter": "1k6/8/1K6/8/P7/8/8/8 b - - 6 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "With Kb8, Black's king closes in on b8, keeping itself inside the box that makes this pawn undesirable to push carelessly. Kb6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 9,
@@ -4036,7 +4036,7 @@
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/1K6/8/P7/8/8/8 w - - 7 6",
           "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Black's Kc8 actually drifts away from the corner, which is fine for Black only because it's still close enough to get back whenever it needs to. a5 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 11,
@@ -4053,7 +4053,7 @@
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 1 7",
           "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a6."
+          "coachText": "Black's Kb8 edges the king a step closer to the b8 corner pocket, tightening its grip on the drawing zone. a6 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket."
         },
         {
           "ply": 13,
@@ -4070,7 +4070,7 @@
           "moveUci": "b6c5",
           "fenBefore": "k7/8/PK6/8/8/8/8/8 w - - 1 8",
           "fenAfter": "k7/8/P7/2K5/8/8/8/8 b - - 2 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ka8 keeps Black's king shadowing yours, in no hurry because the corner is never far away. Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         },
         {
           "ply": 15,
@@ -4087,7 +4087,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/k7/P7/2K5/8/8/8/8 w - - 3 9",
           "fenAfter": "8/k7/P7/1K6/8/8/8/8 b - - 4 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Black just mirrors with Ka7, content to wait since nothing you do can dislodge that king from its safe zone. Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws."
         },
         {
           "ply": 17,
@@ -4104,7 +4104,7 @@
           "moveUci": "b5a5",
           "fenBefore": "k7/8/P7/1K6/8/8/8/8 w - - 5 10",
           "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Black just mirrors with Ka8, content to wait since nothing you do can dislodge that king from its safe zone. Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes."
         },
         {
           "ply": 19,
@@ -4121,7 +4121,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/k7/P7/K7/8/8/8/8 w - - 7 11",
           "fenAfter": "8/k7/P7/8/1K6/8/8/8 b - - 8 11",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Black answers with Ka7, shadowing your king rather than committing to anything. Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress."
         }
       ],
       "planCheckpoints": [],
@@ -4207,7 +4207,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a4."
+          "coachText": "White's king is on a1, the pawn sits on a2, and Black's lone king is stuck on c2, well off to the side of the board the pawn is heading toward. This pawn needs about 5 pushes to reach a8, and Black's king is 5 moves from the nearest drawing square (a7, a8, b7 or b8) — with White to move first, Black simply cannot get there in time, so this is winning by force, not just in theory. The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a4 starts building that fence right away."
         },
         {
           "ply": 2,
@@ -4224,7 +4224,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P7/1k6/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/P7/8/1k6/8/K7 b - - 0 2",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
+          "coachText": "Kb3 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. With the blockade holding, a5 advances the pawn another step — there is nothing left for Black to do about it."
         },
         {
           "ply": 4,
@@ -4241,7 +4241,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/k7/8/8/K7 w - - 1 3",
           "fenAfter": "8/8/P7/8/k7/8/8/K7 b - - 0 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a6."
+          "coachText": "Black tries Ka4, looking for a crack in the blockade; the fence holds. With the blockade holding, a6 advances the pawn another step — there is nothing left for Black to do about it."
         },
         {
           "ply": 6,
@@ -4258,7 +4258,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/1k6/8/8/8/K7 w - - 1 4",
           "fenAfter": "8/P7/8/1k6/8/8/8/K7 b - - 0 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a7."
+          "coachText": "Kb5 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. With the blockade holding, a7 advances the pawn another step — there is nothing left for Black to do about it."
         },
         {
           "ply": 8,
@@ -4275,7 +4275,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/8/2k5/8/8/K7 w - - 1 5",
           "fenAfter": "Q7/8/8/8/2k5/8/8/K7 b - - 0 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay a8=Q."
+          "coachText": "Black's Kc4 doesn't threaten anything; the king is simply out of good squares. a8=Q queens the pawn — Black's king was never going to make it back in time, and now White has a new queen with the enemy king still stuck on the wrong side of the board."
         }
       ],
       "planCheckpoints": [],
@@ -4424,7 +4424,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay Kb2."
+          "coachText": "White's king is on a1, the pawn sits on a2, and Black's lone king is stuck on d2, well off to the side of the board the pawn is heading toward. This pawn needs about 5 pushes to reach a8, and Black's king is 5 moves from the nearest drawing square (a7, a8, b7 or b8) — with White to move first, Black simply cannot get there in time, so this is winning by force, not just in theory. The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. Kb2 starts building that fence right away."
         },
         {
           "ply": 2,
@@ -4441,7 +4441,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/3k4/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1K1k4/P7/8 b - - 3 2",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd3 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kb3 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 4,
@@ -4458,7 +4458,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/8/8/1K2k3/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2K5/4k3/P7/8 b - - 5 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ke3 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Kc4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 6,
@@ -4475,7 +4475,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/2K5/8/P3k3/8 w - - 6 4",
           "fenAfter": "8/8/8/8/P1K5/8/4k3/8 b - - 0 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "With Ke2, Black probes for a way past your king and back to the queening corner — there isn't one. With the blockade holding, a4 advances the pawn another step — there is nothing left for Black to do about it."
         },
         {
           "ply": 8,
@@ -4492,7 +4492,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P1K5/8/8/3k4 w - - 1 5",
           "fenAfter": "8/8/8/P7/2K5/8/8/3k4 b - - 0 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
+          "coachText": "With Kd1, Black probes for a way past your king and back to the queening corner — there isn't one. With the blockade holding, a5 advances the pawn another step — there is nothing left for Black to do about it."
         },
         {
           "ply": 10,
@@ -4509,7 +4509,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/P7/8/1K6/8/2k5 b - - 2 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kc1 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kb3 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 12,
@@ -4526,7 +4526,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/8/1K6/3k4/8 w - - 3 7",
           "fenAfter": "8/8/P7/8/8/1K6/3k4/8 b - - 0 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
+          "coachText": "With Kd2, Black probes for a way past your king and back to the queening corner — there isn't one. a6 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 14,
@@ -4543,7 +4543,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/P7/8/8/1K6/8/3k4 w - - 1 8",
           "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Black tries Kd1, looking for a crack in the blockade; the fence holds. Ka4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 16,
@@ -4560,7 +4560,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/P7/8/K7/8/3k4/8 w - - 3 9",
           "fenAfter": "8/8/P7/K7/8/8/3k4/8 b - - 4 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Black tries Kd2, looking for a crack in the blockade; the fence holds. Ka5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 18,
@@ -4577,7 +4577,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/K7/8/8/2k5/8 w - - 5 10",
           "fenAfter": "8/P7/8/K7/8/8/2k5/8 b - - 0 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Gain a rank with the pawn, but keep the escort close.\n\nPlay a7."
+          "coachText": "Kc2 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. a7 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 20,
@@ -4762,7 +4762,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay Kb4."
+          "coachText": "White's king is on a3, the pawn sits on a2, and Black's lone king is stuck on e3, well off to the side of the board the pawn is heading toward. This pawn needs about 5 pushes to reach a8, and Black's king is 4 moves from the nearest drawing square (a7, a8, b7 or b8) — with White to move first, Black simply cannot get there in time, so this is winning by force, not just in theory. The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. Kb4 starts building that fence right away."
         },
         {
           "ply": 2,
@@ -4779,7 +4779,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K1k4/8/P7/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1K1k4/P7/8/8 b - - 0 2",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
+          "coachText": "Black tries Kd4, looking for a crack in the blockade; the fence holds. a3 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 4,
@@ -4796,7 +4796,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3k4/1K6/P7/8/8 w - - 1 3",
           "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Black tries Kd5, looking for a crack in the blockade; the fence holds. Kb5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 6,
@@ -4813,7 +4813,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/8/P7/8/8 w - - 3 4",
           "fenAfter": "8/8/1K1k4/8/8/P7/8/8 b - - 4 4",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Black tries Kd6, looking for a crack in the blockade; the fence holds. Kb6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 8,
@@ -4830,7 +4830,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1K2k3/8/8/P7/8/8 w - - 5 5",
           "fenAfter": "8/8/1K2k3/8/P7/8/8/8 b - - 0 5",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Ke6 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. a4 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 10,
@@ -4847,7 +4847,7 @@
           "moveUci": "b6a7",
           "fenBefore": "8/5k2/1K6/8/P7/8/8/8 w - - 1 6",
           "fenAfter": "8/K4k2/8/8/P7/8/8/8 b - - 2 6",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
+          "coachText": "Kf7 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Ka7 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 12,
@@ -4864,7 +4864,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/6k1/8/P7/8/8/8 w - - 3 7",
           "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka8."
+          "coachText": "Black's Kg6 doesn't threaten anything; the king is simply out of good squares. Ka8 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 14,
@@ -4881,7 +4881,7 @@
           "moveUci": "a8b7",
           "fenBefore": "K7/8/5k2/8/P7/8/8/8 w - - 5 8",
           "fenAfter": "8/1K6/5k2/8/P7/8/8/8 b - - 6 8",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Kf6 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kb7 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 16,
@@ -4898,7 +4898,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/6k1/P7/8/8/8 w - - 7 9",
           "fenAfter": "8/8/2K5/6k1/P7/8/8/8 b - - 8 9",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kg5 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Kc6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 18,
@@ -4915,7 +4915,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K4k/8/P7/8/8/8 w - - 9 10",
           "fenAfter": "8/8/7k/2K5/P7/8/8/8 b - - 10 10",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Kh6 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kc5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 20,
@@ -5114,7 +5114,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a3."
+          "coachText": "White's king is on a4, the pawn sits on a2, and Black's lone king is stuck on b2, well off to the side of the board the pawn is heading toward. This pawn needs about 5 pushes to reach a8, and Black's king is 5 moves from the nearest drawing square (a7, a8, b7 or b8) — with White to move first, Black simply cannot get there in time, so this is winning by force, not just in theory. The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a3 starts building that fence right away."
         },
         {
           "ply": 2,
@@ -5131,7 +5131,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/K7/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Kc2 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Ka5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 4,
@@ -5148,7 +5148,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/1K6/8/P7/8/2k5 b - - 4 3",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Kc1 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kb5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 6,
@@ -5165,7 +5165,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/P7/8/3k4 w - - 5 4",
           "fenAfter": "8/8/8/2K5/8/P7/8/3k4 b - - 6 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kd1 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Kc5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 8,
@@ -5182,7 +5182,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/8/P7/4k3/8 w - - 7 5",
           "fenAfter": "8/8/2K5/8/8/P7/4k3/8 b - - 8 5",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "With Ke2, Black probes for a way past your king and back to the queening corner — there isn't one. Kc6 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 10,
@@ -5199,7 +5199,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/P7/5k2/8 w - - 9 6",
           "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kf2 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Kc5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 12,
@@ -5216,7 +5216,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K5/8/P7/8/4k3 w - - 11 7",
           "fenAfter": "8/8/8/1K6/8/P7/8/4k3 b - - 12 7",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "With Ke1, Black probes for a way past your king and back to the queening corner — there isn't one. Kb5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 14,
@@ -5233,7 +5233,7 @@
           "moveUci": "b5a6",
           "fenBefore": "8/8/8/1K6/8/P7/3k4/8 w - - 13 8",
           "fenAfter": "8/8/K7/8/8/P7/3k4/8 b - - 14 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka6."
+          "coachText": "Kd2 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Ka6 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 16,
@@ -5250,7 +5250,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/8/P7/4k3/8 w - - 15 9",
           "fenAfter": "8/8/1K6/8/8/P7/4k3/8 b - - 16 9",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Black's Ke2 doesn't threaten anything; the king is simply out of good squares. Kb6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 18,
@@ -5267,7 +5267,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/8/P7/8/5k2 w - - 17 10",
           "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Black's Kf1 doesn't threaten anything; the king is simply out of good squares. Ka6 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 20,
@@ -5424,7 +5424,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
-          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a3."
+          "coachText": "White's king is on b4, the pawn sits on a2, and Black's lone king is stuck on b2, well off to the side of the board the pawn is heading toward. This pawn needs about 5 pushes to reach a8, and Black's king is 5 moves from the nearest drawing square (a7, a8, b7 or b8) — with White to move first, Black simply cannot get there in time, so this is winning by force, not just in theory. The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a3 starts building that fence right away."
         },
         {
           "ply": 2,
@@ -5441,7 +5441,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1K6/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Kc2 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Ka5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 4,
@@ -5458,7 +5458,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/K7/P7/8/8/2k5 b - - 0 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Black tries Kc1, looking for a crack in the blockade; the fence holds. a4 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 6,
@@ -5475,7 +5475,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/K7/P7/8/8/3k4 w - - 1 4",
           "fenAfter": "8/8/8/8/PK6/8/8/3k4 b - - 2 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kd1 is Black running out of better tries — the king is being pushed further from the corner it needed to reach. Kb4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 8,
@@ -5492,7 +5492,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/PK6/8/3k4/8 w - - 3 5",
           "fenAfter": "8/8/8/P7/1K6/8/3k4/8 b - - 0 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Black tries Kd2, looking for a crack in the blockade; the fence holds. a5 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through."
         },
         {
           "ply": 10,
@@ -5509,7 +5509,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/P7/1K6/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/PK6/8/8/8/2k5 b - - 2 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Black tries Kc1, looking for a crack in the blockade; the fence holds. Kb5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 12,
@@ -5526,7 +5526,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/8/PK6/8/8/3k4/8 w - - 3 7",
           "fenAfter": "8/8/8/P7/2K5/8/3k4/8 b - - 4 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Kd2 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kc4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 14,
@@ -5543,7 +5543,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 5 8",
           "fenAfter": "8/8/8/P7/1K6/8/8/2k5 b - - 6 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kc1 is Black's king trying to fight its way back toward the corner, but your king is still standing in the way. Kb4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time."
         },
         {
           "ply": 16,
@@ -5560,7 +5560,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/P7/1K6/8/3k4/8 w - - 7 9",
           "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "With Kd2, Black probes for a way past your king and back to the queening corner — there isn't one. Ka4 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march."
         },
         {
           "ply": 18,
@@ -5577,7 +5577,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/8/P7/K7/8/2k5/8 w - - 9 10",
           "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 10 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Black tries Kc2, looking for a crack in the blockade; the fence holds. Kb4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor."
         },
         {
           "ply": 20,

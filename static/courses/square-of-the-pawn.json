@@ -20,7 +20,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
           "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b6."
+          "coachText": "White has a king on h1 and a pawn on b5; Black's king is on a4. Count it out with the square of the pawn: from b5 it needs 3 more ranks to queen, and Black's king on a4 is a step too slow to ever get inside that square — this pawn simply runs home alone. The plan couldn't be simpler: push the pawn every move it's safe to do so and let the square do the work — Black's king was never going to make it back in time, so this pawn wins on its own. b6 gets the sprint underway. Play b6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 2",
           "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kb5 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b7 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b7."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/1k6/8/8/7K w - - 1 3",
           "fenAfter": "1Q6/8/8/8/1k6/8/8/7K b - - 0 3",
-          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
+          "coachText": "Kb4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b8=Q+ turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -119,7 +119,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b5."
+          "coachText": "White has a king on h1 and a pawn on b4; Black's king is on b3. Count it out with the square of the pawn: from b4 it needs 4 more ranks to queen, and Black's king on b3 is a step too slow to ever get inside that square — this pawn simply runs home alone. The plan couldn't be simpler: push the pawn every move it's safe to do so and let the square do the work — Black's king was never going to make it back in time, so this pawn wins on its own. b5 gets the sprint underway. Play b5."
         },
         {
           "ply": 2,
@@ -136,7 +136,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k5/8/8/7K w - - 1 2",
           "fenAfter": "8/8/1P6/8/2k5/8/8/7K b - - 0 2",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Kc4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b6 advances to b6, closing in on b8 while Black's king is still stuck outside the race entirely. Play b6."
         },
         {
           "ply": 4,
@@ -153,7 +153,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 3",
           "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 3",
-          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b7."
+          "coachText": "Kb5 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b7 advances to b7, closing in on b8 while Black's king is still stuck outside the race entirely. Play b7."
         },
         {
           "ply": 6,
@@ -170,7 +170,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/8/7K w - - 1 4",
           "fenAfter": "1Q6/8/8/8/2k5/8/8/7K b - - 0 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q."
+          "coachText": "Kc4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b8=Q turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -277,7 +277,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on b1. Count it out with the square of the pawn: from b2 it needs 6 more ranks to queen, and Black's king on b1 is a step too slow to ever get inside that square — this pawn simply runs home alone. The plan couldn't be simpler: push the pawn every move it's safe to do so and let the square do the work — Black's king was never going to make it back in time, so this pawn wins on its own. b4 gets the sprint underway, using the two-square option to open the biggest possible gap right away. Play b4."
         },
         {
           "ply": 2,
@@ -294,7 +294,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/2k5/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/8/2k5/7K b - - 0 2",
-          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "Kc2 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b5 pushes on to b5; the gap was already unbridgeable, and there's no reason to slow down now. Play b5."
         },
         {
           "ply": 4,
@@ -311,7 +311,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
+          "coachText": "Kb3 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b6 pushes on to b6; the gap was already unbridgeable, and there's no reason to slow down now. Play b6."
         },
         {
           "ply": 6,
@@ -328,7 +328,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/8/8/1k6/7K w - - 1 4",
           "fenAfter": "8/1P6/8/8/8/8/1k6/7K b - - 0 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kb2 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b7 pushes on to b7; the gap was already unbridgeable, and there's no reason to slow down now. Play b7."
         },
         {
           "ply": 8,
@@ -345,7 +345,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/8/1k6/8/7K w - - 1 5",
           "fenAfter": "1Q6/8/8/8/8/1k6/8/7K b - - 0 5",
-          "coachText": "Judge the pawn race before committing the king. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q+."
+          "coachText": "Kb3 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b8=Q+ turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -431,7 +431,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b6."
+          "coachText": "White has a king on h1 and a pawn on b5; Black's king is on g7. Count it out with the square of the pawn: from b5 it needs 3 more ranks to queen, and Black's king on g7 is a step too slow to ever get inside that square — this pawn simply runs home alone. The plan couldn't be simpler: push the pawn every move it's safe to do so and let the square do the work — Black's king was never going to make it back in time, so this pawn wins on its own. b6 gets the sprint underway. Play b6."
         },
         {
           "ply": 2,
@@ -448,7 +448,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/1P3k2/8/8/8/8/7K w - - 1 2",
           "fenAfter": "8/8/1P3k2/8/8/8/8/6K1 b - - 2 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Kf6 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. Kg1 brings the king over to g1 while the real story stays with the pawn and the square that already decided this. Play Kg1."
         },
         {
           "ply": 4,
@@ -465,7 +465,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P4k1/8/8/8/8/6K1 w - - 3 3",
           "fenAfter": "8/1P6/6k1/8/8/8/8/6K1 b - - 0 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kg6 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b7 pushes on to b7; the gap was already unbridgeable, and there's no reason to slow down now. Play b7."
         },
         {
           "ply": 6,
@@ -482,7 +482,7 @@
           "moveUci": "g1h1",
           "fenBefore": "8/1P5k/8/8/8/8/8/6K1 w - - 1 4",
           "fenAfter": "8/1P5k/8/8/8/8/8/7K b - - 2 4",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh1."
+          "coachText": "Kh7 doesn't even try to keep pace with the pawn, which only confirms the race was already over. Kh1 shifts the king to h1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh1."
         },
         {
           "ply": 8,
@@ -499,7 +499,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/6k1/8/8/8/8/7K w - - 3 5",
           "fenAfter": "1Q6/8/6k1/8/8/8/8/7K b - - 0 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q."
+          "coachText": "Kg6 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b8=Q turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -634,7 +634,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/kP6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on a2. Draw the pawn's square from b2 to the queening square and Black's king on a2 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. b4 gets the sprint underway, using the two-square option to open the biggest possible gap right away. Play b4."
         },
         {
           "ply": 2,
@@ -651,7 +651,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1P6/8/1k6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/1P6/8/1k4K1/8 b - - 2 2",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Kb2 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Kg2 shifts the king to g2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg2."
         },
         {
           "ply": 4,
@@ -668,7 +668,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/6K1/8 w - - 3 3",
           "fenAfter": "8/8/8/1P6/8/1k6/6K1/8 b - - 0 3",
-          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Kb3 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b5 advances to b5, closing in on b8 while Black's king is still stuck outside the race entirely. Play b5."
         },
         {
           "ply": 6,
@@ -685,7 +685,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/6K1/8 w - - 1 4",
           "fenAfter": "8/8/1P6/8/k7/8/6K1/8 b - - 0 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Ka4 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. b6 pushes on to b6; the gap was already unbridgeable, and there's no reason to slow down now. Play b6."
         },
         {
           "ply": 8,
@@ -702,7 +702,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/6K1/8 w - - 1 5",
           "fenAfter": "8/1P6/8/1k6/8/8/6K1/8 b - - 0 5",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b7."
+          "coachText": "Kb5 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b7 pushes on to b7; the gap was already unbridgeable, and there's no reason to slow down now. Play b7."
         },
         {
           "ply": 10,
@@ -719,7 +719,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/6K1/8 w - - 1 6",
           "fenAfter": "1Q6/8/8/8/2k5/8/6K1/8 b - - 0 6",
-          "coachText": "Judge the pawn race before committing the king. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
+          "coachText": "Kc4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b8=Q turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -770,7 +770,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on a1. Draw the pawn's square from b2 to the queening square and Black's king on a1 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. b4 gets the sprint underway, using the two-square option to open the biggest possible gap right away. Play b4."
         },
         {
           "ply": 2,
@@ -787,7 +787,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/k7/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/8/k7/7K b - - 0 2",
-          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
+          "coachText": "Ka2 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b5 pushes on to b5; the gap was already unbridgeable, and there's no reason to slow down now. Play b5."
         },
         {
           "ply": 4,
@@ -804,7 +804,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Kb3 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b6 pushes on to b6; the gap was already unbridgeable, and there's no reason to slow down now. Play b6."
         },
         {
           "ply": 6,
@@ -821,7 +821,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/2k5/8/7K w - - 1 4",
           "fenAfter": "8/8/1P6/8/8/2k5/7K/8 b - - 2 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Kc3 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kh2 just repositions the king to h2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kh2."
         },
         {
           "ply": 8,
@@ -838,7 +838,7 @@
           "moveUci": "h2g3",
           "fenBefore": "8/8/1P6/8/3k4/8/7K/8 w - - 3 5",
           "fenAfter": "8/8/1P6/8/3k4/6K1/8/8 b - - 4 5",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
+          "coachText": "Kd4 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kg3 brings the king over to g3 while the real story stays with the pawn and the square that already decided this. Play Kg3."
         },
         {
           "ply": 10,
@@ -855,7 +855,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/2k5/8/6K1/8/8 w - - 5 6",
           "fenAfter": "8/1P6/8/2k5/8/6K1/8/8 b - - 0 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
+          "coachText": "Kc5 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b7 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b7."
         },
         {
           "ply": 12,
@@ -872,7 +872,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/3k4/8/8/6K1/8/8 w - - 1 7",
           "fenAfter": "1Q6/8/3k4/8/8/6K1/8/8 b - - 0 7",
-          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
+          "coachText": "Kd6 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b8=Q+ turns the pawn into a queen on b8; the race was decided moves ago, and this just cashes it in. Play b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -923,7 +923,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on d1. Draw the pawn's square from b2 to the queening square and Black's king on d1 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 2,
@@ -940,7 +940,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1Pk4K/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1P6/8/2k4K/8 b - - 0 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "Kc2 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b4 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b4."
         },
         {
           "ply": 4,
@@ -957,7 +957,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/1k5K/8 w - - 1 3",
           "fenAfter": "8/8/8/1P6/8/8/1k5K/8 b - - 0 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kb2 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b5 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b5."
         },
         {
           "ply": 6,
@@ -974,7 +974,7 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/1P6/8/8/7K/k7 w - - 1 4",
           "fenAfter": "8/8/8/1P6/8/7K/8/k7 b - - 2 4",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
+          "coachText": "Ka1 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kh3 just repositions the king to h3 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kh3."
         },
         {
           "ply": 8,
@@ -991,7 +991,7 @@
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/1P6/8/7K/1k6/8 w - - 3 5",
           "fenAfter": "8/8/8/1P6/8/6K1/1k6/8 b - - 4 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
+          "coachText": "Kb2 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Kg3 brings the king over to g3 while the real story stays with the pawn and the square that already decided this. Play Kg3."
         },
         {
           "ply": 10,
@@ -1008,7 +1008,7 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/1P6/8/1k4K1/8/8 w - - 5 6",
           "fenAfter": "8/8/8/1P6/5K2/1k6/8/8 b - - 6 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Kb3 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. Kf4 brings the king over to f4 while the real story stays with the pawn and the square that already decided this. Play Kf4."
         },
         {
           "ply": 12,
@@ -1025,7 +1025,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k2K2/8/8/8 w - - 7 7",
           "fenAfter": "8/8/1P6/8/2k2K2/8/8/8 b - - 0 7",
-          "coachText": "Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
+          "coachText": "Kc4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b6 pushes on to b6; the gap was already unbridgeable, and there's no reason to slow down now. Play b6."
         },
         {
           "ply": 14,
@@ -1042,7 +1042,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/3k4/5K2/8/8/8 w - - 1 8",
           "fenAfter": "8/1P6/8/3k4/5K2/8/8/8 b - - 0 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kd5 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b7 advances to b7, closing in on b8 while Black's king is still stuck outside the race entirely. Play b7."
         },
         {
           "ply": 16,
@@ -1164,7 +1164,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on d2. Draw the pawn's square from b2 to the queening square and Black's king on d2 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. b4 gets the sprint underway, using the two-square option to open the biggest possible gap right away. Play b4."
         },
         {
           "ply": 2,
@@ -1181,7 +1181,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/4k3/8/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/4k3/8/7K b - - 0 2",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Ke3 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. b5 pushes on to b5; the gap was already unbridgeable, and there's no reason to slow down now. Play b5."
         },
         {
           "ply": 4,
@@ -1198,7 +1198,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/8/3k4/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/8/3k4/7K b - - 0 3",
-          "coachText": "Judge the pawn race before committing the king. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "Kd2 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. b6 advances to b6, closing in on b8 while Black's king is still stuck outside the race entirely. Play b6."
         },
         {
           "ply": 6,
@@ -1215,7 +1215,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/4k3/8/7K w - - 1 4",
           "fenAfter": "8/8/1P6/8/8/4k3/7K/8 b - - 2 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
+          "coachText": "Ke3 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kh2 brings the king over to h2 while the real story stays with the pawn and the square that already decided this. Play Kh2."
         },
         {
           "ply": 8,
@@ -1232,7 +1232,7 @@
           "moveUci": "h2h1",
           "fenBefore": "8/8/1P6/8/5k2/8/7K/8 w - - 3 5",
           "fenAfter": "8/8/1P6/8/5k2/8/8/7K b - - 4 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh1."
+          "coachText": "Kf4 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kh1 shifts the king to h1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh1."
         },
         {
           "ply": 10,
@@ -1249,7 +1249,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/4k3/8/8/8/7K w - - 5 6",
           "fenAfter": "8/1P6/8/4k3/8/8/8/7K b - - 0 6",
-          "coachText": "Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b7."
+          "coachText": "Ke5 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b7 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b7."
         },
         {
           "ply": 12,
@@ -1266,7 +1266,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/1P6/8/5k2/8/8/8/7K w - - 1 7",
           "fenAfter": "8/1P6/8/5k2/8/8/7K/8 b - - 2 7",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Kf5 doesn't even try to keep pace with the pawn, which only confirms the race was already over. Kh2 brings the king over to h2 while the real story stays with the pawn and the square that already decided this. Play Kh2."
         },
         {
           "ply": 14,
@@ -1283,7 +1283,7 @@
           "moveUci": "h2h3",
           "fenBefore": "8/1P6/8/4k3/8/8/7K/8 w - - 3 8",
           "fenAfter": "8/1P6/8/4k3/8/7K/8/8 b - - 4 8",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
+          "coachText": "Ke5 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3."
         },
         {
           "ply": 16,
@@ -1398,7 +1398,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kg2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on g8. Draw the pawn's square from b2 to the queening square and Black's king on g8 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. Kg2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg2."
         },
         {
           "ply": 2,
@@ -1415,7 +1415,7 @@
           "moveUci": "g2g3",
           "fenBefore": "8/6k1/8/8/8/8/1P4K1/8 w - - 2 2",
           "fenAfter": "8/6k1/8/8/8/6K1/1P6/8 b - - 3 2",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
+          "coachText": "Kg7 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Kg3 shifts the king to g3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg3."
         },
         {
           "ply": 4,
@@ -1432,7 +1432,7 @@
           "moveUci": "g3f4",
           "fenBefore": "5k2/8/8/8/8/6K1/1P6/8 w - - 4 3",
           "fenAfter": "5k2/8/8/8/5K2/8/1P6/8 b - - 5 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
+          "coachText": "Kf8 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kf4 shifts the king to f4; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf4."
         },
         {
           "ply": 6,
@@ -1449,7 +1449,7 @@
           "moveUci": "f4e5",
           "fenBefore": "8/4k3/8/8/5K2/8/1P6/8 w - - 6 4",
           "fenAfter": "8/4k3/8/4K3/8/8/1P6/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Ke7 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Ke5 shifts the king to e5; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke5."
         },
         {
           "ply": 8,
@@ -1466,7 +1466,7 @@
           "moveUci": "e5d6",
           "fenBefore": "8/5k2/8/4K3/8/8/1P6/8 w - - 8 5",
           "fenAfter": "8/5k2/3K4/8/8/8/1P6/8 b - - 9 5",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kf7 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kd6 brings the king over to d6 while the real story stays with the pawn and the square that already decided this. Play Kd6."
         },
         {
           "ply": 10,
@@ -1483,7 +1483,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/3K1k2/8/8/8/1P6/8 w - - 10 6",
           "fenAfter": "8/8/3K1k2/8/1P6/8/8/8 b - - 0 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "Kf6 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. b4 keeps running toward b8 — every step shrinks the pawn's own square, and Black's king is still nowhere near catching up. Play b4."
         },
         {
           "ply": 12,
@@ -1500,7 +1500,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/5k2/3K4/8/1P6/8/8/8 w - - 1 7",
           "fenAfter": "8/5k2/8/3K4/1P6/8/8/8 b - - 2 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kf7 doesn't even try to keep pace with the pawn, which only confirms the race was already over. Kd5 shifts the king to d5; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd5."
         },
         {
           "ply": 14,
@@ -1517,7 +1517,7 @@
           "moveUci": "d5c4",
           "fenBefore": "6k1/8/8/3K4/1P6/8/8/8 w - - 3 8",
           "fenAfter": "6k1/8/8/8/1PK5/8/8/8 b - - 4 8",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kg8 doesn't even try to keep pace with the pawn, which only confirms the race was already over. Kc4 shifts the king to c4; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kc4."
         },
         {
           "ply": 16,
@@ -1576,7 +1576,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kg2."
+          "coachText": "White has a king on h1 and a pawn on b5; Black's king is on g8. Draw the pawn's square from b5 to the queening square and Black's king on g8 falls outside it — no amount of hustling closes that gap, so the pawn queens by itself. From here it's just a sprint: keep advancing the pawn toward b8, since nothing Black's king does can shrink the gap enough to matter. Kg2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg2."
         },
         {
           "ply": 2,
@@ -1593,7 +1593,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/5k2/8/1P6/8/8/6K1/8 w - - 2 2",
           "fenAfter": "8/5k2/1P6/8/8/8/6K1/8 b - - 0 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Kf7 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. b6 advances to b6, closing in on b8 while Black's king is still stuck outside the race entirely. Play b6."
         },
         {
           "ply": 4,
@@ -1610,7 +1610,7 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/1P3k2/8/8/8/6K1/8 w - - 1 3",
           "fenAfter": "8/8/1P3k2/8/8/7K/8/8 b - - 2 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Kf6 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Kh3 brings the king over to h3 while the real story stays with the pawn and the square that already decided this. Play Kh3."
         },
         {
           "ply": 6,
@@ -1627,7 +1627,7 @@
           "moveUci": "h3g2",
           "fenBefore": "8/8/1P6/6k1/8/7K/8/8 w - - 3 4",
           "fenAfter": "8/8/1P6/6k1/8/8/6K1/8 b - - 4 4",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Kg5 drifts rather than chases — understandable, since the king was never going to catch this pawn anyway. Kg2 just repositions the king to g2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg2."
         },
         {
           "ply": 8,
@@ -1644,7 +1644,7 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/1P6/5k2/8/8/6K1/8 w - - 5 5",
           "fenAfter": "8/8/1P6/5k2/8/8/5K2/8 b - - 6 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "Kf5 keeps the pursuit going, though the square was already lost before this move — hustling now doesn't change the math. Kf2 brings the king over to f2 while the real story stays with the pawn and the square that already decided this. Play Kf2."
         },
         {
           "ply": 10,
@@ -1661,7 +1661,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/5k2/8/5K2/8 w - - 7 6",
           "fenAfter": "8/1P6/8/8/5k2/8/5K2/8 b - - 0 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
+          "coachText": "Kf4 doesn't even try to keep pace with the pawn, which only confirms the race was already over. b7 advances to b7, closing in on b8 while Black's king is still stuck outside the race entirely. Play b7."
         },
         {
           "ply": 12,
@@ -1678,7 +1678,7 @@
           "moveUci": "f2f1",
           "fenBefore": "8/1P6/8/8/4k3/8/5K2/8 w - - 1 7",
           "fenAfter": "8/1P6/8/8/4k3/8/8/5K2 b - - 2 7",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
+          "coachText": "Ke4 chases after the pawn, but the king started outside the square and closing the distance one step at a time was never going to be enough. Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1."
         },
         {
           "ply": 14,
@@ -1695,7 +1695,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/1P6/8/8/8/3k4/8/5K2 w - - 3 8",
           "fenAfter": "8/1P6/8/8/8/3k4/6K1/8 b - - 4 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Kd3 doesn't even try to keep pace with the pawn, which only confirms the race was already over. Kg2 shifts the king to g2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg2."
         },
         {
           "ply": 16,
@@ -1818,7 +1818,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/7K w - - 0 2",
           "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White's king is on h1; Black's king is on b2 and the pawn is already gone — the square rule called it exactly right, and Black's king reached the pawn before it could get away. With just two kings left, neither side can force checkmate or win material, so this position is a dead draw no matter what happens from here. There's no square to calculate anymore and no plan to execute; any legal move holds the same result. Kh2 simply keeps things moving toward that draw. Play Kh2."
         },
         {
           "ply": 3,
@@ -1835,7 +1835,7 @@
           "moveUci": "h2g3",
           "fenBefore": "8/8/8/8/8/8/2k4K/8 w - - 2 3",
           "fenAfter": "8/8/8/8/8/6K1/2k5/8 b - - 3 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kg3 changes nothing about the result. Play Kg3."
         },
         {
           "ply": 5,
@@ -1852,7 +1852,7 @@
           "moveUci": "g3g4",
           "fenBefore": "8/8/8/8/8/2k3K1/8/8 w - - 4 4",
           "fenAfter": "8/8/8/8/6K1/2k5/8/8 b - - 5 4",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kg4 changes nothing about the result. Play Kg4."
         },
         {
           "ply": 7,
@@ -1869,7 +1869,7 @@
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/8/2k3K1/8/8/8 w - - 6 5",
           "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kg3 is as good as any other legal move — it's a draw either way. Play Kg3."
         },
         {
           "ply": 9,
@@ -1886,7 +1886,7 @@
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/1k6/6K1/8/8 w - - 8 6",
           "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 9 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kf2 is just a formality on the way to the draw. Play Kf2."
         },
         {
           "ply": 11,
@@ -1903,7 +1903,7 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/2k5/8/5K2/8 w - - 10 7",
           "fenAfter": "8/8/8/8/2k5/8/8/4K3 b - - 11 7",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Ke1."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Ke1 changes nothing about the result. Play Ke1."
         },
         {
           "ply": 13,
@@ -1920,7 +1920,7 @@
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/8/1k6/8/8/4K3 w - - 12 8",
           "fenAfter": "8/8/8/8/1k6/8/8/3K4 b - - 13 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kd1 is just a formality on the way to the draw. Play Kd1."
         },
         {
           "ply": 15,
@@ -1937,7 +1937,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/8/2k5/8/3K4 w - - 14 9",
           "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 15 9",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Ke2 is as good as any other legal move — it's a draw either way. Play Ke2."
         }
       ],
       "planCheckpoints": [],
@@ -1967,7 +1967,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2+."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on a3. Draw the pawn's square from b2 and Black's king on a3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kg2+ opens with a check, but it's just a spare tempo — Black's king was already inside the pawn's square, so answering the check costs nothing real. Play Kg2+."
         },
         {
           "ply": 2,
@@ -1984,7 +1984,7 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/8/k7/8/1P4K1/8 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/1P3K2/8 b - - 3 2",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
+          "coachText": "Ka4 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Kf2 shifts the king to f2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf2."
         },
         {
           "ply": 4,
@@ -2001,7 +2001,7 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/8/1k6/1P3K2/8 w - - 4 3",
           "fenAfter": "8/8/8/8/8/1k6/1P6/4K3 b - - 5 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke1."
+          "coachText": "Kb3 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Ke1 brings the king over to e1 while the real story stays with the pawn and the square that already decided this. Play Ke1."
         },
         {
           "ply": 6,
@@ -2018,7 +2018,7 @@
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/4K3 w - - 0 4",
           "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd2 is as good as any other legal move — it's a draw either way. Play Kd2."
         },
         {
           "ply": 8,
@@ -2035,7 +2035,7 @@
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/8/3K4/k7 w - - 2 5",
           "fenAfter": "8/8/8/8/8/8/8/k1K5 b - - 3 5",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kc1 changes nothing about the result. Play Kc1."
         },
         {
           "ply": 10,
@@ -2052,7 +2052,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/8/8/8/8/k7/2K5 w - - 4 6",
           "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 5 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kc2 is as good as any other legal move — it's a draw either way. Play Kc2."
         },
         {
           "ply": 12,
@@ -2069,7 +2069,7 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/8/8/2K5/k7 w - - 6 7",
           "fenAfter": "8/8/8/8/8/8/3K4/k7 b - - 7 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd2 is as good as any other legal move — it's a draw either way. Play Kd2."
         },
         {
           "ply": 14,
@@ -2086,7 +2086,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/8/8/8/8/8/1k1K4/8 w - - 8 8",
           "fenAfter": "8/8/8/8/8/3K4/1k6/8 b - - 9 8",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kd3 changes nothing about the result. Play Kd3."
         },
         {
           "ply": 16,
@@ -2159,7 +2159,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on a4. Draw the pawn's square from b2 and Black's king on a4 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kg1 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg1."
         },
         {
           "ply": 2,
@@ -2176,7 +2176,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/k7/8/8/1P6/6K1 w - - 2 2",
           "fenAfter": "8/8/8/k7/8/8/1P3K2/8 b - - 3 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "Ka5 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Kf2 shifts the king to f2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf2."
         },
         {
           "ply": 4,
@@ -2193,7 +2193,7 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/k7/8/1P3K2/8 w - - 4 3",
           "fenAfter": "8/8/8/8/k7/8/1P6/4K3 b - - 5 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
+          "coachText": "Ka4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Ke1 shifts the king to e1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke1."
         },
         {
           "ply": 6,
@@ -2210,7 +2210,7 @@
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 6 4",
           "fenAfter": "8/8/8/8/8/1k6/1P1K4/8 b - - 7 4",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Kb3 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kd2 just repositions the king to d2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kd2."
         },
         {
           "ply": 8,
@@ -2227,7 +2227,7 @@
           "moveUci": "d2d1",
           "fenBefore": "8/8/8/8/8/8/1k1K4/8 w - - 0 5",
           "fenAfter": "8/8/8/8/8/8/1k6/3K4 b - - 1 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd1 is as good as any other legal move — it's a draw either way. Play Kd1."
         },
         {
           "ply": 10,
@@ -2244,7 +2244,7 @@
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/8/8/8/k7/3K4 w - - 2 6",
           "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 3 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kc2 is just a formality on the way to the draw. Play Kc2."
         },
         {
           "ply": 12,
@@ -2261,7 +2261,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 4 7",
           "fenAfter": "8/8/8/8/8/k7/8/3K4 b - - 5 7",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd1."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kd1 changes nothing about the result. Play Kd1."
         },
         {
           "ply": 14,
@@ -2278,7 +2278,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/1k6/8/3K4 w - - 6 8",
           "fenAfter": "8/8/8/8/8/1k6/3K4/8 b - - 7 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd2 is as good as any other legal move — it's a draw either way. Play Kd2."
         },
         {
           "ply": 16,
@@ -2365,7 +2365,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on b5. Black's king on b5 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 2,
@@ -2382,7 +2382,7 @@
           "moveUci": "h2g2",
           "fenBefore": "8/8/2k5/8/8/8/1P5K/8 w - - 2 2",
           "fenAfter": "8/8/2k5/8/8/8/1P4K1/8 b - - 3 2",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg2."
+          "coachText": "Kc6 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kg2 just repositions the king to g2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg2."
         },
         {
           "ply": 4,
@@ -2399,7 +2399,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/3k4/8/8/1P4K1/8 w - - 4 3",
           "fenAfter": "8/8/8/3k4/8/1P6/6K1/8 b - - 0 3",
-          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b3."
+          "coachText": "Kd5 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. b3 advances to b3; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b3."
         },
         {
           "ply": 6,
@@ -2416,7 +2416,7 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/8/3k4/1P6/6K1/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/1P6/5K2/8 b - - 2 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
+          "coachText": "Kd4 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kf2 just repositions the king to f2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kf2."
         },
         {
           "ply": 8,
@@ -2433,7 +2433,7 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/2k5/8/1P6/5K2/8 w - - 3 5",
           "fenAfter": "8/8/8/2k5/8/1P6/4K3/8 b - - 4 5",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke2."
+          "coachText": "Kc5 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Ke2 just repositions the king to e2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Ke2."
         },
         {
           "ply": 10,
@@ -2450,7 +2450,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/8/1k6/1P6/4K3/8 w - - 5 6",
           "fenAfter": "8/8/8/8/1k6/1P2K3/8/8 b - - 6 6",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
+          "coachText": "Kb4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Ke3 brings the king over to e3 while the real story stays with the pawn and the square that already decided this. Play Ke3."
         },
         {
           "ply": 12,
@@ -2467,7 +2467,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/8/8/kP2K3/8/8 w - - 7 7",
           "fenAfter": "8/8/8/8/4K3/kP6/8/8 b - - 8 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Ka3 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Ke4 shifts the king to e4; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke4."
         },
         {
           "ply": 14,
@@ -2484,7 +2484,7 @@
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4K3/1k6/8/8 w - - 0 8",
           "fenAfter": "8/8/8/8/8/1k1K4/8/8 b - - 1 8",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd3 is as good as any other legal move — it's a draw either way. Play Kd3."
         },
         {
           "ply": 16,
@@ -2642,7 +2642,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/2k5/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on c4. Black's king on c4 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 3,
@@ -2659,7 +2659,7 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/8/8/8/1k6/1P5K/8 w - - 3 3",
           "fenAfter": "8/8/8/8/8/1k6/1P6/6K1 b - - 4 3",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Kb3 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kg1 brings the king over to g1 while the real story stays with the pawn and the square that already decided this. Play Kg1."
         },
         {
           "ply": 5,
@@ -2676,7 +2676,7 @@
           "moveUci": "g1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/6K1 w - - 0 4",
           "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kh2 is as good as any other legal move — it's a draw either way. Play Kh2."
         },
         {
           "ply": 7,
@@ -2693,7 +2693,7 @@
           "moveUci": "h2h1",
           "fenBefore": "8/8/8/8/8/8/7K/k7 w - - 2 5",
           "fenAfter": "8/8/8/8/8/8/8/k6K b - - 3 5",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kh1 is just a formality on the way to the draw. Play Kh1."
         },
         {
           "ply": 9,
@@ -2710,7 +2710,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/8/k7/7K w - - 4 6",
           "fenAfter": "8/8/8/8/8/8/k7/6K1 b - - 5 6",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg1 is just a formality on the way to the draw. Play Kg1."
         },
         {
           "ply": 11,
@@ -2727,7 +2727,7 @@
           "moveUci": "g1g2",
           "fenBefore": "8/8/8/8/8/8/8/k5K1 w - - 6 7",
           "fenAfter": "8/8/8/8/8/8/6K1/k7 b - - 7 7",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kg2 changes nothing about the result. Play Kg2."
         },
         {
           "ply": 13,
@@ -2744,7 +2744,7 @@
           "moveUci": "g2g3",
           "fenBefore": "8/8/8/8/8/8/k5K1/8 w - - 8 8",
           "fenAfter": "8/8/8/8/8/6K1/k7/8 b - - 9 8",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg3 is just a formality on the way to the draw. Play Kg3."
         },
         {
           "ply": 15,
@@ -2761,7 +2761,7 @@
           "moveUci": "g3h2",
           "fenBefore": "8/8/8/8/8/k5K1/8/8 w - - 10 9",
           "fenAfter": "8/8/8/8/8/k7/7K/8 b - - 11 9",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kh2 changes nothing about the result. Play Kh2."
         }
       ],
       "planCheckpoints": [],
@@ -2925,7 +2925,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/3k4/8/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on d5. Black's king on d5 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kg2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg2."
         },
         {
           "ply": 3,
@@ -2942,7 +2942,7 @@
           "moveUci": "g2f1",
           "fenBefore": "8/8/8/2k5/8/8/1P4K1/8 w - - 3 3",
           "fenAfter": "8/8/8/2k5/8/8/1P6/5K2 b - - 4 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
+          "coachText": "Kc5 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1."
         },
         {
           "ply": 5,
@@ -2959,7 +2959,7 @@
           "moveUci": "f1e1",
           "fenBefore": "8/8/8/8/2k5/8/1P6/5K2 w - - 5 4",
           "fenAfter": "8/8/8/8/2k5/8/1P6/4K3 b - - 6 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
+          "coachText": "Kc4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Ke1 shifts the king to e1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke1."
         },
         {
           "ply": 7,
@@ -2976,7 +2976,7 @@
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 7 5",
           "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 8 5",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
+          "coachText": "Kb3 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kd1 shifts the king to d1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd1."
         },
         {
           "ply": 9,
@@ -2993,7 +2993,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/3K4 w - - 0 6",
           "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kd2 is just a formality on the way to the draw. Play Kd2."
         },
         {
           "ply": 11,
@@ -3010,7 +3010,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/8/8/8/8/8/3K4/1k6 w - - 2 7",
           "fenAfter": "8/8/8/8/8/3K4/8/1k6 b - - 3 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kd3 changes nothing about the result. Play Kd3."
         },
         {
           "ply": 13,
@@ -3027,7 +3027,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3K4/1k6/8 w - - 4 8",
           "fenAfter": "8/8/8/8/8/8/1k2K3/8 b - - 5 8",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Ke2 is as good as any other legal move — it's a draw either way. Play Ke2."
         },
         {
           "ply": 15,
@@ -3044,7 +3044,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/8/k7/4K3/8 w - - 6 9",
           "fenAfter": "8/8/8/8/8/k7/8/5K2 b - - 7 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kf1 changes nothing about the result. Play Kf1."
         }
       ],
       "planCheckpoints": [],
@@ -3208,7 +3208,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/3k4/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on d3. Draw the pawn's square from b2 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 3,
@@ -3225,7 +3225,7 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/2k5/8/1P5K/8 w - - 3 3",
           "fenAfter": "8/8/8/8/2k5/7K/1P6/8 b - - 4 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
+          "coachText": "Kc4 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3."
         },
         {
           "ply": 5,
@@ -3242,7 +3242,7 @@
           "moveUci": "h3h4",
           "fenBefore": "8/8/8/8/8/1k5K/1P6/8 w - - 5 4",
           "fenAfter": "8/8/8/8/7K/1k6/1P6/8 b - - 6 4",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh4."
+          "coachText": "Kb3 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kh4 brings the king over to h4 while the real story stays with the pawn and the square that already decided this. Play Kh4."
         },
         {
           "ply": 7,
@@ -3259,7 +3259,7 @@
           "moveUci": "h4h5",
           "fenBefore": "8/8/8/8/7K/8/1k6/8 w - - 0 5",
           "fenAfter": "8/8/8/7K/8/8/1k6/8 b - - 1 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kh5."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kh5 is just a formality on the way to the draw. Play Kh5."
         },
         {
           "ply": 9,
@@ -3276,7 +3276,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/7K/8/8/8/2k5 w - - 2 6",
           "fenAfter": "8/8/6K1/8/8/8/8/2k5 b - - 3 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg6."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kg6 is as good as any other legal move — it's a draw either way. Play Kg6."
         },
         {
           "ply": 11,
@@ -3293,7 +3293,7 @@
           "moveUci": "g6f7",
           "fenBefore": "8/8/6K1/8/8/8/8/1k6 w - - 4 7",
           "fenAfter": "8/5K2/8/8/8/8/8/1k6 b - - 5 7",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kf7 changes nothing about the result. Play Kf7."
         },
         {
           "ply": 13,
@@ -3310,7 +3310,7 @@
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/8/8/8/8/2k5/8 w - - 6 8",
           "fenAfter": "8/8/4K3/8/8/8/2k5/8 b - - 7 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Ke6 changes nothing about the result. Play Ke6."
         },
         {
           "ply": 15,
@@ -3327,7 +3327,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/8/2k5/8/8 w - - 8 9",
           "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 9 9",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kd6 is as good as any other legal move — it's a draw either way. Play Kd6."
         }
       ],
       "planCheckpoints": [],
@@ -3476,7 +3476,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b2; Black's king is on e6. Black's king on e6 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 2,
@@ -3493,7 +3493,7 @@
           "moveUci": "h2g3",
           "fenBefore": "8/8/8/3k4/8/8/1P5K/8 w - - 2 2",
           "fenAfter": "8/8/8/3k4/8/6K1/1P6/8 b - - 3 2",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
+          "coachText": "Kd5 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kg3 just repositions the king to g3 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg3."
         },
         {
           "ply": 4,
@@ -3510,7 +3510,7 @@
           "moveUci": "g3f3",
           "fenBefore": "8/8/8/8/2k5/6K1/1P6/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/5K2/1P6/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Kc4 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kf3 shifts the king to f3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf3."
         },
         {
           "ply": 6,
@@ -3527,7 +3527,7 @@
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/8/1k6/5K2/1P6/8 w - - 6 4",
           "fenAfter": "8/8/8/8/1k6/8/1P2K3/8 b - - 7 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
+          "coachText": "Kb4 keeps the king inside the square, exactly where it needs to be to catch this pawn. Ke2 just repositions the king to e2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Ke2."
         },
         {
           "ply": 8,
@@ -3544,7 +3544,7 @@
           "moveUci": "e2d1",
           "fenBefore": "8/8/8/8/8/1k6/1P2K3/8 w - - 8 5",
           "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 9 5",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
+          "coachText": "Kb3 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kd1 shifts the king to d1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd1."
         },
         {
           "ply": 10,
@@ -3561,7 +3561,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/3K4 w - - 0 6",
           "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kd2 changes nothing about the result. Play Kd2."
         },
         {
           "ply": 12,
@@ -3578,7 +3578,7 @@
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/1k6/3K4/8 w - - 2 7",
           "fenAfter": "8/8/8/8/8/1k6/8/2K5 b - - 3 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kc1 is as good as any other legal move — it's a draw either way. Play Kc1."
         },
         {
           "ply": 14,
@@ -3595,7 +3595,7 @@
           "moveUci": "c1d1",
           "fenBefore": "8/8/8/8/8/2k5/8/2K5 w - - 4 8",
           "fenAfter": "8/8/8/8/8/2k5/8/3K4 b - - 5 8",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kd1 is just a formality on the way to the draw. Play Kd1."
         },
         {
           "ply": 16,
@@ -3759,7 +3759,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay b4."
+          "coachText": "White has a king on h1 and a pawn on b3; Black's king is on a4. Black's king on a4 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. b4 advances anyway — it can't change the outcome, but it doesn't give anything away either. Play b4."
         },
         {
           "ply": 2,
@@ -3776,7 +3776,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
           "fenAfter": "8/8/8/8/1k6/8/7K/8 b - - 1 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kh2 is just a formality on the way to the draw. Play Kh2."
         },
         {
           "ply": 4,
@@ -3793,7 +3793,7 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/8/2k5/7K/8 w - - 2 3",
           "fenAfter": "8/8/8/8/8/2k4K/8/8 b - - 3 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kh3."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kh3 is as good as any other legal move — it's a draw either way. Play Kh3."
         },
         {
           "ply": 6,
@@ -3810,7 +3810,7 @@
           "moveUci": "h3h4",
           "fenBefore": "8/8/8/8/1k6/7K/8/8 w - - 4 4",
           "fenAfter": "8/8/8/8/1k5K/8/8/8 b - - 5 4",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh4."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kh4 changes nothing about the result. Play Kh4."
         },
         {
           "ply": 8,
@@ -3827,7 +3827,7 @@
           "moveUci": "h4g3",
           "fenBefore": "8/8/8/8/2k4K/8/8/8 w - - 6 5",
           "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg3 is just a formality on the way to the draw. Play Kg3."
         },
         {
           "ply": 10,
@@ -3844,7 +3844,7 @@
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/8/1k4K1/8/8 w - - 8 6",
           "fenAfter": "8/8/8/8/8/1k5K/8/8 b - - 9 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kh3 is just a formality on the way to the draw. Play Kh3."
         },
         {
           "ply": 12,
@@ -3861,7 +3861,7 @@
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/8/8/7K/2k5/8 w - - 10 7",
           "fenAfter": "8/8/8/8/8/8/2k4K/8 b - - 11 7",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kh2 is as good as any other legal move — it's a draw either way. Play Kh2."
         },
         {
           "ply": 14,
@@ -3878,7 +3878,7 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/8/8/1k5K/8 w - - 12 8",
           "fenAfter": "8/8/8/8/8/7K/1k6/8 b - - 13 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kh3 is as good as any other legal move — it's a draw either way. Play Kh3."
         },
         {
           "ply": 16,
@@ -3966,7 +3966,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/1P1k4/8/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
+          "coachText": "White has a king on h1 and a pawn on b3; Black's king is on d3. Draw the pawn's square from b3 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kg1 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg1."
         },
         {
           "ply": 3,
@@ -3983,7 +3983,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/8/4k3/1P6/8/6K1 w - - 3 3",
           "fenAfter": "8/8/8/8/4k3/1P6/5K2/8 b - - 4 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "Ke4 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kf2 brings the king over to f2 while the real story stays with the pawn and the square that already decided this. Play Kf2."
         },
         {
           "ply": 5,
@@ -4000,7 +4000,7 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 5 4",
           "fenAfter": "8/8/8/8/3k4/1P6/8/4K3 b - - 6 4",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
+          "coachText": "Kd4 keeps the king inside the square, exactly where it needs to be to catch this pawn. Ke1 brings the king over to e1 while the real story stays with the pawn and the square that already decided this. Play Ke1."
         },
         {
           "ply": 7,
@@ -4017,7 +4017,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1P2k3/8/4K3 w - - 7 5",
           "fenAfter": "8/8/8/8/1P6/4k3/8/4K3 b - - 0 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "Ke3 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4."
         },
         {
           "ply": 9,
@@ -4034,7 +4034,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P1k4/8/8/4K3 w - - 1 6",
           "fenAfter": "8/8/8/1P6/3k4/8/8/4K3 b - - 0 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kd4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. b5 pushes to b5 anyway — it costs nothing to try, since Black's king already covers the pawn's path regardless. Play b5."
         },
         {
           "ply": 11,
@@ -4051,7 +4051,7 @@
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/1Pk5/8/8/8/4K3 w - - 1 7",
           "fenAfter": "8/8/8/1Pk5/8/8/8/3K4 b - - 2 7",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
+          "coachText": "Kc5 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kd1 brings the king over to d1 while the real story stays with the pawn and the square that already decided this. Play Kd1."
         },
         {
           "ply": 13,
@@ -4068,7 +4068,7 @@
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/1k6/8/8/8/3K4 w - - 0 8",
           "fenAfter": "8/8/8/1k6/8/8/2K5/8 b - - 1 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kc2 is as good as any other legal move — it's a draw either way. Play Kc2."
         },
         {
           "ply": 15,
@@ -4085,7 +4085,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/1k6/8/8/8/2K5/8 w - - 2 9",
           "fenAfter": "8/8/1k6/8/8/8/1K6/8 b - - 3 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kb2 changes nothing about the result. Play Kb2."
         }
       ],
       "planCheckpoints": [],
@@ -4242,7 +4242,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/3k4/8/1P6/8/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b3; Black's king is on d5. Draw the pawn's square from b3 and Black's king on d5 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 3,
@@ -4259,7 +4259,7 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/3k4/8/8/1P6/7K/8 w - - 3 3",
           "fenAfter": "8/8/3k4/8/8/1P6/8/6K1 b - - 4 3",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg1."
+          "coachText": "Kd6 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kg1 just repositions the king to g1 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg1."
         },
         {
           "ply": 5,
@@ -4276,7 +4276,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/3k4/8/1P6/8/6K1 w - - 5 4",
           "fenAfter": "8/8/8/3k4/1P6/8/8/6K1 b - - 0 4",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "Kd5 keeps the king inside the square, exactly where it needs to be to catch this pawn. b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4."
         },
         {
           "ply": 7,
@@ -4293,7 +4293,7 @@
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 1 5",
           "fenAfter": "8/8/8/4k3/1P6/8/8/5K2 b - - 2 5",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Ke5 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1."
         },
         {
           "ply": 9,
@@ -4310,7 +4310,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/3k4/1P6/8/8/5K2 w - - 3 6",
           "fenAfter": "8/8/8/3k4/1P6/8/6K1/8 b - - 4 6",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Kd5 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kg2 shifts the king to g2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg2."
         },
         {
           "ply": 11,
@@ -4327,7 +4327,7 @@
           "moveUci": "g2g3",
           "fenBefore": "8/8/8/8/1Pk5/8/6K1/8 w - - 5 7",
           "fenAfter": "8/8/8/8/1Pk5/6K1/8/8 b - - 6 7",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
+          "coachText": "Kc4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kg3 just repositions the king to g3 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg3."
         },
         {
           "ply": 13,
@@ -4344,7 +4344,7 @@
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/1P1k4/6K1/8/8 w - - 7 8",
           "fenAfter": "8/8/8/8/1P1k4/7K/8/8 b - - 8 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Kd4 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3."
         },
         {
           "ply": 15,
@@ -4361,7 +4361,7 @@
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/8/1Pk5/7K/8/8 w - - 9 9",
           "fenAfter": "8/8/8/8/1Pk5/8/7K/8 b - - 10 9",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Kc4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kh2 brings the king over to h2 while the real story stays with the pawn and the square that already decided this. Play Kh2."
         }
       ],
       "planCheckpoints": [],
@@ -4510,7 +4510,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b3; Black's king is on f6. Draw the pawn's square from b3 and Black's king on f6 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Since the race is already lost, the plan is to look for any resource that doesn't exist here — pushing blindly just lets Black's king walk in and take the pawn, so there's nothing to force. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 2,
@@ -4527,7 +4527,7 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/4k3/8/8/1P6/7K/8 w - - 2 2",
           "fenAfter": "8/8/4k3/8/8/1P6/8/6K1 b - - 3 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg1."
+          "coachText": "Ke6 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kg1 just repositions the king to g1 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg1."
         },
         {
           "ply": 4,
@@ -4544,7 +4544,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/8/1P6/8/6K1 w - - 4 3",
           "fenAfter": "8/8/8/4k3/8/1P6/5K2/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Ke5 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kf2 just repositions the king to f2 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kf2."
         },
         {
           "ply": 6,
@@ -4561,7 +4561,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 6 4",
           "fenAfter": "8/8/8/8/3k4/1P3K2/8/8 b - - 7 4",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
+          "coachText": "Kd4 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kf3 shifts the king to f3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf3."
         },
         {
           "ply": 8,
@@ -4578,7 +4578,7 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/2k5/8/1P3K2/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k5/8/1P2K3/8/8 b - - 9 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Kc5 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Ke3 brings the king over to e3 while the real story stays with the pawn and the square that already decided this. Play Ke3."
         },
         {
           "ply": 10,
@@ -4595,7 +4595,7 @@
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/1k6/1P2K3/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/1k1K4/1P6/8/8 b - - 11 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kb4 keeps the king inside the square, exactly where it needs to be to catch this pawn. Kd4 just repositions the king to d4 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kd4."
         },
         {
           "ply": 12,
@@ -4612,7 +4612,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/8/3K4/1k6/8/8 w - - 0 7",
           "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 1 7",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kc5 is just a formality on the way to the draw. Play Kc5."
         },
         {
           "ply": 14,
@@ -4629,7 +4629,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/8/k7/8/8 w - - 2 8",
           "fenAfter": "8/8/8/3K4/8/k7/8/8 b - - 3 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kd5 is just a formality on the way to the draw. Play Kd5."
         },
         {
           "ply": 16,
@@ -4794,7 +4794,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
           "fenAfter": "8/8/8/8/1k6/8/6K1/8 b - - 1 2",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2."
+          "coachText": "White's king is on h1; Black's king is on b4 and the pawn is already gone — the square rule called it exactly right, and Black's king reached the pawn before it could get away. With just two kings left, neither side can force checkmate or win material, so this position is a dead draw no matter what happens from here. There's no square to calculate anymore and no plan to execute; any legal move holds the same result. Kg2 simply keeps things moving toward that draw. Play Kg2."
         },
         {
           "ply": 3,
@@ -4811,7 +4811,7 @@
           "moveUci": "g2g1",
           "fenBefore": "8/8/8/k7/8/8/6K1/8 w - - 2 3",
           "fenAfter": "8/8/8/k7/8/8/8/6K1 b - - 3 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kg1 changes nothing about the result. Play Kg1."
         },
         {
           "ply": 5,
@@ -4828,7 +4828,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/8/1k6/8/8/6K1 w - - 4 4",
           "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 5 4",
-          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kf2 is as good as any other legal move — it's a draw either way. Play Kf2."
         },
         {
           "ply": 7,
@@ -4845,7 +4845,7 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/k7/8/8/5K2/8 w - - 6 5",
           "fenAfter": "8/8/8/k7/8/8/8/4K3 b - - 7 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Ke1 is just a formality on the way to the draw. Play Ke1."
         },
         {
           "ply": 9,
@@ -4862,7 +4862,7 @@
           "moveUci": "e1e2",
           "fenBefore": "8/8/8/1k6/8/8/8/4K3 w - - 8 6",
           "fenAfter": "8/8/8/1k6/8/8/4K3/8 b - - 9 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Ke2 is just a formality on the way to the draw. Play Ke2."
         },
         {
           "ply": 11,
@@ -4879,7 +4879,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/1k6/8/4K3/8 w - - 10 7",
           "fenAfter": "8/8/8/8/1k6/8/8/5K2 b - - 11 7",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kf1 is just a formality on the way to the draw. Play Kf1."
         },
         {
           "ply": 13,
@@ -4896,7 +4896,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/1k6/8/8/8/5K2 w - - 12 8",
           "fenAfter": "8/8/8/1k6/8/8/6K1/8 b - - 13 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kg2 changes nothing about the result. Play Kg2."
         },
         {
           "ply": 15,
@@ -4913,7 +4913,7 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/8/8/1k6/8/6K1/8 w - - 14 9",
           "fenAfter": "8/8/8/8/1k6/7K/8/8 b - - 15 9",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
+          "coachText": "The pawn's gone and so is any winning chance — both kings just mark time now. Kh3 changes nothing about the result. Play Kh3."
         }
       ],
       "planCheckpoints": [],
@@ -4950,7 +4950,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
+          "coachText": "White has a king on h1 and a pawn on b4; Black's king is on d4. Black's king on d4 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kg1 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg1."
         },
         {
           "ply": 2,
@@ -4967,7 +4967,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 2 2",
           "fenAfter": "8/8/8/4k3/1P6/8/5K2/8 b - - 3 2",
-          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
+          "coachText": "Ke5 shifts around rather than heading straight for the pawn, but it doesn't need to hurry — the square was already secured. Kf2 brings the king over to f2 while the real story stays with the pawn and the square that already decided this. Play Kf2."
         },
         {
           "ply": 4,
@@ -4984,7 +4984,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P2k3/8/5K2/8 w - - 4 3",
           "fenAfter": "8/8/8/1P6/4k3/8/5K2/8 b - - 0 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Ke4 keeps the king inside the square, exactly where it needs to be to catch this pawn. b5 advances to b5; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b5."
         },
         {
           "ply": 6,
@@ -5001,7 +5001,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P1k4/8/8/5K2/8 w - - 1 4",
           "fenAfter": "8/8/1P6/3k4/8/8/5K2/8 b - - 0 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Kd5 keeps the king inside the square, exactly where it needs to be to catch this pawn. b6 advances to b6; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b6."
         },
         {
           "ply": 8,
@@ -5018,7 +5018,7 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/1P1k4/8/8/8/5K2/8 w - - 1 5",
           "fenAfter": "8/8/1P1k4/8/8/8/4K3/8 b - - 2 5",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kd6 keeps the king inside the square, exactly where it needs to be to catch this pawn. Ke2 shifts the king to e2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke2."
         },
         {
           "ply": 10,
@@ -5035,7 +5035,7 @@
           "moveUci": "e2d3",
           "fenBefore": "8/3k4/1P6/8/8/8/4K3/8 w - - 3 6",
           "fenAfter": "8/3k4/1P6/8/8/3K4/8/8 b - - 4 6",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Kd7 takes a step that looks like it gives ground, but the king was already well inside the square and there's slack to spare. Kd3 shifts the king to d3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd3."
         },
         {
           "ply": 12,
@@ -5052,7 +5052,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/1P1k4/8/8/3K4/8/8 w - - 5 7",
           "fenAfter": "8/8/1P1k4/8/3K4/8/8/8 b - - 6 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kd6 tightens the net, staying inside the pawn's square and keeping the capture on schedule. Kd4 shifts the king to d4; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd4."
         },
         {
           "ply": 14,
@@ -5069,7 +5069,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1Pk5/8/3K4/8/8/8 w - - 7 8",
           "fenAfter": "8/1P6/2k5/8/3K4/8/8/8 b - - 0 8",
-          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
+          "coachText": "Kc6 tightens the net, staying inside the pawn's square and keeping the capture on schedule. b7 pushes to b7 anyway — it costs nothing to try, since Black's king already covers the pawn's path regardless. Play b7."
         },
         {
           "ply": 16,
@@ -5191,7 +5191,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/kP6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1",
-          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
+          "coachText": "White has a king on h1 and a pawn on b5; Black's king is on a5. Black's king on a5 already sits inside the pawn's square, which means it can shepherd itself into the pawn's path in time — no matter how the pawn runs, this one ends level. The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
         },
         {
           "ply": 2,
@@ -5208,7 +5208,7 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/8/1k6/8/8/7K/8 w - - 0 2",
           "fenAfter": "8/8/8/1k6/8/8/8/6K1 b - - 1 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg1 is just a formality on the way to the draw. Play Kg1."
         },
         {
           "ply": 4,
@@ -5225,7 +5225,7 @@
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/8/2k5/8/8/6K1 w - - 2 3",
           "fenAfter": "8/8/8/8/2k5/8/8/5K2 b - - 3 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf1."
+          "coachText": "With bare kings on the board, there's nothing left to calculate. Kf1 is as good as any other legal move — it's a draw either way. Play Kf1."
         },
         {
           "ply": 6,
@@ -5242,7 +5242,7 @@
           "moveUci": "f1e2",
           "fenBefore": "8/8/8/8/8/2k5/8/5K2 w - - 4 4",
           "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 5 4",
-          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Ke2 is just a formality on the way to the draw. Play Ke2."
         },
         {
           "ply": 8,
@@ -5259,7 +5259,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/3k4/8/4K3/8 w - - 6 5",
           "fenAfter": "8/8/8/8/3k4/8/8/5K2 b - - 7 5",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kf1 is just a formality on the way to the draw. Play Kf1."
         },
         {
           "ply": 10,
@@ -5276,7 +5276,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/4k3/8/8/8/5K2 w - - 8 6",
           "fenAfter": "8/8/8/4k3/8/8/6K1/8 b - - 9 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg2 is just a formality on the way to the draw. Play Kg2."
         },
         {
           "ply": 12,
@@ -5293,7 +5293,7 @@
           "moveUci": "g2f3",
           "fenBefore": "8/8/8/8/3k4/8/6K1/8 w - - 10 7",
           "fenAfter": "8/8/8/8/3k4/5K2/8/8 b - - 11 7",
-          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf3."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kf3 is just a formality on the way to the draw. Play Kf3."
         },
         {
           "ply": 14,
@@ -5310,7 +5310,7 @@
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/2k5/5K2/8/8 w - - 12 8",
           "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 13 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Two kings alone can never force mate, so the result has been settled since the capture. Kg3 is just a formality on the way to the draw. Play Kg3."
         },
         {
           "ply": 16,

@@ -27,17 +27,12 @@ export function displayCoachText(
 
   if (parts.length === 0) return `Play ${moveSan}.`;
 
-  let explanation: string;
-  if (options.isOpeningMove || options.isCheckpoint) {
-    // These moments establish or advance the actual endgame plan, so two
-    // concise thoughts can be justified. Avoid a full paragraph regardless.
-    explanation = parts.slice(0, 2).join(' ');
-    if (explanation.length > 180) explanation = parts[0];
-  } else {
-    // Generated routine prompts usually contain a broad plan sentence followed
-    // by the move-specific reason. The latter is the useful one at move five.
-    explanation = parts.at(-1) ?? parts[0];
-  }
+  // Opening prompts now describe the actual material, target result, complete
+  // plan, and first move. Routine prompts describe the opponent's reply and
+  // the position-specific purpose of the response. Preserve that compact
+  // structure instead of stripping it back to a generic final sentence.
+  const sentenceLimit = options.isOpeningMove ? 4 : options.isCheckpoint ? 3 : 2;
+  const explanation = parts.slice(0, sentenceLimit).join(' ');
 
   return `${explanation}\n\nPlay ${moveSan}.`;
 }

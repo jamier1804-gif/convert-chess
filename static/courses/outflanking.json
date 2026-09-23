@@ -20,7 +20,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on d4, right behind the pawn on d3, while Black's king sits on e6 — close enough to guard d5 and e5, the two key squares nearest to it, but too far to also cover c5 on the far side. That gap is the whole plan: a lone king can never guard all three key squares in front of a pawn at once, so reaching c5 wins the pawn ending outright. Kc4 starts the march toward that open square, swinging around rather than walking straight up the d-file where Black's king already has things covered. From there it's simply a matter of finishing the walk to c5."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Kf7 doesn't interfere with the pawn directly. d4 advances it a step, using the moment to gain ground while the king manoeuvre continues."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "c4c5",
           "fenBefore": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3",
           "fenAfter": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Ke8 reacts, but it can only ever guard one side of the board. Kc5 continues the outflanking march toward c5, aiming for the key square Black just left uncovered."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Ke7 couldn't cover c6 in time. Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5",
           "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kf6 is simply making do with what's left. Kd6 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6",
           "fenAfter": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Kg7 can't change anything now — the win was locked in as soon as the king reached a key square. Kd7 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "d7e7",
           "fenBefore": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7",
           "fenAfter": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
+          "coachText": "Kh7 is simply making do with what's left. Ke7 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8",
           "fenAfter": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Advance the pawn while the pieces still support its route.\n\nPlay d5."
+          "coachText": "Kg6 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9",
           "fenAfter": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d6."
+          "coachText": "Kh5 is helpless to stop this. d6 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10",
           "fenAfter": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
+          "coachText": "Kh4 can't change anything now — the win was locked in as soon as the king reached a key square. Kf6 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 20,
@@ -190,7 +190,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11",
           "fenAfter": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Move the pawn while the defender is tied to stopping it.\n\nPlay d7."
+          "coachText": "Kh5 can't get back in front of the pawn now. d7 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 22,
@@ -207,7 +207,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12",
           "fenAfter": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kg4 has nothing left to try. Ke5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 24,
@@ -224,7 +224,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13",
           "fenAfter": "3Q4/8/8/4K3/8/5k2/8/8 b - - 0 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay d8=Q."
+          "coachText": "Kf3 has no way to prevent this. d8=Q promotes — the point of the whole manoeuvre, finally realised."
         }
       ],
       "planCheckpoints": [],
@@ -415,7 +415,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on b5, out on the queenside, while Black's king on c6 covers c5 and d5 comfortably but has no way to also guard e5. That's the target: e5 is the key square Black's king can't reach in time, and once White's king plants itself there, the pawn on d3 queens by force. Kc4 begins the trip back toward the centre, the first step of a long swing that will eventually curl around toward the kingside. There's no need to rush — outflanking just takes patience."
         },
         {
           "ply": 2,
@@ -432,7 +432,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kb6 keeps pace for now. Kb4 edges further toward b4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover."
         },
         {
           "ply": 4,
@@ -449,7 +449,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3",
           "fenAfter": "8/k7/8/K7/8/3P4/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Ka7 tries to stay connected to the pawn's path. Ka5 keeps circling around toward a5, since going wide is the only way past a king holding the direct route."
         },
         {
           "ply": 6,
@@ -466,7 +466,7 @@
           "moveUci": "a5b6",
           "fenBefore": "k7/8/8/K7/8/3P4/8/8 w - - 6 4",
           "fenAfter": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Ka8 shuffles the king across, trying to stay in front of the pawn. Kb6 answers by continuing the swing toward b6, aiming at a key square Black's king can't also guard."
         },
         {
           "ply": 8,
@@ -483,7 +483,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5",
           "fenAfter": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Kb8 is occupied elsewhere on the board. d4 takes the free tempo to move the pawn a square closer to home."
         },
         {
           "ply": 10,
@@ -500,7 +500,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Kc8 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 12,
@@ -517,7 +517,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7",
           "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Kd8 keeps the king moving out of habit. Kd6 does the same, continuing to close things out."
         },
         {
           "ply": 14,
@@ -534,7 +534,7 @@
           "moveUci": "d4d5",
           "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8",
           "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
+          "coachText": "Kc8 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 16,
@@ -551,7 +551,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9",
           "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Kb7 is just marking time at this point. Kd7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 18,
@@ -568,7 +568,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10",
           "fenAfter": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kb6 left d6 unguarded, and that's exactly the square that matters. Kd6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 20,
@@ -585,7 +585,7 @@
           "moveUci": "d6e7",
           "fenBefore": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Kb5 is just marking time at this point. Ke7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 22,
@@ -602,7 +602,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d6."
+          "coachText": "Ka6 can't get back in front of the pawn now. d6 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 24,
@@ -619,7 +619,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13",
           "fenAfter": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Gain a rank with the pawn, but keep the escort close.\n\nPlay d7."
+          "coachText": "Kb7 is helpless to stop this. d7 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 26,
@@ -636,7 +636,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14",
-          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
+          "coachText": "Kc6 is nowhere near close enough to matter. d8=Q promotes the pawn, ending the technical part of the game."
         }
       ],
       "planCheckpoints": [],
@@ -715,7 +715,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on b3, tucked away on the queenside, while Black's king on e6 already covers d5 and e5 but has no way to reach c5 in time — this is a winning pawn ending for White regardless. c5 is therefore the square to aim for — once White's king gets there, the pawn queens no matter what Black tries. Kc4 starts that journey, heading toward the centre before curling in on c5 itself. Nothing about this needs to be fast, just accurate."
         },
         {
           "ply": 2,
@@ -732,7 +732,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ke7 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 4,
@@ -749,7 +749,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Ke6 is just marking time at this point. Kc6 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 6,
@@ -766,7 +766,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke5 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 8,
@@ -783,7 +783,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kf5 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 10,
@@ -800,7 +800,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Kf4 can't get back in front of the pawn now. d4 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 12,
@@ -817,7 +817,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7",
           "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kf5 still can't be in two places at once. Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 14,
@@ -834,7 +834,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kg6 keeps trying, but there's no real defence left. Ke5 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 16,
@@ -851,7 +851,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9",
           "fenAfter": "8/7k/8/3PK3/8/8/8/8 b - - 0 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kh7 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 18,
@@ -868,7 +868,7 @@
           "moveUci": "d5d6",
           "fenBefore": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10",
           "fenAfter": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Advance the pawn while the pieces still support its route.\n\nPlay d6."
+          "coachText": "Kg8 is helpless to stop this. d6 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 20,
@@ -885,7 +885,7 @@
           "moveUci": "e5f6",
           "fenBefore": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11",
           "fenAfter": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
+          "coachText": "Kf8 keeps the king moving out of habit. Kf6 does the same, continuing to close things out."
         },
         {
           "ply": 22,
@@ -902,7 +902,7 @@
           "moveUci": "f6e6",
           "fenBefore": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12",
           "fenAfter": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
+          "coachText": "Ke8 shuffles again, with no way to change the outcome. Ke6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 24,
@@ -919,7 +919,7 @@
           "moveUci": "d6d7",
           "fenBefore": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13",
           "fenAfter": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Move the pawn while the defender is tied to stopping it.\n\nPlay d7."
+          "coachText": "Kd8 is helpless to stop this. d7 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 26,
@@ -936,7 +936,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14",
           "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 14",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Kc7 shuffles again, with no way to change the outcome. Ke7 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 28,
@@ -953,7 +953,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay d8=Q."
+          "coachText": "Kc6 is nowhere near close enough to matter. d8=Q promotes the pawn, ending the technical part of the game."
         }
       ],
       "planCheckpoints": [],
@@ -1144,7 +1144,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kd4."
+          "coachText": "The kings start almost on top of each other, White on c5 and Black right there on d6 — and from d6, Black's king actually covers all three key squares in front of the pawn: c5, d5 and e5 alike. That means there's no way through yet; White has to give ground first and wait for a moment when Black's king can't cover every side at once. Kd4 steps back to make room, regrouping behind the pawn rather than trying to force something that isn't there yet. Patience here is the whole technique — the breakthrough will come once Black's king is drawn away from d6."
         },
         {
           "ply": 2,
@@ -1161,7 +1161,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
+          "coachText": "Ke6 reacts, but it can only ever guard one side of the board. Ke4 continues the outflanking march toward e4, aiming for the key square Black just left uncovered."
         },
         {
           "ply": 4,
@@ -1178,7 +1178,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kd7 couldn't cover e5 in time. Ke5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 6,
@@ -1195,7 +1195,7 @@
           "moveUci": "e5e4",
           "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Ke8 shuffles without any real hope. Ke4 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 8,
@@ -1212,7 +1212,7 @@
           "moveUci": "e4d4",
           "fenBefore": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5",
           "fenAfter": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Kd8 has nothing left to try. Kd4 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 10,
@@ -1229,7 +1229,7 @@
           "moveUci": "d4e5",
           "fenBefore": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6",
           "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Ke8 was a move too slow to contest e5. Ke5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 12,
@@ -1246,7 +1246,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Ke7 can't get back in front of the pawn now. d4 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 14,
@@ -1263,7 +1263,7 @@
           "moveUci": "e5d6",
           "fenBefore": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8",
           "fenAfter": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kf8 was a move too slow to contest d6. Kd6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 16,
@@ -1280,7 +1280,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9",
           "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Ke8 has nothing left to try. Ke6 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 18,
@@ -1297,7 +1297,7 @@
           "moveUci": "e6d6",
           "fenBefore": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10",
           "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kd8 is simply making do with what's left. Kd6 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 20,
@@ -1314,7 +1314,7 @@
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kc8 has nothing left to try. Kc6 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 22,
@@ -1331,7 +1331,7 @@
           "moveUci": "d4d5",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12",
           "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kd8 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 24,
@@ -1348,7 +1348,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13",
           "fenAfter": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Give check and make the king move before it can organise any counterplay.\n\nPlay d6+."
+          "coachText": "Ke7 couldn't prevent this. d6+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way."
         },
         {
           "ply": 26,
@@ -1365,7 +1365,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14",
           "fenAfter": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
+          "coachText": "Kf6 is helpless to stop this. d7 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 28,
@@ -1382,7 +1382,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15",
           "fenAfter": "3Q4/8/2K5/6k1/8/8/8/8 b - - 0 15",
-          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q+."
+          "coachText": "Kg5 has no way to prevent this. d8=Q+ promotes — the point of the whole manoeuvre, finally realised."
         }
       ],
       "planCheckpoints": [],
@@ -1510,7 +1510,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "This is a winning pawn ending: White's king starts on b3, well back on the queenside, while Black's king already occupies e5 itself — one of the three key squares outright, and close enough that White's king can never even approach d5 without walking into an illegal adjacency. That leaves c5 as the only key square actually available. Kc4 starts heading there, the long way round from the queenside corner. It'll take a few moves, but nothing Black does here can cover both sides of the board at once."
         },
         {
           "ply": 2,
@@ -1527,7 +1527,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kd6 keeps Black's king active, but it still can't cover c5, d5 or e5 all at once. Kd4 continues sliding the king toward d4, working around the side to reach one of those key squares."
         },
         {
           "ply": 4,
@@ -1544,7 +1544,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ke6 reacts, but it can only ever guard one side of the board. Kc4 continues the outflanking march toward c4, aiming for the key square Black just left uncovered."
         },
         {
           "ply": 6,
@@ -1561,7 +1561,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/3k4/8/8/2K5/3P4/8/8 w - - 6 4",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kd7 was a move too slow to contest d5. Kd5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 8,
@@ -1578,7 +1578,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/2k5/4K3/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Kc7 can't change anything now — the win was locked in as soon as the king reached a key square. Ke6 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 10,
@@ -1595,7 +1595,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/1k2K3/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/1k6/5K2/8/3P4/8/8 b - - 11 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "Kb6 is simply making do with what's left. Kf5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 12,
@@ -1612,7 +1612,7 @@
           "moveUci": "f5e6",
           "fenBefore": "8/8/8/1k3K2/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/4K3/1k6/8/3P4/8/8 b - - 13 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
+          "coachText": "Kb5 has nothing left to try. Ke6 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 14,
@@ -1629,7 +1629,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/2k5/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 15 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kc5 was a move too slow to contest e5. Ke5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 16,
@@ -1646,7 +1646,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/1k6/4K3/8/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/1k6/8/3K4/3P4/8/8 b - - 17 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kb6 can't change anything now — the win was locked in as soon as the king reached a key square. Kd4 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 18,
@@ -1663,7 +1663,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/2k5/8/3K4/3P4/8/8 w - - 18 10",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 19 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kc6 was a move too slow to contest e5. Ke5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 20,
@@ -1680,7 +1680,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2k1K3/8/3P4/8/8 w - - 20 11",
           "fenAfter": "8/8/8/2k1K3/3P4/8/8/8 b - - 0 11",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay d4+."
+          "coachText": "Kc5 couldn't prevent this. d4+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way."
         },
         {
           "ply": 22,
@@ -1697,7 +1697,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 1 12",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 2 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kb6 is simply making do with what's left. Kd5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 24,
@@ -1714,7 +1714,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/k2K4/3P4/8/8/8 w - - 3 13",
           "fenAfter": "8/8/8/k1K5/3P4/8/8/8 b - - 4 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ka5 has nothing left to try. Kc5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 26,
@@ -1731,7 +1731,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/2K5/k2P4/8/8/8 w - - 5 14",
           "fenAfter": "8/8/8/2KP4/k7/8/8/8 b - - 0 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Ka4 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 28,
@@ -1748,7 +1748,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/k1KP4/8/8/8/8 w - - 1 15",
           "fenAfter": "8/8/2K5/k2P4/8/8/8/8 b - - 2 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Ka5 couldn't cover c6 in time. Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 30,
@@ -1947,7 +1947,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on b3, while Black's king on c6 already covers c5 and d5, the two key squares nearest to it, leaving only e5 open. Kc4 begins the march toward the centre, the first leg of a trip that will eventually swing around to the kingside where Black's king can't follow in time. This is going to take a while, but a lone king simply can't defend three squares spread across the board. Kc4 gets things moving in the right direction."
         },
         {
           "ply": 2,
@@ -1964,7 +1964,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kd6 reacts, but it can only ever guard one side of the board. Kd4 continues the outflanking march toward d4, aiming for the key square Black just left uncovered."
         },
         {
           "ply": 4,
@@ -1981,7 +1981,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Ke7 couldn't cover d5 in time. Kd5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 6,
@@ -1998,7 +1998,7 @@
           "moveUci": "d5c5",
           "fenBefore": "4k3/8/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "4k3/8/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ke8 is simply making do with what's left. Kc5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 8,
@@ -2015,7 +2015,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 9 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kd7 has nothing left to try. Kd5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 10,
@@ -2032,7 +2032,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 b - - 11 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ke7 shuffles without any real hope. Kc4 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 12,
@@ -2049,7 +2049,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/5k2/8/2K5/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/5k2/8/8/1K1P4/8/8 b - - 13 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Kf6 has nothing left to try. Kb3 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 14,
@@ -2066,7 +2066,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/4k3/8/1K1P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 15 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Ke5 is simply making do with what's left. Kc4 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 16,
@@ -2083,7 +2083,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/5k2/2K5/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/8/5k2/2KP4/8/8/8 b - - 0 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Kf5 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 18,
@@ -2100,7 +2100,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/5k2/8/2KP4/8/8/8 w - - 1 10",
           "fenAfter": "8/8/5k2/2K5/3P4/8/8/8 b - - 2 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Kf6 is simply making do with what's left. Kc5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 20,
@@ -2117,7 +2117,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/6k1/2K5/3P4/8/8/8 w - - 3 11",
           "fenAfter": "8/8/6k1/1K6/3P4/8/8/8 b - - 4 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Kg6 has nothing left to try. Kb5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 22,
@@ -2134,7 +2134,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/5k2/1K6/3P4/8/8/8 w - - 5 12",
           "fenAfter": "8/8/1K3k2/8/3P4/8/8/8 b - - 6 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Kf6 is simply making do with what's left. Kb6 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 24,
@@ -2151,7 +2151,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/4k3/1K6/8/3P4/8/8/8 w - - 7 13",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 8 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ke7 couldn't cover c6 in time. Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 26,
@@ -2168,7 +2168,7 @@
           "moveUci": "c6c7",
           "fenBefore": "5k2/8/2K5/8/3P4/8/8/8 w - - 9 14",
           "fenAfter": "5k2/2K5/8/8/3P4/8/8/8 b - - 10 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
+          "coachText": "Kf8 shuffles without any real hope. Kc7 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 28,
@@ -2185,7 +2185,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K2k2/8/8/3P4/8/8/8 w - - 11 15",
           "fenAfter": "8/1K3k2/8/8/3P4/8/8/8 b - - 12 15",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Kf7 has nothing left to try. Kb7 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 30,
@@ -2328,7 +2328,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
+          "coachText": "White's king starts on b4, and Black's king is already sitting on e5, one of the key squares, while also making d5 unreachable for White by adjacency — but this is a winning position for White all the same. That leaves c5 as the only door in. Kc5 heads straight for it, and since Black's king can't leave e5 and also defend c5 at the same time, this is simply a matter of getting there. It's the shortest route of any of these positions, so there's no reason to delay."
         },
         {
           "ply": 2,
@@ -2345,7 +2345,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Ke6 can't change anything now — the win was locked in as soon as the king reached a key square. Kc6 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 4,
@@ -2362,7 +2362,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/4k3/2K5/8/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 0 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d4."
+          "coachText": "Ke7 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 6,
@@ -2379,7 +2379,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 1 4",
           "fenAfter": "8/8/5k2/3K4/3P4/8/8/8 b - - 2 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kf6 can't change anything now — the win was locked in as soon as the king reached a key square. Kd5 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 8,
@@ -2396,7 +2396,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/6k1/8/3K4/3P4/8/8/8 w - - 3 5",
           "fenAfter": "8/6k1/8/4K3/3P4/8/8/8 b - - 4 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kg7 is simply making do with what's left. Ke5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 10,
@@ -2413,7 +2413,7 @@
           "moveUci": "e5e6",
           "fenBefore": "6k1/8/8/4K3/3P4/8/8/8 w - - 5 6",
           "fenAfter": "6k1/8/4K3/8/3P4/8/8/8 b - - 6 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Kg8 couldn't cover e6 in time. Ke6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 12,
@@ -2430,7 +2430,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/7k/4K3/8/3P4/8/8/8 w - - 7 7",
           "fenAfter": "8/7k/8/3K4/3P4/8/8/8 b - - 8 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kh7 shuffles without any real hope. Kd5 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 14,
@@ -2447,7 +2447,7 @@
           "moveUci": "d5c4",
           "fenBefore": "6k1/8/8/3K4/3P4/8/8/8 w - - 9 8",
           "fenAfter": "6k1/8/8/8/2KP4/8/8/8 b - - 10 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Kg8 has nothing left to try. Kc4 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 16,
@@ -2464,7 +2464,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/6k1/8/8/2KP4/8/8/8 w - - 11 9",
           "fenAfter": "8/6k1/8/1K6/3P4/8/8/8 b - - 12 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kg7 is simply making do with what's left. Kb5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 18,
@@ -2481,7 +2481,7 @@
           "moveUci": "b5c4",
           "fenBefore": "5k2/8/8/1K6/3P4/8/8/8 w - - 13 10",
           "fenAfter": "5k2/8/8/8/2KP4/8/8/8 b - - 14 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kf8 has nothing left to try. Kc4 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 20,
@@ -2498,7 +2498,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/8/8/2KP4/8/8/8 w - - 15 11",
           "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 b - - 16 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ke7 is simply making do with what's left. Kc5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 22,
@@ -2515,7 +2515,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/3P4/8/8/8 w - - 17 12",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 18 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ke6 couldn't cover c6 in time. Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 24,
@@ -2532,7 +2532,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 w - - 19 13",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 0 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Ke7 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 26,
@@ -2549,7 +2549,7 @@
           "moveUci": "c6b5",
           "fenBefore": "5k2/8/2K5/3P4/8/8/8/8 w - - 1 14",
           "fenAfter": "5k2/8/8/1K1P4/8/8/8/8 b - - 2 14",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Kf8 can't change anything now — the win was locked in as soon as the king reached a key square. Kb5 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 28,
@@ -2566,7 +2566,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/4k3/8/1K1P4/8/8/8/8 w - - 3 15",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 4 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Ke7 was a move too slow to contest c6. Kc6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 30,
@@ -2765,7 +2765,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on b4, while Black's king on c6 covers c5 and d5 but leaves e5 completely open. Kc4 starts the walk back toward the centre, the beginning of a swing that will eventually curl around to the kingside and claim that key square. Black's king can shadow one side of the board, but never both. Kc4 sets that plan in motion."
         },
         {
           "ply": 2,
@@ -2782,7 +2782,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kd6 keeps shadowing your king, but a lone king can never defend c5, d5 or e5 at the same time. Kd4 presses on toward d4, widening the gap Black has to cover."
         },
         {
           "ply": 4,
@@ -2799,7 +2799,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/4k3/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Ke7 keeps Black's king active, but it still can't cover c5, d5 or e5 all at once. Kc4 continues sliding the king toward c4, working around the side to reach one of those key squares."
         },
         {
           "ply": 6,
@@ -2816,7 +2816,7 @@
           "moveUci": "c4b5",
           "fenBefore": "3k4/8/8/8/2K5/3P4/8/8 w - - 6 4",
           "fenAfter": "3k4/8/8/1K6/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kd8 reacts, but it can only ever guard one side of the board. Kb5 continues the outflanking march toward b5, aiming for the key square Black just left uncovered."
         },
         {
           "ply": 8,
@@ -2833,7 +2833,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/2k5/8/2K5/8/3P4/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kc7 was a move too slow to contest c5. Kc5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 10,
@@ -2850,7 +2850,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 11 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kd7 has nothing left to try. Kd5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 12,
@@ -2867,7 +2867,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 13 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke7 is simply making do with what's left. Kc5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 14,
@@ -2884,7 +2884,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/5k2/2K5/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/3K1k2/8/8/3P4/8/8 b - - 15 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kf6 can't change anything now — the win was locked in as soon as the king reached a key square. Kd6 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 16,
@@ -2901,7 +2901,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K4/5k2/8/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/2K5/5k2/8/3P4/8/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Kf5 is simply making do with what's left. Kc6 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 18,
@@ -2918,7 +2918,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 19 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ke5 couldn't cover c5 in time. Kc5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 20,
@@ -2935,7 +2935,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 20 11",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 21 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ke6 shuffles without any real hope. Kc6 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 22,
@@ -2952,7 +2952,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/5k2/2K5/8/8/3P4/8/8 w - - 22 12",
           "fenAfter": "8/1K3k2/8/8/8/3P4/8/8 b - - 23 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
+          "coachText": "Kf7 has nothing left to try. Kb7 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 24,
@@ -2969,7 +2969,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/1K6/5k2/8/8/3P4/8/8 w - - 24 13",
           "fenAfter": "8/1K6/5k2/8/3P4/8/8/8 b - - 0 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Kf6 is helpless to stop this. d4 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 26,
@@ -2986,7 +2986,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/4k3/8/3P4/8/8/8 w - - 1 14",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 2 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Ke6 couldn't cover c6 in time. Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped."
         },
         {
           "ply": 28,
@@ -3003,7 +3003,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/5k2/3P4/8/8/8 w - - 3 15",
           "fenAfter": "8/8/8/2K2k2/3P4/8/8/8 b - - 4 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kf5 shuffles without any real hope. Kc5 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 30,
@@ -3160,7 +3160,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
+          "coachText": "This position is winning for White: the king starts on b5, and Black's king already sits on e5 — occupying one key square and, by simple adjacency, ruling out d5 as well. Only c5 is left open. Kc5 heads directly for it: with Black's king pinned to the kingside key squares, there's nothing to stop White's king from claiming the other side."
         },
         {
           "ply": 2,
@@ -3177,7 +3177,7 @@
           "moveUci": "c5b4",
           "fenBefore": "8/8/8/2K5/5k2/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1K3k2/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
+          "coachText": "Kf4 keeps trying, but there's no real defence left. Kb4 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 4,
@@ -3194,7 +3194,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/5k2/1K6/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/8/2K2k2/8/3P4/8/8 b - - 5 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Kf5 still can't be in two places at once. Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 6,
@@ -3211,7 +3211,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K3k1/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/6k1/3K4/3P4/8/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Kg5 keeps trying, but there's no real defence left. Kd4 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 8,
@@ -3228,7 +3228,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/5k2/3K4/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kf5 still can't be in two places at once. Kd5 arrives on d5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 10,
@@ -3245,7 +3245,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/2K2k2/3P4/8/8 b - - 11 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Kf4 keeps trying, but there's no real defence left. Kc4 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 12,
@@ -3262,7 +3262,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/8/2K5/3Pk3/8/8 w - - 12 7",
           "fenAfter": "8/8/8/8/2KP4/4k3/8/8 b - - 0 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Move the pawn while the defender is tied to stopping it.\n\nPlay d4."
+          "coachText": "Ke3 can't get back in front of the pawn now. d4 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 14,
@@ -3279,7 +3279,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/8/2KP1k2/8/8/8 w - - 1 8",
           "fenAfter": "8/8/8/8/3P1k2/2K5/8/8 b - - 2 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Kf4 shuffles again, with no way to change the outcome. Kc3 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 16,
@@ -3296,7 +3296,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/5k2/3P4/2K5/8/8 w - - 3 9",
           "fenAfter": "8/8/8/5k2/1K1P4/8/8/8 b - - 4 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kf5 keeps the king moving out of habit. Kb4 does the same, continuing to close things out."
         },
         {
           "ply": 18,
@@ -3313,7 +3313,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/8/1K1Pk3/8/8/8 w - - 5 10",
           "fenAfter": "8/8/8/2K5/3Pk3/8/8/8 b - - 6 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke4 shuffles again, with no way to change the outcome. Kc5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 20,
@@ -3330,7 +3330,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/2K5/3P4/3k4/8/8 w - - 7 11",
           "fenAfter": "8/8/8/2KP4/8/3k4/8/8 b - - 0 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kd3 is helpless to stop this. d5 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 22,
@@ -3347,7 +3347,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2KP4/8/8/2k5/8 w - - 1 12",
           "fenAfter": "8/8/8/3P4/2K5/8/2k5/8 b - - 2 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kc2 shuffles again, with no way to change the outcome. Kc4 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 24,
@@ -3364,7 +3364,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/8/3P4/2K5/8/1k6/8 w - - 3 13",
           "fenAfter": "8/8/8/3P4/3K4/8/1k6/8 b - - 4 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kb2 keeps the king moving out of habit. Kd4 does the same, continuing to close things out."
         },
         {
           "ply": 26,
@@ -3381,7 +3381,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/3P4/3K4/8/8/1k6 w - - 5 14",
           "fenAfter": "8/8/8/3P4/8/4K3/8/1k6 b - - 6 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Kb1 shuffles again, with no way to change the outcome. Ke3 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 28,
@@ -3398,7 +3398,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3P4/8/4K3/8/k7 w - - 7 15",
           "fenAfter": "8/8/3P4/8/8/4K3/8/k7 b - - 0 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Move the pawn while the defender is tied to stopping it.\n\nPlay d6."
+          "coachText": "Ka1 offers no resistance. d6 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 30,
@@ -3597,7 +3597,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on b5, while Black's king on e6 covers d5 and e5 but can't reach c5 in time — a winning pawn ending for White. Kc4 starts closing the distance, heading toward the centre before turning in on that open key square. It's a long walk from the corner, but Black's king can never guard both sides of the board. Kc4 is simply the first step."
         },
         {
           "ply": 2,
@@ -3614,7 +3614,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kd6 keeps Black's king active, but it still can't cover c5, d5 or e5 all at once. Kd4 continues sliding the king toward d4, working around the side to reach one of those key squares."
         },
         {
           "ply": 4,
@@ -3631,7 +3631,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ke6 was a move too slow to contest c5. Kc5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 6,
@@ -3648,7 +3648,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2K1k3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/2K1k3/3P4/8/8/8 b - - 0 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the check to gain a tempo and tighten the net.\n\nPlay d4+."
+          "coachText": "Ke5 couldn't prevent this. d4+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way."
         },
         {
           "ply": 8,
@@ -3665,7 +3665,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/3P4/8/8/8 w - - 1 5",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 2 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ke6 was a move too slow to contest c6. Kc6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 10,
@@ -3682,7 +3682,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/8/2K5/5k2/3P4/8/8/8 w - - 3 6",
           "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 4 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kf5 has nothing left to try. Kd6 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 12,
@@ -3699,7 +3699,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K1k2/8/3P4/8/8/8 w - - 5 7",
           "fenAfter": "8/8/2K2k2/8/3P4/8/8/8 b - - 6 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Kf6 is simply making do with what's left. Kc6 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 14,
@@ -3716,7 +3716,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 w - - 7 8",
           "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 b - - 8 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ke7 can't change anything now — the win was locked in as soon as the king reached a key square. Kc5 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 16,
@@ -3733,7 +3733,7 @@
           "moveUci": "c5d6",
           "fenBefore": "4k3/8/8/2K5/3P4/8/8/8 w - - 9 9",
           "fenAfter": "4k3/8/3K4/8/3P4/8/8/8 b - - 10 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Ke8 was a move too slow to contest d6. Kd6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 18,
@@ -3750,7 +3750,7 @@
           "moveUci": "d6c6",
           "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 w - - 11 10",
           "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 b - - 12 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Kd8 has nothing left to try. Kc6 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 20,
@@ -3767,7 +3767,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2K5/8/3P4/8/8/8 w - - 13 11",
           "fenAfter": "4k3/2K5/8/8/3P4/8/8/8 b - - 14 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Ke8 shuffles without any real hope. Kc7 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 22,
@@ -3784,7 +3784,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K2k2/8/8/3P4/8/8/8 w - - 15 12",
           "fenAfter": "8/1K3k2/8/8/3P4/8/8/8 b - - 16 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Kf7 has nothing left to try. Kb7 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 24,
@@ -3801,7 +3801,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/4k3/8/3P4/8/8/8 w - - 17 13",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 18 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ke6 was a move too slow to contest c6. Kc6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 26,
@@ -3818,7 +3818,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 19 14",
           "fenAfter": "8/8/5k2/3K4/3P4/8/8/8 b - - 20 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kf6 can't change anything now — the win was locked in as soon as the king reached a key square. Kd5 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 28,
@@ -3835,7 +3835,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 21 15",
           "fenAfter": "8/8/8/2K2k2/3P4/8/8/8 b - - 22 15",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kf5 is simply making do with what's left. Kc5 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 30,
@@ -4034,7 +4034,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kd4."
+          "coachText": "White's king starts centrally on c3, but Black's king on d6 is doing its job well, covering all three key squares — c5, d5 and e5 — at once; even so, this is a winning position for White. There's no way through yet. Kd4 brings the king forward to apply pressure and force Black's king to eventually commit to one side, at which point the other key square becomes available. The technique here is about patience: improve first, and let Black's king create the gap."
         },
         {
           "ply": 2,
@@ -4051,7 +4051,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/2k5/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kc6 left e5 unguarded, and that's exactly the square that matters. Ke5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 4,
@@ -4068,7 +4068,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kd7 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 6,
@@ -4085,7 +4085,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/2k5/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kc7 shuffles again, with no way to change the outcome. Kc5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 8,
@@ -4102,7 +4102,7 @@
           "moveUci": "c5c4",
           "fenBefore": "1k6/8/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "1k6/8/8/8/2K5/3P4/8/8 b - - 9 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Kb8 is just marking time at this point. Kc4 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 10,
@@ -4119,7 +4119,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/8/8/2K5/3P4/8/8 w - - 10 6",
           "fenAfter": "2k5/8/8/2K5/8/3P4/8/8 b - - 11 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kc8 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 12,
@@ -4136,7 +4136,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/2k5/8/2K5/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/2k5/8/2K5/3P4/8/8/8 b - - 0 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d4."
+          "coachText": "Kc7 is helpless to stop this. d4 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 14,
@@ -4153,7 +4153,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/3P4/8/8/8 w - - 1 8",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 2 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kd7 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 16,
@@ -4170,7 +4170,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/2k5/8/3K4/3P4/8/8/8 w - - 3 9",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 4 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kc7 keeps the king moving out of habit. Ke5 does the same, continuing to close things out."
         },
         {
           "ply": 18,
@@ -4187,7 +4187,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 5 10",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 6 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kd7 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 20,
@@ -4204,7 +4204,7 @@
           "moveUci": "d5e6",
           "fenBefore": "2k5/8/8/3K4/3P4/8/8/8 w - - 7 11",
           "fenAfter": "2k5/8/4K3/8/3P4/8/8/8 b - - 8 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Kc8 still can't be in two places at once. Ke6 arrives on e6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 22,
@@ -4221,7 +4221,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2k5/4K3/8/3P4/8/8/8 w - - 9 12",
           "fenAfter": "8/2k5/4K3/3P4/8/8/8/8 b - - 0 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Kc7 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 24,
@@ -4238,7 +4238,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/1k2K3/3P4/8/8/8/8 w - - 1 13",
           "fenAfter": "8/4K3/1k6/3P4/8/8/8/8 b - - 2 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
+          "coachText": "Kb6 is just marking time at this point. Ke7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 26,
@@ -4255,7 +4255,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/1k1P4/8/8/8/8 w - - 3 14",
           "fenAfter": "8/4K3/3P4/1k6/8/8/8/8 b - - 0 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Advance the pawn while the pieces still support its route.\n\nPlay d6."
+          "coachText": "Kb5 offers no resistance. d6 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 28,
@@ -4272,7 +4272,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/4K3/2kP4/8/8/8/8/8 w - - 1 15",
           "fenAfter": "8/3PK3/2k5/8/8/8/8/8 b - - 0 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
+          "coachText": "Kc6 can't get back in front of the pawn now. d7 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 30,
@@ -4471,7 +4471,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc4."
+          "coachText": "White's king starts on c3, and Black's king already sits on e5, taking one key square and ruling out d5 by adjacency — but the position is winning for White regardless. c5 is the only one left. Kc4 heads toward it directly — a short trip from the centre, and Black's king has no way to guard both sides of the board from e5."
         },
         {
           "ply": 2,
@@ -4488,7 +4488,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kd6 keeps pace for now. Kd4 edges further toward d4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover."
         },
         {
           "ply": 4,
@@ -4505,7 +4505,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/2k5/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/8/4K3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kc7 left e5 unguarded, and that's exactly the square that matters. Ke5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 6,
@@ -4522,7 +4522,7 @@
           "moveUci": "e5f5",
           "fenBefore": "8/1k6/8/4K3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/1k6/8/5K2/8/3P4/8/8 b - - 7 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Kb7 is just marking time at this point. Kf5 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 8,
@@ -4539,7 +4539,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/1k6/5K2/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/1k6/5K2/3P4/8/8/8 b - - 0 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Kb6 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 10,
@@ -4556,7 +4556,7 @@
           "moveUci": "f5e5",
           "fenBefore": "8/2k5/8/5K2/3P4/8/8/8 w - - 1 6",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 2 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Kc7 keeps the king moving out of habit. Ke5 does the same, continuing to close things out."
         },
         {
           "ply": 12,
@@ -4573,7 +4573,7 @@
           "moveUci": "e5f6",
           "fenBefore": "1k6/8/8/4K3/3P4/8/8/8 w - - 3 7",
           "fenAfter": "1k6/8/5K2/8/3P4/8/8/8 b - - 4 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
+          "coachText": "Kb8 shuffles again, with no way to change the outcome. Kf6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 14,
@@ -4590,7 +4590,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/k7/5K2/8/3P4/8/8/8 w - - 5 8",
           "fenAfter": "8/k7/8/4K3/3P4/8/8/8 b - - 6 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Ka7 keeps the king moving out of habit. Ke5 does the same, continuing to close things out."
         },
         {
           "ply": 16,
@@ -4607,7 +4607,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 8 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kb6 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 18,
@@ -4624,7 +4624,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/k2K4/3P4/8/8/8 w - - 9 10",
           "fenAfter": "8/8/8/k3K3/3P4/8/8/8 b - - 10 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Ka5 keeps the king moving out of habit. Ke5 does the same, continuing to close things out."
         },
         {
           "ply": 20,
@@ -4641,7 +4641,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/1k2K3/3P4/8/8/8 w - - 11 11",
           "fenAfter": "8/8/8/1k1PK3/8/8/8/8 b - - 0 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Kb5 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 22,
@@ -4658,7 +4658,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/3PK3/2k5/8/8/8 w - - 1 12",
           "fenAfter": "8/8/8/3P4/2k1K3/8/8/8 b - - 2 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Kc4 keeps the king moving out of habit. Ke4 does the same, continuing to close things out."
         },
         {
           "ply": 24,
@@ -4675,7 +4675,7 @@
           "moveUci": "e4e3",
           "fenBefore": "8/8/8/3P4/4K3/2k5/8/8 w - - 3 13",
           "fenAfter": "8/8/8/3P4/8/2k1K3/8/8 b - - 4 13",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Kc3 shuffles again, with no way to change the outcome. Ke3 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 26,
@@ -4692,7 +4692,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3P4/2k5/4K3/8/8 w - - 5 14",
           "fenAfter": "8/8/3P4/8/2k5/4K3/8/8 b - - 0 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d6."
+          "coachText": "Kc4 offers no resistance. d6 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 28,
@@ -4709,7 +4709,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P4/2k5/8/4K3/8/8 w - - 1 15",
           "fenAfter": "8/3P4/8/2k5/8/4K3/8/8 b - - 0 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Gain a rank with the pawn, but keep the escort close.\n\nPlay d7."
+          "coachText": "Kc5 can't get back in front of the pawn now. d7 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 30,
@@ -4908,7 +4908,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kd4."
+          "coachText": "White's king already stands on c4, close to the action, while Black's king on d6 covers all three key squares in front of the pawn; this is a winning position for White nonetheless. That means there's nothing to force yet — the plan is to keep improving and wait for Black's king to commit to guarding one side, opening up the other. Kd4 steps forward to add pressure from behind the pawn. The breakthrough will come once Black's king can no longer cover everything at once."
         },
         {
           "ply": 2,
@@ -4925,7 +4925,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke6 still can't be in two places at once. Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 4,
@@ -4942,7 +4942,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kd7 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 6,
@@ -4959,7 +4959,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ke7 keeps the king moving out of habit. Kc5 does the same, continuing to close things out."
         },
         {
           "ply": 8,
@@ -4976,7 +4976,7 @@
           "moveUci": "c5d6",
           "fenBefore": "4k3/8/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "4k3/8/3K4/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Ke8 keeps trying, but there's no real defence left. Kd6 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 10,
@@ -4993,7 +4993,7 @@
           "moveUci": "d6c5",
           "fenBefore": "8/5k2/3K4/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/5k2/8/2K5/8/3P4/8/8 b - - 11 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kf7 still can't be in two places at once. Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 12,
@@ -5010,7 +5010,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/4k3/8/2K5/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/3K4/8/3P4/8/8 b - - 13 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Ke7 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 14,
@@ -5027,7 +5027,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/3K4/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/5k2/8/3K4/3P4/8/8/8 b - - 0 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Kf7 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 16,
@@ -5044,7 +5044,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/6k1/8/3K4/3P4/8/8/8 w - - 1 9",
           "fenAfter": "8/6k1/8/4K3/3P4/8/8/8 b - - 2 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Kg7 shuffles again, with no way to change the outcome. Ke5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 18,
@@ -5061,7 +5061,7 @@
           "moveUci": "e5d6",
           "fenBefore": "8/5k2/8/4K3/3P4/8/8/8 w - - 3 10",
           "fenAfter": "8/5k2/3K4/8/3P4/8/8/8 b - - 4 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Kf7 still can't be in two places at once. Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 20,
@@ -5078,7 +5078,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 5 11",
           "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 6 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
+          "coachText": "Ke8 shuffles again, with no way to change the outcome. Ke6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 22,
@@ -5095,7 +5095,7 @@
           "moveUci": "e6d7",
           "fenBefore": "5k2/8/4K3/8/3P4/8/8/8 w - - 7 12",
           "fenAfter": "5k2/3K4/8/8/3P4/8/8/8 b - - 8 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Kf8 is just marking time at this point. Kd7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 24,
@@ -5112,7 +5112,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K1k2/8/8/3P4/8/8/8 w - - 9 13",
           "fenAfter": "8/5k2/2K5/8/3P4/8/8/8 b - - 10 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Kf7 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 26,
@@ -5129,7 +5129,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K1k3/8/3P4/8/8/8 w - - 11 14",
           "fenAfter": "8/8/4k3/2K5/3P4/8/8/8 b - - 12 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke6 is just marking time at this point. Kc5 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 28,
@@ -5146,7 +5146,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 13 15",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 14 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Ke7 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 30,
@@ -5345,7 +5345,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
+          "coachText": "White's king starts on c4, and Black's king on e6 covers d5 and e5 but leaves c5 open — this is a win for White. Kc5 heads straight there — with the king already centrally placed, this is one of the more direct routes to a key square, and Black's king simply can't get back in time to contest it."
         },
         {
           "ply": 2,
@@ -5362,7 +5362,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kd7 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 4,
@@ -5379,7 +5379,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/4K3/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Kc7 is just marking time at this point. Ke6 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 6,
@@ -5396,7 +5396,7 @@
           "moveUci": "e6d5",
           "fenBefore": "1k6/8/4K3/8/8/3P4/8/8 w - - 6 4",
           "fenAfter": "1k6/8/8/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kb8 left d5 unguarded, and that's exactly the square that matters. Kd5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 8,
@@ -5413,7 +5413,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/k7/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/k7/2K5/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ka7 is just marking time at this point. Kc6 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 10,
@@ -5430,7 +5430,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/2K5/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "1k6/8/2K5/8/3P4/8/8/8 b - - 0 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Move the pawn while the defender is tied to stopping it.\n\nPlay d4."
+          "coachText": "Kb8 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 12,
@@ -5447,7 +5447,7 @@
           "moveUci": "c6b6",
           "fenBefore": "k7/8/2K5/8/3P4/8/8/8 w - - 1 7",
           "fenAfter": "k7/8/1K6/8/3P4/8/8/8 b - - 2 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Ka8 is just marking time at this point. Kb6 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 14,
@@ -5464,7 +5464,7 @@
           "moveUci": "d4d5",
           "fenBefore": "1k6/8/1K6/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "1k6/8/1K6/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
+          "coachText": "Kb8 is helpless to stop this. d5 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 16,
@@ -5481,7 +5481,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/3P4/8/8/8/8 w - - 1 9",
           "fenAfter": "2k5/8/2K5/3P4/8/8/8/8 b - - 2 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kc8 still can't be in two places at once. Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 18,
@@ -5498,7 +5498,7 @@
           "moveUci": "c6d6",
           "fenBefore": "1k6/8/2K5/3P4/8/8/8/8 w - - 3 10",
           "fenAfter": "1k6/8/3K4/3P4/8/8/8/8 b - - 4 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kb8 shuffles again, with no way to change the outcome. Kd6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 20,
@@ -5515,7 +5515,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 6 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Kb7 is just marking time at this point. Kd7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 22,
@@ -5532,7 +5532,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/k7/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "8/8/k2K4/3P4/8/8/8/8 b - - 8 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Ka6 left d6 unguarded, and that's exactly the square that matters. Kd6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 24,
@@ -5549,7 +5549,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/1k1K4/3P4/8/8/8/8 w - - 9 13",
           "fenAfter": "8/8/1k6/3PK3/8/8/8/8 b - - 10 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kb6 is just marking time at this point. Ke5 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 26,
@@ -5566,7 +5566,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/2k5/8/3PK3/8/8/8/8 w - - 11 14",
           "fenAfter": "8/2k5/4K3/3P4/8/8/8/8 b - - 12 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
+          "coachText": "Kc7 left e6 unguarded, and that's exactly the square that matters. Ke6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 28,
@@ -5583,7 +5583,7 @@
           "moveUci": "d5d6",
           "fenBefore": "2k5/8/4K3/3P4/8/8/8/8 w - - 13 15",
           "fenAfter": "2k5/8/3PK3/8/8/8/8/8 b - - 0 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Advance the pawn while the pieces still support its route.\n\nPlay d6."
+          "coachText": "Kc8 offers no resistance. d6 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 30,
@@ -5782,7 +5782,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Ke5."
+          "coachText": "Black's king has grabbed c5 for itself here, one of the three key squares, and by sitting there it also makes d5 off-limits to White's king through simple adjacency — yet this is still a winning position for White. That leaves e5 as the only door in, and it's a long way from White's king on d4. Ke5 starts that journey around to the other side. Once White's king reaches e5, Black's king on the queenside won't be anywhere close enough to stop the pawn."
         },
         {
           "ply": 2,
@@ -5799,7 +5799,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/8/2k5/4K3/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k1K3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Kc6 keeps trying, but there's no real defence left. Ke6 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 4,
@@ -5816,7 +5816,7 @@
           "moveUci": "e6f7",
           "fenBefore": "8/1k6/4K3/8/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/1k3K2/8/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kf7."
+          "coachText": "Kb7 keeps the king moving out of habit. Kf7 does the same, continuing to close things out."
         },
         {
           "ply": 6,
@@ -5833,7 +5833,7 @@
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/2k5/8/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/2k1K3/8/8/3P4/8/8 b - - 7 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
+          "coachText": "Kc6 shuffles again, with no way to change the outcome. Ke6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 8,
@@ -5850,7 +5850,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/2k5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 9 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kc5 still can't be in two places at once. Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 10,
@@ -5867,7 +5867,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K3/1k6/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/1k2K3/3P4/8/8 b - - 11 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Kb4 keeps trying, but there's no real defence left. Ke4 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 12,
@@ -5884,7 +5884,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/8/8/k3K3/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/8/8/k2K4/3P4/8/8 b - - 13 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Ka4 keeps the king moving out of habit. Kd4 does the same, continuing to close things out."
         },
         {
           "ply": 14,
@@ -5901,7 +5901,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/8/1k1K4/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/3K4/1k6/3P4/8/8 b - - 15 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kb4 left d5 unguarded, and that's exactly the square that matters. Kd5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 16,
@@ -5918,7 +5918,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/8/8/3K4/8/k2P4/8/8 w - - 16 9",
           "fenAfter": "8/8/2K5/8/8/k2P4/8/8 b - - 17 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Ka3 is just marking time at this point. Kc6 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 18,
@@ -5935,7 +5935,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/1k1P4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/2K5/8/1k1P4/8/8 b - - 19 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kb3 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 20,
@@ -5952,7 +5952,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K5/8/3P4/k7/8 w - - 20 11",
           "fenAfter": "8/8/8/8/3K4/3P4/k7/8 b - - 21 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Ka2 is just marking time at this point. Kd4 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 22,
@@ -5969,7 +5969,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3K4/1k1P4/8/8 w - - 22 12",
           "fenAfter": "8/8/8/8/8/1k1PK3/8/8 b - - 23 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Kb3 shuffles again, with no way to change the outcome. Ke3 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 24,
@@ -5986,7 +5986,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/8/1k6/3PK3/8/8 w - - 24 13",
           "fenAfter": "8/8/8/8/1k3K2/3P4/8/8 b - - 25 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
+          "coachText": "Kb4 keeps the king moving out of habit. Kf4 does the same, continuing to close things out."
         },
         {
           "ply": 26,
@@ -6003,7 +6003,7 @@
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/8/5K2/k2P4/8/8 w - - 26 14",
           "fenAfter": "8/8/8/5K2/8/k2P4/8/8 b - - 27 14",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
+          "coachText": "Ka3 shuffles again, with no way to change the outcome. Kf5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 28,
@@ -6020,7 +6020,7 @@
           "moveUci": "f5e4",
           "fenBefore": "8/8/8/5K2/8/3P4/1k6/8 w - - 28 15",
           "fenAfter": "8/8/8/8/4K3/3P4/1k6/8 b - - 29 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
+          "coachText": "Kb2 keeps the king moving out of habit. Ke4 does the same, continuing to close things out."
         },
         {
           "ply": 30,
@@ -6142,7 +6142,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
+          "coachText": "Black's king already sits on e5, one of the key squares, and rules out d5 as well since White's king could never stand next to it. That leaves c5 open on the other side of the board. Kc5 sets off toward it — a long way from d4, but Black's king can't defend both wings of the board with one piece."
         },
         {
           "ply": 2,
@@ -6159,7 +6159,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Ke6 can't change anything now — the win was locked in as soon as the king reached a key square. Kc6 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 4,
@@ -6176,7 +6176,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke5 was a move too slow to contest c5. Kc5 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 6,
@@ -6193,7 +6193,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/5k2/2K5/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/5k2/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kf6 has nothing left to try. Kd5 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 8,
@@ -6210,7 +6210,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/5k2/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/5k2/3K4/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Kf7 shuffles without any real hope. Kd6 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 10,
@@ -6227,7 +6227,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/3K1k2/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 0 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d4."
+          "coachText": "Kf6 can't get back in front of the pawn now. d4 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 12,
@@ -6244,7 +6244,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/5k2/3K4/8/3P4/8/8/8 w - - 1 7",
           "fenAfter": "8/3K1k2/8/8/3P4/8/8/8 b - - 2 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Kf7 shuffles without any real hope. Kd7 presses on toward the pawn's path — every route from here leads to the same result."
         },
         {
           "ply": 14,
@@ -6261,7 +6261,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/3K4/5k2/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "8/3K4/5k2/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kf6 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 16,
@@ -6278,7 +6278,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/3Pk3/8/8/8/8 w - - 1 9",
           "fenAfter": "8/8/2K5/3Pk3/8/8/8/8 b - - 2 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Ke5 was a move too slow to contest c6. Kc6 takes that key square, and the technique from here is simply to escort the pawn home."
         },
         {
           "ply": 18,
@@ -6295,7 +6295,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/8/2K5/3P4/5k2/8/8/8 w - - 3 10",
           "fenAfter": "8/1K6/8/3P4/5k2/8/8/8 b - - 4 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Kf4 can't change anything now — the win was locked in as soon as the king reached a key square. Kb7 continues shepherding things forward, since the technique from here is just careful escorting."
         },
         {
           "ply": 20,
@@ -6312,7 +6312,7 @@
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/8/3P1k2/8/8/8/8 w - - 5 11",
           "fenAfter": "8/2K5/8/3P1k2/8/8/8/8 b - - 6 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
+          "coachText": "Kf5 is simply making do with what's left. Kc7 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 22,
@@ -6329,7 +6329,7 @@
           "moveUci": "c7b8",
           "fenBefore": "8/2K5/6k1/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "1K6/8/6k1/3P4/8/8/8/8 b - - 8 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb8."
+          "coachText": "Kg6 has nothing left to try. Kb8 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 24,
@@ -6346,7 +6346,7 @@
           "moveUci": "b8c8",
           "fenBefore": "1K6/7k/8/3P4/8/8/8/8 w - - 9 13",
           "fenAfter": "2K5/7k/8/3P4/8/8/8/8 b - - 10 13",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
+          "coachText": "Kh7 is simply making do with what's left. Kc8 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 26,
@@ -6363,7 +6363,7 @@
           "moveUci": "c8b7",
           "fenBefore": "2K5/6k1/8/3P4/8/8/8/8 w - - 11 14",
           "fenAfter": "8/1K4k1/8/3P4/8/8/8/8 b - - 12 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Kg7 has nothing left to try. Kb7 continues improving the king's position, tightening the net around Black's king."
         },
         {
           "ply": 28,
@@ -6380,7 +6380,7 @@
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/7k/3P4/8/8/8/8 w - - 13 15",
           "fenAfter": "K7/8/7k/3P4/8/8/8/8 b - - 14 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka8."
+          "coachText": "Kh6 is simply making do with what's left. Ka8 carries on toward the pawn, since nothing here can be defended any more."
         },
         {
           "ply": 30,
@@ -6509,7 +6509,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Ke5."
+          "coachText": "This is a winning position for White: Black's king has taken c5, one of the key squares, and that also rules out d5 for White by adjacency — even though White's king starts right there on d5, it can't stay, since it would already be next to Black's if it were legal. e5 is the square to head for instead. Ke5 claims it immediately, and once it's there Black's king on the queenside is much too far away to matter."
         },
         {
           "ply": 2,
@@ -6526,7 +6526,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/2k5/4K3/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/3P4/8/8/8 b - - 0 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Kc6 is helpless to stop this. d4 advances the pawn again, since the king already has everything covered."
         },
         {
           "ply": 4,
@@ -6543,7 +6543,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 1 3",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 2 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kd7 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 6,
@@ -6560,7 +6560,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/4k3/8/3K4/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Ke7 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 8,
@@ -6577,7 +6577,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2K5/8/3P4/8/8/8 w - - 5 5",
           "fenAfter": "4k3/2K5/8/8/3P4/8/8/8 b - - 6 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
+          "coachText": "Ke8 is just marking time at this point. Kc7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 10,
@@ -6594,7 +6594,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2K1k3/8/8/3P4/8/8/8 w - - 7 6",
           "fenAfter": "8/2K1k3/8/3P4/8/8/8/8 b - - 0 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Ke7 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 12,
@@ -6611,7 +6611,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K2k2/8/3P4/8/8/8/8 w - - 1 7",
           "fenAfter": "8/5k2/3K4/3P4/8/8/8/8 b - - 2 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Kf7 still can't be in two places at once. Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 14,
@@ -6628,7 +6628,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 3 8",
           "fenAfter": "4k3/8/4K3/3P4/8/8/8/8 b - - 4 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Ke8 shuffles again, with no way to change the outcome. Ke6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 16,
@@ -6645,7 +6645,7 @@
           "moveUci": "e6d7",
           "fenBefore": "5k2/8/4K3/3P4/8/8/8/8 w - - 5 9",
           "fenAfter": "5k2/3K4/8/3P4/8/8/8/8 b - - 6 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
+          "coachText": "Kf8 is just marking time at this point. Kd7 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 18,
@@ -6662,7 +6662,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K1k2/8/3P4/8/8/8/8 w - - 7 10",
           "fenAfter": "8/5k2/2K5/3P4/8/8/8/8 b - - 8 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kf7 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 20,
@@ -6679,7 +6679,7 @@
           "moveUci": "c6b5",
           "fenBefore": "8/8/2K2k2/3P4/8/8/8/8 w - - 9 11",
           "fenAfter": "8/8/5k2/1K1P4/8/8/8/8 b - - 10 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kf6 is just marking time at this point. Kb5 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 22,
@@ -6696,7 +6696,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K1P1k2/8/8/8/8 w - - 11 12",
           "fenAfter": "8/8/8/2KP1k2/8/8/8/8 b - - 12 12",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Kf5 shuffles again, with no way to change the outcome. Kc5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 24,
@@ -6713,7 +6713,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2KPk3/8/8/8/8 w - - 13 13",
           "fenAfter": "8/8/2K5/3Pk3/8/8/8/8 b - - 14 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Ke5 still can't be in two places at once. Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 26,
@@ -6730,7 +6730,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/8/2K5/3P1k2/8/8/8/8 w - - 15 14",
           "fenAfter": "8/1K6/8/3P1k2/8/8/8/8 b - - 16 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
+          "coachText": "Kf5 keeps trying, but there's no real defence left. Kb7 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 28,
@@ -6747,7 +6747,7 @@
           "moveUci": "b7c8",
           "fenBefore": "8/1K6/8/3P4/6k1/8/8/8 w - - 17 15",
           "fenAfter": "2K5/8/8/3P4/6k1/8/8/8 b - - 18 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc8."
+          "coachText": "Kg4 keeps the king moving out of habit. Kc8 does the same, continuing to close things out."
         },
         {
           "ply": 30,
@@ -6841,7 +6841,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Ke4."
+          "coachText": "Black's king sits on c5, occupying one key square and, through adjacency, denying White's king the use of d5 as well — but the position is a clean win for White. e5 is the only key square left uncontested, and it happens to be the one closest to White's king on e3. Ke4 starts heading there directly. With Black's king tied to the queenside, there's nothing to stop this side of the board from falling first."
         },
         {
           "ply": 2,
@@ -6858,7 +6858,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/2k5/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kc6 still can't be in two places at once. Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 4,
@@ -6875,7 +6875,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/1k6/8/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/1k6/8/4K3/3P4/8/8/8 b - - 0 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Kb7 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 6,
@@ -6892,7 +6892,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 1 4",
           "fenAfter": "8/8/1k2K3/8/3P4/8/8/8 b - - 2 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Kb6 still can't be in two places at once. Ke6 arrives on e6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 8,
@@ -6909,7 +6909,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/k7/4K3/8/3P4/8/8/8 w - - 3 5",
           "fenAfter": "8/k7/8/5K2/3P4/8/8/8 b - - 4 5",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "Ka7 keeps trying, but there's no real defence left. Kf5 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 10,
@@ -6926,7 +6926,7 @@
           "moveUci": "f5e4",
           "fenBefore": "1k6/8/8/5K2/3P4/8/8/8 w - - 5 6",
           "fenAfter": "1k6/8/8/8/3PK3/8/8/8 b - - 6 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Kb8 keeps the king moving out of habit. Ke4 does the same, continuing to close things out."
         },
         {
           "ply": 12,
@@ -6943,7 +6943,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/3PK3/8/8/8 w - - 7 7",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 8 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kc7 shuffles again, with no way to change the outcome. Ke5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 14,
@@ -6960,7 +6960,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 9 8",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 10 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kd7 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 16,
@@ -6977,7 +6977,7 @@
           "moveUci": "d5c6",
           "fenBefore": "2k5/8/8/3K4/3P4/8/8/8 w - - 11 9",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 12 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Kc8 left c6 unguarded, and that's exactly the square that matters. Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 18,
@@ -6994,7 +6994,7 @@
           "moveUci": "d4d5",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 13 10",
           "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kd8 can't get back in front of the pawn now. d5 pushes it forward — one step closer to the queen."
         },
         {
           "ply": 20,
@@ -7011,7 +7011,7 @@
           "moveUci": "c6d6",
           "fenBefore": "2k5/8/2K5/3P4/8/8/8/8 w - - 1 11",
           "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 2 11",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Kc8 shuffles again, with no way to change the outcome. Kd6 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 22,
@@ -7028,7 +7028,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 3 12",
           "fenAfter": "8/1k6/4K3/3P4/8/8/8/8 b - - 4 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Kb7 keeps the king moving out of habit. Ke6 does the same, continuing to close things out."
         },
         {
           "ply": 24,
@@ -7045,7 +7045,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/k7/4K3/3P4/8/8/8/8 w - - 5 13",
           "fenAfter": "8/k3K3/8/3P4/8/8/8/8 b - - 6 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke7."
+          "coachText": "Ka7 keeps trying, but there's no real defence left. Ke7 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 26,
@@ -7062,7 +7062,7 @@
           "moveUci": "e7f6",
           "fenBefore": "k7/4K3/8/3P4/8/8/8/8 w - - 7 14",
           "fenAfter": "k7/8/5K2/3P4/8/8/8/8 b - - 8 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
+          "coachText": "Ka8 keeps the king moving out of habit. Kf6 does the same, continuing to close things out."
         },
         {
           "ply": 28,
@@ -7079,7 +7079,7 @@
           "moveUci": "f6g5",
           "fenBefore": "8/k7/5K2/3P4/8/8/8/8 w - - 9 15",
           "fenAfter": "8/k7/8/3P2K1/8/8/8/8 b - - 10 15",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
+          "coachText": "Ka7 shuffles again, with no way to change the outcome. Kg5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 30,
@@ -7278,7 +7278,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Ke4."
+          "coachText": "White's king starts on e3, and Black's king on c6 covers c5 and d5 but has no way to reach e5, the square closest to White's own king — this is a winning ending for White. Ke4 heads straight for it — this is one of the more direct routes among these positions, since White's king already starts on the side of the board Black can't defend."
         },
         {
           "ply": 2,
@@ -7295,7 +7295,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/2k5/8/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kc7 still can't be in two places at once. Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 4,
@@ -7312,7 +7312,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/1k6/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kb6 shuffles again, with no way to change the outcome. Kd5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 6,
@@ -7329,7 +7329,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/1k1K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/1k2K3/8/3P4/8/8 b - - 7 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kb5 keeps the king moving out of habit. Ke5 does the same, continuing to close things out."
         },
         {
           "ply": 8,
@@ -7346,7 +7346,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/4K3/1k6/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/4K3/1k1P4/8/8/8 b - - 0 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Move the pawn while the defender is tied to stopping it.\n\nPlay d4."
+          "coachText": "Kb4 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 10,
@@ -7363,7 +7363,7 @@
           "moveUci": "e5f6",
           "fenBefore": "8/8/8/k3K3/3P4/8/8/8 w - - 1 6",
           "fenAfter": "8/8/5K2/k7/3P4/8/8/8 b - - 2 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Ka5 keeps the king moving out of habit. Kf6 does the same, continuing to close things out."
         },
         {
           "ply": 12,
@@ -7380,7 +7380,7 @@
           "moveUci": "f6e6",
           "fenBefore": "8/8/5K2/1k6/3P4/8/8/8 w - - 3 7",
           "fenAfter": "8/8/4K3/1k6/3P4/8/8/8 b - - 4 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Kb5 left e6 unguarded, and that's exactly the square that matters. Ke6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 14,
@@ -7397,7 +7397,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/4K3/8/2kP4/8/8/8 w - - 5 8",
           "fenAfter": "8/8/4K3/3P4/2k5/8/8/8 b - - 0 8",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Kc4 offers no resistance. d5 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 16,
@@ -7414,7 +7414,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/3P4/8/3k4/8/8 w - - 1 9",
           "fenAfter": "8/8/8/3P1K2/8/3k4/8/8 b - - 2 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Kd3 keeps trying, but there's no real defence left. Kf5 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 18,
@@ -7431,7 +7431,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/3P1K2/8/8/2k5/8 w - - 3 10",
           "fenAfter": "8/8/8/3P4/6K1/8/2k5/8 b - - 4 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Kc2 keeps the king moving out of habit. Kg4 does the same, continuing to close things out."
         },
         {
           "ply": 20,
@@ -7448,7 +7448,7 @@
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/3P4/6K1/8/8/3k4 w - - 5 11",
           "fenAfter": "8/8/8/3P4/8/6K1/8/3k4 b - - 6 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
+          "coachText": "Kd1 shuffles again, with no way to change the outcome. Kg3 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 22,
@@ -7465,7 +7465,7 @@
           "moveUci": "g3g4",
           "fenBefore": "8/8/8/3P4/8/6K1/4k3/8 w - - 7 12",
           "fenAfter": "8/8/8/3P4/6K1/8/4k3/8 b - - 8 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
+          "coachText": "Ke2 keeps the king moving out of habit. Kg4 does the same, continuing to close things out."
         },
         {
           "ply": 24,
@@ -7482,7 +7482,7 @@
           "moveUci": "g4h4",
           "fenBefore": "8/8/8/3P4/6K1/8/8/5k2 w - - 9 13",
           "fenAfter": "8/8/8/3P4/7K/8/8/5k2 b - - 10 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh4."
+          "coachText": "Kf1 shuffles again, with no way to change the outcome. Kh4 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 26,
@@ -7499,7 +7499,7 @@
           "moveUci": "h4g3",
           "fenBefore": "8/8/8/3P4/7K/8/8/4k3 w - - 11 14",
           "fenAfter": "8/8/8/3P4/8/6K1/8/4k3 b - - 12 14",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Ke1 keeps the king moving out of habit. Kg3 does the same, continuing to close things out."
         },
         {
           "ply": 28,
@@ -7516,7 +7516,7 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/3P4/8/6K1/8/5k2 w - - 13 15",
           "fenAfter": "8/8/8/3P4/5K2/8/8/5k2 b - - 14 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
+          "coachText": "Kf1 shuffles again, with no way to change the outcome. Kf4 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 30,
@@ -7715,7 +7715,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "The direct route is blocked, so your king must go around the defender without losing control of the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Ke4."
+          "coachText": "White's king starts on e3, and Black's king on e6 covers d5 and e5 — including the one nearest to White's own king — but leaves c5 open on the far side. Ke4 begins closing the distance to the centre first; the actual outflanking swing toward c5 will come once the king is closer to the action. Black's king can shadow the kingside key squares, but it can never also reach across to c5 in time."
         },
         {
           "ply": 2,
@@ -7732,7 +7732,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/5k2/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/5k2/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kf6 keeps pace for now. Kd4 edges further toward d4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover."
         },
         {
           "ply": 4,
@@ -7749,7 +7749,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Ke6 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 6,
@@ -7766,7 +7766,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/1K3k2/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kf5 is just marking time at this point. Kb5 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 8,
@@ -7783,7 +7783,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ke5 left c5 unguarded, and that's exactly the square that matters. Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries."
         },
         {
           "ply": 10,
@@ -7800,7 +7800,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/3K4/5k2/3P4/8/8 b - - 11 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Kf4 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 12,
@@ -7817,7 +7817,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/3K4/8/3P1k2/8/8 w - - 12 7",
           "fenAfter": "8/8/8/4K3/8/3P1k2/8/8 b - - 13 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kf3 shuffles again, with no way to change the outcome. Ke5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 14,
@@ -7834,7 +7834,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4K3/8/3P4/4k3/8 w - - 14 8",
           "fenAfter": "8/8/8/8/3K4/3P4/4k3/8 b - - 15 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Ke2 is just marking time at this point. Kd4 moves the king onward to help usher the pawn the rest of the way."
         },
         {
           "ply": 16,
@@ -7851,7 +7851,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/3K4/3P4/3k4/8 w - - 16 9",
           "fenAfter": "8/8/8/8/2K5/3P4/3k4/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kd2 shuffles again, with no way to change the outcome. Kc4 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 18,
@@ -7868,7 +7868,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/8/2K5/3P4/8/2k5 w - - 18 10",
           "fenAfter": "8/8/8/2K5/8/3P4/8/2k5 b - - 19 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kc1 still can't be in two places at once. Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 20,
@@ -7885,7 +7885,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2K5/8/3P4/2k5/8 w - - 20 11",
           "fenAfter": "8/8/8/2K5/3P4/8/2k5/8 b - - 0 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Gain a rank with the pawn, but keep the escort close.\n\nPlay d4."
+          "coachText": "Kc2 offers no resistance. d4 keeps the pawn marching, with nothing left on the board to slow it down."
         },
         {
           "ply": 22,
@@ -7902,7 +7902,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/3P4/3k4/8/8 w - - 1 12",
           "fenAfter": "8/8/8/3K4/3P4/3k4/8/8 b - - 2 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kd3 keeps the king moving out of habit. Kd5 does the same, continuing to close things out."
         },
         {
           "ply": 24,
@@ -7919,7 +7919,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K4/3P4/8/4k3/8 w - - 3 13",
           "fenAfter": "8/8/8/2K5/3P4/8/4k3/8 b - - 4 13",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ke2 shuffles again, with no way to change the outcome. Kc5 keeps making progress — the result was decided once the key square was secured."
         },
         {
           "ply": 26,
@@ -7936,7 +7936,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/3P4/8/3k4/8 w - - 5 14",
           "fenAfter": "8/8/2K5/8/3P4/8/3k4/8 b - - 6 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Kd2 still can't be in two places at once. Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour."
         },
         {
           "ply": 28,
@@ -7953,7 +7953,7 @@
           "moveUci": "c6b5",
           "fenBefore": "8/8/2K5/8/3P4/8/2k5/8 w - - 7 15",
           "fenAfter": "8/8/8/1K6/3P4/8/2k5/8 b - - 8 15",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Kc2 keeps trying, but there's no real defence left. Kb5 advances the king further, clearing the way for the pawn's next steps."
         },
         {
           "ply": 30,

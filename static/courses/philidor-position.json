@@ -20,7 +20,7 @@
           "moveUci": "e1f1",
           "fenBefore": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
           "fenAfter": "7r/8/4k3/4p3/8/R7/8/5K2 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kf1."
+          "coachText": "White has a king on e1 and a rook on a3 — already sitting on the third rank; Black has a king on e6, a rook on h8, and a pawn on e5. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Kf1 keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "f1f2",
           "fenBefore": "1r6/8/4k3/4p3/8/R7/8/5K2 w - - 2 2",
           "fenAfter": "1r6/8/4k3/4p3/8/R7/5K2/8 b - - 3 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "Rb8 swings the rook over to b8, looking for a new angle. Kf2 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a3a7",
           "fenBefore": "8/8/4k3/4p3/1r6/R7/5K2/8 w - - 4 3",
           "fenAfter": "8/R7/4k3/4p3/1r6/8/5K2/8 b - - 5 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra7."
+          "coachText": "Rb4 swings the rook over to b4, looking for a new angle. Ra7 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "f2e3",
           "fenBefore": "8/R7/8/4pk2/1r6/8/5K2/8 w - - 6 4",
           "fenAfter": "8/R7/8/4pk2/1r6/4K3/8/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Black's king steps to f5 with Kf5, probing for a crack in the defense. Ke3 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "e3f2",
           "fenBefore": "8/R7/8/4pk2/8/1r2K3/8/8 w - - 8 5",
           "fenAfter": "8/R7/8/4pk2/8/1r6/5K2/8 b - - 9 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
+          "coachText": "Rb3+ checks from b3, trying to push the king somewhere less useful. Kf2 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/R7/8/4pk2/8/8/1r3K2/8 w - - 10 6",
           "fenAfter": "8/R7/8/4pk2/8/5K2/1r6/8 b - - 11 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Rb2+ checks from b2, trying to push the king somewhere less useful. Kf3 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "f3e2",
           "fenBefore": "8/R7/8/4pk2/8/1r3K2/8/8 w - - 12 7",
           "fenAfter": "8/R7/8/4pk2/8/1r6/4K3/8 b - - 13 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
+          "coachText": "Rb3+ checks from b3, trying to push the king somewhere less useful. Ke2 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "a7h7",
           "fenBefore": "8/R7/8/4p3/5k2/1r6/4K3/8 w - - 14 8",
           "fenAfter": "8/7R/8/4p3/5k2/1r6/4K3/8 b - - 15 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh7."
+          "coachText": "Kf4 brings Black's king to f4, still hunting for a way across. Rh7 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 16,
@@ -331,7 +331,7 @@
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
           "fenAfter": "4K3/8/8/8/4p3/4k3/8/7R b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh1."
+          "coachText": "White has a king on e8, working its way toward the corner, and a rook on a1; Black has a king on e3, a rook on h1, and a pawn on e4. Black's rook has wandered onto h1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxh1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxh1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -348,7 +348,7 @@
           "moveUci": "h1h3",
           "fenBefore": "4K3/8/8/8/3kp3/8/8/7R w - - 1 2",
           "fenAfter": "4K3/8/8/8/3kp3/7R/8/8 b - - 2 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
+          "coachText": "Kd4 repositions the king toward d4, trying to open a path for the pawn. Rh3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 4,
@@ -365,7 +365,7 @@
           "moveUci": "h3h4",
           "fenBefore": "4K3/8/8/2k5/4p3/7R/8/8 w - - 3 3",
           "fenAfter": "4K3/8/8/2k5/4p2R/8/8/8 b - - 4 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh4."
+          "coachText": "Kc5 brings Black's king to c5, still hunting for a way across. Rh4 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 6,
@@ -382,7 +382,7 @@
           "moveUci": "h4f4",
           "fenBefore": "4K3/8/8/3k4/4p2R/8/8/8 w - - 5 4",
           "fenAfter": "4K3/8/8/3k4/4pR2/8/8/8 b - - 6 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf4."
+          "coachText": "Kd5 repositions the king toward d5, trying to open a path for the pawn. Rf4 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 8,
@@ -399,7 +399,7 @@
           "moveUci": "e8f7",
           "fenBefore": "4K3/8/8/8/3kpR2/8/8/8 w - - 7 5",
           "fenAfter": "8/5K2/8/8/3kpR2/8/8/8 b - - 8 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf7."
+          "coachText": "Black's king steps to d4 with Kd4, probing for a crack in the defense. Kf7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 10,
@@ -416,7 +416,7 @@
           "moveUci": "f4f1",
           "fenBefore": "8/5K2/8/4k3/4pR2/8/8/8 w - - 9 6",
           "fenAfter": "8/5K2/8/4k3/4p3/8/8/5R2 b - - 10 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf1."
+          "coachText": "Ke5 brings Black's king to e5, still hunting for a way across. Rf1 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 12,
@@ -433,7 +433,7 @@
           "moveUci": "f7f8",
           "fenBefore": "8/5K2/8/4k3/8/4p3/8/5R2 w - - 0 7",
           "fenAfter": "5K2/8/8/4k3/8/4p3/8/5R2 b - - 1 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
+          "coachText": "The pawn advances to e3 with e3, one step nearer the corner. Kf8 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 14,
@@ -450,7 +450,7 @@
           "moveUci": "f1d1",
           "fenBefore": "5K2/8/8/8/4k3/4p3/8/5R2 w - - 2 8",
           "fenAfter": "5K2/8/8/8/4k3/4p3/8/3R4 b - - 3 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
+          "coachText": "Black's king steps to e4 with Ke4, probing for a crack in the defense. Rd1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 16,
@@ -593,7 +593,7 @@
           "moveUci": "a1h1",
           "fenBefore": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
           "fenAfter": "8/4K3/8/8/4p3/4k3/8/7R b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh1."
+          "coachText": "White has a king on e7, working its way toward the corner, and a rook on a1; Black has a king on e3, a rook on h1, and a pawn on e4. Black's rook has wandered onto h1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxh1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxh1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -610,7 +610,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/4p3/5k2/8/7R w - - 1 2",
           "fenAfter": "8/8/4K3/8/4p3/5k2/8/7R b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Kf3 brings Black's king to f3, still hunting for a way across. Ke6 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -627,7 +627,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/8/4pk2/8/7R w - - 0 3",
           "fenAfter": "8/8/8/3K4/8/4pk2/8/7R b - - 1 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "The pawn advances to e3 with e3, one step nearer the corner. Kd5 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -644,7 +644,7 @@
           "moveUci": "h1b1",
           "fenBefore": "8/8/8/3K4/8/4p3/6k1/7R w - - 2 4",
           "fenAfter": "8/8/8/3K4/8/4p3/6k1/1R6 b - - 3 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rb1."
+          "coachText": "Black's king steps to g2 with Kg2, probing for a crack in the defense. Rb1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 8,
@@ -661,7 +661,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/8/8/4p1k1/1R6 w - - 0 5",
           "fenAfter": "8/8/8/8/4K3/8/4p1k1/1R6 b - - 1 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "The pawn advances to e2 with e2, one step nearer the corner. Ke4 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 10,
@@ -678,7 +678,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/8/4K3/8/4pk2/1R6 w - - 2 6",
           "fenAfter": "8/8/8/8/5K2/8/4pk2/1R6 b - - 3 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Kf2 repositions the king toward f2, trying to open a path for the pawn. Kf4 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -821,7 +821,7 @@
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
           "fenAfter": "4K3/8/8/4p3/4k3/8/8/7R b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh1."
+          "coachText": "White has a king on e8, working its way toward the corner, and a rook on a1; Black has a king on e4, a rook on h1, and a pawn on e5. Black's rook has wandered onto h1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxh1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxh1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -838,7 +838,7 @@
           "moveUci": "e8d7",
           "fenBefore": "4K3/8/8/4p3/8/5k2/8/7R w - - 1 2",
           "fenAfter": "8/3K4/8/4p3/8/5k2/8/7R b - - 2 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
+          "coachText": "Black's king steps to f3 with Kf3, probing for a crack in the defense. Kd7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 4,
@@ -855,7 +855,7 @@
           "moveUci": "h1f1",
           "fenBefore": "8/3K4/8/8/4p3/5k2/8/7R w - - 0 3",
           "fenAfter": "8/3K4/8/8/4p3/5k2/8/5R2 b - - 1 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rf1+."
+          "coachText": "The pawn advances to e4 with e4, one step nearer the corner. Rf1+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 6,
@@ -872,7 +872,7 @@
           "moveUci": "f1f5",
           "fenBefore": "8/3K4/8/8/4p3/8/4k3/5R2 w - - 2 4",
           "fenAfter": "8/3K4/8/5R2/4p3/8/4k3/8 b - - 3 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf5."
+          "coachText": "Ke2 repositions the king toward e2, trying to open a path for the pawn. Rf5 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 8,
@@ -889,7 +889,7 @@
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/8/5R2/8/4p3/4k3/8 w - - 0 5",
           "fenAfter": "8/8/4K3/5R2/8/4p3/4k3/8 b - - 1 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "The pawn advances to e3 with e3, one step nearer the corner. Ke6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 10,
@@ -906,7 +906,7 @@
           "moveUci": "f5d5",
           "fenBefore": "8/8/4K3/5R2/8/4p3/3k4/8 w - - 2 6",
           "fenAfter": "8/8/4K3/3R4/8/4p3/3k4/8 b - - 3 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Rd5+."
+          "coachText": "Kd2 brings Black's king to d2, still hunting for a way across. Rd5+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 12,
@@ -923,7 +923,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/4K3/3R4/8/4p3/2k5/8 w - - 4 7",
           "fenAfter": "8/8/4K3/4R3/8/4p3/2k5/8 b - - 5 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Re5."
+          "coachText": "Kc2 repositions the king toward c2, trying to open a path for the pawn. Re5 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 14,
@@ -940,7 +940,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K3/4R3/8/4p3/3k4/8 w - - 6 8",
           "fenAfter": "8/4K3/8/4R3/8/4p3/3k4/8 b - - 7 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
+          "coachText": "Black's king steps to d2 with Kd2, probing for a crack in the defense. Ke7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 16,
@@ -1076,7 +1076,7 @@
           "moveUci": "e7f6",
           "fenBefore": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
           "fenAfter": "7r/8/5K2/4p3/4k3/8/8/R7 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kf6."
+          "coachText": "White has a king on e7 and a rook on a1; Black has a king on e4, a rook on h8, and a pawn already on e5 — too far advanced for the rook to hold a rank in front of it anymore. That's fine: the drawing method here doesn't depend on the third rank once the pawn's gone past it, it depends on keeping the rook far enough from Black's king to check it forever, since the king can never hide behind its own pawn without losing it and can't cross to attack the rook without a rank of open board to do it on. Kf6 gets that started, with White's own king still making its way toward e1 to help finish the job."
         },
         {
           "ply": 2,
@@ -1093,7 +1093,7 @@
           "moveUci": "a1e1",
           "fenBefore": "4r3/8/5K2/4p3/4k3/8/8/R7 w - - 2 2",
           "fenAfter": "4r3/8/5K2/4p3/4k3/8/8/4R3 b - - 3 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re1+."
+          "coachText": "Black repositions with Re8, testing whether the rook can support the pawn from e8. Re1+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 4,
@@ -1110,7 +1110,7 @@
           "moveUci": "f6f7",
           "fenBefore": "4r3/8/5K2/3kp3/8/8/8/4R3 w - - 4 3",
           "fenAfter": "4r3/5K2/8/3kp3/8/8/8/4R3 b - - 5 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
+          "coachText": "Kd5 repositions the king toward d5, trying to open a path for the pawn. Kf7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -1127,7 +1127,7 @@
           "moveUci": "f7e8",
           "fenBefore": "4r3/5K2/8/3k4/4p3/8/8/4R3 w - - 0 4",
           "fenAfter": "4K3/8/8/3k4/4p3/8/8/4R3 b - - 0 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxe8."
+          "coachText": "The pawn advances to e4 with e4, one step nearer the corner. Kxe8 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 8,
@@ -1144,7 +1144,7 @@
           "moveUci": "e8e7",
           "fenBefore": "4K3/8/8/8/3kp3/8/8/4R3 w - - 1 5",
           "fenAfter": "8/4K3/8/8/3kp3/8/8/4R3 b - - 2 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
+          "coachText": "Kd4 brings Black's king to d4, still hunting for a way across. Ke7 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 10,
@@ -1161,7 +1161,7 @@
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/8/8/3k4/4p3/8/4R3 w - - 0 6",
           "fenAfter": "8/8/5K2/8/3k4/4p3/8/4R3 b - - 1 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
+          "coachText": "The pawn advances to e3 with e3, one step nearer the corner. Kf6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -1178,7 +1178,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/3kp3/8/4R3 w - - 2 7",
           "fenAfter": "8/8/8/4K3/8/3kp3/8/4R3 b - - 3 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Black's king steps to d3 with Kd3, probing for a crack in the defense. Ke5 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -1195,7 +1195,7 @@
           "moveUci": "e1a1",
           "fenBefore": "8/8/8/4K3/8/3k4/4p3/4R3 w - - 0 8",
           "fenAfter": "8/8/8/4K3/8/3k4/4p3/R7 b - - 1 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
+          "coachText": "The pawn advances to e2 with e2, one step nearer the corner. Ra1 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 16,
@@ -1317,7 +1317,7 @@
           "moveUci": "b3e3",
           "fenBefore": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
           "fenAfter": "7r/4K3/4p3/4k3/8/4R3/8/8 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Re3+."
+          "coachText": "White has a king on e7 and a rook on b3 — already sitting on the third rank; Black has a king on e5, a rook on h8, and a pawn on e6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Re3+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -1334,7 +1334,7 @@
           "moveUci": "e3e1",
           "fenBefore": "7r/4K3/4p3/3k4/8/4R3/8/8 w - - 2 2",
           "fenAfter": "7r/4K3/4p3/3k4/8/8/8/4R3 b - - 3 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re1."
+          "coachText": "Kd5 repositions the king toward d5, trying to open a path for the pawn. Re1 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 4,
@@ -1351,7 +1351,7 @@
           "moveUci": "e1d1",
           "fenBefore": "8/4K3/4p2r/3k4/8/8/8/4R3 w - - 4 3",
           "fenAfter": "8/4K3/4p2r/3k4/8/8/8/3R4 b - - 5 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Rd1+."
+          "coachText": "Black repositions with Rh6, testing whether the rook can support the pawn from h6. Rd1+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 6,
@@ -1368,7 +1368,7 @@
           "moveUci": "d1e1",
           "fenBefore": "8/4K3/4p2r/8/4k3/8/8/3R4 w - - 6 4",
           "fenAfter": "8/4K3/4p2r/8/4k3/8/8/4R3 b - - 7 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Re1+."
+          "coachText": "Ke4 brings Black's king to e4, still hunting for a way across. Re1+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 8,
@@ -1385,7 +1385,7 @@
           "moveUci": "e1e6",
           "fenBefore": "8/4K3/4p2r/8/3k4/8/8/4R3 w - - 8 5",
           "fenAfter": "8/4K3/4R2r/8/3k4/8/8/8 b - - 0 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxe6."
+          "coachText": "Kd4 repositions the king toward d4, trying to open a path for the pawn. Rxe6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 10,
@@ -1402,7 +1402,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/4K2r/4R3/8/3k4/8/8/8 w - - 1 6",
           "fenAfter": "8/7r/3KR3/8/3k4/8/8/8 b - - 2 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Rh7+ checks from h7, trying to push the king somewhere less useful. Kd6 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 12,
@@ -1419,7 +1419,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/7r/3KR3/8/8/3k4/8/8 w - - 3 7",
           "fenAfter": "8/7r/3K4/4R3/8/3k4/8/8 b - - 4 7",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re5."
+          "coachText": "Kd3 repositions the king toward d3, trying to open a path for the pawn. Re5 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 14,
@@ -1436,7 +1436,7 @@
           "moveUci": "d6c7",
           "fenBefore": "8/8/3K3r/4R3/8/3k4/8/8 w - - 5 8",
           "fenAfter": "8/2K5/7r/4R3/8/3k4/8/8 b - - 6 8",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
+          "coachText": "Rh6+ checks from h6, trying to push the king somewhere less useful. Kc7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 16,
@@ -1635,7 +1635,7 @@
           "moveUci": "b3b5",
           "fenBefore": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
           "fenAfter": "8/4K3/4p3/1R2k3/8/8/8/7r b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rb5+."
+          "coachText": "White has a king on e7 and a rook on b3 — already sitting on the third rank; Black has a king on e5, a rook on h1, and a pawn on e6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Rb5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -1652,7 +1652,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/4p3/1R6/5k2/8/8/7r w - - 2 2",
           "fenAfter": "8/8/4K3/1R6/5k2/8/8/7r b - - 0 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxe6."
+          "coachText": "Kf4 brings Black's king to f4, still hunting for a way across. Kxe6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 4,
@@ -1669,7 +1669,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K2r/1R6/5k2/8/8/8 w - - 1 3",
           "fenAfter": "8/4K3/7r/1R6/5k2/8/8/8 b - - 2 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
+          "coachText": "Black gives a check with Rh6+, hoping to gain a tempo or worse squares. Ke7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 6,
@@ -1686,7 +1686,7 @@
           "moveUci": "e7d8",
           "fenBefore": "8/4K3/8/1R6/5k2/8/8/7r w - - 3 4",
           "fenAfter": "3K4/8/8/1R6/5k2/8/8/7r b - - 4 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd8."
+          "coachText": "Black repositions with Rh1, testing whether the rook can support the pawn from h1. Kd8 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 8,
@@ -1703,7 +1703,7 @@
           "moveUci": "b5d5",
           "fenBefore": "3K4/8/7r/1R6/5k2/8/8/8 w - - 5 5",
           "fenAfter": "3K4/8/7r/3R4/5k2/8/8/8 b - - 6 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd5."
+          "coachText": "Black repositions with Rh6, testing whether the rook can support the pawn from h6. Rd5 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 10,
@@ -1720,7 +1720,7 @@
           "moveUci": "d5a5",
           "fenBefore": "3K4/7r/8/3R4/5k2/8/8/8 w - - 7 6",
           "fenAfter": "3K4/7r/8/R7/5k2/8/8/8 b - - 8 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra5."
+          "coachText": "Black repositions with Rh7, testing whether the rook can support the pawn from h7. Ra5 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 12,
@@ -1737,7 +1737,7 @@
           "moveUci": "a5a4",
           "fenBefore": "3K4/7r/8/R7/4k3/8/8/8 w - - 9 7",
           "fenAfter": "3K4/7r/8/8/R3k3/8/8/8 b - - 10 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the check to gain a tempo and tighten the net.\n\nPlay Ra4+."
+          "coachText": "Ke4 brings Black's king to e4, still hunting for a way across. Ra4+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 14,
@@ -1754,7 +1754,7 @@
           "moveUci": "a4a1",
           "fenBefore": "3K4/7r/8/8/R7/3k4/8/8 w - - 11 8",
           "fenAfter": "3K4/7r/8/8/8/3k4/8/R7 b - - 12 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
+          "coachText": "Kd3 repositions the king toward d3, trying to open a path for the pawn. Ra1 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 16,
@@ -1953,7 +1953,7 @@
           "moveUci": "a3a5",
           "fenBefore": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
           "fenAfter": "7r/4K3/4p3/R3k3/8/8/8/8 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ra5+."
+          "coachText": "White has a king on e7 and a rook on a3 — already sitting on the third rank; Black has a king on e5, a rook on h8, and a pawn on e6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Ra5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -1970,7 +1970,7 @@
           "moveUci": "e7e6",
           "fenBefore": "7r/4K3/4p3/R7/5k2/8/8/8 w - - 2 2",
           "fenAfter": "7r/8/4K3/R7/5k2/8/8/8 b - - 0 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxe6."
+          "coachText": "Black's king steps to f4 with Kf4, probing for a crack in the defense. Kxe6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 4,
@@ -1987,7 +1987,7 @@
           "moveUci": "e6d6",
           "fenBefore": "4r3/8/4K3/R7/5k2/8/8/8 w - - 1 3",
           "fenAfter": "4r3/8/3K4/R7/5k2/8/8/8 b - - 2 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Re8+ checks from e8, trying to push the king somewhere less useful. Kd6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -2004,7 +2004,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/8/3K4/R7/5k2/8/4r3/8 w - - 3 4",
           "fenAfter": "8/8/3K4/8/R4k2/8/4r3/8 b - - 4 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra4+."
+          "coachText": "Re2 swings the rook over to e2, looking for a new angle. Ra4+ checks right back — the king still can't block every check without abandoning the pawn."
         },
         {
           "ply": 8,
@@ -2021,7 +2021,7 @@
           "moveUci": "a4a1",
           "fenBefore": "8/8/3K4/8/R3rk2/8/8/8 w - - 5 5",
           "fenAfter": "8/8/3K4/8/4rk2/8/8/R7 b - - 6 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
+          "coachText": "Re4 swings the rook over to e4, looking for a new angle. Ra1 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 10,
@@ -2038,7 +2038,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/4r3/4k3/8/R7 w - - 7 6",
           "fenAfter": "8/8/8/3K4/4r3/4k3/8/R7 b - - 8 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Ke3 repositions the king toward e3, trying to open a path for the pawn. Kd5 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -2055,7 +2055,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/8/8/3K4/3r4/4k3/8/R7 w - - 9 7",
           "fenAfter": "8/8/4K3/8/3r4/4k3/8/R7 b - - 10 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
+          "coachText": "Rd4+ checks from d4, trying to push the king somewhere less useful. Ke6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -2072,7 +2072,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/4r3/4k3/8/R7 w - - 11 8",
           "fenAfter": "8/8/3K4/8/4r3/4k3/8/R7 b - - 12 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Re4+ checks from e4, trying to push the king somewhere less useful. Kd6 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 16,
@@ -2222,7 +2222,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
           "fenAfter": "8/4K3/4p3/R3k3/8/8/8/7r b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ra5+."
+          "coachText": "White has a king on e7 and a rook on a3 — already sitting on the third rank; Black has a king on e5, a rook on h1, and a pawn on e6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Ra5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -2239,7 +2239,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/4p3/R7/4k3/8/8/7r w - - 2 2",
           "fenAfter": "8/8/4K3/R7/4k3/8/8/7r b - - 0 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxe6."
+          "coachText": "Ke4 repositions the king toward e4, trying to open a path for the pawn. Kxe6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 4,
@@ -2256,7 +2256,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K2r/R7/4k3/8/8/8 w - - 1 3",
           "fenAfter": "8/4K3/7r/R7/4k3/8/8/8 b - - 2 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
+          "coachText": "Black gives a check with Rh6+, hoping to gain a tempo or worse squares. Ke7 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 6,
@@ -2273,7 +2273,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/4K3/8/R7/4k3/8/8/7r w - - 3 4",
           "fenAfter": "8/4K3/R7/8/4k3/8/8/7r b - - 4 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra6."
+          "coachText": "Black repositions with Rh1, testing whether the rook can support the pawn from h1. Ra6 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 8,
@@ -2290,7 +2290,7 @@
           "moveUci": "a6a3",
           "fenBefore": "8/4K3/R7/3k4/8/8/8/7r w - - 5 5",
           "fenAfter": "8/4K3/8/3k4/8/R7/8/7r b - - 6 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra3."
+          "coachText": "Black's king steps to d5 with Kd5, probing for a crack in the defense. Ra3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 10,
@@ -2307,7 +2307,7 @@
           "moveUci": "e7d7",
           "fenBefore": "8/4K3/8/3k4/8/R7/8/4r3 w - - 7 6",
           "fenAfter": "8/3K4/8/3k4/8/R7/8/4r3 b - - 8 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Re1+ checks from e1, trying to push the king somewhere less useful. Kd7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -2324,7 +2324,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/3K4/8/3k4/8/R7/8/5r2 w - - 9 7",
           "fenAfter": "8/3K4/8/R2k4/8/8/8/5r2 b - - 10 7",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra5+."
+          "coachText": "Rf1 swings the rook over to f1, looking for a new angle. Ra5+ checks right back — the king still can't block every check without abandoning the pawn."
         },
         {
           "ply": 14,
@@ -2341,7 +2341,7 @@
           "moveUci": "d7c7",
           "fenBefore": "8/3K4/8/R7/2k5/8/8/5r2 w - - 11 8",
           "fenAfter": "8/2K5/8/R7/2k5/8/8/5r2 b - - 12 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Kc4 brings Black's king to c4, still hunting for a way across. Kc7 keeps White's king walking toward e1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 16,
@@ -2491,7 +2491,7 @@
           "moveUci": "h1d1",
           "fenBefore": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
           "fenAfter": "r7/3K4/3p4/3k4/8/8/8/3R4 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rd1+."
+          "coachText": "White has a king on d7 and a rook on h1; Black has a king on d5, a rook on a8, and a pawn already on d6 — too far advanced for the rook to hold a rank in front of it anymore. That's fine: the drawing method here doesn't depend on the third rank once the pawn's gone past it, it depends on keeping the rook far enough from Black's king to check it forever, since the king can never hide behind its own pawn without losing it and can't cross to attack the rook without a rank of open board to do it on. Rd1+ gets that started, with White's own king still making its way toward d1 to help finish the job."
         },
         {
           "ply": 2,
@@ -2508,7 +2508,7 @@
           "moveUci": "d7e6",
           "fenBefore": "r7/3K4/3p4/8/4k3/8/8/3R4 w - - 2 2",
           "fenAfter": "r7/8/3pK3/8/4k3/8/8/3R4 b - - 3 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
+          "coachText": "Ke4 repositions the king toward e4, trying to open a path for the pawn. Ke6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 4,
@@ -2525,7 +2525,7 @@
           "moveUci": "e6f6",
           "fenBefore": "4r3/8/3pK3/8/4k3/8/8/3R4 w - - 4 3",
           "fenAfter": "4r3/8/3p1K2/8/4k3/8/8/3R4 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Re8+ checks from e8, trying to push the king somewhere less useful. Kf6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 6,
@@ -2542,7 +2542,7 @@
           "moveUci": "d1d6",
           "fenBefore": "7r/8/3p1K2/8/4k3/8/8/3R4 w - - 6 4",
           "fenAfter": "7r/8/3R1K2/8/4k3/8/8/8 b - - 0 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxd6."
+          "coachText": "Rh8 swings the rook over to h8, looking for a new angle. Rxd6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 8,
@@ -2559,7 +2559,7 @@
           "moveUci": "f6e6",
           "fenBefore": "8/8/3R1K2/8/4k3/8/8/7r w - - 1 5",
           "fenAfter": "8/8/3RK3/8/4k3/8/8/7r b - - 2 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
+          "coachText": "Black repositions with Rh1, testing whether the rook can support the pawn from h1. Ke6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 10,
@@ -2576,7 +2576,7 @@
           "moveUci": "d6d1",
           "fenBefore": "7r/8/3RK3/8/4k3/8/8/8 w - - 3 6",
           "fenAfter": "7r/8/4K3/8/4k3/8/8/3R4 b - - 4 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd1."
+          "coachText": "Black repositions with Rh8, testing whether the rook can support the pawn from h8. Rd1 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 12,
@@ -2593,7 +2593,7 @@
           "moveUci": "e6d7",
           "fenBefore": "8/8/4K2r/8/4k3/8/8/3R4 w - - 5 7",
           "fenAfter": "8/3K4/7r/8/4k3/8/8/3R4 b - - 6 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Black gives a check with Rh6+, hoping to gain a tempo or worse squares. Kd7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 14,
@@ -2610,7 +2610,7 @@
           "moveUci": "d1a1",
           "fenBefore": "8/3K4/7r/8/8/4k3/8/3R4 w - - 7 8",
           "fenAfter": "8/3K4/7r/8/8/4k3/8/R7 b - - 8 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra1."
+          "coachText": "Black's king steps to e3 with Ke3, probing for a crack in the defense. Ra1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 16,
@@ -2753,7 +2753,7 @@
           "moveUci": "h1a1",
           "fenBefore": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
           "fenAfter": "2K5/8/8/8/2p5/2k5/8/R7 b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
+          "coachText": "White has a king on c8, working its way toward the corner, and a rook on h1; Black has a king on c3, a rook on a1, and a pawn on c4. Black's rook has wandered onto a1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxa1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxa1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -2770,7 +2770,7 @@
           "moveUci": "c8c7",
           "fenBefore": "2K5/8/8/8/2p5/8/2k5/R7 w - - 1 2",
           "fenAfter": "8/2K5/8/8/2p5/8/2k5/R7 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Kc2 brings Black's king to c2, still hunting for a way across. Kc7 keeps White's king walking toward c1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -2787,7 +2787,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/8/8/2p5/1k6/8/R7 w - - 3 3",
           "fenAfter": "8/8/2K5/8/2p5/1k6/8/R7 b - - 4 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Kb3 repositions the king toward b3, trying to open a path for the pawn. Kc6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -2804,7 +2804,7 @@
           "moveUci": "a1f1",
           "fenBefore": "8/8/2K5/8/2p5/8/1k6/R7 w - - 5 4",
           "fenAfter": "8/8/2K5/8/2p5/8/1k6/5R2 b - - 6 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rf1."
+          "coachText": "Black's king steps to b2 with Kb2, probing for a crack in the defense. Rf1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 8,
@@ -2821,7 +2821,7 @@
           "moveUci": "c6b6",
           "fenBefore": "8/8/2K5/8/8/2p5/1k6/5R2 w - - 0 5",
           "fenAfter": "8/8/1K6/8/8/2p5/1k6/5R2 b - - 1 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "The pawn advances to c3 with c3, one step nearer the corner. Kb6 keeps White's king walking toward c1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 10,
@@ -2838,7 +2838,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/1kp5/5R2 w - - 0 6",
           "fenAfter": "8/8/2K5/8/8/8/1kp5/5R2 b - - 1 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "The pawn advances to c2 with c2, one step nearer the corner. Kc6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -2855,7 +2855,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/8/k7/2p5/5R2 w - - 2 7",
           "fenAfter": "8/8/8/3K4/8/k7/2p5/5R2 b - - 3 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
+          "coachText": "Black's king steps to a3 with Ka3, probing for a crack in the defense. Kd5 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -2872,7 +2872,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/8/1kp5/5R2 w - - 4 8",
           "fenAfter": "8/8/8/8/3K4/8/1kp5/5R2 b - - 5 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kb2 brings Black's king to b2, still hunting for a way across. Kd4 keeps White's king walking toward c1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 16,
@@ -3001,7 +3001,7 @@
           "moveUci": "h1a1",
           "fenBefore": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
           "fenAfter": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
+          "coachText": "White has a king on c7, working its way toward the corner, and a rook on h1; Black has a king on c4, a rook on a1, and a pawn on c5. Black's rook has wandered onto a1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxa1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxa1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -3018,7 +3018,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/8/2p5/8/1k6/8/R7 w - - 1 2",
           "fenAfter": "8/8/3K4/2p5/8/1k6/8/R7 b - - 2 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kb3 repositions the king toward b3, trying to open a path for the pawn. Kd6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 4,
@@ -3035,7 +3035,7 @@
           "moveUci": "a1c1",
           "fenBefore": "8/8/3K4/8/2p5/1k6/8/R7 w - - 0 3",
           "fenAfter": "8/8/3K4/8/2p5/1k6/8/2R5 b - - 1 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rc1."
+          "coachText": "The pawn advances to c4 with c4, one step nearer the corner. Rc1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 6,
@@ -3052,7 +3052,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/8/1kp5/8/2R5 w - - 0 4",
           "fenAfter": "8/8/8/3K4/8/1kp5/8/2R5 b - - 1 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "The pawn advances to c3 with c3, one step nearer the corner. Kd5 keeps White's king walking toward c1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 8,
@@ -3069,7 +3069,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/1k6/2p5/2R5 w - - 0 5",
           "fenAfter": "8/8/8/8/3K4/1k6/2p5/2R5 b - - 1 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "The pawn advances to c2 with c2, one step nearer the corner. Kd4 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 10,
@@ -3086,7 +3086,7 @@
           "moveUci": "c1h1",
           "fenBefore": "8/8/8/8/3K4/8/1kp5/2R5 w - - 2 6",
           "fenAfter": "8/8/8/8/3K4/8/1kp5/7R b - - 3 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
+          "coachText": "Black's king steps to b2 with Kb2, probing for a crack in the defense. Rh1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 12,
@@ -3201,7 +3201,7 @@
           "moveUci": "c7b7",
           "fenBefore": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
           "fenAfter": "r7/1K6/2p5/2k5/8/6R1/8/8 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb7."
+          "coachText": "White has a king on c7 and a rook on g3 — already sitting on the third rank; Black has a king on c5, a rook on a8, and a pawn on c6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Kb7 keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -3218,7 +3218,7 @@
           "moveUci": "g3g5",
           "fenBefore": "8/1K6/2p5/2k5/8/6R1/r7/8 w - - 2 2",
           "fenAfter": "8/1K6/2p5/2k3R1/8/8/r7/8 b - - 3 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg5+."
+          "coachText": "Black repositions with Ra2, testing whether the rook can support the pawn from a2. Rg5+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 4,
@@ -3235,7 +3235,7 @@
           "moveUci": "g5g6",
           "fenBefore": "8/1K6/2pk4/6R1/8/8/r7/8 w - - 4 3",
           "fenAfter": "8/1K6/2pk2R1/8/8/8/r7/8 b - - 5 3",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg6+."
+          "coachText": "Kd6 repositions the king toward d6, trying to open a path for the pawn. Rg6+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 6,
@@ -3252,7 +3252,7 @@
           "moveUci": "g6c6",
           "fenBefore": "8/1K6/2p3R1/3k4/8/8/r7/8 w - - 6 4",
           "fenAfter": "8/1K6/2R5/3k4/8/8/r7/8 b - - 0 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxc6."
+          "coachText": "Black's king steps to d5 with Kd5, probing for a crack in the defense. Rxc6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 8,
@@ -3269,7 +3269,7 @@
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/2R5/3k4/8/8/1r6/8 w - - 1 5",
           "fenAfter": "8/2K5/2R5/3k4/8/8/1r6/8 b - - 2 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
+          "coachText": "Rb2+ checks from b2, trying to push the king somewhere less useful. Kc7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 10,
@@ -3286,7 +3286,7 @@
           "moveUci": "c7d7",
           "fenBefore": "8/2K5/2R5/3k4/8/8/8/1r6 w - - 3 6",
           "fenAfter": "8/3K4/2R5/3k4/8/8/8/1r6 b - - 4 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Rb1 swings the rook over to b1, looking for a new angle. Kd7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 12,
@@ -3303,7 +3303,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/1r1K4/2R5/3k4/8/8/8/8 w - - 5 7",
           "fenAfter": "8/1rRK4/8/3k4/8/8/8/8 b - - 6 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc7."
+          "coachText": "Rb7+ checks from b7, trying to push the king somewhere less useful. Rc7 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 14,
@@ -3320,7 +3320,7 @@
           "moveUci": "c7a7",
           "fenBefore": "8/2RK4/8/3k4/8/8/8/1r6 w - - 7 8",
           "fenAfter": "8/R2K4/8/3k4/8/8/8/1r6 b - - 8 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
+          "coachText": "Rb1 swings the rook over to b1, looking for a new angle. Ra7 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 16,
@@ -3512,7 +3512,7 @@
           "moveUci": "g3g5",
           "fenBefore": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
           "fenAfter": "8/2K5/2p5/2k3R1/8/8/8/r7 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rg5+."
+          "coachText": "White has a king on c7 and a rook on g3 — already sitting on the third rank; Black has a king on c5, a rook on a1, and a pawn on c6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Rg5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -3529,7 +3529,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/2p5/6R1/1k6/8/8/r7 w - - 2 2",
           "fenAfter": "8/8/2K5/6R1/1k6/8/8/r7 b - - 0 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxc6."
+          "coachText": "Black's king steps to b4 with Kb4, probing for a crack in the defense. Kxc6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 4,
@@ -3546,7 +3546,7 @@
           "moveUci": "g5b5",
           "fenBefore": "8/8/2K5/6R1/1k6/8/8/3r4 w - - 1 3",
           "fenAfter": "8/8/2K5/1R6/1k6/8/8/3r4 b - - 2 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Give check and make the king move before it can organise any counterplay.\n\nPlay Rb5+."
+          "coachText": "Black repositions with Rd1, testing whether the rook can support the pawn from d1. Rb5+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 6,
@@ -3563,7 +3563,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/2K5/1R6/8/2k5/8/3r4 w - - 3 4",
           "fenAfter": "8/8/2K5/2R5/8/2k5/8/3r4 b - - 4 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the check to gain a tempo and tighten the net.\n\nPlay Rc5+."
+          "coachText": "Black's king steps to c3 with Kc3, probing for a crack in the defense. Rc5+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 8,
@@ -3580,7 +3580,7 @@
           "moveUci": "c5c2",
           "fenBefore": "8/8/2K5/2R5/1k6/8/8/3r4 w - - 5 5",
           "fenAfter": "8/8/2K5/8/1k6/8/2R5/3r4 b - - 6 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
+          "coachText": "Kb4 brings Black's king to b4, still hunting for a way across. Rc2 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 10,
@@ -3597,7 +3597,7 @@
           "moveUci": "c2g2",
           "fenBefore": "8/8/2K5/8/1k6/8/2R5/1r6 w - - 7 6",
           "fenAfter": "8/8/2K5/8/1k6/8/6R1/1r6 b - - 8 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg2."
+          "coachText": "Black repositions with Rb1, testing whether the rook can support the pawn from b1. Rg2 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 12,
@@ -3614,7 +3614,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/1k6/8/6R1/2r5 w - - 9 7",
           "fenAfter": "8/8/8/3K4/1k6/8/6R1/2r5 b - - 10 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Black gives a check with Rc1+, hoping to gain a tempo or worse squares. Kd5 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -3631,7 +3631,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/1k6/8/6R1/1r6 w - - 11 8",
           "fenAfter": "8/8/8/8/1k1K4/8/6R1/1r6 b - - 12 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Black repositions with Rb1, testing whether the rook can support the pawn from b1. Kd4 keeps White's king walking toward c1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 16,
@@ -3830,7 +3830,7 @@
           "moveUci": "h3h5",
           "fenBefore": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
           "fenAfter": "r7/2K5/2p5/2k4R/8/8/8/8 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rh5+."
+          "coachText": "White has a king on c7 and a rook on h3 — already sitting on the third rank; Black has a king on c5, a rook on a8, and a pawn on c6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Rh5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -3847,7 +3847,7 @@
           "moveUci": "h5h4",
           "fenBefore": "r7/2K5/2p5/7R/3k4/8/8/8 w - - 2 2",
           "fenAfter": "r7/2K5/2p5/8/3k3R/8/8/8 b - - 3 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Give check and make the king move before it can organise any counterplay.\n\nPlay Rh4+."
+          "coachText": "Kd4 repositions the king toward d4, trying to open a path for the pawn. Rh4+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 4,
@@ -3864,7 +3864,7 @@
           "moveUci": "c7c6",
           "fenBefore": "r7/2K5/2p5/4k3/7R/8/8/8 w - - 4 3",
           "fenAfter": "r7/8/2K5/4k3/7R/8/8/8 b - - 0 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxc6."
+          "coachText": "Black's king steps to e5 with Ke5, probing for a crack in the defense. Kxc6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 6,
@@ -3881,7 +3881,7 @@
           "moveUci": "h4h5",
           "fenBefore": "8/8/2K5/4k3/7R/8/8/r7 w - - 1 4",
           "fenAfter": "8/8/2K5/4k2R/8/8/8/r7 b - - 2 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh5+."
+          "coachText": "Ra1 swings the rook over to a1, looking for a new angle. Rh5+ checks right back — the king still can't block every check without abandoning the pawn."
         },
         {
           "ply": 8,
@@ -3898,7 +3898,7 @@
           "moveUci": "h5h3",
           "fenBefore": "8/8/2K5/7R/5k2/8/8/r7 w - - 3 5",
           "fenAfter": "8/8/2K5/8/5k2/7R/8/r7 b - - 4 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
+          "coachText": "Black's king steps to f4 with Kf4, probing for a crack in the defense. Rh3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 10,
@@ -3915,7 +3915,7 @@
           "moveUci": "h3h8",
           "fenBefore": "8/8/2K5/8/4k3/7R/8/r7 w - - 5 6",
           "fenAfter": "7R/8/2K5/8/4k3/8/8/r7 b - - 6 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh8."
+          "coachText": "Ke4 repositions the king toward e4, trying to open a path for the pawn. Rh8 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 12,
@@ -3932,7 +3932,7 @@
           "moveUci": "c6d7",
           "fenBefore": "7R/8/r1K5/8/4k3/8/8/8 w - - 7 7",
           "fenAfter": "7R/3K4/r7/8/4k3/8/8/8 b - - 8 7",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
+          "coachText": "Black gives a check with Ra6+, hoping to gain a tempo or worse squares. Kd7 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -3949,7 +3949,7 @@
           "moveUci": "h8h5",
           "fenBefore": "7R/3K4/r7/4k3/8/8/8/8 w - - 9 8",
           "fenAfter": "8/3K4/r7/4k2R/8/8/8/8 b - - 10 8",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh5+."
+          "coachText": "Ke5 brings Black's king to e5, still hunting for a way across. Rh5+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 16,
@@ -4085,7 +4085,7 @@
           "moveUci": "a1h1",
           "fenBefore": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
           "fenAfter": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh1."
+          "coachText": "White has a king on f7, working its way toward the corner, and a rook on a1; Black has a king on f3, a rook on h1, and a pawn on f4. Black's rook has wandered onto h1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxh1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxh1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -4102,7 +4102,7 @@
           "moveUci": "h1h5",
           "fenBefore": "8/5K2/8/8/5p2/8/6k1/7R w - - 1 2",
           "fenAfter": "8/5K2/8/7R/5p2/8/6k1/8 b - - 2 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh5."
+          "coachText": "Kg2 repositions the king toward g2, trying to open a path for the pawn. Rh5 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 4,
@@ -4119,7 +4119,7 @@
           "moveUci": "h5f5",
           "fenBefore": "8/5K2/8/7R/8/5p2/6k1/8 w - - 0 3",
           "fenAfter": "8/5K2/8/5R2/8/5p2/6k1/8 b - - 1 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rf5."
+          "coachText": "The pawn advances to f3 with f3, one step nearer the corner. Rf5 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 6,
@@ -4136,7 +4136,7 @@
           "moveUci": "f7f6",
           "fenBefore": "8/5K2/8/5R2/8/8/5pk1/8 w - - 0 4",
           "fenAfter": "8/8/5K2/5R2/8/8/5pk1/8 b - - 1 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
+          "coachText": "The pawn advances to f2 with f2, one step nearer the corner. Kf6 keeps White's king walking toward f1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 8,
@@ -4153,7 +4153,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/5R2/8/8/5p2/5k2 w - - 2 5",
           "fenAfter": "8/8/8/4KR2/8/8/5p2/5k2 b - - 3 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kf1 repositions the king toward f1, trying to open a path for the pawn. Ke5 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 10,
@@ -4170,7 +4170,7 @@
           "moveUci": "f5f2",
           "fenBefore": "8/8/8/4KR2/8/8/4kp2/8 w - - 4 6",
           "fenAfter": "8/8/8/4K3/8/8/4kR2/8 b - - 0 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxf2+."
+          "coachText": "Black's king steps to e2 with Ke2, probing for a crack in the defense. Rxf2+ simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 12,
@@ -4187,7 +4187,7 @@
           "moveUci": "e5f4",
           "fenBefore": "8/8/8/4K3/8/8/5k2/8 w - - 0 7",
           "fenAfter": "8/8/8/8/5K2/8/5k2/8 b - - 1 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Kxf2 repositions the king toward f2, trying to open a path for the pawn. Kf4 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 14,
@@ -4204,7 +4204,7 @@
           "moveUci": "f4g4",
           "fenBefore": "8/8/8/8/5K2/8/6k1/8 w - - 2 8",
           "fenAfter": "8/8/8/8/6K1/8/6k1/8 b - - 3 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg4."
+          "coachText": "Black's king steps to g2 with Kg2, probing for a crack in the defense. Kg4 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 16,
@@ -4333,7 +4333,7 @@
           "moveUci": "a1h1",
           "fenBefore": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
           "fenAfter": "5K2/8/8/5p2/5k2/8/8/7R b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh1."
+          "coachText": "White has a king on f8, working its way toward the corner, and a rook on a1; Black has a king on f4, a rook on h1, and a pawn on f5. Black's rook has wandered onto h1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxh1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxh1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -4350,7 +4350,7 @@
           "moveUci": "f8g7",
           "fenBefore": "5K2/8/8/5p2/8/4k3/8/7R w - - 1 2",
           "fenAfter": "8/6K1/8/5p2/8/4k3/8/7R b - - 2 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg7."
+          "coachText": "Ke3 brings Black's king to e3, still hunting for a way across. Kg7 keeps White's king walking toward f1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -4367,7 +4367,7 @@
           "moveUci": "g7f7",
           "fenBefore": "8/6K1/8/8/5p2/4k3/8/7R w - - 0 3",
           "fenAfter": "8/5K2/8/8/5p2/4k3/8/7R b - - 1 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
+          "coachText": "f4 pushes the pawn to f4, edging it closer to queening. Kf7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -4384,7 +4384,7 @@
           "moveUci": "f7g6",
           "fenBefore": "8/5K2/8/8/5p2/8/5k2/7R w - - 2 4",
           "fenAfter": "8/8/6K1/8/5p2/8/5k2/7R b - - 3 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Black's king steps to f2 with Kf2, probing for a crack in the defense. Kg6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 8,
@@ -4401,7 +4401,7 @@
           "moveUci": "h1d1",
           "fenBefore": "8/8/6K1/8/5p2/6k1/8/7R w - - 4 5",
           "fenAfter": "8/8/6K1/8/5p2/6k1/8/3R4 b - - 5 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
+          "coachText": "Kg3 brings Black's king to g3, still hunting for a way across. Rd1 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 10,
@@ -4418,7 +4418,7 @@
           "moveUci": "g6h5",
           "fenBefore": "8/8/6K1/8/5p2/8/6k1/3R4 w - - 6 6",
           "fenAfter": "8/8/8/7K/5p2/8/6k1/3R4 b - - 7 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh5."
+          "coachText": "Kg2 repositions the king toward g2, trying to open a path for the pawn. Kh5 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 12,
@@ -4435,7 +4435,7 @@
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/7K/8/5p2/6k1/3R4 w - - 0 7",
           "fenAfter": "8/8/8/7K/8/5p2/6k1/R7 b - - 1 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra1."
+          "coachText": "f3 pushes the pawn to f3, edging it closer to queening. Ra1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 14,
@@ -4452,7 +4452,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/7K/8/8/5pk1/R7 w - - 0 8",
           "fenAfter": "8/8/6K1/8/8/8/5pk1/R7 b - - 1 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "f2 pushes the pawn to f2, edging it closer to queening. Kg6 keeps White's king walking toward f1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 16,
@@ -4581,7 +4581,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
           "fenAfter": "8/5K2/5p2/R4k2/8/8/8/7r b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ra5+."
+          "coachText": "White has a king on f7 and a rook on a3 — already sitting on the third rank; Black has a king on f5, a rook on h1, and a pawn on f6. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Ra5+ keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -4598,7 +4598,7 @@
           "moveUci": "f7f6",
           "fenBefore": "8/5K2/5p2/R7/4k3/8/8/7r w - - 2 2",
           "fenAfter": "8/8/5K2/R7/4k3/8/8/7r b - - 0 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxf6."
+          "coachText": "Ke4 repositions the king toward e4, trying to open a path for the pawn. Kxf6 simply takes the pawn — with nothing left to promote, this is a completely safe draw (or better)."
         },
         {
           "ply": 4,
@@ -4615,7 +4615,7 @@
           "moveUci": "a5a4",
           "fenBefore": "7r/8/5K2/R7/4k3/8/8/8 w - - 1 3",
           "fenAfter": "7r/8/5K2/8/R3k3/8/8/8 b - - 2 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra4+."
+          "coachText": "Black repositions with Rh8, testing whether the rook can support the pawn from h8. Ra4+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 6,
@@ -4632,7 +4632,7 @@
           "moveUci": "a4a3",
           "fenBefore": "7r/8/5K2/8/R7/3k4/8/8 w - - 3 4",
           "fenAfter": "7r/8/5K2/8/8/R2k4/8/8 b - - 4 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Ra3+."
+          "coachText": "Kd3 repositions the king toward d3, trying to open a path for the pawn. Ra3+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 8,
@@ -4649,7 +4649,7 @@
           "moveUci": "a3a1",
           "fenBefore": "7r/8/5K2/8/2k5/R7/8/8 w - - 5 5",
           "fenAfter": "7r/8/5K2/8/2k5/8/8/R7 b - - 6 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
+          "coachText": "Black's king steps to c4 with Kc4, probing for a crack in the defense. Ra1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 10,
@@ -4666,7 +4666,7 @@
           "moveUci": "f6g7",
           "fenBefore": "5r2/8/5K2/8/2k5/8/8/R7 w - - 7 6",
           "fenAfter": "5r2/6K1/8/8/2k5/8/8/R7 b - - 8 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg7."
+          "coachText": "Black gives a check with Rf8+, hoping to gain a tempo or worse squares. Kg7 keeps White's king walking toward f1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 12,
@@ -4683,7 +4683,7 @@
           "moveUci": "g7f6",
           "fenBefore": "1r6/6K1/8/8/2k5/8/8/R7 w - - 9 7",
           "fenAfter": "1r6/8/5K2/8/2k5/8/8/R7 b - - 10 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Black repositions with Rb8, testing whether the rook can support the pawn from b8. Kf6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 14,
@@ -4700,7 +4700,7 @@
           "moveUci": "f6e6",
           "fenBefore": "7r/8/5K2/8/2k5/8/8/R7 w - - 11 8",
           "fenAfter": "7r/8/4K3/8/2k5/8/8/R7 b - - 12 8",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
+          "coachText": "Black repositions with Rh8, testing whether the rook can support the pawn from h8. Ke6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 16,
@@ -4850,7 +4850,7 @@
           "moveUci": "h1a1",
           "fenBefore": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
           "fenAfter": "1K6/8/8/1p6/1k6/8/8/R7 b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
+          "coachText": "White has a king on b8, working its way toward the corner, and a rook on h1; Black has a king on b4, a rook on a1, and a pawn on b5. Black's rook has wandered onto a1 with nothing behind it, so there's no reason to play a quiet defensive move here — Rxa1 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Rxa1 banks that material straight away."
         },
         {
           "ply": 2,
@@ -4867,7 +4867,7 @@
           "moveUci": "b8a7",
           "fenBefore": "1K6/8/8/1p6/8/2k5/8/R7 w - - 1 2",
           "fenAfter": "8/K7/8/1p6/8/2k5/8/R7 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Kc3 brings Black's king to c3, still hunting for a way across. Ka7 keeps White's king walking toward b1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -4884,7 +4884,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/1p6/2k5/8/R7 w - - 0 3",
           "fenAfter": "8/8/1K6/8/1p6/2k5/8/R7 b - - 1 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "The pawn advances to b4 with b4, one step nearer the corner. Kb6 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 6,
@@ -4901,7 +4901,7 @@
           "moveUci": "a1h1",
           "fenBefore": "8/8/1K6/8/8/1pk5/8/R7 w - - 0 4",
           "fenAfter": "8/8/1K6/8/8/1pk5/8/7R b - - 1 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
+          "coachText": "The pawn advances to b3 with b3, one step nearer the corner. Rh1 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 8,
@@ -4918,7 +4918,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/8/8/1p6/1k6/7R w - - 2 5",
           "fenAfter": "8/8/8/1K6/8/1p6/1k6/7R b - - 3 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Kb2 brings Black's king to b2, still hunting for a way across. Kb5 keeps White's king walking toward b1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 10,
@@ -4935,7 +4935,7 @@
           "moveUci": "h1e1",
           "fenBefore": "8/8/8/1K6/8/1p6/k7/7R w - - 4 6",
           "fenAfter": "8/8/8/1K6/8/1p6/k7/4R3 b - - 5 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re1."
+          "coachText": "Ka2 repositions the king toward a2, trying to open a path for the pawn. Re1 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 12,
@@ -4952,7 +4952,7 @@
           "moveUci": "b5a4",
           "fenBefore": "8/8/8/1K6/8/8/kp6/4R3 w - - 0 7",
           "fenAfter": "8/8/8/8/K7/8/kp6/4R3 b - - 1 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
+          "coachText": "The pawn advances to b2 with b2, one step nearer the corner. Ka4 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -5053,7 +5053,7 @@
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
           "fenAfter": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kxa8."
+          "coachText": "White has a king on b7, working its way toward the corner, and a rook on g3; Black has a king on b4, a rook on a8, and a pawn on b5. Black's rook has wandered onto a8 with nothing behind it, so there's no reason to play a quiet defensive move here — Kxa8 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Kxa8 banks that material straight away."
         },
         {
           "ply": 2,
@@ -5070,7 +5070,7 @@
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/1p6/k7/6R1/8/8 w - - 1 2",
           "fenAfter": "8/K7/8/1p6/k7/6R1/8/8 b - - 2 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
+          "coachText": "Ka4 brings Black's king to a4, still hunting for a way across. Ka7 keeps White's king walking toward b1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 4,
@@ -5087,7 +5087,7 @@
           "moveUci": "g3g8",
           "fenBefore": "8/K7/8/8/kp6/6R1/8/8 w - - 0 3",
           "fenAfter": "6R1/K7/8/8/kp6/8/8/8 b - - 1 3",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Rg8."
+          "coachText": "The pawn advances to b4 with b4, one step nearer the corner. Rg8 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 6,
@@ -5104,7 +5104,7 @@
           "moveUci": "a7b6",
           "fenBefore": "6R1/K7/8/8/k7/1p6/8/8 w - - 0 4",
           "fenAfter": "6R1/8/1K6/8/k7/1p6/8/8 b - - 1 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "The pawn advances to b3 with b3, one step nearer the corner. Kb6 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 8,
@@ -5121,7 +5121,7 @@
           "moveUci": "g8a8",
           "fenBefore": "6R1/8/1K6/8/8/kp6/8/8 w - - 2 5",
           "fenAfter": "R7/8/1K6/8/8/kp6/8/8 b - - 3 5",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra8+."
+          "coachText": "Ka3 brings Black's king to a3, still hunting for a way across. Ra8+ answers with a check of its own, keeping the king from ever settling in front of the pawn."
         },
         {
           "ply": 10,
@@ -5138,7 +5138,7 @@
           "moveUci": "a8f8",
           "fenBefore": "R7/8/1K6/8/8/1p6/1k6/8 w - - 4 6",
           "fenAfter": "5R2/8/1K6/8/8/1p6/1k6/8 b - - 5 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf8."
+          "coachText": "Kb2 repositions the king toward b2, trying to open a path for the pawn. Rf8 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 12,
@@ -5155,7 +5155,7 @@
           "moveUci": "b6c5",
           "fenBefore": "5R2/8/1K6/8/8/kp6/8/8 w - - 6 7",
           "fenAfter": "5R2/8/8/2K5/8/kp6/8/8 b - - 7 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Black's king steps to a3 with Ka3, probing for a crack in the defense. Kc5 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 14,
@@ -5172,7 +5172,7 @@
           "moveUci": "f8b8",
           "fenBefore": "5R2/8/8/2K5/8/k7/1p6/8 w - - 0 8",
           "fenAfter": "1R6/8/8/2K5/8/k7/1p6/8 b - - 1 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb8."
+          "coachText": "The pawn advances to b2 with b2, one step nearer the corner. Rb8 repositions the rook to keep the checks coming from a safe range."
         },
         {
           "ply": 16,
@@ -5336,7 +5336,7 @@
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
           "fenAfter": "K7/8/8/1p6/1k6/7R/8/8 b - - 0 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kxa8."
+          "coachText": "White has a king on b7, working its way toward the corner, and a rook on h3; Black has a king on b4, a rook on a8, and a pawn on b5. Black's rook has wandered onto a8 with nothing behind it, so there's no reason to play a quiet defensive move here — Kxa8 simply wins it. Once that rook is off the board this is an easy hold: a lone king and pawn can never trouble a rook, so the task becomes just shepherding the position home to the draw without letting the pawn or the king trick you into a stalemate. Kxa8 banks that material straight away."
         },
         {
           "ply": 2,
@@ -5353,7 +5353,7 @@
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/1p6/k7/7R/8/8 w - - 1 2",
           "fenAfter": "8/K7/8/1p6/k7/7R/8/8 b - - 2 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
+          "coachText": "Ka4 repositions the king toward a4, trying to open a path for the pawn. Ka7 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 4,
@@ -5370,7 +5370,7 @@
           "moveUci": "h3h8",
           "fenBefore": "8/K7/8/8/kp6/7R/8/8 w - - 0 3",
           "fenAfter": "7R/K7/8/8/kp6/8/8/8 b - - 1 3",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh8."
+          "coachText": "The pawn advances to b4 with b4, one step nearer the corner. Rh8 shifts the rook to a fresh file, so the king can't block every check from one direction."
         },
         {
           "ply": 6,
@@ -5387,7 +5387,7 @@
           "moveUci": "a7b6",
           "fenBefore": "7R/K7/8/8/1p6/k7/8/8 w - - 2 4",
           "fenAfter": "7R/8/1K6/8/1p6/k7/8/8 b - - 3 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Ka3 brings Black's king to a3, still hunting for a way across. Kb6 keeps White's king walking toward b1, ready to help finish the draw once it arrives."
         },
         {
           "ply": 8,
@@ -5404,7 +5404,7 @@
           "moveUci": "b6c5",
           "fenBefore": "7R/8/1K6/8/8/kp6/8/8 w - - 0 5",
           "fenAfter": "7R/8/8/2K5/8/kp6/8/8 b - - 1 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "The pawn advances to b3 with b3, one step nearer the corner. Kc5 sidesteps out of the way, since the king has no need to stay put while the rook does the real work."
         },
         {
           "ply": 10,
@@ -5421,7 +5421,7 @@
           "moveUci": "c5c4",
           "fenBefore": "7R/8/8/2K5/8/k7/1p6/8 w - - 0 6",
           "fenAfter": "7R/8/8/8/2K5/k7/1p6/8 b - - 1 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "The pawn advances to b2 with b2, one step nearer the corner. Kc4 steps the king to safety, staying clear of any future rook or pawn tricks."
         },
         {
           "ply": 12,
@@ -5543,7 +5543,7 @@
           "moveUci": "a1a2",
           "fenBefore": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
           "fenAfter": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1",
-          "coachText": "Set up the Philidor defence before the pawn advances: activity and checking distance are your drawing tools. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka2."
+          "coachText": "White has a king on a1 and a rook on b3 — already sitting on the third rank; Black has a king on a6, a rook on h8, and a pawn on a5. This is the Philidor setup: as long as the pawn hasn't crossed onto the third rank, the rook can sit there and stop Black's king from ever crossing over to help escort the pawn home, and that alone is enough to hold the draw. The plan is simple — hold this rank with the rook, wait for Black to either give up or push the pawn onto it, and the instant that happens, drop the rook behind the pawn and start checking the king from a safe distance, since it can never block every check without letting the pawn go. Ka2 keeps to that plan for now."
         },
         {
           "ply": 2,
@@ -5560,7 +5560,7 @@
           "moveUci": "b3f3",
           "fenBefore": "2r5/8/k7/p7/8/1R6/K7/8 w - - 2 2",
           "fenAfter": "2r5/8/k7/p7/8/5R2/K7/8 b - - 3 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf3."
+          "coachText": "Black repositions with Rc8, testing whether the rook can support the pawn from c8. Rf3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 4,
@@ -5577,7 +5577,7 @@
           "moveUci": "f3h3",
           "fenBefore": "8/8/k7/p1r5/8/5R2/K7/8 w - - 4 3",
           "fenAfter": "8/8/k7/p1r5/8/7R/K7/8 b - - 5 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
+          "coachText": "Rc5 swings the rook over to c5, looking for a new angle. Rh3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 6,
@@ -5594,7 +5594,7 @@
           "moveUci": "h3h7",
           "fenBefore": "8/8/1k6/p1r5/8/7R/K7/8 w - - 6 4",
           "fenAfter": "8/7R/1k6/p1r5/8/8/K7/8 b - - 7 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
+          "coachText": "Kb6 repositions the king toward b6, trying to open a path for the pawn. Rh7 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 8,
@@ -5611,7 +5611,7 @@
           "moveUci": "h7h3",
           "fenBefore": "8/7R/8/pkr5/8/8/K7/8 w - - 8 5",
           "fenAfter": "8/8/8/pkr5/8/7R/K7/8 b - - 9 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rh3."
+          "coachText": "Black's king steps to b5 with Kb5, probing for a crack in the defense. Rh3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 10,
@@ -5628,7 +5628,7 @@
           "moveUci": "h3b3",
           "fenBefore": "8/8/8/p1r5/1k6/7R/K7/8 w - - 10 6",
           "fenAfter": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb3+."
+          "coachText": "Kb4 repositions the king toward b4, trying to open a path for the pawn. Rb3+ checks right back — the king still can't block every check without abandoning the pawn."
         },
         {
           "ply": 12,
@@ -5645,7 +5645,7 @@
           "moveUci": "b3h3",
           "fenBefore": "8/8/8/p1r5/2k5/1R6/K7/8 w - - 12 7",
           "fenAfter": "8/8/8/p1r5/2k5/7R/K7/8 b - - 13 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
+          "coachText": "Black's king steps to c4 with Kc4, probing for a crack in the defense. Rh3 drops the rook back onto the third rank, cutting the king off from crossing over while the pawn is still short of it."
         },
         {
           "ply": 14,
@@ -5662,7 +5662,7 @@
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/p2r4/2k5/7R/K7/8 w - - 14 8",
           "fenAfter": "8/8/8/p2r4/2k5/8/K6R/8 b - - 15 8",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh2."
+          "coachText": "Black repositions with Rd5, testing whether the rook can support the pawn from d5. Rh2 keeps the rook at checking distance, far enough that Black's king can never simply walk up and attack it."
         },
         {
           "ply": 16,

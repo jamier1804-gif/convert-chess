@@ -20,7 +20,7 @@
           "moveUci": "b2c4",
           "fenBefore": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc4+."
+          "coachText": "White's king stands on c2 and the knight on b2, while Black's king on a3 escorts a pawn one square from queening on a1. The draw here doesn't take heroics: get the king to b2, where it eyes a1, so that whatever piece appears there falls to Kxa1 the moment it shows up. Nc4+ buys the tempo for that plan -- the knight already covers a3, so the check forces Black's king to move right now, and wherever it goes you're free to walk your own king over to b2 next."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Kb4 sidesteps the knight, but it does nothing to stop your king from reaching a1's neighborhood. Kb2 gets you there -- now if the pawn queens, Kxa1 mops it up immediately and this collapses into a dead-drawn king-and-knight ending."
         },
         {
           "ply": 4,
@@ -159,7 +159,7 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc1+."
+          "coachText": "White's king is on c2 and the knight on b1; Black's king sits on a3, one square from the pawn queening on a1. Notice the knight already reaches a3 -- Black's king can't rest there once you move, so the draw plan is simple: shuffle the knight between the squares that keep checking the king while your own king strolls over to b2, ready to meet the new queen with Kxa1. Kc1+ starts that walk; the check is just the knight's permanent grip on a3 showing itself the moment you step aside."
         },
         {
           "ply": 2,
@@ -176,7 +176,7 @@
           "moveUci": "b1d2",
           "fenBefore": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd2+."
+          "coachText": "Kb3 steps toward the knight, but that only walks into new trouble. Nd2+ swings the knight onto a square that covers b3 the same way b1 covered a3 -- Black's king is forced to keep moving while yours keeps closing in."
         },
         {
           "ply": 4,
@@ -193,7 +193,7 @@
           "moveUci": "d2c4",
           "fenBefore": "8/8/8/8/8/k7/p2N4/2K5 w - - 4 3",
           "fenAfter": "8/8/8/8/2N5/k7/p7/2K5 b - - 5 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Give check and make the king move before it can organise any counterplay.\n\nPlay Nc4+."
+          "coachText": "Ka3 doubles back to the corner, hoping to wait you out. Nc4+ meets it there instead -- from c4 the knight again controls a3, so Black is stuck bouncing between two squares while you lose no time at all."
         },
         {
           "ply": 6,
@@ -210,7 +210,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/8/8/2N5/1k6/p7/2K5 w - - 6 4",
           "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 7 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the check to gain a tempo and tighten the net.\n\nPlay Nd2+."
+          "coachText": "Kb3 returns to the only other square, repeating the same dance. Nd2+ answers the same way as before, and this repetition is exactly the point -- Black is out of ideas while your king is free to finish its walk to b2."
         },
         {
           "ply": 8,
@@ -227,7 +227,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/8/8/1k6/8/p2N4/2K5 w - - 8 5",
           "fenAfter": "8/8/8/8/1k6/8/pK1N4/8 b - - 9 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Kb4 finally abandons the a3/b3 shuffle since it wasn't getting anywhere. Kb2 arrives right on schedule -- now the king guards a1 directly, so whatever promotes there next falls to Kxa1 and the draw is secure."
         },
         {
           "ply": 10,
@@ -363,7 +363,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/N7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
+          "coachText": "White's king is on c2, and the knight already sits on a1 -- the pawn's queening square -- so as long as it stays there, a2 can never become a queen. Black's king is marching up the board hoping to eventually dislodge the knight or trade it off; your job is simply to shadow that king two files over so it can never get close enough to help, and that keeps the draw safe indefinitely. Kc3 starts that shadow -- matching Black's climb up the a-file while the knight holds its post."
         },
         {
           "ply": 2,
@@ -380,7 +380,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/p7/N7 w - - 2 2",
           "fenAfter": "8/8/8/8/k1K5/8/p7/N7 b - - 3 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Ka4 pushes the king up looking for a way around. Kc4 matches it, keeping the same two-file gap so Black gains no ground."
         },
         {
           "ply": 4,
@@ -397,7 +397,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/k7/2K5/8/p7/N7 w - - 4 3",
           "fenAfter": "8/8/8/k1K5/8/8/p7/N7 b - - 5 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Ka5 continues the climb. Kc5 mirrors again -- as long as you keep pace, Black's king is just walking in place."
         },
         {
           "ply": 6,
@@ -414,7 +414,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/k7/2K5/8/8/p7/N7 w - - 6 4",
           "fenAfter": "8/8/k1K5/8/8/8/p7/N7 b - - 7 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Ka6 reaches the top of the board without getting anywhere. Kc6 keeps the mirror going; there's still no way for that king to swing back around in time to help the pawn."
         },
         {
           "ply": 8,
@@ -431,7 +431,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/k7/8/8/p7/N7 w - - 8 5",
           "fenAfter": "8/8/8/k2K4/8/8/p7/N7 b - - 9 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Ka5 turns back -- the march upward wasn't working, so Black tries circling toward the queenside instead. Kd5 adjusts to cut off that new route while staying close enough to react."
         },
         {
           "ply": 10,
@@ -448,7 +448,7 @@
           "moveUci": "a1c2",
           "fenBefore": "8/8/8/1k1K4/8/8/p7/N7 w - - 10 6",
           "fenAfter": "8/8/8/1k1K4/8/8/p1N5/8 b - - 11 6",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "Kb5 heads for the knight's side of the board, aiming to close in on the corner. Nc2 sidesteps without giving up the blockade -- the knight still covers a1 from here, so the queening square stays covered even though it's no longer standing on it."
         },
         {
           "ply": 12,
@@ -577,7 +577,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/kNK5/p7/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
+          "coachText": "White's king is on c2 with the knight sitting on b3, keeping an eye on a2's advance; Black's king on a3 is going to try to swing around the queenside to attack the knight directly. The position holds either way, and here's why: it's a rook pawn, so even in the worst case -- losing the knight -- your king only needs to reach the a1 corner's neighborhood to make a2 harmless forever. Kc3 begins closing that distance while the knight stays put for now."
         },
         {
           "ply": 2,
@@ -594,7 +594,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/1NK5/p7/8 w - - 2 2",
           "fenAfter": "8/8/8/8/k1K5/1N6/p7/8 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Ka4 keeps circling. Kc4 keeps pace, staying close enough to reach the corner in time no matter which way Black's king goes next."
         },
         {
           "ply": 4,
@@ -611,7 +611,7 @@
           "moveUci": "b3a1",
           "fenBefore": "8/8/8/8/2K5/kN6/p7/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2K5/k7/p7/N7 b - - 5 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the knight’s jump to cover several threats at once.\n\nPlay Na1."
+          "coachText": "Ka3 turns back toward the knight's side of the board, aiming to hunt it down. Na1 retreats the knight straight onto the queening square itself -- even if Black eventually wins it there, your king is already close enough to take over the blockade."
         },
         {
           "ply": 6,
@@ -628,7 +628,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/8/8/2K5/8/pk6/N7 w - - 6 4",
           "fenAfter": "8/8/8/8/8/3K4/pk6/N7 b - - 7 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Kb2 lines the king up to grab the knight on a1 next. Kd3 doesn't try to save it -- the knight was always disposable here, so the king simply continues toward the corner where it'll hold the draw on its own."
         },
         {
           "ply": 8,
@@ -645,7 +645,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5",
           "fenAfter": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kc1 slides toward the corner ahead of taking the knight. Ke2 keeps closing the gap; the corner only needs to be reached in time, not defended move by move."
         },
         {
           "ply": 10,
@@ -662,7 +662,7 @@
           "moveUci": "e2d3",
           "fenBefore": "8/8/8/8/8/8/p3K3/Nk6 w - - 10 6",
           "fenAfter": "8/8/8/8/8/3K4/p7/Nk6 b - - 11 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Kb1 sidesteps back toward the knight for the capture. Kd3 continues the same walk -- there's no need to hurry now, since the king is already inside the corner's safety zone."
         },
         {
           "ply": 12,
@@ -679,7 +679,7 @@
           "moveUci": "d3c2",
           "fenBefore": "8/8/8/8/8/3K4/p7/k7 w - - 0 7",
           "fenAfter": "8/8/8/8/8/8/p1K5/k7 b - - 1 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Kxa1 finally claims the knight, but it costs Black the win -- sitting on a1 blocks the pawn's own queening square, and it's a rook pawn, so there's no way to outflank your king on the edge of the board. Kc2 steps into exactly the drawing zone next to the corner, and from here nothing Black tries can make progress."
         }
       ],
       "planCheckpoints": [],
@@ -807,7 +807,7 @@
           "moveUci": "a4b6",
           "fenBefore": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/1N6/8/8/k7/p7/K7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nb6."
+          "coachText": "White's king is on a1, right next to Black's pawn on a2, but it can't simply capture -- Black's king on a3 is guarding it, and a king can never step next to another king. Still, the position holds: reroute the knight to check the black king away from a3, then scoop up the pawn for free. Nb6 begins that route, heading for d5 where it'll deliver the check that clears the way."
         },
         {
           "ply": 2,
@@ -824,7 +824,7 @@
           "moveUci": "b6d5",
           "fenBefore": "8/8/1N6/8/1k6/8/p7/K7 w - - 2 2",
           "fenAfter": "8/8/8/3N4/1k6/8/p7/K7 b - - 3 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nd5+."
+          "coachText": "Kb4 sidesteps, expecting the knight to threaten something else. Nd5+ is the actual point -- check drives the king away from a3, and once it's gone, a2 is undefended."
         },
         {
           "ply": 4,
@@ -841,7 +841,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/3N4/2k5/8/p7/K7 w - - 4 3",
           "fenAfter": "8/8/8/3N4/2k5/8/K7/8 b - - 0 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa2."
+          "coachText": "Kc4 moves further off, no longer anywhere near the pawn. Kxa2 collects it for free -- with the pawn gone, this is now a completely drawn king-and-knight ending with nothing left for Black to hope for."
         },
         {
           "ply": 6,
@@ -858,7 +858,7 @@
           "moveUci": "d5e3",
           "fenBefore": "8/8/8/3N4/3k4/8/K7/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/4N3/K7/8 b - - 2 4",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
+          "coachText": "Kd4 centralizes, but there's nothing to centralize toward -- the pawn's gone and the knight is easily kept safe. Ne3 just tucks the knight onto a solid square out of the king's immediate reach; nothing here needs to be precise anymore."
         },
         {
           "ply": 8,
@@ -875,7 +875,7 @@
           "moveUci": "a2a1",
           "fenBefore": "8/8/8/4k3/8/4N3/K7/8 w - - 3 5",
           "fenAfter": "8/8/8/4k3/8/4N3/8/K7 b - - 4 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the king and tighten the position one square at a time.\n\nPlay Ka1."
+          "coachText": "Ke5 wanders further away still. Ka1 is a completely quiet waiting move -- with no pawn on the board, literally any safe move keeps the draw."
         },
         {
           "ply": 10,
@@ -892,7 +892,7 @@
           "moveUci": "e3d5",
           "fenBefore": "8/8/4k3/8/8/4N3/8/K7 w - - 5 6",
           "fenAfter": "8/8/4k3/3N4/8/8/8/K7 b - - 6 6",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the knight’s jump to cover several threats at once.\n\nPlay Nd5."
+          "coachText": "Ke6 continues its pointless walk toward the kingside. Nd5 recentralizes the knight; it doesn't need to do anything specific, just stay out of any stray fork."
         },
         {
           "ply": 12,
@@ -909,7 +909,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/3k4/3N4/8/8/8/K7 w - - 7 7",
           "fenAfter": "8/8/3k4/3N4/8/8/K7/8 b - - 8 7",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "Kd6 turns back around, still hoping to find something. Ka2 shuffles the king in reply -- there's simply no plan Black can execute here."
         },
         {
           "ply": 14,
@@ -926,7 +926,7 @@
           "moveUci": "d5e3",
           "fenBefore": "8/8/4k3/3N4/8/8/K7/8 w - - 9 8",
           "fenAfter": "8/8/4k3/8/8/4N3/K7/8 b - - 10 8",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
+          "coachText": "Ke6 repeats ground it's already covered. Ne3 returns the knight to the same safe post as before."
         },
         {
           "ply": 16,
@@ -943,7 +943,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/5k2/8/8/8/4N3/K7/8 w - - 11 9",
           "fenAfter": "8/5k2/8/8/8/4N3/1K6/8 b - - 12 9",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Kf7 heads even further away, toward the far side of the board. Kb2 is another waiting move; the distance actually works in your favor since it guarantees the knight can never be harassed."
         },
         {
           "ply": 18,
@@ -960,7 +960,7 @@
           "moveUci": "b2a2",
           "fenBefore": "6k1/8/8/8/8/4N3/1K6/8 w - - 13 10",
           "fenAfter": "6k1/8/8/8/8/4N3/K7/8 b - - 14 10",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Kg8 is now nowhere near either the knight or anything else on the board. Ka2 keeps shuffling -- the position has been a dead draw since the pawn fell, and nothing changes that."
         },
         {
           "ply": 20,
@@ -1096,7 +1096,7 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/8/p2K4/k7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd2."
+          "coachText": "White's king is on c2 and the knight sits on a4, while Black's king on a1 blocks its own pawn's queening square with the pawn just behind on a2. The draw is comfortable: the knight can jump straight to c3 next, and if the black king ever steps off a1, that same knight move will fork king and pawn together. Kd2 brings the king a little closer while waiting for that moment -- there's no rush since Black has nothing better than shuffling near the corner."
         },
         {
           "ply": 2,
@@ -1113,7 +1113,7 @@
           "moveUci": "a4c3",
           "fenBefore": "8/8/8/8/N7/8/p2K4/1k6 w - - 2 2",
           "fenAfter": "8/8/8/8/8/2N5/p2K4/1k6 b - - 3 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc3+."
+          "coachText": "Kb1 finally steps off the queening square, and that's exactly what the knight was waiting for. Nc3+ forks the king on b1 and the pawn on a2 in one move -- check now, and the pawn falls next."
         },
         {
           "ply": 4,
@@ -1130,7 +1130,7 @@
           "moveUci": "c3a2",
           "fenBefore": "8/8/8/8/8/2N5/pk1K4/8 w - - 4 3",
           "fenAfter": "8/8/8/8/8/8/Nk1K4/8 b - - 0 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxa2."
+          "coachText": "Kb2 has to deal with the check, but there's no way to save the pawn at the same time. Nxa2 collects it -- from here it's a completely drawn king-and-knight ending."
         },
         {
           "ply": 6,
@@ -1147,7 +1147,7 @@
           "moveUci": "d2c3",
           "fenBefore": "8/8/8/8/8/k7/N2K4/8 w - - 1 4",
           "fenAfter": "8/8/8/8/8/k1K5/N7/8 b - - 2 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Ka3 heads toward the knight now that the pawn's gone, but there's nothing left to defend. Kc3 just keeps the king centrally placed; the draw doesn't depend on any specific square anymore."
         },
         {
           "ply": 8,
@@ -1164,7 +1164,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/N7/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k1K5/8/N7/8 b - - 4 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Ka4 keeps trailing the knight for no real reason. Kc4 continues forward -- any reasonable king move holds here."
         },
         {
           "ply": 10,
@@ -1181,7 +1181,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/k7/2K5/8/N7/8 w - - 5 6",
           "fenAfter": "8/8/8/k1K5/8/8/N7/8 b - - 6 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Ka5 is still chasing shadows. Kc5 matches it, staying close enough to support the knight if it's ever needed."
         },
         {
           "ply": 12,
@@ -1198,7 +1198,7 @@
           "moveUci": "a2b4",
           "fenBefore": "8/8/k7/2K5/8/8/N7/8 w - - 7 7",
           "fenAfter": "8/8/k7/2K5/1N6/8/8/8 b - - 8 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Give check and make the king move before it can organise any counterplay.\n\nPlay Nb4+."
+          "coachText": "Ka6 corners itself without realizing there's nothing to gain there. Nb4+ checks just to keep the king from settling anywhere useful, though at this point it barely matters."
         },
         {
           "ply": 14,
@@ -1215,7 +1215,7 @@
           "moveUci": "b4a6",
           "fenBefore": "8/1k6/8/2K5/1N6/8/8/8 w - - 9 8",
           "fenAfter": "8/1k6/N7/2K5/8/8/8/8 b - - 10 8",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Na6."
+          "coachText": "Kb7 comes over hoping to finally trap the knight. Na6 simply hands it over -- with no pawns left on the board, giving up the knight costs nothing; two bare kings can never force checkmate."
         },
         {
           "ply": 16,
@@ -1232,7 +1232,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/k7/2K5/8/8/8/8 w - - 0 9",
           "fenAfter": "8/8/k2K4/8/8/8/8/8 b - - 1 9",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Kxa6 takes the knight, and it changes nothing at all. Kd6 wanders toward the center; a king alone can't threaten anything, so this is an unconditional draw now."
         },
         {
           "ply": 18,
@@ -1249,7 +1249,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/1k6/8/8/8/8 w - - 2 10",
           "fenAfter": "8/8/8/1k1K4/8/8/8/8 b - - 3 10",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
+          "coachText": "Kb5 tries to do something with the extra tempo, but there's nothing to attack. Kd5 shifts over -- the position was decided the moment the last pawn came off the board."
         },
         {
           "ply": 20,
@@ -1343,7 +1343,7 @@
           "moveUci": "a5c4",
           "fenBefore": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc4+."
+          "coachText": "White's king is on c2, the knight out on a5; Black's king on a3 stands guard over the pawn on a2. This is a clear draw: Nc4+ is the opening shot, checking the king away from a3, and once it moves, the knight is perfectly placed to swing back and help the king finish the job of winning that pawn."
         },
         {
           "ply": 2,
@@ -1360,7 +1360,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Kb4 steps aside from the check, still trying to shield the pawn from a distance. Kb2 brings the king in -- now it directly threatens a2 as well, doubling the pressure on a pawn that's already in trouble."
         },
         {
           "ply": 4,
@@ -1377,7 +1377,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/8/2k5/2N5/8/pK6/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/8/pK1N4/8 b - - 5 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd2."
+          "coachText": "Kc5 abandons the pawn's defense entirely, since staying close to a2 was already hopeless. Nd2 repositions the knight toward a2 too, though at this point the king alone is enough to finish it."
         },
         {
           "ply": 6,
@@ -1394,7 +1394,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/3k4/8/pK1N4/8 w - - 6 4",
           "fenAfter": "8/8/8/8/3k4/8/K2N4/8 b - - 0 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa2."
+          "coachText": "Kd4 is nowhere near the action anymore. Kxa2 simply takes the pawn -- with it gone, this becomes a textbook drawn king-and-knight ending."
         },
         {
           "ply": 8,
@@ -1411,7 +1411,7 @@
           "moveUci": "a2a1",
           "fenBefore": "8/8/8/8/8/2k5/K2N4/8 w - - 1 5",
           "fenAfter": "8/8/8/8/8/2k5/3N4/K7 b - - 2 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
+          "coachText": "Kc3 comes back looking for the knight, but there's no pawn left to fight over. Ka1 is just a quiet waiting move -- the draw doesn't depend on precision anymore."
         },
         {
           "ply": 10,
@@ -1428,7 +1428,7 @@
           "moveUci": "d2b3",
           "fenBefore": "8/8/8/8/8/8/2kN4/K7 w - - 3 6",
           "fenAfter": "8/8/8/8/8/1N6/2k5/K7 b - - 4 6",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nb3."
+          "coachText": "Kc2 tries to restrict the king, but it can't actually trap anything with no material at stake. Nb3 hops the knight to a safer, more central post."
         },
         {
           "ply": 12,
@@ -1445,7 +1445,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1N6/8/K2k4 w - - 5 7",
           "fenAfter": "8/8/8/8/8/1N6/8/1K1k4 b - - 6 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Kd1 continues drifting without a target. Kb1 just keeps the king close to the knight, purely out of habit -- any safe move works here."
         },
         {
           "ply": 14,
@@ -1462,7 +1462,7 @@
           "moveUci": "b1a1",
           "fenBefore": "8/8/8/8/8/1N6/4k3/1K6 w - - 7 8",
           "fenAfter": "8/8/8/8/8/1N6/4k3/K7 b - - 8 8",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka1."
+          "coachText": "Ke2 wanders even further from anything relevant. Ka1 shuffles back; the position has been a dead draw since the pawn disappeared."
         },
         {
           "ply": 16,
@@ -1479,7 +1479,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1N1k4/8/K7 w - - 9 9",
           "fenAfter": "8/8/8/8/8/1N1k4/8/1K6 b - - 10 9",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
+          "coachText": "Ka1's return doesn't change anything. Kb1 mirrors it -- there's nothing either side can do to alter the result."
         },
         {
           "ply": 18,
@@ -1496,7 +1496,7 @@
           "moveUci": "b3c5",
           "fenBefore": "8/8/8/8/8/1Nk5/8/1K6 w - - 11 10",
           "fenAfter": "8/8/8/2N5/8/2k5/8/1K6 b - - 12 10",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
+          "coachText": "Kd3 heads toward the center for no particular reason. Nc5 recentralizes the knight, tidy but not necessary -- the draw was locked in the moment the pawn fell."
         },
         {
           "ply": 20,
@@ -1611,7 +1611,7 @@
           "moveUci": "a6c5",
           "fenBefore": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/2N5/8/k7/p7/K7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc5."
+          "coachText": "White's king is stuck on a1 -- it can't take the pawn on a2 itself while Black's king on a3 guards it. That's fine: this still holds as a draw. Nc5 reroutes the knight the other way around, aiming to check the king off whatever square it runs to and clear a2 for the taking."
         },
         {
           "ply": 2,
@@ -1628,7 +1628,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/1k6/8/p7/K7 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/3N4/p7/K7 b - - 3 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the check to gain a tempo and tighten the net.\n\nPlay Nd3+."
+          "coachText": "Kb4 shifts aside, not realizing the knight already has its target lined up. Nd3+ catches the king again from long range, checking it off b4 and pushing it even further from the pawn."
         },
         {
           "ply": 4,
@@ -1645,7 +1645,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/8/8/2kN4/p7/K7 w - - 4 3",
           "fenAfter": "8/8/8/8/8/2kN4/K7/8 b - - 0 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa2."
+          "coachText": "Kc3 ends up too far away to matter -- the pawn's no longer defended. Kxa2 grabs the pawn -- from here it's a clean, drawn king-and-knight ending."
         },
         {
           "ply": 6,
@@ -1662,7 +1662,7 @@
           "moveUci": "d3f4",
           "fenBefore": "8/8/8/8/2k5/3N4/K7/8 w - - 1 4",
           "fenAfter": "8/8/8/8/2k2N2/8/K7/8 b - - 2 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf4."
+          "coachText": "Kc4 has nothing left to chase. Nf4 sends the knight out to a safe, active square; there's no need to keep it near the king anymore."
         },
         {
           "ply": 8,
@@ -1679,7 +1679,7 @@
           "moveUci": "f4g2",
           "fenBefore": "8/8/8/8/5N2/2k5/K7/8 w - - 3 5",
           "fenAfter": "8/8/8/8/8/2k5/K5N1/8 b - - 4 5",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng2."
+          "coachText": "Kc3 keeps circling pointlessly. Ng2 tucks the knight even further away, completely out of any danger."
         },
         {
           "ply": 10,
@@ -1696,7 +1696,7 @@
           "moveUci": "g2f4",
           "fenBefore": "8/8/8/8/3k4/8/K5N1/8 w - - 5 6",
           "fenAfter": "8/8/8/8/3k1N2/8/K7/8 b - - 6 6",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf4."
+          "coachText": "Kd4 centralizes, but there's nothing there to contest. Nf4 comes back to the same solid square -- the position doesn't require anything sharper."
         },
         {
           "ply": 12,
@@ -1713,7 +1713,7 @@
           "moveUci": "f4d3",
           "fenBefore": "8/8/8/8/2k2N2/8/K7/8 w - - 7 7",
           "fenAfter": "8/8/8/8/2k5/3N4/K7/8 b - - 8 7",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the knight’s jump to cover several threats at once.\n\nPlay Nd3."
+          "coachText": "Kc4 keeps shadowing the knight without any real threat behind it. Nd3 steps to another safe square, always a move ahead of anything Black could try."
         },
         {
           "ply": 14,
@@ -1730,7 +1730,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/1k6/8/3N4/K7/8 w - - 9 8",
           "fenAfter": "8/8/8/1k6/8/K2N4/8/8 b - - 10 8",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
+          "coachText": "Kb5 tries a different angle, aiming at the queenside now. Ka3 brings the king over there too, just to stay flexible -- nothing here changes the drawn result."
         },
         {
           "ply": 16,
@@ -1747,7 +1747,7 @@
           "moveUci": "d3f2",
           "fenBefore": "8/8/8/8/2k5/K2N4/8/8 w - - 11 9",
           "fenAfter": "8/8/8/8/2k5/K7/5N2/8 b - - 12 9",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nf2."
+          "coachText": "Kc4 returns toward the center again. Nf2 relocates the knight once more; with no material for Black to win, every safe square is equally fine."
         },
         {
           "ply": 18,
@@ -1764,7 +1764,7 @@
           "moveUci": "f2e4",
           "fenBefore": "8/8/8/2k5/8/K7/5N2/8 w - - 13 10",
           "fenAfter": "8/8/8/2k5/4N3/K7/8/8 b - - 14 10",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the check to gain a tempo and tighten the net.\n\nPlay Ne4+."
+          "coachText": "Kc5 wanders close enough for a spare check. Ne4+ takes it, more to stay active than out of necessity -- the draw was settled several moves ago."
         },
         {
           "ply": 20,
@@ -1921,7 +1921,7 @@
           "moveUci": "b3c1",
           "fenBefore": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K1N5 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc1."
+          "coachText": "White's king is on a1, the knight on b3; Black's king guards the pawn on a2 from a3. The draw comes from a small detour: the knight can't reach a2 directly from b3, so it hops through c1 first, and once it lands there the pawn is essentially lost for Black regardless of what the king does. Nc1 begins that detour."
         },
         {
           "ply": 2,
@@ -1938,7 +1938,7 @@
           "moveUci": "c1a2",
           "fenBefore": "8/8/8/8/1k6/8/p7/K1N5 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/N7/K7 b - - 0 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxa2+."
+          "coachText": "Kb4 abandons the pawn's defense, trying to get out of the knight's range instead -- but a2 also covers b4. Nxa2+ wins the pawn with check in the same move."
         },
         {
           "ply": 4,
@@ -1955,7 +1955,7 @@
           "moveUci": "a2b4",
           "fenBefore": "8/8/8/1k6/8/8/N7/K7 w - - 1 3",
           "fenAfter": "8/8/8/1k6/1N6/8/8/K7 b - - 2 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb4."
+          "coachText": "Kb5 comes toward the knight, but there's no pawn left to fight over. Nb4 just relocates to a safer, more central square."
         },
         {
           "ply": 6,
@@ -1972,7 +1972,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/kN6/8/8/K7 w - - 3 4",
           "fenAfter": "8/8/8/8/kN6/8/1K6/8 b - - 4 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka4 keeps drifting near the queenside for no real reason now. Kb2 brings the king over to support the knight, though at this point nothing threatens it."
         },
         {
           "ply": 8,
@@ -1989,7 +1989,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/8/8/1k6/1N6/8/1K6/8 w - - 5 5",
           "fenAfter": "8/8/8/1k6/8/8/NK6/8 b - - 6 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Na2."
+          "coachText": "Kb5 doesn't have a plan anymore -- there's nothing left to attack. Na2 tucks the knight into the corner; every square is equally safe here."
         },
         {
           "ply": 10,
@@ -2006,7 +2006,7 @@
           "moveUci": "a2c3",
           "fenBefore": "8/8/8/2k5/8/8/NK6/8 w - - 7 6",
           "fenAfter": "8/8/8/2k5/8/2N5/1K6/8 b - - 8 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the knight’s jump to cover several threats at once.\n\nPlay Nc3."
+          "coachText": "Kc5 continues wandering. Nc3 steps back toward the center, staying flexible without needing to defend anything specific."
         },
         {
           "ply": 12,
@@ -2023,7 +2023,7 @@
           "moveUci": "c3d1",
           "fenBefore": "8/8/8/8/2k5/2N5/1K6/8 w - - 9 7",
           "fenAfter": "8/8/8/8/2k5/8/1K6/3N4 b - - 10 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd1."
+          "coachText": "Kc4 keeps close but harmlessly so. Nd1 sidesteps, always able to hop clear before Black's king could ever corner it."
         },
         {
           "ply": 14,
@@ -2040,7 +2040,7 @@
           "moveUci": "d1c3",
           "fenBefore": "8/8/8/1k6/8/8/1K6/3N4 w - - 11 8",
           "fenAfter": "8/8/8/1k6/8/2N5/1K6/8 b - - 12 8",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Give check and make the king move before it can organise any counterplay.\n\nPlay Nc3+."
+          "coachText": "Kb5 wanders back. Nc3+ checks along the way -- not because it accomplishes anything decisive, just because it's an available move that keeps things simple."
         },
         {
           "ply": 16,
@@ -2057,7 +2057,7 @@
           "moveUci": "b2c1",
           "fenBefore": "8/8/8/k7/8/2N5/1K6/8 w - - 13 9",
           "fenAfter": "8/8/8/k7/8/2N5/8/2K5 b - - 14 9",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc1."
+          "coachText": "Ka5 retreats to the edge again. Kc1 brings the king in as backup, purely for tidiness -- the draw doesn't need it."
         },
         {
           "ply": 18,
@@ -2074,7 +2074,7 @@
           "moveUci": "c3e4",
           "fenBefore": "8/8/k7/8/8/2N5/8/2K5 w - - 15 10",
           "fenAfter": "8/8/k7/8/4N3/8/8/2K5 b - - 16 10",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the knight’s jump to cover several threats at once.\n\nPlay Ne4."
+          "coachText": "Ka6 heads for the far corner, still hoping for something that isn't there. Ne4 recentralizes the knight one last time; the result has been fixed since the pawn came off the board."
         },
         {
           "ply": 20,
@@ -2217,7 +2217,7 @@
           "moveUci": "b4d3",
           "fenBefore": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k2N4/p7/K7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nd3."
+          "coachText": "White's king is on a1, unable to take the pawn on a2 itself while Black's king on a3 guards it -- but the draw is easy to reach from here. Nd3 routes the knight toward c5, ready to check the king away from a2 so your own king can scoop it up next."
         },
         {
           "ply": 2,
@@ -2234,7 +2234,7 @@
           "moveUci": "d3c5",
           "fenBefore": "8/8/8/8/8/1k1N4/p7/K7 w - - 2 2",
           "fenAfter": "8/8/8/2N5/8/1k6/p7/K7 b - - 3 2",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc5+."
+          "coachText": "Kb3 sidesteps toward the queenside, but the knight already has a follow-up ready. Nc5+ checks from a square Black didn't expect, driving the king even further from a2."
         },
         {
           "ply": 4,
@@ -2251,7 +2251,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/2N5/8/2k5/p7/K7 w - - 4 3",
           "fenAfter": "8/8/8/2N5/8/2k5/K7/8 b - - 0 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxa2."
+          "coachText": "Kc3 ends up too far away to matter -- the pawn's no longer defended. Kxa2 takes it, turning this into a standard drawn king-and-knight ending."
         },
         {
           "ply": 6,
@@ -2268,7 +2268,7 @@
           "moveUci": "c5d7",
           "fenBefore": "8/8/8/2N5/3k4/8/K7/8 w - - 1 4",
           "fenAfter": "8/3N4/8/8/3k4/8/K7/8 b - - 2 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd7."
+          "coachText": "Kd4 centralizes with nothing left to fight for. Nd7 hops the knight out to a quiet square, well clear of the king."
         },
         {
           "ply": 8,
@@ -2285,7 +2285,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/3N4/8/8/8/3k4/K7/8 w - - 3 5",
           "fenAfter": "8/3N4/8/8/8/1K1k4/8/8 b - - 4 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd3 keeps pace with the king for no particular reason. Kb3 brings the white king over to babysit the knight, more out of thoroughness than necessity."
         },
         {
           "ply": 10,
@@ -2302,7 +2302,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/3N4/8/8/8/1K2k3/8/8 w - - 5 6",
           "fenAfter": "8/3N4/8/8/2K5/4k3/8/8 b - - 6 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ke3 continues drifting toward the kingside. Kc4 advances to stay centrally active; nothing Black does here changes the outcome."
         },
         {
           "ply": 12,
@@ -2319,7 +2319,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/3N4/8/8/2K2k2/8/8/8 w - - 7 7",
           "fenAfter": "8/3N4/8/8/3K1k2/8/8/8 b - - 8 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Kf4 is now nowhere near anything relevant. Kd4 follows along, content to just maintain a safe, active post."
         },
         {
           "ply": 14,
@@ -2336,7 +2336,7 @@
           "moveUci": "d7e5",
           "fenBefore": "8/3N4/8/5k2/3K4/8/8/8 w - - 9 8",
           "fenAfter": "8/8/8/4Nk2/3K4/8/8/8 b - - 10 8",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne5."
+          "coachText": "Kf5 keeps wandering across the board. Ne5 recentralizes the knight to a strong square, purely for tidiness."
         },
         {
           "ply": 16,
@@ -2353,7 +2353,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/4k3/4N3/3K4/8/8/8 w - - 11 9",
           "fenAfter": "8/8/4k3/4N3/8/4K3/8/8 b - - 12 9",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Ke6 doubles back. Ke3 keeps the king close to the knight -- the draw has been locked in since the pawn disappeared."
         },
         {
           "ply": 18,
@@ -2370,7 +2370,7 @@
           "moveUci": "e5c4",
           "fenBefore": "8/8/8/3kN3/8/4K3/8/8 w - - 13 10",
           "fenAfter": "8/8/8/3k4/2N5/4K3/8/8 b - - 14 10",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc4."
+          "coachText": "Kd5 tries approaching from a new angle, but there's still nothing to win. Nc4 steps to another safe square, and the position remains exactly as drawn as it's been for the last ten moves."
         },
         {
           "ply": 20,
@@ -2527,7 +2527,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/1N6/2K5/p7/k7 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
+          "coachText": "White's king is on c2, the knight on b4; Black's king sits on a1, tucked right behind the pawn on a2 hoping to shepherd it home. Kc3 begins simplifying the position: the knight is about to take the pawn outright, and even if Black recaptures the knight afterward, a bare king can never do anything -- this heads straight for an unconditional draw."
         },
         {
           "ply": 2,
@@ -2544,7 +2544,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/8/8/8/1N6/2K5/p7/1k6 w - - 2 2",
           "fenAfter": "8/8/8/8/8/2K5/N7/1k6 b - - 0 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxa2."
+          "coachText": "Kb1 steps up to support the pawn, but it's a move too late -- the knight already had a clear path. Nxa2 wins the pawn; if Black takes the knight back next, there's nothing left on the board for anyone to do anything with."
         },
         {
           "ply": 4,
@@ -2561,7 +2561,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/2K5/k7/8 w - - 0 3",
           "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 1 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Kxa2 recovers the piece, but it costs Black the only thing that mattered -- the pawn. With bare kings left, neither side can force anything at all. Kc2 is just a normal centralizing move; any reasonable move holds the draw from here."
         },
         {
           "ply": 6,
@@ -2578,7 +2578,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/8/8/8/8/8/2K5/k7 w - - 2 4",
           "fenAfter": "8/8/8/8/8/8/8/k2K4 b - - 3 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
+          "coachText": "Ka1 retreats into the corner out of habit. Kd1 advances toward the center -- there's no danger anywhere on the board anymore."
         },
         {
           "ply": 8,
@@ -2595,7 +2595,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/8/1k1K4 w - - 4 5",
           "fenAfter": "8/8/8/8/8/8/3K4/1k6 b - - 5 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
+          "coachText": "Kb1 shifts along the back rank. Kd2 keeps closing space, though it doesn't actually threaten anything with no pieces left to attack."
         },
         {
           "ply": 10,
@@ -2612,7 +2612,7 @@
           "moveUci": "d2e2",
           "fenBefore": "8/8/8/8/8/8/k2K4/8 w - - 6 6",
           "fenAfter": "8/8/8/8/8/8/k3K3/8 b - - 7 6",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Ka2 wanders back to the corner. Ke2 continues toward the center; two bare kings simply can't produce a result other than a draw."
         },
         {
           "ply": 12,
@@ -2629,7 +2629,7 @@
           "moveUci": "e2d3",
           "fenBefore": "8/8/8/8/8/k7/4K3/8 w - - 8 7",
           "fenAfter": "8/8/8/8/8/k2K4/8/8 b - - 9 7",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Ka3 tries edging up the board. Kd3 mirrors the approach, staying close enough to shadow it if it ever mattered."
         },
         {
           "ply": 14,
@@ -2646,7 +2646,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/8/1k6/3K4/8/8 w - - 10 8",
           "fenAfter": "8/8/8/8/1k1K4/8/8/8 b - - 11 8",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kb4 comes forward too. Kd4 keeps pace -- this is just two kings walking toward each other with nothing at stake."
         },
         {
           "ply": 16,
@@ -2663,7 +2663,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/8/8/1k6/3K4/8/8/8 w - - 12 9",
           "fenAfter": "8/8/8/1k6/4K3/8/8/8 b - - 13 9",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Kb5 continues its aimless advance. Ke4 does the same on the other side; neither king can check the other or force zugzwang with no other pieces on the board."
         },
         {
           "ply": 18,
@@ -2680,7 +2680,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/8/2k1K3/8/8/8 w - - 14 10",
           "fenAfter": "8/8/8/4K3/2k5/8/8/8 b - - 15 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kc4 closes in for a face-off. Ke5 keeps a safe distance -- even if the kings meet, nothing changes: this is a dead draw."
         },
         {
           "ply": 20,
@@ -2788,7 +2788,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/N1K5/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nxa2."
+          "coachText": "White's knight on b4 already has a clear shot at the pawn on a2 -- a knight capture doesn't care that Black's king is standing guard on a3, only a king would be blocked by that. Nxa2 just takes it immediately: with the pawn gone, this drops straight into a drawn king-and-knight ending."
         },
         {
           "ply": 2,
@@ -2805,7 +2805,7 @@
           "moveUci": "a2c1",
           "fenBefore": "8/8/8/8/k7/8/N1K5/8 w - - 1 2",
           "fenAfter": "8/8/8/8/k7/8/2K5/2N5 b - - 2 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
+          "coachText": "Ka4 comes looking for the knight, but there's nothing to defend anymore. Nc1 slides the knight to a safe corner square, out of any immediate reach."
         },
         {
           "ply": 4,
@@ -2822,7 +2822,7 @@
           "moveUci": "c1a2",
           "fenBefore": "8/8/8/1k6/8/8/2K5/2N5 w - - 3 3",
           "fenAfter": "8/8/8/1k6/8/8/N1K5/8 b - - 4 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the knight’s jump to cover several threats at once.\n\nPlay Na2."
+          "coachText": "Kb5 keeps closing in out of habit. Na2 tucks the knight into the corner; it can hop straight back out the moment it needs to."
         },
         {
           "ply": 6,
@@ -2839,7 +2839,7 @@
           "moveUci": "a2b4",
           "fenBefore": "8/8/2k5/8/8/8/N1K5/8 w - - 5 4",
           "fenAfter": "8/8/2k5/8/1N6/8/2K5/8 b - - 6 4",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nb4+."
+          "coachText": "Kc6 wanders further afield. Nb4+ checks along the way, more to stay active than because it needs to."
         },
         {
           "ply": 8,
@@ -2856,7 +2856,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/1k6/8/8/1N6/8/2K5/8 w - - 7 5",
           "fenAfter": "8/1k6/8/8/1N6/8/8/3K4 b - - 8 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
+          "coachText": "Kb7 retreats toward its own side. Kd1 brings the White king out to join in -- nothing requires it, but there's no reason not to centralize."
         },
         {
           "ply": 10,
@@ -2873,7 +2873,7 @@
           "moveUci": "b4d3",
           "fenBefore": "8/2k5/8/8/1N6/8/8/3K4 w - - 9 6",
           "fenAfter": "8/2k5/8/8/8/3N4/8/3K4 b - - 10 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd3."
+          "coachText": "Kc7 continues its wandering. Nd3 recentralizes the knight, always ready to hop clear of anything Black tries."
         },
         {
           "ply": 12,
@@ -2890,7 +2890,7 @@
           "moveUci": "d1c2",
           "fenBefore": "8/1k6/8/8/8/3N4/8/3K4 w - - 11 7",
           "fenAfter": "8/1k6/8/8/8/3N4/2K5/8 b - - 12 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Kb7 shuffles back again. Kc2 advances the king; the draw has been secure since the very first move of this line."
         },
         {
           "ply": 14,
@@ -2907,7 +2907,7 @@
           "moveUci": "c2c3",
           "fenBefore": "1k6/8/8/8/8/3N4/2K5/8 w - - 13 8",
           "fenAfter": "1k6/8/8/8/8/2KN4/8/8 b - - 14 8",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kb8 retreats to the back rank, out of ideas. Kc3 keeps stepping forward -- there's genuinely nothing left to calculate."
         },
         {
           "ply": 16,
@@ -2924,7 +2924,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/k7/8/8/8/2KN4/8/8 w - - 15 9",
           "fenAfter": "8/k7/8/8/3K4/3N4/8/8 b - - 16 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Ka7 tries yet another corner. Kd4 continues toward the center, unbothered by any of it."
         },
         {
           "ply": 18,
@@ -2941,7 +2941,7 @@
           "moveUci": "d3c5",
           "fenBefore": "8/8/1k6/8/3K4/3N4/8/8 w - - 17 10",
           "fenAfter": "8/8/1k6/2N5/3K4/8/8/8 b - - 18 10",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc5."
+          "coachText": "Kb6 finally comes close to the knight again. Nc5 simply relocates -- even if Black eventually traps the knight, giving it up changes nothing with no pawns left on the board."
         },
         {
           "ply": 20,
@@ -3077,7 +3077,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
+          "coachText": "Black's pawn on a3 is completely stuck -- its own king on a2 blocks it from ever advancing, so this is not a race at all. That means White is winning outright: instead of babysitting a pawn that can't move, march the king in to squeeze Black's king toward the a1 corner, then bring the knight to c1 so it can finish with Nb3#. Kc2 takes the first step, tightening the net around a2 without giving Black's king anywhere useful to run."
         },
         {
           "ply": 2,
@@ -3094,7 +3094,7 @@
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 2 2",
           "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the knight’s jump to cover several threats at once.\n\nPlay Nc1."
+          "coachText": "Ka1 backs into the corner, but that only tightens the net. Nc1 covers a2 as well as b3, so Black's king can't shuffle back -- the only move left is pushing the pawn to a2, and once it does, Nb3# is mate."
         },
         {
           "ply": 4,
@@ -3111,7 +3111,7 @@
           "moveUci": "c1b3",
           "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 3",
           "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Nb3#."
+          "coachText": "a2 was forced -- there was nothing else to play. Nb3# finishes it: the knight covers a1 and c1 while your king holds b1 and b2, so the king in the corner has no square left at all."
         }
       ],
       "planCheckpoints": [],
@@ -3141,7 +3141,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/p7/k1K5/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
+          "coachText": "Same trap as the tightest version, but the knight starts further out on a4 instead of right next to the action. Black's pawn on a3 is still stuck behind its own king on a2, so this is winning regardless -- the job is still to squeeze the king into the a1 corner and route the knight to c1 for Nb3# mate. Kc2 begins that squeeze; the knight's longer trip costs nothing since Black has no way to use the extra tempo."
         },
         {
           "ply": 2,
@@ -3158,7 +3158,7 @@
           "moveUci": "a4c5",
           "fenBefore": "8/8/8/8/N7/p7/2K5/k7 w - - 2 2",
           "fenAfter": "8/8/8/2N5/8/p7/2K5/k7 b - - 3 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc5."
+          "coachText": "Ka1 retreats to the corner right on schedule. Nc5 starts the knight's relay toward c1 -- from here it's Nd3 next, then Nc1, the same route regardless of the starting square."
         },
         {
           "ply": 4,
@@ -3175,7 +3175,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/p7/k1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 5 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Ka2 shuffles back since nothing stops it yet. Nd3 continues the relay -- one more hop to c1 and the mating net closes for good."
         },
         {
           "ply": 6,
@@ -3192,7 +3192,7 @@
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 6 4",
           "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 7 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
+          "coachText": "Ka1 drifts back into the corner -- still no urgency for Black since the net isn't set yet. Nc1 finally arrives: from here the knight covers a2 as well as b3, so Black's king truly has nowhere to go once the pawn is forced to move."
         },
         {
           "ply": 8,
@@ -3209,7 +3209,7 @@
           "moveUci": "c1b3",
           "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 5",
           "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Nb3#."
+          "coachText": "a2 is Black's only legal try, since Nc1 already took away the king's return to a2 and your king owns b1 and b2. Nb3# ends it -- the knight commands a1 and c1 while the king seals the rest, so there isn't a square left."
         }
       ],
       "planCheckpoints": [],
@@ -3239,7 +3239,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p7/k1K5/1N6 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
+          "coachText": "Black's pawn on a3 is dead weight -- its own king on a2 sits directly in front of it and can't move aside without losing the corner. That means this is winning cleanly: the plan is to box that king into a1 and walk the knight over to c1, from where Nb3 will be mate. Kc2 starts the squeeze, taking away b1 and b2 as escape squares in advance."
         },
         {
           "ply": 2,
@@ -3256,7 +3256,7 @@
           "moveUci": "b1d2",
           "fenBefore": "8/8/8/8/8/p7/2K5/kN6 w - - 2 2",
           "fenAfter": "8/8/8/8/8/p7/2KN4/k7 b - - 3 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "Ka1 tucks into the corner, right where you want it. Nd2 starts the knight's relay toward c1 -- from there it'll cover both of the king's remaining flight squares."
         },
         {
           "ply": 4,
@@ -3273,7 +3273,7 @@
           "moveUci": "d2e4",
           "fenBefore": "8/8/8/8/8/p7/k1KN4/8 w - - 4 3",
           "fenAfter": "8/8/8/8/4N3/p7/k1K5/8 b - - 5 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne4."
+          "coachText": "Ka2 shuffles back out since nothing's covering that square yet. Ne4 continues the trip; it's a longer road from b1 than from closer squares, but Black has no way to use the extra time."
         },
         {
           "ply": 6,
@@ -3290,7 +3290,7 @@
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/4N3/p7/2K5/k7 w - - 6 4",
           "fenAfter": "8/8/8/2N5/8/p7/2K5/k7 b - - 7 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the knight’s jump to cover several threats at once.\n\nPlay Nc5."
+          "coachText": "Ka1 drifts back to the corner again. Nc5 keeps the relay going, one hop closer to c1."
         },
         {
           "ply": 8,
@@ -3307,7 +3307,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/p7/k1K5/8 w - - 8 5",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 9 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd3."
+          "coachText": "Ka2 repeats the same shuffle -- there's simply nothing else to try. Nd3 is the second-to-last stop before c1."
         },
         {
           "ply": 10,
@@ -3324,7 +3324,7 @@
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 10 6",
           "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 11 6",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc1."
+          "coachText": "Ka1 returns to the corner one last time. Nc1 arrives and immediately covers a2, so Black's shuffle is over -- pushing the pawn to a2 is now the only legal move."
         },
         {
           "ply": 12,
@@ -3341,7 +3341,7 @@
           "moveUci": "c1b3",
           "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 7",
           "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Nb3#."
+          "coachText": "a2 was forced, with the king locked out of both a2 and every square around it. Nb3# sends the knight to cover a1 and c1 while your king already owns b1 and b2 -- mate."
         }
       ],
       "planCheckpoints": [],
@@ -3371,7 +3371,7 @@
           "moveUci": "b3d2",
           "fenBefore": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p1K5/k2N4/8 b - - 1 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Nd2."
+          "coachText": "Black's pawn on a3 can't move without its own king on a2 stepping aside first, so there's no rush here -- this is a mating problem, not a pawn race. Nd2 starts the winning plan: swing the knight out to e4 and back around to c1 while the king comes over to seal b1 and b2, and once the king is stuck with no way back to a2 either, Nb3 delivers mate."
         },
         {
           "ply": 2,
@@ -3388,7 +3388,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1K5/3N4/k7 w - - 2 2",
           "fenAfter": "8/8/8/8/8/p7/2KN4/k7 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Ka1 heads for the corner already. Kc2 brings the king into position, taking b1 and b2 away from Black before the knight commits to its final square."
         },
         {
           "ply": 4,
@@ -3405,7 +3405,7 @@
           "moveUci": "d2e4",
           "fenBefore": "8/8/8/8/8/p7/k1KN4/8 w - - 4 3",
           "fenAfter": "8/8/8/8/4N3/p7/k1K5/8 b - - 5 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the knight’s jump to cover several threats at once.\n\nPlay Ne4."
+          "coachText": "Ka2 shuffles back out -- the corner isn't sealed yet, so there's no cost to waiting there. Ne4 continues the relay toward c1."
         },
         {
           "ply": 6,
@@ -3422,7 +3422,7 @@
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/4N3/p7/2K5/k7 w - - 6 4",
           "fenAfter": "8/8/8/2N5/8/p7/2K5/k7 b - - 7 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc5."
+          "coachText": "Ka1 returns to the corner. Nc5 keeps advancing, one hop from d3 and then c1."
         },
         {
           "ply": 8,
@@ -3439,7 +3439,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/p7/k1K5/8 w - - 8 5",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 9 5",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Ka2 repeats the same shuffle since nothing new is covered yet. Nd3 is the last stop before c1."
         },
         {
           "ply": 10,
@@ -3456,7 +3456,7 @@
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 10 6",
           "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 11 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
+          "coachText": "Ka1 drifts back to the corner one more time, not realizing it's about to run out of squares. Nc1 covers a2 immediately, so the shuffle ends here -- the pawn push is forced next."
         },
         {
           "ply": 12,
@@ -3473,7 +3473,7 @@
           "moveUci": "c1b3",
           "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 7",
           "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. No more setup required — the king is boxed in and mate is ready.\n\nPlay Nb3#."
+          "coachText": "a2 had to be played; nothing else was legal. Nb3# mates -- knight on a1 and c1, king on b1 and b2, and there's no square left anywhere near the corner."
         }
       ],
       "planCheckpoints": [],
@@ -3503,7 +3503,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay axb6."
+          "coachText": "White's pawn on a5 and Black's knight on b6 are adjacent -- and since the knight is undefended, it isn't stopping anything. This is winning outright: axb6 removes the defender immediately, and from there it's just a matter of walking the pawn home to b8 while the king babysits it. Take the free piece and start the promotion."
         },
         {
           "ply": 2,
@@ -3520,7 +3520,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/2K5/8/1k6/8/8 w - - 1 2",
           "fenAfter": "8/1P6/8/2K5/8/1k6/8/8 b - - 0 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Kb3 races toward the pawn, but it's two moves too late to catch it. b7 pushes on regardless -- nothing Black has can reach the pawn or the queening square before it's too late."
         },
         {
           "ply": 4,
@@ -3537,7 +3537,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/1P6/8/2K5/8/8/2k5/8 w - - 1 3",
           "fenAfter": "8/1P6/8/8/3K4/8/2k5/8 b - - 2 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kc2 keeps chasing but is still nowhere close to b8. Kd4 isn't needed for defense yet -- it just centralizes while the pawn finishes the job on its own next move."
         },
         {
           "ply": 6,
@@ -3554,7 +3554,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/3K4/8/8/3k4 w - - 3 4",
           "fenAfter": "1Q6/8/8/8/3K4/8/8/3k4 b - - 0 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q."
+          "coachText": "Kd1 gives up on the chase entirely. b8=Q completes the promotion -- the pawn was never in any danger once the knight fell."
         }
       ],
       "planCheckpoints": [],
@@ -3682,7 +3682,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb6."
+          "coachText": "White's pawn on c5 sits diagonally next to Black's undefended knight on b6 -- and once that knight is gone, nothing else on the board can slow the pawn down. cxb6 is winning immediately: take the knight and the pawn is home free on the queenside. Grab it now before Black's king, still all the way on d4, can even think about intervening."
         },
         {
           "ply": 2,
@@ -3699,7 +3699,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/1P6/K7/8/3k4/8/8 w - - 1 2",
           "fenAfter": "8/8/KP6/8/8/3k4/8/8 b - - 2 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka6."
+          "coachText": "Kd3 starts angling toward the queenside, but it's much too far away to matter. Ka6 tucks the king in front of its own pawn, escorting it the rest of the way without any risk."
         },
         {
           "ply": 4,
@@ -3716,7 +3716,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/KP6/8/3k4/8/8/8 w - - 3 3",
           "fenAfter": "8/1P6/K7/8/3k4/8/8/8 b - - 0 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Advance the pawn while the pieces still support its route.\n\nPlay b7."
+          "coachText": "Kd4 is still just centralizing -- Black has no real plan against a pawn this far advanced. b7 pushes on; one more step and it queens."
         },
         {
           "ply": 6,
@@ -3733,7 +3733,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/K7/8/8/4k3/8/8 w - - 1 4",
           "fenAfter": "1Q6/8/K7/8/8/4k3/8/8 b - - 0 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q."
+          "coachText": "Ke3 wanders further away rather than closer. b8=Q finishes the promotion -- the knight's fall on move one settled this immediately."
         }
       ],
       "planCheckpoints": [],
@@ -3924,7 +3924,7 @@
           "moveUci": "a5a6",
           "fenBefore": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay a6."
+          "coachText": "White's pawn on a5 is already three squares from home, while Black's only defender -- the knight on d8 -- is clear across the board and much too far to catch it. This wins in a straight race: just push the pawn to a8, using the king to block any checks along the way. a6 gets it moving; there's no reason to wait."
         },
         {
           "ply": 2,
@@ -3941,7 +3941,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2",
           "fenAfter": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Ne6+ is the knight's first real try, checking from a square it could actually reach in time. Kb6 simply steps out of the check while staying right in front of the pawn, and the race continues exactly as before."
         },
         {
           "ply": 4,
@@ -3958,7 +3958,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/PK6/8/k2n4/8/8/8 w - - 3 3",
           "fenAfter": "8/P7/1K6/8/k2n4/8/8/8 b - - 0 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a7."
+          "coachText": "Nd4 repositions, hunting for a way to fork the king and pawn or check again from a useful square. a7 doesn't wait around for it -- one more push and the pawn's on the queening square."
         },
         {
           "ply": 6,
@@ -3975,7 +3975,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/P7/1K6/8/3n4/1k6/8/8 w - - 1 4",
           "fenAfter": "8/P7/8/2K5/3n4/1k6/8/8 b - - 2 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Kb3 finally brings the king over, but it's an entire board away from a8. Kc5 isn't defending anything specific here -- the pawn queens next move regardless of what either black piece does."
         },
         {
           "ply": 8,
@@ -3992,7 +3992,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/2K5/3n4/2k5/8/8 w - - 3 5",
           "fenAfter": "Q7/8/8/2K5/3n4/2k5/8/8 b - - 0 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay a8=Q."
+          "coachText": "Kc3 keeps closing the distance for no real reason now. a8=Q completes it -- the knight never got a checking square that actually mattered, and the king never got close at all."
         }
       ],
       "planCheckpoints": [],
@@ -4057,7 +4057,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
+          "coachText": "White's pawn on c3 and Black's undefended knight on b4 stand right next to each other -- cxb4 wins the piece outright and clears the only defender off the board. From here it's a straightforward win: march the new b-pawn down to b8 while the king shields it from Black's king if needed. Take the knight now; there's nothing else worth calculating."
         },
         {
           "ply": 2,
@@ -4074,7 +4074,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/3K4/8 w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/1k6/3K4/8 b - - 0 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kb3 comes over to blockade, but it's a full tempo behind the pawn already. b5 just keeps going -- the king can try to get in front, but it never quite makes it in time."
         },
         {
           "ply": 4,
@@ -4091,7 +4091,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/1k6/8/3K4/8 w - - 1 3",
           "fenAfter": "8/8/1P6/8/1k6/8/3K4/8 b - - 0 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
+          "coachText": "Kb4 keeps chasing from behind. b6 pushes on regardless; trailing the pawn like this can never actually stop it."
         },
         {
           "ply": 6,
@@ -4108,7 +4108,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/2k5/8/8/3K4/8 w - - 1 4",
           "fenAfter": "8/1P6/8/2k5/8/8/3K4/8 b - - 0 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
+          "coachText": "Kc5 finally gets close, but it's still a step behind on the wrong side. b7 reaches the seventh rank -- one more push and it queens no matter what Black tries."
         },
         {
           "ply": 8,
@@ -4125,7 +4125,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/2k5/8/8/8/3K4/8 w - - 1 5",
           "fenAfter": "1Q6/8/2k5/8/8/8/3K4/8 b - - 0 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q."
+          "coachText": "Kc6 arrives just in time to watch. b8=Q completes the promotion; the king was always chasing a pawn it could never catch once the knight fell on move one."
         }
       ],
       "planCheckpoints": [],
@@ -4274,7 +4274,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1K6/P7/k7 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb3."
+          "coachText": "White's pawn on a2 and Black's undefended knight on b3 stand right next to each other. Kxb3 takes the piece for free -- with the only defender gone, this is winning cleanly, and the plan is simply to march the pawn down the a-file while the king clears a path in front of it."
         },
         {
           "ply": 2,
@@ -4291,7 +4291,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/1K6/P7/1k6 w - - 1 2",
           "fenAfter": "8/8/8/8/P7/1K6/8/1k6 b - - 0 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Kb1 shuffles back, no longer able to do anything about the pawn. a4 gets it moving -- the race isn't close."
         },
         {
           "ply": 4,
@@ -4308,7 +4308,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P7/1K6/8/k7 w - - 1 3",
           "fenAfter": "8/8/8/P7/8/1K6/8/k7 b - - 0 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
+          "coachText": "Ka1 retreats into the corner. a5 keeps pushing; there's nothing left on the board that can slow it down."
         },
         {
           "ply": 6,
@@ -4325,7 +4325,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/8/1K6/8/1k6 w - - 1 4",
           "fenAfter": "8/8/P7/8/8/1K6/8/1k6 b - - 0 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Advance the pawn while the pieces still support its route.\n\nPlay a6."
+          "coachText": "Kb1 shifts along the back rank uselessly. a6 continues -- three squares to go."
         },
         {
           "ply": 8,
@@ -4342,7 +4342,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/P7/8/8/1K6/8/2k5 w - - 1 5",
           "fenAfter": "8/8/P7/8/8/2K5/8/2k5 b - - 2 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kc1 tries drifting toward the pawn's file, far too late to matter. Kc3 brings the White king over anyway, ready to answer anything Black's king still hopes to try."
         },
         {
           "ply": 10,
@@ -4359,7 +4359,7 @@
           "moveUci": "c3d3",
           "fenBefore": "8/8/P7/8/8/2K5/8/3k4 w - - 3 6",
           "fenAfter": "8/8/P7/8/8/3K4/8/3k4 b - - 4 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Kd1 keeps pace along the rank. Kd3 continues the escort; the pawn doesn't need protecting yet, but there's no harm in staying close."
         },
         {
           "ply": 12,
@@ -4376,7 +4376,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/8/8/3K4/8/4k3 w - - 5 7",
           "fenAfter": "8/P7/8/8/8/3K4/8/4k3 b - - 0 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Move the pawn while the defender is tied to stopping it.\n\nPlay a7."
+          "coachText": "Ke1 drifts even further from the queenside. a7 reaches the seventh rank -- one push from a new queen."
         },
         {
           "ply": 14,
@@ -4393,7 +4393,7 @@
           "moveUci": "d3e3",
           "fenBefore": "8/P7/8/8/8/3K4/8/5k2 w - - 1 8",
           "fenAfter": "8/P7/8/8/8/4K3/8/5k2 b - - 2 8",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Kf1 is now nowhere near the action at all. Ke3 isn't required for defense; it's just keeping the king active while the pawn finishes on its own."
         },
         {
           "ply": 16,
@@ -4410,7 +4410,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/8/8/4K3/6k1/8 w - - 3 9",
           "fenAfter": "Q7/8/8/8/8/4K3/6k1/8 b - - 0 9",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay a8=Q+."
+          "coachText": "Kg2 has wandered so far it's practically a spectator. a8=Q+ completes the promotion, and the check is just a bonus -- this was decided the moment the knight fell on move one."
         }
       ],
       "planCheckpoints": [],
@@ -4503,7 +4503,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/k7/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb4."
+          "coachText": "White's pawn on a3 has just one obstacle -- a completely undefended knight sitting on b4. Kxb4 removes it for free, and since this is a rook pawn, the only way Black can still draw is by getting its king to the a8 corner ahead of everything else -- so the winning plan is to keep that door shut with your own king before pushing. Take the knight now; there's no downside to it."
         },
         {
           "ply": 2,
@@ -4520,7 +4520,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1K6/P7/8/1k6 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/8/1k6 b - - 2 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
+          "coachText": "Kb1 heads for the queenside, likely hoping to loop around toward the pawn's path. Ka5 blocks that route outright -- with the king camped here, there's no way through to get in front of the pawn."
         },
         {
           "ply": 4,
@@ -4537,7 +4537,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K7/8/P7/k7/8 w - - 3 3",
           "fenAfter": "8/8/8/8/K7/P7/k7/8 b - - 4 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Ka2 probes closer, still looking for a way past. Ka4 holds the line a step lower, keeping the corridor completely sealed."
         },
         {
           "ply": 6,
@@ -4554,7 +4554,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/8/8/K7/P7/1k6/8 w - - 5 4",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 6 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kb2 gives up on the direct approach. Kb4 shifts over, confirming there's no path left for Black's king anywhere near the pawn."
         },
         {
           "ply": 8,
@@ -4571,7 +4571,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/8/1K6/P7/8/2k5 w - - 7 5",
           "fenAfter": "8/8/8/8/PK6/8/8/2k5 b - - 0 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Kc1 finally abandons the queenside altogether. a4 gets the pawn moving now that the king is safely out of the way for good."
         },
         {
           "ply": 10,
@@ -4588,7 +4588,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/PK6/8/2k5/8 w - - 1 6",
           "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 0 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
+          "coachText": "Kc2 drifts even further off. a5 continues down the file with nothing left to stop it."
         },
         {
           "ply": 12,
@@ -4605,7 +4605,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/1K6/3k4/8/8 w - - 1 7",
           "fenAfter": "8/8/P7/8/1K6/3k4/8/8 b - - 0 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Advance the pawn while the pieces still support its route.\n\nPlay a6."
+          "coachText": "Kd3 heads toward the center, no longer any threat at all. a6 keeps pushing -- the corner-draw danger is long gone."
         },
         {
           "ply": 14,
@@ -4622,7 +4622,7 @@
           "moveUci": "b4a3",
           "fenBefore": "8/8/P7/8/1K6/8/4k3/8 w - - 1 8",
           "fenAfter": "8/8/P7/8/8/K7/4k3/8 b - - 2 8",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Ka3."
+          "coachText": "Ke2 is now on the far side of the board. Ka3 tidies up the king's position in support, though the pawn barely needs the help anymore."
         },
         {
           "ply": 16,
@@ -4639,7 +4639,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/8/8/K3k3/8/8 w - - 3 9",
           "fenAfter": "8/P7/8/8/8/K3k3/8/8 b - - 0 9",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Gain a rank with the pawn, but keep the escort close.\n\nPlay a7."
+          "coachText": "Ke3 continues its retreat. a7 reaches the seventh rank, one push from promoting."
         },
         {
           "ply": 18,
@@ -4656,7 +4656,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/P7/8/8/3k4/K7/8/8 w - - 1 10",
           "fenAfter": "8/P7/8/8/K2k4/8/8/8 b - - 2 10",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Kd4 makes one last attempt to come back, far too late to matter. Ka4 keeps the king in easy reach of the pawn's final steps regardless."
         },
         {
           "ply": 20,
@@ -4785,7 +4785,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/2P5/1K1k4 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb1."
+          "coachText": "White's pawn on c2 is undefended by nothing dangerous -- the only piece anywhere near it, Black's knight on b1, is itself undefended. Kxb1 wins it outright, and following it up is simple: keep the king active and walk the pawn home whenever it's convenient, since Black's king starts the race from all the way on d1 with nothing to help it."
         },
         {
           "ply": 2,
@@ -4802,7 +4802,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/8/2P1k3/1K6 w - - 1 2",
           "fenAfter": "8/8/8/8/8/8/2P1k3/2K5 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Ke2 wanders off toward the kingside instead of contesting anything here. Kc1 keeps the White king centrally useful; there's no urgency since Black has no way to generate counterplay."
         },
         {
           "ply": 4,
@@ -4819,7 +4819,7 @@
           "moveUci": "c1d1",
           "fenBefore": "8/8/8/8/8/8/2P5/2K2k2 w - - 3 3",
           "fenAfter": "8/8/8/8/8/8/2P5/3K1k2 b - - 4 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
+          "coachText": "Kf1 continues drifting further from the queenside. Kd1 advances the king a touch -- the pawn can wait as long as it needs to."
         },
         {
           "ply": 6,
@@ -4836,7 +4836,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/2P2k2/3K4 w - - 5 4",
           "fenAfter": "8/8/8/8/8/8/2PK1k2/8 b - - 6 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Kf2 keeps heading the same direction, still far from anything relevant. Kd2 mirrors the safe approach, staying flexible before committing the pawn."
         },
         {
           "ply": 8,
@@ -4853,7 +4853,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/8/8/8/8/5k2/2PK4/8 w - - 7 5",
           "fenAfter": "8/8/8/8/8/3K1k2/2P5/8 b - - 8 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Kf3 is now genuinely nowhere near the queenside. Kd3 continues forward; the win doesn't depend on speed here, just not blundering."
         },
         {
           "ply": 10,
@@ -4870,7 +4870,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/6k1/3K4/2P5/8 w - - 9 6",
           "fenAfter": "8/8/8/8/6k1/8/2P1K3/8 b - - 10 6",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kg4 pushes deep into the kingside for reasons that don't threaten anything. Ke2 keeps the king central and safe, content to let Black wander."
         },
         {
           "ply": 12,
@@ -4887,7 +4887,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/6k1/8/8/2P1K3/8 w - - 11 7",
           "fenAfter": "8/8/8/6k1/8/4K3/2P5/8 b - - 12 7",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
+          "coachText": "Kg5 climbs even further away. Ke3 advances again, still in no hurry to push the pawn since nothing challenges it."
         },
         {
           "ply": 14,
@@ -4904,7 +4904,7 @@
           "moveUci": "e3d2",
           "fenBefore": "8/8/5k2/8/8/4K3/2P5/8 w - - 13 8",
           "fenAfter": "8/8/5k2/8/8/8/2PK4/8 b - - 14 8",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Kf6 finally turns back toward the center. Kd2 repositions slightly, keeping options open for whichever escort route the pawn eventually needs."
         },
         {
           "ply": 16,
@@ -4921,7 +4921,7 @@
           "moveUci": "d2d3",
           "fenBefore": "8/4k3/8/8/8/8/2PK4/8 w - - 15 9",
           "fenAfter": "8/4k3/8/8/8/3K4/2P5/8 b - - 16 9",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
+          "coachText": "Ke7 heads back down the board, though still much too late to matter. Kd3 continues its patient walk -- the pawn's path stays completely clear."
         },
         {
           "ply": 18,
@@ -4938,7 +4938,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/8/3k4/8/8/3K4/2P5/8 w - - 17 10",
           "fenAfter": "8/8/3k4/8/2K5/8/2P5/8 b - - 18 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kd6 is finally getting closer, but the queenside is still a long way off. Kc4 steps toward the pawn's file directly, ready to escort it forward whenever the push begins."
         },
         {
           "ply": 20,
@@ -5060,7 +5060,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb3."
+          "coachText": "White's pawn on c2 and Black's undefended knight on b3 are diagonally adjacent -- cxb3 wins the piece and gets a head start on the queenside at the same time. From here it's just a matter of shepherding the new b-pawn home while the king clears the path."
         },
         {
           "ply": 2,
@@ -5077,7 +5077,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1P6/1k6/3K4 w - - 1 2",
           "fenAfter": "8/8/8/8/1P6/8/1k6/3K4 b - - 0 2",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
+          "coachText": "Kb2 comes over to blockade, but it's still a step behind. b4 pushes on past it -- the pawn already has too much of a lead to be caught from behind like this."
         },
         {
           "ply": 4,
@@ -5094,7 +5094,7 @@
           "moveUci": "d1c1",
           "fenBefore": "8/8/8/8/1P6/8/8/k2K4 w - - 1 3",
           "fenAfter": "8/8/8/8/1P6/8/8/k1K5 b - - 2 3",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc1."
+          "coachText": "Ka1 retreats rather than commit to the chase. Kc1 brings the White king up to escort the pawn and handle anything Black's king tries along the way."
         },
         {
           "ply": 6,
@@ -5111,7 +5111,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/8/8/1P6/8/k7/2K5 w - - 3 4",
           "fenAfter": "8/8/8/8/1P6/8/k1K5/8 b - - 4 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Ka2 shadows from a distance, never quite close enough to interfere. Kc2 continues the escort, staying one step ahead of any blockade attempt."
         },
         {
           "ply": 8,
@@ -5128,7 +5128,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/1P6/k7/2K5/8 w - - 5 5",
           "fenAfter": "8/8/8/8/1P6/k1K5/8/8 b - - 6 5",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Ka3 keeps pace on the a-file, still not actually threatening anything. Kc3 advances again, content to let the pawn's lead do the work."
         },
         {
           "ply": 10,
@@ -5145,7 +5145,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/kP6/2K5/8/8 w - - 7 6",
           "fenAfter": "8/8/8/8/kPK5/8/8/8 b - - 8 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Ka4 mirrors the march up the board. Kc4 matches it -- as long as the king stays this close, nothing Black tries with the bare king matters."
         },
         {
           "ply": 12,
@@ -5162,7 +5162,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/8/1PK5/k7/8/8 w - - 9 7",
           "fenAfter": "8/8/8/1K6/1P6/k7/8/8 b - - 10 7",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Ka3 turns back, unable to find a way in front of the pawn. Kb5 steps directly into its path instead, ready to shoulder the king away from the b-file entirely."
         },
         {
           "ply": 14,
@@ -5179,7 +5179,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/1P6/1k6/8/8 w - - 11 8",
           "fenAfter": "8/8/8/2K5/1P6/1k6/8/8 b - - 12 8",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Kb3 tries the b-file itself now, hoping to slip in behind. Kc5 keeps the king perfectly placed to block that -- the pawn's route stays clear."
         },
         {
           "ply": 16,
@@ -5196,7 +5196,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/2K5/1P6/k7/8/8 w - - 13 9",
           "fenAfter": "8/8/8/1PK5/8/k7/8/8 b - - 0 9",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "Ka3 gives up on the b-file approach and drifts back to the corner. b5 advances again since there's finally nothing standing in the way."
         },
         {
           "ply": 18,
@@ -5213,7 +5213,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/1PK5/8/1k6/8/8 w - - 1 10",
           "fenAfter": "8/8/8/1P6/3K4/1k6/8/8 b - - 2 10",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kb3 makes one more attempt from the side. Kd4 isn't worried about it -- the king only needs to stay close enough to answer anything, and the pawn does the rest."
         },
         {
           "ply": 20,
@@ -5335,7 +5335,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
+          "coachText": "White's pawn on c3 and Black's undefended knight on b4 stand right next to each other. cxb4 wins the knight for free, turning this into a simple escort job for the new b-pawn with the king clearing the way in front."
         },
         {
           "ply": 2,
@@ -5352,7 +5352,7 @@
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/1P6/4K3/8/2k5 w - - 1 2",
           "fenAfter": "8/8/8/8/1P1K4/8/8/2k5 b - - 2 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Kc1 tucks toward the corner rather than contest anything. Kd4 advances the king centrally, ready to swing over toward the pawn's file whenever it's needed."
         },
         {
           "ply": 4,
@@ -5369,7 +5369,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/1P1K4/8/8/1k6 w - - 3 3",
           "fenAfter": "8/8/8/8/1PK5/8/8/1k6 b - - 4 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Kb1 continues drifting along the back rank. Kc4 steps onto the pawn's file directly, positioning to escort it forward."
         },
         {
           "ply": 6,
@@ -5386,7 +5386,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/8/8/1PK5/8/2k5/8 w - - 5 4",
           "fenAfter": "8/8/8/8/1P1K4/8/2k5/8 b - - 6 4",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Kc2 finally approaches the king, but there's no way to actually stop anything with a bare king alone. Kd4 sidesteps back, unbothered -- the position doesn't require anything precise yet."
         },
         {
           "ply": 8,
@@ -5403,7 +5403,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/8/1P1K4/8/8/2k5 w - - 7 5",
           "fenAfter": "8/8/8/2K5/1P6/8/8/2k5 b - - 8 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kc1 retreats again. Kc5 pushes the king further up the file, clearing more space in front of the pawn."
         },
         {
           "ply": 10,
@@ -5420,7 +5420,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/8/2K5/1P6/8/3k4/8 w - - 9 6",
           "fenAfter": "8/8/1K6/8/1P6/8/3k4/8 b - - 10 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Kd2 wanders toward the center, no longer anywhere near relevant. Kb6 steps directly in front of where the pawn will need to pass, sealing off the b-file completely."
         },
         {
           "ply": 12,
@@ -5437,7 +5437,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/8/1P6/2k5/8/8 w - - 11 7",
           "fenAfter": "8/8/8/2K5/1P6/2k5/8/8 b - - 12 7",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Kc3 tries to come back and blockade. Kc5 holds firm nearby, ready to answer wherever Black's king goes next."
         },
         {
           "ply": 14,
@@ -5454,7 +5454,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/1P6/8/1k6/8 w - - 13 8",
           "fenAfter": "8/8/2K5/8/1P6/8/1k6/8 b - - 14 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Kb2 gives up on the queenside chase. Kc6 advances further, opening the road for the pawn to finally move."
         },
         {
           "ply": 16,
@@ -5471,7 +5471,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/2K5/8/1P6/2k5/8/8 w - - 15 9",
           "fenAfter": "8/8/2K5/1P6/8/2k5/8/8 b - - 0 9",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kc3 drifts back once more, still too far to matter. b5 gets the pawn moving again now that the path ahead is completely clear."
         },
         {
           "ply": 18,
@@ -5488,7 +5488,7 @@
           "moveUci": "c6b6",
           "fenBefore": "8/8/2K5/1P6/2k5/8/8/8 w - - 1 10",
           "fenAfter": "8/8/1K6/1P6/2k5/8/8/8 b - - 2 10",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Kc4 makes a last approach from behind. Kb6 keeps the king glued to the pawn's side, and there's nothing left for Black's king to do about any of it."
         },
         {
           "ply": 20,
@@ -5659,7 +5659,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/2P5/3k4/8 b - - 0 1",
-          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb4."
+          "coachText": "White's king on a3 already sits right next to Black's undefended knight on b4. Kxb4 wins it for nothing, and with the knight gone, the c3 pawn has no defender left anywhere near it -- this is winning outright, and there's no rush to prove it."
         },
         {
           "ply": 2,
@@ -5676,7 +5676,7 @@
           "moveUci": "b4b3",
           "fenBefore": "8/8/8/8/1K6/2P5/8/3k4 w - - 1 2",
           "fenAfter": "8/8/8/8/8/1KP5/8/3k4 b - - 2 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kd1 heads toward the queenside, still much too far away to threaten the pawn. Kb3 tucks the king back in front of it, content to wait before advancing."
         },
         {
           "ply": 4,
@@ -5693,7 +5693,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1KP5/4k3/8 w - - 3 3",
           "fenAfter": "8/8/8/8/1K6/2P5/4k3/8 b - - 4 3",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Ke2 backtracks toward the center instead. Kb4 steps forward again, staying flexible about when to finally push."
         },
         {
           "ply": 6,
@@ -5710,7 +5710,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/8/8/1K6/2P5/3k4/8 w - - 5 4",
           "fenAfter": "8/8/8/8/2K5/2P5/3k4/8 b - - 6 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Kd2 keeps circling nearby without ever getting close enough to matter. Kc4 shifts onto the pawn's file, ready to lead it forward whenever it's time."
         },
         {
           "ply": 8,
@@ -5727,7 +5727,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/8/2K5/2P5/4k3/8 w - - 7 5",
           "fenAfter": "8/8/8/1K6/8/2P5/4k3/8 b - - 8 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Ke2 drifts away again. Kb5 continues improving the king's position -- every square it controls now is one less thing to worry about later."
         },
         {
           "ply": 10,
@@ -5744,7 +5744,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/8/1K6/8/2P5/8/3k4 w - - 9 6",
           "fenAfter": "8/8/8/8/2K5/2P5/8/3k4 b - - 10 6",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Kd1 returns to the same corner. Kc4 comes back to the pawn's file, patient as ever."
         },
         {
           "ply": 12,
@@ -5761,7 +5761,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/8/2K5/2P5/3k4/8 w - - 11 7",
           "fenAfter": "8/8/8/8/8/1KP5/3k4/8 b - - 12 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Kd2 shadows the king from a distance that never threatens anything. Kb3 answers in kind -- there's no reason to rush a position this comfortably won."
         },
         {
           "ply": 14,
@@ -5778,7 +5778,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/8/8/1KP1k3/8/8 w - - 13 8",
           "fenAfter": "8/8/8/8/8/K1P1k3/8/8 b - - 14 8",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Improve the king and tighten the position one square at a time.\n\nPlay Ka3."
+          "coachText": "Ke3 finally turns toward the center for good. Ka3 steps back, still perfectly placed to support the pawn's eventual push."
         },
         {
           "ply": 16,
@@ -5795,7 +5795,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/8/8/K1Pk4/8/8 w - - 15 9",
           "fenAfter": "8/8/8/8/8/1KPk4/8/8 b - - 16 9",
-          "coachText": "Blockade the most dangerous pawn before hunting the others. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd3 keeps a token presence nearby. Kb3 mirrors it once more; the position hasn't changed in substance since the knight fell."
         },
         {
           "ply": 18,
@@ -5812,7 +5812,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/8/4k3/1KP5/8/8 w - - 17 10",
           "fenAfter": "8/8/8/8/4k3/K1P5/8/8 b - - 18 10",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
+          "coachText": "Ke4 wanders off yet again. Ka3 rounds out the shuffle -- the pawn stays safely on c3, waiting for its moment, with Black never coming close enough to stop it."
         },
         {
           "ply": 20,

@@ -20,7 +20,7 @@
           "moveUci": "b6d4",
           "fenBefore": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/3B4/k7/p1K5/8 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4."
+          "coachText": "White's bishop starts on b6, off to the side, while Black's pawn is one square from queening on a2 with the king on a3 escorting it home. The good news is this bishop is dark-squared — the same colour as a1 — so all it needs to do is reach the a1–h8 diagonal, and whatever piece appears on a1 next turn simply gets captured for free. Bd4 does exactly that in one move, with nothing blocking the diagonal in between. The draw is locked in before Black even gets to push the pawn through."
         },
         {
           "ply": 2,
@@ -156,7 +156,7 @@
           "moveUci": "c3h8",
           "fenBefore": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
           "fenAfter": "7B/8/8/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bh8."
+          "coachText": "White's bishop already sits on the a1–h8 diagonal from c3, meaning it's already covering the square Black's a2 pawn is racing toward — whatever promotes on a1 next move is already lost to a bishop capture. c3 is only two squares from Black's king on a3, though, so there's no reason to leave it somewhere the king could eventually come and harass it. Bh8 slides all the way to the far corner, staying on the exact same diagonal and keeping a1 covered while putting the bishop completely out of the king's reach. The draw doesn't get any safer than parking it there."
         },
         {
           "ply": 2,
@@ -285,7 +285,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/2B5/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bc5+."
+          "coachText": "White's bishop on b4 can't reach the a1 diagonal in time, and the king on c2 can't simply walk to b2 either — that square is right next to Black's king on a3, which isn't legal. Bc5+ solves both problems: it gives check, so Black's king is forced off a3, and once it moves the b2 square opens up for your own king. The pawn is going to queen no matter what, but if your king reaches b2 first it'll simply capture whatever appears on a1, since Black's king is much too far away to defend it. Bc5+ starts that race by winning the tempo you need."
         },
         {
           "ply": 2,
@@ -302,7 +302,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/2B5/k7/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/2B5/k7/8/pK6/8 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka4 was forced by the check, clearing a3 and opening the door to b2. Kb2 walks straight in, now perfectly placed to scoop up the new queen the instant it appears on a1."
         },
         {
           "ply": 4,
@@ -431,7 +431,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/3B4/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd6+."
+          "coachText": "This one holds as a draw too, same idea as before, with the bishop starting on c5 instead: it can't get onto the a1 diagonal before the pawn queens, and the king on c2 can't step to b2 while Black's king sits right next to it on a3. Bd6+ gives check along the same diagonal, kicking the king off a3 so b2 opens up. The pawn will still queen, but if the king gets to b2 first, it just takes whatever lands on a1 for free — Black's king won't be close enough to stop it. Bd6+ buys exactly the tempo needed to make that happen."
         },
         {
           "ply": 2,
@@ -448,7 +448,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/3B4/8/k7/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/3B4/8/k7/8/pK6/8 b - - 3 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Ka4 had to move off a3 to get out of check, and that's all White needed — b2 is free now. Kb2 takes it immediately, ready to capture the new queen the moment it promotes on a1."
         },
         {
           "ply": 4,
@@ -563,7 +563,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1B6/k7/p1K5/8 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bb4+."
+          "coachText": "The bishop starts on a5, and like a check-first-then-advance idea, it can't reach the a1 diagonal in a single move — but a check buys the time needed. Bb4+ forces Black's king off a3, and from b4 the bishop is one step away from c3, where it would cover a1 outright. The pawn is still going to reach a2, but once the bishop lands on that diagonal, whatever promotes there is simply lost to a capture. Bb4+ starts the sequence by winning that first tempo."
         },
         {
           "ply": 2,
@@ -580,7 +580,7 @@
           "moveUci": "b4c3",
           "fenBefore": "8/8/8/8/kB6/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/2B5/p1K5/8 b - - 3 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc3."
+          "coachText": "Ka4 gets out of check but doesn't stop the plan. Bc3 slides onto the a1–h8 diagonal, so now anything that promotes on a1 falls to the bishop immediately — the draw no longer depends on any king race."
         },
         {
           "ply": 4,
@@ -597,7 +597,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/1k6/8/2B5/p1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/1k6/8/2B5/pK6/8 b - - 5 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Kb5 wanders off with nothing to achieve, since the bishop already has a1 covered. Kb2 just brings the king in as well, backing up the bishop so there's no way for Black to create any tricks around the promotion square."
         },
         {
           "ply": 6,
@@ -719,7 +719,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
+          "coachText": "This bishop starts on b1, a light square — a1 is dark, so it could never help control the actual promotion square no matter how it manoeuvres. That doesn't matter here, because the pawn on a2 is sitting right in front of it and White can simply take it. Bxa2 removes the pawn entirely, and even though Black's king on a3 could technically recapture, doing so only trades down to a bare-king draw, so it changes nothing either way. Bxa2 settles the draw immediately."
         },
         {
           "ply": 2,
@@ -736,7 +736,7 @@
           "moveUci": "a2f7",
           "fenBefore": "8/8/8/8/1k6/8/B1K5/8 w - - 1 2",
           "fenAfter": "8/5B2/8/8/1k6/8/2K5/8 b - - 2 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bf7."
+          "coachText": "Kb4 leaves the pawn's square without bothering to recapture, so the bishop is still on the board. Bf7 tucks it away on a long, safe diagonal, well out of the king's reach, since there's nothing left for it to do but stay out of trouble."
         },
         {
           "ply": 4,
@@ -753,7 +753,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/5B2/8/k7/8/8/2K5/8 w - - 3 3",
           "fenAfter": "8/5B2/8/k7/8/2K5/8/8 b - - 4 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Ka5 doesn't threaten anything — there's no target left for Black's king to go after. Kc3 brings your own king toward the centre, just keeping it active since the position can't change."
         },
         {
           "ply": 6,
@@ -770,7 +770,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/5B2/8/1k6/8/2K5/8/8 w - - 5 4",
           "fenAfter": "8/5B2/8/1k6/3K4/8/8/8 b - - 6 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kb5 keeps shadowing your king, but with no pawn left on the board there's nothing to shadow. Kd4 continues forward — any safe, central square works equally well here."
         },
         {
           "ply": 8,
@@ -787,7 +787,7 @@
           "moveUci": "f7h5",
           "fenBefore": "8/5B2/2k5/8/3K4/8/8/8 w - - 7 5",
           "fenAfter": "8/8/2k5/7B/3K4/8/8/8 b - - 8 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh5."
+          "coachText": "Kc6 edges closer, presumably hoping to trap the bishop somewhere, but a light-squared bishop with the whole board to roam is never in real danger. Bh5 simply relocates it further out of the king's path."
         },
         {
           "ply": 10,
@@ -804,7 +804,7 @@
           "moveUci": "h5g4",
           "fenBefore": "8/3k4/8/7B/3K4/8/8/8 w - - 9 6",
           "fenAfter": "8/3k4/8/8/3K2B1/8/8/8 b - - 10 6",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bg4+."
+          "coachText": "Kd7 continues the chase toward the bishop. Bg4+ sidesteps with check, gaining a tempo and forcing the king to spend another move reacting instead of closing in."
         },
         {
           "ply": 12,
@@ -821,7 +821,7 @@
           "moveUci": "g4d7",
           "fenBefore": "8/8/3k4/8/3K2B1/8/8/8 w - - 11 7",
           "fenAfter": "8/3B4/3k4/8/3K4/8/8/8 b - - 12 7",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd7."
+          "coachText": "Kd6 gets out of check, still trailing the bishop around the board. Bd7 keeps dancing just out of reach — with the king a step behind, the bishop is never actually catchable."
         },
         {
           "ply": 14,
@@ -838,7 +838,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/2kB4/8/8/3K4/8/8/8 w - - 13 8",
           "fenAfter": "8/2kB4/8/2K5/8/8/8/8 b - - 14 8",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Kc7 tries a different angle, edging toward d7 instead. Kc5 brings your own king up now too, since there's no danger in centralising while the bishop stays safe."
         },
         {
           "ply": 16,
@@ -855,7 +855,7 @@
           "moveUci": "c5d6",
           "fenBefore": "3k4/3B4/8/2K5/8/8/8/8 w - - 15 9",
           "fenAfter": "3k4/3B4/3K4/8/8/8/8/8 b - - 16 9",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Kd8 retreats, having gotten nowhere near trapping anything. Kd6 continues to centralise — the draw was never in doubt after the pawn came off the board."
         }
       ],
       "planCheckpoints": [],
@@ -990,7 +990,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/B7 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
+          "coachText": "White's bishop already sits on a1 — the exact square Black's pawn needs to reach — so the pawn can physically never promote there while it stays put; this is already a complete blockade. That means the king is completely free to go hunting for the pawn on its own, since the bishop alone holds the draw no matter what. Kc3 starts that hunt, heading toward the queenside to eventually round up the a2 pawn while the bishop keeps blocking any thought of promotion. There's no downside to leaving the bishop exactly where it is."
         },
         {
           "ply": 2,
@@ -1007,7 +1007,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/k7/2K5/p7/B7 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/p1K5/B7 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Ka4 pulls the king toward the queenside to babysit the pawn from a different angle. Kc2 loops back, aiming to swing around toward b3 without letting the two kings cross paths."
         },
         {
           "ply": 4,
@@ -1024,7 +1024,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/8/1k6/8/p1K5/B7 w - - 4 3",
           "fenAfter": "8/8/8/8/1k6/3K4/p7/B7 b - - 5 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Kb4 shifts to guard the pawn from up close. Kd3 sidesteps around, continuing to look for a way in behind the king rather than straight at it."
         },
         {
           "ply": 6,
@@ -1041,7 +1041,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/k7/8/3K4/p7/B7 w - - 6 4",
           "fenAfter": "8/8/8/k7/8/2K5/p7/B7 b - - 7 4",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Ka5 drifts back toward the corner. Kc3 closes back in, now only one king-step from breaking through toward the pawn."
         },
         {
           "ply": 8,
@@ -1058,7 +1058,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/1k6/8/8/2K5/p7/B7 w - - 8 5",
           "fenAfter": "8/8/1k6/8/8/1K6/p7/B7 b - - 9 5",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kb6 abandons the pawn's defence to shadow your king instead — a mistake, since the pawn on a2 is now unguarded. Kb3 heads straight for it."
         },
         {
           "ply": 10,
@@ -1075,7 +1075,7 @@
           "moveUci": "b3a2",
           "fenBefore": "8/8/k7/8/8/1K6/p7/B7 w - - 10 6",
           "fenAfter": "8/8/k7/8/8/8/K7/B7 b - - 0 6",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxa2."
+          "coachText": "Ka6 comes back, but far too late — a2 is undefended and your king is right next to it. Kxa2 simply picks up the pawn, and the position is now an outright dead draw with nothing left for Black to try."
         },
         {
           "ply": 12,
@@ -1092,7 +1092,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/8/8/1k6/8/8/K7/B7 w - - 1 7",
           "fenAfter": "8/8/8/1k6/8/1K6/8/B7 b - - 2 7",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb5 shadows the king again, out of habit more than anything, since there's no pawn left to fight over. Kb3 just keeps the king active — nothing here can change the result now."
         },
         {
           "ply": 14,
@@ -1109,7 +1109,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/k7/8/1K6/8/B7 w - - 3 8",
           "fenAfter": "8/8/8/k7/8/1K6/1B6/8 b - - 4 8",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb2."
+          "coachText": "Ka5 continues drifting with no plan. Bb2 finally steps off a1 — its job as a blockader is done now that the pawn is gone, so it's free to find a more useful diagonal."
         },
         {
           "ply": 16,
@@ -1126,7 +1126,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/k7/8/8/1K6/1B6/8 w - - 5 9",
           "fenAfter": "8/8/k7/8/2K5/8/1B6/8 b - - 6 9",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Ka6 retreats again. Kc4 advances the king, simply improving its position with nothing at stake."
         },
         {
           "ply": 18,
@@ -1143,7 +1143,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/8/1k6/8/2K5/8/1B6/8 w - - 7 10",
           "fenAfter": "8/8/1k6/3K4/8/8/1B6/8 b - - 8 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kb6 tries to stay close. Kd5 continues centralising — there's no way for Black to conjure any winning chances from here."
         },
         {
           "ply": 20,
@@ -1279,7 +1279,7 @@
           "moveUci": "a4c2",
           "fenBefore": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p1B5/K7 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bc2."
+          "coachText": "This one is a draw, and here it's White's king, not the bishop, doing the blockading — the king already sits on a1, so Black's pawn on a2 can never push forward while that square is occupied. With the blockade handled by the king alone, the bishop is completely free to do anything it likes, since it isn't needed for defence at all. Bc2 just starts giving the bishop something useful to do, heading toward the centre where it might eventually help chase Black's king around. There's no risk anywhere in this position as long as the king stays put on a1."
         },
         {
           "ply": 2,
@@ -1296,7 +1296,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/8/1k6/8/p1B5/K7 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/3B4/p7/K7 b - - 3 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd3."
+          "coachText": "Kb4 starts drifting toward the bishop, trying to create some kind of threat. Bd3 just continues touring to a new square — a light-squared bishop with the whole board free is never in danger from a lone king."
         },
         {
           "ply": 4,
@@ -1313,7 +1313,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/k7/8/3B4/p7/K7 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/8/p3B3/K7 b - - 5 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be2."
+          "coachText": "Ka5 keeps pace, still hoping to corner the bishop somewhere. Be2 slides to another safe square, in no hurry since the blockade on a1 makes all of this irrelevant to the result anyway."
         },
         {
           "ply": 6,
@@ -1330,7 +1330,7 @@
           "moveUci": "e2a6",
           "fenBefore": "8/8/1k6/8/8/8/p3B3/K7 w - - 6 4",
           "fenAfter": "8/8/Bk6/8/8/8/p7/K7 b - - 7 4",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Ba6."
+          "coachText": "Kb6 continues the chase. Ba6 hops to a different diagonal, staying comfortably out of reach."
         },
         {
           "ply": 8,
@@ -1347,7 +1347,7 @@
           "moveUci": "a6b7",
           "fenBefore": "8/2k5/B7/8/8/8/p7/K7 w - - 8 5",
           "fenAfter": "8/1Bk5/8/8/8/8/p7/K7 b - - 9 5",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb7."
+          "coachText": "Kc7 closes in again. Bb7 just steps aside — there's no square on the board where this bishop is actually catchable."
         },
         {
           "ply": 10,
@@ -1364,7 +1364,7 @@
           "moveUci": "b7e4",
           "fenBefore": "3k4/1B6/8/8/8/8/p7/K7 w - - 10 6",
           "fenAfter": "3k4/8/8/8/4B3/8/p7/K7 b - - 11 6",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be4."
+          "coachText": "Kd8 gives up on the corner and heads back toward the centre. Be4 recentralises too, since there's nothing to defend and nowhere it needs to hide."
         },
         {
           "ply": 12,
@@ -1381,7 +1381,7 @@
           "moveUci": "e4a8",
           "fenBefore": "4k3/8/8/8/4B3/8/p7/K7 w - - 12 7",
           "fenAfter": "B3k3/8/8/8/8/8/p7/K7 b - - 13 7",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba8."
+          "coachText": "Ke8 tries the kingside corner instead. Ba8 tucks into the opposite corner, still perfectly safe and still irrelevant to the draw, which the king on a1 has already secured."
         },
         {
           "ply": 14,
@@ -1398,7 +1398,7 @@
           "moveUci": "a8f3",
           "fenBefore": "B7/3k4/8/8/8/8/p7/K7 w - - 14 8",
           "fenAfter": "8/3k4/8/8/8/5B2/p7/K7 b - - 15 8",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bf3."
+          "coachText": "Kd7 comes back toward the centre again, no closer to trapping anything. Bf3 keeps wandering — this dance can go on forever without changing anything."
         },
         {
           "ply": 16,
@@ -1415,7 +1415,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/2k5/8/8/8/5B2/p7/K7 w - - 16 9",
           "fenAfter": "8/2k5/8/8/8/5B2/pK6/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Kc7 is nowhere near a2, having spent the whole game chasing a bishop it could never catch. That means it's finally safe to hand the a1 duty over — Kb2 steps off the corner but still attacks a1 directly, so the pawn still can't safely queen even though the king has moved."
         },
         {
           "ply": 18,
@@ -1432,7 +1432,7 @@
           "moveUci": "f3e4",
           "fenBefore": "8/8/3k4/8/8/5B2/pK6/8 w - - 18 10",
           "fenAfter": "8/8/3k4/8/4B3/8/pK6/8 b - - 19 10",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be4."
+          "coachText": "Kd6 still isn't heading back to help the pawn — it's far too late for that anyway. Be4 lets the bishop centralise as well, since the king alone now has everything covered."
         },
         {
           "ply": 20,
@@ -1568,7 +1568,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B7/K7 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
+          "coachText": "White's king already sits on a1, and that does double duty: it looks like Black's king defends the a2 pawn from a3, but recapturing there would put Black's king right next to yours, which isn't legal. That means the pawn is simply free. Bxa2 wins it outright, leaving bishop and king against a bare king — a dead draw with nothing left for Black to work with. Bxa2 settles the whole position in one move."
         },
         {
           "ply": 2,
@@ -1585,7 +1585,7 @@
           "moveUci": "a2f7",
           "fenBefore": "8/8/8/8/k7/8/B7/K7 w - - 1 2",
           "fenAfter": "8/5B2/8/8/k7/8/8/K7 b - - 2 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf7."
+          "coachText": "Ka4 leaves the a2 square, since there's no pawn left to guard anyway. Bf7 tucks the bishop onto a long diagonal, safely out of the way while the kings sort things out."
         },
         {
           "ply": 4,
@@ -1602,7 +1602,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/5B2/8/8/8/k7/8/K7 w - - 3 3",
           "fenAfter": "8/5B2/8/8/8/k7/8/1K6 b - - 4 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
+          "coachText": "Ka3 shuffles back, going nowhere in particular. Kb1 just steps the king off the corner now that there's no blockade duty left."
         },
         {
           "ply": 6,
@@ -1619,7 +1619,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/5B2/8/8/k7/8/8/1K6 w - - 5 4",
           "fenAfter": "8/5B2/8/8/k7/8/K7/8 b - - 6 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Ka4 repeats the same shuffle. Ka2 brings the king forward, simply improving its position since nothing here is under any pressure."
         },
         {
           "ply": 8,
@@ -1636,7 +1636,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/5B2/8/1k6/8/8/K7/8 w - - 7 5",
           "fenAfter": "8/5B2/8/1k6/8/1K6/8/8 b - - 8 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb5 tries to get active, but there's no target to attack. Kb3 continues centralising the king toward the action."
         },
         {
           "ply": 10,
@@ -1653,7 +1653,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/5B2/8/2k5/8/1K6/8/8 w - - 9 6",
           "fenAfter": "8/5B2/8/2k5/8/2K5/8/8 b - - 10 6",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Kc5 keeps drifting. Kc3 matches it, staying close enough to help if anything ever changed."
         },
         {
           "ply": 12,
@@ -1670,7 +1670,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/5B2/8/1k6/8/2K5/8/8 w - - 11 7",
           "fenAfter": "8/5B2/8/1k6/3K4/8/8/8 b - - 12 7",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Kb5 doubles back again. Kd4 advances further, taking more central squares since there's no downside to it."
         },
         {
           "ply": 14,
@@ -1687,7 +1687,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/5B2/8/8/k2K4/8/8/8 w - - 13 8",
           "fenAfter": "8/5B2/8/2K5/k7/8/8/8 b - - 14 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Ka4 goes back to the corner. Kc5 keeps pushing forward — the draw was locked in the moment the pawn came off the board."
         },
         {
           "ply": 16,
@@ -1704,7 +1704,7 @@
           "moveUci": "f7b3",
           "fenBefore": "8/5B2/8/k1K5/8/8/8/8 w - - 15 9",
           "fenAfter": "8/8/8/k1K5/8/1B6/8/8 b - - 16 9",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb3."
+          "coachText": "Ka5 continues wandering with no plan. Bb3 repositions the bishop to a fresh diagonal, just to keep it flexible."
         },
         {
           "ply": 18,
@@ -1721,7 +1721,7 @@
           "moveUci": "b3d5",
           "fenBefore": "8/8/k7/2K5/8/1B6/8/8 w - - 17 10",
           "fenAfter": "8/8/k7/2KB4/8/8/8/8 b - - 18 10",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd5."
+          "coachText": "Ka6 retreats again. Bd5 centralises the bishop as well — there's nothing on the board that can trouble this position now."
         },
         {
           "ply": 20,
@@ -1885,7 +1885,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/B1K5/k7 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
+          "coachText": "Black's own king is doing something unusual here — it's standing right on a1, its own pawn's promotion square, which means the pawn could never have queened there anyway even without any help from White. That barely matters, since Bxa2 simply wins the pawn outright regardless. Black will recapture with Kxa2, but that's completely fine: two bare kings can never produce a result other than a draw. Bxa2 settles the game immediately, however Black responds."
         },
         {
           "ply": 2,
@@ -1902,7 +1902,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/8/8/8/8/8/k1K5/8 w - - 0 2",
           "fenAfter": "8/8/8/8/8/8/k7/3K4 b - - 1 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd1."
+          "coachText": "Kxa2 trades the bishop for the pawn, leaving just two kings on the board — a position no one can ever win. Kd1 is simply a safe waiting move; at this point literally any legal king move keeps the draw exactly the same."
         },
         {
           "ply": 4,
@@ -1919,7 +1919,7 @@
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/8/8/k7/8/3K4 w - - 2 3",
           "fenAfter": "8/8/8/8/8/k7/2K5/8 b - - 3 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Ka3 wanders back toward the corner — there's genuinely nothing else to try. Kc2 just returns as well; two bare kings can shuffle forever without the result ever changing."
         },
         {
           "ply": 6,
@@ -1936,7 +1936,7 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/1k6/8/2K5/8 w - - 4 4",
           "fenAfter": "8/8/8/8/1k6/8/3K4/8 b - - 5 4",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kd2."
+          "coachText": "Kb4 tries a different square, still hoping to find something. Kd2 keeps the king safely centralised, which is all that's needed."
         },
         {
           "ply": 8,
@@ -1953,7 +1953,7 @@
           "moveUci": "d2e3",
           "fenBefore": "8/8/8/8/2k5/8/3K4/8 w - - 6 5",
           "fenAfter": "8/8/8/8/2k5/4K3/8/8 b - - 7 5",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
+          "coachText": "Kc4 edges closer, but there's no way to actually attack a lone king. Ke3 continues forward — proximity means nothing when neither side has any material to work with."
         },
         {
           "ply": 10,
@@ -1970,7 +1970,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/3k4/8/4K3/8/8 w - - 8 6",
           "fenAfter": "8/8/8/3k4/5K2/8/8/8 b - - 9 6",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
+          "coachText": "Kd5 keeps shadowing. Kf4 simply keeps moving; the draw has been locked in since the moment the pawn was captured."
         },
         {
           "ply": 12,
@@ -1987,7 +1987,7 @@
           "moveUci": "f4g4",
           "fenBefore": "8/8/4k3/8/5K2/8/8/8 w - - 10 7",
           "fenAfter": "8/8/4k3/8/6K1/8/8/8 b - - 11 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Ke6 continues to follow. Kg4 carries on wandering the board — there's nothing either side can do to change this."
         },
         {
           "ply": 14,
@@ -2004,7 +2004,7 @@
           "moveUci": "g4f5",
           "fenBefore": "8/8/3k4/8/6K1/8/8/8 w - - 12 8",
           "fenAfter": "8/8/3k4/5K2/8/8/8/8 b - - 13 8",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
+          "coachText": "Kd6 tries yet another angle. Kf5 answers with any safe square; the position simply can't be won by anyone."
         },
         {
           "ply": 16,
@@ -2021,7 +2021,7 @@
           "moveUci": "f5f4",
           "fenBefore": "8/3k4/8/5K2/8/8/8/8 w - - 14 9",
           "fenAfter": "8/3k4/8/8/5K2/8/8/8 b - - 15 9",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Kd7 keeps pacing. Kf4 does the same — this is as drawn as chess positions get."
         },
         {
           "ply": 18,
@@ -2038,7 +2038,7 @@
           "moveUci": "f4f5",
           "fenBefore": "2k5/8/8/8/5K2/8/8/8 w - - 16 10",
           "fenAfter": "2k5/8/8/5K2/8/8/8/8 b - - 17 10",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Kc8 heads for the far corner instead. Kf5 stays centralised, since there's nothing left on the board worth reacting to."
         },
         {
           "ply": 20,
@@ -2146,7 +2146,7 @@
           "moveUci": "b3a2",
           "fenBefore": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
+          "coachText": "White's bishop on b3 is light-squared, so it could never control the dark a1 promotion square directly — but it doesn't need to, since the a2 pawn is just sitting there for the taking. Bxa2 wins it outright; even though Black's king on a3 could technically recapture, doing so only trades down to a bare-king draw, so it changes nothing either way. From here it's simply bishop and king holding a position Black has no way to disturb. Bxa2 secures the draw immediately."
         },
         {
           "ply": 2,
@@ -2163,7 +2163,7 @@
           "moveUci": "a2c4",
           "fenBefore": "8/8/8/8/k7/8/B1K5/8 w - - 1 2",
           "fenAfter": "8/8/8/8/k1B5/8/2K5/8 b - - 2 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc4."
+          "coachText": "Ka4 leaves the pawn's old square without bothering to recapture. Bc4 relocates the bishop to a fresh diagonal, safely away from the king."
         },
         {
           "ply": 4,
@@ -2180,7 +2180,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/8/1kB5/8/2K5/8 w - - 3 3",
           "fenAfter": "8/8/8/1B6/1k6/8/2K5/8 b - - 4 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb5."
+          "coachText": "Kb4 keeps pace with the bishop, still hoping to trap it somewhere. Bb5 just slides one more square along — a bishop with room to roam is never actually catchable by a lone king."
         },
         {
           "ply": 6,
@@ -2197,7 +2197,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/1Bk5/8/8/2K5/8 w - - 5 4",
           "fenAfter": "8/8/8/1Bk5/8/3K4/8/8 b - - 6 4",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Kc5 abandons the chase and heads toward your king instead. Kd3 meets it halfway, since there's no reason to avoid contact when the position can't be lost."
         },
         {
           "ply": 8,
@@ -2214,7 +2214,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/8/8/1B1k4/8/3K4/8/8 w - - 7 5",
           "fenAfter": "8/8/2B5/3k4/8/3K4/8/8 b - - 8 5",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bc6+."
+          "coachText": "Kd5 continues advancing into the centre. Bc6+ meets it with a check, gaining a tempo and nudging the king off to the side."
         },
         {
           "ply": 10,
@@ -2231,7 +2231,7 @@
           "moveUci": "c6f3",
           "fenBefore": "8/8/2B5/4k3/8/3K4/8/8 w - - 9 6",
           "fenAfter": "8/8/8/4k3/8/3K1B2/8/8 b - - 10 6",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
+          "coachText": "Ke5 steps out of check. Bf3 keeps the bishop mobile, staying safely away from both kings."
         },
         {
           "ply": 12,
@@ -2248,7 +2248,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/3k4/8/8/3K1B2/8/8 w - - 11 7",
           "fenAfter": "8/8/3k4/8/3K4/5B2/8/8 b - - 12 7",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kd6 circles back around. Kd4 advances your own king further, comfortable getting close since there's no danger left on the board."
         },
         {
           "ply": 14,
@@ -2265,7 +2265,7 @@
           "moveUci": "f3g4",
           "fenBefore": "8/4k3/8/8/3K4/5B2/8/8 w - - 13 8",
           "fenAfter": "8/4k3/8/8/3K2B1/8/8/8 b - - 14 8",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg4."
+          "coachText": "Ke7 tries the kingside instead. Bg4 relocates once more, still untouchable."
         },
         {
           "ply": 16,
@@ -2282,7 +2282,7 @@
           "moveUci": "g4d7",
           "fenBefore": "3k4/8/8/8/3K2B1/8/8/8 w - - 15 9",
           "fenAfter": "3k4/3B4/8/8/3K4/8/8/8 b - - 16 9",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd7."
+          "coachText": "Kd8 heads for the back rank. Bd7 keeps shadowing safely, still on a diagonal the king can never reach in time."
         },
         {
           "ply": 18,
@@ -2299,7 +2299,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2kB4/8/8/3K4/8/8/8 w - - 17 10",
           "fenAfter": "8/2kB4/8/3K4/8/8/8/8 b - - 18 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Kc7 comes back toward the centre. Kd5 just continues centralising your own king — nothing here has changed since the pawn came off the board."
         },
         {
           "ply": 20,
@@ -2442,7 +2442,7 @@
           "moveUci": "b5f1",
           "fenBefore": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K4B2 b - - 1 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf1."
+          "coachText": "This position is a draw: White's king already occupies a1, so the pawn on a2 is physically stuck — it can never push forward while the king sits there. That means the bishop has no defensive job at all; it's completely free to move anywhere on the board. Bf1 starts wandering it toward the kingside, since there's zero risk in leaving the queenside exactly as it is. As long as the king doesn't abandon a1 while the pawn's still defended, nothing Black does here can change the result."
         },
         {
           "ply": 2,
@@ -2459,7 +2459,7 @@
           "moveUci": "f1b5",
           "fenBefore": "8/8/8/8/8/1k6/p7/K4B2 w - - 2 2",
           "fenAfter": "8/8/8/1B6/8/1k6/p7/K7 b - - 3 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb5."
+          "coachText": "Kb3 leaves a3 to start chasing the bishop, giving up on guarding the a2 pawn directly. Bb5 comes back toward the queenside — and now that Black's king has wandered off, the pawn is about to become an easy target."
         },
         {
           "ply": 4,
@@ -2476,7 +2476,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/1B6/1k6/8/p7/K7 w - - 4 3",
           "fenAfter": "8/8/8/1B6/1k6/8/K7/8 b - - 0 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa2."
+          "coachText": "Kb4 keeps chasing the bishop instead of coming back to defend a2, leaving the pawn completely undefended. Kxa2 simply steps off a1 and collects it for free — the position is now bishop and king against a bare king."
         },
         {
           "ply": 6,
@@ -2493,7 +2493,7 @@
           "moveUci": "b5d7",
           "fenBefore": "8/8/8/1B6/8/2k5/K7/8 w - - 1 4",
           "fenAfter": "8/3B4/8/8/8/2k5/K7/8 b - - 2 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd7."
+          "coachText": "Kc3 continues drifting toward your king, with nothing left to actually threaten. Bd7 relocates to a fresh diagonal, safely out of the way."
         },
         {
           "ply": 8,
@@ -2510,7 +2510,7 @@
           "moveUci": "d7h3",
           "fenBefore": "8/3B4/8/8/8/8/K1k5/8 w - - 3 5",
           "fenAfter": "8/8/8/8/8/7B/K1k5/8 b - - 4 5",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh3."
+          "coachText": "Kc2 keeps closing in on your king, but a lone king can't do anything even in close quarters. Bh3 tucks the bishop into the far corner, well out of any trouble."
         },
         {
           "ply": 10,
@@ -2527,7 +2527,7 @@
           "moveUci": "h3f5",
           "fenBefore": "8/8/8/8/8/7B/K2k4/8 w - - 5 6",
           "fenAfter": "8/8/8/5B2/8/8/K2k4/8 b - - 6 6",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf5."
+          "coachText": "Kd2 wanders past, still without any real target. Bf5 recentralises the bishop — there's no urgency to hide it anymore since it can't be caught."
         },
         {
           "ply": 12,
@@ -2544,7 +2544,7 @@
           "moveUci": "f5b1",
           "fenBefore": "8/8/8/5B2/8/4k3/K7/8 w - - 7 7",
           "fenAfter": "8/8/8/8/8/4k3/K7/1B6 b - - 8 7",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb1."
+          "coachText": "Ke3 continues its aimless circuit. Bb1 relocates again, simply keeping the bishop flexible while nothing on the board is at stake."
         },
         {
           "ply": 14,
@@ -2561,7 +2561,7 @@
           "moveUci": "b1h7",
           "fenBefore": "8/8/8/8/3k4/8/K7/1B6 w - - 9 8",
           "fenAfter": "8/7B/8/8/3k4/8/K7/8 b - - 10 8",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh7."
+          "coachText": "Kd4 heads back toward the queenside. Bh7 tucks into the opposite corner, comfortably safe regardless of where Black's king wanders."
         },
         {
           "ply": 16,
@@ -2578,7 +2578,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/7B/8/8/8/4k3/K7/8 w - - 11 9",
           "fenAfter": "8/7B/8/8/8/1K2k3/8/8 b - - 12 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Ke3 doubles back again, going nowhere. Kb3 brings your own king forward — completely safe, since there is no material left for Black to fight with."
         },
         {
           "ply": 18,
@@ -2595,7 +2595,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/7B/8/8/8/1K6/5k2/8 w - - 13 10",
           "fenAfter": "8/7B/8/8/2K5/8/5k2/8 b - - 14 10",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Kf2 heads off toward the kingside corner instead. Kc4 just continues centralising; the draw has been settled since the pawn came off the board."
         },
         {
           "ply": 20,
@@ -2759,7 +2759,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/8/1k1K4/b7/8/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
+          "coachText": "Black's defence here relies on a bishop that's simply the wrong colour — a3 is dark, but this pawn is heading for c8, a light square, so the bishop was never actually going to be able to block it. On top of that, Black's king on b4 isn't close enough to catch the pawn on its own: count the squares to c8 and it's already too far away, no matter what White's king does. That means the win doesn't need any special technique at all — the pawn is simply going to walk home by itself. c6 just gets it moving."
         },
         {
           "ply": 2,
@@ -2776,7 +2776,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/1k6/3K4/b7/8/8 w - - 1 2",
           "fenAfter": "8/2P5/8/1k6/3K4/b7/8/8 b - - 0 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Gain a rank with the pawn, but keep the escort close.\n\nPlay c7."
+          "coachText": "Kb5 tries to close the distance, but it's still outside the square the pawn needs to cross. c7 keeps marching — one step from queening, and there's nothing that can intervene."
         },
         {
           "ply": 4,
@@ -2793,7 +2793,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/1k6/8/3K4/b7/8/8 w - - 1 3",
           "fenAfter": "2Q5/8/1k6/8/3K4/b7/8/8 b - - 0 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q."
+          "coachText": "Kb6 arrives a move too late, as it always was going to. c8=Q simply promotes; the race was decided before it even started."
         }
       ],
       "planCheckpoints": [],
@@ -2823,7 +2823,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/2k5/b7/8/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
+          "coachText": "White wins this one the same way as the other pawn breaks: Black's bishop sits on a3, a dark square, while this pawn is heading for c8, a light one — it was never going to be able to help. Black's king on c4 is close, but still outside the reach needed to catch a pawn escorted by White's own king on e5. c6 just gets the pawn moving; there's no defence available that changes the outcome."
         },
         {
           "ply": 2,
@@ -2840,7 +2840,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/1k2K3/8/b7/8/8 w - - 1 2",
           "fenAfter": "8/2P5/8/1k2K3/8/b7/8/8 b - - 0 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
+          "coachText": "Kb5 keeps chasing, but the king on e5 has this covered from behind. c7 continues forward — one step from home."
         },
         {
           "ply": 4,
@@ -2857,7 +2857,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/2P5/8/4K3/1k6/b7/8/8 w - - 1 3",
           "fenAfter": "8/2P5/8/8/1k1K4/b7/8/8 b - - 2 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Kb4 tries to slip around to stop the pawn from the front instead. Kd4 simply keeps the king close enough to help if it's ever needed, with zero risk since the queening square is already completely safe."
         },
         {
           "ply": 6,
@@ -2874,7 +2874,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/8/1k6/3K4/b7/8/8 w - - 3 4",
           "fenAfter": "2Q5/8/8/1k6/3K4/b7/8/8 b - - 0 4",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
+          "coachText": "Kb5 is still nowhere near close enough to interfere. c8=Q finishes the job — the pawn simply walks home."
         }
       ],
       "planCheckpoints": [],
@@ -2946,7 +2946,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/1k6/b7/8/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
+          "coachText": "This is winning for White: Black's bishop on a3 offers some check ideas along the long diagonal, but it's still the wrong colour to ever stand on c8, where this pawn is heading. Black's king on b4 is also too far to catch it once White's own king shepherds it forward from e5. c6 starts the pawn on its way; nothing here can actually stop it from queening eventually."
         },
         {
           "ply": 2,
@@ -2963,7 +2963,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/2P5/4K3/1k6/8/1b6/8 w - - 1 2",
           "fenAfter": "8/8/2P5/3K4/1k6/8/1b6/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bb2+ catches your king with a check along the long diagonal, the bishop's one moment of real activity all game. Kd5 simply steps aside, losing no time at all since the pawn's march hasn't been slowed."
         },
         {
           "ply": 4,
@@ -2980,7 +2980,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/2P5/3K4/k7/8/1b6/8 w - - 3 3",
           "fenAfter": "8/8/2P5/8/k3K3/8/1b6/8 b - - 4 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
+          "coachText": "Ka4 keeps drifting away from the action. Ke4 brings the king back toward the pawn's path, ready to help escort it home if it's ever needed."
         },
         {
           "ply": 6,
@@ -2997,7 +2997,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/8/k2bK3/8/8/8 w - - 5 4",
           "fenAfter": "8/2P5/8/8/k2bK3/8/8/8 b - - 0 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Gain a rank with the pawn, but keep the escort close.\n\nPlay c7."
+          "coachText": "Bd4 finally gets in front of things, sitting on the pawn's diagonal, but it still doesn't touch c7 or c8 directly. c7 pushes on regardless — one step from queening and completely unbothered."
         },
         {
           "ply": 8,
@@ -3014,7 +3014,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/1b6/8/k3K3/8/8/8 w - - 1 5",
           "fenAfter": "2Q5/8/1b6/8/k3K3/8/8/8 b - - 0 5",
-          "coachText": "The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
+          "coachText": "Bb6 attacks c7 at last, the first real threat the bishop has managed all game — but it's a move too late, since the pawn isn't stopping there. c8=Q promotes straight past it: that diagonal never touches c8, so the new queen arrives completely safe."
         }
       ],
       "planCheckpoints": [],
@@ -3079,7 +3079,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb3."
+          "coachText": "Black's bishop tried to blockade on b3, but that square was covered by your own pawn — cxb3 just captures it outright, and the c-pawn becomes a b-pawn in the process. With the only real defender gone, Black's bare king has no way to catch this pawn: it can chase, but it's already behind in the race. cxb3 turns what looked like a defended position into a simple, winning pawn advance."
         },
         {
           "ply": 2,
@@ -3096,7 +3096,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1P6/1k6/3K4 w - - 1 2",
           "fenAfter": "8/8/8/8/1P6/8/1k6/3K4 b - - 0 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
+          "coachText": "Kb2 comes up to chase the pawn from behind, but it's already a step behind. b4 just keeps advancing — the king can follow, but it can never get in front."
         },
         {
           "ply": 4,
@@ -3113,7 +3113,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/3K4 w - - 1 3",
           "fenAfter": "8/8/8/1P6/8/1k6/8/3K4 b - - 0 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Kb3 continues the chase along the same file. b5 stays a step ahead, exactly as before."
         },
         {
           "ply": 6,
@@ -3130,7 +3130,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k5/8/8/3K4 w - - 1 4",
           "fenAfter": "8/8/1P6/8/2k5/8/8/3K4 b - - 0 4",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
+          "coachText": "Kc4 tries cutting across to get ahead of the pawn instead of following it. b6 pushes on regardless — the pawn only needs two more moves and nothing has come close to stopping it."
         },
         {
           "ply": 8,
@@ -3147,7 +3147,7 @@
           "moveUci": "d1c1",
           "fenBefore": "8/8/1P6/8/8/1k6/8/3K4 w - - 1 5",
           "fenAfter": "8/8/1P6/8/8/1k6/8/2K5 b - - 2 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Kb3 doubles back toward the queenside. Kc1 brings your own king along too, just in case there's ever any need to help usher the pawn the rest of the way."
         },
         {
           "ply": 10,
@@ -3164,7 +3164,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/1P6/8/k7/8/8/2K5 w - - 3 6",
           "fenAfter": "8/8/1P6/8/k7/8/2K5/8 b - - 4 6",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Ka4 tries yet another angle, still hopeless. Kc2 continues forward, comfortably supporting the pawn's last few steps."
         },
         {
           "ply": 12,
@@ -3181,7 +3181,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/k7/8/8/2K5/8 w - - 5 7",
           "fenAfter": "8/1P6/8/k7/8/8/2K5/8 b - - 0 7",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
+          "coachText": "Ka5 is nowhere near b8, and never was going to be. b7 pushes to the seventh rank — one step from queening."
         },
         {
           "ply": 14,
@@ -3198,7 +3198,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/1k6/8/8/2K5/8 w - - 1 8",
           "fenAfter": "1Q6/8/8/1k6/8/8/2K5/8 b - - 0 8",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q+."
+          "coachText": "Kb5 finally arrives close to the action, but far too late. b8=Q+ promotes with check, the exclamation point on a race Black could never have won."
         }
       ],
       "planCheckpoints": [],
@@ -3312,7 +3312,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb2."
+          "coachText": "Black's bishop on b2 was meant to blockade the pawn, but it's simply undefended, sitting two squares from Black's king on d1. Kxb2 just takes it for free, and material aside, this reduces the whole position to king and pawn versus a bare king — about as clean a winning technique as endgames get. The plan from here is simple: keep the king ahead of or beside the pawn, take the opposition if Black's king tries to block, and walk it home. Kxb2 gets that started immediately."
         },
         {
           "ply": 2,
@@ -3329,7 +3329,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/8/1KPk4/8 w - - 1 2",
           "fenAfter": "8/8/8/8/8/2P5/1K1k4/8 b - - 0 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Gain a rank with the pawn, but keep the escort close.\n\nPlay c3."
+          "coachText": "Kd2 comes back to try to blockade the pawn's path directly. c3 just advances — the king on b2 is already close enough to support it, and Black's lone king can't hold back a pawn with that kind of backup."
         },
         {
           "ply": 4,
@@ -3346,7 +3346,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/8/2P5/1K2k3/8 w - - 1 3",
           "fenAfter": "8/8/8/8/8/2P5/2K1k3/8 b - - 2 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Ke2 sidesteps, unable to get in front of the pawn without walking into your king. Kc2 tucks the king in just ahead of the pawn, clearing the way for it to keep marching."
         },
         {
           "ply": 6,
@@ -3363,7 +3363,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/2P1k3/2K5/8 w - - 3 4",
           "fenAfter": "8/8/8/8/8/1KP1k3/8/8 b - - 4 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Ke3 keeps circling, looking for any way around. Kb3 simply improves the king's position — there's no route past it that actually threatens anything."
         },
         {
           "ply": 8,
@@ -3380,7 +3380,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/8/8/1KP5/4k3/8 w - - 5 5",
           "fenAfter": "8/8/8/8/2K5/2P5/4k3/8 b - - 6 5",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Ke2 doubles back again. Kc4 advances the king further up the board, continuing to shepherd the pawn without any urgency."
         },
         {
           "ply": 10,
@@ -3397,7 +3397,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/8/8/8/2K5/2P1k3/8/8 w - - 7 6",
           "fenAfter": "8/8/8/3K4/8/2P1k3/8/8 b - - 8 6",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Ke3 keeps shadowing from a distance. Kd5 centralises further, well ahead of schedule for escorting the pawn the rest of the way."
         },
         {
           "ply": 12,
@@ -3414,7 +3414,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/3K4/8/2P2k2/8/8 w - - 9 7",
           "fenAfter": "8/8/8/3K4/2P5/5k2/8/8 b - - 0 7",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Move the pawn while the defender is tied to stopping it.\n\nPlay c4."
+          "coachText": "Kf3 has given up on the queenside entirely. c4 advances the pawn now that the coast is clear."
         },
         {
           "ply": 14,
@@ -3431,7 +3431,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/3K4/2P3k1/8/8/8 w - - 1 8",
           "fenAfter": "8/8/8/4K3/2P3k1/8/8/8 b - - 2 8",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Kg4 wanders off toward the kingside corner. Ke5 just continues centralising the king — there's nothing left on the board that can contest this."
         },
         {
           "ply": 16,
@@ -3448,7 +3448,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4K3/2P5/5k2/8/8 w - - 3 9",
           "fenAfter": "8/8/8/8/2PK4/5k2/8/8 b - - 4 9",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Kf3 comes back, still with no plan. Kd4 repositions to stay close to the pawn's path, ready to escort it the rest of the way whenever needed."
         },
         {
           "ply": 18,
@@ -3465,7 +3465,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/8/2PK1k2/8/8/8 w - - 5 10",
           "fenAfter": "8/8/8/3K4/2P2k2/8/8/8 b - - 6 10",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Kf4 continues its aimless wandering. Kd5 holds a strong central post — the win here was never really in doubt once the bishop came off the board."
         },
         {
           "ply": 20,
@@ -3636,7 +3636,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb2."
+          "coachText": "Same defensive idea as the other pawn breaks, and the same flaw: the bishop on b2 is undefended, two squares from Black's king on d1. Kxb2 wins it outright, turning this into the simplest kind of winning endgame — king and pawn against a bare king. From here the plan is just to keep the king in front of or beside the pawn and walk it home, meeting any attempt at a blockade with the opposition. Kxb2 clears the only obstacle standing in the way."
         },
         {
           "ply": 2,
@@ -3653,7 +3653,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/8/1KPk4/8 w - - 1 2",
           "fenAfter": "8/8/8/8/8/2P5/1K1k4/8 b - - 0 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Move the pawn while the defender is tied to stopping it.\n\nPlay c3."
+          "coachText": "Kd2 tries to get back in front of the pawn. c3 advances anyway — your king on b2 is already close enough to keep it protected."
         },
         {
           "ply": 4,
@@ -3670,7 +3670,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/2P5/1K6/3k4 w - - 1 3",
           "fenAfter": "8/8/8/8/8/1KP5/8/3k4 b - - 2 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Kd1 shuffles back without making any progress. Kb3 brings the king further up, continuing to escort the pawn forward."
         },
         {
           "ply": 6,
@@ -3687,7 +3687,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1KP5/8/2k5 w - - 3 4",
           "fenAfter": "8/8/8/8/1K6/2P5/8/2k5 b - - 4 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
+          "coachText": "Kc1 tries the other side instead. Kb4 keeps climbing the board alongside the pawn."
         },
         {
           "ply": 8,
@@ -3704,7 +3704,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/8/8/1K6/2P5/2k5/8 w - - 5 5",
           "fenAfter": "8/8/8/8/2K5/2P5/2k5/8 b - - 6 5",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Kc2 gets close to your king, but a lone king creates no threats at all. Kc4 simply advances past it."
         },
         {
           "ply": 10,
@@ -3721,7 +3721,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/8/8/2K5/2P5/1k6/8 w - - 7 6",
           "fenAfter": "8/8/8/8/1K6/2P5/1k6/8 b - - 8 6",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
+          "coachText": "Kb2 keeps tailing your king rather than the pawn. Kb4 continues forward regardless — there's nothing here that can actually slow things down."
         },
         {
           "ply": 12,
@@ -3738,7 +3738,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/1K6/2P5/8/1k6 w - - 9 7",
           "fenAfter": "8/8/8/8/1KP5/8/8/1k6 b - - 0 7",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Advance the pawn while the pieces still support its route.\n\nPlay c4."
+          "coachText": "Kb1 drifts even further from where it needs to be. c4 pushes the pawn on, since the king has this covered."
         },
         {
           "ply": 14,
@@ -3755,7 +3755,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1KP5/8/2k5/8 w - - 1 8",
           "fenAfter": "8/8/8/K7/2P5/8/2k5/8 b - - 2 8",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Kc2 comes back one more time, still hopeless. Ka5 sidesteps around, making room to escort the pawn up the a/b-file corridor."
         },
         {
           "ply": 16,
@@ -3772,7 +3772,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/8/K7/2P5/1k6/8/8 w - - 3 9",
           "fenAfter": "8/8/8/1K6/2P5/1k6/8/8 b - - 4 9",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Kb3 tries to cut across again. Kb5 just continues past it — the king has full control of this pawn's path."
         },
         {
           "ply": 18,
@@ -3789,7 +3789,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/1K6/2P5/k7/8/8 w - - 5 10",
           "fenAfter": "8/8/8/1KP5/8/k7/8/8 b - - 0 10",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
+          "coachText": "Ka3 is nowhere near the pawn now. c5 advances again, closing in on promotion."
         },
         {
           "ply": 20,
@@ -3932,7 +3932,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/3P4/8/1k1K4 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxd3."
+          "coachText": "Black's bishop tried blockading from d3, but nothing defends it — cxd3 just wins it, and the pawn becomes a d-pawn in the process. With the bishop gone, this is again a simple king-and-pawn win: keep the king ahead of the pawn, meet any blockade with the opposition, and march it home. cxd3 removes the only obstacle in one move, and Black's king on b1 is much too far away to ever get back in time."
         },
         {
           "ply": 2,
@@ -3949,7 +3949,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/8/3P4/1k6/3K4 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3P4/1k2K3/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kb2 tries to come back and help, far too late to matter. Ke2 brings the king up alongside the pawn, ready to escort it forward."
         },
         {
           "ply": 4,
@@ -3966,7 +3966,7 @@
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/8/8/k2P4/4K3/8 w - - 3 3",
           "fenAfter": "8/8/8/8/8/k2P1K2/8/8 b - - 4 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
+          "coachText": "Ka3 wanders off in the wrong direction entirely. Kf3 continues centralising ahead of the pawn."
         },
         {
           "ply": 6,
@@ -3983,7 +3983,7 @@
           "moveUci": "f3e4",
           "fenBefore": "8/8/8/8/k7/3P1K2/8/8 w - - 5 4",
           "fenAfter": "8/8/8/8/k3K3/3P4/8/8 b - - 6 4",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Ka4 keeps drifting further away. Ke4 advances the king, well ahead of Black's king in the race to support the pawn."
         },
         {
           "ply": 8,
@@ -4000,7 +4000,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/1k6/4K3/3P4/8/8 w - - 7 5",
           "fenAfter": "8/8/8/1k2K3/8/3P4/8/8 b - - 8 5",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Kb5 finally turns back toward the action, but it's an enormous distance to cover. Ke5 gets the king in front of the pawn, exactly where it needs to be."
         },
         {
           "ply": 10,
@@ -4017,7 +4017,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2k1K3/8/3P4/8/8 w - - 9 6",
           "fenAfter": "8/8/8/2k1K3/3P4/8/8/8 b - - 0 6",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Give check and make the king move before it can organise any counterplay.\n\nPlay d4+."
+          "coachText": "Kc5 arrives just in time to be inconvenient rather than actually threatening — but the king does get a check in return. d4+ pushes forward with tempo, forcing Black's king to react instead of interfering with the pawn's path."
         },
         {
           "ply": 12,
@@ -4034,7 +4034,7 @@
           "moveUci": "e5d6",
           "fenBefore": "8/8/8/4K3/1k1P4/8/8/8 w - - 1 7",
           "fenAfter": "8/8/3K4/8/1k1P4/8/8/8 b - - 2 7",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
+          "coachText": "Kb4 steps out of the way. Kd6 brings the king around to shepherd the pawn the rest of the way home."
         },
         {
           "ply": 14,
@@ -4051,7 +4051,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/3K4/8/3P4/2k5/8/8 w - - 3 8",
           "fenAfter": "8/8/8/4K3/3P4/2k5/8/8 b - - 4 8",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
+          "coachText": "Kc3 tries circling behind. Ke5 repositions, keeping the king flexible enough to meet any approach."
         },
         {
           "ply": 16,
@@ -4068,7 +4068,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/4K3/3P4/8/1k6/8 w - - 5 9",
           "fenAfter": "8/8/8/3PK3/8/8/1k6/8 b - - 0 9",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Move the pawn while the defender is tied to stopping it.\n\nPlay d5."
+          "coachText": "Kb2 gives up on the centre and heads back toward the corner. d5 advances again, with the king in full control of the situation."
         },
         {
           "ply": 18,
@@ -4085,7 +4085,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3PK3/8/8/8/2k5 w - - 1 10",
           "fenAfter": "8/8/3P4/4K3/8/8/8/2k5 b - - 0 10",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Advance the pawn while the pieces still support its route.\n\nPlay d6."
+          "coachText": "Kc1 is nowhere close now. d6 pushes on, one step closer to the coronation."
         },
         {
           "ply": 20,
@@ -4214,7 +4214,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
+          "coachText": "Black's bishop tries to hold the blockade on b4, but Black's king on c2 is too far to actually defend it — cxb4 just wins the piece, and the pawn shifts to the b-file in the process. From here it's king and pawn versus a bare king, a textbook win as long as the king stays close enough to shepherd the pawn home. cxb4 removes the only real defence in one move."
         },
         {
           "ply": 2,
@@ -4231,7 +4231,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/4K3/8/2k5 w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/4K3/8/2k5 b - - 0 2",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
+          "coachText": "Kc1 retreats, with nothing left to contest. b5 advances again, since there's no rush needed but no reason to wait either."
         },
         {
           "ply": 4,
@@ -4248,7 +4248,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/1P6/8/4K3/2k5/8 w - - 1 3",
           "fenAfter": "8/8/8/1P6/8/5K2/2k5/8 b - - 2 3",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Kc2 shadows your king instead of the pawn. Kf3 just continues improving position — a lone king poses no danger up close."
         },
         {
           "ply": 6,
@@ -4265,7 +4265,7 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/1P6/8/5K2/8/3k4 w - - 3 4",
           "fenAfter": "8/8/8/1P6/8/4K3/8/3k4 b - - 4 4",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
+          "coachText": "Kd1 tries a different angle. Ke3 comes back to the centre, in no hurry since the win here doesn't depend on speed."
         },
         {
           "ply": 8,
@@ -4282,7 +4282,7 @@
           "moveUci": "e3e2",
           "fenBefore": "8/8/8/1P6/8/4K3/8/2k5 w - - 5 5",
           "fenAfter": "8/8/8/1P6/8/8/4K3/2k5 b - - 6 5",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Kc1 doubles back again. Ke2 just keeps the king active — there's nothing on the board that can punish taking a slower route."
         },
         {
           "ply": 10,
@@ -4299,7 +4299,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/1P6/8/8/2k1K3/8 w - - 7 6",
           "fenAfter": "8/8/8/1P6/8/4K3/2k5/8 b - - 8 6",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
+          "coachText": "Kc2 repeats the same shuffle. Ke3 mirrors it, since none of this changes the eventual result."
         },
         {
           "ply": 12,
@@ -4316,7 +4316,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/1P6/8/4K3/8/3k4 w - - 9 7",
           "fenAfter": "8/8/8/1P6/8/5K2/8/3k4 b - - 10 7",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Kd1 tries yet again. Kf3 continues its own circuit, still completely safe."
         },
         {
           "ply": 14,
@@ -4333,7 +4333,7 @@
           "moveUci": "f3g4",
           "fenBefore": "8/8/8/1P6/8/5K2/2k5/8 w - - 11 8",
           "fenAfter": "8/8/8/1P6/6K1/8/2k5/8 b - - 12 8",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg4."
+          "coachText": "Kc2 gives up on the king chase for now. Kg4 wanders further, since there's no cost to taking the scenic route."
         },
         {
           "ply": 16,
@@ -4350,7 +4350,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/6K1/3k4/8/8 w - - 13 9",
           "fenAfter": "8/8/1P6/8/6K1/3k4/8/8 b - - 0 9",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Kd3 finally turns back toward the actual pawn, but it's still much too slow. b6 pushes on, closing in on promotion."
         },
         {
           "ply": 18,
@@ -4367,7 +4367,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/2k3K1/8/8/8 w - - 1 10",
           "fenAfter": "8/1P6/8/8/2k3K1/8/8/8 b - - 0 10",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b7."
+          "coachText": "Kc4 keeps chasing from behind. b7 advances to the seventh rank — one step from queening, still completely uncatchable."
         },
         {
           "ply": 20,
@@ -4538,7 +4538,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1P6/4K3/2k5/8/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb5."
+          "coachText": "Black's bishop on b5 blocks the pawn's path from the side, but again it's simply undefended — cxb5 wins it, and turns the pawn into a b-pawn in one move. Here's the key detail: count the squares from Black's king on c3 to the queening square, b8 — it's already too far away to ever catch this pawn, no matter what White's king does from here. That means the win doesn't actually need any careful escorting at all. cxb5 settles the result immediately."
         },
         {
           "ply": 2,
@@ -4555,7 +4555,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/1P6/4K3/8/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/1P6/5K2/8/2k5/8 b - - 2 2",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Kc2 heads toward your king instead, since there's genuinely nothing left to do about the pawn. Kf4 wanders off toward the kingside — it's completely safe to ignore the queenside entirely here."
         },
         {
           "ply": 4,
@@ -4572,7 +4572,7 @@
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/1P6/5K2/8/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/1P3K2/8/8/8/2k5 b - - 4 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Kc1 continues drifting. Kf5 keeps exploring, since the b-pawn will queen on its own schedule regardless."
         },
         {
           "ply": 6,
@@ -4589,7 +4589,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/1P3K2/8/8/2k5/8 w - - 5 4",
           "fenAfter": "8/8/8/1P6/6K1/8/2k5/8 b - - 6 4",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Kc2 repeats the same aimless shuffle. Kg4 does too — there's no downside to taking as long as you like."
         },
         {
           "ply": 8,
@@ -4606,7 +4606,7 @@
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/1P6/6K1/8/8/3k4 w - - 7 5",
           "fenAfter": "8/8/8/1P6/8/6K1/8/3k4 b - - 8 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
+          "coachText": "Kd1 tries a different square. Kg3 continues its own tour of the kingside."
         },
         {
           "ply": 10,
@@ -4623,7 +4623,7 @@
           "moveUci": "g3g2",
           "fenBefore": "8/8/8/1P6/8/6K1/4k3/8 w - - 9 6",
           "fenAfter": "8/8/8/1P6/8/8/4k1K1/8 b - - 10 6",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Ke2 edges toward your king. Kg2 sidesteps, still with nothing at stake."
         },
         {
           "ply": 12,
@@ -4640,7 +4640,7 @@
           "moveUci": "g2f3",
           "fenBefore": "8/8/8/1P6/8/3k4/6K1/8 w - - 11 7",
           "fenAfter": "8/8/8/1P6/8/3k1K2/8/8 b - - 12 7",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf3."
+          "coachText": "Kd3 keeps following. Kf3 comes back toward the centre, in no particular hurry."
         },
         {
           "ply": 14,
@@ -4657,7 +4657,7 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/1P6/8/2k2K2/8/8 w - - 13 8",
           "fenAfter": "8/8/8/1P6/8/2k1K3/8/8 b - - 14 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Kc3 shadows again. Ke3 meets it in the middle, since proximity means nothing without any material to back it up."
         },
         {
           "ply": 16,
@@ -4674,7 +4674,7 @@
           "moveUci": "e3d3",
           "fenBefore": "8/8/8/1P6/8/4K3/1k6/8 w - - 15 9",
           "fenAfter": "8/8/8/1P6/8/3K4/1k6/8 b - - 16 9",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Kb2 finally turns back toward the queenside, hopelessly late. Kd3 advances toward the pawn's file at last, ready to help push it home whenever it's needed."
         },
         {
           "ply": 18,
@@ -4691,7 +4691,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/8/8/1P6/8/3K4/k7/8 w - - 17 10",
           "fenAfter": "8/8/8/1P6/4K3/8/k7/8 b - - 18 10",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Ka2 is nowhere near b8. Ke4 continues centralising — the b-pawn can be pushed home at any point without any risk."
         },
         {
           "ply": 20,
@@ -4869,7 +4869,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1KP5/3k4/8/8/8 b - - 0 1",
-          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb5."
+          "coachText": "Black's bishop on b5 isn't attacked by the pawn, but your king is right next to it — Kxb5 just takes it for free. Just as important: Black's king on d4 is already too far from c8, the pawn's queening square, to ever catch it, so the win here doesn't depend on any precise technique. Kxb5 removes the only piece Black had and leaves a completely won position."
         },
         {
           "ply": 2,
@@ -4886,7 +4886,7 @@
           "moveUci": "b5a4",
           "fenBefore": "8/8/8/1KP5/4k3/8/8/8 w - - 1 2",
           "fenAfter": "8/8/8/2P5/K3k3/8/8/8 b - - 2 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Ke4 heads toward the centre, since there's nothing left near the pawn worth defending. Ka4 just keeps the king safe and central — there's no need to rush the pawn forward at all."
         },
         {
           "ply": 4,
@@ -4903,7 +4903,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/2P2k2/K7/8/8/8 w - - 3 3",
           "fenAfter": "8/8/8/1KP2k2/8/8/8/8 b - - 4 3",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Kf5 wanders further from the queenside. Kb5 returns to guard the pawn's path, simply out of good habit."
         },
         {
           "ply": 6,
@@ -4920,7 +4920,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1KP1k3/8/8/8/8 w - - 5 4",
           "fenAfter": "8/8/1K6/2P1k3/8/8/8/8 b - - 6 4",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Ke5 keeps circling at a distance. Kb6 advances the king, staying ready to help escort the pawn whenever it's time."
         },
         {
           "ply": 8,
@@ -4937,7 +4937,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1K2k3/2P5/8/8/8/8 w - - 7 5",
           "fenAfter": "8/1K6/4k3/2P5/8/8/8/8 b - - 8 5",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
+          "coachText": "Ke6 continues its tour. Kb7 gets in front of the pawn's path entirely, making the eventual promotion completely safe."
         },
         {
           "ply": 10,
@@ -4954,7 +4954,7 @@
           "moveUci": "b7b6",
           "fenBefore": "8/1K1k4/8/2P5/8/8/8/8 w - - 9 6",
           "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 10 6",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Kd7 finally turns back toward the queenside, but there's still nothing it can do from this distance. Kb6 steps back, since the position doesn't need the king in front to still be winning."
         },
         {
           "ply": 12,
@@ -4971,7 +4971,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/4k3/1K6/2P5/8/8/8/8 w - - 11 7",
           "fenAfter": "8/4k3/8/1KP5/8/8/8/8 b - - 12 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Ke7 drifts away again. Kb5 stays flexible, comfortable shuffling since the win was locked in the moment the bishop came off."
         },
         {
           "ply": 14,
@@ -4988,7 +4988,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/5k2/8/1KP5/8/8/8/8 w - - 13 8",
           "fenAfter": "8/5k2/8/K1P5/8/8/8/8 b - - 14 8",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Kf7 tries the kingside instead. Ka5 sidesteps, still in no rush to push the pawn."
         },
         {
           "ply": 16,
@@ -5005,7 +5005,7 @@
           "moveUci": "a5b5",
           "fenBefore": "4k3/8/8/K1P5/8/8/8/8 w - - 15 9",
           "fenAfter": "4k3/8/8/1KP5/8/8/8/8 b - - 16 9",
-          "coachText": "Use the king for the squares the bishop’s colour can never cover. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
+          "coachText": "Ke8 heads for the back rank. Kb5 comes back to the pawn's side, ready to escort it forward whenever convenient."
         },
         {
           "ply": 18,
@@ -5022,7 +5022,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/4k3/8/1KP5/8/8/8/8 w - - 17 10",
           "fenAfter": "8/4k3/8/K1P5/8/8/8/8 b - - 18 10",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
+          "coachText": "Ke7 returns toward the centre, still hopelessly far from c8. Ka5 continues the shuffle — pushing the pawn home can happen at leisure from here."
         },
         {
           "ply": 20,

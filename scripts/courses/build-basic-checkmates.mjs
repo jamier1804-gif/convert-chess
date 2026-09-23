@@ -184,7 +184,13 @@ async function main() {
     saveTbCache();
   }
 
-  const shipped = lineReports.filter((report) => report.line);
+  const shipped = lineReports
+    .filter((report) => report.line)
+    .sort((a, b) => {
+      const aMoves = a.line.mainLine.filter((step) => step.mover === 'white').length;
+      const bMoves = b.line.mainLine.filter((step) => step.mover === 'white').length;
+      return aMoves - bMoves;
+    });
   const course = buildCourseJson({
     id: 'basic-checkmates',
     trackId: 'basic-checkmates',

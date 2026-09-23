@@ -20,7 +20,7 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
+          "coachText": "White has a rook pawn on a3 and a bishop sitting on c1, but c1 is a dark square and a8 — the only square this pawn can promote on — is light, so this bishop can never help control the queening square. That single fact makes the whole position a fortress draw: Black's king only has to stay near the corner, and there is no way for White to force it out or make the extra pawn count for anything. The right approach here isn't to search for a win that doesn't exist — it's just to shuffle sensibly and not hand Black any cheap tricks. Bg5 simply repositions the bishop off the back rank. Play Bg5."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "g5e7",
           "fenBefore": "1k6/8/8/6B1/8/P7/8/K7 w - - 2 2",
           "fenAfter": "1k6/4B3/8/8/8/P7/8/K7 b - - 3 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be7."
+          "coachText": "Kb8 slides one square along the back rank but stays firmly inside the drawing zone near the corner. Be7 just continues developing the bishop toward the kingside — there's nothing to build toward here, so any safe square will do. Play Be7."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k2B3/8/8/8/P7/8/K7 w - - 4 3",
           "fenAfter": "8/1k2B3/8/8/8/P7/8/1K6 b - - 5 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
+          "coachText": "Kb7 shadows the corner from a square closer to the queenside without threatening anything. Kb1 brings White's king toward the center, since walking it forward costs nothing while the draw takes care of itself. Play Kb1."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/4B3/k7/8/8/P7/8/1K6 w - - 6 4",
           "fenAfter": "8/4B3/k7/8/8/P7/K7/8 b - - 7 4",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Ka6 finally strays from the corner pocket, drifting toward the a3 pawn. Ka2 meets that by guarding the pawn directly — even losing it wouldn't change the result, but there's no reason to hand it over for free. Play Ka2."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "e7d8",
           "fenBefore": "8/4B3/8/1k6/8/P7/K7/8 w - - 8 5",
           "fenAfter": "3B4/8/8/1k6/8/P7/K7/8 b - - 9 5",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd8."
+          "coachText": "Kb5 edges nearer to a3 but still isn't close enough to touch it. Bd8 simply repositions the bishop to a different diagonal — it still can't reach a8, so nothing about the fortress changes. Play Bd8."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "a2b2",
           "fenBefore": "3B4/8/k7/8/8/P7/K7/8 w - - 10 6",
           "fenAfter": "3B4/8/k7/8/8/P7/1K6/8 b - - 11 6",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Ka6 backs off toward the corner again, giving up on the queenside excursion. Kb2 keeps White's king centrally placed, though there's still no way to convert that into anything real. Play Kb2."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "b2c2",
           "fenBefore": "3B4/k7/8/8/8/P7/1K6/8 w - - 12 7",
           "fenAfter": "3B4/k7/8/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Ka7 tucks the king back into the safe pocket next to the corner. Kc2 continues centralizing — harmless, since no amount of king activity gets around the wrong-coloured bishop. Play Kc2."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "c2b2",
           "fenBefore": "k2B4/8/8/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "k2B4/8/8/8/8/P7/1K6/8 b - - 15 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka8 returns all the way to the corner square itself, the safest possible post. Kb2 simply shuffles back, content to repeat position after position since the draw was never in doubt. Play Kb2."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "b2c1",
           "fenBefore": "3B4/1k6/8/8/8/P7/1K6/8 w - - 16 9",
           "fenAfter": "3B4/1k6/8/8/8/P7/8/2K5 b - - 17 9",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the king and tighten the position one square at a time.\n\nPlay Kc1."
+          "coachText": "Kb7 steps out one square, still comfortably inside the pocket. Kc1 continues the aimless but perfectly safe shuffling — there's no technique that wins this. Play Kc1."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "c1d2",
           "fenBefore": "3B4/k7/8/8/8/P7/8/2K5 w - - 18 10",
           "fenAfter": "3B4/k7/8/8/8/P7/3K4/8 b - - 19 10",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Ka7 slides back toward the corner once more. Kd2 keeps drifting the king around; nothing either side does changes the fact that this bishop will never see a8. Play Kd2."
         },
         {
           "ply": 20,
@@ -246,7 +246,7 @@
           "moveUci": "c1g5",
           "fenBefore": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/k7/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
+          "coachText": "White has the a3 pawn and a bishop stuck on the dark squares, while the queening square a8 is light — so no matter how this game continues, the bishop can never help escort the pawn home, and that alone makes this a drawn fortress. Black's king on a7 is already sitting exactly where it needs to: one step from the corner, ready to shuffle between a8, a7 and b8 forever. There's no winning try to look for here; the only job is to move around safely without falling into a stalemate trick or losing coordination. Bg5 just gets the bishop off the back rank to start. Play Bg5."
         },
         {
           "ply": 2,
@@ -263,7 +263,7 @@
           "moveUci": "g5e3",
           "fenBefore": "1k6/8/8/6B1/8/P7/8/K7 w - - 2 2",
           "fenAfter": "1k6/8/8/8/8/P3B3/8/K7 b - - 3 2",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be3."
+          "coachText": "Kc7 leaves the pocket and heads toward the center, presumably testing for problems that don't exist — the position is drawn regardless. Be3 repositions the bishop to a more active diagonal while that excursion plays out. Play Be3."
         },
         {
           "ply": 4,
@@ -280,7 +280,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/2k5/8/8/8/P3B3/8/K7 w - - 4 3",
           "fenAfter": "8/2k5/8/8/8/P3B3/1K6/8 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Kb8 returns straight to the corner, having found nothing to achieve out there. Kb2 brings White's king up to join in, since there's no danger in getting more active. Play Kb2."
         },
         {
           "ply": 6,
@@ -297,7 +297,7 @@
           "moveUci": "b2c3",
           "fenBefore": "1k6/8/8/8/8/P3B3/1K6/8 w - - 6 4",
           "fenAfter": "1k6/8/8/8/8/P1K1B3/8/8 b - - 7 4",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kc8 slides along the back rank, still well within reach of the corner. Kc3 continues centralizing — purely cosmetic, since nothing forces this bishop to ever cover a8. Play Kc3."
         },
         {
           "ply": 8,
@@ -314,7 +314,7 @@
           "moveUci": "e3c1",
           "fenBefore": "2k5/8/8/8/8/P1K1B3/8/8 w - - 8 5",
           "fenAfter": "2k5/8/8/8/8/P1K5/8/2B5 b - - 9 5",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc1."
+          "coachText": "Kb7 steps forward slightly but stays close to home. Bc1 swings the bishop back toward its original diagonal; every dark square it visits is equally useless for controlling the queening square. Play Bc1."
         },
         {
           "ply": 10,
@@ -331,7 +331,7 @@
           "moveUci": "c1h6",
           "fenBefore": "8/1k6/8/8/8/P1K5/8/2B5 w - - 10 6",
           "fenAfter": "8/1k6/7B/8/8/P1K5/8/8 b - - 11 6",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh6."
+          "coachText": "Kb8 tucks back into the corner. Bh6 continues shuffling the bishop along the diagonal, still with no way to touch a8. Play Bh6."
         },
         {
           "ply": 12,
@@ -348,7 +348,7 @@
           "moveUci": "c3c2",
           "fenBefore": "1k6/8/7B/8/8/P1K5/8/8 w - - 12 7",
           "fenAfter": "1k6/8/7B/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Kb7 edges out again without any real target. Kc2 keeps the king mobile in the center — there's genuinely nothing better or worse to do. Play Kc2."
         },
         {
           "ply": 14,
@@ -365,7 +365,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/7B/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "8/1k6/7B/8/8/PK6/8/8 b - - 15 8",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb6 continues drifting away from the corner, perhaps probing the a3 pawn. Kb3 puts the king in position to defend it, though giving it up would still only lead to a draw. Play Kb3."
         },
         {
           "ply": 16,
@@ -382,7 +382,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/1k5B/8/8/PK6/8/8 w - - 16 9",
           "fenAfter": "8/8/1k5B/8/8/P7/1K6/8 b - - 17 9",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Ka6 comes even closer to the a3 pawn. Kb2 stays close enough to protect it comfortably. Play Kb2."
         },
         {
           "ply": 18,
@@ -399,7 +399,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/k6B/8/8/P7/1K6/8 w - - 18 10",
           "fenAfter": "8/8/k6B/8/8/P1K5/8/8 b - - 19 10",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kb5 is as close as Black's king gets to the pawn, but it still isn't adjacent to it. Kc3 stays flexible, ready to answer wherever the king goes, with the draw never in question. Play Kc3."
         },
         {
           "ply": 20,
@@ -486,7 +486,7 @@
           "moveUci": "a1b2",
           "fenBefore": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "1k6/8/8/8/8/P7/1K6/2B5 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
+          "coachText": "White's bishop sits on the dark squares, but a8 — the only square this pawn can ever promote on — is light, so no matter how well anything else is played, this bishop is never going to help control it. Black's king on b8 is already inside the safe pocket next to the corner, and it never has to leave. That makes this a fortress draw: there's no plan that forces progress, so the only real task is to move around safely and never let the pawn become a target for nothing. Kb2 starts bringing White's king toward the center, which costs nothing. Play Kb2."
         },
         {
           "ply": 2,
@@ -503,7 +503,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/k7/8/8/8/P7/1K6/2B5 w - - 2 2",
           "fenAfter": "8/k7/8/8/8/P7/K7/2B5 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Ka7 shifts one square closer to the corner, still perfectly safe. Ka2 continues improving the king; it can be as active as it likes since nothing here converts into a win. Play Ka2."
         },
         {
           "ply": 4,
@@ -520,7 +520,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/1k6/8/8/P7/K7/2B5 w - - 4 3",
           "fenAfter": "8/8/1k6/8/8/P7/KB6/8 b - - 5 3",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb2."
+          "coachText": "Kb6 leaves the immediate pocket, angling toward the a3 pawn. Bb2 quietly defends it along the diagonal, just in case, even though giving it up would still be a draw. Play Bb2."
         },
         {
           "ply": 6,
@@ -537,7 +537,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/1k6/8/8/8/P7/KB6/8 w - - 6 4",
           "fenAfter": "8/1k6/8/8/8/PK6/1B6/8 b - - 7 4",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kb7 returns toward the corner, abandoning whatever it was probing for. Kb3 keeps the king near the pawn and centrally placed. Play Kb3."
         },
         {
           "ply": 8,
@@ -554,7 +554,7 @@
           "moveUci": "b3a4",
           "fenBefore": "1k6/8/8/8/8/PK6/1B6/8 w - - 8 5",
           "fenAfter": "1k6/8/8/8/K7/P7/1B6/8 b - - 9 5",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Kb8 tucks fully back into the safe corner. Ka4 wanders the king forward — purely exploratory, since there's no route through. Play Ka4."
         },
         {
           "ply": 10,
@@ -571,7 +571,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/2k5/8/8/K7/P7/1B6/8 w - - 10 6",
           "fenAfter": "8/2k5/8/1K6/8/P7/1B6/8 b - - 11 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Kc7 heads toward the center this time. Kb5 brings White's king up in response, though nothing found there changes the result. Play Kb5."
         },
         {
           "ply": 12,
@@ -588,7 +588,7 @@
           "moveUci": "b5a6",
           "fenBefore": "1k6/8/8/1K6/8/P7/1B6/8 w - - 12 7",
           "fenAfter": "1k6/8/K7/8/8/P7/1B6/8 b - - 13 7",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
+          "coachText": "Kb8 comes home to the corner once more. Ka6 tries approaching from the queenside — every path has been tried, and none of them work against a bishop that can't see a8. Play Ka6."
         },
         {
           "ply": 14,
@@ -605,7 +605,7 @@
           "moveUci": "b2g7",
           "fenBefore": "k7/8/K7/8/8/P7/1B6/8 w - - 14 8",
           "fenAfter": "k7/6B1/K7/8/8/P7/8/8 b - - 15 8",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg7."
+          "coachText": "Ka8 sits in the deepest corner, the safest square there is. Bg7 shifts the bishop to the long diagonal — still dark-squared, still irrelevant to a8, just a change of scenery. Play Bg7."
         },
         {
           "ply": 16,
@@ -622,7 +622,7 @@
           "moveUci": "g7h6",
           "fenBefore": "1k6/6B1/K7/8/8/P7/8/8 w - - 16 9",
           "fenAfter": "1k6/8/K6B/8/8/P7/8/8 b - - 17 9",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh6."
+          "coachText": "Kb8 steps out one square, unbothered. Bh6 continues repositioning along the same diagonal. Play Bh6."
         },
         {
           "ply": 18,
@@ -639,7 +639,7 @@
           "moveUci": "h6f8",
           "fenBefore": "k7/8/K6B/8/8/P7/8/8 w - - 18 10",
           "fenAfter": "k4B2/8/K7/8/8/P7/8/8 b - - 19 10",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf8."
+          "coachText": "Ka8 returns to the corner yet again. Bf8 finishes this little tour of dark squares — wherever the bishop goes, a8 stays permanently out of reach, and the draw holds. Play Bf8."
         },
         {
           "ply": 20,
@@ -726,7 +726,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
+          "coachText": "White's bishop lives on the dark squares, and since a8 — the pawn's only queening square — is light, this bishop is never going to be able to shepherd it home. Black's king on b7 already sits right where it needs to, one step from the corner pocket, free to shuffle between a7, a8, b7 and b8 without ever being forced out. That makes this position a textbook fortress draw, and the task isn't to look for a breakthrough that doesn't exist — it's to move safely and let the position hold itself. Kb1 simply starts bringing the king into play. Play Kb1."
         },
         {
           "ply": 2,
@@ -743,7 +743,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/1k6/8/8/P7/8/1KB5 w - - 2 2",
           "fenAfter": "8/8/1k6/8/8/P7/1K6/2B5 b - - 3 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Kb6 edges toward the a3 pawn, testing whether it can be picked up. Kb2 stays close enough to guard it comfortably. Play Kb2."
         },
         {
           "ply": 4,
@@ -760,7 +760,7 @@
           "moveUci": "c1g5",
           "fenBefore": "8/k7/8/8/8/P7/1K6/2B5 w - - 4 3",
           "fenAfter": "8/k7/8/6B1/8/P7/1K6/8 b - - 5 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg5."
+          "coachText": "Ka7 abandons that idea and heads back toward the corner. Bg5 repositions the bishop; there's no urgency since nothing Black tries here actually threatens the draw. Play Bg5."
         },
         {
           "ply": 6,
@@ -777,7 +777,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/6B1/8/P7/1K6/8 w - - 6 4",
           "fenAfter": "8/8/1k6/6B1/8/P1K5/8/8 b - - 7 4",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Kb6 comes back out toward the pawn a second time. Kc3 keeps the king centrally active, well placed to answer either direction. Play Kc3."
         },
         {
           "ply": 8,
@@ -794,7 +794,7 @@
           "moveUci": "c3d3",
           "fenBefore": "8/8/8/2k3B1/8/P1K5/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k3B1/8/P2K4/8/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Kc5 pushes deeper into the center this time, well away from the corner. Kd3 meets it head-on, since there's no reason not to contest the center actively. Play Kd3."
         },
         {
           "ply": 10,
@@ -811,7 +811,7 @@
           "moveUci": "g5e7",
           "fenBefore": "8/8/8/1k4B1/8/P2K4/8/8 w - - 10 6",
           "fenAfter": "8/4B3/8/1k6/8/P2K4/8/8 b - - 11 6",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be7."
+          "coachText": "Kb5 shifts back toward the a-file, still hovering near the pawn. Be7 continues repositioning the bishop — safe, useful for nothing in particular, and that's fine. Play Be7."
         },
         {
           "ply": 12,
@@ -828,7 +828,7 @@
           "moveUci": "e7d8",
           "fenBefore": "8/4B3/1k6/8/8/P2K4/8/8 w - - 12 7",
           "fenAfter": "3B4/8/1k6/8/8/P2K4/8/8 b - - 13 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bd8+."
+          "coachText": "Kb6 steps back toward the queenside. Bd8+ lands a check along the long diagonal, gaining a free tempo even though there's nothing concrete to do with it. Play Bd8+."
         },
         {
           "ply": 14,
@@ -845,7 +845,7 @@
           "moveUci": "d3c2",
           "fenBefore": "3B4/8/8/1k6/8/P2K4/8/8 w - - 14 8",
           "fenAfter": "3B4/8/8/1k6/8/P7/2K5/8 b - - 15 8",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Kb5 is forced off the check, dropping back toward the pawn again. Kc2 continues centralizing calmly. Play Kc2."
         },
         {
           "ply": 16,
@@ -862,7 +862,7 @@
           "moveUci": "c2b2",
           "fenBefore": "3B4/8/8/8/k7/P7/2K5/8 w - - 16 9",
           "fenAfter": "3B4/8/8/8/k7/P7/1K6/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka4 finally reaches right next to the a3 pawn, ready to scoop it up. Kb2 guards it just in case, though even trading it off would still leave a drawn king-and-bishop ending. Play Kb2."
         },
         {
           "ply": 18,
@@ -879,7 +879,7 @@
           "moveUci": "b2b3",
           "fenBefore": "3B4/8/8/1k6/8/P7/1K6/8 w - - 18 10",
           "fenAfter": "3B4/8/8/1k6/8/PK6/8/8 b - - 19 10",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kb5 backs away again without ever taking the pawn. Kb3 keeps solid contact with it, finishing this stretch exactly where it needs to be — safely drawn. Play Kb3."
         },
         {
           "ply": 20,
@@ -987,7 +987,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/K7/2B5 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka2."
+          "coachText": "White's dark-squared bishop can never set foot on a8, the only square this pawn is allowed to queen on, so however this game is played it ends in a draw — that's simply a fact about bishop and square colours, not something technique can fix. Black's king starts on a6, already close enough to swing toward the a3 pawn or fall back to the corner as needed, and either way the fortress holds. Since there's nothing to force, the job here is just to keep the king and pawn safely coordinated. Ka2 tucks the king in next to the pawn to start. Play Ka2."
         },
         {
           "ply": 2,
@@ -1004,7 +1004,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/1k6/8/P7/K7/2B5 w - - 2 2",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/2B5 b - - 3 2",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Kb5 angles toward the a3 pawn from a different square. Kb2 stays adjacent to it, keeping the defence simple. Play Kb2."
         },
         {
           "ply": 4,
@@ -1021,7 +1021,7 @@
           "moveUci": "c1f4",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/2B5 w - - 4 3",
           "fenAfter": "8/8/2k5/8/5B2/P7/1K6/8 b - - 5 3",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bf4."
+          "coachText": "Kc6 pushes on into the center rather than committing to the pawn. Bf4 develops the bishop actively, since there's no danger in letting it roam. Play Bf4."
         },
         {
           "ply": 6,
@@ -1038,7 +1038,7 @@
           "moveUci": "f4d2",
           "fenBefore": "8/8/8/3k4/5B2/P7/1K6/8 w - - 6 4",
           "fenAfter": "8/8/8/3k4/8/P7/1K1B4/8 b - - 7 4",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd2."
+          "coachText": "Kd5 keeps marching forward, now well into the middle of the board. Bd2 falls back to guard the pawn's diagonal, just to keep everything tidy. Play Bd2."
         },
         {
           "ply": 8,
@@ -1055,7 +1055,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/2k5/8/P7/1K1B4/8 w - - 8 5",
           "fenAfter": "8/8/8/2k5/8/PK6/3B4/8 b - - 9 5",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
+          "coachText": "Kc5 turns back toward the queenside, eyeing the pawn again. Kb3 reinforces the defence directly. Play Kb3."
         },
         {
           "ply": 10,
@@ -1072,7 +1072,7 @@
           "moveUci": "d2g5",
           "fenBefore": "8/8/3k4/8/8/PK6/3B4/8 w - - 10 6",
           "fenAfter": "8/8/3k4/6B1/8/PK6/8/8 b - - 11 6",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg5."
+          "coachText": "Kd6 drifts back toward the center, achieving nothing new. Bg5 repositions once more — every one of these moves is interchangeable, since none of them can ever touch a8. Play Bg5."
         },
         {
           "ply": 12,
@@ -1089,7 +1089,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/2k3B1/8/PK6/8/8 w - - 12 7",
           "fenAfter": "8/8/8/2k3B1/K7/P7/8/8 b - - 13 7",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
+          "coachText": "Kc5 returns toward the pawn a second time. Ka4 steps up to guard it from the front. Play Ka4."
         },
         {
           "ply": 14,
@@ -1106,7 +1106,7 @@
           "moveUci": "g5h4",
           "fenBefore": "8/8/2k5/6B1/K7/P7/8/8 w - - 14 8",
           "fenAfter": "8/8/2k5/8/K6B/P7/8/8 b - - 15 8",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
+          "coachText": "Kc6 backs off again. Bh4 continues the bishop's aimless but perfectly safe tour. Play Bh4."
         },
         {
           "ply": 16,
@@ -1123,7 +1123,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/K6B/P7/8/8 w - - 16 9",
           "fenAfter": "8/2k5/8/K7/7B/P7/8/8 b - - 17 9",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
+          "coachText": "Kc7 finally turns toward the corner itself, giving up on the center. Ka5 advances the king, no longer needing to babysit the pawn so closely. Play Ka5."
         },
         {
           "ply": 18,
@@ -1140,7 +1140,7 @@
           "moveUci": "h4g3",
           "fenBefore": "8/1k6/8/K7/7B/P7/8/8 w - - 18 10",
           "fenAfter": "8/1k6/8/K7/8/P5B1/8/8 b - - 19 10",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg3."
+          "coachText": "Kb7 settles into the pocket near the corner. Bg3 keeps developing — the draw was decided the moment the bishop turned out to be the wrong colour, long before any of this shuffling. Play Bg3."
         },
         {
           "ply": 20,
@@ -1234,7 +1234,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
+          "coachText": "White has a rook pawn on a3 defended by a bishop that only ever touches dark squares — and a8, the square this pawn needs to reach, is light. That mismatch is the whole story: no matter how actively White plays, the bishop will never help force Black's king away from the corner, so this is a drawn fortress. Black's king on b6 is close enough to shuffle back to the pocket whenever it needs to. There's no winning attempt to chase here — just safe, sensible moves, and Kb1 begins by centralizing the king. Play Kb1."
         },
         {
           "ply": 2,
@@ -1251,7 +1251,7 @@
           "moveUci": "b1a1",
           "fenBefore": "8/2k5/8/8/8/P7/8/1KB5 w - - 2 2",
           "fenAfter": "8/2k5/8/8/8/P7/8/K1B5 b - - 3 2",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
+          "coachText": "Kc7 slides toward the back rank, still safely within reach of the corner. Ka1 is a quiet waiting move — there's nothing to prepare for, so passing time costs nothing. Play Ka1."
         },
         {
           "ply": 4,
@@ -1268,7 +1268,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 4 3",
           "fenAfter": "8/1k6/8/8/8/P7/K7/2B5 b - - 5 3",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Kb7 tucks back toward the pocket. Ka2 continues shuffling the king forward again. Play Ka2."
         },
         {
           "ply": 6,
@@ -1285,7 +1285,7 @@
           "moveUci": "c1f4",
           "fenBefore": "8/8/1k6/8/8/P7/K7/2B5 w - - 6 4",
           "fenAfter": "8/8/1k6/8/5B2/P7/K7/8 b - - 7 4",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf4."
+          "coachText": "Kb6 heads toward the pawn once more. Bf4 develops the bishop to a more active diagonal, unbothered by any of this. Play Bf4."
         },
         {
           "ply": 8,
@@ -1302,7 +1302,7 @@
           "moveUci": "f4d2",
           "fenBefore": "8/1k6/8/8/5B2/P7/K7/8 w - - 8 5",
           "fenAfter": "8/1k6/8/8/8/P7/K2B4/8 b - - 9 5",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd2."
+          "coachText": "Kb7 retreats toward the corner. Bd2 falls back too, content to keep shuffling since nothing here is urgent. Play Bd2."
         },
         {
           "ply": 10,
@@ -1319,7 +1319,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/8/1k6/8/8/P7/K2B4/8 w - - 10 6",
           "fenAfter": "8/8/1k6/8/8/PK6/3B4/8 b - - 11 6",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Kb6 comes out yet again, testing the same idea. Kb3 stands guard next to the pawn, which is all the defence it needs. Play Kb3."
         },
         {
           "ply": 12,
@@ -1336,7 +1336,7 @@
           "moveUci": "d2c3",
           "fenBefore": "8/k7/8/8/8/PK6/3B4/8 w - - 12 7",
           "fenAfter": "8/k7/8/8/8/PKB5/8/8 b - - 13 7",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
+          "coachText": "Ka7 gives up on the pawn and heads for the corner. Bc3 repositions along a different diagonal, still just marking time. Play Bc3."
         },
         {
           "ply": 14,
@@ -1353,7 +1353,7 @@
           "moveUci": "c3b2",
           "fenBefore": "8/1k6/8/8/8/PKB5/8/8 w - - 14 8",
           "fenAfter": "8/1k6/8/8/8/PK6/1B6/8 b - - 15 8",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb2."
+          "coachText": "Kb7 stays close to home. Bb2 tucks the bishop back to defend the pawn's advance, tidy and unnecessary in equal measure. Play Bb2."
         },
         {
           "ply": 16,
@@ -1370,7 +1370,7 @@
           "moveUci": "b2d4",
           "fenBefore": "2k5/8/8/8/8/PK6/1B6/8 w - - 16 9",
           "fenAfter": "2k5/8/8/8/3B4/PK6/8/8 b - - 17 9",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd4."
+          "coachText": "Kc8 slides along the back rank toward the queening corner. Bd4 continues its dark-squared wandering — c8 is no more dangerous than any other square Black's king can reach. Play Bd4."
         },
         {
           "ply": 18,
@@ -1387,7 +1387,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/2k5/8/8/3B4/PK6/8/8 w - - 18 10",
           "fenAfter": "8/2k5/8/8/2KB4/P7/8/8 b - - 19 10",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Kc7 steps back down. Kc4 pushes White's king further into the center, closing out this stretch exactly as drawn as it started. Play Kc4."
         },
         {
           "ply": 20,
@@ -1502,7 +1502,7 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/K7/8 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
+          "coachText": "White's king on a2 already guards the a3 pawn, and the bishop on c1 only ever touches dark squares — but a8, where this pawn must promote, is light, so the bishop can never help finish the job. Black's king sits on a8 already, exactly where the fortress needs it to stay, free to shuffle around the corner forever. That makes this a straightforward draw: there's no way to dislodge that king or make the pawn's extra step matter. Bg5 just brings the bishop into the game since there's nothing urgent to defend. Play Bg5."
         },
         {
           "ply": 2,
@@ -1519,7 +1519,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/6B1/8/P7/K7/8 w - - 2 2",
           "fenAfter": "8/1k6/8/6B1/P7/8/K7/8 b - - 0 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Kb7 steps out from the corner, but it's in no danger of being caught out. a4 advances the pawn a square, something White is free to do at leisure since the king still shields it from below. Play a4."
         },
         {
           "ply": 4,
@@ -1536,7 +1536,7 @@
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/8/6B1/P7/8/K7/8 w - - 1 3",
           "fenAfter": "2k5/8/8/P5B1/8/8/K7/8 b - - 0 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
+          "coachText": "Kc8 slides along the back rank rather than rushing back to the corner. a5 pushes on again — it's the queening square, not the pawn's rank, that decides this ending. Play a5."
         },
         {
           "ply": 6,
@@ -1553,7 +1553,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/1k6/8/P5B1/8/8/K7/8 w - - 1 4",
           "fenAfter": "8/1k6/8/P5B1/8/K7/8/8 b - - 2 4",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Kb7 comes back toward the corner. Ka3 steps up behind the pawn now that it's further advanced, keeping it defended from directly below. Play Ka3."
         },
         {
           "ply": 8,
@@ -1570,7 +1570,7 @@
           "moveUci": "g5h4",
           "fenBefore": "8/k7/8/P5B1/8/K7/8/8 w - - 3 5",
           "fenAfter": "8/k7/8/P7/7B/K7/8/8 b - - 4 5",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh4."
+          "coachText": "Ka7 tucks into the pocket next to the corner. Bh4 develops the bishop along the long diagonal — decorative, since it still can't see a8. Play Bh4."
         },
         {
           "ply": 10,
@@ -1587,7 +1587,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/k7/P7/7B/K7/8/8 w - - 5 6",
           "fenAfter": "8/8/k7/P7/1K5B/8/8/8 b - - 6 6",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Ka6 edges away from the corner. Kb4 advances actively; there's no threat to answer, so the king is free to roam. Play Kb4."
         },
         {
           "ply": 12,
@@ -1604,7 +1604,7 @@
           "moveUci": "h4e7",
           "fenBefore": "8/k7/8/P7/1K5B/8/8/8 w - - 7 7",
           "fenAfter": "8/k3B3/8/P7/1K6/8/8/8 b - - 8 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be7."
+          "coachText": "Ka7 returns to the pocket. Be7 repositions again, still marking time on the only colour of square it will ever control. Play Be7."
         },
         {
           "ply": 14,
@@ -1621,7 +1621,7 @@
           "moveUci": "e7c5",
           "fenBefore": "8/1k2B3/8/P7/1K6/8/8/8 w - - 9 8",
           "fenAfter": "8/1k6/8/P1B5/1K6/8/8/8 b - - 10 8",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc5."
+          "coachText": "Kb7 stays close to the corner. Bc5 eyes a different diagonal, purely for variety. Play Bc5."
         },
         {
           "ply": 16,
@@ -1638,7 +1638,7 @@
           "moveUci": "a5a6",
           "fenBefore": "2k5/8/8/P1B5/1K6/8/8/8 w - - 11 9",
           "fenAfter": "2k5/8/P7/2B5/1K6/8/8/8 b - - 0 9",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
+          "coachText": "Kc8 slides along the back rank once more. a6 pushes the pawn to the sixth rank — completely safe, since Black's king can always get back to a8 or b8 in time regardless of how far the pawn advances. Play a6."
         },
         {
           "ply": 18,
@@ -1655,7 +1655,7 @@
           "moveUci": "b4c4",
           "fenBefore": "1k6/8/P7/2B5/1K6/8/8/8 w - - 1 10",
           "fenAfter": "1k6/8/P7/2B5/2K5/8/8/8 b - - 2 10",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Kb8 settles right next to the corner, exactly where it needs to be. Kc4 continues improving White's king; the position remains exactly as drawn as it was on move one. Play Kc4."
         },
         {
           "ply": 20,
@@ -1728,7 +1728,7 @@
           "moveUci": "a2a1",
           "fenBefore": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "8/k7/8/8/8/P7/8/K1B5 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka1."
+          "coachText": "White's bishop is stuck on the dark squares forever, and a8 — the only square the a-pawn can promote on — is light, which is exactly why this position is a draw: the bishop simply cannot help force Black's king away from the corner. Black's king on a7 is already sitting inside that safe pocket, one move from the corner in either direction. Since there's no plan that changes the outcome, White's moves here are really just about staying flexible and not blundering the pawn away for nothing. Ka1 tucks the king into the corner, a completely safe waiting move. Play Ka1."
         },
         {
           "ply": 2,
@@ -1745,7 +1745,7 @@
           "moveUci": "c1e3",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 2 2",
           "fenAfter": "8/1k6/8/8/8/P3B3/8/K7 b - - 3 2",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
+          "coachText": "Kb7 steps toward the center slightly, still well within reach of home. Be3 develops the bishop to a more useful-looking diagonal, though 'useful' only goes so far when it can't ever reach a8. Play Be3."
         },
         {
           "ply": 4,
@@ -1762,7 +1762,7 @@
           "moveUci": "e3c5",
           "fenBefore": "8/8/k7/8/8/P3B3/8/K7 w - - 4 3",
           "fenAfter": "8/8/k7/2B5/8/P7/8/K7 b - - 5 3",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc5."
+          "coachText": "Ka6 angles toward the a3 pawn. Bc5 keeps an eye on that diagonal without needing to do anything drastic. Play Bc5."
         },
         {
           "ply": 6,
@@ -1779,7 +1779,7 @@
           "moveUci": "c5e3",
           "fenBefore": "8/8/8/1kB5/8/P7/8/K7 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/P3B3/8/K7 b - - 7 4",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be3."
+          "coachText": "Kb5 gets close to the pawn's diagonal defenders. Be3 falls back to guard a3 more directly, just to keep things simple. Play Be3."
         },
         {
           "ply": 8,
@@ -1796,7 +1796,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/P3B3/8/K7 w - - 8 5",
           "fenAfter": "8/8/8/8/k7/P3B3/1K6/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Ka4 sits right next to the a3 pawn, ready to take it if it's ever undefended. Kb2 steps up to support it — losing the pawn wouldn't lose the draw, but there's no reason to give it away for free. Play Kb2."
         },
         {
           "ply": 10,
@@ -1813,7 +1813,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/1k6/8/P3B3/1K6/8 w - - 10 6",
           "fenAfter": "8/8/8/1k6/8/P1K1B3/8/8 b - - 11 6",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
+          "coachText": "Kb5 backs off without capturing anything. Kc3 continues centralizing, no longer needing to hover so close to the pawn. Play Kc3."
         },
         {
           "ply": 12,
@@ -1830,7 +1830,7 @@
           "moveUci": "e3g5",
           "fenBefore": "8/8/8/k7/8/P1K1B3/8/8 w - - 12 7",
           "fenAfter": "8/8/8/k5B1/8/P1K5/8/8 b - - 13 7",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg5."
+          "coachText": "Ka5 shifts back toward the corner side. Bg5 develops actively again, since the queenside is quiet for now. Play Bg5."
         },
         {
           "ply": 14,
@@ -1847,7 +1847,7 @@
           "moveUci": "g5d8",
           "fenBefore": "8/8/8/1k4B1/8/P1K5/8/8 w - - 14 8",
           "fenAfter": "3B4/8/8/1k6/8/P1K5/8/8 b - - 15 8",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd8."
+          "coachText": "Kb5 comes forward once more. Bd8 repositions to a different diagonal — still dark, still irrelevant to a8, still perfectly fine. Play Bd8."
         },
         {
           "ply": 16,
@@ -1864,7 +1864,7 @@
           "moveUci": "a3a4",
           "fenBefore": "3B4/8/8/2k5/8/P1K5/8/8 w - - 16 9",
           "fenAfter": "3B4/8/8/2k5/P7/2K5/8/8 b - - 0 9",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Kc5 heads toward the center instead of pressing the pawn. a4 advances it a square while the king is looking elsewhere, not that it changes anything about the final result. Play a4."
         },
         {
           "ply": 18,
@@ -1881,7 +1881,7 @@
           "moveUci": "c3c4",
           "fenBefore": "3B4/8/2k5/8/P7/2K5/8/8 w - - 1 10",
           "fenAfter": "3B4/8/2k5/8/P1K5/8/8/8 b - - 2 10",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Kc6 continues its wander through the center. Kc4 meets it there, closing out a stretch of moves that never threatened to be anything but a draw. Play Kc4."
         },
         {
           "ply": 20,
@@ -1968,7 +1968,7 @@
           "moveUci": "d1f3",
           "fenBefore": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P4B2/8/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bf3+."
+          "coachText": "White's bishop sits on d1, and unlike the dark-squared version, it's the right colour — it controls a8, the pawn's only queening square, which is exactly what makes this position winning rather than a fortress. Bf3+ puts that straight to work, checking Black's king off the corner along the long diagonal the moment the game starts. With the bishop guarding a8, Black's king can never safely camp there, so White is free to march the king up the board, using checks to gain tempo and confine the defender. Bf3+ is the first step in exactly that plan. Play Bf3+."
         },
         {
           "ply": 2,
@@ -1985,7 +1985,7 @@
           "moveUci": "a1a2",
           "fenBefore": "1k6/8/8/8/8/P4B2/8/K7 w - - 2 2",
           "fenAfter": "1k6/8/8/8/8/P4B2/K7/8 b - - 3 2",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Kb8 is forced off the corner by the check, the only legal reply. Ka2 starts walking White's king up the board while the bishop keeps a lid on a8 from a distance. Play Ka2."
         },
         {
           "ply": 4,
@@ -2002,7 +2002,7 @@
           "moveUci": "f3g4",
           "fenBefore": "8/2k5/8/8/8/P4B2/K7/8 w - - 4 3",
           "fenAfter": "8/2k5/8/8/6B1/P7/K7/8 b - - 5 3",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg4."
+          "coachText": "Kc7 comes forward to contest the center before White's king gets too active. Bg4 shifts to a fresh diagonal, keeping flexible while staying ready to check again if the king strays back toward the corner. Play Bg4."
         },
         {
           "ply": 6,
@@ -2019,7 +2019,7 @@
           "moveUci": "g4h5",
           "fenBefore": "8/8/3k4/8/6B1/P7/K7/8 w - - 6 4",
           "fenAfter": "8/8/3k4/7B/8/P7/K7/8 b - - 7 4",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh5."
+          "coachText": "Kd6 continues advancing to meet the White king head-on. Bh5 keeps repositioning along the light squares, always ready to switch diagonals and harass the king from a new angle. Play Bh5."
         },
         {
           "ply": 8,
@@ -2036,7 +2036,7 @@
           "moveUci": "a2a1",
           "fenBefore": "8/8/8/3k3B/8/P7/K7/8 w - - 8 5",
           "fenAfter": "8/8/8/3k3B/8/P7/8/K7 b - - 9 5",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Ka1."
+          "coachText": "Kd5 pushes right up to the center, daring White to commit. Ka1 is just a safe waiting move — there's no need to rush while Black's king is exposed and the bishop still dominates the long diagonal. Play Ka1."
         },
         {
           "ply": 10,
@@ -2053,7 +2053,7 @@
           "moveUci": "h5f3",
           "fenBefore": "8/8/4k3/7B/8/P7/8/K7 w - - 10 6",
           "fenAfter": "8/8/4k3/8/8/P4B2/8/K7 b - - 11 6",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf3."
+          "coachText": "Ke6 shifts back toward the kingside rather than trying to block the pawn's path directly. Bf3 returns to the main diagonal, reasserting control over a8 in case the king ever thinks about heading back. Play Bf3."
         },
         {
           "ply": 12,
@@ -2070,7 +2070,7 @@
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/5k2/8/P4B2/8/K7 w - - 12 7",
           "fenAfter": "8/8/8/5k2/8/P7/4B3/K7 b - - 13 7",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be2."
+          "coachText": "Kf5 chases after the bishop rather than guarding anything useful near the pawn. Be2 simply steps out of reach while keeping the same diagonal covered. Play Be2."
         },
         {
           "ply": 14,
@@ -2087,7 +2087,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/4k3/8/8/P7/4B3/K7 w - - 14 8",
           "fenAfter": "8/8/4k3/8/8/P7/K3B3/8 b - - 15 8",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Ke6 comes back toward the center. Ka2 resumes advancing White's king now that the bishop has things covered on its own. Play Ka2."
         },
         {
           "ply": 16,
@@ -2104,7 +2104,7 @@
           "moveUci": "e2a6",
           "fenBefore": "8/8/3k4/8/8/P7/K3B3/8 w - - 16 9",
           "fenAfter": "8/8/B2k4/8/8/P7/K7/8 b - - 17 9",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Ba6."
+          "coachText": "Kd6 tracks back toward where the action will eventually be. Ba6 swings the bishop across to a different diagonal, still light-squared and still watching a8 from a new angle. Play Ba6."
         },
         {
           "ply": 18,
@@ -2121,7 +2121,7 @@
           "moveUci": "a6e2",
           "fenBefore": "8/2k5/B7/8/8/P7/K7/8 w - - 18 10",
           "fenAfter": "8/2k5/8/8/8/P7/K3B3/8 b - - 19 10",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be2."
+          "coachText": "Kc7 heads back toward the corner, trying to get in front of the pawn again. Be2 returns to guard the main diagonal, ready to check the king away from a8 the moment it gets close. Play Be2."
         },
         {
           "ply": 20,
@@ -2285,7 +2285,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay a4."
+          "coachText": "White's bishop is on d1, the right colour to control a8 — the square this pawn needs to reach — so unlike a wrong-coloured bishop, this is a genuine win rather than a fortress for Black to hide in. Black's king on a7 is already close to the corner, but since the bishop can meet it there whenever needed, there's no safe permanent post for it. The winning plan is to advance carefully, bring the king up in support, and use the bishop's reach to control key squares and check the defender away whenever it gets close to a8. a4 starts that advance immediately, since nothing stops it yet. Play a4."
         },
         {
           "ply": 2,
@@ -2302,7 +2302,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/1k6/8/8/P7/8/8/K2B4 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/4B3/K7 b - - 2 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be2."
+          "coachText": "Kb7 shifts to stay near the pawn's path. Be2 keeps the bishop flexible on the main diagonal, ready to swing wherever it's needed most. Play Be2."
         },
         {
           "ply": 4,
@@ -2319,7 +2319,7 @@
           "moveUci": "e2c4",
           "fenBefore": "8/2k5/8/8/P7/8/4B3/K7 w - - 3 3",
           "fenAfter": "8/2k5/8/8/P1B5/8/8/K7 b - - 4 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc4."
+          "coachText": "Kc7 continues drifting toward the center. Bc4 repositions to a diagonal that still covers b7-a8, so the king still can't settle anywhere near the corner safely. Play Bc4."
         },
         {
           "ply": 6,
@@ -2336,7 +2336,7 @@
           "moveUci": "a1a2",
           "fenBefore": "3k4/8/8/8/P1B5/8/8/K7 w - - 5 4",
           "fenAfter": "3k4/8/8/8/P1B5/8/K7/8 b - - 6 4",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Kd8 heads for the far side of the board rather than guarding the queenside. Ka2 begins bringing White's king up while the bishop holds the fort on its own. Play Ka2."
         },
         {
           "ply": 8,
@@ -2353,7 +2353,7 @@
           "moveUci": "c4e6",
           "fenBefore": "4k3/8/8/8/P1B5/8/K7/8 w - - 7 5",
           "fenAfter": "4k3/8/4B3/8/P7/8/K7/8 b - - 8 5",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be6."
+          "coachText": "Ke8 tucks into the back rank, still far from where it needs to be. Be6 repositions again, always keeping an eye on the light squares near the corner. Play Be6."
         },
         {
           "ply": 10,
@@ -2370,7 +2370,7 @@
           "moveUci": "e6h3",
           "fenBefore": "3k4/8/4B3/8/P7/8/K7/8 w - - 9 6",
           "fenAfter": "3k4/8/8/8/P7/7B/K7/8 b - - 10 6",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh3."
+          "coachText": "Kd8 comes back toward the queenside. Bh3 shifts to yet another diagonal — with so many light squares available, the bishop never runs out of useful moves while the king catches up. Play Bh3."
         },
         {
           "ply": 12,
@@ -2387,7 +2387,7 @@
           "moveUci": "h3g4",
           "fenBefore": "8/2k5/8/8/P7/7B/K7/8 w - - 11 7",
           "fenAfter": "8/2k5/8/8/P5B1/8/K7/8 b - - 12 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg4."
+          "coachText": "Kc7 keeps circling back toward the corner. Bg4 continues repositioning, patient since there's no rush — the win doesn't go anywhere. Play Bg4."
         },
         {
           "ply": 14,
@@ -2404,7 +2404,7 @@
           "moveUci": "g4f5",
           "fenBefore": "8/1k6/8/8/P5B1/8/K7/8 w - - 13 8",
           "fenAfter": "8/1k6/8/5B2/P7/8/K7/8 b - - 14 8",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf5."
+          "coachText": "Kb7 settles near the corner again. Bf5 keeps the bishop active on the long diagonal, still ready to check if the king ever tries to sit on a8. Play Bf5."
         },
         {
           "ply": 16,
@@ -2421,7 +2421,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/2k5/5B2/P7/8/K7/8 w - - 15 9",
           "fenAfter": "8/8/2k5/5B2/P7/K7/8/8 b - - 16 9",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Kc6 tries to meet White's king in the center instead. Ka3 continues the march forward, now walking right alongside the pawn. Play Ka3."
         },
         {
           "ply": 18,
@@ -2438,7 +2438,7 @@
           "moveUci": "f5b1",
           "fenBefore": "8/2k5/8/5B2/P7/K7/8/8 w - - 17 10",
           "fenAfter": "8/2k5/8/8/P7/K7/8/1B6 b - - 18 10",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb1."
+          "coachText": "Kc7 falls back toward the corner one more time. Bb1 tucks the bishop onto the a2-g8 diagonal, still covering the key light squares around a8 and ready to check the king away. Play Bb1."
         },
         {
           "ply": 20,
@@ -2630,7 +2630,7 @@
           "moveUci": "a3a4",
           "fenBefore": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "1k6/8/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay a4."
+          "coachText": "White's bishop on d1 is light-squared, the right colour to control a8, which is exactly why this position wins instead of holding as a fortress. Black's king on b8 is close to the corner, but it will never be allowed to settle there permanently once the bishop starts covering that square. The plan is to push the pawn forward, bring the king up to support it, and let the bishop control a8 and the squares around it so the defending king is always kept at arm's length. a4 gets that advance moving right away. Play a4."
         },
         {
           "ply": 2,
@@ -2647,7 +2647,7 @@
           "moveUci": "d1f3",
           "fenBefore": "2k5/8/8/8/P7/8/8/K2B4 w - - 1 2",
           "fenAfter": "2k5/8/8/8/P7/5B2/8/K7 b - - 2 2",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
+          "coachText": "Kc8 slides along the back rank, staying near the corner without blocking anything yet. Bf3 lines up on the long diagonal, aiming straight at a8 to make sure the king can never move back in. Play Bf3."
         },
         {
           "ply": 4,
@@ -2664,7 +2664,7 @@
           "moveUci": "f3a8",
           "fenBefore": "8/3k4/8/8/P7/5B2/8/K7 w - - 3 3",
           "fenAfter": "B7/3k4/8/8/P7/8/8/K7 b - - 4 3",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Ba8."
+          "coachText": "Kd7 heads toward the center, leaving the corner unguarded. Ba8 slides all the way down the diagonal to occupy the queening square itself, denying it to Black's king outright. Play Ba8."
         },
         {
           "ply": 6,
@@ -2681,7 +2681,7 @@
           "moveUci": "a1a2",
           "fenBefore": "B7/2k5/8/8/P7/8/8/K7 w - - 5 4",
           "fenAfter": "B7/2k5/8/8/P7/8/K7/8 b - - 6 4",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Kc7 comes back but finds a8 already claimed by White's bishop. Ka2 starts the king's march up the board now that the corner is fully under control. Play Ka2."
         },
         {
           "ply": 8,
@@ -2698,7 +2698,7 @@
           "moveUci": "a2b2",
           "fenBefore": "B2k4/8/8/8/P7/8/K7/8 w - - 7 5",
           "fenAfter": "B2k4/8/8/8/P7/8/1K6/8 b - - 8 5",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Kd8 shifts along the back rank, unable to challenge the bishop on a8. Kb2 continues advancing steadily. Play Kb2."
         },
         {
           "ply": 10,
@@ -2715,7 +2715,7 @@
           "moveUci": "a4a5",
           "fenBefore": "B3k3/8/8/8/P7/8/1K6/8 w - - 9 6",
           "fenAfter": "B3k3/8/8/P7/8/8/1K6/8 b - - 0 6",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Ke8 drifts further from the action. a5 pushes the pawn on while nothing threatens to stop it. Play a5."
         },
         {
           "ply": 12,
@@ -2732,7 +2732,7 @@
           "moveUci": "a8b7",
           "fenBefore": "B2k4/8/8/P7/8/8/1K6/8 w - - 1 7",
           "fenAfter": "3k4/1B6/8/P7/8/8/1K6/8 b - - 2 7",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb7."
+          "coachText": "Kd8 comes back toward the queenside side of the board. Bb7 steps off a8 to keep flexible, still controlling the light squares the king would need to get back in front of the pawn. Play Bb7."
         },
         {
           "ply": 14,
@@ -2749,7 +2749,7 @@
           "moveUci": "b7g2",
           "fenBefore": "8/1B1k4/8/P7/8/8/1K6/8 w - - 3 8",
           "fenAfter": "8/3k4/8/P7/8/8/1K4B1/8 b - - 4 8",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg2."
+          "coachText": "Kd7 continues shadowing the pawn from a distance. Bg2 retreats to a long, safe diagonal, still eyeing a8 from afar. Play Bg2."
         },
         {
           "ply": 16,
@@ -2766,7 +2766,7 @@
           "moveUci": "b2c3",
           "fenBefore": "4k3/8/8/P7/8/8/1K4B1/8 w - - 5 9",
           "fenAfter": "4k3/8/8/P7/8/2K5/6B1/8 b - - 6 9",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Ke8 tucks back toward the corner of the board it can still reach. Kc3 keeps closing the distance with White's king. Play Kc3."
         },
         {
           "ply": 18,
@@ -2783,7 +2783,7 @@
           "moveUci": "a5a6",
           "fenBefore": "3k4/8/8/P7/8/2K5/6B1/8 w - - 7 10",
           "fenAfter": "3k4/8/P7/8/8/2K5/6B1/8 b - - 0 10",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Advance the pawn while the pieces still support its route.\n\nPlay a6."
+          "coachText": "Kd8 shuffles again without finding a way in. a6 advances the pawn to the sixth rank, one step closer to a home the bishop has already secured. Play a6."
         },
         {
           "ply": 20,
@@ -2961,7 +2961,7 @@
           "moveUci": "d1b3",
           "fenBefore": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bb3."
+          "coachText": "White's bishop on d1 is light-squared and can reach a8, so this position is a genuine win rather than the fortress a dark-squared bishop would offer. Black's king on b7 sits near the corner for now, but it has no way to make that a permanent home once the bishop starts controlling the key light squares around it. The plan is straightforward: activate the bishop, march the king up in support, and push the pawn through once the corner is secured. Bb3 aims the bishop straight at that a8 diagonal to begin. Play Bb3."
         },
         {
           "ply": 2,
@@ -2978,7 +2978,7 @@
           "moveUci": "a1b1",
           "fenBefore": "2k5/8/8/8/8/PB6/8/K7 w - - 2 2",
           "fenAfter": "2k5/8/8/8/8/PB6/8/1K6 b - - 3 2",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Kc8 slides along the back rank rather than staying close to the pawn. Kb1 starts bringing White's king into the game. Play Kb1."
         },
         {
           "ply": 4,
@@ -2995,7 +2995,7 @@
           "moveUci": "b3a4",
           "fenBefore": "3k4/8/8/8/8/PB6/8/1K6 w - - 4 3",
           "fenAfter": "3k4/8/8/8/B7/P7/8/1K6 b - - 5 3",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba4."
+          "coachText": "Kd8 drifts further along the back rank, away from the queenside. Ba4 repositions to keep an eye on the long diagonal while the king continues its journey. Play Ba4."
         },
         {
           "ply": 6,
@@ -3012,7 +3012,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/4k3/8/8/B7/P7/8/1K6 w - - 6 4",
           "fenAfter": "8/4k3/8/1B6/8/P7/8/1K6 b - - 7 4",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb5."
+          "coachText": "Ke7 heads toward the center, giving up on guarding the corner directly. Bb5 shifts again, staying flexible on the light squares. Play Bb5."
         },
         {
           "ply": 8,
@@ -3029,7 +3029,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/1B6/8/P7/8/1K6 w - - 8 5",
           "fenAfter": "8/8/4k3/1B6/8/P7/2K5/8 b - - 9 5",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Ke6 keeps moving toward the center of the board. Kc2 continues advancing White's king, unbothered by anything Black is doing over there. Play Kc2."
         },
         {
           "ply": 10,
@@ -3046,7 +3046,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1B3k2/8/P7/2K5/8 w - - 10 6",
           "fenAfter": "8/8/8/1B3k2/P7/8/2K5/8 b - - 0 6",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "Kf5 wanders even further from the pawn's path. a4 pushes forward while there's nothing to stop it. Play a4."
         },
         {
           "ply": 12,
@@ -3063,7 +3063,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/1B2k3/P7/8/2K5/8 w - - 1 7",
           "fenAfter": "8/8/8/1B2k3/P7/3K4/8/8 b - - 2 7",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
+          "coachText": "Ke5 finally turns back toward the center-queenside. Kd3 keeps closing the gap with White's king. Play Kd3."
         },
         {
           "ply": 14,
@@ -3080,7 +3080,7 @@
           "moveUci": "b5e8",
           "fenBefore": "8/8/8/1B1k4/P7/3K4/8/8 w - - 3 8",
           "fenAfter": "4B3/8/8/3k4/P7/3K4/8/8 b - - 4 8",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be8."
+          "coachText": "Kd5 presses right up toward the advancing pawns. Be8 repositions the bishop to keep controlling the approach to a8 from a fresh angle. Play Be8."
         },
         {
           "ply": 16,
@@ -3097,7 +3097,7 @@
           "moveUci": "d3e3",
           "fenBefore": "4B3/8/3k4/8/P7/3K4/8/8 w - - 5 9",
           "fenAfter": "4B3/8/3k4/8/P7/4K3/8/8 b - - 6 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Kd6 shifts back, trying to find a way to interfere. Ke3 continues bringing the king up in support — with the bishop and king working together, there's no square left for Black's king to hold. Play Ke3."
         },
         {
           "ply": 18,
@@ -3114,7 +3114,7 @@
           "moveUci": "e3e2",
           "fenBefore": "4B3/8/8/3k4/P7/4K3/8/8 w - - 7 10",
           "fenAfter": "4B3/8/8/3k4/P7/8/4K3/8 b - - 8 10",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
+          "coachText": "Kd5 keeps shadowing without finding anything concrete to do. Ke2 stays flexible, ready to finish escorting the pawn home now that everything is well coordinated. Play Ke2."
         },
         {
           "ply": 20,
@@ -3313,7 +3313,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/4B3/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Be2+."
+          "coachText": "White's bishop on d1 is light-squared, which means it actually controls a8 — the exact opposite of the fortress a dark-squared bishop offers, and the reason this position is winning. Be2+ shows that power immediately: sliding onto the long diagonal gives check all the way from e2 to a6, and Black's king has to move at once. From here the plan is to keep using the bishop's reach to control squares and gain tempo, march the king up to support the pawn, and promote once everything is in place. Be2+ starts that process with a free tempo. Play Be2+."
         },
         {
           "ply": 2,
@@ -3330,7 +3330,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/P7/4B3/K7 w - - 2 2",
           "fenAfter": "8/8/1k6/8/P7/8/4B3/K7 b - - 0 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Kb6 is forced away from a6, the only legal response to the check. a4 advances the pawn while Black's king has been pushed off balance. Play a4."
         },
         {
           "ply": 4,
@@ -3347,7 +3347,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/k7/8/8/P7/8/4B3/K7 w - - 1 3",
           "fenAfter": "8/k7/8/8/P7/8/1K2B3/8 b - - 2 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Ka7 heads back toward the corner. Kb2 begins walking White's king up in support of the pawn's advance. Play Kb2."
         },
         {
           "ply": 6,
@@ -3364,7 +3364,7 @@
           "moveUci": "a4a5",
           "fenBefore": "1k6/8/8/8/P7/8/1K2B3/8 w - - 3 4",
           "fenAfter": "1k6/8/8/P7/8/8/1K2B3/8 b - - 0 4",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Kb8 settles into the corner pocket. a5 pushes on again, since there's nothing yet standing in its way. Play a5."
         },
         {
           "ply": 8,
@@ -3381,7 +3381,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/P7/8/8/1K2B3/8 w - - 1 5",
           "fenAfter": "8/1k6/8/P7/8/K7/4B3/8 b - - 2 5",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Ka3."
+          "coachText": "Kb7 stays close to the corner, watching the pawn's advance. Ka3 keeps the king moving up alongside it. Play Ka3."
         },
         {
           "ply": 10,
@@ -3398,7 +3398,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/P7/8/K7/4B3/8 w - - 3 6",
           "fenAfter": "8/8/2k5/P7/K7/8/4B3/8 b - - 4 6",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
+          "coachText": "Kc6 shifts toward the center rather than guarding the corner directly. Ka4 continues advancing right behind the pawn. Play Ka4."
         },
         {
           "ply": 12,
@@ -3415,7 +3415,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P1k5/K7/8/4B3/8 w - - 5 7",
           "fenAfter": "8/8/P7/2k5/K7/8/4B3/8 b - - 0 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
+          "coachText": "Kc5 keeps drifting through the center. a6 pushes on to the sixth rank, getting close to home. Play a6."
         },
         {
           "ply": 14,
@@ -3432,7 +3432,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/8/K2k4/8/4B3/8 w - - 1 8",
           "fenAfter": "8/P7/8/8/K2k4/8/4B3/8 b - - 0 8",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Advance the pawn while the pieces still support its route.\n\nPlay a7."
+          "coachText": "Kd4 wanders off toward the kingside, no longer even trying to stop the pawn. a7 advances to the seventh rank — one step from queening, and nothing left on the board can prevent it. Play a7."
         },
         {
           "ply": 16,
@@ -3449,7 +3449,7 @@
           "moveUci": "e2c4",
           "fenBefore": "8/P7/8/8/K7/4k3/4B3/8 w - - 1 9",
           "fenAfter": "8/P7/8/8/K1B5/4k3/8/8 b - - 2 9",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc4."
+          "coachText": "Ke3 keeps heading further away. Bc4 repositions the bishop back toward the key diagonal, ready to support the pawn's final step or meet the king if it ever turns back. Play Bc4."
         },
         {
           "ply": 18,
@@ -3466,7 +3466,7 @@
           "moveUci": "a4b3",
           "fenBefore": "8/P7/8/8/K1Bk4/8/8/8 w - - 3 10",
           "fenAfter": "8/P7/8/8/2Bk4/1K6/8/8 b - - 4 10",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
+          "coachText": "Kd4 shuffles back toward the center again, still far too late. Kb3 brings the king in to help finish the job cleanly. Play Kb3."
         },
         {
           "ply": 20,
@@ -3658,7 +3658,7 @@
           "moveUci": "d1b3",
           "fenBefore": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bb3."
+          "coachText": "White's bishop on d1 is light-squared and reaches a8, which is what turns this into a genuine win rather than the wrong-bishop draw. Black's king on b6 is close to the pawn, but the bishop's control of the corner means it will never find a lasting foothold there. The plan is to keep the bishop active on the long diagonal, push the pawn forward once it's safe, and bring the king up to finish the job. Bb3 points the bishop straight down that diagonal to start. Play Bb3."
         },
         {
           "ply": 2,
@@ -3675,7 +3675,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/k7/8/PB6/8/K7 w - - 2 2",
           "fenAfter": "8/8/8/k7/P7/1B6/8/K7 b - - 0 2",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Move the pawn while the defender is tied to stopping it.\n\nPlay a4."
+          "coachText": "Ka5 steps toward the pawn, but it isn't close enough to threaten it yet. a4 advances anyway, keeping the initiative. Play a4."
         },
         {
           "ply": 4,
@@ -3692,7 +3692,7 @@
           "moveUci": "b3d1",
           "fenBefore": "8/8/1k6/8/P7/1B6/8/K7 w - - 1 3",
           "fenAfter": "8/8/1k6/8/P7/8/8/K2B4 b - - 2 3",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd1."
+          "coachText": "Kb6 shifts back to shadow the pawn's path. Bd1 returns to the main diagonal, still aiming at a8 and ready to check if the king ever gets there. Play Bd1."
         },
         {
           "ply": 6,
@@ -3709,7 +3709,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/1k6/8/8/P7/8/8/K2B4 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/8/K7/3B4 b - - 4 4",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Kb7 falls back toward the corner. Ka2 starts bringing White's king up in support. Play Ka2."
         },
         {
           "ply": 8,
@@ -3726,7 +3726,7 @@
           "moveUci": "a4a5",
           "fenBefore": "k7/8/8/8/P7/8/K7/3B4 w - - 5 5",
           "fenAfter": "k7/8/8/P7/8/8/K7/3B4 b - - 0 5",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Gain a rank with the pawn, but keep the escort close.\n\nPlay a5."
+          "coachText": "Ka8 tries to settle in the corner, but with a light-squared bishop in the game that square offers no real safety. a5 pushes on regardless, unbothered by the king's location. Play a5."
         },
         {
           "ply": 10,
@@ -3743,7 +3743,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/1k6/8/P7/8/8/K7/3B4 w - - 1 6",
           "fenAfter": "8/1k6/8/P7/8/K7/8/3B4 b - - 2 6",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
+          "coachText": "Kb7 steps back out. Ka3 continues the king's march forward. Play Ka3."
         },
         {
           "ply": 12,
@@ -3760,7 +3760,7 @@
           "moveUci": "d1a4",
           "fenBefore": "1k6/8/8/P7/8/K7/8/3B4 w - - 3 7",
           "fenAfter": "1k6/8/8/P7/B7/K7/8/8 b - - 4 7",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba4."
+          "coachText": "Kb8 returns to the corner pocket. Ba4 keeps the bishop trained on the same diagonal, always ready to intervene. Play Ba4."
         },
         {
           "ply": 14,
@@ -3777,7 +3777,7 @@
           "moveUci": "a4d1",
           "fenBefore": "8/2k5/8/P7/B7/K7/8/8 w - - 5 8",
           "fenAfter": "8/2k5/8/P7/8/K7/8/3B4 b - - 6 8",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd1."
+          "coachText": "Kc7 comes out toward the center. Bd1 slides back along the diagonal, patient since there's no rush to force anything yet. Play Bd1."
         },
         {
           "ply": 16,
@@ -3794,7 +3794,7 @@
           "moveUci": "a3b2",
           "fenBefore": "8/8/3k4/P7/8/K7/8/3B4 w - - 7 9",
           "fenAfter": "8/8/3k4/P7/8/8/1K6/3B4 b - - 8 9",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Kd6 continues drifting through the center, well away from the pawn. Kb2 keeps advancing steadily behind it. Play Kb2."
         },
         {
           "ply": 18,
@@ -3811,7 +3811,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/4k3/P7/8/8/1K6/3B4 w - - 9 10",
           "fenAfter": "8/8/4k3/P7/8/8/K7/3B4 b - - 10 10",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
+          "coachText": "Ke6 wanders further still. Ka2 stays close to the pawn's path, content to let the king finish its approach before pushing on. Play Ka2."
         },
         {
           "ply": 20,
@@ -4010,7 +4010,7 @@
           "moveUci": "a2b2",
           "fenBefore": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P7/1K6/3B4 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Kb2."
+          "coachText": "White's bishop is light-squared, sitting on the same diagonal as the a8 queening square, and that's the whole difference between this and a fortress draw. Black's king starts on a8, but there's no way to hold that square forever once the bishop and pawn start working together. The plan here is patient: bring the king up, advance the pawn when it's safe, and use the bishop to control a8 and gain tempo whenever the defending king tries to camp there. Kb2 starts the king's march. Play Kb2."
         },
         {
           "ply": 2,
@@ -4027,7 +4027,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/1k6/8/8/8/P7/1K6/3B4 w - - 2 2",
           "fenAfter": "8/1k6/8/8/8/P7/2K5/3B4 b - - 3 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Kb7 shadows the corner from one square out. Kc2 continues advancing centrally. Play Kc2."
         },
         {
           "ply": 4,
@@ -4044,7 +4044,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/k7/8/8/8/P7/2K5/3B4 w - - 4 3",
           "fenAfter": "8/k7/8/8/8/P7/1K6/3B4 b - - 5 3",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Ka7 tucks back toward the corner. Kb2 shuffles back too — there's no need to rush, since the bishop's control of a8 means the position only gets better with time. Play Kb2."
         },
         {
           "ply": 6,
@@ -4061,7 +4061,7 @@
           "moveUci": "a3a4",
           "fenBefore": "1k6/8/8/8/8/P7/1K6/3B4 w - - 6 4",
           "fenAfter": "1k6/8/8/8/P7/8/1K6/3B4 b - - 0 4",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Kb8 settles into the corner pocket. a4 advances the pawn now that the king has spent enough time getting comfortable. Play a4."
         },
         {
           "ply": 8,
@@ -4078,7 +4078,7 @@
           "moveUci": "b2c1",
           "fenBefore": "k7/8/8/8/P7/8/1K6/3B4 w - - 1 5",
           "fenAfter": "k7/8/8/8/P7/8/8/2KB4 b - - 2 5",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
+          "coachText": "Ka8 moves into the deepest corner, but with a light-squared bishop in the game that square offers no real safety. Kc1 keeps repositioning, in no hurry to force anything before it's ready. Play Kc1."
         },
         {
           "ply": 10,
@@ -4095,7 +4095,7 @@
           "moveUci": "d1g4",
           "fenBefore": "1k6/8/8/8/P7/8/8/2KB4 w - - 3 6",
           "fenAfter": "1k6/8/8/8/P5B1/8/8/2K5 b - - 4 6",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg4."
+          "coachText": "Kb8 steps back out. Bg4 develops the bishop to a fresh diagonal, still eyeing a8 from a different angle. Play Bg4."
         },
         {
           "ply": 12,
@@ -4112,7 +4112,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/P5B1/8/8/2K5 w - - 5 7",
           "fenAfter": "8/2k5/8/P7/6B1/8/8/2K5 b - - 0 7",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
+          "coachText": "Kc7 comes further out toward the center. a5 pushes the pawn on while the king is looking elsewhere. Play a5."
         },
         {
           "ply": 14,
@@ -4129,7 +4129,7 @@
           "moveUci": "c1d2",
           "fenBefore": "1k6/8/8/P7/6B1/8/8/2K5 w - - 1 8",
           "fenAfter": "1k6/8/8/P7/6B1/8/3K4/8 b - - 2 8",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Kb8 returns to the pocket. Kd2 continues bringing White's king up from a different route. Play Kd2."
         },
         {
           "ply": 16,
@@ -4146,7 +4146,7 @@
           "moveUci": "g4f5",
           "fenBefore": "8/2k5/8/P7/6B1/8/3K4/8 w - - 3 9",
           "fenAfter": "8/2k5/8/P4B2/8/8/3K4/8 b - - 4 9",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bf5."
+          "coachText": "Kc7 steps out again. Bf5 keeps the bishop active on the long diagonal, always ready to check the king away from the corner. Play Bf5."
         },
         {
           "ply": 18,
@@ -4163,7 +4163,7 @@
           "moveUci": "f5e6",
           "fenBefore": "1k6/8/8/P4B2/8/8/3K4/8 w - - 5 10",
           "fenAfter": "1k6/8/4B3/P7/8/8/3K4/8 b - - 6 10",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be6."
+          "coachText": "Kb8 tucks back in one more time. Be6 repositions again, patiently squeezing the defence while the win is never in doubt. Play Be6."
         },
         {
           "ply": 20,
@@ -4327,7 +4327,7 @@
           "moveUci": "d1a4",
           "fenBefore": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/B7/P7/K7/8 b - - 1 1",
-          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Ba4."
+          "coachText": "White's bishop on d1 is light-squared, so unlike the wrong-coloured version it genuinely controls a8 — that's why this pawn is winning rather than stuck behind a fortress. Black's king on a7 sits near the corner, but the bishop's reach means there's no safe way to make that permanent. The plan is to keep the bishop covering the key light squares, bring the king up in support, and push the pawn through once everything is coordinated. Ba4 slides onto the diagonal to start applying that pressure. Play Ba4."
         },
         {
           "ply": 2,
@@ -4344,7 +4344,7 @@
           "moveUci": "a4e8",
           "fenBefore": "8/1k6/8/8/B7/P7/K7/8 w - - 2 2",
           "fenAfter": "4B3/1k6/8/8/8/P7/K7/8 b - - 3 2",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be8."
+          "coachText": "Kb7 stays close to the corner, watching for a chance. Be8 repositions to a different diagonal, still covering the approach to a8. Play Be8."
         },
         {
           "ply": 4,
@@ -4361,7 +4361,7 @@
           "moveUci": "e8a4",
           "fenBefore": "4B3/2k5/8/8/8/P7/K7/8 w - - 4 3",
           "fenAfter": "8/2k5/8/8/B7/P7/K7/8 b - - 5 3",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba4."
+          "coachText": "Kc7 drifts toward the center rather than guarding directly. Ba4 returns to the main diagonal, keeping the pressure on. Play Ba4."
         },
         {
           "ply": 6,
@@ -4378,7 +4378,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/1k6/8/B7/P7/K7/8 w - - 6 4",
           "fenAfter": "8/8/1k6/8/B7/P7/8/1K6 b - - 7 4",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
+          "coachText": "Kb6 comes back to shadow the pawn. Kb1 starts bringing White's king into the game. Play Kb1."
         },
         {
           "ply": 8,
@@ -4395,7 +4395,7 @@
           "moveUci": "a4d7",
           "fenBefore": "8/8/8/2k5/B7/P7/8/1K6 w - - 8 5",
           "fenAfter": "8/3B4/8/2k5/8/P7/8/1K6 b - - 9 5",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd7."
+          "coachText": "Kc5 pushes into the center, leaving the queenside corner unguarded. Bd7 repositions to keep watching the key squares while the king advances. Play Bd7."
         },
         {
           "ply": 10,
@@ -4412,7 +4412,7 @@
           "moveUci": "d7e8",
           "fenBefore": "8/3B4/1k6/8/8/P7/8/1K6 w - - 10 6",
           "fenAfter": "4B3/8/1k6/8/8/P7/8/1K6 b - - 11 6",
-          "coachText": "Do not confuse extra material with progress when the promotion square is untouchable. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be8."
+          "coachText": "Kb6 returns toward the pawn. Be8 shifts again, patient and flexible since the bishop never runs low on useful squares. Play Be8."
         },
         {
           "ply": 12,
@@ -4429,7 +4429,7 @@
           "moveUci": "b1c2",
           "fenBefore": "4B3/8/k7/8/8/P7/8/1K6 w - - 12 7",
           "fenAfter": "4B3/8/k7/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Ka6 edges closer to the pawn itself. Kc2 continues the march forward, unbothered by the approach. Play Kc2."
         },
         {
           "ply": 14,
@@ -4446,7 +4446,7 @@
           "moveUci": "e8a4",
           "fenBefore": "4B3/1k6/8/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "8/1k6/8/8/B7/P7/2K5/8 b - - 15 8",
-          "coachText": "Keep the king near the corner; the wrong-coloured bishop cannot drive it away. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Ba4."
+          "coachText": "Kb7 falls back toward the corner. Ba4 returns to the main diagonal, ready to check the king away if it ever tries to settle on a8. Play Ba4."
         },
         {
           "ply": 16,
@@ -4463,7 +4463,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/1k6/8/B7/P7/2K5/8 w - - 16 9",
           "fenAfter": "8/8/1k6/8/B7/P7/1K6/8 b - - 17 9",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Kb6 comes forward again. Kb2 keeps closing the distance, nearly ready to escort the pawn home. Play Kb2."
         },
         {
           "ply": 18,
@@ -4480,7 +4480,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/k7/8/8/B7/P7/1K6/8 w - - 18 10",
           "fenAfter": "8/k7/8/1B6/8/P7/1K6/8 b - - 19 10",
-          "coachText": "Recognise when the defending king can sit in the promotion corner forever. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb5."
+          "coachText": "Ka7 tucks back toward the corner one last time. Bb5 keeps the diagonal covered, squeezing the defence tighter as White's king closes in. Play Bb5."
         },
         {
           "ply": 20,
