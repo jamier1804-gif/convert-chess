@@ -36,7 +36,8 @@
           "moveSan": "Ra1",
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/4n1K1/4k3/8/8/3R4 w - - 2 2",
-          "fenAfter": "8/8/8/4n1K1/4k3/8/8/R7 b - - 3 2"
+          "fenAfter": "8/8/8/4n1K1/4k3/8/8/R7 b - - 3 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
         },
         {
           "ply": 4,
@@ -52,7 +53,8 @@
           "moveSan": "Ra2",
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/6K1/4k3/3n4/8/R7 w - - 4 3",
-          "fenAfter": "8/8/8/6K1/4k3/3n4/R7/8 b - - 5 3"
+          "fenAfter": "8/8/8/6K1/4k3/3n4/R7/8 b - - 5 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra2."
         },
         {
           "ply": 6,
@@ -68,7 +70,8 @@
           "moveSan": "Kf6",
           "moveUci": "g5f6",
           "fenBefore": "8/8/8/6K1/8/3nk3/R7/8 w - - 6 4",
-          "fenAfter": "8/8/5K2/8/8/3nk3/R7/8 b - - 7 4"
+          "fenAfter": "8/8/5K2/8/8/3nk3/R7/8 b - - 7 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 8,
@@ -84,7 +87,8 @@
           "moveSan": "Ra8",
           "moveUci": "a2a8",
           "fenBefore": "8/8/5K2/8/8/4k3/R4n2/8 w - - 8 5",
-          "fenAfter": "R7/8/5K2/8/8/4k3/5n2/8 b - - 9 5"
+          "fenAfter": "R7/8/5K2/8/8/4k3/5n2/8 b - - 9 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra8."
         },
         {
           "ply": 10,
@@ -100,7 +104,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "R7/8/5K2/8/4n3/4k3/8/8 w - - 10 6",
-          "fenAfter": "R7/8/8/4K3/4n3/4k3/8/8 b - - 11 6"
+          "fenAfter": "R7/8/8/4K3/4n3/4k3/8/8 b - - 11 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
         },
         {
           "ply": 12,
@@ -116,7 +121,8 @@
           "moveSan": "Ra3+",
           "moveUci": "a8a3",
           "fenBefore": "R7/8/8/4K3/8/4k3/3n4/8 w - - 12 7",
-          "fenAfter": "8/8/8/4K3/8/R3k3/3n4/8 b - - 13 7"
+          "fenAfter": "8/8/8/4K3/8/R3k3/3n4/8 b - - 13 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra3+."
         },
         {
           "ply": 14,
@@ -132,7 +138,8 @@
           "moveSan": "Ra5",
           "moveUci": "a3a5",
           "fenBefore": "8/8/8/4K3/8/R7/3nk3/8 w - - 14 8",
-          "fenAfter": "8/8/8/R3K3/8/8/3nk3/8 b - - 15 8"
+          "fenAfter": "8/8/8/R3K3/8/8/3nk3/8 b - - 15 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra5."
         },
         {
           "ply": 16,
@@ -148,7 +155,8 @@
           "moveSan": "Kf4",
           "moveUci": "e5f4",
           "fenBefore": "8/8/8/R3K3/2n5/8/4k3/8 w - - 16 9",
-          "fenAfter": "8/8/8/R7/2n2K2/8/4k3/8 b - - 17 9"
+          "fenAfter": "8/8/8/R7/2n2K2/8/4k3/8 b - - 17 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
         },
         {
           "ply": 18,
@@ -164,7 +172,8 @@
           "moveSan": "Kg4",
           "moveUci": "f4g4",
           "fenBefore": "8/8/8/n7/5K2/8/4k3/8 w - - 0 10",
-          "fenAfter": "8/8/8/n7/6K1/8/4k3/8 b - - 1 10"
+          "fenAfter": "8/8/8/n7/6K1/8/4k3/8 b - - 1 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 20,
@@ -180,7 +189,8 @@
           "moveSan": "Kf5",
           "moveUci": "g4f5",
           "fenBefore": "8/1n6/8/8/6K1/8/4k3/8 w - - 2 11",
-          "fenAfter": "8/1n6/8/5K2/8/8/4k3/8 b - - 3 11"
+          "fenAfter": "8/1n6/8/5K2/8/8/4k3/8 b - - 3 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 22,
@@ -196,7 +206,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/1n6/8/5K2/8/5k2/8/8 w - - 4 12",
-          "fenAfter": "8/1n6/8/6K1/8/5k2/8/8 b - - 5 12"
+          "fenAfter": "8/1n6/8/6K1/8/5k2/8/8 b - - 5 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
         },
         {
           "ply": 24,
@@ -243,7 +254,8 @@
           "moveSan": "Rd5+",
           "moveUci": "b5d5",
           "fenBefore": "8/8/8/1R2n1K1/3k4/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/3Rn1K1/3k4/8/8/8 b - - 3 2"
+          "fenAfter": "8/8/8/3Rn1K1/3k4/8/8/8 b - - 3 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd5+."
         },
         {
           "ply": 4,
@@ -259,7 +271,8 @@
           "moveSan": "Kf6",
           "moveUci": "g5f6",
           "fenBefore": "8/8/8/3kn1K1/8/8/8/8 w - - 0 3",
-          "fenAfter": "8/8/5K2/3kn3/8/8/8/8 b - - 1 3"
+          "fenAfter": "8/8/5K2/3kn3/8/8/8/8 b - - 1 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 6,
@@ -275,7 +288,8 @@
           "moveSan": "Kg7",
           "moveUci": "f6g7",
           "fenBefore": "8/8/2n2K2/3k4/8/8/8/8 w - - 2 4",
-          "fenAfter": "8/6K1/2n5/3k4/8/8/8/8 b - - 3 4"
+          "fenAfter": "8/6K1/2n5/3k4/8/8/8/8 b - - 3 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kg7."
         },
         {
           "ply": 8,
@@ -291,7 +305,8 @@
           "moveSan": "Kh8",
           "moveUci": "g7h8",
           "fenBefore": "8/4n1K1/8/3k4/8/8/8/8 w - - 4 5",
-          "fenAfter": "7K/4n3/8/3k4/8/8/8/8 b - - 5 5"
+          "fenAfter": "7K/4n3/8/3k4/8/8/8/8 b - - 5 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh8."
         },
         {
           "ply": 10,
@@ -307,7 +322,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "6nK/8/8/3k4/8/8/8/8 w - - 6 6",
-          "fenAfter": "6n1/6K1/8/3k4/8/8/8/8 b - - 7 6"
+          "fenAfter": "6n1/6K1/8/3k4/8/8/8/8 b - - 7 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg7."
         },
         {
           "ply": 12,
@@ -323,7 +339,8 @@
           "moveSan": "Kf8",
           "moveUci": "g7f8",
           "fenBefore": "6n1/6K1/8/8/4k3/8/8/8 w - - 8 7",
-          "fenAfter": "5Kn1/8/8/8/4k3/8/8/8 b - - 9 7"
+          "fenAfter": "5Kn1/8/8/8/4k3/8/8/8 b - - 9 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 14,
@@ -339,7 +356,8 @@
           "moveSan": "Kf7",
           "moveUci": "f8f7",
           "fenBefore": "5Kn1/8/8/5k2/8/8/8/8 w - - 10 8",
-          "fenAfter": "6n1/5K2/8/5k2/8/8/8/8 b - - 11 8"
+          "fenAfter": "6n1/5K2/8/5k2/8/8/8/8 b - - 11 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Improve the king and tighten the position one square at a time.\n\nPlay Kf7."
         },
         {
           "ply": 16,
@@ -355,7 +373,8 @@
           "moveSan": "Kg7",
           "moveUci": "f7g7",
           "fenBefore": "8/4nK2/8/5k2/8/8/8/8 w - - 12 9",
-          "fenAfter": "8/4n1K1/8/5k2/8/8/8/8 b - - 13 9"
+          "fenAfter": "8/4n1K1/8/5k2/8/8/8/8 b - - 13 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg7."
         },
         {
           "ply": 18,
@@ -371,7 +390,8 @@
           "moveSan": "Kg8",
           "moveUci": "g7g8",
           "fenBefore": "8/6K1/8/3n1k2/8/8/8/8 w - - 14 10",
-          "fenAfter": "6K1/8/8/3n1k2/8/8/8/8 b - - 15 10"
+          "fenAfter": "6K1/8/8/3n1k2/8/8/8/8 b - - 15 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg8."
         },
         {
           "ply": 20,
@@ -387,7 +407,8 @@
           "moveSan": "Kf7",
           "moveUci": "g8f7",
           "fenBefore": "6K1/4n3/8/5k2/8/8/8/8 w - - 16 11",
-          "fenAfter": "8/4nK2/8/5k2/8/8/8/8 b - - 17 11"
+          "fenAfter": "8/4nK2/8/5k2/8/8/8/8 b - - 17 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
         },
         {
           "ply": 22,
@@ -403,7 +424,8 @@
           "moveSan": "Kf8",
           "moveUci": "f7f8",
           "fenBefore": "8/4nK2/8/4k3/8/8/8/8 w - - 18 12",
-          "fenAfter": "5K2/4n3/8/4k3/8/8/8/8 b - - 19 12"
+          "fenAfter": "5K2/4n3/8/4k3/8/8/8/8 b - - 19 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kf8."
         },
         {
           "ply": 24,
@@ -450,7 +472,8 @@
           "moveSan": "Rf7",
           "moveUci": "f2f7",
           "fenBefore": "8/8/8/K2k4/8/3n4/5R2/8 w - - 2 2",
-          "fenAfter": "8/5R2/8/K2k4/8/3n4/8/8 b - - 3 2"
+          "fenAfter": "8/5R2/8/K2k4/8/3n4/8/8 b - - 3 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf7."
         },
         {
           "ply": 4,
@@ -466,7 +489,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/5R2/8/K7/3k4/3n4/8/8 w - - 4 3",
-          "fenAfter": "8/5R2/8/1K6/3k4/3n4/8/8 b - - 5 3"
+          "fenAfter": "8/5R2/8/1K6/3k4/3n4/8/8 b - - 5 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -482,7 +506,8 @@
           "moveSan": "Rc7",
           "moveUci": "f7c7",
           "fenBefore": "8/5R2/8/1K6/8/3nk3/8/8 w - - 6 4",
-          "fenAfter": "8/2R5/8/1K6/8/3nk3/8/8 b - - 7 4"
+          "fenAfter": "8/2R5/8/1K6/8/3nk3/8/8 b - - 7 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rc7."
         },
         {
           "ply": 8,
@@ -498,7 +523,8 @@
           "moveSan": "Rc4+",
           "moveUci": "c7c4",
           "fenBefore": "8/2R5/8/1K6/3k4/3n4/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/1K6/2Rk4/3n4/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/1K6/2Rk4/3n4/8/8 b - - 9 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rc4+."
         },
         {
           "ply": 10,
@@ -514,7 +540,8 @@
           "moveSan": "Rc8",
           "moveUci": "c4c8",
           "fenBefore": "8/8/8/1K2k3/2R5/3n4/8/8 w - - 10 6",
-          "fenAfter": "2R5/8/8/1K2k3/8/3n4/8/8 b - - 11 6"
+          "fenAfter": "2R5/8/8/1K2k3/8/3n4/8/8 b - - 11 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc8."
         },
         {
           "ply": 12,
@@ -530,7 +557,8 @@
           "moveSan": "Rb8",
           "moveUci": "c8b8",
           "fenBefore": "2R5/8/8/1K6/3k4/3n4/8/8 w - - 12 7",
-          "fenAfter": "1R6/8/8/1K6/3k4/3n4/8/8 b - - 13 7"
+          "fenAfter": "1R6/8/8/1K6/3k4/3n4/8/8 b - - 13 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb8."
         },
         {
           "ply": 14,
@@ -546,7 +574,8 @@
           "moveSan": "Rh8",
           "moveUci": "b8h8",
           "fenBefore": "1R6/8/8/1K2n3/3k4/8/8/8 w - - 14 8",
-          "fenAfter": "7R/8/8/1K2n3/3k4/8/8/8 b - - 15 8"
+          "fenAfter": "7R/8/8/1K2n3/3k4/8/8/8 b - - 15 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rh8."
         },
         {
           "ply": 16,
@@ -562,7 +591,8 @@
           "moveSan": "Rf8",
           "moveUci": "h8f8",
           "fenBefore": "7R/8/8/1K6/3k4/3n4/8/8 w - - 16 9",
-          "fenAfter": "5R2/8/8/1K6/3k4/3n4/8/8 b - - 17 9"
+          "fenAfter": "5R2/8/8/1K6/3k4/3n4/8/8 b - - 17 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf8."
         },
         {
           "ply": 18,
@@ -578,7 +608,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "5R2/8/8/1K6/4k3/3n4/8/8 w - - 18 10",
-          "fenAfter": "5R2/8/K7/8/4k3/3n4/8/8 b - - 19 10"
+          "fenAfter": "5R2/8/K7/8/4k3/3n4/8/8 b - - 19 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 20,
@@ -594,7 +625,8 @@
           "moveSan": "Rb8",
           "moveUci": "f8b8",
           "fenBefore": "5R2/8/K7/8/4k3/8/8/2n5 w - - 20 11",
-          "fenAfter": "1R6/8/K7/8/4k3/8/8/2n5 b - - 21 11"
+          "fenAfter": "1R6/8/K7/8/4k3/8/8/2n5 b - - 21 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb8."
         },
         {
           "ply": 22,
@@ -610,7 +642,8 @@
           "moveSan": "Kb7",
           "moveUci": "a6b7",
           "fenBefore": "1R6/8/K7/8/3k4/8/8/2n5 w - - 22 12",
-          "fenAfter": "1R6/1K6/8/8/3k4/8/8/2n5 b - - 23 12"
+          "fenAfter": "1R6/1K6/8/8/3k4/8/8/2n5 b - - 23 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 24,
@@ -657,7 +690,8 @@
           "moveSan": "Kb4",
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/K3n3/3k4/8/8/7R w - - 2 2",
-          "fenAfter": "8/8/8/4n3/1K1k4/8/8/7R b - - 3 2"
+          "fenAfter": "8/8/8/4n3/1K1k4/8/8/7R b - - 3 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 4,
@@ -673,7 +707,8 @@
           "moveSan": "Rb1",
           "moveUci": "h1b1",
           "fenBefore": "8/8/8/4n3/1K2k3/8/8/7R w - - 4 3",
-          "fenAfter": "8/8/8/4n3/1K2k3/8/8/1R6 b - - 5 3"
+          "fenAfter": "8/8/8/4n3/1K2k3/8/8/1R6 b - - 5 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rb1."
         },
         {
           "ply": 6,
@@ -689,7 +724,8 @@
           "moveSan": "Rb3",
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/4n3/1K1k4/8/8/1R6 w - - 6 4",
-          "fenAfter": "8/8/8/4n3/1K1k4/1R6/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/4n3/1K1k4/1R6/8/8 b - - 7 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb3."
         },
         {
           "ply": 8,
@@ -705,7 +741,8 @@
           "moveSan": "Ka4",
           "moveUci": "b4a4",
           "fenBefore": "8/8/2n5/8/1K1k4/1R6/8/8 w - - 8 5",
-          "fenAfter": "8/8/2n5/8/K2k4/1R6/8/8 b - - 9 5"
+          "fenAfter": "8/8/2n5/8/K2k4/1R6/8/8 b - - 9 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 10,
@@ -721,7 +758,8 @@
           "moveSan": "Rb6",
           "moveUci": "b3b6",
           "fenBefore": "8/8/2n5/4k3/K7/1R6/8/8 w - - 10 6",
-          "fenAfter": "8/8/1Rn5/4k3/K7/8/8/8 b - - 11 6"
+          "fenAfter": "8/8/1Rn5/4k3/K7/8/8/8 b - - 11 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb6."
         },
         {
           "ply": 12,
@@ -737,7 +775,8 @@
           "moveSan": "Ka3",
           "moveUci": "a4a3",
           "fenBefore": "3n4/8/1R6/4k3/K7/8/8/8 w - - 12 7",
-          "fenAfter": "3n4/8/1R6/4k3/8/K7/8/8 b - - 13 7"
+          "fenAfter": "3n4/8/1R6/4k3/8/K7/8/8 b - - 13 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 14,
@@ -753,7 +792,8 @@
           "moveSan": "Kb2",
           "moveUci": "a3b2",
           "fenBefore": "3n4/8/1R6/8/4k3/K7/8/8 w - - 14 8",
-          "fenAfter": "3n4/8/1R6/8/4k3/8/1K6/8 b - - 15 8"
+          "fenAfter": "3n4/8/1R6/8/4k3/8/1K6/8 b - - 15 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 16,
@@ -769,7 +809,8 @@
           "moveSan": "Rb5",
           "moveUci": "b6b5",
           "fenBefore": "8/5n2/1R6/8/4k3/8/1K6/8 w - - 16 9",
-          "fenAfter": "8/5n2/8/1R6/4k3/8/1K6/8 b - - 17 9"
+          "fenAfter": "8/5n2/8/1R6/4k3/8/1K6/8 b - - 17 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb5."
         },
         {
           "ply": 18,
@@ -785,7 +826,8 @@
           "moveSan": "Rb3",
           "moveUci": "b5b3",
           "fenBefore": "8/8/3n4/1R6/4k3/8/1K6/8 w - - 18 10",
-          "fenAfter": "8/8/3n4/8/4k3/1R6/1K6/8 b - - 19 10"
+          "fenAfter": "8/8/3n4/8/4k3/1R6/1K6/8 b - - 19 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb3."
         },
         {
           "ply": 20,
@@ -801,7 +843,8 @@
           "moveSan": "Rb7",
           "moveUci": "b3b7",
           "fenBefore": "8/5n2/8/8/4k3/1R6/1K6/8 w - - 20 11",
-          "fenAfter": "8/1R3n2/8/8/4k3/8/1K6/8 b - - 21 11"
+          "fenAfter": "8/1R3n2/8/8/4k3/8/1K6/8 b - - 21 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rb7."
         },
         {
           "ply": 22,
@@ -817,7 +860,8 @@
           "moveSan": "Rh7",
           "moveUci": "b7h7",
           "fenBefore": "8/1R6/8/4n3/4k3/8/1K6/8 w - - 22 12",
-          "fenAfter": "8/7R/8/4n3/4k3/8/1K6/8 b - - 23 12"
+          "fenAfter": "8/7R/8/4n3/4k3/8/1K6/8 b - - 23 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh7."
         },
         {
           "ply": 24,
@@ -864,7 +908,8 @@
           "moveSan": "Rd2",
           "moveUci": "d1d2",
           "fenBefore": "3K4/8/4k3/4n3/8/8/8/3R4 w - - 2 2",
-          "fenAfter": "3K4/8/4k3/4n3/8/8/3R4/8 b - - 3 2"
+          "fenAfter": "3K4/8/4k3/4n3/8/8/3R4/8 b - - 3 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rd2."
         },
         {
           "ply": 4,
@@ -880,7 +925,8 @@
           "moveSan": "Kc7",
           "moveUci": "d8c7",
           "fenBefore": "3K4/8/5k2/4n3/8/8/3R4/8 w - - 4 3",
-          "fenAfter": "8/2K5/5k2/4n3/8/8/3R4/8 b - - 5 3"
+          "fenAfter": "8/2K5/5k2/4n3/8/8/3R4/8 b - - 5 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -896,7 +942,8 @@
           "moveSan": "Rd8",
           "moveUci": "d2d8",
           "fenBefore": "8/2K5/4k3/4n3/8/8/3R4/8 w - - 6 4",
-          "fenAfter": "3R4/2K5/4k3/4n3/8/8/8/8 b - - 7 4"
+          "fenAfter": "3R4/2K5/4k3/4n3/8/8/8/8 b - - 7 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rd8."
         },
         {
           "ply": 8,
@@ -912,7 +959,8 @@
           "moveSan": "Rd1",
           "moveUci": "d8d1",
           "fenBefore": "3R4/2K5/4k1n1/8/8/8/8/8 w - - 8 5",
-          "fenAfter": "8/2K5/4k1n1/8/8/8/8/3R4 b - - 9 5"
+          "fenAfter": "8/2K5/4k1n1/8/8/8/8/3R4 b - - 9 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
         },
         {
           "ply": 10,
@@ -928,7 +976,8 @@
           "moveSan": "Rg1",
           "moveUci": "d1g1",
           "fenBefore": "8/2K5/6n1/5k2/8/8/8/3R4 w - - 10 6",
-          "fenAfter": "8/2K5/6n1/5k2/8/8/8/6R1 b - - 11 6"
+          "fenAfter": "8/2K5/6n1/5k2/8/8/8/6R1 b - - 11 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rg1."
         },
         {
           "ply": 12,
@@ -944,7 +993,8 @@
           "moveSan": "Rc1",
           "moveUci": "g1c1",
           "fenBefore": "8/2K5/8/4nk2/8/8/8/6R1 w - - 12 7",
-          "fenAfter": "8/2K5/8/4nk2/8/8/8/2R5 b - - 13 7"
+          "fenAfter": "8/2K5/8/4nk2/8/8/8/2R5 b - - 13 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc1."
         },
         {
           "ply": 14,
@@ -960,7 +1010,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/8/5k2/8/5n2/8/2R5 w - - 14 8",
-          "fenAfter": "8/8/3K4/5k2/8/5n2/8/2R5 b - - 15 8"
+          "fenAfter": "8/8/3K4/5k2/8/5n2/8/2R5 b - - 15 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 16,
@@ -976,7 +1027,8 @@
           "moveSan": "Rb1",
           "moveUci": "c1b1",
           "fenBefore": "8/8/3K4/8/4k3/5n2/8/2R5 w - - 16 9",
-          "fenAfter": "8/8/3K4/8/4k3/5n2/8/1R6 b - - 17 9"
+          "fenAfter": "8/8/3K4/8/4k3/5n2/8/1R6 b - - 17 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb1."
         },
         {
           "ply": 18,
@@ -992,7 +1044,8 @@
           "moveSan": "Rb8",
           "moveUci": "b1b8",
           "fenBefore": "8/8/3K4/8/3nk3/8/8/1R6 w - - 18 10",
-          "fenAfter": "1R6/8/3K4/8/3nk3/8/8/8 b - - 19 10"
+          "fenAfter": "1R6/8/3K4/8/3nk3/8/8/8 b - - 19 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rb8."
         },
         {
           "ply": 20,
@@ -1008,7 +1061,8 @@
           "moveSan": "Rc8",
           "moveUci": "b8c8",
           "fenBefore": "1R6/8/3K4/8/4k3/8/2n5/8 w - - 20 11",
-          "fenAfter": "2R5/8/3K4/8/4k3/8/2n5/8 b - - 21 11"
+          "fenAfter": "2R5/8/3K4/8/4k3/8/2n5/8 b - - 21 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc8."
         },
         {
           "ply": 22,
@@ -1024,7 +1078,8 @@
           "moveSan": "Rc6",
           "moveUci": "c8c6",
           "fenBefore": "2R5/8/3K4/8/4k3/4n3/8/8 w - - 22 12",
-          "fenAfter": "8/8/2RK4/8/4k3/4n3/8/8 b - - 23 12"
+          "fenAfter": "8/8/2RK4/8/4k3/4n3/8/8 b - - 23 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc6."
         },
         {
           "ply": 24,
@@ -1071,7 +1126,8 @@
           "moveSan": "Rb1",
           "moveUci": "c1b1",
           "fenBefore": "3K4/8/8/3k4/8/3n4/8/2R5 w - - 2 2",
-          "fenAfter": "3K4/8/8/3k4/8/3n4/8/1R6 b - - 3 2"
+          "fenAfter": "3K4/8/8/3k4/8/3n4/8/1R6 b - - 3 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb1."
         },
         {
           "ply": 4,
@@ -1087,7 +1143,8 @@
           "moveSan": "Rg1",
           "moveUci": "b1g1",
           "fenBefore": "3K4/8/8/8/4k3/3n4/8/1R6 w - - 4 3",
-          "fenAfter": "3K4/8/8/8/4k3/3n4/8/6R1 b - - 5 3"
+          "fenAfter": "3K4/8/8/8/4k3/3n4/8/6R1 b - - 5 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg1."
         },
         {
           "ply": 6,
@@ -1103,7 +1160,8 @@
           "moveSan": "Kc8",
           "moveUci": "d8c8",
           "fenBefore": "3K4/8/8/4n3/4k3/8/8/6R1 w - - 6 4",
-          "fenAfter": "2K5/8/8/4n3/4k3/8/8/6R1 b - - 7 4"
+          "fenAfter": "2K5/8/8/4n3/4k3/8/8/6R1 b - - 7 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Improve the king and tighten the position one square at a time.\n\nPlay Kc8."
         },
         {
           "ply": 8,
@@ -1119,7 +1177,8 @@
           "moveSan": "Ra1",
           "moveUci": "g1a1",
           "fenBefore": "2K5/8/8/4n3/5k2/8/8/6R1 w - - 8 5",
-          "fenAfter": "2K5/8/8/4n3/5k2/8/8/R7 b - - 9 5"
+          "fenAfter": "2K5/8/8/4n3/5k2/8/8/R7 b - - 9 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
         },
         {
           "ply": 10,
@@ -1135,7 +1194,8 @@
           "moveSan": "Kd7",
           "moveUci": "c8d7",
           "fenBefore": "2K5/8/8/8/5k2/5n2/8/R7 w - - 10 6",
-          "fenAfter": "8/3K4/8/8/5k2/5n2/8/R7 b - - 11 6"
+          "fenAfter": "8/3K4/8/8/5k2/5n2/8/R7 b - - 11 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -1151,7 +1211,8 @@
           "moveSan": "Ra7",
           "moveUci": "a1a7",
           "fenBefore": "8/3K4/8/8/4k3/5n2/8/R7 w - - 12 7",
-          "fenAfter": "8/R2K4/8/8/4k3/5n2/8/8 b - - 13 7"
+          "fenAfter": "8/R2K4/8/8/4k3/5n2/8/8 b - - 13 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
         },
         {
           "ply": 14,
@@ -1167,7 +1228,8 @@
           "moveSan": "Kc6",
           "moveUci": "d7c6",
           "fenBefore": "8/R2K4/8/8/4k3/8/7n/8 w - - 14 8",
-          "fenAfter": "8/R7/2K5/8/4k3/8/7n/8 b - - 15 8"
+          "fenAfter": "8/R7/2K5/8/4k3/8/7n/8 b - - 15 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -1183,7 +1245,8 @@
           "moveSan": "Kd6",
           "moveUci": "c6d6",
           "fenBefore": "8/R7/2K5/8/4k3/8/8/5n2 w - - 16 9",
-          "fenAfter": "8/R7/3K4/8/4k3/8/8/5n2 b - - 17 9"
+          "fenAfter": "8/R7/3K4/8/4k3/8/8/5n2 b - - 17 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 18,
@@ -1199,7 +1262,8 @@
           "moveSan": "Rh7",
           "moveUci": "a7h7",
           "fenBefore": "8/R7/3K4/8/4k3/4n3/8/8 w - - 18 10",
-          "fenAfter": "8/7R/3K4/8/4k3/4n3/8/8 b - - 19 10"
+          "fenAfter": "8/7R/3K4/8/4k3/4n3/8/8 b - - 19 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh7."
         },
         {
           "ply": 20,
@@ -1215,7 +1279,8 @@
           "moveSan": "Rh5",
           "moveUci": "h7h5",
           "fenBefore": "8/7R/3K4/8/4k3/8/6n1/8 w - - 20 11",
-          "fenAfter": "8/8/3K4/7R/4k3/8/6n1/8 b - - 21 11"
+          "fenAfter": "8/8/3K4/7R/4k3/8/6n1/8 b - - 21 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh5."
         },
         {
           "ply": 22,
@@ -1231,7 +1296,8 @@
           "moveSan": "Rh1",
           "moveUci": "h5h1",
           "fenBefore": "8/8/3K4/7R/4k3/4n3/8/8 w - - 22 12",
-          "fenAfter": "8/8/3K4/8/4k3/4n3/8/7R b - - 23 12"
+          "fenAfter": "8/8/3K4/8/4k3/4n3/8/7R b - - 23 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
         },
         {
           "ply": 24,
@@ -1278,7 +1344,8 @@
           "moveSan": "Ra1",
           "moveUci": "f1a1",
           "fenBefore": "8/8/2n5/3k4/8/4K3/8/5R2 w - - 2 2",
-          "fenAfter": "8/8/2n5/3k4/8/4K3/8/R7 b - - 3 2"
+          "fenAfter": "8/8/2n5/3k4/8/4K3/8/R7 b - - 3 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
         },
         {
           "ply": 4,
@@ -1294,7 +1361,8 @@
           "moveSan": "Ra7",
           "moveUci": "a1a7",
           "fenBefore": "8/8/8/3k4/1n6/4K3/8/R7 w - - 4 3",
-          "fenAfter": "8/R7/8/3k4/1n6/4K3/8/8 b - - 5 3"
+          "fenAfter": "8/R7/8/3k4/1n6/4K3/8/8 b - - 5 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra7."
         },
         {
           "ply": 6,
@@ -1310,7 +1378,8 @@
           "moveSan": "Ra3",
           "moveUci": "a7a3",
           "fenBefore": "8/R7/2n5/3k4/8/4K3/8/8 w - - 6 4",
-          "fenAfter": "8/8/2n5/3k4/8/R3K3/8/8 b - - 7 4"
+          "fenAfter": "8/8/2n5/3k4/8/R3K3/8/8 b - - 7 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
         },
         {
           "ply": 8,
@@ -1326,7 +1395,8 @@
           "moveSan": "Rb3",
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/3kn3/8/R3K3/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/3kn3/8/1R2K3/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/3kn3/8/1R2K3/8/8 b - - 9 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb3."
         },
         {
           "ply": 10,
@@ -1342,7 +1412,8 @@
           "moveSan": "Kf4",
           "moveUci": "e3f4",
           "fenBefore": "8/8/3k4/4n3/8/1R2K3/8/8 w - - 10 6",
-          "fenAfter": "8/8/3k4/4n3/5K2/1R6/8/8 b - - 11 6"
+          "fenAfter": "8/8/3k4/4n3/5K2/1R6/8/8 b - - 11 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -1358,7 +1429,8 @@
           "moveSan": "Ke4",
           "moveUci": "f4e4",
           "fenBefore": "8/8/3k2n1/8/5K2/1R6/8/8 w - - 12 7",
-          "fenAfter": "8/8/3k2n1/8/4K3/1R6/8/8 b - - 13 7"
+          "fenAfter": "8/8/3k2n1/8/4K3/1R6/8/8 b - - 13 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 14,
@@ -1374,7 +1446,8 @@
           "moveSan": "Rb7",
           "moveUci": "b3b7",
           "fenBefore": "8/8/3k4/4n3/4K3/1R6/8/8 w - - 14 8",
-          "fenAfter": "8/1R6/3k4/4n3/4K3/8/8/8 b - - 15 8"
+          "fenAfter": "8/1R6/3k4/4n3/4K3/8/8/8 b - - 15 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rb7."
         },
         {
           "ply": 16,
@@ -1390,7 +1463,8 @@
           "moveSan": "Rf7",
           "moveUci": "b7f7",
           "fenBefore": "8/1R6/2nk4/8/4K3/8/8/8 w - - 16 9",
-          "fenAfter": "8/5R2/2nk4/8/4K3/8/8/8 b - - 17 9"
+          "fenAfter": "8/5R2/2nk4/8/4K3/8/8/8 b - - 17 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf7."
         },
         {
           "ply": 18,
@@ -1406,7 +1480,8 @@
           "moveSan": "Rf3",
           "moveUci": "f7f3",
           "fenBefore": "8/5R2/2n1k3/8/4K3/8/8/8 w - - 18 10",
-          "fenAfter": "8/8/2n1k3/8/4K3/5R2/8/8 b - - 19 10"
+          "fenAfter": "8/8/2n1k3/8/4K3/5R2/8/8 b - - 19 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf3."
         },
         {
           "ply": 20,
@@ -1422,7 +1497,8 @@
           "moveSan": "Rd3",
           "moveUci": "f3d3",
           "fenBefore": "8/4n3/4k3/8/4K3/5R2/8/8 w - - 20 11",
-          "fenAfter": "8/4n3/4k3/8/4K3/3R4/8/8 b - - 21 11"
+          "fenAfter": "8/4n3/4k3/8/4K3/3R4/8/8 b - - 21 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd3."
         },
         {
           "ply": 22,
@@ -1438,7 +1514,8 @@
           "moveSan": "Ra3",
           "moveUci": "d3a3",
           "fenBefore": "8/8/2n1k3/8/4K3/3R4/8/8 w - - 22 12",
-          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 23 12"
+          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 23 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
         },
         {
           "ply": 24,
@@ -1485,7 +1562,8 @@
           "moveSan": "Rc1+",
           "moveUci": "b1c1",
           "fenBefore": "8/8/2k5/4n3/8/4K3/8/1R6 w - - 2 2",
-          "fenAfter": "8/8/2k5/4n3/8/4K3/8/2R5 b - - 3 2"
+          "fenAfter": "8/8/2k5/4n3/8/4K3/8/2R5 b - - 3 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the check to gain a tempo and tighten the net.\n\nPlay Rc1+."
         },
         {
           "ply": 4,
@@ -1501,7 +1579,8 @@
           "moveSan": "Rg1",
           "moveUci": "c1g1",
           "fenBefore": "8/8/3k4/4n3/8/4K3/8/2R5 w - - 4 3",
-          "fenAfter": "8/8/3k4/4n3/8/4K3/8/6R1 b - - 5 3"
+          "fenAfter": "8/8/3k4/4n3/8/4K3/8/6R1 b - - 5 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rg1."
         },
         {
           "ply": 6,
@@ -1517,7 +1596,8 @@
           "moveSan": "Ke4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/4n3/8/4K3/8/6R1 w - - 6 4",
-          "fenAfter": "8/8/2k5/4n3/4K3/8/8/6R1 b - - 7 4"
+          "fenAfter": "8/8/2k5/4n3/4K3/8/8/6R1 b - - 7 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
         },
         {
           "ply": 8,
@@ -1533,7 +1613,8 @@
           "moveSan": "Rd1+",
           "moveUci": "g1d1",
           "fenBefore": "8/8/3k4/4n3/4K3/8/8/6R1 w - - 8 5",
-          "fenAfter": "8/8/3k4/4n3/4K3/8/8/3R4 b - - 9 5"
+          "fenAfter": "8/8/3k4/4n3/4K3/8/8/3R4 b - - 9 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Give check and make the king move before it can organise any counterplay.\n\nPlay Rd1+."
         },
         {
           "ply": 10,
@@ -1549,7 +1630,8 @@
           "moveSan": "Re1",
           "moveUci": "d1e1",
           "fenBefore": "8/8/4k3/4n3/4K3/8/8/3R4 w - - 10 6",
-          "fenAfter": "8/8/4k3/4n3/4K3/8/8/4R3 b - - 11 6"
+          "fenAfter": "8/8/4k3/4n3/4K3/8/8/4R3 b - - 11 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re1."
         },
         {
           "ply": 12,
@@ -1565,7 +1647,8 @@
           "moveSan": "Rf1",
           "moveUci": "e1f1",
           "fenBefore": "8/8/2n1k3/8/4K3/8/8/4R3 w - - 12 7",
-          "fenAfter": "8/8/2n1k3/8/4K3/8/8/5R2 b - - 13 7"
+          "fenAfter": "8/8/2n1k3/8/4K3/8/8/5R2 b - - 13 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rf1."
         },
         {
           "ply": 14,
@@ -1581,7 +1664,8 @@
           "moveSan": "Ra1",
           "moveUci": "f1a1",
           "fenBefore": "8/4n3/4k3/8/4K3/8/8/5R2 w - - 14 8",
-          "fenAfter": "8/4n3/4k3/8/4K3/8/8/R7 b - - 15 8"
+          "fenAfter": "8/4n3/4k3/8/4K3/8/8/R7 b - - 15 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra1."
         },
         {
           "ply": 16,
@@ -1597,7 +1681,8 @@
           "moveSan": "Ra6",
           "moveUci": "a1a6",
           "fenBefore": "8/8/2n1k3/8/4K3/8/8/R7 w - - 16 9",
-          "fenAfter": "8/8/R1n1k3/8/4K3/8/8/8 b - - 17 9"
+          "fenAfter": "8/8/R1n1k3/8/4K3/8/8/8 b - - 17 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra6."
         },
         {
           "ply": 18,
@@ -1613,7 +1698,8 @@
           "moveSan": "Ra8",
           "moveUci": "a6a8",
           "fenBefore": "8/3k4/R1n5/8/4K3/8/8/8 w - - 18 10",
-          "fenAfter": "R7/3k4/2n5/8/4K3/8/8/8 b - - 19 10"
+          "fenAfter": "R7/3k4/2n5/8/4K3/8/8/8 b - - 19 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra8."
         },
         {
           "ply": 20,
@@ -1629,7 +1715,8 @@
           "moveSan": "Ra3",
           "moveUci": "a8a3",
           "fenBefore": "R7/8/2n1k3/8/4K3/8/8/8 w - - 20 11",
-          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 21 11"
+          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 21 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
         },
         {
           "ply": 22,
@@ -1645,7 +1732,8 @@
           "moveSan": "Kf5",
           "moveUci": "e4f5",
           "fenBefore": "8/8/2nk4/8/4K3/R7/8/8 w - - 22 12",
-          "fenAfter": "8/8/2nk4/5K2/8/R7/8/8 b - - 23 12"
+          "fenAfter": "8/8/2nk4/5K2/8/R7/8/8 b - - 23 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 24,
@@ -1692,7 +1780,8 @@
           "moveSan": "Rd1+",
           "moveUci": "f1d1",
           "fenBefore": "8/8/8/3k1K2/8/1n6/8/5R2 w - - 2 2",
-          "fenAfter": "8/8/8/3k1K2/8/1n6/8/3R4 b - - 3 2"
+          "fenAfter": "8/8/8/3k1K2/8/1n6/8/3R4 b - - 3 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
         },
         {
           "ply": 4,
@@ -1708,7 +1797,8 @@
           "moveSan": "Kf4",
           "moveUci": "f5f4",
           "fenBefore": "8/8/8/3k1K2/3n4/8/8/3R4 w - - 4 3",
-          "fenAfter": "8/8/8/3k4/3n1K2/8/8/3R4 b - - 5 3"
+          "fenAfter": "8/8/8/3k4/3n1K2/8/8/3R4 b - - 5 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 6,
@@ -1724,7 +1814,8 @@
           "moveSan": "Ke4",
           "moveUci": "f4e4",
           "fenBefore": "8/8/8/8/2kn1K2/8/8/3R4 w - - 6 4",
-          "fenAfter": "8/8/8/8/2knK3/8/8/3R4 b - - 7 4"
+          "fenAfter": "8/8/8/8/2knK3/8/8/3R4 b - - 7 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 8,
@@ -1740,7 +1831,8 @@
           "moveSan": "Rd2",
           "moveUci": "d1d2",
           "fenBefore": "8/8/2n5/8/2k1K3/8/8/3R4 w - - 8 5",
-          "fenAfter": "8/8/2n5/8/2k1K3/8/3R4/8 b - - 9 5"
+          "fenAfter": "8/8/2n5/8/2k1K3/8/3R4/8 b - - 9 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd2."
         },
         {
           "ply": 10,
@@ -1756,7 +1848,8 @@
           "moveSan": "Rc2+",
           "moveUci": "d2c2",
           "fenBefore": "8/8/8/n7/2k1K3/8/3R4/8 w - - 10 6",
-          "fenAfter": "8/8/8/n7/2k1K3/8/2R5/8 b - - 11 6"
+          "fenAfter": "8/8/8/n7/2k1K3/8/2R5/8 b - - 11 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc2+."
         },
         {
           "ply": 12,
@@ -1772,7 +1865,8 @@
           "moveSan": "Rc8",
           "moveUci": "c2c8",
           "fenBefore": "8/8/8/n7/1k2K3/8/2R5/8 w - - 12 7",
-          "fenAfter": "2R5/8/8/n7/1k2K3/8/8/8 b - - 13 7"
+          "fenAfter": "2R5/8/8/n7/1k2K3/8/8/8 b - - 13 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc8."
         },
         {
           "ply": 14,
@@ -1788,7 +1882,8 @@
           "moveSan": "Rc1",
           "moveUci": "c8c1",
           "fenBefore": "2R5/8/8/nk6/4K3/8/8/8 w - - 14 8",
-          "fenAfter": "8/8/8/nk6/4K3/8/8/2R5 b - - 15 8"
+          "fenAfter": "8/8/8/nk6/4K3/8/8/2R5 b - - 15 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc1."
         },
         {
           "ply": 16,
@@ -1804,7 +1899,8 @@
           "moveSan": "Kf4",
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/n7/1k2K3/8/8/2R5 w - - 16 9",
-          "fenAfter": "8/8/8/n7/1k3K2/8/8/2R5 b - - 17 9"
+          "fenAfter": "8/8/8/n7/1k3K2/8/8/2R5 b - - 17 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
         },
         {
           "ply": 18,
@@ -1820,7 +1916,8 @@
           "moveSan": "Rc2",
           "moveUci": "c1c2",
           "fenBefore": "8/8/8/8/1k3K2/1n6/8/2R5 w - - 18 10",
-          "fenAfter": "8/8/8/8/1k3K2/1n6/2R5/8 b - - 19 10"
+          "fenAfter": "8/8/8/8/1k3K2/1n6/2R5/8 b - - 19 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
         },
         {
           "ply": 20,
@@ -1836,7 +1933,8 @@
           "moveSan": "Ke5",
           "moveUci": "f4e5",
           "fenBefore": "8/8/8/2n5/1k3K2/8/2R5/8 w - - 20 11",
-          "fenAfter": "8/8/8/2n1K3/1k6/8/2R5/8 b - - 21 11"
+          "fenAfter": "8/8/8/2n1K3/1k6/8/2R5/8 b - - 21 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
         },
         {
           "ply": 22,
@@ -1852,7 +1950,8 @@
           "moveSan": "Kd5",
           "moveUci": "e5d5",
           "fenBefore": "8/8/8/4K3/1k6/1n6/2R5/8 w - - 22 12",
-          "fenAfter": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12"
+          "fenAfter": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 24,
@@ -1899,7 +1998,8 @@
           "moveSan": "Re5",
           "moveUci": "e1e5",
           "fenBefore": "8/8/8/2n3K1/3k4/8/8/4R3 w - - 2 2",
-          "fenAfter": "8/8/8/2n1R1K1/3k4/8/8/8 b - - 3 2"
+          "fenAfter": "8/8/8/2n1R1K1/3k4/8/8/8 b - - 3 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re5."
         },
         {
           "ply": 4,
@@ -1915,7 +2015,8 @@
           "moveSan": "Rc5",
           "moveUci": "e5c5",
           "fenBefore": "8/8/8/4R1K1/3k4/1n6/8/8 w - - 4 3",
-          "fenAfter": "8/8/8/2R3K1/3k4/1n6/8/8 b - - 5 3"
+          "fenAfter": "8/8/8/2R3K1/3k4/1n6/8/8 b - - 5 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc5."
         },
         {
           "ply": 6,
@@ -1931,7 +2032,8 @@
           "moveSan": "Kg4",
           "moveUci": "g5g4",
           "fenBefore": "8/8/8/2k3K1/8/1n6/8/8 w - - 0 4",
-          "fenAfter": "8/8/8/2k5/6K1/1n6/8/8 b - - 1 4"
+          "fenAfter": "8/8/8/2k5/6K1/1n6/8/8 b - - 1 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kg4."
         },
         {
           "ply": 8,
@@ -1947,7 +2049,8 @@
           "moveSan": "Kg5",
           "moveUci": "g4g5",
           "fenBefore": "8/8/8/2k5/6K1/8/3n4/8 w - - 2 5",
-          "fenAfter": "8/8/8/2k3K1/8/8/3n4/8 b - - 3 5"
+          "fenAfter": "8/8/8/2k3K1/8/8/3n4/8 b - - 3 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg5."
         },
         {
           "ply": 10,
@@ -1963,7 +2066,8 @@
           "moveSan": "Kf4",
           "moveUci": "g5f4",
           "fenBefore": "8/8/2k5/6K1/8/8/3n4/8 w - - 4 6",
-          "fenAfter": "8/8/2k5/8/5K2/8/3n4/8 b - - 5 6"
+          "fenAfter": "8/8/2k5/8/5K2/8/3n4/8 b - - 5 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -1979,7 +2083,8 @@
           "moveSan": "Ke4",
           "moveUci": "f4e4",
           "fenBefore": "8/8/2k5/8/5K2/5n2/8/8 w - - 6 7",
-          "fenAfter": "8/8/2k5/8/4K3/5n2/8/8 b - - 7 7"
+          "fenAfter": "8/8/2k5/8/4K3/5n2/8/8 b - - 7 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 14,
@@ -1995,7 +2100,8 @@
           "moveSan": "Ke3",
           "moveUci": "e4e3",
           "fenBefore": "8/8/2k5/8/4K3/8/3n4/8 w - - 8 8",
-          "fenAfter": "8/8/2k5/8/8/4K3/3n4/8 b - - 9 8"
+          "fenAfter": "8/8/2k5/8/8/4K3/3n4/8 b - - 9 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
         },
         {
           "ply": 16,
@@ -2011,7 +2117,8 @@
           "moveSan": "Kd3",
           "moveUci": "e3d3",
           "fenBefore": "8/8/2k5/8/8/4Kn2/8/8 w - - 10 9",
-          "fenAfter": "8/8/2k5/8/8/3K1n2/8/8 b - - 11 9"
+          "fenAfter": "8/8/2k5/8/8/3K1n2/8/8 b - - 11 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 18,
@@ -2027,7 +2134,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/2k5/8/8/3K4/7n/8 w - - 12 10",
-          "fenAfter": "8/8/2k5/8/3K4/8/7n/8 b - - 13 10"
+          "fenAfter": "8/8/2k5/8/3K4/8/7n/8 b - - 13 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
         },
         {
           "ply": 20,
@@ -2043,7 +2151,8 @@
           "moveSan": "Kc3",
           "moveUci": "d4c3",
           "fenBefore": "8/8/2k5/8/3K4/5n2/8/8 w - - 14 11",
-          "fenAfter": "8/8/2k5/8/8/2K2n2/8/8 b - - 15 11"
+          "fenAfter": "8/8/2k5/8/8/2K2n2/8/8 b - - 15 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 22,
@@ -2059,7 +2168,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/3k4/8/8/2K2n2/8/8 w - - 16 12",
-          "fenAfter": "8/8/3k4/8/8/5n2/2K5/8 b - - 17 12"
+          "fenAfter": "8/8/3k4/8/8/5n2/2K5/8 b - - 17 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 24,
@@ -2106,7 +2216,8 @@
           "moveSan": "Rxh5",
           "moveUci": "b5h5",
           "fenBefore": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2",
-          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2"
+          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh5."
         },
         {
           "ply": 4,
@@ -2122,7 +2233,8 @@
           "moveSan": "Kd7",
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3"
+          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
         },
         {
           "ply": 6,
@@ -2138,7 +2250,8 @@
           "moveSan": "Rb5+",
           "moveUci": "h5b5",
           "fenBefore": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4",
-          "fenAfter": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4"
+          "fenAfter": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rb5+."
         },
         {
           "ply": 8,
@@ -2154,7 +2267,8 @@
           "moveSan": "Kc6",
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5",
-          "fenAfter": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5"
+          "fenAfter": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -2170,7 +2284,8 @@
           "moveSan": "Rb1",
           "moveUci": "b5b1",
           "fenBefore": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6",
-          "fenAfter": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6"
+          "fenAfter": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb1."
         },
         {
           "ply": 12,
@@ -2186,7 +2301,8 @@
           "moveSan": "Kc7",
           "moveUci": "c6c7",
           "fenBefore": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7",
-          "fenAfter": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7"
+          "fenAfter": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 14,
@@ -2241,7 +2357,8 @@
           "moveSan": "Rxa8",
           "moveUci": "b8a8",
           "fenBefore": "nR1K4/8/8/8/3k4/8/8/8 w - - 2 2",
-          "fenAfter": "R2K4/8/8/8/3k4/8/8/8 b - - 0 2"
+          "fenAfter": "R2K4/8/8/8/3k4/8/8/8 b - - 0 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa8."
         },
         {
           "ply": 4,
@@ -2257,7 +2374,8 @@
           "moveSan": "Kc7",
           "moveUci": "d8c7",
           "fenBefore": "R2K4/8/8/2k5/8/8/8/8 w - - 1 3",
-          "fenAfter": "R7/2K5/8/2k5/8/8/8/8 b - - 2 3"
+          "fenAfter": "R7/2K5/8/2k5/8/8/8/8 b - - 2 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -2273,7 +2391,8 @@
           "moveSan": "Kd8",
           "moveUci": "c7d8",
           "fenBefore": "R7/2K5/8/8/1k6/8/8/8 w - - 3 4",
-          "fenAfter": "R2K4/8/8/8/1k6/8/8/8 b - - 4 4"
+          "fenAfter": "R2K4/8/8/8/1k6/8/8/8 b - - 4 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd8."
         },
         {
           "ply": 8,
@@ -2289,7 +2408,8 @@
           "moveSan": "Rb8",
           "moveUci": "a8b8",
           "fenBefore": "R2K4/8/8/8/8/2k5/8/8 w - - 5 5",
-          "fenAfter": "1R1K4/8/8/8/8/2k5/8/8 b - - 6 5"
+          "fenAfter": "1R1K4/8/8/8/8/2k5/8/8 b - - 6 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb8."
         },
         {
           "ply": 10,
@@ -2305,7 +2425,8 @@
           "moveSan": "Rb1",
           "moveUci": "b8b1",
           "fenBefore": "1R1K4/8/8/8/2k5/8/8/8 w - - 7 6",
-          "fenAfter": "3K4/8/8/8/2k5/8/8/1R6 b - - 8 6"
+          "fenAfter": "3K4/8/8/8/2k5/8/8/1R6 b - - 8 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb1."
         },
         {
           "ply": 12,
@@ -2321,7 +2442,8 @@
           "moveSan": "Rg1",
           "moveUci": "b1g1",
           "fenBefore": "3K4/8/8/8/8/3k4/8/1R6 w - - 9 7",
-          "fenAfter": "3K4/8/8/8/8/3k4/8/6R1 b - - 10 7"
+          "fenAfter": "3K4/8/8/8/8/3k4/8/6R1 b - - 10 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rg1."
         },
         {
           "ply": 14,
@@ -2337,7 +2459,8 @@
           "moveSan": "Rg5",
           "moveUci": "g1g5",
           "fenBefore": "3K4/8/8/8/3k4/8/8/6R1 w - - 11 8",
-          "fenAfter": "3K4/8/8/6R1/3k4/8/8/8 b - - 12 8"
+          "fenAfter": "3K4/8/8/6R1/3k4/8/8/8 b - - 12 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg5."
         },
         {
           "ply": 16,
@@ -2353,7 +2476,8 @@
           "moveSan": "Kd7",
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/8/6R1/8/4k3/8/8 w - - 13 9",
-          "fenAfter": "8/3K4/8/6R1/8/4k3/8/8 b - - 14 9"
+          "fenAfter": "8/3K4/8/6R1/8/4k3/8/8 b - - 14 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 18,
@@ -2369,7 +2493,8 @@
           "moveSan": "Rg1",
           "moveUci": "g5g1",
           "fenBefore": "8/3K4/8/6R1/5k2/8/8/8 w - - 15 10",
-          "fenAfter": "8/3K4/8/8/5k2/8/8/6R1 b - - 16 10"
+          "fenAfter": "8/3K4/8/8/5k2/8/8/6R1 b - - 16 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg1."
         },
         {
           "ply": 20,
@@ -2385,7 +2510,8 @@
           "moveSan": "Rc1",
           "moveUci": "g1c1",
           "fenBefore": "8/3K4/8/5k2/8/8/8/6R1 w - - 17 11",
-          "fenAfter": "8/3K4/8/5k2/8/8/8/2R5 b - - 18 11"
+          "fenAfter": "8/3K4/8/5k2/8/8/8/2R5 b - - 18 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rc1."
         },
         {
           "ply": 22,
@@ -2401,7 +2527,8 @@
           "moveSan": "Ke7",
           "moveUci": "d7e7",
           "fenBefore": "8/3K4/8/4k3/8/8/8/2R5 w - - 19 12",
-          "fenAfter": "8/4K3/8/4k3/8/8/8/2R5 b - - 20 12"
+          "fenAfter": "8/4K3/8/4k3/8/8/8/2R5 b - - 20 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
         },
         {
           "ply": 24,
@@ -2448,7 +2575,8 @@
           "moveSan": "Kxc3",
           "moveUci": "d2c3",
           "fenBefore": "8/8/8/3k4/8/2n5/1R1K4/8 w - - 2 2",
-          "fenAfter": "8/8/8/3k4/8/2K5/1R6/8 b - - 0 2"
+          "fenAfter": "8/8/8/3k4/8/2K5/1R6/8 b - - 0 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxc3."
         },
         {
           "ply": 4,
@@ -2464,7 +2592,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/4k3/2K5/1R6/8 w - - 1 3",
-          "fenAfter": "8/8/8/8/4k3/8/1RK5/8 b - - 2 3"
+          "fenAfter": "8/8/8/8/4k3/8/1RK5/8 b - - 2 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 6,
@@ -2480,7 +2609,8 @@
           "moveSan": "Ra2",
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/5k2/8/1RK5/8 w - - 3 4",
-          "fenAfter": "8/8/8/8/5k2/8/R1K5/8 b - - 4 4"
+          "fenAfter": "8/8/8/8/5k2/8/R1K5/8 b - - 4 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra2."
         },
         {
           "ply": 8,
@@ -2496,7 +2626,8 @@
           "moveSan": "Ra3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/4k3/8/R1K5/8 w - - 5 5",
-          "fenAfter": "8/8/8/8/4k3/R7/2K5/8 b - - 6 5"
+          "fenAfter": "8/8/8/8/4k3/R7/2K5/8 b - - 6 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra3."
         },
         {
           "ply": 10,
@@ -2512,7 +2643,8 @@
           "moveSan": "Ra6",
           "moveUci": "a3a6",
           "fenBefore": "8/8/8/4k3/8/R7/2K5/8 w - - 7 6",
-          "fenAfter": "8/8/R7/4k3/8/8/2K5/8 b - - 8 6"
+          "fenAfter": "8/8/R7/4k3/8/8/2K5/8 b - - 8 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Ra6."
         },
         {
           "ply": 12,
@@ -2528,7 +2660,8 @@
           "moveSan": "Rg6",
           "moveUci": "a6g6",
           "fenBefore": "8/8/R7/3k4/8/8/2K5/8 w - - 9 7",
-          "fenAfter": "8/8/6R1/3k4/8/8/2K5/8 b - - 10 7"
+          "fenAfter": "8/8/6R1/3k4/8/8/2K5/8 b - - 10 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg6."
         },
         {
           "ply": 14,
@@ -2544,7 +2677,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/8/6R1/2k5/8/8/2K5/8 w - - 11 8",
-          "fenAfter": "8/8/6R1/2k5/8/2K5/8/8 b - - 12 8"
+          "fenAfter": "8/8/6R1/2k5/8/2K5/8/8 b - - 12 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 16,
@@ -2560,7 +2694,8 @@
           "moveSan": "Rg7",
           "moveUci": "g6g7",
           "fenBefore": "8/8/6R1/3k4/8/2K5/8/8 w - - 13 9",
-          "fenAfter": "8/6R1/8/3k4/8/2K5/8/8 b - - 14 9"
+          "fenAfter": "8/6R1/8/3k4/8/2K5/8/8 b - - 14 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg7."
         },
         {
           "ply": 18,
@@ -2576,7 +2711,8 @@
           "moveSan": "Rc7",
           "moveUci": "g7c7",
           "fenBefore": "8/6R1/8/8/4k3/2K5/8/8 w - - 15 10",
-          "fenAfter": "8/2R5/8/8/4k3/2K5/8/8 b - - 16 10"
+          "fenAfter": "8/2R5/8/8/4k3/2K5/8/8 b - - 16 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rc7."
         },
         {
           "ply": 20,
@@ -2592,7 +2728,8 @@
           "moveSan": "Rh7",
           "moveUci": "c7h7",
           "fenBefore": "8/2R5/8/3k4/8/2K5/8/8 w - - 17 11",
-          "fenAfter": "8/7R/8/3k4/8/2K5/8/8 b - - 18 11"
+          "fenAfter": "8/7R/8/3k4/8/2K5/8/8 b - - 18 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh7."
         },
         {
           "ply": 22,
@@ -2608,7 +2745,8 @@
           "moveSan": "Kd3",
           "moveUci": "c3d3",
           "fenBefore": "8/7R/4k3/8/8/2K5/8/8 w - - 19 12",
-          "fenAfter": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12"
+          "fenAfter": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 24,
@@ -2655,7 +2793,8 @@
           "moveSan": "Kxh5",
           "moveUci": "g5h5",
           "fenBefore": "8/8/2k5/6Kn/8/8/8/3R4 w - - 2 2",
-          "fenAfter": "8/8/2k5/7K/8/8/8/3R4 b - - 0 2"
+          "fenAfter": "8/8/2k5/7K/8/8/8/3R4 b - - 0 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxh5."
         },
         {
           "ply": 4,
@@ -2671,7 +2810,8 @@
           "moveSan": "Rh1",
           "moveUci": "d1h1",
           "fenBefore": "8/1k6/8/7K/8/8/8/3R4 w - - 1 3",
-          "fenAfter": "8/1k6/8/7K/8/8/8/7R b - - 2 3"
+          "fenAfter": "8/1k6/8/7K/8/8/8/7R b - - 2 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
         },
         {
           "ply": 6,
@@ -2687,7 +2827,8 @@
           "moveSan": "Rh4",
           "moveUci": "h1h4",
           "fenBefore": "8/8/1k6/7K/8/8/8/7R w - - 3 4",
-          "fenAfter": "8/8/1k6/7K/7R/8/8/8 b - - 4 4"
+          "fenAfter": "8/8/1k6/7K/7R/8/8/8 b - - 4 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh4."
         },
         {
           "ply": 8,
@@ -2703,7 +2844,8 @@
           "moveSan": "Rh3",
           "moveUci": "h4h3",
           "fenBefore": "8/8/8/2k4K/7R/8/8/8 w - - 5 5",
-          "fenAfter": "8/8/8/2k4K/8/7R/8/8 b - - 6 5"
+          "fenAfter": "8/8/8/2k4K/8/7R/8/8 b - - 6 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rh3."
         },
         {
           "ply": 10,
@@ -2719,7 +2861,8 @@
           "moveSan": "Rb3",
           "moveUci": "h3b3",
           "fenBefore": "8/8/8/7K/3k4/7R/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/7K/3k4/1R6/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/7K/3k4/1R6/8/8 b - - 8 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb3."
         },
         {
           "ply": 12,
@@ -2735,7 +2878,8 @@
           "moveSan": "Kg6",
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/3k3K/8/1R6/8/8 w - - 9 7",
-          "fenAfter": "8/8/6K1/3k4/8/1R6/8/8 b - - 10 7"
+          "fenAfter": "8/8/6K1/3k4/8/1R6/8/8 b - - 10 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 14,
@@ -2751,7 +2895,8 @@
           "moveSan": "Rg3",
           "moveUci": "b3g3",
           "fenBefore": "8/8/6K1/4k3/8/1R6/8/8 w - - 11 8",
-          "fenAfter": "8/8/6K1/4k3/8/6R1/8/8 b - - 12 8"
+          "fenAfter": "8/8/6K1/4k3/8/6R1/8/8 b - - 12 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg3."
         },
         {
           "ply": 16,
@@ -2767,7 +2912,8 @@
           "moveSan": "Rg2",
           "moveUci": "g3g2",
           "fenBefore": "8/8/6K1/8/3k4/6R1/8/8 w - - 13 9",
-          "fenAfter": "8/8/6K1/8/3k4/8/6R1/8 b - - 14 9"
+          "fenAfter": "8/8/6K1/8/3k4/8/6R1/8 b - - 14 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rg2."
         },
         {
           "ply": 18,
@@ -2783,7 +2929,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g2g5",
           "fenBefore": "8/8/6K1/4k3/8/8/6R1/8 w - - 15 10",
-          "fenAfter": "8/8/6K1/4k1R1/8/8/8/8 b - - 16 10"
+          "fenAfter": "8/8/6K1/4k1R1/8/8/8/8 b - - 16 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 20,
@@ -2799,7 +2946,8 @@
           "moveSan": "Kg7",
           "moveUci": "g6g7",
           "fenBefore": "8/8/6K1/6R1/3k4/8/8/8 w - - 17 11",
-          "fenAfter": "8/6K1/8/6R1/3k4/8/8/8 b - - 18 11"
+          "fenAfter": "8/6K1/8/6R1/3k4/8/8/8 b - - 18 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 22,
@@ -2815,7 +2963,8 @@
           "moveSan": "Rb5",
           "moveUci": "g5b5",
           "fenBefore": "8/6K1/8/6R1/8/4k3/8/8 w - - 19 12",
-          "fenAfter": "8/6K1/8/1R6/8/4k3/8/8 b - - 20 12"
+          "fenAfter": "8/6K1/8/1R6/8/4k3/8/8 b - - 20 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb5."
         },
         {
           "ply": 24,
@@ -2862,7 +3011,8 @@
           "moveSan": "Rb2",
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/7K/4k3/8/8/1R6 w - - 1 2",
-          "fenAfter": "8/8/8/7K/4k3/8/1R6/8 b - - 2 2"
+          "fenAfter": "8/8/8/7K/4k3/8/1R6/8 b - - 2 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb2."
         },
         {
           "ply": 4,
@@ -2878,7 +3028,8 @@
           "moveSan": "Re2",
           "moveUci": "b2e2",
           "fenBefore": "8/8/8/5k1K/8/8/1R6/8 w - - 3 3",
-          "fenAfter": "8/8/8/5k1K/8/8/4R3/8 b - - 4 3"
+          "fenAfter": "8/8/8/5k1K/8/8/4R3/8 b - - 4 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re2."
         },
         {
           "ply": 6,
@@ -2894,7 +3045,8 @@
           "moveSan": "Re8",
           "moveUci": "e2e8",
           "fenBefore": "8/8/8/7K/5k2/8/4R3/8 w - - 5 4",
-          "fenAfter": "4R3/8/8/7K/5k2/8/8/8 b - - 6 4"
+          "fenAfter": "4R3/8/8/7K/5k2/8/8/8 b - - 6 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Re8."
         },
         {
           "ply": 8,
@@ -2910,7 +3062,8 @@
           "moveSan": "Rd8",
           "moveUci": "e8d8",
           "fenBefore": "4R3/8/8/5k1K/8/8/8/8 w - - 7 5",
-          "fenAfter": "3R4/8/8/5k1K/8/8/8/8 b - - 8 5"
+          "fenAfter": "3R4/8/8/5k1K/8/8/8/8 b - - 8 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd8."
         },
         {
           "ply": 10,
@@ -2926,7 +3079,8 @@
           "moveSan": "Kg4",
           "moveUci": "h5g4",
           "fenBefore": "3R4/8/4k3/7K/8/8/8/8 w - - 9 6",
-          "fenAfter": "3R4/8/4k3/8/6K1/8/8/8 b - - 10 6"
+          "fenAfter": "3R4/8/4k3/8/6K1/8/8/8 b - - 10 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 12,
@@ -2942,7 +3096,8 @@
           "moveSan": "Ra8",
           "moveUci": "d8a8",
           "fenBefore": "3R4/8/8/4k3/6K1/8/8/8 w - - 11 7",
-          "fenAfter": "R7/8/8/4k3/6K1/8/8/8 b - - 12 7"
+          "fenAfter": "R7/8/8/4k3/6K1/8/8/8 b - - 12 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra8."
         },
         {
           "ply": 14,
@@ -2958,7 +3113,8 @@
           "moveSan": "Re8",
           "moveUci": "a8e8",
           "fenBefore": "R7/8/8/3k4/6K1/8/8/8 w - - 13 8",
-          "fenAfter": "4R3/8/8/3k4/6K1/8/8/8 b - - 14 8"
+          "fenAfter": "4R3/8/8/3k4/6K1/8/8/8 b - - 14 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Re8."
         },
         {
           "ply": 16,
@@ -2974,7 +3130,8 @@
           "moveSan": "Rb8",
           "moveUci": "e8b8",
           "fenBefore": "4R3/8/8/8/3k2K1/8/8/8 w - - 15 9",
-          "fenAfter": "1R6/8/8/8/3k2K1/8/8/8 b - - 16 9"
+          "fenAfter": "1R6/8/8/8/3k2K1/8/8/8 b - - 16 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb8."
         },
         {
           "ply": 18,
@@ -2990,7 +3147,8 @@
           "moveSan": "Rf8",
           "moveUci": "b8f8",
           "fenBefore": "1R6/8/8/8/2k3K1/8/8/8 w - - 17 10",
-          "fenAfter": "5R2/8/8/8/2k3K1/8/8/8 b - - 18 10"
+          "fenAfter": "5R2/8/8/8/2k3K1/8/8/8 b - - 18 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf8."
         },
         {
           "ply": 20,
@@ -3006,7 +3164,8 @@
           "moveSan": "Rf4",
           "moveUci": "f8f4",
           "fenBefore": "5R2/8/8/8/6K1/3k4/8/8 w - - 19 11",
-          "fenAfter": "8/8/8/8/5RK1/3k4/8/8 b - - 20 11"
+          "fenAfter": "8/8/8/8/5RK1/3k4/8/8 b - - 20 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf4."
         },
         {
           "ply": 22,
@@ -3022,7 +3181,8 @@
           "moveSan": "Kf5",
           "moveUci": "g4f5",
           "fenBefore": "8/8/8/8/5RK1/4k3/8/8 w - - 21 12",
-          "fenAfter": "8/8/8/5K2/5R2/4k3/8/8 b - - 22 12"
+          "fenAfter": "8/8/8/5K2/5R2/4k3/8/8 b - - 22 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 24,
@@ -3069,7 +3229,8 @@
           "moveSan": "Rxh5",
           "moveUci": "f5h5",
           "fenBefore": "8/8/3k4/K4R1n/8/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/3k4/K6R/8/8/8/8 b - - 0 2"
+          "fenAfter": "8/8/3k4/K6R/8/8/8/8 b - - 0 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh5."
         },
         {
           "ply": 4,
@@ -3085,7 +3246,8 @@
           "moveSan": "Rh1",
           "moveUci": "h5h1",
           "fenBefore": "8/8/4k3/K6R/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/8/4k3/K7/8/8/8/7R b - - 2 3"
+          "fenAfter": "8/8/4k3/K7/8/8/8/7R b - - 2 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 6,
@@ -3101,7 +3263,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K4k2/8/8/8/7R w - - 3 4",
-          "fenAfter": "8/8/8/5k2/K7/8/8/7R b - - 4 4"
+          "fenAfter": "8/8/8/5k2/K7/8/8/7R b - - 4 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
         },
         {
           "ply": 8,
@@ -3117,7 +3280,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/6k1/K7/8/8/7R w - - 5 5",
-          "fenAfter": "8/8/8/K5k1/8/8/8/7R b - - 6 5"
+          "fenAfter": "8/8/8/K5k1/8/8/8/7R b - - 6 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 10,
@@ -3133,7 +3297,8 @@
           "moveSan": "Rd1",
           "moveUci": "h1d1",
           "fenBefore": "8/8/8/K7/6k1/8/8/7R w - - 7 6",
-          "fenAfter": "8/8/8/K7/6k1/8/8/3R4 b - - 8 6"
+          "fenAfter": "8/8/8/K7/6k1/8/8/3R4 b - - 8 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
         },
         {
           "ply": 12,
@@ -3149,7 +3314,8 @@
           "moveSan": "Rf1",
           "moveUci": "d1f1",
           "fenBefore": "8/8/8/K5k1/8/8/8/3R4 w - - 9 7",
-          "fenAfter": "8/8/8/K5k1/8/8/8/5R2 b - - 10 7"
+          "fenAfter": "8/8/8/K5k1/8/8/8/5R2 b - - 10 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rf1."
         },
         {
           "ply": 14,
@@ -3165,7 +3331,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/8/6k1/K7/8/8/8/5R2 w - - 11 8",
-          "fenAfter": "8/8/1K4k1/8/8/8/8/5R2 b - - 12 8"
+          "fenAfter": "8/8/1K4k1/8/8/8/8/5R2 b - - 12 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -3181,7 +3348,8 @@
           "moveSan": "Rg1",
           "moveUci": "f1g1",
           "fenBefore": "8/8/1K6/7k/8/8/8/5R2 w - - 13 9",
-          "fenAfter": "8/8/1K6/7k/8/8/8/6R1 b - - 14 9"
+          "fenAfter": "8/8/1K6/7k/8/8/8/6R1 b - - 14 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg1."
         },
         {
           "ply": 18,
@@ -3197,7 +3365,8 @@
           "moveSan": "Ra1",
           "moveUci": "g1a1",
           "fenBefore": "8/8/1K5k/8/8/8/8/6R1 w - - 15 10",
-          "fenAfter": "8/8/1K5k/8/8/8/8/R7 b - - 16 10"
+          "fenAfter": "8/8/1K5k/8/8/8/8/R7 b - - 16 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra1."
         },
         {
           "ply": 20,
@@ -3213,7 +3382,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K4k1/8/8/8/8/R7 w - - 17 11",
-          "fenAfter": "8/8/2K3k1/8/8/8/8/R7 b - - 18 11"
+          "fenAfter": "8/8/2K3k1/8/8/8/8/R7 b - - 18 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 22,
@@ -3229,7 +3399,8 @@
           "moveSan": "Re1",
           "moveUci": "a1e1",
           "fenBefore": "8/6k1/2K5/8/8/8/8/R7 w - - 19 12",
-          "fenAfter": "8/6k1/2K5/8/8/8/8/4R3 b - - 20 12"
+          "fenAfter": "8/6k1/2K5/8/8/8/8/4R3 b - - 20 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re1."
         },
         {
           "ply": 24,
@@ -3276,7 +3447,8 @@
           "moveSan": "Rxh5",
           "moveUci": "b5h5",
           "fenBefore": "8/8/8/KR5n/2k5/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/K6R/2k5/8/8/8 b - - 0 2"
+          "fenAfter": "8/8/8/K6R/2k5/8/8/8 b - - 0 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh5."
         },
         {
           "ply": 4,
@@ -3292,7 +3464,8 @@
           "moveSan": "Rf5",
           "moveUci": "h5f5",
           "fenBefore": "8/8/8/K6R/8/1k6/8/8 w - - 1 3",
-          "fenAfter": "8/8/8/K4R2/8/1k6/8/8 b - - 2 3"
+          "fenAfter": "8/8/8/K4R2/8/1k6/8/8 b - - 2 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf5."
         },
         {
           "ply": 6,
@@ -3308,7 +3481,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K4R2/2k5/8/8/8 w - - 3 4",
-          "fenAfter": "8/8/8/5R2/K1k5/8/8/8 b - - 4 4"
+          "fenAfter": "8/8/8/5R2/K1k5/8/8/8 b - - 4 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 8,
@@ -3324,7 +3498,8 @@
           "moveSan": "Re5",
           "moveUci": "f5e5",
           "fenBefore": "8/8/8/5R2/K7/2k5/8/8 w - - 5 5",
-          "fenAfter": "8/8/8/4R3/K7/2k5/8/8 b - - 6 5"
+          "fenAfter": "8/8/8/4R3/K7/2k5/8/8 b - - 6 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re5."
         },
         {
           "ply": 10,
@@ -3340,7 +3515,8 @@
           "moveSan": "Kb5",
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/4R3/K7/3k4/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/1K2R3/8/3k4/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/1K2R3/8/3k4/8/8 b - - 8 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -3356,7 +3532,8 @@
           "moveSan": "Rd5",
           "moveUci": "e5d5",
           "fenBefore": "8/8/8/1K2R3/8/8/2k5/8 w - - 9 7",
-          "fenAfter": "8/8/8/1K1R4/8/8/2k5/8 b - - 10 7"
+          "fenAfter": "8/8/8/1K1R4/8/8/2k5/8 b - - 10 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd5."
         },
         {
           "ply": 14,
@@ -3372,7 +3549,8 @@
           "moveSan": "Rd8",
           "moveUci": "d5d8",
           "fenBefore": "8/8/8/1K1R4/8/2k5/8/8 w - - 11 8",
-          "fenAfter": "3R4/8/8/1K6/8/2k5/8/8 b - - 12 8"
+          "fenAfter": "3R4/8/8/1K6/8/2k5/8/8 b - - 12 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rd8."
         },
         {
           "ply": 16,
@@ -3388,7 +3566,8 @@
           "moveSan": "Rc8",
           "moveUci": "d8c8",
           "fenBefore": "3R4/8/8/1K6/8/1k6/8/8 w - - 13 9",
-          "fenAfter": "2R5/8/8/1K6/8/1k6/8/8 b - - 14 9"
+          "fenAfter": "2R5/8/8/1K6/8/1k6/8/8 b - - 14 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc8."
         },
         {
           "ply": 18,
@@ -3404,7 +3583,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "2R5/8/8/1K6/8/k7/8/8 w - - 15 10",
-          "fenAfter": "2R5/8/8/8/2K5/k7/8/8 b - - 16 10"
+          "fenAfter": "2R5/8/8/8/2K5/k7/8/8 b - - 16 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -3420,7 +3600,8 @@
           "moveSan": "Kb4",
           "moveUci": "c4b4",
           "fenBefore": "2R5/8/8/8/2K5/8/1k6/8 w - - 17 11",
-          "fenAfter": "2R5/8/8/8/1K6/8/1k6/8 b - - 18 11"
+          "fenAfter": "2R5/8/8/8/1K6/8/1k6/8 b - - 18 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 22,
@@ -3436,7 +3617,8 @@
           "moveSan": "Kb3",
           "moveUci": "b4b3",
           "fenBefore": "2R5/8/8/8/1K6/8/8/k7 w - - 19 12",
-          "fenAfter": "2R5/8/8/8/8/1K6/8/k7 b - - 20 12"
+          "fenAfter": "2R5/8/8/8/8/1K6/8/k7 b - - 20 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 24,
@@ -3483,7 +3665,8 @@
           "moveSan": "Rxh5",
           "moveUci": "f5h5",
           "fenBefore": "3K4/8/3k4/5R1n/8/8/8/8 w - - 2 2",
-          "fenAfter": "3K4/8/3k4/7R/8/8/8/8 b - - 0 2"
+          "fenAfter": "3K4/8/3k4/7R/8/8/8/8 b - - 0 2",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh5."
         },
         {
           "ply": 4,
@@ -3499,7 +3682,8 @@
           "moveSan": "Rh4",
           "moveUci": "h5h4",
           "fenBefore": "3K4/8/2k5/7R/8/8/8/8 w - - 1 3",
-          "fenAfter": "3K4/8/2k5/8/7R/8/8/8 b - - 2 3"
+          "fenAfter": "3K4/8/2k5/8/7R/8/8/8 b - - 2 3",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh4."
         },
         {
           "ply": 6,
@@ -3515,7 +3699,8 @@
           "moveSan": "Rc4",
           "moveUci": "h4c4",
           "fenBefore": "3K4/8/1k6/8/7R/8/8/8 w - - 3 4",
-          "fenAfter": "3K4/8/1k6/8/2R5/8/8/8 b - - 4 4"
+          "fenAfter": "3K4/8/1k6/8/2R5/8/8/8 b - - 4 4",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc4."
         },
         {
           "ply": 8,
@@ -3531,7 +3716,8 @@
           "moveSan": "Rc8",
           "moveUci": "c4c8",
           "fenBefore": "3K4/8/8/1k6/2R5/8/8/8 w - - 5 5",
-          "fenAfter": "2RK4/8/8/1k6/8/8/8/8 b - - 6 5"
+          "fenAfter": "2RK4/8/8/1k6/8/8/8/8 b - - 6 5",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rc8."
         },
         {
           "ply": 10,
@@ -3547,7 +3733,8 @@
           "moveSan": "Ke8",
           "moveUci": "d8e8",
           "fenBefore": "2RK4/8/k7/8/8/8/8/8 w - - 7 6",
-          "fenAfter": "2R1K3/8/k7/8/8/8/8/8 b - - 8 6"
+          "fenAfter": "2R1K3/8/k7/8/8/8/8/8 b - - 8 6",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke8."
         },
         {
           "ply": 12,
@@ -3563,7 +3750,8 @@
           "moveSan": "Ke7",
           "moveUci": "e8e7",
           "fenBefore": "2R1K3/8/1k6/8/8/8/8/8 w - - 9 7",
-          "fenAfter": "2R5/4K3/1k6/8/8/8/8/8 b - - 10 7"
+          "fenAfter": "2R5/4K3/1k6/8/8/8/8/8 b - - 10 7",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 14,
@@ -3579,7 +3767,8 @@
           "moveSan": "Rh8",
           "moveUci": "c8h8",
           "fenBefore": "2R5/4K3/8/1k6/8/8/8/8 w - - 11 8",
-          "fenAfter": "7R/4K3/8/1k6/8/8/8/8 b - - 12 8"
+          "fenAfter": "7R/4K3/8/1k6/8/8/8/8 b - - 12 8",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh8."
         },
         {
           "ply": 16,
@@ -3595,7 +3784,8 @@
           "moveSan": "Rh5",
           "moveUci": "h8h5",
           "fenBefore": "7R/4K3/2k5/8/8/8/8/8 w - - 13 9",
-          "fenAfter": "8/4K3/2k5/7R/8/8/8/8 b - - 14 9"
+          "fenAfter": "8/4K3/2k5/7R/8/8/8/8 b - - 14 9",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rh5."
         },
         {
           "ply": 18,
@@ -3611,7 +3801,8 @@
           "moveSan": "Kd7",
           "moveUci": "e7d7",
           "fenBefore": "8/1k2K3/8/7R/8/8/8/8 w - - 15 10",
-          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 b - - 16 10"
+          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 b - - 16 10",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd7."
         },
         {
           "ply": 20,
@@ -3627,7 +3818,8 @@
           "moveSan": "Rf5",
           "moveUci": "h5f5",
           "fenBefore": "8/3K4/1k6/7R/8/8/8/8 w - - 17 11",
-          "fenAfter": "8/3K4/1k6/5R2/8/8/8/8 b - - 18 11"
+          "fenAfter": "8/3K4/1k6/5R2/8/8/8/8 b - - 18 11",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf5."
         },
         {
           "ply": 22,
@@ -3643,7 +3835,8 @@
           "moveSan": "Kc7",
           "moveUci": "d7c7",
           "fenBefore": "8/k2K4/8/5R2/8/8/8/8 w - - 19 12",
-          "fenAfter": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12"
+          "fenAfter": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 24,
@@ -3690,7 +3883,8 @@
           "moveSan": "Kxg5",
           "moveUci": "h4g5",
           "fenBefore": "8/5R2/8/6n1/4k2K/8/8/8 w - - 2 2",
-          "fenAfter": "8/5R2/8/6K1/4k3/8/8/8 b - - 0 2"
+          "fenAfter": "8/5R2/8/6K1/4k3/8/8/8 b - - 0 2",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxg5."
         },
         {
           "ply": 4,
@@ -3706,7 +3900,8 @@
           "moveSan": "Rh7",
           "moveUci": "f7h7",
           "fenBefore": "8/5R2/8/3k2K1/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/7R/8/3k2K1/8/8/8/8 b - - 2 3"
+          "fenAfter": "8/7R/8/3k2K1/8/8/8/8 b - - 2 3",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
         },
         {
           "ply": 6,
@@ -3722,7 +3917,8 @@
           "moveSan": "Kf4",
           "moveUci": "g5f4",
           "fenBefore": "8/7R/4k3/6K1/8/8/8/8 w - - 3 4",
-          "fenAfter": "8/7R/4k3/8/5K2/8/8/8 b - - 4 4"
+          "fenAfter": "8/7R/4k3/8/5K2/8/8/8 b - - 4 4",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 8,
@@ -3738,7 +3934,8 @@
           "moveSan": "Re7",
           "moveUci": "h7e7",
           "fenBefore": "8/7R/8/3k4/5K2/8/8/8 w - - 5 5",
-          "fenAfter": "8/4R3/8/3k4/5K2/8/8/8 b - - 6 5"
+          "fenAfter": "8/4R3/8/3k4/5K2/8/8/8 b - - 6 5",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re7."
         },
         {
           "ply": 10,
@@ -3754,7 +3951,8 @@
           "moveSan": "Re3",
           "moveUci": "e7e3",
           "fenBefore": "8/4R3/8/8/3k1K2/8/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/8/3k1K2/4R3/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/8/3k1K2/4R3/8/8 b - - 8 6",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re3."
         },
         {
           "ply": 12,
@@ -3770,7 +3968,8 @@
           "moveSan": "Kf5",
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/2k5/5K2/4R3/8/8 w - - 9 7",
-          "fenAfter": "8/8/8/2k2K2/8/4R3/8/8 b - - 10 7"
+          "fenAfter": "8/8/8/2k2K2/8/4R3/8/8 b - - 10 7",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
         },
         {
           "ply": 14,
@@ -3786,7 +3985,8 @@
           "moveSan": "Ra3",
           "moveUci": "e3a3",
           "fenBefore": "8/8/3k4/5K2/8/4R3/8/8 w - - 11 8",
-          "fenAfter": "8/8/3k4/5K2/8/R7/8/8 b - - 12 8"
+          "fenAfter": "8/8/3k4/5K2/8/R7/8/8 b - - 12 8",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
         },
         {
           "ply": 16,
@@ -3802,7 +4002,8 @@
           "moveSan": "Rd3",
           "moveUci": "a3d3",
           "fenBefore": "8/4k3/8/5K2/8/R7/8/8 w - - 13 9",
-          "fenAfter": "8/4k3/8/5K2/8/3R4/8/8 b - - 14 9"
+          "fenAfter": "8/4k3/8/5K2/8/3R4/8/8 b - - 14 9",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd3."
         },
         {
           "ply": 18,
@@ -3818,7 +4019,8 @@
           "moveSan": "Rd7+",
           "moveUci": "d3d7",
           "fenBefore": "8/5k2/8/5K2/8/3R4/8/8 w - - 15 10",
-          "fenAfter": "8/3R1k2/8/5K2/8/8/8/8 b - - 16 10"
+          "fenAfter": "8/3R1k2/8/5K2/8/8/8/8 b - - 16 10",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Give check and make the king move before it can organise any counterplay.\n\nPlay Rd7+."
         },
         {
           "ply": 20,
@@ -3834,7 +4036,8 @@
           "moveSan": "Ke6",
           "moveUci": "f5e6",
           "fenBefore": "4k3/3R4/8/5K2/8/8/8/8 w - - 17 11",
-          "fenAfter": "4k3/3R4/4K3/8/8/8/8/8 b - - 18 11"
+          "fenAfter": "4k3/3R4/4K3/8/8/8/8/8 b - - 18 11",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
         },
         {
           "ply": 22,
@@ -3850,7 +4053,8 @@
           "moveSan": "Kf6",
           "moveUci": "e6f6",
           "fenBefore": "5k2/3R4/4K3/8/8/8/8/8 w - - 19 12",
-          "fenAfter": "5k2/3R4/5K2/8/8/8/8/8 b - - 20 12"
+          "fenAfter": "5k2/3R4/5K2/8/8/8/8/8 b - - 20 12",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
         },
         {
           "ply": 24,
@@ -3897,7 +4101,8 @@
           "moveSan": "Rd5",
           "moveUci": "d7d5",
           "fenBefore": "8/1n1R4/8/8/1K6/4k3/8/8 w - - 2 2",
-          "fenAfter": "8/1n6/8/3R4/1K6/4k3/8/8 b - - 3 2"
+          "fenAfter": "8/1n6/8/3R4/1K6/4k3/8/8 b - - 3 2",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd5."
         },
         {
           "ply": 4,
@@ -3913,7 +4118,8 @@
           "moveSan": "Rd3",
           "moveUci": "d5d3",
           "fenBefore": "8/1n6/8/3R4/1K6/8/5k2/8 w - - 4 3",
-          "fenAfter": "8/1n6/8/8/1K6/3R4/5k2/8 b - - 5 3"
+          "fenAfter": "8/1n6/8/8/1K6/3R4/5k2/8 b - - 5 3",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Reposition the rook while preserving checks and distance.\n\nPlay Rd3."
         },
         {
           "ply": 6,
@@ -3929,7 +4135,8 @@
           "moveSan": "Kxc5",
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/2n5/1K6/3R4/5k2/8 w - - 6 4",
-          "fenAfter": "8/8/8/2K5/8/3R4/5k2/8 b - - 0 4"
+          "fenAfter": "8/8/8/2K5/8/3R4/5k2/8 b - - 0 4",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxc5."
         },
         {
           "ply": 8,
@@ -3945,7 +4152,8 @@
           "moveSan": "Rd5",
           "moveUci": "d3d5",
           "fenBefore": "8/8/8/2K5/8/3R4/8/5k2 w - - 1 5",
-          "fenAfter": "8/8/8/2KR4/8/8/8/5k2 b - - 2 5"
+          "fenAfter": "8/8/8/2KR4/8/8/8/5k2 b - - 2 5",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rd5."
         },
         {
           "ply": 10,
@@ -3961,7 +4169,8 @@
           "moveSan": "Kb4",
           "moveUci": "c5b4",
           "fenBefore": "8/8/8/2KR4/8/8/4k3/8 w - - 3 6",
-          "fenAfter": "8/8/8/3R4/1K6/8/4k3/8 b - - 4 6"
+          "fenAfter": "8/8/8/3R4/1K6/8/4k3/8 b - - 4 6",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 12,
@@ -3977,7 +4186,8 @@
           "moveSan": "Rf5",
           "moveUci": "d5f5",
           "fenBefore": "8/8/8/3R4/1K6/4k3/8/8 w - - 5 7",
-          "fenAfter": "8/8/8/5R2/1K6/4k3/8/8 b - - 6 7"
+          "fenAfter": "8/8/8/5R2/1K6/4k3/8/8 b - - 6 7",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Reposition the rook while preserving checks and distance.\n\nPlay Rf5."
         },
         {
           "ply": 14,
@@ -3993,7 +4203,8 @@
           "moveSan": "Ka3",
           "moveUci": "b4a3",
           "fenBefore": "8/8/8/5R2/1K6/8/3k4/8 w - - 7 8",
-          "fenAfter": "8/8/8/5R2/8/K7/3k4/8 b - - 8 8"
+          "fenAfter": "8/8/8/5R2/8/K7/3k4/8 b - - 8 8",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
         },
         {
           "ply": 16,
@@ -4009,7 +4220,8 @@
           "moveSan": "Kb3",
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/5R2/8/K7/4k3/8 w - - 9 9",
-          "fenAfter": "8/8/8/5R2/8/1K6/4k3/8 b - - 10 9"
+          "fenAfter": "8/8/8/5R2/8/1K6/4k3/8 b - - 10 9",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 18,
@@ -4025,7 +4237,8 @@
           "moveSan": "Re5",
           "moveUci": "f5e5",
           "fenBefore": "8/8/8/5R2/8/1K1k4/8/8 w - - 11 10",
-          "fenAfter": "8/8/8/4R3/8/1K1k4/8/8 b - - 12 10"
+          "fenAfter": "8/8/8/4R3/8/1K1k4/8/8 b - - 12 10",
+          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re5."
         },
         {
           "ply": 20,
@@ -4041,7 +4254,8 @@
           "moveSan": "Ka3",
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/4R3/8/1K6/3k4/8 w - - 13 11",
-          "fenAfter": "8/8/8/4R3/8/K7/3k4/8 b - - 14 11"
+          "fenAfter": "8/8/8/4R3/8/K7/3k4/8 b - - 14 11",
+          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 22,
@@ -4057,7 +4271,8 @@
           "moveSan": "Rc5",
           "moveUci": "e5c5",
           "fenBefore": "8/8/8/4R3/8/K2k4/8/8 w - - 15 12",
-          "fenAfter": "8/8/8/2R5/8/K2k4/8/8 b - - 16 12"
+          "fenAfter": "8/8/8/2R5/8/K2k4/8/8 b - - 16 12",
+          "coachText": "Cut the knight away from its king and take away its safe squares. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc5."
         },
         {
           "ply": 24,

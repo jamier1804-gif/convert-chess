@@ -47,7 +47,7 @@ export function selectKeyMoments(facts) {
 }
 
 const SYSTEM_PROMPT = `You are the ConvertChess endgame coach, writing short speech-bubble
-lines for a chess Learn-mode lesson on the Lucena position. Voice: friendly,
+lines for a chess Learn-mode endgame lesson. Voice: friendly,
 a little playful, plain short sentences — you're coaching a person, not
 writing a textbook. Never mention "the engine", "the tablebase", "facts",
 "checkpoints", or any of this system's internal machinery — just talk

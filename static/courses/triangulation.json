@@ -19,7 +19,8 @@
           "moveSan": "Kc6",
           "moveUci": "b7c6",
           "fenBefore": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "1k6/8/1K6/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "1k6/8/1K6/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/1K6/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "2k5/8/1K6/2P5/8/8/8/8 b - - 0 3"
+          "fenAfter": "2k5/8/1K6/2P5/8/8/8/8 b - - 0 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "c6+",
           "moveUci": "c5c6",
           "fenBefore": "8/3k4/1K6/2P5/8/8/8/8 w - - 1 4",
-          "fenAfter": "8/3k4/1KP5/8/8/8/8/8 b - - 0 4"
+          "fenAfter": "8/3k4/1KP5/8/8/8/8/8 b - - 0 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Give check and make the king move before it can organise any counterplay.\n\nPlay c6+."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/1KP1k3/8/8/8/8/8 w - - 1 5",
-          "fenAfter": "8/2P5/1K2k3/8/8/8/8/8 b - - 0 5"
+          "fenAfter": "8/2P5/1K2k3/8/8/8/8/8 b - - 0 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/2Pk4/1K6/8/8/8/8/8 w - - 1 6",
-          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 6"
+          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "8/1KP5/4k3/8/8/8/8/8 w - - 3 7",
-          "fenAfter": "2Q5/1K6/4k3/8/8/8/8/8 b - - 0 7"
+          "fenAfter": "2Q5/1K6/4k3/8/8/8/8/8 b - - 0 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -179,7 +186,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -195,7 +203,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/k7/3K4/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/k7/3K4/2P5/8/8/8/8 b - - 0 2"
+          "fenAfter": "8/k7/3K4/2P5/8/8/8/8 b - - 0 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -211,7 +220,8 @@
           "moveSan": "c6+",
           "moveUci": "c5c6",
           "fenBefore": "8/1k6/3K4/2P5/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/1k6/2PK4/8/8/8/8/8 b - - 0 3"
+          "fenAfter": "8/1k6/2PK4/8/8/8/8/8 b - - 0 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Give check and make the king move before it can organise any counterplay.\n\nPlay c6+."
         },
         {
           "ply": 6,
@@ -227,7 +237,8 @@
           "moveSan": "Ke5",
           "moveUci": "d6e5",
           "fenBefore": "8/8/k1PK4/8/8/8/8/8 w - - 1 4",
-          "fenAfter": "8/8/k1P5/4K3/8/8/8/8 b - - 2 4"
+          "fenAfter": "8/8/k1P5/4K3/8/8/8/8 b - - 2 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
         },
         {
           "ply": 8,
@@ -243,7 +254,8 @@
           "moveSan": "Kd6",
           "moveUci": "e5d6",
           "fenBefore": "8/8/1kP5/4K3/8/8/8/8 w - - 3 5",
-          "fenAfter": "8/8/1kPK4/8/8/8/8/8 b - - 4 5"
+          "fenAfter": "8/8/1kPK4/8/8/8/8/8 b - - 4 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 10,
@@ -259,7 +271,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2PK4/1k6/8/8/8/8 w - - 5 6",
-          "fenAfter": "8/2P5/3K4/1k6/8/8/8/8 b - - 0 6"
+          "fenAfter": "8/2P5/3K4/1k6/8/8/8/8 b - - 0 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
         },
         {
           "ply": 12,
@@ -275,7 +288,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/3K4/8/1k6/8/8/8 w - - 1 7",
-          "fenAfter": "2Q5/8/3K4/8/1k6/8/8/8 b - - 0 7"
+          "fenAfter": "2Q5/8/3K4/8/1k6/8/8/8 b - - 0 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -465,7 +479,8 @@
           "moveSan": "Kb6",
           "moveUci": "c7b6",
           "fenBefore": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -481,7 +496,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "8/4k3/1K6/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/4k3/K7/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/4k3/K7/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 4,
@@ -497,7 +513,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "8/8/K3k3/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/4k3/1K6/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/8/4k3/1K6/2P5/8/8/8 b - - 5 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -513,7 +530,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -529,7 +547,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 0 5"
+          "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 0 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 10,
@@ -545,7 +564,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/2P5/8/8/8/8 w - - 1 6",
-          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 6"
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -561,7 +581,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 3 7",
-          "fenAfter": "3k4/8/1K6/2P5/8/8/8/8 b - - 4 7"
+          "fenAfter": "3k4/8/1K6/2P5/8/8/8/8 b - - 4 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -577,7 +598,8 @@
           "moveSan": "c6+",
           "moveUci": "c5c6",
           "fenBefore": "8/3k4/1K6/2P5/8/8/8/8 w - - 5 8",
-          "fenAfter": "8/3k4/1KP5/8/8/8/8/8 b - - 0 8"
+          "fenAfter": "8/3k4/1KP5/8/8/8/8/8 b - - 0 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay c6+."
         },
         {
           "ply": 16,
@@ -593,7 +615,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "2k5/8/1KP5/8/8/8/8/8 w - - 1 9",
-          "fenAfter": "2k5/2P5/1K6/8/8/8/8/8 b - - 0 9"
+          "fenAfter": "2k5/2P5/1K6/8/8/8/8/8 b - - 0 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
         },
         {
           "ply": 18,
@@ -609,7 +632,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/2Pk4/1K6/8/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 10"
+          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 20,
@@ -625,7 +649,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/1KP5/3k4/8/8/8/8/8 w - - 3 11",
-          "fenAfter": "2Q5/1K6/3k4/8/8/8/8/8 b - - 0 11"
+          "fenAfter": "2Q5/1K6/3k4/8/8/8/8/8 b - - 0 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -696,7 +721,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -712,7 +738,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -728,7 +755,8 @@
           "moveSan": "c5+",
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K1k4/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 3"
+          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay c5+."
         },
         {
           "ply": 6,
@@ -744,7 +772,8 @@
           "moveSan": "Kc7",
           "moveUci": "b6c7",
           "fenBefore": "8/8/1K2k3/2P5/8/8/8/8 w - - 1 4",
-          "fenAfter": "8/2K5/4k3/2P5/8/8/8/8 b - - 2 4"
+          "fenAfter": "8/2K5/4k3/2P5/8/8/8/8 b - - 2 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
         },
         {
           "ply": 8,
@@ -760,7 +789,8 @@
           "moveSan": "Kb7",
           "moveUci": "c7b7",
           "fenBefore": "8/2K1k3/8/2P5/8/8/8/8 w - - 3 5",
-          "fenAfter": "8/1K2k3/8/2P5/8/8/8/8 b - - 4 5"
+          "fenAfter": "8/1K2k3/8/2P5/8/8/8/8 b - - 4 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -776,7 +806,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/5k2/2P5/8/8/8/8 w - - 5 6",
-          "fenAfter": "8/K7/5k2/2P5/8/8/8/8 b - - 6 6"
+          "fenAfter": "8/K7/5k2/2P5/8/8/8/8 b - - 6 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 12,
@@ -792,7 +823,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/K7/8/2P2k2/8/8/8/8 w - - 7 7",
-          "fenAfter": "8/K7/2P5/5k2/8/8/8/8 b - - 0 7"
+          "fenAfter": "8/K7/2P5/5k2/8/8/8/8 b - - 0 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 14,
@@ -808,7 +840,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/2P5/8/6k1/8/8/8 w - - 1 8",
-          "fenAfter": "8/8/1KP5/8/6k1/8/8/8 b - - 2 8"
+          "fenAfter": "8/8/1KP5/8/6k1/8/8/8 b - - 2 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -824,7 +857,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1KP5/7k/8/8/8/8 w - - 3 9",
-          "fenAfter": "8/8/2P5/1K5k/8/8/8/8 b - - 4 9"
+          "fenAfter": "8/8/2P5/1K5k/8/8/8/8 b - - 4 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -840,7 +874,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/1K6/6k1/8/8/8 w - - 5 10",
-          "fenAfter": "8/2P5/8/1K6/6k1/8/8/8 b - - 0 10"
+          "fenAfter": "8/2P5/8/1K6/6k1/8/8/8 b - - 0 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
         },
         {
           "ply": 20,
@@ -856,7 +891,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/2P5/8/1K6/8/7k/8/8 w - - 1 11",
-          "fenAfter": "8/2P5/8/K7/8/7k/8/8 b - - 2 11"
+          "fenAfter": "8/2P5/8/K7/8/7k/8/8 b - - 2 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka5."
         },
         {
           "ply": 22,
@@ -872,7 +908,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/8/K7/6k1/8/8/8 w - - 3 12",
-          "fenAfter": "2Q5/8/8/K7/6k1/8/8/8 b - - 0 12"
+          "fenAfter": "2Q5/8/8/K7/6k1/8/8/8 b - - 0 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1048,7 +1085,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1064,7 +1102,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "8/4k3/1K6/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/4k3/K7/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/4k3/K7/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka6."
         },
         {
           "ply": 4,
@@ -1080,7 +1119,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "4k3/8/K7/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "4k3/8/1K6/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "4k3/8/1K6/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -1096,7 +1136,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 7 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 8,
@@ -1112,7 +1153,8 @@
           "moveSan": "Kb4",
           "moveUci": "b5b4",
           "fenBefore": "4k3/8/8/1K6/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "4k3/8/8/8/1KP5/8/8/8 b - - 9 5"
+          "fenAfter": "4k3/8/8/8/1KP5/8/8/8 b - - 9 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 10,
@@ -1128,7 +1170,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "3k4/8/8/8/1KP5/8/8/8 w - - 10 6",
-          "fenAfter": "3k4/8/8/1K6/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "3k4/8/8/1K6/2P5/8/8/8 b - - 11 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -1144,7 +1187,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 13 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 14,
@@ -1160,7 +1204,8 @@
           "moveSan": "Kb6",
           "moveUci": "c5b6",
           "fenBefore": "3k4/8/8/2K5/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "3k4/8/1K6/8/2P5/8/8/8 b - - 15 8"
+          "fenAfter": "3k4/8/1K6/8/2P5/8/8/8 b - - 15 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -1176,7 +1221,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/1K6/8/2P5/8/8/8 w - - 16 9",
-          "fenAfter": "2k5/8/1K6/2P5/8/8/8/8 b - - 0 9"
+          "fenAfter": "2k5/8/1K6/2P5/8/8/8/8 b - - 0 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c5."
         },
         {
           "ply": 18,
@@ -1192,7 +1238,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "1k6/8/1K6/2P5/8/8/8/8 w - - 1 10",
-          "fenAfter": "1k6/8/1KP5/8/8/8/8/8 b - - 0 10"
+          "fenAfter": "1k6/8/1KP5/8/8/8/8/8 b - - 0 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 20,
@@ -1208,7 +1255,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "2k5/8/1KP5/8/8/8/8/8 w - - 1 11",
-          "fenAfter": "2k5/2P5/1K6/8/8/8/8/8 b - - 0 11"
+          "fenAfter": "2k5/2P5/1K6/8/8/8/8/8 b - - 0 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
         },
         {
           "ply": 22,
@@ -1224,7 +1272,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/2Pk4/1K6/8/8/8/8/8 w - - 1 12",
-          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 12"
+          "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 24,
@@ -1240,7 +1289,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/1KP5/3k4/8/8/8/8/8 w - - 3 13",
-          "fenAfter": "2Q5/1K6/3k4/8/8/8/8/8 b - - 0 13"
+          "fenAfter": "2Q5/1K6/3k4/8/8/8/8/8 b - - 0 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1416,7 +1466,8 @@
           "moveSan": "Kb6",
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1432,7 +1483,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/1K6/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/4k3/1K6/2P5/8/8/8/8 b - - 0 2"
+          "fenAfter": "8/4k3/1K6/2P5/8/8/8/8 b - - 0 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -1448,7 +1500,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K2k3/2P5/8/8/8/8 w - - 1 3",
-          "fenAfter": "8/8/2K1k3/2P5/8/8/8/8 b - - 2 3"
+          "fenAfter": "8/8/2K1k3/2P5/8/8/8/8 b - - 2 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -1464,7 +1517,8 @@
           "moveSan": "Kb7",
           "moveUci": "c6b7",
           "fenBefore": "8/4k3/2K5/2P5/8/8/8/8 w - - 3 4",
-          "fenAfter": "8/1K2k3/8/2P5/8/8/8/8 b - - 4 4"
+          "fenAfter": "8/1K2k3/8/2P5/8/8/8/8 b - - 4 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 8,
@@ -1480,7 +1534,8 @@
           "moveSan": "Kc7",
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/4k3/2P5/8/8/8/8 w - - 5 5",
-          "fenAfter": "8/2K5/4k3/2P5/8/8/8/8 b - - 6 5"
+          "fenAfter": "8/2K5/4k3/2P5/8/8/8/8 b - - 6 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 10,
@@ -1496,7 +1551,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/2K5/8/2P1k3/8/8/8/8 w - - 7 6",
-          "fenAfter": "8/2K5/2P5/4k3/8/8/8/8 b - - 0 6"
+          "fenAfter": "8/2K5/2P5/4k3/8/8/8/8 b - - 0 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 12,
@@ -1512,7 +1568,8 @@
           "moveSan": "Kb6",
           "moveUci": "c7b6",
           "fenBefore": "8/2K5/2P5/8/3k4/8/8/8 w - - 1 7",
-          "fenAfter": "8/8/1KP5/8/3k4/8/8/8 b - - 2 7"
+          "fenAfter": "8/8/1KP5/8/3k4/8/8/8 b - - 2 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -1528,7 +1585,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/8/1KP5/8/8/4k3/8/8 w - - 3 8",
-          "fenAfter": "8/8/2P5/2K5/8/4k3/8/8 b - - 4 8"
+          "fenAfter": "8/8/2P5/2K5/8/4k3/8/8 b - - 4 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 16,
@@ -1544,7 +1602,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/8/2P5/2K5/4k3/8/8/8 w - - 5 9",
-          "fenAfter": "8/8/2P5/1K6/4k3/8/8/8 b - - 6 9"
+          "fenAfter": "8/8/2P5/1K6/4k3/8/8/8 b - - 6 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -1560,7 +1619,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/8/2P5/1K6/3k4/8/8/8 w - - 7 10",
-          "fenAfter": "8/8/2P5/K7/3k4/8/8/8 b - - 8 10"
+          "fenAfter": "8/8/2P5/K7/3k4/8/8/8 b - - 8 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         },
         {
           "ply": 20,
@@ -1576,7 +1636,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/K1k5/8/8/8/8 w - - 9 11",
-          "fenAfter": "8/2P5/8/K1k5/8/8/8/8 b - - 0 11"
+          "fenAfter": "8/2P5/8/K1k5/8/8/8/8 b - - 0 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Advance the pawn while the pieces still support its route.\n\nPlay c7."
         },
         {
           "ply": 22,
@@ -1592,7 +1653,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/2P5/8/K7/3k4/8/8/8 w - - 1 12",
-          "fenAfter": "8/2P5/8/8/K2k4/8/8/8 b - - 2 12"
+          "fenAfter": "8/2P5/8/8/K2k4/8/8/8 b - - 2 12",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
         },
         {
           "ply": 24,
@@ -1608,7 +1670,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/2P5/8/4k3/K7/8/8/8 w - - 3 13",
-          "fenAfter": "8/2P5/8/K3k3/8/8/8/8 b - - 4 13"
+          "fenAfter": "8/2P5/8/K3k3/8/8/8/8 b - - 4 13",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka5."
         },
         {
           "ply": 26,
@@ -1624,7 +1687,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/4k3/K7/8/8/8/8 w - - 5 14",
-          "fenAfter": "2Q5/8/4k3/K7/8/8/8/8 b - - 0 14"
+          "fenAfter": "2Q5/8/4k3/K7/8/8/8/8 b - - 0 14",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1800,7 +1864,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -1816,7 +1881,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -1832,7 +1898,8 @@
           "moveSan": "Ka7",
           "moveUci": "b6a7",
           "fenBefore": "8/8/1K2k3/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/K7/4k3/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/K7/4k3/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 6,
@@ -1848,7 +1915,8 @@
           "moveSan": "Kb7",
           "moveUci": "a7b7",
           "fenBefore": "8/K2k4/8/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 8,
@@ -1864,7 +1932,8 @@
           "moveSan": "Kb6",
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/3k4/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 9 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 10,
@@ -1880,7 +1949,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/4k3/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/8/K7/4k3/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/8/K7/4k3/2P5/8/8/8 b - - 11 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 12,
@@ -1896,7 +1966,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K3k3/8/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/8/1K2k3/8/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/8/1K2k3/8/2P5/8/8/8 b - - 13 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -1912,7 +1983,8 @@
           "moveSan": "c5+",
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K1k4/8/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 8"
+          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay c5+."
         },
         {
           "ply": 16,
@@ -1928,7 +2000,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/2Pk4/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/8/8/1KPk4/8/8/8/8 b - - 2 9"
+          "fenAfter": "8/8/8/1KPk4/8/8/8/8 b - - 2 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -1944,7 +2017,8 @@
           "moveSan": "Kb4",
           "moveUci": "b5b4",
           "fenBefore": "8/8/8/1KP1k3/8/8/8/8 w - - 3 10",
-          "fenAfter": "8/8/8/2P1k3/1K6/8/8/8 b - - 4 10"
+          "fenAfter": "8/8/8/2P1k3/1K6/8/8/8 b - - 4 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 20,
@@ -1960,7 +2034,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/1K1k4/8/8/8 w - - 5 11",
-          "fenAfter": "8/8/2P5/8/1K1k4/8/8/8 b - - 0 11"
+          "fenAfter": "8/8/2P5/8/1K1k4/8/8/8 b - - 0 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 22,
@@ -1976,7 +2051,8 @@
           "moveSan": "Ka5",
           "moveUci": "b4a5",
           "fenBefore": "8/8/2P5/4k3/1K6/8/8/8 w - - 1 12",
-          "fenAfter": "8/8/2P5/K3k3/8/8/8/8 b - - 2 12"
+          "fenAfter": "8/8/2P5/K3k3/8/8/8/8 b - - 2 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka5."
         },
         {
           "ply": 24,
@@ -1992,7 +2068,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/8/2P5/K7/4k3/8/8/8 w - - 3 13",
-          "fenAfter": "8/8/2P5/8/K3k3/8/8/8 b - - 4 13"
+          "fenAfter": "8/8/2P5/8/K3k3/8/8/8 b - - 4 13",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
         },
         {
           "ply": 26,
@@ -2008,7 +2085,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/8/K7/4k3/8/8 w - - 5 14",
-          "fenAfter": "8/2P5/8/8/K7/4k3/8/8 b - - 0 14"
+          "fenAfter": "8/2P5/8/8/K7/4k3/8/8 b - - 0 14",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c7."
         },
         {
           "ply": 28,
@@ -2024,7 +2102,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/8/8/K7/3k4/8/8 w - - 1 15",
-          "fenAfter": "2Q5/8/8/8/K7/3k4/8/8 b - - 0 15"
+          "fenAfter": "2Q5/8/8/8/K7/3k4/8/8 b - - 0 15",
+          "coachText": "The destination matters less than arriving there with the correct side to move. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2214,7 +2293,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1"
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -2230,7 +2310,8 @@
           "moveSan": "Kb7",
           "moveUci": "c6b7",
           "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 1 2",
-          "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 2 2"
+          "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 2 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 4,
@@ -2246,7 +2327,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/1K2k3/8/2P5/8/8/8/8 w - - 3 3",
-          "fenAfter": "8/1K2k3/2P5/8/8/8/8/8 b - - 0 3"
+          "fenAfter": "8/1K2k3/2P5/8/8/8/8/8 b - - 0 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 6,
@@ -2262,7 +2344,8 @@
           "moveSan": "Ka8",
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/2P2k2/8/8/8/8/8 w - - 1 4",
-          "fenAfter": "K7/8/2P2k2/8/8/8/8/8 b - - 2 4"
+          "fenAfter": "K7/8/2P2k2/8/8/8/8/8 b - - 2 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka8."
         },
         {
           "ply": 8,
@@ -2278,7 +2361,8 @@
           "moveSan": "Kb7",
           "moveUci": "a8b7",
           "fenBefore": "K7/8/2P1k3/8/8/8/8/8 w - - 3 5",
-          "fenAfter": "8/1K6/2P1k3/8/8/8/8/8 b - - 4 5"
+          "fenAfter": "8/1K6/2P1k3/8/8/8/8/8 b - - 4 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -2294,7 +2378,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/1K6/2Pk4/8/8/8/8/8 w - - 5 6",
-          "fenAfter": "8/1KP5/3k4/8/8/8/8/8 b - - 0 6"
+          "fenAfter": "8/1KP5/3k4/8/8/8/8/8 b - - 0 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
         },
         {
           "ply": 12,
@@ -2310,7 +2395,8 @@
           "moveSan": "Kb6",
           "moveUci": "b7b6",
           "fenBefore": "8/1KP5/4k3/8/8/8/8/8 w - - 1 7",
-          "fenAfter": "8/2P5/1K2k3/8/8/8/8/8 b - - 2 7"
+          "fenAfter": "8/2P5/1K2k3/8/8/8/8/8 b - - 2 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -2326,7 +2412,8 @@
           "moveSan": "Ka5",
           "moveUci": "b6a5",
           "fenBefore": "8/2P5/1K6/4k3/8/8/8/8 w - - 3 8",
-          "fenAfter": "8/2P5/8/K3k3/8/8/8/8 b - - 4 8"
+          "fenAfter": "8/2P5/8/K3k3/8/8/8/8 b - - 4 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         },
         {
           "ply": 16,
@@ -2342,7 +2429,8 @@
           "moveSan": "Ka6",
           "moveUci": "a5a6",
           "fenBefore": "8/2P5/4k3/K7/8/8/8/8 w - - 5 9",
-          "fenAfter": "8/2P5/K3k3/8/8/8/8/8 b - - 6 9"
+          "fenAfter": "8/2P5/K3k3/8/8/8/8/8 b - - 6 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 18,
@@ -2358,7 +2446,8 @@
           "moveSan": "Kb7",
           "moveUci": "a6b7",
           "fenBefore": "8/2P5/K7/4k3/8/8/8/8 w - - 7 10",
-          "fenAfter": "8/1KP5/8/4k3/8/8/8/8 b - - 8 10"
+          "fenAfter": "8/1KP5/8/4k3/8/8/8/8 b - - 8 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 20,
@@ -2374,7 +2463,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1KP5/8/3k4/8/8/8/8 w - - 9 11",
-          "fenAfter": "8/K1P5/8/3k4/8/8/8/8 b - - 10 11"
+          "fenAfter": "8/K1P5/8/3k4/8/8/8/8 b - - 10 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
         },
         {
           "ply": 22,
@@ -2390,7 +2480,8 @@
           "moveSan": "Kb8",
           "moveUci": "a7b8",
           "fenBefore": "8/K1P5/8/4k3/8/8/8/8 w - - 11 12",
-          "fenAfter": "1K6/2P5/8/4k3/8/8/8/8 b - - 12 12"
+          "fenAfter": "1K6/2P5/8/4k3/8/8/8/8 b - - 12 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb8."
         },
         {
           "ply": 24,
@@ -2406,7 +2497,8 @@
           "moveSan": "Kc8",
           "moveUci": "b8c8",
           "fenBefore": "1K6/2P5/5k2/8/8/8/8/8 w - - 13 13",
-          "fenAfter": "2K5/2P5/5k2/8/8/8/8/8 b - - 14 13"
+          "fenAfter": "2K5/2P5/5k2/8/8/8/8/8 b - - 14 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 26,
@@ -2422,7 +2514,8 @@
           "moveSan": "Kd8",
           "moveUci": "c8d8",
           "fenBefore": "2K5/2P5/8/6k1/8/8/8/8 w - - 15 14",
-          "fenAfter": "3K4/2P5/8/6k1/8/8/8/8 b - - 16 14"
+          "fenAfter": "3K4/2P5/8/6k1/8/8/8/8 b - - 16 14",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kd8."
         },
         {
           "ply": 28,
@@ -2438,7 +2531,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "3K4/2P5/8/8/7k/8/8/8 w - - 17 15",
-          "fenAfter": "2QK4/8/8/8/7k/8/8/8 b - - 0 15"
+          "fenAfter": "2QK4/8/8/8/7k/8/8/8 b - - 0 15",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2565,7 +2659,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -2581,7 +2676,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 3 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 4,
@@ -2597,7 +2693,8 @@
           "moveSan": "Kb6",
           "moveUci": "c5b6",
           "fenBefore": "8/3k4/8/2K5/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -2613,7 +2710,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "3k4/8/1K6/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 8,
@@ -2629,7 +2727,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/1K1k4/8/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/1K1k4/8/2P5/8/8/8/8 b - - 0 5"
+          "fenAfter": "8/1K1k4/8/2P5/8/8/8/8 b - - 0 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c5."
         },
         {
           "ply": 10,
@@ -2645,7 +2744,8 @@
           "moveSan": "Kc7",
           "moveUci": "b7c7",
           "fenBefore": "8/1K2k3/8/2P5/8/8/8/8 w - - 1 6",
-          "fenAfter": "8/2K1k3/8/2P5/8/8/8/8 b - - 2 6"
+          "fenAfter": "8/2K1k3/8/2P5/8/8/8/8 b - - 2 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 12,
@@ -2661,7 +2761,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/5k2/2P5/8/8/8/8 w - - 3 7",
-          "fenAfter": "8/8/3K1k2/2P5/8/8/8/8 b - - 4 7"
+          "fenAfter": "8/8/3K1k2/2P5/8/8/8/8 b - - 4 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 14,
@@ -2677,7 +2778,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/2P2k2/8/8/8/8 w - - 5 8",
-          "fenAfter": "8/8/8/2PK1k2/8/8/8/8 b - - 6 8"
+          "fenAfter": "8/8/8/2PK1k2/8/8/8/8 b - - 6 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 16,
@@ -2693,7 +2795,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2PK4/5k2/8/8/8 w - - 7 9",
-          "fenAfter": "8/8/2P5/3K4/5k2/8/8/8 b - - 0 9"
+          "fenAfter": "8/8/2P5/3K4/5k2/8/8/8 b - - 0 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 18,
@@ -2709,7 +2812,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/2P5/3K1k2/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/8/2PK4/5k2/8/8/8/8 b - - 2 10"
+          "fenAfter": "8/8/2PK4/5k2/8/8/8/8 b - - 2 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 20,
@@ -2725,7 +2829,8 @@
           "moveSan": "Kd7",
           "moveUci": "d6d7",
           "fenBefore": "8/8/2PK4/8/6k1/8/8/8 w - - 3 11",
-          "fenAfter": "8/3K4/2P5/8/6k1/8/8/8 b - - 4 11"
+          "fenAfter": "8/3K4/2P5/8/6k1/8/8/8 b - - 4 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd7."
         },
         {
           "ply": 22,
@@ -2741,7 +2846,8 @@
           "moveSan": "Ke7",
           "moveUci": "d7e7",
           "fenBefore": "8/3K4/2P5/8/5k2/8/8/8 w - - 5 12",
-          "fenAfter": "8/4K3/2P5/8/5k2/8/8/8 b - - 6 12"
+          "fenAfter": "8/4K3/2P5/8/5k2/8/8/8 b - - 6 12",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 24,
@@ -2757,7 +2863,8 @@
           "moveSan": "Kd7",
           "moveUci": "e7d7",
           "fenBefore": "8/4K3/2P5/5k2/8/8/8/8 w - - 7 13",
-          "fenAfter": "8/3K4/2P5/5k2/8/8/8/8 b - - 8 13"
+          "fenAfter": "8/3K4/2P5/5k2/8/8/8/8 b - - 8 13",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
         },
         {
           "ply": 26,
@@ -2773,7 +2880,8 @@
           "moveSan": "Ke6",
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/2P5/8/4k3/8/8/8 w - - 9 14",
-          "fenAfter": "8/8/2P1K3/8/4k3/8/8/8 b - - 10 14"
+          "fenAfter": "8/8/2P1K3/8/4k3/8/8/8 b - - 10 14",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
         },
         {
           "ply": 28,
@@ -2789,7 +2897,8 @@
           "moveSan": "Kf6",
           "moveUci": "e6f6",
           "fenBefore": "8/8/2P1K3/8/5k2/8/8/8 w - - 11 15",
-          "fenAfter": "8/8/2P2K2/8/5k2/8/8/8 b - - 12 15"
+          "fenAfter": "8/8/2P2K2/8/5k2/8/8/8 b - - 12 15",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 30,
@@ -2980,7 +3089,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -2996,7 +3106,8 @@
           "moveSan": "Kd5",
           "moveUci": "c5d5",
           "fenBefore": "8/1k6/8/2K5/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/1k6/8/3K4/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/1k6/8/3K4/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 4,
@@ -3012,7 +3123,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/1k6/3K4/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -3028,7 +3140,8 @@
           "moveSan": "Ke7",
           "moveUci": "d6e7",
           "fenBefore": "8/8/k2K4/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/4K3/k7/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/4K3/k7/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
         },
         {
           "ply": 8,
@@ -3044,7 +3157,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/4K3/8/k7/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/3K4/k7/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/3K4/k7/2P5/8/8/8 b - - 9 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 10,
@@ -3060,7 +3174,8 @@
           "moveSan": "c5+",
           "moveUci": "c4c5",
           "fenBefore": "8/8/1k1K4/8/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/8/1k1K4/2P5/8/8/8/8 b - - 0 6"
+          "fenAfter": "8/8/1k1K4/2P5/8/8/8/8 b - - 0 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
         },
         {
           "ply": 12,
@@ -3076,7 +3191,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/1kP5/8/8/8/8 w - - 1 7",
-          "fenAfter": "8/8/8/1kPK4/8/8/8/8 b - - 2 7"
+          "fenAfter": "8/8/8/1kPK4/8/8/8/8 b - - 2 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -3092,7 +3208,8 @@
           "moveSan": "Ke4",
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/k1PK4/8/8/8/8 w - - 3 8",
-          "fenAfter": "8/8/8/k1P5/4K3/8/8/8 b - - 4 8"
+          "fenAfter": "8/8/8/k1P5/4K3/8/8/8 b - - 4 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 16,
@@ -3108,7 +3225,8 @@
           "moveSan": "Kd5",
           "moveUci": "e4d5",
           "fenBefore": "8/8/8/2P5/1k2K3/8/8/8 w - - 5 9",
-          "fenAfter": "8/8/8/2PK4/1k6/8/8/8 b - - 6 9"
+          "fenAfter": "8/8/8/2PK4/1k6/8/8/8 b - - 6 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -3124,7 +3242,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/2PK4/8/2k5/8/8 w - - 7 10",
-          "fenAfter": "8/8/3K4/2P5/8/2k5/8/8 b - - 8 10"
+          "fenAfter": "8/8/3K4/2P5/8/2k5/8/8 b - - 8 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 20,
@@ -3140,7 +3259,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K4/2P5/3k4/8/8/8 w - - 9 11",
-          "fenAfter": "8/8/2K5/2P5/3k4/8/8/8 b - - 10 11"
+          "fenAfter": "8/8/2K5/2P5/3k4/8/8/8 b - - 10 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 22,
@@ -3156,7 +3276,8 @@
           "moveSan": "Kb5",
           "moveUci": "c6b5",
           "fenBefore": "8/8/2K5/2P5/8/4k3/8/8 w - - 11 12",
-          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 12 12"
+          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 12 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 24,
@@ -3172,7 +3293,8 @@
           "moveSan": "Ka4",
           "moveUci": "b5a4",
           "fenBefore": "8/8/8/1KP5/8/3k4/8/8 w - - 13 13",
-          "fenAfter": "8/8/8/2P5/K7/3k4/8/8 b - - 14 13"
+          "fenAfter": "8/8/8/2P5/K7/3k4/8/8 b - - 14 13",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
         },
         {
           "ply": 26,
@@ -3188,7 +3310,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/K1k5/8/8/8 w - - 15 14",
-          "fenAfter": "8/8/2P5/8/K1k5/8/8/8 b - - 0 14"
+          "fenAfter": "8/8/2P5/8/K1k5/8/8/8 b - - 0 14",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 28,
@@ -3204,7 +3327,8 @@
           "moveSan": "Ka3",
           "moveUci": "a4a3",
           "fenBefore": "8/8/2P5/8/K7/3k4/8/8 w - - 1 15",
-          "fenAfter": "8/8/2P5/8/8/K2k4/8/8 b - - 2 15"
+          "fenAfter": "8/8/2P5/8/8/K2k4/8/8 b - - 2 15",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 30,
@@ -3395,7 +3519,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3411,7 +3536,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "4k3/8/1K6/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "4k3/8/8/2K5/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "4k3/8/8/2K5/2P5/8/8/8 b - - 3 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 4,
@@ -3427,7 +3553,8 @@
           "moveSan": "Kd6",
           "moveUci": "c5d6",
           "fenBefore": "8/5k2/8/2K5/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/5k2/3K4/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/5k2/3K4/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -3443,7 +3570,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K1k2/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/5k2/3K4/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/5k2/3K4/2P5/8/8/8 b - - 7 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 8,
@@ -3459,7 +3587,8 @@
           "moveSan": "Kc6",
           "moveUci": "d5c6",
           "fenBefore": "8/4k3/8/3K4/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/4k3/2K5/8/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "8/4k3/2K5/8/2P5/8/8/8 b - - 9 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -3475,7 +3604,8 @@
           "moveSan": "Kb5",
           "moveUci": "c6b5",
           "fenBefore": "4k3/8/2K5/8/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "4k3/8/8/1K6/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "4k3/8/8/1K6/2P5/8/8/8 b - - 11 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -3491,7 +3621,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/4k3/8/1K6/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/4k3/8/2K5/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/4k3/8/2K5/2P5/8/8/8 b - - 13 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 14,
@@ -3507,7 +3638,8 @@
           "moveSan": "Kd4",
           "moveUci": "c5d4",
           "fenBefore": "8/8/5k2/2K5/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "8/8/5k2/8/2PK4/8/8/8 b - - 15 8"
+          "fenAfter": "8/8/5k2/8/2PK4/8/8/8 b - - 15 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 16,
@@ -3523,7 +3655,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/6k1/2PK4/8/8/8 w - - 16 9",
-          "fenAfter": "8/8/8/2P3k1/3K4/8/8/8 b - - 0 9"
+          "fenAfter": "8/8/8/2P3k1/3K4/8/8/8 b - - 0 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 18,
@@ -3539,7 +3672,8 @@
           "moveSan": "Ke5",
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/2P4k/3K4/8/8/8 w - - 1 10",
-          "fenAfter": "8/8/8/2P1K2k/8/8/8/8 b - - 2 10"
+          "fenAfter": "8/8/8/2P1K2k/8/8/8/8 b - - 2 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 20,
@@ -3555,7 +3689,8 @@
           "moveSan": "Kd4",
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/2P1K3/6k1/8/8/8 w - - 3 11",
-          "fenAfter": "8/8/8/2P5/3K2k1/8/8/8 b - - 4 11"
+          "fenAfter": "8/8/8/2P5/3K2k1/8/8/8 b - - 4 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 22,
@@ -3571,7 +3706,8 @@
           "moveSan": "Kd3",
           "moveUci": "d4d3",
           "fenBefore": "8/8/8/2P5/3K4/6k1/8/8 w - - 5 12",
-          "fenAfter": "8/8/8/2P5/8/3K2k1/8/8 b - - 6 12"
+          "fenAfter": "8/8/8/2P5/8/3K2k1/8/8 b - - 6 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 24,
@@ -3587,7 +3723,8 @@
           "moveSan": "Kc3",
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/2P5/5k2/3K4/8/8 w - - 7 13",
-          "fenAfter": "8/8/8/2P5/5k2/2K5/8/8 b - - 8 13"
+          "fenAfter": "8/8/8/2P5/5k2/2K5/8/8 b - - 8 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 26,
@@ -3603,7 +3740,8 @@
           "moveSan": "Kb2",
           "moveUci": "c3b2",
           "fenBefore": "8/8/8/2P5/8/2K1k3/8/8 w - - 9 14",
-          "fenAfter": "8/8/8/2P5/8/4k3/1K6/8 b - - 10 14"
+          "fenAfter": "8/8/8/2P5/8/4k3/1K6/8 b - - 10 14",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 28,
@@ -3619,7 +3757,8 @@
           "moveSan": "Kb1",
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/2P5/8/8/1K2k3/8 w - - 11 15",
-          "fenAfter": "8/8/8/2P5/8/8/4k3/1K6 b - - 12 15"
+          "fenAfter": "8/8/8/2P5/8/8/4k3/1K6 b - - 12 15",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 30,
@@ -3817,7 +3956,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3833,7 +3973,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K6/4k3/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/1K6/2P1k3/8/8/8/8 b - - 0 2"
+          "fenAfter": "8/8/1K6/2P1k3/8/8/8/8 b - - 0 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -3849,7 +3990,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1K6/2P5/4k3/8/8/8 w - - 1 3",
-          "fenAfter": "8/1K6/8/2P5/4k3/8/8/8 b - - 2 3"
+          "fenAfter": "8/1K6/8/2P5/4k3/8/8/8 b - - 2 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 6,
@@ -3865,7 +4007,8 @@
           "moveSan": "Kb6",
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/8/2P5/5k2/8/8/8 w - - 3 4",
-          "fenAfter": "8/8/1K6/2P5/5k2/8/8/8 b - - 4 4"
+          "fenAfter": "8/8/1K6/2P5/5k2/8/8/8 b - - 4 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -3881,7 +4024,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/2P5/8/4k3/8/8 w - - 5 5",
-          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 6 5"
+          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 6 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 10,
@@ -3897,7 +4041,8 @@
           "moveSan": "Kb4",
           "moveUci": "b5b4",
           "fenBefore": "8/8/8/1KP5/8/3k4/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/2P5/1K6/3k4/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/2P5/1K6/3k4/8/8 b - - 8 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 12,
@@ -3913,7 +4058,8 @@
           "moveSan": "Kb3",
           "moveUci": "b4b3",
           "fenBefore": "8/8/8/2P5/1K6/4k3/8/8 w - - 9 7",
-          "fenAfter": "8/8/8/2P5/8/1K2k3/8/8 b - - 10 7"
+          "fenAfter": "8/8/8/2P5/8/1K2k3/8/8 b - - 10 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 14,
@@ -3929,7 +4075,8 @@
           "moveSan": "Kc4",
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/2P5/8/1K6/5k2/8 w - - 11 8",
-          "fenAfter": "8/8/8/2P5/2K5/8/5k2/8 b - - 12 8"
+          "fenAfter": "8/8/8/2P5/2K5/8/5k2/8 b - - 12 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 16,
@@ -3945,7 +4092,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/2P5/2K5/5k2/8/8 w - - 13 9",
-          "fenAfter": "8/8/8/2P5/8/2K2k2/8/8 b - - 14 9"
+          "fenAfter": "8/8/8/2P5/8/2K2k2/8/8 b - - 14 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 18,
@@ -3961,7 +4109,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/2P5/8/2K5/5k2/8 w - - 15 10",
-          "fenAfter": "8/8/8/2P5/1K6/8/5k2/8 b - - 16 10"
+          "fenAfter": "8/8/8/2P5/1K6/8/5k2/8 b - - 16 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 20,
@@ -3977,7 +4126,8 @@
           "moveSan": "Ka4",
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/2P5/1K6/8/8/5k2 w - - 17 11",
-          "fenAfter": "8/8/8/2P5/K7/8/8/5k2 b - - 18 11"
+          "fenAfter": "8/8/8/2P5/K7/8/8/5k2 b - - 18 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
         },
         {
           "ply": 22,
@@ -3993,7 +4143,8 @@
           "moveSan": "Kb3",
           "moveUci": "a4b3",
           "fenBefore": "8/8/8/2P5/K7/8/8/4k3 w - - 19 12",
-          "fenAfter": "8/8/8/2P5/8/1K6/8/4k3 b - - 20 12"
+          "fenAfter": "8/8/8/2P5/8/1K6/8/4k3 b - - 20 12",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 24,
@@ -4009,7 +4160,8 @@
           "moveSan": "Ka2",
           "moveUci": "b3a2",
           "fenBefore": "8/8/8/2P5/8/1K6/4k3/8 w - - 21 13",
-          "fenAfter": "8/8/8/2P5/8/8/K3k3/8 b - - 22 13"
+          "fenAfter": "8/8/8/2P5/8/8/K3k3/8 b - - 22 13",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
         },
         {
           "ply": 26,
@@ -4025,7 +4177,8 @@
           "moveSan": "Kb2",
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/2P5/8/3k4/K7/8 w - - 23 14",
-          "fenAfter": "8/8/8/2P5/8/3k4/1K6/8 b - - 24 14"
+          "fenAfter": "8/8/8/2P5/8/3k4/1K6/8 b - - 24 14",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 28,
@@ -4041,7 +4194,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/3k4/8/1K6/8 w - - 25 15",
-          "fenAfter": "8/8/2P5/8/3k4/8/1K6/8 b - - 0 15"
+          "fenAfter": "8/8/2P5/8/3k4/8/1K6/8 b - - 0 15",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 30,
@@ -4239,7 +4393,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 2,
@@ -4255,7 +4410,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/4k3/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/K7/4k3/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/K7/4k3/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -4271,7 +4427,8 @@
           "moveSan": "Ka6",
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/4k3/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/K7/4k3/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/8/K7/4k3/2P5/8/8/8 b - - 5 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka6."
         },
         {
           "ply": 6,
@@ -4287,7 +4444,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "8/8/K7/8/2Pk4/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/8/1K6/2Pk4/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/1K6/2Pk4/8/8/8 b - - 7 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 8,
@@ -4303,7 +4461,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "8/8/8/1K6/2P1k3/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/K7/8/2P1k3/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/K7/8/2P1k3/8/8/8 b - - 9 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
         },
         {
           "ply": 10,
@@ -4319,7 +4478,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/4k3/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/8/1K6/4k3/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/8/1K6/4k3/2P5/8/8/8 b - - 11 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 12,
@@ -4335,7 +4495,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/8/2P1k3/8/8/8 w - - 12 7",
-          "fenAfter": "8/8/8/1K6/2P1k3/8/8/8 b - - 13 7"
+          "fenAfter": "8/8/8/1K6/2P1k3/8/8/8 b - - 13 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 14,
@@ -4351,7 +4512,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/1K6/2P5/4k3/8/8 w - - 14 8",
-          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 0 8"
+          "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 0 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 16,
@@ -4367,7 +4529,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/1KP5/5k2/8/8/8 w - - 1 9",
-          "fenAfter": "8/8/2P5/1K6/5k2/8/8/8 b - - 0 9"
+          "fenAfter": "8/8/2P5/1K6/5k2/8/8/8 b - - 0 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 18,
@@ -4383,7 +4546,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "8/8/2P5/1K2k3/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/8/K1P5/4k3/8/8/8/8 b - - 2 10"
+          "fenAfter": "8/8/K1P5/4k3/8/8/8/8 b - - 2 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka6."
         },
         {
           "ply": 20,
@@ -4399,7 +4563,8 @@
           "moveSan": "Ka5",
           "moveUci": "a6a5",
           "fenBefore": "8/8/K1P5/8/5k2/8/8/8 w - - 3 11",
-          "fenAfter": "8/8/2P5/K7/5k2/8/8/8 b - - 4 11"
+          "fenAfter": "8/8/2P5/K7/5k2/8/8/8 b - - 4 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         },
         {
           "ply": 22,
@@ -4415,7 +4580,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/K7/6k1/8/8/8 w - - 5 12",
-          "fenAfter": "8/2P5/8/K7/6k1/8/8/8 b - - 0 12"
+          "fenAfter": "8/2P5/8/K7/6k1/8/8/8 b - - 0 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Advance the pawn while the pieces still support its route.\n\nPlay c7."
         },
         {
           "ply": 24,
@@ -4431,7 +4597,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/2P5/8/K7/8/5k2/8/8 w - - 1 13",
-          "fenAfter": "8/2P5/1K6/8/8/5k2/8/8 b - - 2 13"
+          "fenAfter": "8/2P5/1K6/8/8/5k2/8/8 b - - 2 13",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 26,
@@ -4447,7 +4614,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/2P5/1K6/8/4k3/8/8/8 w - - 3 14",
-          "fenAfter": "8/2P5/8/2K5/4k3/8/8/8 b - - 4 14"
+          "fenAfter": "8/2P5/8/2K5/4k3/8/8/8 b - - 4 14",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 28,
@@ -4463,7 +4631,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/2P5/8/2K5/8/5k2/8/8 w - - 5 15",
-          "fenAfter": "8/2P5/8/1K6/8/5k2/8/8 b - - 6 15"
+          "fenAfter": "8/2P5/8/1K6/8/5k2/8/8 b - - 6 15",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 30,
@@ -4661,7 +4830,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -4677,7 +4847,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "1k6/8/2K5/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "1k6/8/8/3K4/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "1k6/8/8/3K4/2P5/8/8/8 b - - 3 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 4,
@@ -4693,7 +4864,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/1k6/8/3K4/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -4709,7 +4881,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/8/k2K4/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/k1K5/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/k1K5/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -4725,7 +4898,8 @@
           "moveSan": "Kc5",
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/k7/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/k1K5/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/k1K5/2P5/8/8/8 b - - 9 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 10,
@@ -4741,7 +4915,8 @@
           "moveSan": "Kd6",
           "moveUci": "c5d6",
           "fenBefore": "8/8/k7/2K5/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/8/k2K4/8/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/8/k2K4/8/2P5/8/8/8 b - - 11 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 12,
@@ -4757,7 +4932,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/1k6/3K4/8/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/1k6/8/3K4/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/1k6/8/3K4/2P5/8/8/8 b - - 13 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -4773,7 +4949,8 @@
           "moveSan": "Kc6",
           "moveUci": "d5c6",
           "fenBefore": "1k6/8/8/3K4/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "1k6/8/2K5/8/2P5/8/8/8 b - - 15 8"
+          "fenAfter": "1k6/8/2K5/8/2P5/8/8/8 b - - 15 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -4789,7 +4966,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/k7/2K5/8/2P5/8/8/8 w - - 16 9",
-          "fenAfter": "8/k7/8/3K4/2P5/8/8/8 b - - 17 9"
+          "fenAfter": "8/k7/8/3K4/2P5/8/8/8 b - - 17 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -4805,7 +4983,8 @@
           "moveSan": "Kc5",
           "moveUci": "d5c5",
           "fenBefore": "8/8/k7/3K4/2P5/8/8/8 w - - 18 10",
-          "fenAfter": "8/8/k7/2K5/2P5/8/8/8 b - - 19 10"
+          "fenAfter": "8/8/k7/2K5/2P5/8/8/8 b - - 19 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 20,
@@ -4821,7 +5000,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/8/2K5/2P5/8/8/8 w - - 20 11",
-          "fenAfter": "8/1k6/8/1K6/2P5/8/8/8 b - - 21 11"
+          "fenAfter": "8/1k6/8/1K6/2P5/8/8/8 b - - 21 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 22,
@@ -4837,7 +5017,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "k7/8/8/1K6/2P5/8/8/8 w - - 22 12",
-          "fenAfter": "k7/8/2K5/8/2P5/8/8/8 b - - 23 12"
+          "fenAfter": "k7/8/2K5/8/2P5/8/8/8 b - - 23 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 24,
@@ -4853,7 +5034,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "1k6/8/2K5/8/2P5/8/8/8 w - - 24 13",
-          "fenAfter": "1k6/8/2K5/2P5/8/8/8/8 b - - 0 13"
+          "fenAfter": "1k6/8/2K5/2P5/8/8/8/8 b - - 0 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 26,
@@ -4869,7 +5051,8 @@
           "moveSan": "Kd7",
           "moveUci": "c6d7",
           "fenBefore": "k7/8/2K5/2P5/8/8/8/8 w - - 1 14",
-          "fenAfter": "k7/3K4/8/2P5/8/8/8/8 b - - 2 14"
+          "fenAfter": "k7/3K4/8/2P5/8/8/8/8 b - - 2 14",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd7."
         },
         {
           "ply": 28,
@@ -4885,7 +5068,8 @@
           "moveSan": "Ke6",
           "moveUci": "d7e6",
           "fenBefore": "8/k2K4/8/2P5/8/8/8/8 w - - 3 15",
-          "fenAfter": "8/k7/4K3/2P5/8/8/8/8 b - - 4 15"
+          "fenAfter": "8/k7/4K3/2P5/8/8/8/8 b - - 4 15",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 30,
@@ -5062,7 +5246,8 @@
           "moveSan": "c5+",
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 1"
+          "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
         },
         {
           "ply": 2,
@@ -5078,7 +5263,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/2Pk4/8/8/8/8 w - - 1 2",
-          "fenAfter": "8/8/8/1KPk4/8/8/8/8 b - - 2 2"
+          "fenAfter": "8/8/8/1KPk4/8/8/8/8 b - - 2 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 4,
@@ -5094,7 +5280,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "8/8/4k3/1KP5/8/8/8/8 w - - 3 3",
-          "fenAfter": "8/8/K3k3/2P5/8/8/8/8 b - - 4 3"
+          "fenAfter": "8/8/K3k3/2P5/8/8/8/8 b - - 4 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
         },
         {
           "ply": 6,
@@ -5110,7 +5297,8 @@
           "moveSan": "Ka7",
           "moveUci": "a6a7",
           "fenBefore": "8/8/K7/2P1k3/8/8/8/8 w - - 5 4",
-          "fenAfter": "8/K7/8/2P1k3/8/8/8/8 b - - 6 4"
+          "fenAfter": "8/K7/8/2P1k3/8/8/8/8 b - - 6 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
         },
         {
           "ply": 8,
@@ -5126,7 +5314,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/2P5/3k4/8/8/8 w - - 7 5",
-          "fenAfter": "8/8/1K6/2P5/3k4/8/8/8 b - - 8 5"
+          "fenAfter": "8/8/1K6/2P5/3k4/8/8/8 b - - 8 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 10,
@@ -5142,7 +5331,8 @@
           "moveSan": "Ka5",
           "moveUci": "b6a5",
           "fenBefore": "8/8/1K6/2P5/4k3/8/8/8 w - - 9 6",
-          "fenAfter": "8/8/8/K1P5/4k3/8/8/8 b - - 10 6"
+          "fenAfter": "8/8/8/K1P5/4k3/8/8/8 b - - 10 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 12,
@@ -5158,7 +5348,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/K1P5/5k2/8/8/8 w - - 11 7",
-          "fenAfter": "8/8/2P5/K7/5k2/8/8/8 b - - 0 7"
+          "fenAfter": "8/8/2P5/K7/5k2/8/8/8 b - - 0 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 14,
@@ -5174,7 +5365,8 @@
           "moveSan": "Kb4",
           "moveUci": "a5b4",
           "fenBefore": "8/8/2P5/K5k1/8/8/8/8 w - - 1 8",
-          "fenAfter": "8/8/2P5/6k1/1K6/8/8/8 b - - 2 8"
+          "fenAfter": "8/8/2P5/6k1/1K6/8/8/8 b - - 2 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 16,
@@ -5190,7 +5382,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/2P5/5k2/1K6/8/8/8 w - - 3 9",
-          "fenAfter": "8/8/2P5/1K3k2/8/8/8/8 b - - 4 9"
+          "fenAfter": "8/8/2P5/1K3k2/8/8/8/8 b - - 4 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -5206,7 +5399,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/8/2P5/1K6/4k3/8/8/8 w - - 5 10",
-          "fenAfter": "8/8/2P5/K7/4k3/8/8/8 b - - 6 10"
+          "fenAfter": "8/8/2P5/K7/4k3/8/8/8 b - - 6 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 20,
@@ -5222,7 +5416,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/8/2P5/K7/8/4k3/8/8 w - - 7 11",
-          "fenAfter": "8/8/2P5/8/K7/4k3/8/8 b - - 8 11"
+          "fenAfter": "8/8/2P5/8/K7/4k3/8/8 b - - 8 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
         },
         {
           "ply": 22,
@@ -5238,7 +5433,8 @@
           "moveSan": "Ka3",
           "moveUci": "a4a3",
           "fenBefore": "8/8/2P5/8/K7/5k2/8/8 w - - 9 12",
-          "fenAfter": "8/8/2P5/8/8/K4k2/8/8 b - - 10 12"
+          "fenAfter": "8/8/2P5/8/8/K4k2/8/8 b - - 10 12",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 24,
@@ -5254,7 +5450,8 @@
           "moveSan": "Kb2",
           "moveUci": "a3b2",
           "fenBefore": "8/8/2P5/8/5k2/K7/8/8 w - - 11 13",
-          "fenAfter": "8/8/2P5/8/5k2/8/1K6/8 b - - 12 13"
+          "fenAfter": "8/8/2P5/8/5k2/8/1K6/8 b - - 12 13",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 26,
@@ -5270,7 +5467,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/8/8/5k2/1K6/8 w - - 13 14",
-          "fenAfter": "8/2P5/8/8/8/5k2/1K6/8 b - - 0 14"
+          "fenAfter": "8/2P5/8/8/8/5k2/1K6/8 b - - 0 14",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Advance the pawn while the pieces still support its route.\n\nPlay c7."
         },
         {
           "ply": 28,
@@ -5286,7 +5484,8 @@
           "moveSan": "Ka2",
           "moveUci": "b2a2",
           "fenBefore": "8/2P5/8/8/8/8/1K3k2/8 w - - 1 15",
-          "fenAfter": "8/2P5/8/8/8/8/K4k2/8 b - - 2 15"
+          "fenAfter": "8/2P5/8/8/8/8/K4k2/8 b - - 2 15",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
         },
         {
           "ply": 30,
@@ -5484,7 +5683,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -5500,7 +5700,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 3 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 4,
@@ -5516,7 +5717,8 @@
           "moveSan": "Kd6",
           "moveUci": "c5d6",
           "fenBefore": "3k4/8/8/2K5/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "3k4/8/3K4/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "3k4/8/3K4/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -5532,7 +5734,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -5548,7 +5751,8 @@
           "moveSan": "Kb7",
           "moveUci": "c6b7",
           "fenBefore": "3k4/8/2K5/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 9 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -5564,7 +5768,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K2k3/8/8/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/K3k3/8/8/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/K3k3/8/8/2P5/8/8/8 b - - 11 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 12,
@@ -5580,7 +5785,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "5k2/K7/8/8/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "5k2/K7/8/2P5/8/8/8/8 b - - 0 7"
+          "fenAfter": "5k2/K7/8/2P5/8/8/8/8 b - - 0 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 14,
@@ -5596,7 +5802,8 @@
           "moveSan": "Ka8",
           "moveUci": "a7a8",
           "fenBefore": "8/K5k1/8/2P5/8/8/8/8 w - - 1 8",
-          "fenAfter": "K7/6k1/8/2P5/8/8/8/8 b - - 2 8"
+          "fenAfter": "K7/6k1/8/2P5/8/8/8/8 b - - 2 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka8."
         },
         {
           "ply": 16,
@@ -5612,7 +5819,8 @@
           "moveSan": "Kb8",
           "moveUci": "a8b8",
           "fenBefore": "K7/8/5k2/2P5/8/8/8/8 w - - 3 9",
-          "fenAfter": "1K6/8/5k2/2P5/8/8/8/8 b - - 4 9"
+          "fenAfter": "1K6/8/5k2/2P5/8/8/8/8 b - - 4 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb8."
         },
         {
           "ply": 18,
@@ -5628,7 +5836,8 @@
           "moveSan": "Kc8",
           "moveUci": "b8c8",
           "fenBefore": "1K6/8/8/2P3k1/8/8/8/8 w - - 5 10",
-          "fenAfter": "2K5/8/8/2P3k1/8/8/8/8 b - - 6 10"
+          "fenAfter": "2K5/8/8/2P3k1/8/8/8/8 b - - 6 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kc8."
         },
         {
           "ply": 20,
@@ -5644,7 +5853,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "2K5/8/8/2P4k/8/8/8/8 w - - 7 11",
-          "fenAfter": "2K5/8/2P5/7k/8/8/8/8 b - - 0 11"
+          "fenAfter": "2K5/8/2P5/7k/8/8/8/8 b - - 0 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 22,
@@ -5660,7 +5870,8 @@
           "moveSan": "Kd7",
           "moveUci": "c8d7",
           "fenBefore": "2K5/8/2P5/6k1/8/8/8/8 w - - 1 12",
-          "fenAfter": "8/3K4/2P5/6k1/8/8/8/8 b - - 2 12"
+          "fenAfter": "8/3K4/2P5/6k1/8/8/8/8 b - - 2 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd7."
         },
         {
           "ply": 24,
@@ -5676,7 +5887,8 @@
           "moveSan": "Kc8",
           "moveUci": "d7c8",
           "fenBefore": "8/3K4/2P2k2/8/8/8/8/8 w - - 3 13",
-          "fenAfter": "2K5/8/2P2k2/8/8/8/8/8 b - - 4 13"
+          "fenAfter": "2K5/8/2P2k2/8/8/8/8/8 b - - 4 13",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 26,
@@ -5692,7 +5904,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "2K5/4k3/2P5/8/8/8/8/8 w - - 5 14",
-          "fenAfter": "2K5/2P1k3/8/8/8/8/8/8 b - - 0 14"
+          "fenAfter": "2K5/2P1k3/8/8/8/8/8/8 b - - 0 14",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
         },
         {
           "ply": 28,
@@ -5708,7 +5921,8 @@
           "moveSan": "Kb8",
           "moveUci": "c8b8",
           "fenBefore": "2K5/2P5/4k3/8/8/8/8/8 w - - 1 15",
-          "fenAfter": "1K6/2P5/4k3/8/8/8/8/8 b - - 2 15"
+          "fenAfter": "1K6/2P5/4k3/8/8/8/8/8 b - - 2 15",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb8."
         },
         {
           "ply": 30,
@@ -5822,7 +6036,8 @@
           "moveSan": "Kc5",
           "moveUci": "c6c5",
           "fenBefore": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -5838,7 +6053,8 @@
           "moveSan": "Kd6",
           "moveUci": "c5d6",
           "fenBefore": "8/1k6/8/2K5/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 4,
@@ -5854,7 +6070,8 @@
           "moveSan": "Kc7",
           "moveUci": "d6c7",
           "fenBefore": "8/8/k2K4/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/2K5/k7/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/2K5/k7/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -5870,7 +6087,8 @@
           "moveSan": "Kc6",
           "moveUci": "c7c6",
           "fenBefore": "8/k1K5/8/8/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/k7/2K5/8/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/k7/2K5/8/2P5/8/8/8 b - - 7 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -5886,7 +6104,8 @@
           "moveSan": "Kc7",
           "moveUci": "c6c7",
           "fenBefore": "k7/8/2K5/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "k7/2K5/8/8/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "k7/2K5/8/8/2P5/8/8/8 b - - 9 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 10,
@@ -5902,7 +6121,8 @@
           "moveSan": "Kd7",
           "moveUci": "c7d7",
           "fenBefore": "8/k1K5/8/8/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/k2K4/8/8/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/k2K4/8/8/2P5/8/8/8 b - - 11 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -5918,7 +6138,8 @@
           "moveSan": "Kd6",
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/1k6/8/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 13 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 14,
@@ -5934,7 +6155,8 @@
           "moveSan": "Ke6",
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/k7/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "8/8/4K3/k7/2P5/8/8/8 b - - 15 8"
+          "fenAfter": "8/8/4K3/k7/2P5/8/8/8 b - - 15 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 16,
@@ -5950,7 +6172,8 @@
           "moveSan": "Kd5",
           "moveUci": "e6d5",
           "fenBefore": "8/8/1k2K3/8/2P5/8/8/8 w - - 16 9",
-          "fenAfter": "8/8/1k6/3K4/2P5/8/8/8 b - - 17 9"
+          "fenAfter": "8/8/1k6/3K4/2P5/8/8/8 b - - 17 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -5966,7 +6189,8 @@
           "moveSan": "Kc5",
           "moveUci": "d5c5",
           "fenBefore": "8/k7/8/3K4/2P5/8/8/8 w - - 18 10",
-          "fenAfter": "8/k7/8/2K5/2P5/8/8/8 b - - 19 10"
+          "fenAfter": "8/k7/8/2K5/2P5/8/8/8 b - - 19 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 20,
@@ -5982,7 +6206,8 @@
           "moveSan": "Kc6",
           "moveUci": "c5c6",
           "fenBefore": "k7/8/8/2K5/2P5/8/8/8 w - - 20 11",
-          "fenAfter": "k7/8/2K5/8/2P5/8/8/8 b - - 21 11"
+          "fenAfter": "k7/8/2K5/8/2P5/8/8/8 b - - 21 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 22,
@@ -5998,7 +6223,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/k7/2K5/8/2P5/8/8/8 w - - 22 12",
-          "fenAfter": "8/k7/2K5/2P5/8/8/8/8 b - - 0 12"
+          "fenAfter": "8/k7/2K5/2P5/8/8/8/8 b - - 0 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 24,
@@ -6014,7 +6240,8 @@
           "moveSan": "Kd6",
           "moveUci": "c6d6",
           "fenBefore": "8/8/k1K5/2P5/8/8/8/8 w - - 1 13",
-          "fenAfter": "8/8/k2K4/2P5/8/8/8/8 b - - 2 13"
+          "fenAfter": "8/8/k2K4/2P5/8/8/8/8 b - - 2 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 26,
@@ -6030,7 +6257,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/1kP5/8/8/8/8 w - - 3 14",
-          "fenAfter": "8/8/8/1kPK4/8/8/8/8 b - - 4 14"
+          "fenAfter": "8/8/8/1kPK4/8/8/8/8 b - - 4 14",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 28,
@@ -6046,7 +6274,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/k1PK4/8/8/8/8 w - - 5 15",
-          "fenAfter": "8/8/3K4/k1P5/8/8/8/8 b - - 6 15"
+          "fenAfter": "8/8/3K4/k1P5/8/8/8/8 b - - 6 15",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 30,
@@ -6132,7 +6361,8 @@
           "moveSan": "Kd7",
           "moveUci": "c6d7",
           "fenBefore": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/1k1K4/8/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/1k1K4/8/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 2,
@@ -6148,7 +6378,8 @@
           "moveSan": "Kd6",
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/1k6/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 4,
@@ -6164,7 +6395,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/1k6/3K4/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/1k6/3K4/2P5/8/8/8/8 b - - 0 3"
+          "fenAfter": "8/1k6/3K4/2P5/8/8/8/8 b - - 0 3",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 6,
@@ -6180,7 +6412,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 w - - 1 4",
-          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 4"
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 4",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -6196,7 +6429,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 3 5",
-          "fenAfter": "3k4/8/1K6/2P5/8/8/8/8 b - - 4 5"
+          "fenAfter": "3k4/8/1K6/2P5/8/8/8/8 b - - 4 5",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 10,
@@ -6212,7 +6446,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "4k3/8/1K6/2P5/8/8/8/8 w - - 5 6",
-          "fenAfter": "4k3/8/2K5/2P5/8/8/8/8 b - - 6 6"
+          "fenAfter": "4k3/8/2K5/2P5/8/8/8/8 b - - 6 6",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -6228,7 +6463,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "8/4k3/2K5/2P5/8/8/8/8 w - - 7 7",
-          "fenAfter": "8/4k3/1K6/2P5/8/8/8/8 b - - 8 7"
+          "fenAfter": "8/4k3/1K6/2P5/8/8/8/8 b - - 8 7",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -6244,7 +6480,8 @@
           "moveSan": "Ka7",
           "moveUci": "b6a7",
           "fenBefore": "8/8/1K2k3/2P5/8/8/8/8 w - - 9 8",
-          "fenAfter": "8/K7/4k3/2P5/8/8/8/8 b - - 10 8"
+          "fenAfter": "8/K7/4k3/2P5/8/8/8/8 b - - 10 8",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 16,
@@ -6260,7 +6497,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K2k4/8/2P5/8/8/8/8 w - - 11 9",
-          "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 12 9"
+          "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 12 9",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 18,
@@ -6276,7 +6514,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/1K6/2P5/8/8/8/8 w - - 13 10",
-          "fenAfter": "8/4k3/1KP5/8/8/8/8/8 b - - 0 10"
+          "fenAfter": "8/4k3/1KP5/8/8/8/8/8 b - - 0 10",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 20,
@@ -6292,7 +6531,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "3k4/8/1KP5/8/8/8/8/8 w - - 1 11",
-          "fenAfter": "3k4/1K6/2P5/8/8/8/8/8 b - - 2 11"
+          "fenAfter": "3k4/1K6/2P5/8/8/8/8/8 b - - 2 11",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 22,
@@ -6308,7 +6548,8 @@
           "moveSan": "Ka8",
           "moveUci": "b7a8",
           "fenBefore": "4k3/1K6/2P5/8/8/8/8/8 w - - 3 12",
-          "fenAfter": "K3k3/8/2P5/8/8/8/8/8 b - - 4 12"
+          "fenAfter": "K3k3/8/2P5/8/8/8/8/8 b - - 4 12",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Ka8."
         },
         {
           "ply": 24,
@@ -6324,7 +6565,8 @@
           "moveSan": "Kb8",
           "moveUci": "a8b8",
           "fenBefore": "K7/5k2/2P5/8/8/8/8/8 w - - 5 13",
-          "fenAfter": "1K6/5k2/2P5/8/8/8/8/8 b - - 6 13"
+          "fenAfter": "1K6/5k2/2P5/8/8/8/8/8 b - - 6 13",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb8."
         },
         {
           "ply": 26,
@@ -6340,7 +6582,8 @@
           "moveSan": "Kb7",
           "moveUci": "b8b7",
           "fenBefore": "1K6/4k3/2P5/8/8/8/8/8 w - - 7 14",
-          "fenAfter": "8/1K2k3/2P5/8/8/8/8/8 b - - 8 14"
+          "fenAfter": "8/1K2k3/2P5/8/8/8/8/8 b - - 8 14",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
         },
         {
           "ply": 28,
@@ -6356,7 +6599,8 @@
           "moveSan": "Kb6",
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/2Pk4/8/8/8/8/8 w - - 9 15",
-          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 10 15"
+          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 10 15",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 30,
@@ -6456,7 +6700,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "2k5/8/3K4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "2k5/8/3K4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -6472,7 +6717,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "3k4/8/3K4/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "3k4/8/3K4/2P5/8/8/8/8 b - - 0 2"
+          "fenAfter": "3k4/8/3K4/2P5/8/8/8/8 b - - 0 2",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -6488,7 +6734,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 w - - 1 3",
-          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 3"
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 3",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -6504,7 +6751,8 @@
           "moveSan": "Kb7",
           "moveUci": "c6b7",
           "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 3 4",
-          "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 4 4"
+          "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 4 4",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 8,
@@ -6520,7 +6768,8 @@
           "moveSan": "c6+",
           "moveUci": "c5c6",
           "fenBefore": "8/1K1k4/8/2P5/8/8/8/8 w - - 5 5",
-          "fenAfter": "8/1K1k4/2P5/8/8/8/8/8 b - - 0 5"
+          "fenAfter": "8/1K1k4/2P5/8/8/8/8/8 b - - 0 5",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c6+."
         },
         {
           "ply": 10,
@@ -6536,7 +6785,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/2P1k3/8/8/8/8/8 w - - 1 6",
-          "fenAfter": "8/K7/2P1k3/8/8/8/8/8 b - - 2 6"
+          "fenAfter": "8/K7/2P1k3/8/8/8/8/8 b - - 2 6",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 12,
@@ -6552,7 +6802,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/2Pk4/8/8/8/8/8 w - - 3 7",
-          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 4 7"
+          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 4 7",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -6568,7 +6819,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1KP5/3k4/8/8/8/8 w - - 5 8",
-          "fenAfter": "8/8/2P5/1K1k4/8/8/8/8 b - - 6 8"
+          "fenAfter": "8/8/2P5/1K1k4/8/8/8/8 b - - 6 8",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 16,
@@ -6584,7 +6836,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/2Pk4/1K6/8/8/8/8 w - - 7 9",
-          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 8 9"
+          "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 8 9",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 18,
@@ -6600,7 +6853,8 @@
           "moveSan": "Kc7",
           "moveUci": "b6c7",
           "fenBefore": "8/8/1KP5/4k3/8/8/8/8 w - - 9 10",
-          "fenAfter": "8/2K5/2P5/4k3/8/8/8/8 b - - 10 10"
+          "fenAfter": "8/2K5/2P5/4k3/8/8/8/8 b - - 10 10",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 20,
@@ -6616,7 +6870,8 @@
           "moveSan": "Kb7",
           "moveUci": "c7b7",
           "fenBefore": "8/2K5/2P5/3k4/8/8/8/8 w - - 11 11",
-          "fenAfter": "8/1K6/2P5/3k4/8/8/8/8 b - - 12 11"
+          "fenAfter": "8/1K6/2P5/3k4/8/8/8/8 b - - 12 11",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 22,
@@ -6632,7 +6887,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/2P5/8/4k3/8/8/8 w - - 13 12",
-          "fenAfter": "8/K7/2P5/8/4k3/8/8/8 b - - 14 12"
+          "fenAfter": "8/K7/2P5/8/4k3/8/8/8 b - - 14 12",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
         },
         {
           "ply": 24,
@@ -6648,7 +6904,8 @@
           "moveSan": "Kb8",
           "moveUci": "a7b8",
           "fenBefore": "8/K7/2P5/8/8/3k4/8/8 w - - 15 13",
-          "fenAfter": "1K6/8/2P5/8/8/3k4/8/8 b - - 16 13"
+          "fenAfter": "1K6/8/2P5/8/8/3k4/8/8 b - - 16 13",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb8."
         },
         {
           "ply": 26,
@@ -6664,7 +6921,8 @@
           "moveSan": "Kc8",
           "moveUci": "b8c8",
           "fenBefore": "1K6/8/2P5/8/8/8/3k4/8 w - - 17 14",
-          "fenAfter": "2K5/8/2P5/8/8/8/3k4/8 b - - 18 14"
+          "fenAfter": "2K5/8/2P5/8/8/8/3k4/8 b - - 18 14",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 28,
@@ -6680,7 +6938,8 @@
           "moveSan": "Kc7",
           "moveUci": "c8c7",
           "fenBefore": "2K5/8/2P5/8/8/8/8/3k4 w - - 19 15",
-          "fenAfter": "8/2K5/2P5/8/8/8/8/3k4 b - - 20 15"
+          "fenAfter": "8/2K5/2P5/8/8/8/8/3k4 b - - 20 15",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 30,
@@ -6724,7 +6983,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 1 1",
+          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -6740,7 +7000,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/k7/3K4/8/2P5/8/8/8 w - - 2 2",
-          "fenAfter": "8/k7/2K5/8/2P5/8/8/8 b - - 3 2"
+          "fenAfter": "8/k7/2K5/8/2P5/8/8/8 b - - 3 2",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 4,
@@ -6756,7 +7017,8 @@
           "moveSan": "Kc7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/k1K5/8/2P5/8/8/8 w - - 4 3",
-          "fenAfter": "8/2K5/k7/8/2P5/8/8/8 b - - 5 3"
+          "fenAfter": "8/2K5/k7/8/2P5/8/8/8 b - - 5 3",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -6772,7 +7034,8 @@
           "moveSan": "Kc6",
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/8/k7/2P5/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/2K5/k7/2P5/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/2K5/k7/2P5/8/8/8 b - - 7 4",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -6788,7 +7051,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/1kP5/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/3K4/1kP5/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/3K4/1kP5/8/8/8 b - - 9 5",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 10,
@@ -6804,7 +7068,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/k2K4/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "8/8/3K4/k7/2P5/8/8/8 b - - 11 6"
+          "fenAfter": "8/8/3K4/k7/2P5/8/8/8 b - - 11 6",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 12,
@@ -6820,7 +7085,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/k2K4/8/2P5/8/8/8 w - - 12 7",
-          "fenAfter": "8/8/k2K4/2P5/8/8/8/8 b - - 0 7"
+          "fenAfter": "8/8/k2K4/2P5/8/8/8/8 b - - 0 7",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 14,
@@ -6836,7 +7102,8 @@
           "moveSan": "Kc7",
           "moveUci": "d6c7",
           "fenBefore": "8/8/3K4/k1P5/8/8/8/8 w - - 1 8",
-          "fenAfter": "8/2K5/8/k1P5/8/8/8/8 b - - 2 8"
+          "fenAfter": "8/2K5/8/k1P5/8/8/8/8 b - - 2 8",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
         },
         {
           "ply": 16,
@@ -6852,7 +7119,8 @@
           "moveSan": "Kc6",
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/8/2P5/1k6/8/8/8 w - - 3 9",
-          "fenAfter": "8/8/2K5/2P5/1k6/8/8/8 b - - 4 9"
+          "fenAfter": "8/8/2K5/2P5/1k6/8/8/8 b - - 4 9",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -6868,7 +7136,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "8/8/2K5/2P5/8/1k6/8/8 w - - 5 10",
-          "fenAfter": "8/8/1K6/2P5/8/1k6/8/8 b - - 6 10"
+          "fenAfter": "8/8/1K6/2P5/8/1k6/8/8 b - - 6 10",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 20,
@@ -6884,7 +7153,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/1K6/2P5/8/8/1k6/8 w - - 7 11",
-          "fenAfter": "8/8/1KP5/8/8/8/1k6/8 b - - 0 11"
+          "fenAfter": "8/8/1KP5/8/8/8/1k6/8 b - - 0 11",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 22,
@@ -6900,7 +7170,8 @@
           "moveSan": "Ka7",
           "moveUci": "b6a7",
           "fenBefore": "8/8/1KP5/8/8/8/2k5/8 w - - 1 12",
-          "fenAfter": "8/K7/2P5/8/8/8/2k5/8 b - - 2 12"
+          "fenAfter": "8/K7/2P5/8/8/8/2k5/8 b - - 2 12",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
         },
         {
           "ply": 24,
@@ -6916,7 +7187,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/2P5/8/8/1k6/8/8 w - - 3 13",
-          "fenAfter": "8/8/1KP5/8/8/1k6/8/8 b - - 4 13"
+          "fenAfter": "8/8/1KP5/8/8/1k6/8/8 b - - 4 13",
+          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 26,
@@ -6932,7 +7204,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/8/1KP5/8/8/8/k7/8 w - - 5 14",
-          "fenAfter": "8/8/2P5/2K5/8/8/k7/8 b - - 6 14"
+          "fenAfter": "8/8/2P5/2K5/8/8/k7/8 b - - 6 14",
+          "coachText": "The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 28,
@@ -6948,7 +7221,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/2K5/8/8/8/1k6 w - - 7 15",
-          "fenAfter": "8/2P5/8/2K5/8/8/8/1k6 b - - 0 15"
+          "fenAfter": "8/2P5/8/2K5/8/8/8/1k6 b - - 0 15",
+          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Gain a rank with the pawn, but keep the escort close.\n\nPlay c7."
         },
         {
           "ply": 30,

@@ -75,7 +75,8 @@
           "moveSan": "Qh6+",
           "moveUci": "h1h6",
           "fenBefore": "8/8/4k3/6r1/3K4/8/8/7Q w - - 2 2",
-          "fenAfter": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2"
+          "fenAfter": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh6+."
         },
         {
           "ply": 4,
@@ -91,7 +92,8 @@
           "moveSan": "Qf8+",
           "moveUci": "h6f8",
           "fenBefore": "8/8/7Q/5kr1/3K4/8/8/8 w - - 4 3",
-          "fenAfter": "5Q2/8/8/5kr1/3K4/8/8/8 b - - 5 3"
+          "fenAfter": "5Q2/8/8/5kr1/3K4/8/8/8 b - - 5 3",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf8+."
         },
         {
           "ply": 6,
@@ -107,7 +109,8 @@
           "moveSan": "Ke4",
           "moveUci": "d4e4",
           "fenBefore": "5Q2/8/6k1/6r1/3K4/8/8/8 w - - 6 4",
-          "fenAfter": "5Q2/8/6k1/6r1/4K3/8/8/8 b - - 7 4"
+          "fenAfter": "5Q2/8/6k1/6r1/4K3/8/8/8 b - - 7 4",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 8,
@@ -123,7 +126,8 @@
           "moveSan": "Kf4",
           "moveUci": "e4f4",
           "fenBefore": "5Q2/7k/8/6r1/4K3/8/8/8 w - - 8 5",
-          "fenAfter": "5Q2/7k/8/6r1/5K2/8/8/8 b - - 9 5"
+          "fenAfter": "5Q2/7k/8/6r1/5K2/8/8/8 b - - 9 5",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 10,
@@ -139,7 +143,8 @@
           "moveSan": "Qf7+",
           "moveUci": "f8f7",
           "fenBefore": "5Qr1/7k/8/8/5K2/8/8/8 w - - 10 6",
-          "fenAfter": "6r1/5Q1k/8/8/5K2/8/8/8 b - - 11 6"
+          "fenAfter": "6r1/5Q1k/8/8/5K2/8/8/8 b - - 11 6",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf7+."
         },
         {
           "ply": 12,
@@ -155,7 +160,8 @@
           "moveSan": "Qh5+",
           "moveUci": "f7h5",
           "fenBefore": "6rk/5Q2/8/8/5K2/8/8/8 w - - 12 7",
-          "fenAfter": "6rk/8/8/7Q/5K2/8/8/8 b - - 13 7"
+          "fenAfter": "6rk/8/8/7Q/5K2/8/8/8 b - - 13 7",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qh5+."
         },
         {
           "ply": 14,
@@ -171,7 +177,8 @@
           "moveSan": "Kg5",
           "moveUci": "f4g5",
           "fenBefore": "6r1/6k1/8/7Q/5K2/8/8/8 w - - 14 8",
-          "fenAfter": "6r1/6k1/8/6KQ/8/8/8/8 b - - 15 8"
+          "fenAfter": "6r1/6k1/8/6KQ/8/8/8/8 b - - 15 8",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Improve the king and tighten the position one square at a time.\n\nPlay Kg5."
         },
         {
           "ply": 16,
@@ -187,7 +194,8 @@
           "moveSan": "Qg6+",
           "moveUci": "h5g6",
           "fenBefore": "r7/6k1/8/6KQ/8/8/8/8 w - - 16 9",
-          "fenAfter": "r7/6k1/6Q1/6K1/8/8/8/8 b - - 17 9"
+          "fenAfter": "r7/6k1/6Q1/6K1/8/8/8/8 b - - 17 9",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg6+."
         },
         {
           "ply": 18,
@@ -203,7 +211,8 @@
           "moveSan": "Qf6+",
           "moveUci": "g6f6",
           "fenBefore": "r4k2/8/6Q1/6K1/8/8/8/8 w - - 18 10",
-          "fenAfter": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10"
+          "fenAfter": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf6+."
         },
         {
           "ply": 20,
@@ -219,7 +228,8 @@
           "moveSan": "Qc6+",
           "moveUci": "f6c6",
           "fenBefore": "r3k3/8/5Q2/6K1/8/8/8/8 w - - 20 11",
-          "fenAfter": "r3k3/8/2Q5/6K1/8/8/8/8 b - - 21 11"
+          "fenAfter": "r3k3/8/2Q5/6K1/8/8/8/8 b - - 21 11",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
         },
         {
           "ply": 22,
@@ -274,7 +284,8 @@
           "moveSan": "Qd4+",
           "moveUci": "g7d4",
           "fenBefore": "8/6Q1/8/1r6/5k2/8/5K2/8 w - - 2 2",
-          "fenAfter": "8/8/8/1r6/3Q1k2/8/5K2/8 b - - 3 2"
+          "fenAfter": "8/8/8/1r6/3Q1k2/8/5K2/8 b - - 3 2",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd4+."
         },
         {
           "ply": 4,
@@ -290,7 +301,8 @@
           "moveSan": "Qd2+",
           "moveUci": "d4d2",
           "fenBefore": "8/8/8/1r4k1/3Q4/8/5K2/8 w - - 4 3",
-          "fenAfter": "8/8/8/1r4k1/8/8/3Q1K2/8 b - - 5 3"
+          "fenAfter": "8/8/8/1r4k1/8/8/3Q1K2/8 b - - 5 3",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qd2+."
         },
         {
           "ply": 6,
@@ -306,7 +318,8 @@
           "moveSan": "Qd6+",
           "moveUci": "d2d6",
           "fenBefore": "8/8/6k1/1r6/8/8/3Q1K2/8 w - - 6 4",
-          "fenAfter": "8/8/3Q2k1/1r6/8/8/5K2/8 b - - 7 4"
+          "fenAfter": "8/8/3Q2k1/1r6/8/8/5K2/8 b - - 7 4",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd6+."
         },
         {
           "ply": 8,
@@ -322,7 +335,8 @@
           "moveSan": "Qc7",
           "moveUci": "d6c7",
           "fenBefore": "8/8/3Q4/1r5k/8/8/5K2/8 w - - 8 5",
-          "fenAfter": "8/2Q5/8/1r5k/8/8/5K2/8 b - - 9 5"
+          "fenAfter": "8/2Q5/8/1r5k/8/8/5K2/8 b - - 9 5",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qc7."
         },
         {
           "ply": 10,
@@ -338,7 +352,8 @@
           "moveSan": "Kg3",
           "moveUci": "f2g3",
           "fenBefore": "8/2Q5/8/5r1k/8/8/5K2/8 w - - 10 6",
-          "fenAfter": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6"
+          "fenAfter": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 12,
@@ -354,7 +369,8 @@
           "moveSan": "Qd8",
           "moveUci": "c7d8",
           "fenBefore": "8/2Q5/6k1/5r2/8/6K1/8/8 w - - 12 7",
-          "fenAfter": "3Q4/8/6k1/5r2/8/6K1/8/8 b - - 13 7"
+          "fenAfter": "3Q4/8/6k1/5r2/8/6K1/8/8 b - - 13 7",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qd8."
         },
         {
           "ply": 14,
@@ -370,7 +386,8 @@
           "moveSan": "Kg4",
           "moveUci": "g3g4",
           "fenBefore": "3Q4/5k2/8/5r2/8/6K1/8/8 w - - 14 8",
-          "fenAfter": "3Q4/5k2/8/5r2/6K1/8/8/8 b - - 15 8"
+          "fenAfter": "3Q4/5k2/8/5r2/6K1/8/8/8 b - - 15 8",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 16,
@@ -386,7 +403,8 @@
           "moveSan": "Kf4",
           "moveUci": "g4f4",
           "fenBefore": "3Q4/5k2/8/4r3/6K1/8/8/8 w - - 16 9",
-          "fenAfter": "3Q4/5k2/8/4r3/5K2/8/8/8 b - - 17 9"
+          "fenAfter": "3Q4/5k2/8/4r3/5K2/8/8/8 b - - 17 9",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 18,
@@ -402,7 +420,8 @@
           "moveSan": "Qd7+",
           "moveUci": "d8d7",
           "fenBefore": "3Q4/5k2/8/8/5K2/8/8/4r3 w - - 18 10",
-          "fenAfter": "8/3Q1k2/8/8/5K2/8/8/4r3 b - - 19 10"
+          "fenAfter": "8/3Q1k2/8/8/5K2/8/8/4r3 b - - 19 10",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd7+."
         },
         {
           "ply": 20,
@@ -418,7 +437,8 @@
           "moveSan": "Qd4",
           "moveUci": "d7d4",
           "fenBefore": "5k2/3Q4/8/8/5K2/8/8/4r3 w - - 20 11",
-          "fenAfter": "5k2/8/8/8/3Q1K2/8/8/4r3 b - - 21 11"
+          "fenAfter": "5k2/8/8/8/3Q1K2/8/8/4r3 b - - 21 11",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qd4."
         },
         {
           "ply": 22,
@@ -434,7 +454,8 @@
           "moveSan": "Kg5",
           "moveUci": "f4g5",
           "fenBefore": "5k2/8/8/8/3Q1K2/8/8/5r2 w - - 22 12",
-          "fenAfter": "5k2/8/8/6K1/3Q4/8/8/5r2 b - - 23 12"
+          "fenAfter": "5k2/8/8/6K1/3Q4/8/8/5r2 b - - 23 12",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg5."
         },
         {
           "ply": 24,
@@ -450,7 +471,8 @@
           "moveSan": "Qe3+",
           "moveUci": "d4e3",
           "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 24 13",
-          "fenAfter": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13"
+          "fenAfter": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
         },
         {
           "ply": 26,
@@ -466,7 +488,8 @@
           "moveSan": "Qd4",
           "moveUci": "e3d4",
           "fenBefore": "8/5k2/8/6K1/8/4Q3/8/5r2 w - - 26 14",
-          "fenAfter": "8/5k2/8/6K1/3Q4/8/8/5r2 b - - 27 14"
+          "fenAfter": "8/5k2/8/6K1/3Q4/8/8/5r2 b - - 27 14",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd4."
         },
         {
           "ply": 28,
@@ -482,7 +505,8 @@
           "moveSan": "Qe4+",
           "moveUci": "d4e4",
           "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 28 15",
-          "fenAfter": "4k3/8/8/6K1/4Q3/8/8/5r2 b - - 29 15"
+          "fenAfter": "4k3/8/8/6K1/4Q3/8/8/5r2 b - - 29 15",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qe4+."
         },
         {
           "ply": 30,
@@ -498,7 +522,8 @@
           "moveSan": "Qb4+",
           "moveUci": "e4b4",
           "fenBefore": "5k2/8/8/6K1/4Q3/8/8/5r2 w - - 30 16",
-          "fenAfter": "5k2/8/8/6K1/1Q6/8/8/5r2 b - - 31 16"
+          "fenAfter": "5k2/8/8/6K1/1Q6/8/8/5r2 b - - 31 16",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb4+."
         },
         {
           "ply": 32,
@@ -514,7 +539,8 @@
           "moveSan": "Qd4+",
           "moveUci": "b4d4",
           "fenBefore": "8/6k1/8/6K1/1Q6/8/8/5r2 w - - 32 17",
-          "fenAfter": "8/6k1/8/6K1/3Q4/8/8/5r2 b - - 33 17"
+          "fenAfter": "8/6k1/8/6K1/3Q4/8/8/5r2 b - - 33 17",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd4+."
         },
         {
           "ply": 34,
@@ -530,7 +556,8 @@
           "moveSan": "Kg6",
           "moveUci": "g5g6",
           "fenBefore": "5k2/8/8/6K1/3Q4/8/8/5r2 w - - 34 18",
-          "fenAfter": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18"
+          "fenAfter": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 36,
@@ -546,7 +573,8 @@
           "moveSan": "Qe4+",
           "moveUci": "d4e4",
           "fenBefore": "4k3/8/6K1/8/3Q4/8/8/5r2 w - - 36 19",
-          "fenAfter": "4k3/8/6K1/8/4Q3/8/8/5r2 b - - 37 19"
+          "fenAfter": "4k3/8/6K1/8/4Q3/8/8/5r2 b - - 37 19",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the check to gain a tempo and tighten the net.\n\nPlay Qe4+."
         },
         {
           "ply": 38,
@@ -562,7 +590,8 @@
           "moveSan": "Qd3+",
           "moveUci": "e4d3",
           "fenBefore": "8/3k4/6K1/8/4Q3/8/8/5r2 w - - 38 20",
-          "fenAfter": "8/3k4/6K1/8/8/3Q4/8/5r2 b - - 39 20"
+          "fenAfter": "8/3k4/6K1/8/8/3Q4/8/5r2 b - - 39 20",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd3+."
         },
         {
           "ply": 40,
@@ -617,7 +646,8 @@
           "moveSan": "Kd4",
           "moveUci": "c3d4",
           "fenBefore": "8/6Q1/3kr3/8/8/2K5/8/8 w - - 2 2",
-          "fenAfter": "8/6Q1/3kr3/8/3K4/8/8/8 b - - 3 2"
+          "fenAfter": "8/6Q1/3kr3/8/3K4/8/8/8 b - - 3 2",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 4,
@@ -633,7 +663,8 @@
           "moveSan": "Qg2+",
           "moveUci": "g7g2",
           "fenBefore": "8/6Q1/2k1r3/8/3K4/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/2k1r3/8/3K4/8/6Q1/8 b - - 5 3"
+          "fenAfter": "8/8/2k1r3/8/3K4/8/6Q1/8 b - - 5 3",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg2+."
         },
         {
           "ply": 6,
@@ -649,7 +680,8 @@
           "moveSan": "Qg4",
           "moveUci": "g2g4",
           "fenBefore": "8/3k4/4r3/8/3K4/8/6Q1/8 w - - 6 4",
-          "fenAfter": "8/3k4/4r3/8/3K2Q1/8/8/8 b - - 7 4"
+          "fenAfter": "8/3k4/4r3/8/3K2Q1/8/8/8 b - - 7 4",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qg4."
         },
         {
           "ply": 8,
@@ -665,7 +697,8 @@
           "moveSan": "Qg3+",
           "moveUci": "g4g3",
           "fenBefore": "8/8/3kr3/8/3K2Q1/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/3kr3/8/3K4/6Q1/8/8 b - - 9 5"
+          "fenAfter": "8/8/3kr3/8/3K4/6Q1/8/8 b - - 9 5",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qg3+."
         },
         {
           "ply": 10,
@@ -681,7 +714,8 @@
           "moveSan": "Qf3+",
           "moveUci": "g3f3",
           "fenBefore": "8/8/2k1r3/8/3K4/6Q1/8/8 w - - 10 6",
-          "fenAfter": "8/8/2k1r3/8/3K4/5Q2/8/8 b - - 11 6"
+          "fenAfter": "8/8/2k1r3/8/3K4/5Q2/8/8 b - - 11 6",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the check to gain a tempo and tighten the net.\n\nPlay Qf3+."
         },
         {
           "ply": 12,
@@ -697,7 +731,8 @@
           "moveSan": "Qf7+",
           "moveUci": "f3f7",
           "fenBefore": "8/3k4/4r3/8/3K4/5Q2/8/8 w - - 12 7",
-          "fenAfter": "8/3k1Q2/4r3/8/3K4/8/8/8 b - - 13 7"
+          "fenAfter": "8/3k1Q2/4r3/8/3K4/8/8/8 b - - 13 7",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf7+."
         },
         {
           "ply": 14,
@@ -713,7 +748,8 @@
           "moveSan": "Qf5+",
           "moveUci": "f7f5",
           "fenBefore": "8/3krQ2/8/8/3K4/8/8/8 w - - 14 8",
-          "fenAfter": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8"
+          "fenAfter": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf5+."
         },
         {
           "ply": 16,
@@ -729,7 +765,8 @@
           "moveSan": "Kc5",
           "moveUci": "d4c5",
           "fenBefore": "8/2k1r3/8/5Q2/3K4/8/8/8 w - - 16 9",
-          "fenAfter": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9"
+          "fenAfter": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 18,
@@ -745,7 +782,8 @@
           "moveSan": "Qf4+",
           "moveUci": "f5f4",
           "fenBefore": "8/2kr4/8/2K2Q2/8/8/8/8 w - - 18 10",
-          "fenAfter": "8/2kr4/8/2K5/5Q2/8/8/8 b - - 19 10"
+          "fenAfter": "8/2kr4/8/2K5/5Q2/8/8/8 b - - 19 10",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the check to gain a tempo and tighten the net.\n\nPlay Qf4+."
         },
         {
           "ply": 20,
@@ -761,7 +799,8 @@
           "moveSan": "Qe4+",
           "moveUci": "f4e4",
           "fenBefore": "8/1k1r4/8/2K5/5Q2/8/8/8 w - - 20 11",
-          "fenAfter": "8/1k1r4/8/2K5/4Q3/8/8/8 b - - 21 11"
+          "fenAfter": "8/1k1r4/8/2K5/4Q3/8/8/8 b - - 21 11",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qe4+."
         },
         {
           "ply": 22,
@@ -777,7 +816,8 @@
           "moveSan": "Qa8+",
           "moveUci": "e4a8",
           "fenBefore": "2k5/3r4/8/2K5/4Q3/8/8/8 w - - 22 12",
-          "fenAfter": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12"
+          "fenAfter": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa8+."
         },
         {
           "ply": 24,
@@ -793,7 +833,8 @@
           "moveSan": "Qe8",
           "moveUci": "a8e8",
           "fenBefore": "Q7/2kr4/8/2K5/8/8/8/8 w - - 24 13",
-          "fenAfter": "4Q3/2kr4/8/2K5/8/8/8/8 b - - 25 13"
+          "fenAfter": "4Q3/2kr4/8/2K5/8/8/8/8 b - - 25 13",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qe8."
         },
         {
           "ply": 26,
@@ -809,7 +850,8 @@
           "moveSan": "Qe5+",
           "moveUci": "e8e5",
           "fenBefore": "4Q3/2k5/8/2K5/8/8/8/3r4 w - - 26 14",
-          "fenAfter": "8/2k5/8/2K1Q3/8/8/8/3r4 b - - 27 14"
+          "fenAfter": "8/2k5/8/2K1Q3/8/8/8/3r4 b - - 27 14",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qe5+."
         },
         {
           "ply": 28,
@@ -825,7 +867,8 @@
           "moveSan": "Qf5+",
           "moveUci": "e5f5",
           "fenBefore": "8/3k4/8/2K1Q3/8/8/8/3r4 w - - 28 15",
-          "fenAfter": "8/3k4/8/2K2Q2/8/8/8/3r4 b - - 29 15"
+          "fenAfter": "8/3k4/8/2K2Q2/8/8/8/3r4 b - - 29 15",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf5+."
         },
         {
           "ply": 30,
@@ -841,7 +884,8 @@
           "moveSan": "Qe4+",
           "moveUci": "f5e4",
           "fenBefore": "8/4k3/8/2K2Q2/8/8/8/3r4 w - - 30 16",
-          "fenAfter": "8/4k3/8/2K5/4Q3/8/8/3r4 b - - 31 16"
+          "fenAfter": "8/4k3/8/2K5/4Q3/8/8/3r4 b - - 31 16",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
         },
         {
           "ply": 32,
@@ -857,7 +901,8 @@
           "moveSan": "Qh4+",
           "moveUci": "e4h4",
           "fenBefore": "3k4/8/8/2K5/4Q3/8/8/3r4 w - - 32 17",
-          "fenAfter": "3k4/8/8/2K5/7Q/8/8/3r4 b - - 33 17"
+          "fenAfter": "3k4/8/8/2K5/7Q/8/8/3r4 b - - 33 17",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qh4+."
         },
         {
           "ply": 34,
@@ -873,7 +918,8 @@
           "moveSan": "Qf4+",
           "moveUci": "h4f4",
           "fenBefore": "8/2k5/8/2K5/7Q/8/8/3r4 w - - 34 18",
-          "fenAfter": "8/2k5/8/2K5/5Q2/8/8/3r4 b - - 35 18"
+          "fenAfter": "8/2k5/8/2K5/5Q2/8/8/3r4 b - - 35 18",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the check to gain a tempo and tighten the net.\n\nPlay Qf4+."
         },
         {
           "ply": 36,
@@ -889,7 +935,8 @@
           "moveSan": "Kc6",
           "moveUci": "c5c6",
           "fenBefore": "3k4/8/8/2K5/5Q2/8/8/3r4 w - - 36 19",
-          "fenAfter": "3k4/8/2K5/8/5Q2/8/8/3r4 b - - 37 19"
+          "fenAfter": "3k4/8/2K5/8/5Q2/8/8/3r4 b - - 37 19",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 38,
@@ -905,7 +952,8 @@
           "moveSan": "Qe3+",
           "moveUci": "f4e3",
           "fenBefore": "8/4k3/2K5/8/5Q2/8/8/3r4 w - - 38 20",
-          "fenAfter": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20"
+          "fenAfter": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
         },
         {
           "ply": 40,
@@ -921,7 +969,8 @@
           "moveSan": "Qf3+",
           "moveUci": "e3f3",
           "fenBefore": "8/8/2K2k2/8/8/4Q3/8/3r4 w - - 40 21",
-          "fenAfter": "8/8/2K2k2/8/8/5Q2/8/3r4 b - - 41 21"
+          "fenAfter": "8/8/2K2k2/8/8/5Q2/8/3r4 b - - 41 21",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf3+."
         },
         {
           "ply": 42,
@@ -976,7 +1025,8 @@
           "moveSan": "Kd3",
           "moveUci": "e2d3",
           "fenBefore": "8/7Q/1rk5/8/8/8/4K3/8 w - - 2 2",
-          "fenAfter": "8/7Q/1rk5/8/8/3K4/8/8 b - - 3 2"
+          "fenAfter": "8/7Q/1rk5/8/8/3K4/8/8 b - - 3 2",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 4,
@@ -992,7 +1042,8 @@
           "moveSan": "Qe4+",
           "moveUci": "h7e4",
           "fenBefore": "8/7Q/2k5/1r6/8/3K4/8/8 w - - 4 3",
-          "fenAfter": "8/8/2k5/1r6/4Q3/3K4/8/8 b - - 5 3"
+          "fenAfter": "8/8/2k5/1r6/4Q3/3K4/8/8 b - - 5 3",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
         },
         {
           "ply": 6,
@@ -1008,7 +1059,8 @@
           "moveSan": "Qe6+",
           "moveUci": "e4e6",
           "fenBefore": "8/8/1k6/1r6/4Q3/3K4/8/8 w - - 6 4",
-          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 7 4"
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 7 4",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe6+."
         },
         {
           "ply": 8,
@@ -1024,7 +1076,8 @@
           "moveSan": "Qc4+",
           "moveUci": "e6c4",
           "fenBefore": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 9 5",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the check to gain a tempo and tighten the net.\n\nPlay Qc4+."
         },
         {
           "ply": 10,
@@ -1040,7 +1093,8 @@
           "moveSan": "Qe6+",
           "moveUci": "c4e6",
           "fenBefore": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 10 6",
-          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 11 6"
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 11 6",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qe6+."
         },
         {
           "ply": 12,
@@ -1056,7 +1110,8 @@
           "moveSan": "Qc4+",
           "moveUci": "e6c4",
           "fenBefore": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 12 7",
-          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 13 7"
+          "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 13 7",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
         },
         {
           "ply": 14,
@@ -1072,7 +1127,8 @@
           "moveSan": "Qe6+",
           "moveUci": "c4e6",
           "fenBefore": "8/8/1k6/1r6/2Q5/3K4/8/8 w - - 14 8",
-          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 15 8"
+          "fenAfter": "8/8/1k2Q3/1r6/8/3K4/8/8 b - - 15 8",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe6+."
         },
         {
           "ply": 16,
@@ -1088,7 +1144,8 @@
           "moveSan": "Qe7",
           "moveUci": "e6e7",
           "fenBefore": "8/8/4Q3/kr6/8/3K4/8/8 w - - 16 9",
-          "fenAfter": "8/4Q3/8/kr6/8/3K4/8/8 b - - 17 9"
+          "fenAfter": "8/4Q3/8/kr6/8/3K4/8/8 b - - 17 9",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qe7."
         },
         {
           "ply": 18,
@@ -1104,7 +1161,8 @@
           "moveSan": "Kc3",
           "moveUci": "d3c3",
           "fenBefore": "8/4Q3/8/k7/1r6/3K4/8/8 w - - 18 10",
-          "fenAfter": "8/4Q3/8/k7/1r6/2K5/8/8 b - - 19 10"
+          "fenAfter": "8/4Q3/8/k7/1r6/2K5/8/8 b - - 19 10",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 20,
@@ -1120,7 +1178,8 @@
           "moveSan": "Qc5+",
           "moveUci": "e7c5",
           "fenBefore": "8/4Q3/1r6/k7/8/2K5/8/8 w - - 20 11",
-          "fenAfter": "8/8/1r6/k1Q5/8/2K5/8/8 b - - 21 11"
+          "fenAfter": "8/8/1r6/k1Q5/8/2K5/8/8 b - - 21 11",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc5+."
         },
         {
           "ply": 22,
@@ -1136,7 +1195,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "8/8/kr6/2Q5/8/2K5/8/8 w - - 22 12",
-          "fenAfter": "8/8/kr6/2Q5/2K5/8/8/8 b - - 23 12"
+          "fenAfter": "8/8/kr6/2Q5/2K5/8/8/8 b - - 23 12",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 24,
@@ -1152,7 +1212,8 @@
           "moveSan": "Qc6+",
           "moveUci": "c5c6",
           "fenBefore": "8/8/k7/2Q5/2K5/8/8/1r6 w - - 24 13",
-          "fenAfter": "8/8/k1Q5/8/2K5/8/8/1r6 b - - 25 13"
+          "fenAfter": "8/8/k1Q5/8/2K5/8/8/1r6 b - - 25 13",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qc6+."
         },
         {
           "ply": 26,
@@ -1168,7 +1229,8 @@
           "moveSan": "Qe4",
           "moveUci": "c6e4",
           "fenBefore": "8/k7/2Q5/8/2K5/8/8/1r6 w - - 26 14",
-          "fenAfter": "8/k7/8/8/2K1Q3/8/8/1r6 b - - 27 14"
+          "fenAfter": "8/k7/8/8/2K1Q3/8/8/1r6 b - - 27 14",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
         },
         {
           "ply": 28,
@@ -1184,7 +1246,8 @@
           "moveSan": "Kc5",
           "moveUci": "c4c5",
           "fenBefore": "1r6/k7/8/8/2K1Q3/8/8/8 w - - 28 15",
-          "fenAfter": "1r6/k7/8/2K5/4Q3/8/8/8 b - - 29 15"
+          "fenAfter": "1r6/k7/8/2K5/4Q3/8/8/8 b - - 29 15",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 30,
@@ -1200,7 +1263,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "2r5/k7/8/2K5/4Q3/8/8/8 w - - 30 16",
-          "fenAfter": "2r5/k7/8/1K6/4Q3/8/8/8 b - - 31 16"
+          "fenAfter": "2r5/k7/8/1K6/4Q3/8/8/8 b - - 31 16",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 32,
@@ -1216,7 +1280,8 @@
           "moveSan": "Qd5",
           "moveUci": "e4d5",
           "fenBefore": "8/k1r5/8/1K6/4Q3/8/8/8 w - - 32 17",
-          "fenAfter": "8/k1r5/8/1K1Q4/8/8/8/8 b - - 33 17"
+          "fenAfter": "8/k1r5/8/1K1Q4/8/8/8/8 b - - 33 17",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qd5."
         },
         {
           "ply": 34,
@@ -1232,7 +1297,8 @@
           "moveSan": "Qd4+",
           "moveUci": "d5d4",
           "fenBefore": "8/k6r/8/1K1Q4/8/8/8/8 w - - 34 18",
-          "fenAfter": "8/k6r/8/1K6/3Q4/8/8/8 b - - 35 18"
+          "fenAfter": "8/k6r/8/1K6/3Q4/8/8/8 b - - 35 18",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd4+."
         },
         {
           "ply": 36,
@@ -1248,7 +1314,8 @@
           "moveSan": "Qd6+",
           "moveUci": "d4d6",
           "fenBefore": "1k6/7r/8/1K6/3Q4/8/8/8 w - - 36 19",
-          "fenAfter": "1k6/7r/3Q4/1K6/8/8/8/8 b - - 37 19"
+          "fenAfter": "1k6/7r/3Q4/1K6/8/8/8/8 b - - 37 19",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd6+."
         },
         {
           "ply": 38,
@@ -1264,7 +1331,8 @@
           "moveSan": "Qc6+",
           "moveUci": "d6c6",
           "fenBefore": "8/1k5r/3Q4/1K6/8/8/8/8 w - - 38 20",
-          "fenAfter": "8/1k5r/2Q5/1K6/8/8/8/8 b - - 39 20"
+          "fenAfter": "8/1k5r/2Q5/1K6/8/8/8/8 b - - 39 20",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
         },
         {
           "ply": 40,
@@ -1280,7 +1348,8 @@
           "moveSan": "Qb6+",
           "moveUci": "c6b6",
           "fenBefore": "8/k6r/2Q5/1K6/8/8/8/8 w - - 40 21",
-          "fenAfter": "8/k6r/1Q6/1K6/8/8/8/8 b - - 41 21"
+          "fenAfter": "8/k6r/1Q6/1K6/8/8/8/8 b - - 41 21",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the check to gain a tempo and tighten the net.\n\nPlay Qb6+."
         },
         {
           "ply": 42,
@@ -1296,7 +1365,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "k7/7r/1Q6/1K6/8/8/8/8 w - - 42 22",
-          "fenAfter": "k7/7r/KQ6/8/8/8/8/8 b - - 43 22"
+          "fenAfter": "k7/7r/KQ6/8/8/8/8/8 b - - 43 22",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka6."
         },
         {
           "ply": 44,
@@ -1312,7 +1382,8 @@
           "moveSan": "Qd4",
           "moveUci": "b6d4",
           "fenBefore": "k7/2r5/KQ6/8/8/8/8/8 w - - 44 23",
-          "fenAfter": "k7/2r5/K7/8/3Q4/8/8/8 b - - 45 23"
+          "fenAfter": "k7/2r5/K7/8/3Q4/8/8/8 b - - 45 23",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd4."
         },
         {
           "ply": 46,
@@ -1328,7 +1399,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "k7/8/K1r5/8/3Q4/8/8/8 w - - 46 24",
-          "fenAfter": "k7/8/2r5/1K6/3Q4/8/8/8 b - - 47 24"
+          "fenAfter": "k7/8/2r5/1K6/3Q4/8/8/8 b - - 47 24",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 48,
@@ -1344,7 +1416,8 @@
           "moveSan": "Qe4+",
           "moveUci": "d4e4",
           "fenBefore": "k7/8/7r/1K6/3Q4/8/8/8 w - - 48 25",
-          "fenAfter": "k7/8/7r/1K6/4Q3/8/8/8 b - - 49 25"
+          "fenAfter": "k7/8/7r/1K6/4Q3/8/8/8 b - - 49 25",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qe4+."
         },
         {
           "ply": 50,
@@ -1360,7 +1433,8 @@
           "moveSan": "Qf4+",
           "moveUci": "e4f4",
           "fenBefore": "1k6/8/7r/1K6/4Q3/8/8/8 w - - 50 26",
-          "fenAfter": "1k6/8/7r/1K6/5Q2/8/8/8 b - - 51 26"
+          "fenAfter": "1k6/8/7r/1K6/5Q2/8/8/8 b - - 51 26",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf4+."
         },
         {
           "ply": 52,
@@ -1415,7 +1489,8 @@
           "moveSan": "Qf3",
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/3k4/4r3/4Q3/2K5/8 w - - 2 2",
-          "fenAfter": "8/8/8/3k4/4r3/5Q2/2K5/8 b - - 3 2"
+          "fenAfter": "8/8/8/3k4/4r3/5Q2/2K5/8 b - - 3 2",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf3."
         },
         {
           "ply": 4,
@@ -1431,7 +1506,8 @@
           "moveSan": "Kd3",
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/4k3/4r3/5Q2/2K5/8 w - - 4 3",
-          "fenAfter": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3"
+          "fenAfter": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 6,
@@ -1447,7 +1523,8 @@
           "moveSan": "Ke3",
           "moveUci": "d3e3",
           "fenBefore": "8/8/8/4k3/3r4/3K1Q2/8/8 w - - 6 4",
-          "fenAfter": "8/8/8/4k3/3r4/4KQ2/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/4k3/3r4/4KQ2/8/8 b - - 7 4",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
         },
         {
           "ply": 8,
@@ -1463,7 +1540,8 @@
           "moveSan": "Qh5+",
           "moveUci": "f3h5",
           "fenBefore": "8/8/8/4k3/2r5/4KQ2/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/4k2Q/2r5/4K3/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/4k2Q/2r5/4K3/8/8 b - - 9 5",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qh5+."
         },
         {
           "ply": 10,
@@ -1479,7 +1557,8 @@
           "moveSan": "Kd3",
           "moveUci": "e3d3",
           "fenBefore": "8/8/3k4/7Q/2r5/4K3/8/8 w - - 10 6",
-          "fenAfter": "8/8/3k4/7Q/2r5/3K4/8/8 b - - 11 6"
+          "fenAfter": "8/8/3k4/7Q/2r5/3K4/8/8 b - - 11 6",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -1495,7 +1574,8 @@
           "moveSan": "Qg6+",
           "moveUci": "h5g6",
           "fenBefore": "8/8/3k4/7Q/1r6/3K4/8/8 w - - 12 7",
-          "fenAfter": "8/8/3k2Q1/8/1r6/3K4/8/8 b - - 13 7"
+          "fenAfter": "8/8/3k2Q1/8/1r6/3K4/8/8 b - - 13 7",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qg6+."
         },
         {
           "ply": 14,
@@ -1511,7 +1591,8 @@
           "moveSan": "Qf5",
           "moveUci": "g6f5",
           "fenBefore": "8/4k3/6Q1/8/1r6/3K4/8/8 w - - 14 8",
-          "fenAfter": "8/4k3/8/5Q2/1r6/3K4/8/8 b - - 15 8"
+          "fenAfter": "8/4k3/8/5Q2/1r6/3K4/8/8 b - - 15 8",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qf5."
         },
         {
           "ply": 16,
@@ -1527,7 +1608,8 @@
           "moveSan": "Qh7+",
           "moveUci": "f5h7",
           "fenBefore": "8/4k3/1r6/5Q2/8/3K4/8/8 w - - 16 9",
-          "fenAfter": "8/4k2Q/1r6/8/8/3K4/8/8 b - - 17 9"
+          "fenAfter": "8/4k2Q/1r6/8/8/3K4/8/8 b - - 17 9",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qh7+."
         },
         {
           "ply": 18,
@@ -1543,7 +1625,8 @@
           "moveSan": "Kc4",
           "moveUci": "d3c4",
           "fenBefore": "8/7Q/1r1k4/8/8/3K4/8/8 w - - 18 10",
-          "fenAfter": "8/7Q/1r1k4/8/2K5/8/8/8 b - - 19 10"
+          "fenAfter": "8/7Q/1r1k4/8/2K5/8/8/8 b - - 19 10",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -1559,7 +1642,8 @@
           "moveSan": "Kd4",
           "moveUci": "c4d4",
           "fenBefore": "8/7Q/2rk4/8/2K5/8/8/8 w - - 20 11",
-          "fenAfter": "8/7Q/2rk4/8/3K4/8/8/8 b - - 21 11"
+          "fenAfter": "8/7Q/2rk4/8/3K4/8/8/8 b - - 21 11",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 22,
@@ -1575,7 +1659,8 @@
           "moveSan": "Qg6+",
           "moveUci": "h7g6",
           "fenBefore": "8/7Q/2r1k3/8/3K4/8/8/8 w - - 22 12",
-          "fenAfter": "8/8/2r1k1Q1/8/3K4/8/8/8 b - - 23 12"
+          "fenAfter": "8/8/2r1k1Q1/8/3K4/8/8/8 b - - 23 12",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qg6+."
         },
         {
           "ply": 24,
@@ -1591,7 +1676,8 @@
           "moveSan": "Qf7+",
           "moveUci": "g6f7",
           "fenBefore": "8/3k4/2r3Q1/8/3K4/8/8/8 w - - 24 13",
-          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 25 13"
+          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 25 13",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf7+."
         },
         {
           "ply": 26,
@@ -1607,7 +1693,8 @@
           "moveSan": "Qf8+",
           "moveUci": "f7f8",
           "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 26 14",
-          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 27 14"
+          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 27 14",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf8+."
         },
         {
           "ply": 28,
@@ -1623,7 +1710,8 @@
           "moveSan": "Qf7+",
           "moveUci": "f8f7",
           "fenBefore": "5Q2/3k4/2r5/8/3K4/8/8/8 w - - 28 15",
-          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 29 15"
+          "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 29 15",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf7+."
         },
         {
           "ply": 30,
@@ -1639,7 +1727,8 @@
           "moveSan": "Qf8+",
           "moveUci": "f7f8",
           "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 30 16",
-          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 31 16"
+          "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 31 16",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Use the check to gain a tempo and tighten the net.\n\nPlay Qf8+."
         },
         {
           "ply": 32,
@@ -1655,7 +1744,8 @@
           "moveSan": "Kd5",
           "moveUci": "d4d5",
           "fenBefore": "5Q2/2k5/2r5/8/3K4/8/8/8 w - - 32 17",
-          "fenAfter": "5Q2/2k5/2r5/3K4/8/8/8/8 b - - 33 17"
+          "fenAfter": "5Q2/2k5/2r5/3K4/8/8/8/8 b - - 33 17",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 34,
@@ -1671,7 +1761,8 @@
           "moveSan": "Qe7+",
           "moveUci": "f8e7",
           "fenBefore": "5Q2/2k5/r7/3K4/8/8/8/8 w - - 34 18",
-          "fenAfter": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18"
+          "fenAfter": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe7+."
         },
         {
           "ply": 36,
@@ -1687,7 +1778,8 @@
           "moveSan": "Qc5+",
           "moveUci": "e7c5",
           "fenBefore": "8/4Q3/rk6/3K4/8/8/8/8 w - - 36 19",
-          "fenAfter": "8/8/rk6/2QK4/8/8/8/8 b - - 37 19"
+          "fenAfter": "8/8/rk6/2QK4/8/8/8/8 b - - 37 19",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc5+."
         },
         {
           "ply": 38,
@@ -1703,7 +1795,8 @@
           "moveSan": "Qb5+",
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/r7/2QK4/8/8/8/8 w - - 38 20",
-          "fenAfter": "8/1k6/r7/1Q1K4/8/8/8/8 b - - 39 20"
+          "fenAfter": "8/1k6/r7/1Q1K4/8/8/8/8 b - - 39 20",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Use the check to gain a tempo and tighten the net.\n\nPlay Qb5+."
         },
         {
           "ply": 40,
@@ -1719,7 +1812,8 @@
           "moveSan": "Qd7+",
           "moveUci": "b5d7",
           "fenBefore": "8/1k6/1r6/1Q1K4/8/8/8/8 w - - 40 21",
-          "fenAfter": "8/1k1Q4/1r6/3K4/8/8/8/8 b - - 41 21"
+          "fenAfter": "8/1k1Q4/1r6/3K4/8/8/8/8 b - - 41 21",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd7+."
         },
         {
           "ply": 42,
@@ -1735,7 +1829,8 @@
           "moveSan": "Kc5",
           "moveUci": "d5c5",
           "fenBefore": "1k6/3Q4/1r6/3K4/8/8/8/8 w - - 42 22",
-          "fenAfter": "1k6/3Q4/1r6/2K5/8/8/8/8 b - - 43 22"
+          "fenAfter": "1k6/3Q4/1r6/2K5/8/8/8/8 b - - 43 22",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 44,
@@ -1751,7 +1846,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "1k6/3Q4/r7/2K5/8/8/8/8 w - - 44 23",
-          "fenAfter": "1k6/3Q4/r7/1K6/8/8/8/8 b - - 45 23"
+          "fenAfter": "1k6/3Q4/r7/1K6/8/8/8/8 b - - 45 23",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 46,
@@ -1767,7 +1863,8 @@
           "moveSan": "Qe8+",
           "moveUci": "d7e8",
           "fenBefore": "1k6/3Q4/8/1K6/8/8/8/r7 w - - 46 24",
-          "fenAfter": "1k2Q3/8/8/1K6/8/8/8/r7 b - - 47 24"
+          "fenAfter": "1k2Q3/8/8/1K6/8/8/8/r7 b - - 47 24",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Use the check to gain a tempo and tighten the net.\n\nPlay Qe8+."
         },
         {
           "ply": 48,
@@ -1783,7 +1880,8 @@
           "moveSan": "Qe4+",
           "moveUci": "e8e4",
           "fenBefore": "4Q3/1k6/8/1K6/8/8/8/r7 w - - 48 25",
-          "fenAfter": "8/1k6/8/1K6/4Q3/8/8/r7 b - - 49 25"
+          "fenAfter": "8/1k6/8/1K6/4Q3/8/8/r7 b - - 49 25",
+          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qe4+."
         },
         {
           "ply": 50,
@@ -1799,7 +1897,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "2k5/8/8/1K6/4Q3/8/8/r7 w - - 50 26",
-          "fenAfter": "2k5/8/1K6/8/4Q3/8/8/r7 b - - 51 26"
+          "fenAfter": "2k5/8/1K6/8/4Q3/8/8/r7 b - - 51 26",
+          "coachText": "Coordinate queen and king to reduce the rook’s checking distance. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 52,
@@ -1815,7 +1914,8 @@
           "moveSan": "Qd4+",
           "moveUci": "e4d4",
           "fenBefore": "8/3k4/1K6/8/4Q3/8/8/r7 w - - 52 27",
-          "fenAfter": "8/3k4/1K6/8/3Q4/8/8/r7 b - - 53 27"
+          "fenAfter": "8/3k4/1K6/8/3Q4/8/8/r7 b - - 53 27",
+          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd4+."
         },
         {
           "ply": 54,

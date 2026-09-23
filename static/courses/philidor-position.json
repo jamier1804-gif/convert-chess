@@ -19,7 +19,8 @@
           "moveSan": "Kf1",
           "moveUci": "e1f1",
           "fenBefore": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
-          "fenAfter": "7r/8/4k3/4p3/8/R7/8/5K2 b - - 1 1"
+          "fenAfter": "7r/8/4k3/4p3/8/R7/8/5K2 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kf2",
           "moveUci": "f1f2",
           "fenBefore": "1r6/8/4k3/4p3/8/R7/8/5K2 w - - 2 2",
-          "fenAfter": "1r6/8/4k3/4p3/8/R7/5K2/8 b - - 3 2"
+          "fenAfter": "1r6/8/4k3/4p3/8/R7/5K2/8 b - - 3 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "Ra7",
           "moveUci": "a3a7",
           "fenBefore": "8/8/4k3/4p3/1r6/R7/5K2/8 w - - 4 3",
-          "fenAfter": "8/R7/4k3/4p3/1r6/8/5K2/8 b - - 5 3"
+          "fenAfter": "8/R7/4k3/4p3/1r6/8/5K2/8 b - - 5 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra7."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Ke3",
           "moveUci": "f2e3",
           "fenBefore": "8/R7/8/4pk2/1r6/8/5K2/8 w - - 6 4",
-          "fenAfter": "8/R7/8/4pk2/1r6/4K3/8/8 b - - 7 4"
+          "fenAfter": "8/R7/8/4pk2/1r6/4K3/8/8 b - - 7 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Kf2",
           "moveUci": "e3f2",
           "fenBefore": "8/R7/8/4pk2/8/1r2K3/8/8 w - - 8 5",
-          "fenAfter": "8/R7/8/4pk2/8/1r6/5K2/8 b - - 9 5"
+          "fenAfter": "8/R7/8/4pk2/8/1r6/5K2/8 b - - 9 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Kf3",
           "moveUci": "f2f3",
           "fenBefore": "8/R7/8/4pk2/8/8/1r3K2/8 w - - 10 6",
-          "fenAfter": "8/R7/8/4pk2/8/5K2/1r6/8 b - - 11 6"
+          "fenAfter": "8/R7/8/4pk2/8/5K2/1r6/8 b - - 11 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Ke2",
           "moveUci": "f3e2",
           "fenBefore": "8/R7/8/4pk2/8/1r3K2/8/8 w - - 12 7",
-          "fenAfter": "8/R7/8/4pk2/8/1r6/4K3/8 b - - 13 7"
+          "fenAfter": "8/R7/8/4pk2/8/1r6/4K3/8 b - - 13 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Rh7",
           "moveUci": "a7h7",
           "fenBefore": "8/R7/8/4p3/5k2/1r6/4K3/8 w - - 14 8",
-          "fenAfter": "8/7R/8/4p3/5k2/1r6/4K3/8 b - - 15 8"
+          "fenAfter": "8/7R/8/4p3/5k2/1r6/4K3/8 b - - 15 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh7."
         },
         {
           "ply": 16,
@@ -322,7 +330,8 @@
           "moveSan": "Rxh1",
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
-          "fenAfter": "4K3/8/8/8/4p3/4k3/8/7R b - - 0 1"
+          "fenAfter": "4K3/8/8/8/4p3/4k3/8/7R b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -338,7 +347,8 @@
           "moveSan": "Rh3",
           "moveUci": "h1h3",
           "fenBefore": "4K3/8/8/8/3kp3/8/8/7R w - - 1 2",
-          "fenAfter": "4K3/8/8/8/3kp3/7R/8/8 b - - 2 2"
+          "fenAfter": "4K3/8/8/8/3kp3/7R/8/8 b - - 2 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
         },
         {
           "ply": 4,
@@ -354,7 +364,8 @@
           "moveSan": "Rh4",
           "moveUci": "h3h4",
           "fenBefore": "4K3/8/8/2k5/4p3/7R/8/8 w - - 3 3",
-          "fenAfter": "4K3/8/8/2k5/4p2R/8/8/8 b - - 4 3"
+          "fenAfter": "4K3/8/8/2k5/4p2R/8/8/8 b - - 4 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh4."
         },
         {
           "ply": 6,
@@ -370,7 +381,8 @@
           "moveSan": "Rf4",
           "moveUci": "h4f4",
           "fenBefore": "4K3/8/8/3k4/4p2R/8/8/8 w - - 5 4",
-          "fenAfter": "4K3/8/8/3k4/4pR2/8/8/8 b - - 6 4"
+          "fenAfter": "4K3/8/8/3k4/4pR2/8/8/8 b - - 6 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf4."
         },
         {
           "ply": 8,
@@ -386,7 +398,8 @@
           "moveSan": "Kf7",
           "moveUci": "e8f7",
           "fenBefore": "4K3/8/8/8/3kpR2/8/8/8 w - - 7 5",
-          "fenAfter": "8/5K2/8/8/3kpR2/8/8/8 b - - 8 5"
+          "fenAfter": "8/5K2/8/8/3kpR2/8/8/8 b - - 8 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf7."
         },
         {
           "ply": 10,
@@ -402,7 +415,8 @@
           "moveSan": "Rf1",
           "moveUci": "f4f1",
           "fenBefore": "8/5K2/8/4k3/4pR2/8/8/8 w - - 9 6",
-          "fenAfter": "8/5K2/8/4k3/4p3/8/8/5R2 b - - 10 6"
+          "fenAfter": "8/5K2/8/4k3/4p3/8/8/5R2 b - - 10 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf1."
         },
         {
           "ply": 12,
@@ -418,7 +432,8 @@
           "moveSan": "Kf8",
           "moveUci": "f7f8",
           "fenBefore": "8/5K2/8/4k3/8/4p3/8/5R2 w - - 0 7",
-          "fenAfter": "5K2/8/8/4k3/8/4p3/8/5R2 b - - 1 7"
+          "fenAfter": "5K2/8/8/4k3/8/4p3/8/5R2 b - - 1 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 14,
@@ -434,7 +449,8 @@
           "moveSan": "Rd1",
           "moveUci": "f1d1",
           "fenBefore": "5K2/8/8/8/4k3/4p3/8/5R2 w - - 2 8",
-          "fenAfter": "5K2/8/8/8/4k3/4p3/8/3R4 b - - 3 8"
+          "fenAfter": "5K2/8/8/8/4k3/4p3/8/3R4 b - - 3 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
         },
         {
           "ply": 16,
@@ -576,7 +592,8 @@
           "moveSan": "Rxh1",
           "moveUci": "a1h1",
           "fenBefore": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
-          "fenAfter": "8/4K3/8/8/4p3/4k3/8/7R b - - 0 1"
+          "fenAfter": "8/4K3/8/8/4p3/4k3/8/7R b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -592,7 +609,8 @@
           "moveSan": "Ke6",
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/4p3/5k2/8/7R w - - 1 2",
-          "fenAfter": "8/8/4K3/8/4p3/5k2/8/7R b - - 2 2"
+          "fenAfter": "8/8/4K3/8/4p3/5k2/8/7R b - - 2 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 4,
@@ -608,7 +626,8 @@
           "moveSan": "Kd5",
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/8/4pk2/8/7R w - - 0 3",
-          "fenAfter": "8/8/8/3K4/8/4pk2/8/7R b - - 1 3"
+          "fenAfter": "8/8/8/3K4/8/4pk2/8/7R b - - 1 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 6,
@@ -624,7 +643,8 @@
           "moveSan": "Rb1",
           "moveUci": "h1b1",
           "fenBefore": "8/8/8/3K4/8/4p3/6k1/7R w - - 2 4",
-          "fenAfter": "8/8/8/3K4/8/4p3/6k1/1R6 b - - 3 4"
+          "fenAfter": "8/8/8/3K4/8/4p3/6k1/1R6 b - - 3 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rb1."
         },
         {
           "ply": 8,
@@ -640,7 +660,8 @@
           "moveSan": "Ke4",
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/8/8/4p1k1/1R6 w - - 0 5",
-          "fenAfter": "8/8/8/8/4K3/8/4p1k1/1R6 b - - 1 5"
+          "fenAfter": "8/8/8/8/4K3/8/4p1k1/1R6 b - - 1 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
         },
         {
           "ply": 10,
@@ -656,7 +677,8 @@
           "moveSan": "Kf4",
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/8/4K3/8/4pk2/1R6 w - - 2 6",
-          "fenAfter": "8/8/8/8/5K2/8/4pk2/1R6 b - - 3 6"
+          "fenAfter": "8/8/8/8/5K2/8/4pk2/1R6 b - - 3 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -798,7 +820,8 @@
           "moveSan": "Rxh1",
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
-          "fenAfter": "4K3/8/8/4p3/4k3/8/8/7R b - - 0 1"
+          "fenAfter": "4K3/8/8/4p3/4k3/8/8/7R b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -814,7 +837,8 @@
           "moveSan": "Kd7",
           "moveUci": "e8d7",
           "fenBefore": "4K3/8/8/4p3/8/5k2/8/7R w - - 1 2",
-          "fenAfter": "8/3K4/8/4p3/8/5k2/8/7R b - - 2 2"
+          "fenAfter": "8/3K4/8/4p3/8/5k2/8/7R b - - 2 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
         },
         {
           "ply": 4,
@@ -830,7 +854,8 @@
           "moveSan": "Rf1+",
           "moveUci": "h1f1",
           "fenBefore": "8/3K4/8/8/4p3/5k2/8/7R w - - 0 3",
-          "fenAfter": "8/3K4/8/8/4p3/5k2/8/5R2 b - - 1 3"
+          "fenAfter": "8/3K4/8/8/4p3/5k2/8/5R2 b - - 1 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rf1+."
         },
         {
           "ply": 6,
@@ -846,7 +871,8 @@
           "moveSan": "Rf5",
           "moveUci": "f1f5",
           "fenBefore": "8/3K4/8/8/4p3/8/4k3/5R2 w - - 2 4",
-          "fenAfter": "8/3K4/8/5R2/4p3/8/4k3/8 b - - 3 4"
+          "fenAfter": "8/3K4/8/5R2/4p3/8/4k3/8 b - - 3 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf5."
         },
         {
           "ply": 8,
@@ -862,7 +888,8 @@
           "moveSan": "Ke6",
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/8/5R2/8/4p3/4k3/8 w - - 0 5",
-          "fenAfter": "8/8/4K3/5R2/8/4p3/4k3/8 b - - 1 5"
+          "fenAfter": "8/8/4K3/5R2/8/4p3/4k3/8 b - - 1 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 10,
@@ -878,7 +905,8 @@
           "moveSan": "Rd5+",
           "moveUci": "f5d5",
           "fenBefore": "8/8/4K3/5R2/8/4p3/3k4/8 w - - 2 6",
-          "fenAfter": "8/8/4K3/3R4/8/4p3/3k4/8 b - - 3 6"
+          "fenAfter": "8/8/4K3/3R4/8/4p3/3k4/8 b - - 3 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Rd5+."
         },
         {
           "ply": 12,
@@ -894,7 +922,8 @@
           "moveSan": "Re5",
           "moveUci": "d5e5",
           "fenBefore": "8/8/4K3/3R4/8/4p3/2k5/8 w - - 4 7",
-          "fenAfter": "8/8/4K3/4R3/8/4p3/2k5/8 b - - 5 7"
+          "fenAfter": "8/8/4K3/4R3/8/4p3/2k5/8 b - - 5 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Re5."
         },
         {
           "ply": 14,
@@ -910,7 +939,8 @@
           "moveSan": "Ke7",
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K3/4R3/8/4p3/3k4/8 w - - 6 8",
-          "fenAfter": "8/4K3/8/4R3/8/4p3/3k4/8 b - - 7 8"
+          "fenAfter": "8/4K3/8/4R3/8/4p3/3k4/8 b - - 7 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
         },
         {
           "ply": 16,
@@ -1045,7 +1075,8 @@
           "moveSan": "Kf6",
           "moveUci": "e7f6",
           "fenBefore": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
-          "fenAfter": "7r/8/5K2/4p3/4k3/8/8/R7 b - - 1 1"
+          "fenAfter": "7r/8/5K2/4p3/4k3/8/8/R7 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -1061,7 +1092,8 @@
           "moveSan": "Re1+",
           "moveUci": "a1e1",
           "fenBefore": "4r3/8/5K2/4p3/4k3/8/8/R7 w - - 2 2",
-          "fenAfter": "4r3/8/5K2/4p3/4k3/8/8/4R3 b - - 3 2"
+          "fenAfter": "4r3/8/5K2/4p3/4k3/8/8/4R3 b - - 3 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re1+."
         },
         {
           "ply": 4,
@@ -1077,7 +1109,8 @@
           "moveSan": "Kf7",
           "moveUci": "f6f7",
           "fenBefore": "4r3/8/5K2/3kp3/8/8/8/4R3 w - - 4 3",
-          "fenAfter": "4r3/5K2/8/3kp3/8/8/8/4R3 b - - 5 3"
+          "fenAfter": "4r3/5K2/8/3kp3/8/8/8/4R3 b - - 5 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
         },
         {
           "ply": 6,
@@ -1093,7 +1126,8 @@
           "moveSan": "Kxe8",
           "moveUci": "f7e8",
           "fenBefore": "4r3/5K2/8/3k4/4p3/8/8/4R3 w - - 0 4",
-          "fenAfter": "4K3/8/8/3k4/4p3/8/8/4R3 b - - 0 4"
+          "fenAfter": "4K3/8/8/3k4/4p3/8/8/4R3 b - - 0 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxe8."
         },
         {
           "ply": 8,
@@ -1109,7 +1143,8 @@
           "moveSan": "Ke7",
           "moveUci": "e8e7",
           "fenBefore": "4K3/8/8/8/3kp3/8/8/4R3 w - - 1 5",
-          "fenAfter": "8/4K3/8/8/3kp3/8/8/4R3 b - - 2 5"
+          "fenAfter": "8/4K3/8/8/3kp3/8/8/4R3 b - - 2 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
         },
         {
           "ply": 10,
@@ -1125,7 +1160,8 @@
           "moveSan": "Kf6",
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/8/8/3k4/4p3/8/4R3 w - - 0 6",
-          "fenAfter": "8/8/5K2/8/3k4/4p3/8/4R3 b - - 1 6"
+          "fenAfter": "8/8/5K2/8/3k4/4p3/8/4R3 b - - 1 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -1141,7 +1177,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/3kp3/8/4R3 w - - 2 7",
-          "fenAfter": "8/8/8/4K3/8/3kp3/8/4R3 b - - 3 7"
+          "fenAfter": "8/8/8/4K3/8/3kp3/8/4R3 b - - 3 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -1157,7 +1194,8 @@
           "moveSan": "Ra1",
           "moveUci": "e1a1",
           "fenBefore": "8/8/8/4K3/8/3k4/4p3/4R3 w - - 0 8",
-          "fenAfter": "8/8/8/4K3/8/3k4/4p3/R7 b - - 1 8"
+          "fenAfter": "8/8/8/4K3/8/3k4/4p3/R7 b - - 1 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
         },
         {
           "ply": 16,
@@ -1278,7 +1316,8 @@
           "moveSan": "Re3+",
           "moveUci": "b3e3",
           "fenBefore": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
-          "fenAfter": "7r/4K3/4p3/4k3/8/4R3/8/8 b - - 1 1"
+          "fenAfter": "7r/4K3/4p3/4k3/8/4R3/8/8 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re3+."
         },
         {
           "ply": 2,
@@ -1294,7 +1333,8 @@
           "moveSan": "Re1",
           "moveUci": "e3e1",
           "fenBefore": "7r/4K3/4p3/3k4/8/4R3/8/8 w - - 2 2",
-          "fenAfter": "7r/4K3/4p3/3k4/8/8/8/4R3 b - - 3 2"
+          "fenAfter": "7r/4K3/4p3/3k4/8/8/8/4R3 b - - 3 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re1."
         },
         {
           "ply": 4,
@@ -1310,7 +1350,8 @@
           "moveSan": "Rd1+",
           "moveUci": "e1d1",
           "fenBefore": "8/4K3/4p2r/3k4/8/8/8/4R3 w - - 4 3",
-          "fenAfter": "8/4K3/4p2r/3k4/8/8/8/3R4 b - - 5 3"
+          "fenAfter": "8/4K3/4p2r/3k4/8/8/8/3R4 b - - 5 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Rd1+."
         },
         {
           "ply": 6,
@@ -1326,7 +1367,8 @@
           "moveSan": "Re1+",
           "moveUci": "d1e1",
           "fenBefore": "8/4K3/4p2r/8/4k3/8/8/3R4 w - - 6 4",
-          "fenAfter": "8/4K3/4p2r/8/4k3/8/8/4R3 b - - 7 4"
+          "fenAfter": "8/4K3/4p2r/8/4k3/8/8/4R3 b - - 7 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Re1+."
         },
         {
           "ply": 8,
@@ -1342,7 +1384,8 @@
           "moveSan": "Rxe6",
           "moveUci": "e1e6",
           "fenBefore": "8/4K3/4p2r/8/3k4/8/8/4R3 w - - 8 5",
-          "fenAfter": "8/4K3/4R2r/8/3k4/8/8/8 b - - 0 5"
+          "fenAfter": "8/4K3/4R2r/8/3k4/8/8/8 b - - 0 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxe6."
         },
         {
           "ply": 10,
@@ -1358,7 +1401,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/4K2r/4R3/8/3k4/8/8/8 w - - 1 6",
-          "fenAfter": "8/7r/3KR3/8/3k4/8/8/8 b - - 2 6"
+          "fenAfter": "8/7r/3KR3/8/3k4/8/8/8 b - - 2 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 12,
@@ -1374,7 +1418,8 @@
           "moveSan": "Re5",
           "moveUci": "e6e5",
           "fenBefore": "8/7r/3KR3/8/8/3k4/8/8 w - - 3 7",
-          "fenAfter": "8/7r/3K4/4R3/8/3k4/8/8 b - - 4 7"
+          "fenAfter": "8/7r/3K4/4R3/8/3k4/8/8 b - - 4 7",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re5."
         },
         {
           "ply": 14,
@@ -1390,7 +1435,8 @@
           "moveSan": "Kc7",
           "moveUci": "d6c7",
           "fenBefore": "8/8/3K3r/4R3/8/3k4/8/8 w - - 5 8",
-          "fenAfter": "8/2K5/7r/4R3/8/3k4/8/8 b - - 6 8"
+          "fenAfter": "8/2K5/7r/4R3/8/3k4/8/8 b - - 6 8",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 16,
@@ -1588,7 +1634,8 @@
           "moveSan": "Rb5+",
           "moveUci": "b3b5",
           "fenBefore": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
-          "fenAfter": "8/4K3/4p3/1R2k3/8/8/8/7r b - - 1 1"
+          "fenAfter": "8/4K3/4p3/1R2k3/8/8/8/7r b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb5+."
         },
         {
           "ply": 2,
@@ -1604,7 +1651,8 @@
           "moveSan": "Kxe6",
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/4p3/1R6/5k2/8/8/7r w - - 2 2",
-          "fenAfter": "8/8/4K3/1R6/5k2/8/8/7r b - - 0 2"
+          "fenAfter": "8/8/4K3/1R6/5k2/8/8/7r b - - 0 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxe6."
         },
         {
           "ply": 4,
@@ -1620,7 +1668,8 @@
           "moveSan": "Ke7",
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K2r/1R6/5k2/8/8/8 w - - 1 3",
-          "fenAfter": "8/4K3/7r/1R6/5k2/8/8/8 b - - 2 3"
+          "fenAfter": "8/4K3/7r/1R6/5k2/8/8/8 b - - 2 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
         },
         {
           "ply": 6,
@@ -1636,7 +1685,8 @@
           "moveSan": "Kd8",
           "moveUci": "e7d8",
           "fenBefore": "8/4K3/8/1R6/5k2/8/8/7r w - - 3 4",
-          "fenAfter": "3K4/8/8/1R6/5k2/8/8/7r b - - 4 4"
+          "fenAfter": "3K4/8/8/1R6/5k2/8/8/7r b - - 4 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd8."
         },
         {
           "ply": 8,
@@ -1652,7 +1702,8 @@
           "moveSan": "Rd5",
           "moveUci": "b5d5",
           "fenBefore": "3K4/8/7r/1R6/5k2/8/8/8 w - - 5 5",
-          "fenAfter": "3K4/8/7r/3R4/5k2/8/8/8 b - - 6 5"
+          "fenAfter": "3K4/8/7r/3R4/5k2/8/8/8 b - - 6 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd5."
         },
         {
           "ply": 10,
@@ -1668,7 +1719,8 @@
           "moveSan": "Ra5",
           "moveUci": "d5a5",
           "fenBefore": "3K4/7r/8/3R4/5k2/8/8/8 w - - 7 6",
-          "fenAfter": "3K4/7r/8/R7/5k2/8/8/8 b - - 8 6"
+          "fenAfter": "3K4/7r/8/R7/5k2/8/8/8 b - - 8 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra5."
         },
         {
           "ply": 12,
@@ -1684,7 +1736,8 @@
           "moveSan": "Ra4+",
           "moveUci": "a5a4",
           "fenBefore": "3K4/7r/8/R7/4k3/8/8/8 w - - 9 7",
-          "fenAfter": "3K4/7r/8/8/R3k3/8/8/8 b - - 10 7"
+          "fenAfter": "3K4/7r/8/8/R3k3/8/8/8 b - - 10 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the check to gain a tempo and tighten the net.\n\nPlay Ra4+."
         },
         {
           "ply": 14,
@@ -1700,7 +1753,8 @@
           "moveSan": "Ra1",
           "moveUci": "a4a1",
           "fenBefore": "3K4/7r/8/8/R7/3k4/8/8 w - - 11 8",
-          "fenAfter": "3K4/7r/8/8/8/3k4/8/R7 b - - 12 8"
+          "fenAfter": "3K4/7r/8/8/8/3k4/8/R7 b - - 12 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
         },
         {
           "ply": 16,
@@ -1898,7 +1952,8 @@
           "moveSan": "Ra5+",
           "moveUci": "a3a5",
           "fenBefore": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
-          "fenAfter": "7r/4K3/4p3/R3k3/8/8/8/8 b - - 1 1"
+          "fenAfter": "7r/4K3/4p3/R3k3/8/8/8/8 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -1914,7 +1969,8 @@
           "moveSan": "Kxe6",
           "moveUci": "e7e6",
           "fenBefore": "7r/4K3/4p3/R7/5k2/8/8/8 w - - 2 2",
-          "fenAfter": "7r/8/4K3/R7/5k2/8/8/8 b - - 0 2"
+          "fenAfter": "7r/8/4K3/R7/5k2/8/8/8 b - - 0 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxe6."
         },
         {
           "ply": 4,
@@ -1930,7 +1986,8 @@
           "moveSan": "Kd6",
           "moveUci": "e6d6",
           "fenBefore": "4r3/8/4K3/R7/5k2/8/8/8 w - - 1 3",
-          "fenAfter": "4r3/8/3K4/R7/5k2/8/8/8 b - - 2 3"
+          "fenAfter": "4r3/8/3K4/R7/5k2/8/8/8 b - - 2 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -1946,7 +2003,8 @@
           "moveSan": "Ra4+",
           "moveUci": "a5a4",
           "fenBefore": "8/8/3K4/R7/5k2/8/4r3/8 w - - 3 4",
-          "fenAfter": "8/8/3K4/8/R4k2/8/4r3/8 b - - 4 4"
+          "fenAfter": "8/8/3K4/8/R4k2/8/4r3/8 b - - 4 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra4+."
         },
         {
           "ply": 8,
@@ -1962,7 +2020,8 @@
           "moveSan": "Ra1",
           "moveUci": "a4a1",
           "fenBefore": "8/8/3K4/8/R3rk2/8/8/8 w - - 5 5",
-          "fenAfter": "8/8/3K4/8/4rk2/8/8/R7 b - - 6 5"
+          "fenAfter": "8/8/3K4/8/4rk2/8/8/R7 b - - 6 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
         },
         {
           "ply": 10,
@@ -1978,7 +2037,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/4r3/4k3/8/R7 w - - 7 6",
-          "fenAfter": "8/8/8/3K4/4r3/4k3/8/R7 b - - 8 6"
+          "fenAfter": "8/8/8/3K4/4r3/4k3/8/R7 b - - 8 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 12,
@@ -1994,7 +2054,8 @@
           "moveSan": "Ke6",
           "moveUci": "d5e6",
           "fenBefore": "8/8/8/3K4/3r4/4k3/8/R7 w - - 9 7",
-          "fenAfter": "8/8/4K3/8/3r4/4k3/8/R7 b - - 10 7"
+          "fenAfter": "8/8/4K3/8/3r4/4k3/8/R7 b - - 10 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
         },
         {
           "ply": 14,
@@ -2010,7 +2071,8 @@
           "moveSan": "Kd6",
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/4r3/4k3/8/R7 w - - 11 8",
-          "fenAfter": "8/8/3K4/8/4r3/4k3/8/R7 b - - 12 8"
+          "fenAfter": "8/8/3K4/8/4r3/4k3/8/R7 b - - 12 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 16,
@@ -2159,7 +2221,8 @@
           "moveSan": "Ra5+",
           "moveUci": "a3a5",
           "fenBefore": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
-          "fenAfter": "8/4K3/4p3/R3k3/8/8/8/7r b - - 1 1"
+          "fenAfter": "8/4K3/4p3/R3k3/8/8/8/7r b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -2175,7 +2238,8 @@
           "moveSan": "Kxe6",
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/4p3/R7/4k3/8/8/7r w - - 2 2",
-          "fenAfter": "8/8/4K3/R7/4k3/8/8/7r b - - 0 2"
+          "fenAfter": "8/8/4K3/R7/4k3/8/8/7r b - - 0 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxe6."
         },
         {
           "ply": 4,
@@ -2191,7 +2255,8 @@
           "moveSan": "Ke7",
           "moveUci": "e6e7",
           "fenBefore": "8/8/4K2r/R7/4k3/8/8/8 w - - 1 3",
-          "fenAfter": "8/4K3/7r/R7/4k3/8/8/8 b - - 2 3"
+          "fenAfter": "8/4K3/7r/R7/4k3/8/8/8 b - - 2 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
         },
         {
           "ply": 6,
@@ -2207,7 +2272,8 @@
           "moveSan": "Ra6",
           "moveUci": "a5a6",
           "fenBefore": "8/4K3/8/R7/4k3/8/8/7r w - - 3 4",
-          "fenAfter": "8/4K3/R7/8/4k3/8/8/7r b - - 4 4"
+          "fenAfter": "8/4K3/R7/8/4k3/8/8/7r b - - 4 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra6."
         },
         {
           "ply": 8,
@@ -2223,7 +2289,8 @@
           "moveSan": "Ra3",
           "moveUci": "a6a3",
           "fenBefore": "8/4K3/R7/3k4/8/8/8/7r w - - 5 5",
-          "fenAfter": "8/4K3/8/3k4/8/R7/8/7r b - - 6 5"
+          "fenAfter": "8/4K3/8/3k4/8/R7/8/7r b - - 6 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra3."
         },
         {
           "ply": 10,
@@ -2239,7 +2306,8 @@
           "moveSan": "Kd7",
           "moveUci": "e7d7",
           "fenBefore": "8/4K3/8/3k4/8/R7/8/4r3 w - - 7 6",
-          "fenAfter": "8/3K4/8/3k4/8/R7/8/4r3 b - - 8 6"
+          "fenAfter": "8/3K4/8/3k4/8/R7/8/4r3 b - - 8 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -2255,7 +2323,8 @@
           "moveSan": "Ra5+",
           "moveUci": "a3a5",
           "fenBefore": "8/3K4/8/3k4/8/R7/8/5r2 w - - 9 7",
-          "fenAfter": "8/3K4/8/R2k4/8/8/8/5r2 b - - 10 7"
+          "fenAfter": "8/3K4/8/R2k4/8/8/8/5r2 b - - 10 7",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra5+."
         },
         {
           "ply": 14,
@@ -2271,7 +2340,8 @@
           "moveSan": "Kc7",
           "moveUci": "d7c7",
           "fenBefore": "8/3K4/8/R7/2k5/8/8/5r2 w - - 11 8",
-          "fenAfter": "8/2K5/8/R7/2k5/8/8/5r2 b - - 12 8"
+          "fenAfter": "8/2K5/8/R7/2k5/8/8/5r2 b - - 12 8",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 16,
@@ -2420,7 +2490,8 @@
           "moveSan": "Rd1+",
           "moveUci": "h1d1",
           "fenBefore": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
-          "fenAfter": "r7/3K4/3p4/3k4/8/8/8/3R4 b - - 1 1"
+          "fenAfter": "r7/3K4/3p4/3k4/8/8/8/3R4 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -2436,7 +2507,8 @@
           "moveSan": "Ke6",
           "moveUci": "d7e6",
           "fenBefore": "r7/3K4/3p4/8/4k3/8/8/3R4 w - - 2 2",
-          "fenAfter": "r7/8/3pK3/8/4k3/8/8/3R4 b - - 3 2"
+          "fenAfter": "r7/8/3pK3/8/4k3/8/8/3R4 b - - 3 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
         },
         {
           "ply": 4,
@@ -2452,7 +2524,8 @@
           "moveSan": "Kf6",
           "moveUci": "e6f6",
           "fenBefore": "4r3/8/3pK3/8/4k3/8/8/3R4 w - - 4 3",
-          "fenAfter": "4r3/8/3p1K2/8/4k3/8/8/3R4 b - - 5 3"
+          "fenAfter": "4r3/8/3p1K2/8/4k3/8/8/3R4 b - - 5 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 6,
@@ -2468,7 +2541,8 @@
           "moveSan": "Rxd6",
           "moveUci": "d1d6",
           "fenBefore": "7r/8/3p1K2/8/4k3/8/8/3R4 w - - 6 4",
-          "fenAfter": "7r/8/3R1K2/8/4k3/8/8/8 b - - 0 4"
+          "fenAfter": "7r/8/3R1K2/8/4k3/8/8/8 b - - 0 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxd6."
         },
         {
           "ply": 8,
@@ -2484,7 +2558,8 @@
           "moveSan": "Ke6",
           "moveUci": "f6e6",
           "fenBefore": "8/8/3R1K2/8/4k3/8/8/7r w - - 1 5",
-          "fenAfter": "8/8/3RK3/8/4k3/8/8/7r b - - 2 5"
+          "fenAfter": "8/8/3RK3/8/4k3/8/8/7r b - - 2 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
         },
         {
           "ply": 10,
@@ -2500,7 +2575,8 @@
           "moveSan": "Rd1",
           "moveUci": "d6d1",
           "fenBefore": "7r/8/3RK3/8/4k3/8/8/8 w - - 3 6",
-          "fenAfter": "7r/8/4K3/8/4k3/8/8/3R4 b - - 4 6"
+          "fenAfter": "7r/8/4K3/8/4k3/8/8/3R4 b - - 4 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd1."
         },
         {
           "ply": 12,
@@ -2516,7 +2592,8 @@
           "moveSan": "Kd7",
           "moveUci": "e6d7",
           "fenBefore": "8/8/4K2r/8/4k3/8/8/3R4 w - - 5 7",
-          "fenAfter": "8/3K4/7r/8/4k3/8/8/3R4 b - - 6 7"
+          "fenAfter": "8/3K4/7r/8/4k3/8/8/3R4 b - - 6 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 14,
@@ -2532,7 +2609,8 @@
           "moveSan": "Ra1",
           "moveUci": "d1a1",
           "fenBefore": "8/3K4/7r/8/8/4k3/8/3R4 w - - 7 8",
-          "fenAfter": "8/3K4/7r/8/8/4k3/8/R7 b - - 8 8"
+          "fenAfter": "8/3K4/7r/8/8/4k3/8/R7 b - - 8 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra1."
         },
         {
           "ply": 16,
@@ -2674,7 +2752,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
-          "fenAfter": "2K5/8/8/8/2p5/2k5/8/R7 b - - 0 1"
+          "fenAfter": "2K5/8/8/8/2p5/2k5/8/R7 b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -2690,7 +2769,8 @@
           "moveSan": "Kc7",
           "moveUci": "c8c7",
           "fenBefore": "2K5/8/8/8/2p5/8/2k5/R7 w - - 1 2",
-          "fenAfter": "8/2K5/8/8/2p5/8/2k5/R7 b - - 2 2"
+          "fenAfter": "8/2K5/8/8/2p5/8/2k5/R7 b - - 2 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 4,
@@ -2706,7 +2786,8 @@
           "moveSan": "Kc6",
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/8/8/2p5/1k6/8/R7 w - - 3 3",
-          "fenAfter": "8/8/2K5/8/2p5/1k6/8/R7 b - - 4 3"
+          "fenAfter": "8/8/2K5/8/2p5/1k6/8/R7 b - - 4 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -2722,7 +2803,8 @@
           "moveSan": "Rf1",
           "moveUci": "a1f1",
           "fenBefore": "8/8/2K5/8/2p5/8/1k6/R7 w - - 5 4",
-          "fenAfter": "8/8/2K5/8/2p5/8/1k6/5R2 b - - 6 4"
+          "fenAfter": "8/8/2K5/8/2p5/8/1k6/5R2 b - - 6 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rf1."
         },
         {
           "ply": 8,
@@ -2738,7 +2820,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "8/8/2K5/8/8/2p5/1k6/5R2 w - - 0 5",
-          "fenAfter": "8/8/1K6/8/8/2p5/1k6/5R2 b - - 1 5"
+          "fenAfter": "8/8/1K6/8/8/2p5/1k6/5R2 b - - 1 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 10,
@@ -2754,7 +2837,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/1kp5/5R2 w - - 0 6",
-          "fenAfter": "8/8/2K5/8/8/8/1kp5/5R2 b - - 1 6"
+          "fenAfter": "8/8/2K5/8/8/8/1kp5/5R2 b - - 1 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -2770,7 +2854,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/8/k7/2p5/5R2 w - - 2 7",
-          "fenAfter": "8/8/8/3K4/8/k7/2p5/5R2 b - - 3 7"
+          "fenAfter": "8/8/8/3K4/8/k7/2p5/5R2 b - - 3 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -2786,7 +2871,8 @@
           "moveSan": "Kd4",
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/8/1kp5/5R2 w - - 4 8",
-          "fenAfter": "8/8/8/8/3K4/8/1kp5/5R2 b - - 5 8"
+          "fenAfter": "8/8/8/8/3K4/8/1kp5/5R2 b - - 5 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 16,
@@ -2914,7 +3000,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
-          "fenAfter": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1"
+          "fenAfter": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -2930,7 +3017,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/8/2p5/8/1k6/8/R7 w - - 1 2",
-          "fenAfter": "8/8/3K4/2p5/8/1k6/8/R7 b - - 2 2"
+          "fenAfter": "8/8/3K4/2p5/8/1k6/8/R7 b - - 2 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 4,
@@ -2946,7 +3034,8 @@
           "moveSan": "Rc1",
           "moveUci": "a1c1",
           "fenBefore": "8/8/3K4/8/2p5/1k6/8/R7 w - - 0 3",
-          "fenAfter": "8/8/3K4/8/2p5/1k6/8/2R5 b - - 1 3"
+          "fenAfter": "8/8/3K4/8/2p5/1k6/8/2R5 b - - 1 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rc1."
         },
         {
           "ply": 6,
@@ -2962,7 +3051,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/8/1kp5/8/2R5 w - - 0 4",
-          "fenAfter": "8/8/8/3K4/8/1kp5/8/2R5 b - - 1 4"
+          "fenAfter": "8/8/8/3K4/8/1kp5/8/2R5 b - - 1 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 8,
@@ -2978,7 +3068,8 @@
           "moveSan": "Kd4",
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/1k6/2p5/2R5 w - - 0 5",
-          "fenAfter": "8/8/8/8/3K4/1k6/2p5/2R5 b - - 1 5"
+          "fenAfter": "8/8/8/8/3K4/1k6/2p5/2R5 b - - 1 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 10,
@@ -2994,7 +3085,8 @@
           "moveSan": "Rh1",
           "moveUci": "c1h1",
           "fenBefore": "8/8/8/8/3K4/8/1kp5/2R5 w - - 2 6",
-          "fenAfter": "8/8/8/8/3K4/8/1kp5/7R b - - 3 6"
+          "fenAfter": "8/8/8/8/3K4/8/1kp5/7R b - - 3 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
         },
         {
           "ply": 12,
@@ -3108,7 +3200,8 @@
           "moveSan": "Kb7",
           "moveUci": "c7b7",
           "fenBefore": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
-          "fenAfter": "r7/1K6/2p5/2k5/8/6R1/8/8 b - - 1 1"
+          "fenAfter": "r7/1K6/2p5/2k5/8/6R1/8/8 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 2,
@@ -3124,7 +3217,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g3g5",
           "fenBefore": "8/1K6/2p5/2k5/8/6R1/r7/8 w - - 2 2",
-          "fenAfter": "8/1K6/2p5/2k3R1/8/8/r7/8 b - - 3 2"
+          "fenAfter": "8/1K6/2p5/2k3R1/8/8/r7/8 b - - 3 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg5+."
         },
         {
           "ply": 4,
@@ -3140,7 +3234,8 @@
           "moveSan": "Rg6+",
           "moveUci": "g5g6",
           "fenBefore": "8/1K6/2pk4/6R1/8/8/r7/8 w - - 4 3",
-          "fenAfter": "8/1K6/2pk2R1/8/8/8/r7/8 b - - 5 3"
+          "fenAfter": "8/1K6/2pk2R1/8/8/8/r7/8 b - - 5 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg6+."
         },
         {
           "ply": 6,
@@ -3156,7 +3251,8 @@
           "moveSan": "Rxc6",
           "moveUci": "g6c6",
           "fenBefore": "8/1K6/2p3R1/3k4/8/8/r7/8 w - - 6 4",
-          "fenAfter": "8/1K6/2R5/3k4/8/8/r7/8 b - - 0 4"
+          "fenAfter": "8/1K6/2R5/3k4/8/8/r7/8 b - - 0 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxc6."
         },
         {
           "ply": 8,
@@ -3172,7 +3268,8 @@
           "moveSan": "Kc7",
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/2R5/3k4/8/8/1r6/8 w - - 1 5",
-          "fenAfter": "8/2K5/2R5/3k4/8/8/1r6/8 b - - 2 5"
+          "fenAfter": "8/2K5/2R5/3k4/8/8/1r6/8 b - - 2 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 10,
@@ -3188,7 +3285,8 @@
           "moveSan": "Kd7",
           "moveUci": "c7d7",
           "fenBefore": "8/2K5/2R5/3k4/8/8/8/1r6 w - - 3 6",
-          "fenAfter": "8/3K4/2R5/3k4/8/8/8/1r6 b - - 4 6"
+          "fenAfter": "8/3K4/2R5/3k4/8/8/8/1r6 b - - 4 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -3204,7 +3302,8 @@
           "moveSan": "Rc7",
           "moveUci": "c6c7",
           "fenBefore": "8/1r1K4/2R5/3k4/8/8/8/8 w - - 5 7",
-          "fenAfter": "8/1rRK4/8/3k4/8/8/8/8 b - - 6 7"
+          "fenAfter": "8/1rRK4/8/3k4/8/8/8/8 b - - 6 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc7."
         },
         {
           "ply": 14,
@@ -3220,7 +3319,8 @@
           "moveSan": "Ra7",
           "moveUci": "c7a7",
           "fenBefore": "8/2RK4/8/3k4/8/8/8/1r6 w - - 7 8",
-          "fenAfter": "8/R2K4/8/3k4/8/8/8/1r6 b - - 8 8"
+          "fenAfter": "8/R2K4/8/3k4/8/8/8/1r6 b - - 8 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
         },
         {
           "ply": 16,
@@ -3411,7 +3511,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g3g5",
           "fenBefore": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
-          "fenAfter": "8/2K5/2p5/2k3R1/8/8/8/r7 b - - 1 1"
+          "fenAfter": "8/2K5/2p5/2k3R1/8/8/8/r7 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg5+."
         },
         {
           "ply": 2,
@@ -3427,7 +3528,8 @@
           "moveSan": "Kxc6",
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/2p5/6R1/1k6/8/8/r7 w - - 2 2",
-          "fenAfter": "8/8/2K5/6R1/1k6/8/8/r7 b - - 0 2"
+          "fenAfter": "8/8/2K5/6R1/1k6/8/8/r7 b - - 0 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxc6."
         },
         {
           "ply": 4,
@@ -3443,7 +3545,8 @@
           "moveSan": "Rb5+",
           "moveUci": "g5b5",
           "fenBefore": "8/8/2K5/6R1/1k6/8/8/3r4 w - - 1 3",
-          "fenAfter": "8/8/2K5/1R6/1k6/8/8/3r4 b - - 2 3"
+          "fenAfter": "8/8/2K5/1R6/1k6/8/8/3r4 b - - 2 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Give check and make the king move before it can organise any counterplay.\n\nPlay Rb5+."
         },
         {
           "ply": 6,
@@ -3459,7 +3562,8 @@
           "moveSan": "Rc5+",
           "moveUci": "b5c5",
           "fenBefore": "8/8/2K5/1R6/8/2k5/8/3r4 w - - 3 4",
-          "fenAfter": "8/8/2K5/2R5/8/2k5/8/3r4 b - - 4 4"
+          "fenAfter": "8/8/2K5/2R5/8/2k5/8/3r4 b - - 4 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the check to gain a tempo and tighten the net.\n\nPlay Rc5+."
         },
         {
           "ply": 8,
@@ -3475,7 +3579,8 @@
           "moveSan": "Rc2",
           "moveUci": "c5c2",
           "fenBefore": "8/8/2K5/2R5/1k6/8/8/3r4 w - - 5 5",
-          "fenAfter": "8/8/2K5/8/1k6/8/2R5/3r4 b - - 6 5"
+          "fenAfter": "8/8/2K5/8/1k6/8/2R5/3r4 b - - 6 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
         },
         {
           "ply": 10,
@@ -3491,7 +3596,8 @@
           "moveSan": "Rg2",
           "moveUci": "c2g2",
           "fenBefore": "8/8/2K5/8/1k6/8/2R5/1r6 w - - 7 6",
-          "fenAfter": "8/8/2K5/8/1k6/8/6R1/1r6 b - - 8 6"
+          "fenAfter": "8/8/2K5/8/1k6/8/6R1/1r6 b - - 8 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg2."
         },
         {
           "ply": 12,
@@ -3507,7 +3613,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/1k6/8/6R1/2r5 w - - 9 7",
-          "fenAfter": "8/8/8/3K4/1k6/8/6R1/2r5 b - - 10 7"
+          "fenAfter": "8/8/8/3K4/1k6/8/6R1/2r5 b - - 10 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -3523,7 +3630,8 @@
           "moveSan": "Kd4",
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/1k6/8/6R1/1r6 w - - 11 8",
-          "fenAfter": "8/8/8/8/1k1K4/8/6R1/1r6 b - - 12 8"
+          "fenAfter": "8/8/8/8/1k1K4/8/6R1/1r6 b - - 12 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 16,
@@ -3721,7 +3829,8 @@
           "moveSan": "Rh5+",
           "moveUci": "h3h5",
           "fenBefore": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
-          "fenAfter": "r7/2K5/2p5/2k4R/8/8/8/8 b - - 1 1"
+          "fenAfter": "r7/2K5/2p5/2k4R/8/8/8/8 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh5+."
         },
         {
           "ply": 2,
@@ -3737,7 +3846,8 @@
           "moveSan": "Rh4+",
           "moveUci": "h5h4",
           "fenBefore": "r7/2K5/2p5/7R/3k4/8/8/8 w - - 2 2",
-          "fenAfter": "r7/2K5/2p5/8/3k3R/8/8/8 b - - 3 2"
+          "fenAfter": "r7/2K5/2p5/8/3k3R/8/8/8 b - - 3 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Give check and make the king move before it can organise any counterplay.\n\nPlay Rh4+."
         },
         {
           "ply": 4,
@@ -3753,7 +3863,8 @@
           "moveSan": "Kxc6",
           "moveUci": "c7c6",
           "fenBefore": "r7/2K5/2p5/4k3/7R/8/8/8 w - - 4 3",
-          "fenAfter": "r7/8/2K5/4k3/7R/8/8/8 b - - 0 3"
+          "fenAfter": "r7/8/2K5/4k3/7R/8/8/8 b - - 0 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxc6."
         },
         {
           "ply": 6,
@@ -3769,7 +3880,8 @@
           "moveSan": "Rh5+",
           "moveUci": "h4h5",
           "fenBefore": "8/8/2K5/4k3/7R/8/8/r7 w - - 1 4",
-          "fenAfter": "8/8/2K5/4k2R/8/8/8/r7 b - - 2 4"
+          "fenAfter": "8/8/2K5/4k2R/8/8/8/r7 b - - 2 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh5+."
         },
         {
           "ply": 8,
@@ -3785,7 +3897,8 @@
           "moveSan": "Rh3",
           "moveUci": "h5h3",
           "fenBefore": "8/8/2K5/7R/5k2/8/8/r7 w - - 3 5",
-          "fenAfter": "8/8/2K5/8/5k2/7R/8/r7 b - - 4 5"
+          "fenAfter": "8/8/2K5/8/5k2/7R/8/r7 b - - 4 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh3."
         },
         {
           "ply": 10,
@@ -3801,7 +3914,8 @@
           "moveSan": "Rh8",
           "moveUci": "h3h8",
           "fenBefore": "8/8/2K5/8/4k3/7R/8/r7 w - - 5 6",
-          "fenAfter": "7R/8/2K5/8/4k3/8/8/r7 b - - 6 6"
+          "fenAfter": "7R/8/2K5/8/4k3/8/8/r7 b - - 6 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh8."
         },
         {
           "ply": 12,
@@ -3817,7 +3931,8 @@
           "moveSan": "Kd7",
           "moveUci": "c6d7",
           "fenBefore": "7R/8/r1K5/8/4k3/8/8/8 w - - 7 7",
-          "fenAfter": "7R/3K4/r7/8/4k3/8/8/8 b - - 8 7"
+          "fenAfter": "7R/3K4/r7/8/4k3/8/8/8 b - - 8 7",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kd7."
         },
         {
           "ply": 14,
@@ -3833,7 +3948,8 @@
           "moveSan": "Rh5+",
           "moveUci": "h8h5",
           "fenBefore": "7R/3K4/r7/4k3/8/8/8/8 w - - 9 8",
-          "fenAfter": "8/3K4/r7/4k2R/8/8/8/8 b - - 10 8"
+          "fenAfter": "8/3K4/r7/4k2R/8/8/8/8 b - - 10 8",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh5+."
         },
         {
           "ply": 16,
@@ -3968,7 +4084,8 @@
           "moveSan": "Rxh1",
           "moveUci": "a1h1",
           "fenBefore": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
-          "fenAfter": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1"
+          "fenAfter": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -3984,7 +4101,8 @@
           "moveSan": "Rh5",
           "moveUci": "h1h5",
           "fenBefore": "8/5K2/8/8/5p2/8/6k1/7R w - - 1 2",
-          "fenAfter": "8/5K2/8/7R/5p2/8/6k1/8 b - - 2 2"
+          "fenAfter": "8/5K2/8/7R/5p2/8/6k1/8 b - - 2 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh5."
         },
         {
           "ply": 4,
@@ -4000,7 +4118,8 @@
           "moveSan": "Rf5",
           "moveUci": "h5f5",
           "fenBefore": "8/5K2/8/7R/8/5p2/6k1/8 w - - 0 3",
-          "fenAfter": "8/5K2/8/5R2/8/5p2/6k1/8 b - - 1 3"
+          "fenAfter": "8/5K2/8/5R2/8/5p2/6k1/8 b - - 1 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Reposition the rook while preserving checks and distance.\n\nPlay Rf5."
         },
         {
           "ply": 6,
@@ -4016,7 +4135,8 @@
           "moveSan": "Kf6",
           "moveUci": "f7f6",
           "fenBefore": "8/5K2/8/5R2/8/8/5pk1/8 w - - 0 4",
-          "fenAfter": "8/8/5K2/5R2/8/8/5pk1/8 b - - 1 4"
+          "fenAfter": "8/8/5K2/5R2/8/8/5pk1/8 b - - 1 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 8,
@@ -4032,7 +4152,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/5R2/8/8/5p2/5k2 w - - 2 5",
-          "fenAfter": "8/8/8/4KR2/8/8/5p2/5k2 b - - 3 5"
+          "fenAfter": "8/8/8/4KR2/8/8/5p2/5k2 b - - 3 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 10,
@@ -4048,7 +4169,8 @@
           "moveSan": "Rxf2+",
           "moveUci": "f5f2",
           "fenBefore": "8/8/8/4KR2/8/8/4kp2/8 w - - 4 6",
-          "fenAfter": "8/8/8/4K3/8/8/4kR2/8 b - - 0 6"
+          "fenAfter": "8/8/8/4K3/8/8/4kR2/8 b - - 0 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxf2+."
         },
         {
           "ply": 12,
@@ -4064,7 +4186,8 @@
           "moveSan": "Kf4",
           "moveUci": "e5f4",
           "fenBefore": "8/8/8/4K3/8/8/5k2/8 w - - 0 7",
-          "fenAfter": "8/8/8/8/5K2/8/5k2/8 b - - 1 7"
+          "fenAfter": "8/8/8/8/5K2/8/5k2/8 b - - 1 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 14,
@@ -4080,7 +4203,8 @@
           "moveSan": "Kg4",
           "moveUci": "f4g4",
           "fenBefore": "8/8/8/8/5K2/8/6k1/8 w - - 2 8",
-          "fenAfter": "8/8/8/8/6K1/8/6k1/8 b - - 3 8"
+          "fenAfter": "8/8/8/8/6K1/8/6k1/8 b - - 3 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg4."
         },
         {
           "ply": 16,
@@ -4208,7 +4332,8 @@
           "moveSan": "Rxh1",
           "moveUci": "a1h1",
           "fenBefore": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
-          "fenAfter": "5K2/8/8/5p2/5k2/8/8/7R b - - 0 1"
+          "fenAfter": "5K2/8/8/5p2/5k2/8/8/7R b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -4224,7 +4349,8 @@
           "moveSan": "Kg7",
           "moveUci": "f8g7",
           "fenBefore": "5K2/8/8/5p2/8/4k3/8/7R w - - 1 2",
-          "fenAfter": "8/6K1/8/5p2/8/4k3/8/7R b - - 2 2"
+          "fenAfter": "8/6K1/8/5p2/8/4k3/8/7R b - - 2 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg7."
         },
         {
           "ply": 4,
@@ -4240,7 +4366,8 @@
           "moveSan": "Kf7",
           "moveUci": "g7f7",
           "fenBefore": "8/6K1/8/8/5p2/4k3/8/7R w - - 0 3",
-          "fenAfter": "8/5K2/8/8/5p2/4k3/8/7R b - - 1 3"
+          "fenAfter": "8/5K2/8/8/5p2/4k3/8/7R b - - 1 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
         },
         {
           "ply": 6,
@@ -4256,7 +4383,8 @@
           "moveSan": "Kg6",
           "moveUci": "f7g6",
           "fenBefore": "8/5K2/8/8/5p2/8/5k2/7R w - - 2 4",
-          "fenAfter": "8/8/6K1/8/5p2/8/5k2/7R b - - 3 4"
+          "fenAfter": "8/8/6K1/8/5p2/8/5k2/7R b - - 3 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 8,
@@ -4272,7 +4400,8 @@
           "moveSan": "Rd1",
           "moveUci": "h1d1",
           "fenBefore": "8/8/6K1/8/5p2/6k1/8/7R w - - 4 5",
-          "fenAfter": "8/8/6K1/8/5p2/6k1/8/3R4 b - - 5 5"
+          "fenAfter": "8/8/6K1/8/5p2/6k1/8/3R4 b - - 5 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd1."
         },
         {
           "ply": 10,
@@ -4288,7 +4417,8 @@
           "moveSan": "Kh5",
           "moveUci": "g6h5",
           "fenBefore": "8/8/6K1/8/5p2/8/6k1/3R4 w - - 6 6",
-          "fenAfter": "8/8/8/7K/5p2/8/6k1/3R4 b - - 7 6"
+          "fenAfter": "8/8/8/7K/5p2/8/6k1/3R4 b - - 7 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh5."
         },
         {
           "ply": 12,
@@ -4304,7 +4434,8 @@
           "moveSan": "Ra1",
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/7K/8/5p2/6k1/3R4 w - - 0 7",
-          "fenAfter": "8/8/8/7K/8/5p2/6k1/R7 b - - 1 7"
+          "fenAfter": "8/8/8/7K/8/5p2/6k1/R7 b - - 1 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra1."
         },
         {
           "ply": 14,
@@ -4320,7 +4451,8 @@
           "moveSan": "Kg6",
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/7K/8/8/5pk1/R7 w - - 0 8",
-          "fenAfter": "8/8/6K1/8/8/8/5pk1/R7 b - - 1 8"
+          "fenAfter": "8/8/6K1/8/8/8/5pk1/R7 b - - 1 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 16,
@@ -4448,7 +4580,8 @@
           "moveSan": "Ra5+",
           "moveUci": "a3a5",
           "fenBefore": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
-          "fenAfter": "8/5K2/5p2/R4k2/8/8/8/7r b - - 1 1"
+          "fenAfter": "8/5K2/5p2/R4k2/8/8/8/7r b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -4464,7 +4597,8 @@
           "moveSan": "Kxf6",
           "moveUci": "f7f6",
           "fenBefore": "8/5K2/5p2/R7/4k3/8/8/7r w - - 2 2",
-          "fenAfter": "8/8/5K2/R7/4k3/8/8/7r b - - 0 2"
+          "fenAfter": "8/8/5K2/R7/4k3/8/8/7r b - - 0 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxf6."
         },
         {
           "ply": 4,
@@ -4480,7 +4614,8 @@
           "moveSan": "Ra4+",
           "moveUci": "a5a4",
           "fenBefore": "7r/8/5K2/R7/4k3/8/8/8 w - - 1 3",
-          "fenAfter": "7r/8/5K2/8/R3k3/8/8/8 b - - 2 3"
+          "fenAfter": "7r/8/5K2/8/R3k3/8/8/8 b - - 2 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra4+."
         },
         {
           "ply": 6,
@@ -4496,7 +4631,8 @@
           "moveSan": "Ra3+",
           "moveUci": "a4a3",
           "fenBefore": "7r/8/5K2/8/R7/3k4/8/8 w - - 3 4",
-          "fenAfter": "7r/8/5K2/8/8/R2k4/8/8 b - - 4 4"
+          "fenAfter": "7r/8/5K2/8/8/R2k4/8/8 b - - 4 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Ra3+."
         },
         {
           "ply": 8,
@@ -4512,7 +4648,8 @@
           "moveSan": "Ra1",
           "moveUci": "a3a1",
           "fenBefore": "7r/8/5K2/8/2k5/R7/8/8 w - - 5 5",
-          "fenAfter": "7r/8/5K2/8/2k5/8/8/R7 b - - 6 5"
+          "fenAfter": "7r/8/5K2/8/2k5/8/8/R7 b - - 6 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Ra1."
         },
         {
           "ply": 10,
@@ -4528,7 +4665,8 @@
           "moveSan": "Kg7",
           "moveUci": "f6g7",
           "fenBefore": "5r2/8/5K2/8/2k5/8/8/R7 w - - 7 6",
-          "fenAfter": "5r2/6K1/8/8/2k5/8/8/R7 b - - 8 6"
+          "fenAfter": "5r2/6K1/8/8/2k5/8/8/R7 b - - 8 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg7."
         },
         {
           "ply": 12,
@@ -4544,7 +4682,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "1r6/6K1/8/8/2k5/8/8/R7 w - - 9 7",
-          "fenAfter": "1r6/8/5K2/8/2k5/8/8/R7 b - - 10 7"
+          "fenAfter": "1r6/8/5K2/8/2k5/8/8/R7 b - - 10 7",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 14,
@@ -4560,7 +4699,8 @@
           "moveSan": "Ke6",
           "moveUci": "f6e6",
           "fenBefore": "7r/8/5K2/8/2k5/8/8/R7 w - - 11 8",
-          "fenAfter": "7r/8/4K3/8/2k5/8/8/R7 b - - 12 8"
+          "fenAfter": "7r/8/4K3/8/2k5/8/8/R7 b - - 12 8",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
         },
         {
           "ply": 16,
@@ -4709,7 +4849,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
-          "fenAfter": "1K6/8/8/1p6/1k6/8/8/R7 b - - 0 1"
+          "fenAfter": "1K6/8/8/1p6/1k6/8/8/R7 b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -4725,7 +4866,8 @@
           "moveSan": "Ka7",
           "moveUci": "b8a7",
           "fenBefore": "1K6/8/8/1p6/8/2k5/8/R7 w - - 1 2",
-          "fenAfter": "8/K7/8/1p6/8/2k5/8/R7 b - - 2 2"
+          "fenAfter": "8/K7/8/1p6/8/2k5/8/R7 b - - 2 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -4741,7 +4883,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/1p6/2k5/8/R7 w - - 0 3",
-          "fenAfter": "8/8/1K6/8/1p6/2k5/8/R7 b - - 1 3"
+          "fenAfter": "8/8/1K6/8/1p6/2k5/8/R7 b - - 1 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -4757,7 +4900,8 @@
           "moveSan": "Rh1",
           "moveUci": "a1h1",
           "fenBefore": "8/8/1K6/8/8/1pk5/8/R7 w - - 0 4",
-          "fenAfter": "8/8/1K6/8/8/1pk5/8/7R b - - 1 4"
+          "fenAfter": "8/8/1K6/8/8/1pk5/8/7R b - - 1 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 8,
@@ -4773,7 +4917,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/8/8/1p6/1k6/7R w - - 2 5",
-          "fenAfter": "8/8/8/1K6/8/1p6/1k6/7R b - - 3 5"
+          "fenAfter": "8/8/8/1K6/8/1p6/1k6/7R b - - 3 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 10,
@@ -4789,7 +4934,8 @@
           "moveSan": "Re1",
           "moveUci": "h1e1",
           "fenBefore": "8/8/8/1K6/8/1p6/k7/7R w - - 4 6",
-          "fenAfter": "8/8/8/1K6/8/1p6/k7/4R3 b - - 5 6"
+          "fenAfter": "8/8/8/1K6/8/1p6/k7/4R3 b - - 5 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re1."
         },
         {
           "ply": 12,
@@ -4805,7 +4951,8 @@
           "moveSan": "Ka4",
           "moveUci": "b5a4",
           "fenBefore": "8/8/8/1K6/8/8/kp6/4R3 w - - 0 7",
-          "fenAfter": "8/8/8/8/K7/8/kp6/4R3 b - - 1 7"
+          "fenAfter": "8/8/8/8/K7/8/kp6/4R3 b - - 1 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Ka4."
         },
         {
           "ply": 14,
@@ -4905,7 +5052,8 @@
           "moveSan": "Kxa8",
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
-          "fenAfter": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1"
+          "fenAfter": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxa8."
         },
         {
           "ply": 2,
@@ -4921,7 +5069,8 @@
           "moveSan": "Ka7",
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/1p6/k7/6R1/8/8 w - - 1 2",
-          "fenAfter": "8/K7/8/1p6/k7/6R1/8/8 b - - 2 2"
+          "fenAfter": "8/K7/8/1p6/k7/6R1/8/8 b - - 2 2",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -4937,7 +5086,8 @@
           "moveSan": "Rg8",
           "moveUci": "g3g8",
           "fenBefore": "8/K7/8/8/kp6/6R1/8/8 w - - 0 3",
-          "fenAfter": "6R1/K7/8/8/kp6/8/8/8 b - - 1 3"
+          "fenAfter": "6R1/K7/8/8/kp6/8/8/8 b - - 1 3",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Reposition the rook while preserving checks and distance.\n\nPlay Rg8."
         },
         {
           "ply": 6,
@@ -4953,7 +5103,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "6R1/K7/8/8/k7/1p6/8/8 w - - 0 4",
-          "fenAfter": "6R1/8/1K6/8/k7/1p6/8/8 b - - 1 4"
+          "fenAfter": "6R1/8/1K6/8/k7/1p6/8/8 b - - 1 4",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -4969,7 +5120,8 @@
           "moveSan": "Ra8+",
           "moveUci": "g8a8",
           "fenBefore": "6R1/8/1K6/8/8/kp6/8/8 w - - 2 5",
-          "fenAfter": "R7/8/1K6/8/8/kp6/8/8 b - - 3 5"
+          "fenAfter": "R7/8/1K6/8/8/kp6/8/8 b - - 3 5",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra8+."
         },
         {
           "ply": 10,
@@ -4985,7 +5137,8 @@
           "moveSan": "Rf8",
           "moveUci": "a8f8",
           "fenBefore": "R7/8/1K6/8/8/1p6/1k6/8 w - - 4 6",
-          "fenAfter": "5R2/8/1K6/8/8/1p6/1k6/8 b - - 5 6"
+          "fenAfter": "5R2/8/1K6/8/8/1p6/1k6/8 b - - 5 6",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf8."
         },
         {
           "ply": 12,
@@ -5001,7 +5154,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "5R2/8/1K6/8/8/kp6/8/8 w - - 6 7",
-          "fenAfter": "5R2/8/8/2K5/8/kp6/8/8 b - - 7 7"
+          "fenAfter": "5R2/8/8/2K5/8/kp6/8/8 b - - 7 7",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 14,
@@ -5017,7 +5171,8 @@
           "moveSan": "Rb8",
           "moveUci": "f8b8",
           "fenBefore": "5R2/8/8/2K5/8/k7/1p6/8 w - - 0 8",
-          "fenAfter": "1R6/8/8/2K5/8/k7/1p6/8 b - - 1 8"
+          "fenAfter": "1R6/8/8/2K5/8/k7/1p6/8 b - - 1 8",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb8."
         },
         {
           "ply": 16,
@@ -5180,7 +5335,8 @@
           "moveSan": "Kxa8",
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
-          "fenAfter": "K7/8/8/1p6/1k6/7R/8/8 b - - 0 1"
+          "fenAfter": "K7/8/8/1p6/1k6/7R/8/8 b - - 0 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa8."
         },
         {
           "ply": 2,
@@ -5196,7 +5352,8 @@
           "moveSan": "Ka7",
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/1p6/k7/7R/8/8 w - - 1 2",
-          "fenAfter": "8/K7/8/1p6/k7/7R/8/8 b - - 2 2"
+          "fenAfter": "8/K7/8/1p6/k7/7R/8/8 b - - 2 2",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -5212,7 +5369,8 @@
           "moveSan": "Rh8",
           "moveUci": "h3h8",
           "fenBefore": "8/K7/8/8/kp6/7R/8/8 w - - 0 3",
-          "fenAfter": "7R/K7/8/8/kp6/8/8/8 b - - 1 3"
+          "fenAfter": "7R/K7/8/8/kp6/8/8/8 b - - 1 3",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh8."
         },
         {
           "ply": 6,
@@ -5228,7 +5386,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "7R/K7/8/8/1p6/k7/8/8 w - - 2 4",
-          "fenAfter": "7R/8/1K6/8/1p6/k7/8/8 b - - 3 4"
+          "fenAfter": "7R/8/1K6/8/1p6/k7/8/8 b - - 3 4",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -5244,7 +5403,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "7R/8/1K6/8/8/kp6/8/8 w - - 0 5",
-          "fenAfter": "7R/8/8/2K5/8/kp6/8/8 b - - 1 5"
+          "fenAfter": "7R/8/8/2K5/8/kp6/8/8 b - - 1 5",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 10,
@@ -5260,7 +5420,8 @@
           "moveSan": "Kc4",
           "moveUci": "c5c4",
           "fenBefore": "7R/8/8/2K5/8/k7/1p6/8 w - - 0 6",
-          "fenAfter": "7R/8/8/8/2K5/k7/1p6/8 b - - 1 6"
+          "fenAfter": "7R/8/8/8/2K5/k7/1p6/8 b - - 1 6",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 12,
@@ -5381,7 +5542,8 @@
           "moveSan": "Ka2",
           "moveUci": "a1a2",
           "fenBefore": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
-          "fenAfter": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1"
+          "fenAfter": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1",
+          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
         },
         {
           "ply": 2,
@@ -5397,7 +5559,8 @@
           "moveSan": "Rf3",
           "moveUci": "b3f3",
           "fenBefore": "2r5/8/k7/p7/8/1R6/K7/8 w - - 2 2",
-          "fenAfter": "2r5/8/k7/p7/8/5R2/K7/8 b - - 3 2"
+          "fenAfter": "2r5/8/k7/p7/8/5R2/K7/8 b - - 3 2",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf3."
         },
         {
           "ply": 4,
@@ -5413,7 +5576,8 @@
           "moveSan": "Rh3",
           "moveUci": "f3h3",
           "fenBefore": "8/8/k7/p1r5/8/5R2/K7/8 w - - 4 3",
-          "fenAfter": "8/8/k7/p1r5/8/7R/K7/8 b - - 5 3"
+          "fenAfter": "8/8/k7/p1r5/8/7R/K7/8 b - - 5 3",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
         },
         {
           "ply": 6,
@@ -5429,7 +5593,8 @@
           "moveSan": "Rh7",
           "moveUci": "h3h7",
           "fenBefore": "8/8/1k6/p1r5/8/7R/K7/8 w - - 6 4",
-          "fenAfter": "8/7R/1k6/p1r5/8/8/K7/8 b - - 7 4"
+          "fenAfter": "8/7R/1k6/p1r5/8/8/K7/8 b - - 7 4",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
         },
         {
           "ply": 8,
@@ -5445,7 +5610,8 @@
           "moveSan": "Rh3",
           "moveUci": "h7h3",
           "fenBefore": "8/7R/8/pkr5/8/8/K7/8 w - - 8 5",
-          "fenAfter": "8/8/8/pkr5/8/7R/K7/8 b - - 9 5"
+          "fenAfter": "8/8/8/pkr5/8/7R/K7/8 b - - 9 5",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Reposition the rook while preserving checks and distance.\n\nPlay Rh3."
         },
         {
           "ply": 10,
@@ -5461,7 +5627,8 @@
           "moveSan": "Rb3+",
           "moveUci": "h3b3",
           "fenBefore": "8/8/8/p1r5/1k6/7R/K7/8 w - - 10 6",
-          "fenAfter": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6"
+          "fenAfter": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6",
+          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb3+."
         },
         {
           "ply": 12,
@@ -5477,7 +5644,8 @@
           "moveSan": "Rh3",
           "moveUci": "b3h3",
           "fenBefore": "8/8/8/p1r5/2k5/1R6/K7/8 w - - 12 7",
-          "fenAfter": "8/8/8/p1r5/2k5/7R/K7/8 b - - 13 7"
+          "fenAfter": "8/8/8/p1r5/2k5/7R/K7/8 b - - 13 7",
+          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
         },
         {
           "ply": 14,
@@ -5493,7 +5661,8 @@
           "moveSan": "Rh2",
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/p2r4/2k5/7R/K7/8 w - - 14 8",
-          "fenAfter": "8/8/8/p2r4/2k5/8/K6R/8 b - - 15 8"
+          "fenAfter": "8/8/8/p2r4/2k5/8/K6R/8 b - - 15 8",
+          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh2."
         },
         {
           "ply": 16,

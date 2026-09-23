@@ -19,7 +19,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/8/1k6/8/P7/1K6 w - - 2 2",
-          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/2k5/P7/2K5/8 b - - 0 3"
+          "fenAfter": "8/8/8/8/2k5/P7/2K5/8 b - - 0 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Kb2",
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/3k4/P7/2K5/8 w - - 1 4",
-          "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4"
+          "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Ka2",
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/2k5/8/P7/1K6/8 w - - 3 5",
-          "fenAfter": "8/8/8/2k5/8/P7/K7/8 b - - 4 5"
+          "fenAfter": "8/8/8/2k5/8/P7/K7/8 b - - 4 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Kb1",
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/3k4/8/P7/K7/8 w - - 5 6",
-          "fenAfter": "8/8/8/3k4/8/P7/8/1K6 b - - 6 6"
+          "fenAfter": "8/8/8/3k4/8/P7/8/1K6 b - - 6 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/8/8/P7/8/1K6 w - - 7 7",
-          "fenAfter": "8/8/4k3/8/8/P7/2K5/8 b - - 8 7"
+          "fenAfter": "8/8/4k3/8/8/P7/2K5/8 b - - 8 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Kd3",
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/3k4/8/P7/2K5/8 w - - 9 8",
-          "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8"
+          "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 16,
@@ -147,7 +155,8 @@
           "moveSan": "Kc3",
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/2k5/8/P2K4/8/8 w - - 11 9",
-          "fenAfter": "8/8/8/2k5/8/P1K5/8/8 b - - 12 9"
+          "fenAfter": "8/8/8/2k5/8/P1K5/8/8 b - - 12 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 18,
@@ -163,7 +172,8 @@
           "moveSan": "Kb3",
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/3k4/8/P1K5/8/8 w - - 13 10",
-          "fenAfter": "8/8/8/3k4/8/PK6/8/8 b - - 14 10"
+          "fenAfter": "8/8/8/3k4/8/PK6/8/8 b - - 14 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 20,
@@ -319,7 +329,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1"
+          "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -335,7 +346,8 @@
           "moveSan": "Kc2",
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -351,7 +363,8 @@
           "moveSan": "Kb3",
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/2k5/8/8/P1K5/8 w - - 4 3",
-          "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3"
+          "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 6,
@@ -367,7 +380,8 @@
           "moveSan": "Kb4",
           "moveUci": "b3b4",
           "fenBefore": "8/8/3k4/8/8/1K6/P7/8 w - - 6 4",
-          "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 7 4"
+          "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 7 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 8,
@@ -383,7 +397,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1K6/8/P7/8 w - - 8 5",
-          "fenAfter": "8/2k5/8/1K6/8/8/P7/8 b - - 9 5"
+          "fenAfter": "8/2k5/8/1K6/8/8/P7/8 b - - 9 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 10,
@@ -399,7 +414,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "1k6/8/8/1K6/8/8/P7/8 w - - 10 6",
-          "fenAfter": "1k6/8/1K6/8/8/8/P7/8 b - - 11 6"
+          "fenAfter": "1k6/8/1K6/8/8/8/P7/8 b - - 11 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 12,
@@ -415,7 +431,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "k7/8/1K6/8/8/8/P7/8 w - - 12 7",
-          "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7"
+          "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 14,
@@ -431,7 +448,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "1k6/8/K7/8/8/8/P7/8 w - - 14 8",
-          "fenAfter": "1k6/8/K7/8/P7/8/8/8 b - - 0 8"
+          "fenAfter": "1k6/8/K7/8/P7/8/8/8 b - - 0 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
         },
         {
           "ply": 16,
@@ -447,7 +465,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "k7/8/K7/8/P7/8/8/8 w - - 1 9",
-          "fenAfter": "k7/8/8/1K6/P7/8/8/8 b - - 2 9"
+          "fenAfter": "k7/8/8/1K6/P7/8/8/8 b - - 2 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -463,7 +482,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 3 10",
-          "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 4 10"
+          "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 4 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         },
         {
           "ply": 20,
@@ -655,7 +675,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
-          "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2"
+          "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 3,
@@ -671,7 +692,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 3",
-          "fenAfter": "8/8/8/1k6/8/P7/8/1K6 b - - 2 3"
+          "fenAfter": "8/8/8/1k6/8/P7/8/1K6 b - - 2 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 5,
@@ -687,7 +709,8 @@
           "moveSan": "Kb2",
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/2k5/8/P7/8/1K6 w - - 3 4",
-          "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 4 4"
+          "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 4 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 7,
@@ -703,7 +726,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 5 5",
-          "fenAfter": "8/8/1k6/8/8/PK6/8/8 b - - 6 5"
+          "fenAfter": "8/8/1k6/8/8/PK6/8/8 b - - 6 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 9,
@@ -719,7 +743,8 @@
           "moveSan": "Kc3",
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 11,
@@ -735,7 +760,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/8/P1K5/8/8 w - - 9 7",
-          "fenAfter": "8/8/k7/8/1K6/P7/8/8 b - - 10 7"
+          "fenAfter": "8/8/k7/8/1K6/P7/8/8 b - - 10 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 13,
@@ -751,7 +777,8 @@
           "moveSan": "a4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/1K6/P7/8/8 w - - 11 8",
-          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 8"
+          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 15,
@@ -767,7 +794,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/PK6/8/8/8 w - - 1 9",
-          "fenAfter": "8/2k5/8/P7/1K6/8/8/8 b - - 0 9"
+          "fenAfter": "8/2k5/8/P7/1K6/8/8/8 b - - 0 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
         },
         {
           "ply": 17,
@@ -783,7 +811,8 @@
           "moveSan": "Kc4",
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/P7/1K6/8/8/8 w - - 1 10",
-          "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10"
+          "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 19,
@@ -799,7 +828,8 @@
           "moveSan": "Kb5",
           "moveUci": "c4b5",
           "fenBefore": "8/8/3k4/P7/2K5/8/8/8 w - - 3 11",
-          "fenAfter": "8/8/3k4/PK6/8/8/8/8 b - - 4 11"
+          "fenAfter": "8/8/3k4/PK6/8/8/8/8 b - - 4 11",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         }
       ],
       "planCheckpoints": [],
@@ -990,7 +1020,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
-          "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2"
+          "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1006,7 +1037,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/2k5/8/8/P7/8/8/K7 w - - 1 3",
-          "fenAfter": "8/2k5/8/8/P7/8/8/1K6 b - - 2 3"
+          "fenAfter": "8/2k5/8/8/P7/8/8/1K6 b - - 2 3",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
         },
         {
           "ply": 5,
@@ -1022,7 +1054,8 @@
           "moveSan": "Kc1",
           "moveUci": "b1c1",
           "fenBefore": "8/3k4/8/8/P7/8/8/1K6 w - - 3 4",
-          "fenAfter": "8/3k4/8/8/P7/8/8/2K5 b - - 4 4"
+          "fenAfter": "8/3k4/8/8/P7/8/8/2K5 b - - 4 4",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
         },
         {
           "ply": 7,
@@ -1038,7 +1071,8 @@
           "moveSan": "Kc2",
           "moveUci": "c1c2",
           "fenBefore": "8/8/2k5/8/P7/8/8/2K5 w - - 5 5",
-          "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5"
+          "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 9,
@@ -1054,7 +1088,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/3k4/8/8/P7/8/2K5/8 w - - 7 6",
-          "fenAfter": "8/3k4/8/8/P7/2K5/8/8 b - - 8 6"
+          "fenAfter": "8/3k4/8/8/P7/2K5/8/8 b - - 8 6",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 11,
@@ -1070,7 +1105,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/2k5/8/8/P7/2K5/8/8 w - - 9 7",
-          "fenAfter": "8/2k5/8/8/P7/8/2K5/8 b - - 10 7"
+          "fenAfter": "8/2k5/8/8/P7/8/2K5/8 b - - 10 7",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 13,
@@ -1086,7 +1122,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 11 8",
-          "fenAfter": "8/1k6/8/8/P7/2K5/8/8 b - - 12 8"
+          "fenAfter": "8/1k6/8/8/P7/2K5/8/8 b - - 12 8",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 15,
@@ -1102,7 +1139,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/k7/8/8/P7/2K5/8/8 w - - 13 9",
-          "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9"
+          "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 17,
@@ -1118,7 +1156,8 @@
           "moveSan": "Kc4",
           "moveUci": "b4c4",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 15 10",
-          "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 16 10"
+          "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 16 10",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 19,
@@ -1134,7 +1173,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 17 11",
-          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 18 11"
+          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 18 11",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         }
       ],
       "planCheckpoints": [],
@@ -1304,7 +1344,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
-          "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2"
+          "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1320,7 +1361,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "k7/8/8/8/P7/8/8/K7 w - - 1 3",
-          "fenAfter": "k7/8/8/8/P7/8/1K6/8 b - - 2 3"
+          "fenAfter": "k7/8/8/8/P7/8/1K6/8 b - - 2 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 5,
@@ -1336,7 +1378,8 @@
           "moveSan": "Ka3",
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/8/P7/8/1K6/8 w - - 3 4",
-          "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4"
+          "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 7,
@@ -1352,7 +1395,8 @@
           "moveSan": "Kb3",
           "moveUci": "a3b3",
           "fenBefore": "8/8/1k6/8/P7/K7/8/8 w - - 5 5",
-          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 6 5"
+          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 6 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
         },
         {
           "ply": 9,
@@ -1368,7 +1412,8 @@
           "moveSan": "Ka3",
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/k7/P7/1K6/8/8 w - - 7 6",
-          "fenAfter": "8/8/8/k7/P7/K7/8/8 b - - 8 6"
+          "fenAfter": "8/8/8/k7/P7/K7/8/8 b - - 8 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 11,
@@ -1384,7 +1429,8 @@
           "moveSan": "Kb2",
           "moveUci": "a3b2",
           "fenBefore": "8/8/k7/8/P7/K7/8/8 w - - 9 7",
-          "fenAfter": "8/8/k7/8/P7/8/1K6/8 b - - 10 7"
+          "fenAfter": "8/8/k7/8/P7/8/1K6/8 b - - 10 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 13,
@@ -1400,7 +1446,8 @@
           "moveSan": "Kb1",
           "moveUci": "b2b1",
           "fenBefore": "8/k7/8/8/P7/8/1K6/8 w - - 11 8",
-          "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8"
+          "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 15,
@@ -1416,7 +1463,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/8/1k6/8/P7/8/8/1K6 w - - 13 9",
-          "fenAfter": "8/8/1k6/8/P7/8/2K5/8 b - - 14 9"
+          "fenAfter": "8/8/1k6/8/P7/8/2K5/8 b - - 14 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 17,
@@ -1432,7 +1480,8 @@
           "moveSan": "Kb3",
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 15 10",
-          "fenAfter": "8/1k6/8/8/P7/1K6/8/8 b - - 16 10"
+          "fenAfter": "8/1k6/8/8/P7/1K6/8/8 b - - 16 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 19,
@@ -1448,7 +1497,8 @@
           "moveSan": "Kc2",
           "moveUci": "b3c2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 17 11",
-          "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 18 11"
+          "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 18 11",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         }
       ],
       "planCheckpoints": [],
@@ -1526,7 +1576,8 @@
           "moveSan": "Kb1+",
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kb1+."
         },
         {
           "ply": 2,
@@ -1542,7 +1593,8 @@
           "moveSan": "Ka1",
           "moveUci": "b1a1",
           "fenBefore": "8/8/8/8/k7/8/P7/1K6 w - - 2 2",
-          "fenAfter": "8/8/8/8/k7/8/P7/K7 b - - 3 2"
+          "fenAfter": "8/8/8/8/k7/8/P7/K7 b - - 3 2",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
         },
         {
           "ply": 4,
@@ -1558,7 +1610,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 4 3",
-          "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 3"
+          "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 3",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 6,
@@ -1574,7 +1627,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 4",
-          "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4"
+          "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 8,
@@ -1590,7 +1644,8 @@
           "moveSan": "Kc2",
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
-          "fenAfter": "8/8/8/8/k7/P7/2K5/8 b - - 4 5"
+          "fenAfter": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -1606,7 +1661,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 0 6",
-          "fenAfter": "8/8/8/8/8/k1K5/8/8 b - - 1 6"
+          "fenAfter": "8/8/8/8/8/k1K5/8/8 b - - 1 6",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -1622,7 +1678,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/8/8 w - - 2 7",
-          "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7"
+          "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 14,
@@ -1638,7 +1695,8 @@
           "moveSan": "Kc5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/k7/2K5/8/8/8 w - - 4 8",
-          "fenAfter": "8/8/8/k1K5/8/8/8/8 b - - 5 8"
+          "fenAfter": "8/8/8/k1K5/8/8/8/8 b - - 5 8",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 16,
@@ -1654,7 +1712,8 @@
           "moveSan": "Kc6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/k7/2K5/8/8/8/8 w - - 6 9",
-          "fenAfter": "8/8/k1K5/8/8/8/8/8 b - - 7 9"
+          "fenAfter": "8/8/k1K5/8/8/8/8/8 b - - 7 9",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -1670,7 +1729,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/k7/8/8/8/8 w - - 8 10",
-          "fenAfter": "8/8/8/k2K4/8/8/8/8 b - - 9 10"
+          "fenAfter": "8/8/8/k2K4/8/8/8/8 b - - 9 10",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 20,
@@ -1833,7 +1893,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
-          "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1"
+          "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1849,7 +1910,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/k7/8/8/8/PK6/8 w - - 2 2",
-          "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2"
+          "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 4,
@@ -1865,7 +1927,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/1K6/P7/8 w - - 4 3",
-          "fenAfter": "8/8/8/k7/8/PK6/8/8 b - - 0 3"
+          "fenAfter": "8/8/8/k7/8/PK6/8/8 b - - 0 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
         },
         {
           "ply": 6,
@@ -1881,7 +1944,8 @@
           "moveSan": "Kb2",
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 1 4",
-          "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4"
+          "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 8,
@@ -1897,7 +1961,8 @@
           "moveSan": "Ka2",
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
-          "fenAfter": "8/8/8/8/k7/P7/K7/8 b - - 4 5"
+          "fenAfter": "8/8/8/8/k7/P7/K7/8 b - - 4 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
         },
         {
           "ply": 10,
@@ -1913,7 +1978,8 @@
           "moveSan": "Kb2",
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/k7/8/P7/K7/8 w - - 5 6",
-          "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6"
+          "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 12,
@@ -1929,7 +1995,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 7 7",
-          "fenAfter": "8/8/1k6/8/8/P1K5/8/8 b - - 8 7"
+          "fenAfter": "8/8/1k6/8/8/P1K5/8/8 b - - 8 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 14,
@@ -1945,7 +2012,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/k7/8/P1K5/8/8 w - - 9 8",
-          "fenAfter": "8/8/8/k7/8/P7/2K5/8 b - - 10 8"
+          "fenAfter": "8/8/8/k7/8/P7/2K5/8 b - - 10 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 16,
@@ -1961,7 +2029,8 @@
           "moveSan": "Kc1",
           "moveUci": "c2c1",
           "fenBefore": "8/8/1k6/8/8/P7/2K5/8 w - - 11 9",
-          "fenAfter": "8/8/1k6/8/8/P7/8/2K5 b - - 12 9"
+          "fenAfter": "8/8/1k6/8/8/P7/8/2K5 b - - 12 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
         },
         {
           "ply": 18,
@@ -1977,7 +2046,8 @@
           "moveSan": "Kb1",
           "moveUci": "c1b1",
           "fenBefore": "8/8/8/k7/8/P7/8/2K5 w - - 13 10",
-          "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10"
+          "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 20,
@@ -2161,7 +2231,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1"
+          "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -2177,7 +2248,8 @@
           "moveSan": "Ka2",
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/8/8/P1k5/8/K7 w - - 1 2",
-          "fenAfter": "8/8/8/8/8/P1k5/K7/8 b - - 2 2"
+          "fenAfter": "8/8/8/8/8/P1k5/K7/8 b - - 2 2",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
         },
         {
           "ply": 4,
@@ -2193,7 +2265,8 @@
           "moveSan": "Kb2",
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/2k5/P7/K7/8 w - - 3 3",
-          "fenAfter": "8/8/8/8/2k5/P7/1K6/8 b - - 4 3"
+          "fenAfter": "8/8/8/8/2k5/P7/1K6/8 b - - 4 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 6,
@@ -2209,7 +2282,8 @@
           "moveSan": "Kc1",
           "moveUci": "b2c1",
           "fenBefore": "8/8/8/1k6/8/P7/1K6/8 w - - 5 4",
-          "fenAfter": "8/8/8/1k6/8/P7/8/2K5 b - - 6 4"
+          "fenAfter": "8/8/8/1k6/8/P7/8/2K5 b - - 6 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
         },
         {
           "ply": 8,
@@ -2225,7 +2299,8 @@
           "moveSan": "Kb2",
           "moveUci": "c1b2",
           "fenBefore": "8/8/k7/8/8/P7/8/2K5 w - - 7 5",
-          "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5"
+          "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 10,
@@ -2241,7 +2316,8 @@
           "moveSan": "Kb1",
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/k7/8/P7/1K6/8 w - - 9 6",
-          "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 10 6"
+          "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 10 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 12,
@@ -2257,7 +2333,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/1k6/8/P7/8/1K6 w - - 11 7",
-          "fenAfter": "8/8/8/1k6/8/P7/2K5/8 b - - 12 7"
+          "fenAfter": "8/8/8/1k6/8/P7/2K5/8 b - - 12 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 14,
@@ -2273,7 +2350,8 @@
           "moveSan": "Kb3",
           "moveUci": "c2b3",
           "fenBefore": "8/8/k7/8/8/P7/2K5/8 w - - 13 8",
-          "fenAfter": "8/8/k7/8/8/PK6/8/8 b - - 14 8"
+          "fenAfter": "8/8/k7/8/8/PK6/8/8 b - - 14 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 16,
@@ -2289,7 +2367,8 @@
           "moveSan": "a4+",
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 15 9",
-          "fenAfter": "8/8/8/1k6/P7/1K6/8/8 b - - 0 9"
+          "fenAfter": "8/8/8/1k6/P7/1K6/8/8 b - - 0 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Give check and make the king move before it can organise any counterplay.\n\nPlay a4+."
         },
         {
           "ply": 18,
@@ -2305,7 +2384,8 @@
           "moveSan": "Kb4",
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/P7/1K6/8/8 w - - 1 10",
-          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 2 10"
+          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 2 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 20,
@@ -2427,7 +2507,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
-          "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2"
+          "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 3,
@@ -2443,7 +2524,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/4k3/8/PK6/8 w - - 3 3",
-          "fenAfter": "8/8/8/8/4k3/1K6/P7/8 b - - 4 3"
+          "fenAfter": "8/8/8/8/4k3/1K6/P7/8 b - - 4 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 5,
@@ -2459,7 +2541,8 @@
           "moveSan": "Ka4",
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/3k4/8/1K6/P7/8 w - - 5 4",
-          "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4"
+          "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 7,
@@ -2475,7 +2558,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/4k3/8/K7/8/P7/8 w - - 7 5",
-          "fenAfter": "8/8/4k3/K7/8/8/P7/8 b - - 8 5"
+          "fenAfter": "8/8/4k3/K7/8/8/P7/8 b - - 8 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 9,
@@ -2491,7 +2575,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/3k4/8/K7/8/8/P7/8 w - - 9 6",
-          "fenAfter": "8/3k4/1K6/8/8/8/P7/8 b - - 10 6"
+          "fenAfter": "8/3k4/1K6/8/8/8/P7/8 b - - 10 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 11,
@@ -2507,7 +2592,8 @@
           "moveSan": "Ka7",
           "moveUci": "b6a7",
           "fenBefore": "2k5/8/1K6/8/8/8/P7/8 w - - 11 7",
-          "fenAfter": "2k5/K7/8/8/8/8/P7/8 b - - 12 7"
+          "fenAfter": "2k5/K7/8/8/8/8/P7/8 b - - 12 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
         },
         {
           "ply": 13,
@@ -2523,7 +2609,8 @@
           "moveSan": "Ka6",
           "moveUci": "a7a6",
           "fenBefore": "8/K1k5/8/8/8/8/P7/8 w - - 13 8",
-          "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8"
+          "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 15,
@@ -2539,7 +2626,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/K1k5/8/8/8/P7/8 w - - 15 9",
-          "fenAfter": "8/8/K1k5/8/8/P7/8/8 b - - 0 9"
+          "fenAfter": "8/8/K1k5/8/8/P7/8/8 b - - 0 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
         },
         {
           "ply": 17,
@@ -2555,7 +2643,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "8/2k5/K7/8/8/P7/8/8 w - - 1 10",
-          "fenAfter": "8/2k5/8/1K6/8/P7/8/8 b - - 2 10"
+          "fenAfter": "8/2k5/8/1K6/8/P7/8/8 b - - 2 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 19,
@@ -2571,7 +2660,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/8/P7/8/8 w - - 3 11",
-          "fenAfter": "8/1k6/8/K7/8/P7/8/8 b - - 4 11"
+          "fenAfter": "8/1k6/8/K7/8/P7/8/8 b - - 4 11",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         }
       ],
       "planCheckpoints": [],
@@ -2629,7 +2719,8 @@
           "moveSan": "Kb3",
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
-          "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2"
+          "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 3,
@@ -2645,7 +2736,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/1k6/8/1K6/P7/8 w - - 3 3",
-          "fenAfter": "8/8/8/1k6/8/PK6/8/8 b - - 0 3"
+          "fenAfter": "8/8/8/1k6/8/PK6/8/8 b - - 0 3",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 5,
@@ -2661,7 +2753,8 @@
           "moveSan": "Kb2",
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/2k5/8/PK6/8/8 w - - 1 4",
-          "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 2 4"
+          "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 2 4",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 7,
@@ -2677,7 +2770,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/8 w - - 3 5",
-          "fenAfter": "8/8/2k5/8/8/P1K5/8/8 b - - 4 5"
+          "fenAfter": "8/8/2k5/8/8/P1K5/8/8 b - - 4 5",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 9,
@@ -2693,7 +2787,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/8/1k6/8/8/P1K5/8/8 w - - 5 6",
-          "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 6 6"
+          "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 6 6",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 11,
@@ -2709,7 +2804,8 @@
           "moveSan": "Kc4",
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 7 7",
-          "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7"
+          "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 13,
@@ -2725,7 +2821,8 @@
           "moveSan": "a4",
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/8/2K5/P7/8/8 w - - 9 8",
-          "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 0 8"
+          "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 0 8",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
         },
         {
           "ply": 15,
@@ -2741,7 +2838,8 @@
           "moveSan": "Kb4",
           "moveUci": "c4b4",
           "fenBefore": "1k6/8/8/8/P1K5/8/8/8 w - - 1 9",
-          "fenAfter": "1k6/8/8/8/PK6/8/8/8 b - - 2 9"
+          "fenAfter": "1k6/8/8/8/PK6/8/8/8 b - - 2 9",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 17,
@@ -2757,7 +2855,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 3 10",
-          "fenAfter": "8/k7/8/1K6/P7/8/8/8 b - - 4 10"
+          "fenAfter": "8/k7/8/1K6/P7/8/8/8 b - - 4 10",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 19,
@@ -2773,7 +2872,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 5 11",
-          "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11"
+          "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         }
       ],
       "planCheckpoints": [],
@@ -2880,7 +2980,8 @@
           "moveSan": "Ka4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
-          "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2"
+          "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 3,
@@ -2896,7 +2997,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/2k5/K7/8/P7/8 w - - 3 3",
-          "fenAfter": "8/8/8/K1k5/8/8/P7/8 b - - 4 3"
+          "fenAfter": "8/8/8/K1k5/8/8/P7/8 b - - 4 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 5,
@@ -2912,7 +3014,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/2k5/8/P7/8 w - - 5 4",
-          "fenAfter": "8/8/1K6/8/2k5/8/P7/8 b - - 6 4"
+          "fenAfter": "8/8/1K6/8/2k5/8/P7/8 b - - 6 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 7,
@@ -2928,7 +3031,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/1k6/8/P7/8 w - - 7 5",
-          "fenAfter": "8/8/K7/8/1k6/8/P7/8 b - - 8 5"
+          "fenAfter": "8/8/K7/8/1k6/8/P7/8 b - - 8 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka6."
         },
         {
           "ply": 9,
@@ -2944,7 +3048,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/K7/8/k7/8/P7/8 w - - 9 6",
-          "fenAfter": "8/8/K7/8/k7/P7/8/8 b - - 0 6"
+          "fenAfter": "8/8/K7/8/k7/P7/8/8 b - - 0 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 11,
@@ -2960,7 +3065,8 @@
           "moveSan": "Ka5",
           "moveUci": "a6a5",
           "fenBefore": "8/8/K7/8/8/k7/8/8 w - - 0 7",
-          "fenAfter": "8/8/8/K7/8/k7/8/8 b - - 1 7"
+          "fenAfter": "8/8/8/K7/8/k7/8/8 b - - 1 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 13,
@@ -2976,7 +3082,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/8/1k6/8/8 w - - 2 8",
-          "fenAfter": "8/8/1K6/8/8/1k6/8/8 b - - 3 8"
+          "fenAfter": "8/8/1K6/8/8/1k6/8/8 b - - 3 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 15,
@@ -2992,7 +3099,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1K6/8/2k5/8/8/8 w - - 4 9",
-          "fenAfter": "8/1K6/8/8/2k5/8/8/8 b - - 5 9"
+          "fenAfter": "8/1K6/8/8/2k5/8/8/8 b - - 5 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
         },
         {
           "ply": 17,
@@ -3008,7 +3116,8 @@
           "moveSan": "Ka6",
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/8/3k4/8/8 w - - 6 10",
-          "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10"
+          "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 19,
@@ -3024,7 +3133,8 @@
           "moveSan": "Kb7",
           "moveUci": "a6b7",
           "fenBefore": "8/8/K7/8/8/8/2k5/8 w - - 8 11",
-          "fenAfter": "8/1K6/8/8/8/8/2k5/8 b - - 9 11"
+          "fenAfter": "8/1K6/8/8/8/8/2k5/8 b - - 9 11",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         }
       ],
       "planCheckpoints": [],
@@ -3110,7 +3220,8 @@
           "moveSan": "Kb5",
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
-          "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2"
+          "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 3,
@@ -3126,7 +3237,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/1k6/8/8 w - - 2 3",
-          "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 3 3"
+          "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 3 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 5,
@@ -3142,7 +3254,8 @@
           "moveSan": "Kd6",
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2K5/8/2k5/8/8 w - - 4 4",
-          "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 5 4"
+          "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 5 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 7,
@@ -3158,7 +3271,8 @@
           "moveSan": "Ke6",
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/8/3k4/8/8/8 w - - 6 5",
-          "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5"
+          "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 9,
@@ -3174,7 +3288,8 @@
           "moveSan": "Kd6",
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/4k3/8/8/8 w - - 8 6",
-          "fenAfter": "8/8/3K4/8/4k3/8/8/8 b - - 9 6"
+          "fenAfter": "8/8/3K4/8/4k3/8/8/8 b - - 9 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 11,
@@ -3190,7 +3305,8 @@
           "moveSan": "Kc5",
           "moveUci": "d6c5",
           "fenBefore": "8/8/3K4/8/5k2/8/8/8 w - - 10 7",
-          "fenAfter": "8/8/8/2K5/5k2/8/8/8 b - - 11 7"
+          "fenAfter": "8/8/8/2K5/5k2/8/8/8 b - - 11 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 13,
@@ -3206,7 +3322,8 @@
           "moveSan": "Kc4",
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2K3k1/8/8/8/8 w - - 12 8",
-          "fenAfter": "8/8/8/6k1/2K5/8/8/8 b - - 13 8"
+          "fenAfter": "8/8/8/6k1/2K5/8/8/8 b - - 13 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 15,
@@ -3222,7 +3339,8 @@
           "moveSan": "Kd3",
           "moveUci": "c4d3",
           "fenBefore": "8/8/6k1/8/2K5/8/8/8 w - - 14 9",
-          "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9"
+          "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 17,
@@ -3238,7 +3356,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/8/8/3K4/8/8 w - - 16 10",
-          "fenAfter": "8/5k2/8/8/3K4/8/8/8 b - - 17 10"
+          "fenAfter": "8/5k2/8/8/3K4/8/8/8 b - - 17 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 19,
@@ -3254,7 +3373,8 @@
           "moveSan": "Ke5",
           "moveUci": "d4e5",
           "fenBefore": "8/6k1/8/8/3K4/8/8/8 w - - 18 11",
-          "fenAfter": "8/6k1/8/4K3/8/8/8/8 b - - 19 11"
+          "fenAfter": "8/6k1/8/4K3/8/8/8/8 b - - 19 11",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
         }
       ],
       "planCheckpoints": [],
@@ -3275,7 +3395,8 @@
           "moveSan": "Kc2",
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1"
+          "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3291,7 +3412,8 @@
           "moveSan": "Kb2",
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/2k5/8/PK6/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/2k5/8/PK6/8 b - - 3 2",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 4,
@@ -3307,7 +3429,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
-          "fenAfter": "8/8/8/2k5/8/2K5/P7/8 b - - 5 3"
+          "fenAfter": "8/8/8/2k5/8/2K5/P7/8 b - - 5 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -3323,7 +3446,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/1k6/8/2K5/P7/8 w - - 6 4",
-          "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4"
+          "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 8,
@@ -3339,7 +3463,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/8/k7/8/8/8/P1K5/8 w - - 8 5",
-          "fenAfter": "8/8/k7/8/P7/8/2K5/8 b - - 0 5"
+          "fenAfter": "8/8/k7/8/P7/8/2K5/8 b - - 0 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
         },
         {
           "ply": 10,
@@ -3355,7 +3480,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/8/1k6/8/P7/8/2K5/8 w - - 1 6",
-          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6"
+          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -3371,7 +3497,8 @@
           "moveSan": "Kb3",
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/2k5/P7/2K5/8/8 w - - 3 7",
-          "fenAfter": "8/8/8/2k5/P7/1K6/8/8 b - - 4 7"
+          "fenAfter": "8/8/8/2k5/P7/1K6/8/8 b - - 4 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 14,
@@ -3387,7 +3514,8 @@
           "moveSan": "Kb2",
           "moveUci": "b3b2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 5 8",
-          "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8"
+          "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 16,
@@ -3403,7 +3531,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/P7/8/1K6/8 w - - 7 9",
-          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9"
+          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
         },
         {
           "ply": 18,
@@ -3419,7 +3548,8 @@
           "moveSan": "Kc3",
           "moveUci": "b3c3",
           "fenBefore": "8/k7/8/8/P7/1K6/8/8 w - - 9 10",
-          "fenAfter": "8/k7/8/8/P7/2K5/8/8 b - - 10 10"
+          "fenAfter": "8/k7/8/8/P7/2K5/8/8 b - - 10 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 20,
@@ -3568,7 +3698,8 @@
           "moveSan": "Ka3",
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
-          "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1"
+          "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 2,
@@ -3584,7 +3715,8 @@
           "moveSan": "Ka4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/K7/P7/8 w - - 2 2",
-          "fenAfter": "8/8/1k6/8/K7/8/P7/8 b - - 3 2"
+          "fenAfter": "8/8/1k6/8/K7/8/P7/8 b - - 3 2",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka4."
         },
         {
           "ply": 4,
@@ -3600,7 +3732,8 @@
           "moveSan": "Kb4",
           "moveUci": "a4b4",
           "fenBefore": "8/8/k7/8/K7/8/P7/8 w - - 4 3",
-          "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3"
+          "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 6,
@@ -3616,7 +3749,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 6 4",
-          "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 0 4"
+          "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 0 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a3."
         },
         {
           "ply": 8,
@@ -3632,7 +3766,8 @@
           "moveSan": "a4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 1 5",
-          "fenAfter": "8/8/2k5/8/PK6/8/8/8 b - - 0 5"
+          "fenAfter": "8/8/2k5/8/PK6/8/8/8 b - - 0 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 10,
@@ -3648,7 +3783,8 @@
           "moveSan": "Kc3",
           "moveUci": "b4c3",
           "fenBefore": "8/8/1k6/8/PK6/8/8/8 w - - 1 6",
-          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6"
+          "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -3664,7 +3800,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/P7/2K5/8/8 w - - 3 7",
-          "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7"
+          "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 14,
@@ -3680,7 +3817,8 @@
           "moveSan": "Kc4",
           "moveUci": "b4c4",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 5 8",
-          "fenAfter": "8/k7/8/8/P1K5/8/8/8 b - - 6 8"
+          "fenAfter": "8/k7/8/8/P1K5/8/8/8 b - - 6 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 16,
@@ -3696,7 +3834,8 @@
           "moveSan": "Kb3",
           "moveUci": "c4b3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 7 9",
-          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9"
+          "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 18,
@@ -3712,7 +3851,8 @@
           "moveSan": "Kc4",
           "moveUci": "b3c4",
           "fenBefore": "8/8/k7/8/P7/1K6/8/8 w - - 9 10",
-          "fenAfter": "8/8/k7/8/P1K5/8/8/8 b - - 10 10"
+          "fenAfter": "8/8/k7/8/P1K5/8/8/8 b - - 10 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -3827,7 +3967,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
-          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2"
+          "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -3843,7 +3984,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 1 3",
-          "fenAfter": "8/1k6/8/1K6/P7/8/8/8 b - - 2 3"
+          "fenAfter": "8/1k6/8/1K6/P7/8/8/8 b - - 2 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 5,
@@ -3859,7 +4001,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K6/P7/8/8/8 w - - 3 4",
-          "fenAfter": "2k5/8/2K5/8/P7/8/8/8 b - - 4 4"
+          "fenAfter": "2k5/8/2K5/8/P7/8/8/8 b - - 4 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 7,
@@ -3875,7 +4018,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/8/P7/8/8/8 w - - 5 5",
-          "fenAfter": "1k6/8/1K6/8/P7/8/8/8 b - - 6 5"
+          "fenAfter": "1k6/8/1K6/8/P7/8/8/8 b - - 6 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 9,
@@ -3891,7 +4035,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/1K6/8/P7/8/8/8 w - - 7 6",
-          "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 6"
+          "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Advance the pawn while the pieces still support its route.\n\nPlay a5."
         },
         {
           "ply": 11,
@@ -3907,7 +4052,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 1 7",
-          "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 7"
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a6."
         },
         {
           "ply": 13,
@@ -3923,7 +4069,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "k7/8/PK6/8/8/8/8/8 w - - 1 8",
-          "fenAfter": "k7/8/P7/2K5/8/8/8/8 b - - 2 8"
+          "fenAfter": "k7/8/P7/2K5/8/8/8/8 b - - 2 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 15,
@@ -3939,7 +4086,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/k7/P7/2K5/8/8/8/8 w - - 3 9",
-          "fenAfter": "8/k7/P7/1K6/8/8/8/8 b - - 4 9"
+          "fenAfter": "8/k7/P7/1K6/8/8/8/8 b - - 4 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 17,
@@ -3955,7 +4103,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "k7/8/P7/1K6/8/8/8/8 w - - 5 10",
-          "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10"
+          "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 19,
@@ -3971,7 +4120,8 @@
           "moveSan": "Kb4",
           "moveUci": "a5b4",
           "fenBefore": "8/k7/P7/K7/8/8/8/8 w - - 7 11",
-          "fenAfter": "8/k7/P7/8/1K6/8/8/8 b - - 8 11"
+          "fenAfter": "8/k7/P7/8/1K6/8/8/8 b - - 8 11",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         }
       ],
       "planCheckpoints": [],
@@ -4056,7 +4206,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1"
+          "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Advance the pawn while the pieces still support its route.\n\nPlay a4."
         },
         {
           "ply": 2,
@@ -4072,7 +4223,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P7/1k6/8/K7 w - - 1 2",
-          "fenAfter": "8/8/8/P7/8/1k6/8/K7 b - - 0 2"
+          "fenAfter": "8/8/8/P7/8/1k6/8/K7 b - - 0 2",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
         },
         {
           "ply": 4,
@@ -4088,7 +4240,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/k7/8/8/K7 w - - 1 3",
-          "fenAfter": "8/8/P7/8/k7/8/8/K7 b - - 0 3"
+          "fenAfter": "8/8/P7/8/k7/8/8/K7 b - - 0 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Gain a rank with the pawn, but keep the escort close.\n\nPlay a6."
         },
         {
           "ply": 6,
@@ -4104,7 +4257,8 @@
           "moveSan": "a7",
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/1k6/8/8/8/K7 w - - 1 4",
-          "fenAfter": "8/P7/8/1k6/8/8/8/K7 b - - 0 4"
+          "fenAfter": "8/P7/8/1k6/8/8/8/K7 b - - 0 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a7."
         },
         {
           "ply": 8,
@@ -4120,7 +4274,8 @@
           "moveSan": "a8=Q",
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/8/2k5/8/8/K7 w - - 1 5",
-          "fenAfter": "Q7/8/8/8/2k5/8/8/K7 b - - 0 5"
+          "fenAfter": "Q7/8/8/8/2k5/8/8/K7 b - - 0 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay a8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4268,7 +4423,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -4284,7 +4440,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/3k4/PK6/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/1K1k4/P7/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/8/1K1k4/P7/8 b - - 3 2",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 4,
@@ -4300,7 +4457,8 @@
           "moveSan": "Kc4",
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/8/8/1K2k3/P7/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/2K5/4k3/P7/8 b - - 5 3"
+          "fenAfter": "8/8/8/8/2K5/4k3/P7/8 b - - 5 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 6,
@@ -4316,7 +4474,8 @@
           "moveSan": "a4",
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/2K5/8/P3k3/8 w - - 6 4",
-          "fenAfter": "8/8/8/8/P1K5/8/4k3/8 b - - 0 4"
+          "fenAfter": "8/8/8/8/P1K5/8/4k3/8 b - - 0 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a4."
         },
         {
           "ply": 8,
@@ -4332,7 +4491,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P1K5/8/8/3k4 w - - 1 5",
-          "fenAfter": "8/8/8/P7/2K5/8/8/3k4 b - - 0 5"
+          "fenAfter": "8/8/8/P7/2K5/8/8/3k4 b - - 0 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a5."
         },
         {
           "ply": 10,
@@ -4348,7 +4508,8 @@
           "moveSan": "Kb3",
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 1 6",
-          "fenAfter": "8/8/8/P7/8/1K6/8/2k5 b - - 2 6"
+          "fenAfter": "8/8/8/P7/8/1K6/8/2k5 b - - 2 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -4364,7 +4525,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/8/1K6/3k4/8 w - - 3 7",
-          "fenAfter": "8/8/P7/8/8/1K6/3k4/8 b - - 0 7"
+          "fenAfter": "8/8/P7/8/8/1K6/3k4/8 b - - 0 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
         },
         {
           "ply": 14,
@@ -4380,7 +4542,8 @@
           "moveSan": "Ka4",
           "moveUci": "b3a4",
           "fenBefore": "8/8/P7/8/8/1K6/8/3k4 w - - 1 8",
-          "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8"
+          "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 16,
@@ -4396,7 +4559,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/P7/8/K7/8/3k4/8 w - - 3 9",
-          "fenAfter": "8/8/P7/K7/8/8/3k4/8 b - - 4 9"
+          "fenAfter": "8/8/P7/K7/8/8/3k4/8 b - - 4 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 18,
@@ -4412,7 +4576,8 @@
           "moveSan": "a7",
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/K7/8/8/2k5/8 w - - 5 10",
-          "fenAfter": "8/P7/8/K7/8/8/2k5/8 b - - 0 10"
+          "fenAfter": "8/P7/8/K7/8/8/2k5/8 b - - 0 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Gain a rank with the pawn, but keep the escort close.\n\nPlay a7."
         },
         {
           "ply": 20,
@@ -4596,7 +4761,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1"
+          "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -4612,7 +4778,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K1k4/8/P7/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/1K1k4/P7/8/8 b - - 0 2"
+          "fenAfter": "8/8/8/8/1K1k4/P7/8/8 b - - 0 2",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
         },
         {
           "ply": 4,
@@ -4628,7 +4795,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3k4/1K6/P7/8/8 w - - 1 3",
-          "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3"
+          "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -4644,7 +4812,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/8/P7/8/8 w - - 3 4",
-          "fenAfter": "8/8/1K1k4/8/8/P7/8/8 b - - 4 4"
+          "fenAfter": "8/8/1K1k4/8/8/P7/8/8 b - - 4 4",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -4660,7 +4829,8 @@
           "moveSan": "a4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/1K2k3/8/8/P7/8/8 w - - 5 5",
-          "fenAfter": "8/8/1K2k3/8/P7/8/8/8 b - - 0 5"
+          "fenAfter": "8/8/1K2k3/8/P7/8/8/8 b - - 0 5",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 10,
@@ -4676,7 +4846,8 @@
           "moveSan": "Ka7",
           "moveUci": "b6a7",
           "fenBefore": "8/5k2/1K6/8/P7/8/8/8 w - - 1 6",
-          "fenAfter": "8/K4k2/8/8/P7/8/8/8 b - - 2 6"
+          "fenAfter": "8/K4k2/8/8/P7/8/8/8 b - - 2 6",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
         },
         {
           "ply": 12,
@@ -4692,7 +4863,8 @@
           "moveSan": "Ka8",
           "moveUci": "a7a8",
           "fenBefore": "8/K7/6k1/8/P7/8/8/8 w - - 3 7",
-          "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7"
+          "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka8."
         },
         {
           "ply": 14,
@@ -4708,7 +4880,8 @@
           "moveSan": "Kb7",
           "moveUci": "a8b7",
           "fenBefore": "K7/8/5k2/8/P7/8/8/8 w - - 5 8",
-          "fenAfter": "8/1K6/5k2/8/P7/8/8/8 b - - 6 8"
+          "fenAfter": "8/1K6/5k2/8/P7/8/8/8 b - - 6 8",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 16,
@@ -4724,7 +4897,8 @@
           "moveSan": "Kc6",
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/6k1/P7/8/8/8 w - - 7 9",
-          "fenAfter": "8/8/2K5/6k1/P7/8/8/8 b - - 8 9"
+          "fenAfter": "8/8/2K5/6k1/P7/8/8/8 b - - 8 9",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -4740,7 +4914,8 @@
           "moveSan": "Kc5",
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K4k/8/P7/8/8/8 w - - 9 10",
-          "fenAfter": "8/8/7k/2K5/P7/8/8/8 b - - 10 10"
+          "fenAfter": "8/8/7k/2K5/P7/8/8/8 b - - 10 10",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 20,
@@ -4938,7 +5113,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1"
+          "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -4954,7 +5130,8 @@
           "moveSan": "Ka5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/K7/P7/2k5/8 w - - 1 2",
-          "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2"
+          "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 4,
@@ -4970,7 +5147,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
-          "fenAfter": "8/8/8/1K6/8/P7/8/2k5 b - - 4 3"
+          "fenAfter": "8/8/8/1K6/8/P7/8/2k5 b - - 4 3",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -4986,7 +5164,8 @@
           "moveSan": "Kc5",
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/P7/8/3k4 w - - 5 4",
-          "fenAfter": "8/8/8/2K5/8/P7/8/3k4 b - - 6 4"
+          "fenAfter": "8/8/8/2K5/8/P7/8/3k4 b - - 6 4",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 8,
@@ -5002,7 +5181,8 @@
           "moveSan": "Kc6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/8/P7/4k3/8 w - - 7 5",
-          "fenAfter": "8/8/2K5/8/8/P7/4k3/8 b - - 8 5"
+          "fenAfter": "8/8/2K5/8/8/P7/4k3/8 b - - 8 5",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -5018,7 +5198,8 @@
           "moveSan": "Kc5",
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/P7/5k2/8 w - - 9 6",
-          "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6"
+          "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 12,
@@ -5034,7 +5215,8 @@
           "moveSan": "Kb5",
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K5/8/P7/8/4k3 w - - 11 7",
-          "fenAfter": "8/8/8/1K6/8/P7/8/4k3 b - - 12 7"
+          "fenAfter": "8/8/8/1K6/8/P7/8/4k3 b - - 12 7",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 14,
@@ -5050,7 +5232,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "8/8/8/1K6/8/P7/3k4/8 w - - 13 8",
-          "fenAfter": "8/8/K7/8/8/P7/3k4/8 b - - 14 8"
+          "fenAfter": "8/8/K7/8/8/P7/3k4/8 b - - 14 8",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka6."
         },
         {
           "ply": 16,
@@ -5066,7 +5249,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/8/P7/4k3/8 w - - 15 9",
-          "fenAfter": "8/8/1K6/8/8/P7/4k3/8 b - - 16 9"
+          "fenAfter": "8/8/1K6/8/8/P7/4k3/8 b - - 16 9",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 18,
@@ -5082,7 +5266,8 @@
           "moveSan": "Ka6",
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/8/P7/8/5k2 w - - 17 10",
-          "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10"
+          "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 20,
@@ -5238,7 +5423,8 @@
           "moveSan": "a3",
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1"
+          "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -5254,7 +5440,8 @@
           "moveSan": "Ka5",
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1K6/P7/2k5/8 w - - 1 2",
-          "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2"
+          "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 4,
@@ -5270,7 +5457,8 @@
           "moveSan": "a4",
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
-          "fenAfter": "8/8/8/K7/P7/8/8/2k5 b - - 0 3"
+          "fenAfter": "8/8/8/K7/P7/8/8/2k5 b - - 0 3",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 6,
@@ -5286,7 +5474,8 @@
           "moveSan": "Kb4",
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/K7/P7/8/8/3k4 w - - 1 4",
-          "fenAfter": "8/8/8/8/PK6/8/8/3k4 b - - 2 4"
+          "fenAfter": "8/8/8/8/PK6/8/8/3k4 b - - 2 4",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 8,
@@ -5302,7 +5491,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/PK6/8/3k4/8 w - - 3 5",
-          "fenAfter": "8/8/8/P7/1K6/8/3k4/8 b - - 0 5"
+          "fenAfter": "8/8/8/P7/1K6/8/3k4/8 b - - 0 5",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a5."
         },
         {
           "ply": 10,
@@ -5318,7 +5508,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/P7/1K6/8/8/2k5 w - - 1 6",
-          "fenAfter": "8/8/8/PK6/8/8/8/2k5 b - - 2 6"
+          "fenAfter": "8/8/8/PK6/8/8/8/2k5 b - - 2 6",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -5334,7 +5525,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "8/8/8/PK6/8/8/3k4/8 w - - 3 7",
-          "fenAfter": "8/8/8/P7/2K5/8/3k4/8 b - - 4 7"
+          "fenAfter": "8/8/8/P7/2K5/8/3k4/8 b - - 4 7",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 14,
@@ -5350,7 +5542,8 @@
           "moveSan": "Kb4",
           "moveUci": "c4b4",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 5 8",
-          "fenAfter": "8/8/8/P7/1K6/8/8/2k5 b - - 6 8"
+          "fenAfter": "8/8/8/P7/1K6/8/8/2k5 b - - 6 8",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 16,
@@ -5366,7 +5559,8 @@
           "moveSan": "Ka4",
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/P7/1K6/8/3k4/8 w - - 7 9",
-          "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9"
+          "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9",
+          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 18,
@@ -5382,7 +5576,8 @@
           "moveSan": "Kb4",
           "moveUci": "a4b4",
           "fenBefore": "8/8/8/P7/K7/8/2k5/8 w - - 9 10",
-          "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 10 10"
+          "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 10 10",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 20,

@@ -36,7 +36,8 @@
           "moveSan": "Kd5",
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/6Q1/8/4p3/3k4 w - - 2 2",
-          "fenAfter": "8/8/8/3K4/6Q1/8/4p3/3k4 b - - 3 2"
+          "fenAfter": "8/8/8/3K4/6Q1/8/4p3/3k4 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 4,
@@ -52,7 +53,8 @@
           "moveSan": "Ke4",
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/6Q1/8/4p3/4k3 w - - 4 3",
-          "fenAfter": "8/8/8/8/4K1Q1/8/4p3/4k3 b - - 5 3"
+          "fenAfter": "8/8/8/8/4K1Q1/8/4p3/4k3 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
         },
         {
           "ply": 6,
@@ -68,7 +70,8 @@
           "moveSan": "Qg2",
           "moveUci": "g4g2",
           "fenBefore": "8/8/8/8/4K1Q1/8/3kp3/8 w - - 6 4",
-          "fenAfter": "8/8/8/8/4K3/8/3kp1Q1/8 b - - 7 4"
+          "fenAfter": "8/8/8/8/4K3/8/3kp1Q1/8 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qg2."
         },
         {
           "ply": 8,
@@ -84,7 +87,8 @@
           "moveSan": "Qf3",
           "moveUci": "g2f3",
           "fenBefore": "8/8/8/8/4K3/8/4p1Q1/3k4 w - - 8 5",
-          "fenAfter": "8/8/8/8/4K3/5Q2/4p3/3k4 b - - 9 5"
+          "fenAfter": "8/8/8/8/4K3/5Q2/4p3/3k4 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qf3."
         },
         {
           "ply": 10,
@@ -100,7 +104,8 @@
           "moveSan": "Kd3",
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4K3/5Q2/4p3/4k3 w - - 10 6",
-          "fenAfter": "8/8/8/8/8/3K1Q2/4p3/4k3 b - - 11 6"
+          "fenAfter": "8/8/8/8/8/3K1Q2/4p3/4k3 b - - 11 6",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -116,7 +121,8 @@
           "moveSan": "Qxe2+",
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/8/8/3K1Q2/4p3/3k4 w - - 12 7",
-          "fenAfter": "8/8/8/8/8/3K4/4Q3/3k4 b - - 0 7"
+          "fenAfter": "8/8/8/8/8/3K4/4Q3/3k4 b - - 0 7",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxe2+."
         },
         {
           "ply": 14,
@@ -270,7 +276,8 @@
           "moveSan": "Qg2",
           "moveUci": "h2g2",
           "fenBefore": "8/4K3/8/8/8/8/3kp2Q/8 w - - 2 2",
-          "fenAfter": "8/4K3/8/8/8/8/3kp1Q1/8 b - - 3 2"
+          "fenAfter": "8/4K3/8/8/8/8/3kp1Q1/8 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qg2."
         },
         {
           "ply": 4,
@@ -286,7 +293,8 @@
           "moveSan": "Qg1+",
           "moveUci": "g2g1",
           "fenBefore": "8/4K3/8/8/8/4k3/4p1Q1/8 w - - 4 3",
-          "fenAfter": "8/4K3/8/8/8/4k3/4p3/6Q1 b - - 5 3"
+          "fenAfter": "8/4K3/8/8/8/4k3/4p3/6Q1 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qg1+."
         },
         {
           "ply": 6,
@@ -302,7 +310,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/4K3/8/8/5k2/8/4p3/6Q1 w - - 6 4",
-          "fenAfter": "8/8/3K4/8/5k2/8/4p3/6Q1 b - - 7 4"
+          "fenAfter": "8/8/3K4/8/5k2/8/4p3/6Q1 b - - 7 4",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 8,
@@ -318,7 +327,8 @@
           "moveSan": "Qf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/3K4/8/4k3/8/4p3/6Q1 w - - 8 5",
-          "fenAfter": "8/8/3K4/8/4k3/8/4pQ2/8 b - - 9 5"
+          "fenAfter": "8/8/3K4/8/4k3/8/4pQ2/8 b - - 9 5",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf2."
         },
         {
           "ply": 10,
@@ -334,7 +344,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/8/8/3k4/4pQ2/8 w - - 10 6",
-          "fenAfter": "8/8/8/3K4/8/3k4/4pQ2/8 b - - 11 6"
+          "fenAfter": "8/8/8/3K4/8/3k4/4pQ2/8 b - - 11 6",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 12,
@@ -350,7 +361,8 @@
           "moveSan": "Kd4",
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/8/3kpQ2/8 w - - 12 7",
-          "fenAfter": "8/8/8/8/3K4/8/3kpQ2/8 b - - 13 7"
+          "fenAfter": "8/8/8/8/3K4/8/3kpQ2/8 b - - 13 7",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 14,
@@ -366,7 +378,8 @@
           "moveSan": "Kd3",
           "moveUci": "d4d3",
           "fenBefore": "8/8/8/8/3K4/8/4pQ2/3k4 w - - 14 8",
-          "fenAfter": "8/8/8/8/8/3K4/4pQ2/3k4 b - - 15 8"
+          "fenAfter": "8/8/8/8/8/3K4/4pQ2/3k4 b - - 15 8",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
         },
         {
           "ply": 16,
@@ -382,7 +395,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/8/8/3K4/5Q2/3kn3 w - - 0 9",
-          "fenAfter": "8/8/8/8/3K4/8/5Q2/3kn3 b - - 1 9"
+          "fenAfter": "8/8/8/8/3K4/8/5Q2/3kn3 b - - 1 9",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 18,
@@ -398,7 +412,8 @@
           "moveSan": "Kc3",
           "moveUci": "d4c3",
           "fenBefore": "8/8/8/8/3K4/8/2n2Q2/3k4 w - - 2 10",
-          "fenAfter": "8/8/8/8/8/2K5/2n2Q2/3k4 b - - 3 10"
+          "fenAfter": "8/8/8/8/8/2K5/2n2Q2/3k4 b - - 3 10",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 20,
@@ -552,7 +567,8 @@
           "moveSan": "Qe6+",
           "moveUci": "c4e6",
           "fenBefore": "3K4/8/8/8/2Q5/8/3p4/4k3 w - - 2 2",
-          "fenAfter": "3K4/8/4Q3/8/8/8/3p4/4k3 b - - 3 2"
+          "fenAfter": "3K4/8/4Q3/8/8/8/3p4/4k3 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe6+."
         },
         {
           "ply": 4,
@@ -568,7 +584,8 @@
           "moveSan": "Qd5",
           "moveUci": "e6d5",
           "fenBefore": "3K4/8/4Q3/8/8/8/3p1k2/8 w - - 4 3",
-          "fenAfter": "3K4/8/8/3Q4/8/8/3p1k2/8 b - - 5 3"
+          "fenAfter": "3K4/8/8/3Q4/8/8/3p1k2/8 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qd5."
         },
         {
           "ply": 6,
@@ -584,7 +601,8 @@
           "moveSan": "Qxd1",
           "moveUci": "d5d1",
           "fenBefore": "3K4/8/8/3Q4/8/8/5k2/3n4 w - - 0 4",
-          "fenAfter": "3K4/8/8/8/8/8/5k2/3Q4 b - - 0 4"
+          "fenAfter": "3K4/8/8/8/8/8/5k2/3Q4 b - - 0 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Qxd1."
         },
         {
           "ply": 8,
@@ -600,7 +618,8 @@
           "moveSan": "Qe1+",
           "moveUci": "d1e1",
           "fenBefore": "3K4/8/8/8/8/4k3/8/3Q4 w - - 1 5",
-          "fenAfter": "3K4/8/8/8/8/4k3/8/4Q3 b - - 2 5"
+          "fenAfter": "3K4/8/8/8/8/4k3/8/4Q3 b - - 2 5",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe1+."
         },
         {
           "ply": 10,
@@ -616,7 +635,8 @@
           "moveSan": "Kd7",
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/8/8/8/5k2/8/4Q3 w - - 3 6",
-          "fenAfter": "8/3K4/8/8/8/5k2/8/4Q3 b - - 4 6"
+          "fenAfter": "8/3K4/8/8/8/5k2/8/4Q3 b - - 4 6",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -632,7 +652,8 @@
           "moveSan": "Ke6",
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/8/8/5k2/8/8/4Q3 w - - 5 7",
-          "fenAfter": "8/8/4K3/8/5k2/8/8/4Q3 b - - 6 7"
+          "fenAfter": "8/8/4K3/8/5k2/8/8/4Q3 b - - 6 7",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
         },
         {
           "ply": 14,
@@ -648,7 +669,8 @@
           "moveSan": "Qe3",
           "moveUci": "e1e3",
           "fenBefore": "8/8/4K3/8/6k1/8/8/4Q3 w - - 7 8",
-          "fenAfter": "8/8/4K3/8/6k1/4Q3/8/8 b - - 8 8"
+          "fenAfter": "8/8/4K3/8/6k1/4Q3/8/8 b - - 8 8",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
         },
         {
           "ply": 16,
@@ -664,7 +686,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/7k/8/4Q3/8/8 w - - 9 9",
-          "fenAfter": "8/8/8/5K1k/8/4Q3/8/8 b - - 10 9"
+          "fenAfter": "8/8/8/5K1k/8/4Q3/8/8 b - - 10 9",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 18,
@@ -680,7 +703,8 @@
           "moveSan": "Qb3",
           "moveUci": "e3b3",
           "fenBefore": "8/8/8/5K2/7k/4Q3/8/8 w - - 11 10",
-          "fenAfter": "8/8/8/5K2/7k/1Q6/8/8 b - - 12 10"
+          "fenAfter": "8/8/8/5K2/7k/1Q6/8/8 b - - 12 10",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qb3."
         },
         {
           "ply": 20,
@@ -827,7 +851,8 @@
           "moveSan": "Qe6+",
           "moveUci": "c6e6",
           "fenBefore": "8/3K4/2Q5/8/8/8/3p4/4k3 w - - 2 2",
-          "fenAfter": "8/3K4/4Q3/8/8/8/3p4/4k3 b - - 3 2"
+          "fenAfter": "8/3K4/4Q3/8/8/8/3p4/4k3 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qe6+."
         },
         {
           "ply": 4,
@@ -843,7 +868,8 @@
           "moveSan": "Qc4+",
           "moveUci": "e6c4",
           "fenBefore": "8/3K4/4Q3/8/8/8/3p4/5k2 w - - 4 3",
-          "fenAfter": "8/3K4/8/8/2Q5/8/3p4/5k2 b - - 5 3"
+          "fenAfter": "8/3K4/8/8/2Q5/8/3p4/5k2 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc4+."
         },
         {
           "ply": 6,
@@ -859,7 +885,8 @@
           "moveSan": "Qh4+",
           "moveUci": "c4h4",
           "fenBefore": "8/3K4/8/8/2Q5/8/3p4/4k3 w - - 6 4",
-          "fenAfter": "8/3K4/8/8/7Q/8/3p4/4k3 b - - 7 4"
+          "fenAfter": "8/3K4/8/8/7Q/8/3p4/4k3 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh4+."
         },
         {
           "ply": 8,
@@ -875,7 +902,8 @@
           "moveSan": "Qe4+",
           "moveUci": "h4e4",
           "fenBefore": "8/3K4/8/8/7Q/8/3pk3/8 w - - 8 5",
-          "fenAfter": "8/3K4/8/8/4Q3/8/3pk3/8 b - - 9 5"
+          "fenAfter": "8/3K4/8/8/4Q3/8/3pk3/8 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
         },
         {
           "ply": 10,
@@ -891,7 +919,8 @@
           "moveSan": "Qd3+",
           "moveUci": "e4d3",
           "fenBefore": "8/3K4/8/8/4Q3/8/3p4/5k2 w - - 10 6",
-          "fenAfter": "8/3K4/8/8/8/3Q4/3p4/5k2 b - - 11 6"
+          "fenAfter": "8/3K4/8/8/8/3Q4/3p4/5k2 b - - 11 6",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qd3+."
         },
         {
           "ply": 12,
@@ -907,7 +936,8 @@
           "moveSan": "Qxd2+",
           "moveUci": "d3d2",
           "fenBefore": "8/3K4/8/8/8/3Q4/3p2k1/8 w - - 12 7",
-          "fenAfter": "8/3K4/8/8/8/8/3Q2k1/8 b - - 0 7"
+          "fenAfter": "8/3K4/8/8/8/8/3Q2k1/8 b - - 0 7",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Qxd2+."
         },
         {
           "ply": 14,
@@ -923,7 +953,8 @@
           "moveSan": "Kc6",
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/8/8/6k1/3Q4/8 w - - 1 8",
-          "fenAfter": "8/8/2K5/8/8/6k1/3Q4/8 b - - 2 8"
+          "fenAfter": "8/8/2K5/8/8/6k1/3Q4/8 b - - 2 8",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -939,7 +970,8 @@
           "moveSan": "Kd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/6k1/8/3Q4/8 w - - 3 9",
-          "fenAfter": "8/8/8/3K4/6k1/8/3Q4/8 b - - 4 9"
+          "fenAfter": "8/8/8/3K4/6k1/8/3Q4/8 b - - 4 9",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -955,7 +987,8 @@
           "moveSan": "Ke4",
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/8/6k1/3Q4/8 w - - 5 10",
-          "fenAfter": "8/8/8/8/4K3/6k1/3Q4/8 b - - 6 10"
+          "fenAfter": "8/8/8/8/4K3/6k1/3Q4/8 b - - 6 10",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 20,
@@ -971,7 +1004,8 @@
           "moveSan": "Qg2",
           "moveUci": "d2g2",
           "fenBefore": "8/8/8/8/4K2k/8/3Q4/8 w - - 7 11",
-          "fenAfter": "8/8/8/8/4K2k/8/6Q1/8 b - - 8 11"
+          "fenAfter": "8/8/8/8/4K2k/8/6Q1/8 b - - 8 11",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg2."
         },
         {
           "ply": 22,
@@ -987,7 +1021,8 @@
           "moveSan": "Kf5",
           "moveUci": "e4f5",
           "fenBefore": "8/8/8/7k/4K3/8/6Q1/8 w - - 9 12",
-          "fenAfter": "8/8/8/5K1k/8/8/6Q1/8 b - - 10 12"
+          "fenAfter": "8/8/8/5K1k/8/8/6Q1/8 b - - 10 12",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 24,
@@ -1134,7 +1169,8 @@
           "moveSan": "Qe5",
           "moveUci": "g5e5",
           "fenBefore": "8/1K6/8/6Q1/8/8/1p6/k7 w - - 2 2",
-          "fenAfter": "8/1K6/8/4Q3/8/8/1p6/k7 b - - 3 2"
+          "fenAfter": "8/1K6/8/4Q3/8/8/1p6/k7 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe5."
         },
         {
           "ply": 4,
@@ -1150,7 +1186,8 @@
           "moveSan": "Qe2",
           "moveUci": "e5e2",
           "fenBefore": "8/1K6/8/4Q3/8/8/kp6/8 w - - 4 3",
-          "fenAfter": "8/1K6/8/8/8/8/kp2Q3/8 b - - 5 3"
+          "fenAfter": "8/1K6/8/8/8/8/kp2Q3/8 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe2."
         },
         {
           "ply": 6,
@@ -1166,7 +1203,8 @@
           "moveSan": "Qe3+",
           "moveUci": "e2e3",
           "fenBefore": "8/1K6/8/8/8/k7/1p2Q3/8 w - - 6 4",
-          "fenAfter": "8/1K6/8/8/8/k3Q3/1p6/8 b - - 7 4"
+          "fenAfter": "8/1K6/8/8/8/k3Q3/1p6/8 b - - 7 4",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe3+."
         },
         {
           "ply": 8,
@@ -1182,7 +1220,8 @@
           "moveSan": "Qf4+",
           "moveUci": "e3f4",
           "fenBefore": "8/1K6/8/8/k7/4Q3/1p6/8 w - - 8 5",
-          "fenAfter": "8/1K6/8/8/k4Q2/8/1p6/8 b - - 9 5"
+          "fenAfter": "8/1K6/8/8/k4Q2/8/1p6/8 b - - 9 5",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf4+."
         },
         {
           "ply": 10,
@@ -1198,7 +1237,8 @@
           "moveSan": "Qd4",
           "moveUci": "f4d4",
           "fenBefore": "8/1K6/8/1k6/5Q2/8/1p6/8 w - - 10 6",
-          "fenAfter": "8/1K6/8/1k6/3Q4/8/1p6/8 b - - 11 6"
+          "fenAfter": "8/1K6/8/1k6/3Q4/8/1p6/8 b - - 11 6",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd4."
         },
         {
           "ply": 12,
@@ -1214,7 +1254,8 @@
           "moveSan": "Qb6+",
           "moveUci": "d4b6",
           "fenBefore": "8/1K6/8/1k6/3Q4/8/8/1q6 w - - 0 7",
-          "fenAfter": "8/1K6/1Q6/1k6/8/8/8/1q6 b - - 1 7"
+          "fenAfter": "8/1K6/1Q6/1k6/8/8/8/1q6 b - - 1 7",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb6+."
         },
         {
           "ply": 14,
@@ -1230,7 +1271,8 @@
           "moveSan": "Qxb1",
           "moveUci": "b6b1",
           "fenBefore": "8/1K6/1Q6/8/2k5/8/8/1q6 w - - 2 8",
-          "fenAfter": "8/1K6/8/8/2k5/8/8/1Q6 b - - 0 8"
+          "fenAfter": "8/1K6/8/8/2k5/8/8/1Q6 b - - 0 8",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxb1."
         },
         {
           "ply": 16,
@@ -1246,7 +1288,8 @@
           "moveSan": "Qe1",
           "moveUci": "b1e1",
           "fenBefore": "8/1K6/8/8/3k4/8/8/1Q6 w - - 1 9",
-          "fenAfter": "8/1K6/8/8/3k4/8/8/4Q3 b - - 2 9"
+          "fenAfter": "8/1K6/8/8/3k4/8/8/4Q3 b - - 2 9",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qe1."
         },
         {
           "ply": 18,
@@ -1262,7 +1305,8 @@
           "moveSan": "Qe3",
           "moveUci": "e1e3",
           "fenBefore": "8/1K6/8/3k4/8/8/8/4Q3 w - - 3 10",
-          "fenAfter": "8/1K6/8/3k4/8/4Q3/8/8 b - - 4 10"
+          "fenAfter": "8/1K6/8/3k4/8/4Q3/8/8 b - - 4 10",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
         },
         {
           "ply": 20,
@@ -1278,7 +1322,8 @@
           "moveSan": "Qg5",
           "moveUci": "e3g5",
           "fenBefore": "8/1K6/3k4/8/8/4Q3/8/8 w - - 5 11",
-          "fenAfter": "8/1K6/3k4/6Q1/8/8/8/8 b - - 6 11"
+          "fenAfter": "8/1K6/3k4/6Q1/8/8/8/8 b - - 6 11",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qg5."
         },
         {
           "ply": 22,
@@ -1294,7 +1339,8 @@
           "moveSan": "Kc7",
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/4k3/6Q1/8/8/8/8 w - - 7 12",
-          "fenAfter": "8/2K5/4k3/6Q1/8/8/8/8 b - - 8 12"
+          "fenAfter": "8/2K5/4k3/6Q1/8/8/8/8 b - - 8 12",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 24,
@@ -1310,7 +1356,8 @@
           "moveSan": "Kd6",
           "moveUci": "c7d6",
           "fenBefore": "8/2K2k2/8/6Q1/8/8/8/8 w - - 9 13",
-          "fenAfter": "8/5k2/3K4/6Q1/8/8/8/8 b - - 10 13"
+          "fenAfter": "8/5k2/3K4/6Q1/8/8/8/8 b - - 10 13",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 26,
@@ -1326,7 +1373,8 @@
           "moveSan": "Ke6",
           "moveUci": "d6e6",
           "fenBefore": "5k2/8/3K4/6Q1/8/8/8/8 w - - 11 14",
-          "fenAfter": "5k2/8/4K3/6Q1/8/8/8/8 b - - 12 14"
+          "fenAfter": "5k2/8/4K3/6Q1/8/8/8/8 b - - 12 14",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
         },
         {
           "ply": 28,
@@ -1438,7 +1486,8 @@
           "moveSan": "Qf6",
           "moveUci": "c6f6",
           "fenBefore": "8/1K6/2Q5/8/8/8/1p6/k7 w - - 2 2",
-          "fenAfter": "8/1K6/5Q2/8/8/8/1p6/k7 b - - 3 2"
+          "fenAfter": "8/1K6/5Q2/8/8/8/1p6/k7 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf6."
         },
         {
           "ply": 4,
@@ -1454,7 +1503,8 @@
           "moveSan": "Qa6+",
           "moveUci": "f6a6",
           "fenBefore": "8/1K6/5Q2/8/8/8/kp6/8 w - - 4 3",
-          "fenAfter": "8/1K6/Q7/8/8/8/kp6/8 b - - 5 3"
+          "fenAfter": "8/1K6/Q7/8/8/8/kp6/8 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qa6+."
         },
         {
           "ply": 6,
@@ -1470,7 +1520,8 @@
           "moveSan": "Qa4",
           "moveUci": "a6a4",
           "fenBefore": "8/1K6/Q7/8/8/8/1p6/1k6 w - - 6 4",
-          "fenAfter": "8/1K6/8/8/Q7/8/1p6/1k6 b - - 7 4"
+          "fenAfter": "8/1K6/8/8/Q7/8/1p6/1k6 b - - 7 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qa4."
         },
         {
           "ply": 8,
@@ -1486,7 +1537,8 @@
           "moveSan": "Qc4+",
           "moveUci": "a4c4",
           "fenBefore": "8/1K6/8/8/Q7/8/1p6/2k5 w - - 8 5",
-          "fenAfter": "8/1K6/8/8/2Q5/8/1p6/2k5 b - - 9 5"
+          "fenAfter": "8/1K6/8/8/2Q5/8/1p6/2k5 b - - 9 5",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc4+."
         },
         {
           "ply": 10,
@@ -1502,7 +1554,8 @@
           "moveSan": "Qd3+",
           "moveUci": "c4d3",
           "fenBefore": "8/1K6/8/8/2Q5/8/1p6/3k4 w - - 10 6",
-          "fenAfter": "8/1K6/8/8/8/3Q4/1p6/3k4 b - - 11 6"
+          "fenAfter": "8/1K6/8/8/8/3Q4/1p6/3k4 b - - 11 6",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd3+."
         },
         {
           "ply": 12,
@@ -1518,7 +1571,8 @@
           "moveSan": "Qf1+",
           "moveUci": "d3f1",
           "fenBefore": "8/1K6/8/8/8/3Q4/1p6/2k5 w - - 12 7",
-          "fenAfter": "8/1K6/8/8/8/8/1p6/2k2Q2 b - - 13 7"
+          "fenAfter": "8/1K6/8/8/8/8/1p6/2k2Q2 b - - 13 7",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf1+."
         },
         {
           "ply": 14,
@@ -1534,7 +1588,8 @@
           "moveSan": "Qf5",
           "moveUci": "f1f5",
           "fenBefore": "8/1K6/8/8/8/8/1p1k4/5Q2 w - - 14 8",
-          "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 15 8"
+          "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 15 8",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qf5."
         },
         {
           "ply": 16,
@@ -1550,7 +1605,8 @@
           "moveSan": "Qe4",
           "moveUci": "f5e4",
           "fenBefore": "8/1K6/8/5Q2/8/2k5/1p6/8 w - - 16 9",
-          "fenAfter": "8/1K6/8/8/4Q3/2k5/1p6/8 b - - 17 9"
+          "fenAfter": "8/1K6/8/8/4Q3/2k5/1p6/8 b - - 17 9",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
         },
         {
           "ply": 18,
@@ -1566,7 +1622,8 @@
           "moveSan": "Qb1",
           "moveUci": "e4b1",
           "fenBefore": "8/1K6/8/8/4Q3/8/1p1k4/8 w - - 18 10",
-          "fenAfter": "8/1K6/8/8/8/8/1p1k4/1Q6 b - - 19 10"
+          "fenAfter": "8/1K6/8/8/8/8/1p1k4/1Q6 b - - 19 10",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qb1."
         },
         {
           "ply": 20,
@@ -1582,7 +1639,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/8/1p2k3/1Q6 w - - 20 11",
-          "fenAfter": "8/K7/8/8/8/8/1p2k3/1Q6 b - - 21 11"
+          "fenAfter": "8/K7/8/8/8/8/1p2k3/1Q6 b - - 21 11",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 22,
@@ -1598,7 +1656,8 @@
           "moveSan": "Ka6",
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/8/5k2/1p6/1Q6 w - - 22 12",
-          "fenAfter": "8/8/K7/8/8/5k2/1p6/1Q6 b - - 23 12"
+          "fenAfter": "8/8/K7/8/8/5k2/1p6/1Q6 b - - 23 12",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
         },
         {
           "ply": 24,
@@ -1614,7 +1673,8 @@
           "moveSan": "Qc2+",
           "moveUci": "b1c2",
           "fenBefore": "8/8/K7/8/8/8/1p2k3/1Q6 w - - 24 13",
-          "fenAfter": "8/8/K7/8/8/8/1pQ1k3/8 b - - 25 13"
+          "fenAfter": "8/8/K7/8/8/8/1pQ1k3/8 b - - 25 13",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc2+."
         },
         {
           "ply": 26,
@@ -1630,7 +1690,8 @@
           "moveSan": "Qxb2",
           "moveUci": "c2b2",
           "fenBefore": "8/8/K7/8/8/8/1pQ5/5k2 w - - 26 14",
-          "fenAfter": "8/8/K7/8/8/8/1Q6/5k2 b - - 0 14"
+          "fenAfter": "8/8/K7/8/8/8/1Q6/5k2 b - - 0 14",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb2."
         },
         {
           "ply": 28,
@@ -1646,7 +1707,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "8/8/K7/8/8/8/1Q6/6k1 w - - 1 15",
-          "fenAfter": "8/8/8/1K6/8/8/1Q6/6k1 b - - 2 15"
+          "fenAfter": "8/8/8/1K6/8/8/1Q6/6k1 b - - 2 15",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 30,
@@ -1778,7 +1840,8 @@
           "moveSan": "Qd3",
           "moveUci": "d6d3",
           "fenBefore": "8/4K3/3Q4/8/8/8/4p3/5k2 w - - 2 2",
-          "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 3 2"
+          "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd3."
         },
         {
           "ply": 4,
@@ -1794,7 +1857,8 @@
           "moveSan": "Qf5+",
           "moveUci": "d3f5",
           "fenBefore": "8/4K3/8/8/8/3Q4/4pk2/8 w - - 4 3",
-          "fenAfter": "8/4K3/8/5Q2/8/8/4pk2/8 b - - 5 3"
+          "fenAfter": "8/4K3/8/5Q2/8/8/4pk2/8 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf5+."
         },
         {
           "ply": 6,
@@ -1810,7 +1874,8 @@
           "moveSan": "Qd5",
           "moveUci": "f5d5",
           "fenBefore": "8/4K3/8/5Q2/8/8/4p3/4k3 w - - 6 4",
-          "fenAfter": "8/4K3/8/3Q4/8/8/4p3/4k3 b - - 7 4"
+          "fenAfter": "8/4K3/8/3Q4/8/8/4p3/4k3 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd5."
         },
         {
           "ply": 8,
@@ -1826,7 +1891,8 @@
           "moveSan": "Qd2",
           "moveUci": "d5d2",
           "fenBefore": "8/4K3/8/3Q4/8/8/4pk2/8 w - - 8 5",
-          "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 9 5"
+          "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd2."
         },
         {
           "ply": 10,
@@ -1842,7 +1908,8 @@
           "moveSan": "Ke6",
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/8/5k2/3Qp3/8 w - - 10 6",
-          "fenAfter": "8/8/4K3/8/8/5k2/3Qp3/8 b - - 11 6"
+          "fenAfter": "8/8/4K3/8/8/5k2/3Qp3/8 b - - 11 6",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 12,
@@ -1858,7 +1925,8 @@
           "moveSan": "Ke5",
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/8/8/8/3Qpk2/8 w - - 12 7",
-          "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 13 7"
+          "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 13 7",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -1874,7 +1942,8 @@
           "moveSan": "Qf4+",
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 14 8",
-          "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 15 8"
+          "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 15 8",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf4+."
         },
         {
           "ply": 16,
@@ -1890,7 +1959,8 @@
           "moveSan": "Qe3",
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/4K3/5Q2/8/4p1k1/8 w - - 16 9",
-          "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 17 9"
+          "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 17 9",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe3."
         },
         {
           "ply": 18,
@@ -1906,7 +1976,8 @@
           "moveSan": "Qf3+",
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/4K3/8/4Q3/4p3/5k2 w - - 18 10",
-          "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 19 10"
+          "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 19 10",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf3+."
         },
         {
           "ply": 20,
@@ -1922,7 +1993,8 @@
           "moveSan": "Kd4",
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4K3/8/5Q2/4p3/4k3 w - - 20 11",
-          "fenAfter": "8/8/8/8/3K4/5Q2/4p3/4k3 b - - 21 11"
+          "fenAfter": "8/8/8/8/3K4/5Q2/4p3/4k3 b - - 21 11",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 22,
@@ -1938,7 +2010,8 @@
           "moveSan": "Qd3+",
           "moveUci": "f3d3",
           "fenBefore": "8/8/8/8/3K4/5Q2/3kp3/8 w - - 22 12",
-          "fenAfter": "8/8/8/8/3K4/3Q4/3kp3/8 b - - 23 12"
+          "fenAfter": "8/8/8/8/3K4/3Q4/3kp3/8 b - - 23 12",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qd3+."
         },
         {
           "ply": 24,
@@ -1954,7 +2027,8 @@
           "moveSan": "Ke3",
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3K4/3Q4/4p3/4k3 w - - 24 13",
-          "fenAfter": "8/8/8/8/8/3QK3/4p3/4k3 b - - 25 13"
+          "fenAfter": "8/8/8/8/8/3QK3/4p3/4k3 b - - 25 13",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
         },
         {
           "ply": 26,
@@ -1970,7 +2044,8 @@
           "moveSan": "Qxe2+",
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3QK3/4p3/5k2 w - - 26 14",
-          "fenAfter": "8/8/8/8/8/4K3/4Q3/5k2 b - - 0 14"
+          "fenAfter": "8/8/8/8/8/4K3/4Q3/5k2 b - - 0 14",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxe2+."
         },
         {
           "ply": 28,
@@ -1986,7 +2061,8 @@
           "moveSan": "Kf3",
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/8/8/4K3/4Q3/6k1 w - - 1 15",
-          "fenAfter": "8/8/8/8/8/5K2/4Q3/6k1 b - - 2 15"
+          "fenAfter": "8/8/8/8/8/5K2/4Q3/6k1 b - - 2 15",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
         },
         {
           "ply": 30,
@@ -2132,7 +2208,8 @@
           "moveSan": "Qc4",
           "moveUci": "a4c4",
           "fenBefore": "8/4K3/8/8/Q7/8/4p3/5k2 w - - 2 2",
-          "fenAfter": "8/4K3/8/8/2Q5/8/4p3/5k2 b - - 3 2"
+          "fenAfter": "8/4K3/8/8/2Q5/8/4p3/5k2 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc4."
         },
         {
           "ply": 4,
@@ -2148,7 +2225,8 @@
           "moveSan": "Qd4",
           "moveUci": "c4d4",
           "fenBefore": "8/4K3/8/8/2Q5/8/4p3/4k3 w - - 4 3",
-          "fenAfter": "8/4K3/8/8/3Q4/8/4p3/4k3 b - - 5 3"
+          "fenAfter": "8/4K3/8/8/3Q4/8/4p3/4k3 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qd4."
         },
         {
           "ply": 6,
@@ -2164,7 +2242,8 @@
           "moveSan": "Qf4+",
           "moveUci": "d4f4",
           "fenBefore": "8/4K3/8/8/3Q4/8/4p3/5k2 w - - 6 4",
-          "fenAfter": "8/4K3/8/8/5Q2/8/4p3/5k2 b - - 7 4"
+          "fenAfter": "8/4K3/8/8/5Q2/8/4p3/5k2 b - - 7 4",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
         },
         {
           "ply": 8,
@@ -2180,7 +2259,8 @@
           "moveSan": "Qe4+",
           "moveUci": "f4e4",
           "fenBefore": "8/4K3/8/8/5Q2/8/4p1k1/8 w - - 8 5",
-          "fenAfter": "8/4K3/8/8/4Q3/8/4p1k1/8 b - - 9 5"
+          "fenAfter": "8/4K3/8/8/4Q3/8/4p1k1/8 b - - 9 5",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
         },
         {
           "ply": 10,
@@ -2196,7 +2276,8 @@
           "moveSan": "Qf5+",
           "moveUci": "e4f5",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/5k2 w - - 10 6",
-          "fenAfter": "8/4K3/8/5Q2/8/8/4p3/5k2 b - - 11 6"
+          "fenAfter": "8/4K3/8/5Q2/8/8/4p3/5k2 b - - 11 6",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qf5+."
         },
         {
           "ply": 12,
@@ -2212,7 +2293,8 @@
           "moveSan": "Qc2",
           "moveUci": "f5c2",
           "fenBefore": "8/4K3/8/5Q2/8/8/4p3/4k3 w - - 12 7",
-          "fenAfter": "8/4K3/8/8/8/8/2Q1p3/4k3 b - - 13 7"
+          "fenAfter": "8/4K3/8/8/8/8/2Q1p3/4k3 b - - 13 7",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
         },
         {
           "ply": 14,
@@ -2228,7 +2310,8 @@
           "moveSan": "Qd3",
           "moveUci": "c2d3",
           "fenBefore": "8/4K3/8/8/8/8/2Q1p3/5k2 w - - 14 8",
-          "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 15 8"
+          "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 15 8",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd3."
         },
         {
           "ply": 16,
@@ -2244,7 +2327,8 @@
           "moveSan": "Qd2",
           "moveUci": "d3d2",
           "fenBefore": "8/4K3/8/8/8/3Q4/4pk2/8 w - - 16 9",
-          "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 17 9"
+          "fenAfter": "8/4K3/8/8/8/8/3Qpk2/8 b - - 17 9",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd2."
         },
         {
           "ply": 18,
@@ -2260,7 +2344,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/4K3/8/8/8/5k2/3Qp3/8 w - - 18 10",
-          "fenAfter": "8/8/3K4/8/8/5k2/3Qp3/8 b - - 19 10"
+          "fenAfter": "8/8/3K4/8/8/5k2/3Qp3/8 b - - 19 10",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 20,
@@ -2276,7 +2361,8 @@
           "moveSan": "Ke5",
           "moveUci": "d6e5",
           "fenBefore": "8/8/3K4/8/8/8/3Qpk2/8 w - - 20 11",
-          "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 21 11"
+          "fenAfter": "8/8/8/4K3/8/8/3Qpk2/8 b - - 21 11",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
         },
         {
           "ply": 22,
@@ -2292,7 +2378,8 @@
           "moveSan": "Qf4+",
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 22 12",
-          "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 23 12"
+          "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 23 12",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
         },
         {
           "ply": 24,
@@ -2308,7 +2395,8 @@
           "moveSan": "Qe3",
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/4K3/5Q2/8/4p1k1/8 w - - 24 13",
-          "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 25 13"
+          "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 25 13",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qe3."
         },
         {
           "ply": 26,
@@ -2324,7 +2412,8 @@
           "moveSan": "Qf3+",
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/4K3/8/4Q3/4p3/5k2 w - - 26 14",
-          "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 27 14"
+          "fenAfter": "8/8/8/4K3/8/5Q2/4p3/5k2 b - - 27 14",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qf3+."
         },
         {
           "ply": 28,
@@ -2340,7 +2429,8 @@
           "moveSan": "Ke4",
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K3/8/5Q2/4p3/4k3 w - - 28 15",
-          "fenAfter": "8/8/8/8/4K3/5Q2/4p3/4k3 b - - 29 15"
+          "fenAfter": "8/8/8/8/4K3/5Q2/4p3/4k3 b - - 29 15",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
         },
         {
           "ply": 30,
@@ -2479,7 +2569,8 @@
           "moveSan": "Qe6+",
           "moveUci": "g6e6",
           "fenBefore": "8/1K6/6Q1/8/8/8/kp6/8 w - - 2 2",
-          "fenAfter": "8/1K6/4Q3/8/8/8/kp6/8 b - - 3 2"
+          "fenAfter": "8/1K6/4Q3/8/8/8/kp6/8 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qe6+."
         },
         {
           "ply": 4,
@@ -2495,7 +2586,8 @@
           "moveSan": "Qe4+",
           "moveUci": "e6e4",
           "fenBefore": "8/1K6/4Q3/8/8/8/1p6/1k6 w - - 4 3",
-          "fenAfter": "8/1K6/8/8/4Q3/8/1p6/1k6 b - - 5 3"
+          "fenAfter": "8/1K6/8/8/4Q3/8/1p6/1k6 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
         },
         {
           "ply": 6,
@@ -2511,7 +2603,8 @@
           "moveSan": "Qe1+",
           "moveUci": "e4e1",
           "fenBefore": "8/1K6/8/8/4Q3/8/1p6/2k5 w - - 6 4",
-          "fenAfter": "8/1K6/8/8/8/8/1p6/2k1Q3 b - - 7 4"
+          "fenAfter": "8/1K6/8/8/8/8/1p6/2k1Q3 b - - 7 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe1+."
         },
         {
           "ply": 8,
@@ -2527,7 +2620,8 @@
           "moveSan": "Qf2+",
           "moveUci": "e1f2",
           "fenBefore": "8/1K6/8/8/8/8/1pk5/4Q3 w - - 8 5",
-          "fenAfter": "8/1K6/8/8/8/8/1pk2Q2/8 b - - 9 5"
+          "fenAfter": "8/1K6/8/8/8/8/1pk2Q2/8 b - - 9 5",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qf2+."
         },
         {
           "ply": 10,
@@ -2543,7 +2637,8 @@
           "moveSan": "Qc5+",
           "moveUci": "f2c5",
           "fenBefore": "8/1K6/8/8/8/2k5/1p3Q2/8 w - - 10 6",
-          "fenAfter": "8/1K6/8/2Q5/8/2k5/1p6/8 b - - 11 6"
+          "fenAfter": "8/1K6/8/2Q5/8/2k5/1p6/8 b - - 11 6",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc5+."
         },
         {
           "ply": 12,
@@ -2559,7 +2654,8 @@
           "moveSan": "Qf5",
           "moveUci": "c5f5",
           "fenBefore": "8/1K6/8/2Q5/8/8/1p1k4/8 w - - 12 7",
-          "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 13 7"
+          "fenAfter": "8/1K6/8/5Q2/8/8/1p1k4/8 b - - 13 7",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf5."
         },
         {
           "ply": 14,
@@ -2575,7 +2671,8 @@
           "moveSan": "Qc8+",
           "moveUci": "f5c8",
           "fenBefore": "8/1K6/8/5Q2/8/8/1p6/2k5 w - - 14 8",
-          "fenAfter": "2Q5/1K6/8/8/8/8/1p6/2k5 b - - 15 8"
+          "fenAfter": "2Q5/1K6/8/8/8/8/1p6/2k5 b - - 15 8",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc8+."
         },
         {
           "ply": 16,
@@ -2591,7 +2688,8 @@
           "moveSan": "Qc4",
           "moveUci": "c8c4",
           "fenBefore": "2Q5/1K6/8/8/8/8/1p6/1k6 w - - 16 9",
-          "fenAfter": "8/1K6/8/8/2Q5/8/1p6/1k6 b - - 17 9"
+          "fenAfter": "8/1K6/8/8/2Q5/8/1p6/1k6 b - - 17 9",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc4."
         },
         {
           "ply": 18,
@@ -2607,7 +2705,8 @@
           "moveSan": "Qc3",
           "moveUci": "c4c3",
           "fenBefore": "8/1K6/8/8/2Q5/8/1p6/k7 w - - 18 10",
-          "fenAfter": "8/1K6/8/8/8/2Q5/1p6/k7 b - - 19 10"
+          "fenAfter": "8/1K6/8/8/8/2Q5/1p6/k7 b - - 19 10",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc3."
         },
         {
           "ply": 20,
@@ -2623,7 +2722,8 @@
           "moveSan": "Qd2",
           "moveUci": "c3d2",
           "fenBefore": "8/1K6/8/8/8/2Q5/kp6/8 w - - 20 11",
-          "fenAfter": "8/1K6/8/8/8/8/kp1Q4/8 b - - 21 11"
+          "fenAfter": "8/1K6/8/8/8/8/kp1Q4/8 b - - 21 11",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd2."
         },
         {
           "ply": 22,
@@ -2639,7 +2739,8 @@
           "moveSan": "Qd1",
           "moveUci": "d2d1",
           "fenBefore": "8/1K6/8/8/8/k7/1p1Q4/8 w - - 22 12",
-          "fenAfter": "8/1K6/8/8/8/k7/1p6/3Q4 b - - 23 12"
+          "fenAfter": "8/1K6/8/8/8/k7/1p6/3Q4 b - - 23 12",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd1."
         },
         {
           "ply": 24,
@@ -2655,7 +2756,8 @@
           "moveSan": "Qc2",
           "moveUci": "d1c2",
           "fenBefore": "8/1K6/8/8/8/8/kp6/3Q4 w - - 24 13",
-          "fenAfter": "8/1K6/8/8/8/8/kpQ5/8 b - - 25 13"
+          "fenAfter": "8/1K6/8/8/8/8/kpQ5/8 b - - 25 13",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc2."
         },
         {
           "ply": 26,
@@ -2671,7 +2773,8 @@
           "moveSan": "Qa4+",
           "moveUci": "c2a4",
           "fenBefore": "8/1K6/8/8/8/8/1pQ5/k7 w - - 26 14",
-          "fenAfter": "8/1K6/8/8/Q7/8/1p6/k7 b - - 27 14"
+          "fenAfter": "8/1K6/8/8/Q7/8/1p6/k7 b - - 27 14",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qa4+."
         },
         {
           "ply": 28,
@@ -2687,7 +2790,8 @@
           "moveSan": "Qf4",
           "moveUci": "a4f4",
           "fenBefore": "8/1K6/8/8/Q7/8/1p6/1k6 w - - 28 15",
-          "fenAfter": "8/1K6/8/8/5Q2/8/1p6/1k6 b - - 29 15"
+          "fenAfter": "8/1K6/8/8/5Q2/8/1p6/1k6 b - - 29 15",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qf4."
         },
         {
           "ply": 30,
@@ -2791,7 +2895,8 @@
           "moveSan": "Qc3",
           "moveUci": "c4c3",
           "fenBefore": "1K6/8/8/8/2Q5/8/1p6/k7 w - - 2 2",
-          "fenAfter": "1K6/8/8/8/8/2Q5/1p6/k7 b - - 3 2"
+          "fenAfter": "1K6/8/8/8/8/2Q5/1p6/k7 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qc3."
         },
         {
           "ply": 4,
@@ -2807,7 +2912,8 @@
           "moveSan": "Qc2",
           "moveUci": "c3c2",
           "fenBefore": "1K6/8/8/8/8/2Q5/kp6/8 w - - 4 3",
-          "fenAfter": "1K6/8/8/8/8/8/kpQ5/8 b - - 5 3"
+          "fenAfter": "1K6/8/8/8/8/8/kpQ5/8 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qc2."
         },
         {
           "ply": 6,
@@ -2823,7 +2929,8 @@
           "moveSan": "Qa4+",
           "moveUci": "c2a4",
           "fenBefore": "1K6/8/8/8/8/8/1pQ5/k7 w - - 6 4",
-          "fenAfter": "1K6/8/8/8/Q7/8/1p6/k7 b - - 7 4"
+          "fenAfter": "1K6/8/8/8/Q7/8/1p6/k7 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qa4+."
         },
         {
           "ply": 8,
@@ -2839,7 +2946,8 @@
           "moveSan": "Qc6",
           "moveUci": "a4c6",
           "fenBefore": "1K6/8/8/8/Q7/8/1p6/1k6 w - - 8 5",
-          "fenAfter": "1K6/8/2Q5/8/8/8/1p6/1k6 b - - 9 5"
+          "fenAfter": "1K6/8/2Q5/8/8/8/1p6/1k6 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc6."
         },
         {
           "ply": 10,
@@ -2855,7 +2963,8 @@
           "moveSan": "Qa6+",
           "moveUci": "c6a6",
           "fenBefore": "1K6/8/2Q5/8/8/8/kp6/8 w - - 10 6",
-          "fenAfter": "1K6/8/Q7/8/8/8/kp6/8 b - - 11 6"
+          "fenAfter": "1K6/8/Q7/8/8/8/kp6/8 b - - 11 6",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa6+."
         },
         {
           "ply": 12,
@@ -2871,7 +2980,8 @@
           "moveSan": "Qf1",
           "moveUci": "a6f1",
           "fenBefore": "1K6/8/Q7/8/8/1k6/1p6/8 w - - 12 7",
-          "fenAfter": "1K6/8/8/8/8/1k6/1p6/5Q2 b - - 13 7"
+          "fenAfter": "1K6/8/8/8/8/1k6/1p6/5Q2 b - - 13 7",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qf1."
         },
         {
           "ply": 14,
@@ -2887,7 +2997,8 @@
           "moveSan": "Qg2",
           "moveUci": "f1g2",
           "fenBefore": "1K6/8/8/8/8/8/kp6/5Q2 w - - 14 8",
-          "fenAfter": "1K6/8/8/8/8/8/kp4Q1/8 b - - 15 8"
+          "fenAfter": "1K6/8/8/8/8/8/kp4Q1/8 b - - 15 8",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qg2."
         },
         {
           "ply": 16,
@@ -2903,7 +3014,8 @@
           "moveSan": "Qa8+",
           "moveUci": "g2a8",
           "fenBefore": "1K6/8/8/8/8/8/1p4Q1/k7 w - - 16 9",
-          "fenAfter": "QK6/8/8/8/8/8/1p6/k7 b - - 17 9"
+          "fenAfter": "QK6/8/8/8/8/8/1p6/k7 b - - 17 9",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qa8+."
         },
         {
           "ply": 18,
@@ -2919,7 +3031,8 @@
           "moveSan": "Qd5",
           "moveUci": "a8d5",
           "fenBefore": "QK6/8/8/8/8/8/1p6/1k6 w - - 18 10",
-          "fenAfter": "1K6/8/8/3Q4/8/8/1p6/1k6 b - - 19 10"
+          "fenAfter": "1K6/8/8/3Q4/8/8/1p6/1k6 b - - 19 10",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qd5."
         },
         {
           "ply": 20,
@@ -2935,7 +3048,8 @@
           "moveSan": "Qc6+",
           "moveUci": "d5c6",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/2k5 w - - 20 11",
-          "fenAfter": "1K6/8/2Q5/8/8/8/1p6/2k5 b - - 21 11"
+          "fenAfter": "1K6/8/2Q5/8/8/8/1p6/2k5 b - - 21 11",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
         },
         {
           "ply": 22,
@@ -2951,7 +3065,8 @@
           "moveSan": "Qa4+",
           "moveUci": "c6a4",
           "fenBefore": "1K6/8/2Q5/8/8/8/1p6/3k4 w - - 22 12",
-          "fenAfter": "1K6/8/8/8/Q7/8/1p6/3k4 b - - 23 12"
+          "fenAfter": "1K6/8/8/8/Q7/8/1p6/3k4 b - - 23 12",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the check to gain a tempo and tighten the net.\n\nPlay Qa4+."
         },
         {
           "ply": 24,
@@ -2967,7 +3082,8 @@
           "moveSan": "Qe4",
           "moveUci": "a4e4",
           "fenBefore": "1K6/8/8/8/Q7/8/1p1k4/8 w - - 24 13",
-          "fenAfter": "1K6/8/8/8/4Q3/8/1p1k4/8 b - - 25 13"
+          "fenAfter": "1K6/8/8/8/4Q3/8/1p1k4/8 b - - 25 13",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
         },
         {
           "ply": 26,
@@ -2983,7 +3099,8 @@
           "moveSan": "Qxb1",
           "moveUci": "e4b1",
           "fenBefore": "1K6/8/8/8/4Q3/8/3k4/1r6 w - - 0 14",
-          "fenAfter": "1K6/8/8/8/8/8/3k4/1Q6 b - - 0 14"
+          "fenAfter": "1K6/8/8/8/8/8/3k4/1Q6 b - - 0 14",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb1."
         },
         {
           "ply": 28,
@@ -2999,7 +3116,8 @@
           "moveSan": "Qe4+",
           "moveUci": "b1e4",
           "fenBefore": "1K6/8/8/8/8/8/4k3/1Q6 w - - 1 15",
-          "fenAfter": "1K6/8/8/8/4Q3/8/4k3/8 b - - 2 15"
+          "fenAfter": "1K6/8/8/8/4Q3/8/4k3/8 b - - 2 15",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
         },
         {
           "ply": 30,
@@ -3131,7 +3249,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/6Q1/8/pk6/8 w - - 2 2",
-          "fenAfter": "8/8/1K6/8/6Q1/8/pk6/8 b - - 3 2"
+          "fenAfter": "8/8/1K6/8/6Q1/8/pk6/8 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -3147,7 +3266,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/8/6Q1/8/p1k5/8 w - - 4 3",
-          "fenAfter": "8/8/8/2K5/6Q1/8/p1k5/8 b - - 5 3"
+          "fenAfter": "8/8/8/2K5/6Q1/8/p1k5/8 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 6,
@@ -3223,7 +3343,8 @@
           "moveSan": "Qb7+",
           "moveUci": "d5b7",
           "fenBefore": "K7/8/8/3Q4/8/8/p7/1k6 w - - 2 2",
-          "fenAfter": "K7/1Q6/8/8/8/8/p7/1k6 b - - 3 2"
+          "fenAfter": "K7/1Q6/8/8/8/8/p7/1k6 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the check to gain a tempo and tighten the net.\n\nPlay Qb7+."
         },
         {
           "ply": 4,
@@ -3239,7 +3360,8 @@
           "moveSan": "Qg7+",
           "moveUci": "b7g7",
           "fenBefore": "K7/1Q6/8/8/8/8/p7/k7 w - - 4 3",
-          "fenAfter": "K7/6Q1/8/8/8/8/p7/k7 b - - 5 3"
+          "fenAfter": "K7/6Q1/8/8/8/8/p7/k7 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg7+."
         },
         {
           "ply": 6,
@@ -3255,7 +3377,8 @@
           "moveSan": "Ka7",
           "moveUci": "a8a7",
           "fenBefore": "K7/6Q1/8/8/8/8/p7/1k6 w - - 6 4",
-          "fenAfter": "8/K5Q1/8/8/8/8/p7/1k6 b - - 7 4"
+          "fenAfter": "8/K5Q1/8/8/8/8/p7/1k6 b - - 7 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka7."
         },
         {
           "ply": 8,
@@ -3352,7 +3475,8 @@
           "moveSan": "Qb5+",
           "moveUci": "d5b5",
           "fenBefore": "K7/8/8/3Q4/8/8/p7/1k6 w - - 2 2",
-          "fenAfter": "K7/8/8/1Q6/8/8/p7/1k6 b - - 3 2"
+          "fenAfter": "K7/8/8/1Q6/8/8/p7/1k6 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
         },
         {
           "ply": 4,
@@ -3368,7 +3492,8 @@
           "moveSan": "Qe2",
           "moveUci": "b5e2",
           "fenBefore": "K7/8/8/1Q6/8/8/p7/k7 w - - 4 3",
-          "fenAfter": "K7/8/8/8/8/8/p3Q3/k7 b - - 5 3"
+          "fenAfter": "K7/8/8/8/8/8/p3Q3/k7 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qe2."
         },
         {
           "ply": 6,
@@ -3384,7 +3509,8 @@
           "moveSan": "Qe1+",
           "moveUci": "e2e1",
           "fenBefore": "K7/8/8/8/8/8/p3Q3/1k6 w - - 6 4",
-          "fenAfter": "K7/8/8/8/8/8/p7/1k2Q3 b - - 7 4"
+          "fenAfter": "K7/8/8/8/8/8/p7/1k2Q3 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe1+."
         },
         {
           "ply": 8,
@@ -3400,7 +3526,8 @@
           "moveSan": "Kb8",
           "moveUci": "a8b8",
           "fenBefore": "K7/8/8/8/8/8/pk6/4Q3 w - - 8 5",
-          "fenAfter": "1K6/8/8/8/8/8/pk6/4Q3 b - - 9 5"
+          "fenAfter": "1K6/8/8/8/8/8/pk6/4Q3 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Kb8."
         },
         {
           "ply": 10,
@@ -3476,7 +3603,8 @@
           "moveSan": "Qd2+",
           "moveUci": "d5d2",
           "fenBefore": "K7/8/8/3Q4/8/8/pk6/8 w - - 2 2",
-          "fenAfter": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2"
+          "fenAfter": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
         },
         {
           "ply": 4,
@@ -3492,7 +3620,8 @@
           "moveSan": "Qd1+",
           "moveUci": "d2d1",
           "fenBefore": "K7/8/8/8/8/8/p2Q4/1k6 w - - 4 3",
-          "fenAfter": "K7/8/8/8/8/8/p7/1k1Q4 b - - 5 3"
+          "fenAfter": "K7/8/8/8/8/8/p7/1k1Q4 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd1+."
         },
         {
           "ply": 6,
@@ -3508,7 +3637,8 @@
           "moveSan": "Qd4+",
           "moveUci": "d1d4",
           "fenBefore": "K7/8/8/8/8/8/pk6/3Q4 w - - 6 4",
-          "fenAfter": "K7/8/8/8/3Q4/8/pk6/8 b - - 7 4"
+          "fenAfter": "K7/8/8/8/3Q4/8/pk6/8 b - - 7 4",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qd4+."
         },
         {
           "ply": 8,
@@ -3524,7 +3654,8 @@
           "moveSan": "Qf6",
           "moveUci": "d4f6",
           "fenBefore": "K7/8/8/8/3Q4/8/p7/1k6 w - - 8 5",
-          "fenAfter": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5"
+          "fenAfter": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf6."
         },
         {
           "ply": 10,
@@ -3621,7 +3752,8 @@
           "moveSan": "Qd4+",
           "moveUci": "e4d4",
           "fenBefore": "8/8/1K6/8/4Q3/8/pk6/8 w - - 2 2",
-          "fenAfter": "8/8/1K6/8/3Q4/8/pk6/8 b - - 3 2"
+          "fenAfter": "8/8/1K6/8/3Q4/8/pk6/8 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Give check and make the king move before it can organise any counterplay.\n\nPlay Qd4+."
         },
         {
           "ply": 4,
@@ -3637,7 +3769,8 @@
           "moveSan": "Qb4+",
           "moveUci": "d4b4",
           "fenBefore": "8/8/1K6/8/3Q4/8/p7/1k6 w - - 4 3",
-          "fenAfter": "8/8/1K6/8/1Q6/8/p7/1k6 b - - 5 3"
+          "fenAfter": "8/8/1K6/8/1Q6/8/p7/1k6 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qb4+."
         },
         {
           "ply": 6,
@@ -3653,7 +3786,8 @@
           "moveSan": "Qf4",
           "moveUci": "b4f4",
           "fenBefore": "8/8/1K6/8/1Q6/8/p7/k7 w - - 6 4",
-          "fenAfter": "8/8/1K6/8/5Q2/8/p7/k7 b - - 7 4"
+          "fenAfter": "8/8/1K6/8/5Q2/8/p7/k7 b - - 7 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qf4."
         },
         {
           "ply": 8,
@@ -3669,7 +3803,8 @@
           "moveSan": "Qd2+",
           "moveUci": "f4d2",
           "fenBefore": "8/8/1K6/8/5Q2/8/pk6/8 w - - 8 5",
-          "fenAfter": "8/8/1K6/8/8/8/pk1Q4/8 b - - 9 5"
+          "fenAfter": "8/8/1K6/8/8/8/pk1Q4/8 b - - 9 5",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
         },
         {
           "ply": 10,
@@ -3685,7 +3820,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/p2Q4/1k6 w - - 10 6",
-          "fenAfter": "8/8/2K5/8/8/8/p2Q4/1k6 b - - 11 6"
+          "fenAfter": "8/8/2K5/8/8/8/p2Q4/1k6 b - - 11 6",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -3775,7 +3911,8 @@
           "moveSan": "Qg6+",
           "moveUci": "g2g6",
           "fenBefore": "K7/8/8/8/8/8/p5Q1/1k6 w - - 2 2",
-          "fenAfter": "K7/8/6Q1/8/8/8/p7/1k6 b - - 3 2"
+          "fenAfter": "K7/8/6Q1/8/8/8/p7/1k6 b - - 3 2",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the check to gain a tempo and tighten the net.\n\nPlay Qg6+."
         },
         {
           "ply": 4,
@@ -3791,7 +3928,8 @@
           "moveSan": "Qh6+",
           "moveUci": "g6h6",
           "fenBefore": "K7/8/6Q1/8/8/8/p7/2k5 w - - 4 3",
-          "fenAfter": "K7/8/7Q/8/8/8/p7/2k5 b - - 5 3"
+          "fenAfter": "K7/8/7Q/8/8/8/p7/2k5 b - - 5 3",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qh6+."
         },
         {
           "ply": 6,
@@ -3807,7 +3945,8 @@
           "moveSan": "Qh2+",
           "moveUci": "h6h2",
           "fenBefore": "K7/8/7Q/8/8/8/p1k5/8 w - - 6 4",
-          "fenAfter": "K7/8/8/8/8/8/p1k4Q/8 b - - 7 4"
+          "fenAfter": "K7/8/8/8/8/8/p1k4Q/8 b - - 7 4",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh2+."
         },
         {
           "ply": 8,
@@ -3823,7 +3962,8 @@
           "moveSan": "Qb8+",
           "moveUci": "h2b8",
           "fenBefore": "K7/8/8/8/8/8/p6Q/1k6 w - - 8 5",
-          "fenAfter": "KQ6/8/8/8/8/8/p7/1k6 b - - 9 5"
+          "fenAfter": "KQ6/8/8/8/8/8/p7/1k6 b - - 9 5",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qb8+."
         },
         {
           "ply": 10,
@@ -3839,7 +3979,8 @@
           "moveSan": "Qe5",
           "moveUci": "b8e5",
           "fenBefore": "KQ6/8/8/8/8/8/p1k5/8 w - - 10 6",
-          "fenAfter": "K7/8/8/4Q3/8/8/p1k5/8 b - - 11 6"
+          "fenAfter": "K7/8/8/4Q3/8/8/p1k5/8 b - - 11 6",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qe5."
         },
         {
           "ply": 12,
@@ -3855,7 +3996,8 @@
           "moveSan": "Qg7",
           "moveUci": "e5g7",
           "fenBefore": "K7/8/8/4Q3/8/8/p7/1k6 w - - 12 7",
-          "fenAfter": "K7/6Q1/8/8/8/8/p7/1k6 b - - 13 7"
+          "fenAfter": "K7/6Q1/8/8/8/8/p7/1k6 b - - 13 7",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg7."
         },
         {
           "ply": 14,
@@ -3945,7 +4087,8 @@
           "moveSan": "Qb5+",
           "moveUci": "d5b5",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/1k6 w - - 2 2",
-          "fenAfter": "8/K7/8/1Q6/8/8/p7/1k6 b - - 3 2"
+          "fenAfter": "8/K7/8/1Q6/8/8/p7/1k6 b - - 3 2",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
         },
         {
           "ply": 4,
@@ -3961,7 +4104,8 @@
           "moveSan": "Qc6",
           "moveUci": "b5c6",
           "fenBefore": "8/K7/8/1Q6/8/8/p7/k7 w - - 4 3",
-          "fenAfter": "8/K7/2Q5/8/8/8/p7/k7 b - - 5 3"
+          "fenAfter": "8/K7/2Q5/8/8/8/p7/k7 b - - 5 3",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the queen with tempo and reduce the defender’s useful squares.\n\nPlay Qc6."
         },
         {
           "ply": 6,
@@ -3977,7 +4121,8 @@
           "moveSan": "Qb7+",
           "moveUci": "c6b7",
           "fenBefore": "8/K7/2Q5/8/8/8/pk6/8 w - - 6 4",
-          "fenAfter": "8/KQ6/8/8/8/8/pk6/8 b - - 7 4"
+          "fenAfter": "8/KQ6/8/8/8/8/pk6/8 b - - 7 4",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qb7+."
         },
         {
           "ply": 8,
@@ -3993,7 +4138,8 @@
           "moveSan": "Qa6",
           "moveUci": "b7a6",
           "fenBefore": "8/KQ6/8/8/8/8/p1k5/8 w - - 8 5",
-          "fenAfter": "8/K7/Q7/8/8/8/p1k5/8 b - - 9 5"
+          "fenAfter": "8/K7/Q7/8/8/8/p1k5/8 b - - 9 5",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qa6."
         },
         {
           "ply": 10,
@@ -4009,7 +4155,8 @@
           "moveSan": "Qb5+",
           "moveUci": "a6b5",
           "fenBefore": "8/K7/Q7/8/8/8/pk6/8 w - - 10 6",
-          "fenAfter": "8/K7/8/1Q6/8/8/pk6/8 b - - 11 6"
+          "fenAfter": "8/K7/8/1Q6/8/8/pk6/8 b - - 11 6",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
         },
         {
           "ply": 12,
@@ -4025,7 +4172,8 @@
           "moveSan": "Qc4+",
           "moveUci": "b5c4",
           "fenBefore": "8/K7/8/1Q6/8/8/p7/2k5 w - - 12 7",
-          "fenAfter": "8/K7/8/8/2Q5/8/p7/2k5 b - - 13 7"
+          "fenAfter": "8/K7/8/8/2Q5/8/p7/2k5 b - - 13 7",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
         },
         {
           "ply": 14,
@@ -4041,7 +4189,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/2Q5/8/pk6/8 w - - 14 8",
-          "fenAfter": "8/8/1K6/8/2Q5/8/pk6/8 b - - 15 8"
+          "fenAfter": "8/8/1K6/8/2Q5/8/pk6/8 b - - 15 8",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -4057,7 +4206,8 @@
           "moveSan": "Qc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/1K6/8/2Q5/8/p7/1k6 w - - 16 9",
-          "fenAfter": "8/8/1K6/8/8/2Q5/p7/1k6 b - - 17 9"
+          "fenAfter": "8/8/1K6/8/8/2Q5/p7/1k6 b - - 17 9",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the queen’s range to tighten the net without allowing counterplay.\n\nPlay Qc3."
         },
         {
           "ply": 18,
@@ -4133,7 +4283,8 @@
           "moveSan": "Qg1+",
           "moveUci": "g5g1",
           "fenBefore": "K7/8/8/6Q1/8/8/p7/1k6 w - - 2 2",
-          "fenAfter": "K7/8/8/8/8/8/p7/1k4Q1 b - - 3 2"
+          "fenAfter": "K7/8/8/8/8/8/p7/1k4Q1 b - - 3 2",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qg1+."
         },
         {
           "ply": 4,
@@ -4149,7 +4300,8 @@
           "moveSan": "Qf2+",
           "moveUci": "g1f2",
           "fenBefore": "K7/8/8/8/8/8/pk6/6Q1 w - - 4 3",
-          "fenAfter": "K7/8/8/8/8/8/pk3Q2/8 b - - 5 3"
+          "fenAfter": "K7/8/8/8/8/8/pk3Q2/8 b - - 5 3",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf2+."
         },
         {
           "ply": 6,
@@ -4165,7 +4317,8 @@
           "moveSan": "Qxa2+",
           "moveUci": "f2a2",
           "fenBefore": "K7/8/8/8/8/8/p4Q2/1k6 w - - 6 4",
-          "fenAfter": "K7/8/8/8/8/8/Q7/1k6 b - - 0 4"
+          "fenAfter": "K7/8/8/8/8/8/Q7/1k6 b - - 0 4",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Make the capture and remove one of the defender’s useful resources.\n\nPlay Qxa2+."
         },
         {
           "ply": 8,
@@ -4181,7 +4334,8 @@
           "moveSan": "Kb8",
           "moveUci": "a8b8",
           "fenBefore": "K7/8/8/8/8/8/k7/8 w - - 0 5",
-          "fenAfter": "1K6/8/8/8/8/8/k7/8 b - - 1 5"
+          "fenAfter": "1K6/8/8/8/8/8/k7/8 b - - 1 5",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb8."
         },
         {
           "ply": 10,
@@ -4197,7 +4351,8 @@
           "moveSan": "Kb7",
           "moveUci": "b8b7",
           "fenBefore": "1K6/8/8/8/8/8/1k6/8 w - - 2 6",
-          "fenAfter": "8/1K6/8/8/8/8/1k6/8 b - - 3 6"
+          "fenAfter": "8/1K6/8/8/8/8/1k6/8 b - - 3 6",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
         },
         {
           "ply": 12,
@@ -4213,7 +4368,8 @@
           "moveSan": "Ka7",
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/1k6/8/8 w - - 4 7",
-          "fenAfter": "8/K7/8/8/8/1k6/8/8 b - - 5 7"
+          "fenAfter": "8/K7/8/8/8/1k6/8/8 b - - 5 7",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 14,
@@ -4229,7 +4385,8 @@
           "moveSan": "Kb6",
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/1k6/8/8/8 w - - 6 8",
-          "fenAfter": "8/8/1K6/8/1k6/8/8/8 b - - 7 8"
+          "fenAfter": "8/8/1K6/8/1k6/8/8/8 b - - 7 8",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -4245,7 +4402,8 @@
           "moveSan": "Kc7",
           "moveUci": "b6c7",
           "fenBefore": "8/8/1K6/8/k7/8/8/8 w - - 8 9",
-          "fenAfter": "8/2K5/8/8/k7/8/8/8 b - - 9 9"
+          "fenAfter": "8/2K5/8/8/k7/8/8/8 b - - 9 9",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 18,
@@ -4261,7 +4419,8 @@
           "moveSan": "Kb7",
           "moveUci": "c7b7",
           "fenBefore": "8/2K5/8/1k6/8/8/8/8 w - - 10 10",
-          "fenAfter": "8/1K6/8/1k6/8/8/8/8 b - - 11 10"
+          "fenAfter": "8/1K6/8/1k6/8/8/8/8 b - - 11 10",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
         },
         {
           "ply": 20,
@@ -4277,7 +4436,8 @@
           "moveSan": "Ka6",
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/2k5/8/8/8 w - - 12 11",
-          "fenAfter": "8/8/K7/8/2k5/8/8/8 b - - 13 11"
+          "fenAfter": "8/8/K7/8/2k5/8/8/8 b - - 13 11",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 22,
@@ -4293,7 +4453,8 @@
           "moveSan": "Ka5",
           "moveUci": "a6a5",
           "fenBefore": "8/8/K7/2k5/8/8/8/8 w - - 14 12",
-          "fenAfter": "8/8/8/K1k5/8/8/8/8 b - - 15 12"
+          "fenAfter": "8/8/8/K1k5/8/8/8/8 b - - 15 12",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Improve the king and tighten the position one square at a time.\n\nPlay Ka5."
         },
         {
           "ply": 24,
@@ -4309,7 +4470,8 @@
           "moveSan": "Ka4",
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K7/2k5/8/8/8 w - - 16 13",
-          "fenAfter": "8/8/8/8/K1k5/8/8/8 b - - 17 13"
+          "fenAfter": "8/8/8/8/K1k5/8/8/8 b - - 17 13",
+          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
         },
         {
           "ply": 26,
@@ -4325,7 +4487,8 @@
           "moveSan": "Kb3",
           "moveUci": "a4b3",
           "fenBefore": "8/8/8/8/K7/3k4/8/8 w - - 18 14",
-          "fenAfter": "8/8/8/8/8/1K1k4/8/8 b - - 19 14"
+          "fenAfter": "8/8/8/8/8/1K1k4/8/8 b - - 19 14",
+          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 28,
@@ -4341,7 +4504,8 @@
           "moveSan": "Kc2",
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1K2k3/8/8 w - - 20 15",
-          "fenAfter": "8/8/8/8/8/4k3/2K5/8 b - - 21 15"
+          "fenAfter": "8/8/8/8/8/4k3/2K5/8 b - - 21 15",
+          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 30,

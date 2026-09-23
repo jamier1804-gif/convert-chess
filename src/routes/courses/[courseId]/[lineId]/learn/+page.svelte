@@ -270,7 +270,7 @@
     text-transform: uppercase; color: #93c5fd; background: rgba(96,165,250,0.14);
     border: 1px solid rgba(96,165,250,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin: 0; font-size: 0.9rem; color: #e6e3db; line-height: 1.5; }
+  .bubble-text p { margin: 0; font-size: 0.9rem; color: #e6e3db; line-height: 1.5; white-space: pre-line; }
   .bubble-hint { margin-top: 6px !important; color: #9a978f !important; font-size: 0.82rem !important; }
   .bubble-hint strong { color: #e6e3db; }
 

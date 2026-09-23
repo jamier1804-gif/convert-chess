@@ -19,7 +19,8 @@
           "moveSan": "bxc7",
           "moveUci": "b6c7",
           "fenBefore": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Make the capture and remove one of the defender’s useful resources.\n\nPlay bxc7."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P4k/2P5/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "2Q5/7k/2P5/8/8/8/8/7K b - - 0 2"
+          "fenAfter": "2Q5/7k/2P5/8/8/8/8/7K b - - 0 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -134,7 +136,8 @@
           "moveSan": "dxc7",
           "moveUci": "d6c7",
           "fenBefore": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay dxc7."
         },
         {
           "ply": 2,
@@ -150,7 +153,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P3k1/2P5/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "2Q5/6k1/2P5/8/8/8/8/7K b - - 0 2"
+          "fenAfter": "2Q5/6k1/2P5/8/8/8/8/7K b - - 0 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -284,7 +288,8 @@
           "moveSan": "cxd7",
           "moveUci": "c6d7",
           "fenBefore": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. The pawn that survives matters more than the material temporarily disappearing. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd7."
         },
         {
           "ply": 2,
@@ -300,7 +305,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2"
+          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -434,7 +440,8 @@
           "moveSan": "exd7",
           "moveUci": "e6d7",
           "fenBefore": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay exd7."
         },
         {
           "ply": 2,
@@ -450,7 +457,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2"
+          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -598,7 +606,8 @@
           "moveSan": "axb6",
           "moveUci": "a5b6",
           "fenBefore": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
         },
         {
           "ply": 2,
@@ -614,7 +623,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/6k1/1P6/1P6/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/1P4k1/8/1P6/8/8/8/7K b - - 0 2"
+          "fenAfter": "8/1P4k1/8/1P6/8/8/8/7K b - - 0 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
         },
         {
           "ply": 4,
@@ -630,7 +640,8 @@
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/6k1/1P6/8/8/8/7K w - - 1 3",
-          "fenAfter": "1Q6/8/6k1/1P6/8/8/8/7K b - - 0 3"
+          "fenAfter": "1Q6/8/6k1/1P6/8/8/8/7K b - - 0 3",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -694,7 +705,8 @@
           "moveSan": "bxc6",
           "moveUci": "b5c6",
           "fenBefore": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. The pawn that survives matters more than the material temporarily disappearing. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay bxc6."
         },
         {
           "ply": 2,
@@ -710,7 +722,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/7k/2P5/2P5/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/2P4k/8/2P5/8/8/8/7K b - - 0 2"
+          "fenAfter": "8/2P4k/8/2P5/8/8/8/7K b - - 0 2",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Move the pawn while the defender is tied to stopping it.\n\nPlay c7."
         },
         {
           "ply": 4,
@@ -726,7 +739,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/6k1/2P5/8/8/8/7K w - - 1 3",
-          "fenAfter": "2Q5/8/6k1/2P5/8/8/8/7K b - - 0 3"
+          "fenAfter": "2Q5/8/6k1/2P5/8/8/8/7K b - - 0 3",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -825,7 +839,8 @@
           "moveSan": "cxd6",
           "moveUci": "c5d6",
           "fenBefore": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd6."
         },
         {
           "ply": 2,
@@ -841,7 +856,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2"
+          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Advance the pawn while the pieces still support its route.\n\nPlay d7."
         },
         {
           "ply": 4,
@@ -857,7 +873,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/6k1/3P4/8/8/8/7K w - - 1 3",
-          "fenAfter": "3Q4/8/6k1/3P4/8/8/8/7K b - - 0 3"
+          "fenAfter": "3Q4/8/6k1/3P4/8/8/8/7K b - - 0 3",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -991,7 +1008,8 @@
           "moveSan": "exd6",
           "moveUci": "e5d6",
           "fenBefore": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay exd6."
         },
         {
           "ply": 2,
@@ -1007,7 +1025,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2"
+          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
         },
         {
           "ply": 4,
@@ -1023,7 +1042,8 @@
           "moveSan": "d8=Q+",
           "moveUci": "d7d8q",
           "fenBefore": "6k1/3P4/8/3P4/8/8/8/7K w - - 1 3",
-          "fenAfter": "3Q2k1/8/8/3P4/8/8/8/7K b - - 0 3"
+          "fenAfter": "3Q2k1/8/8/3P4/8/8/8/7K b - - 0 3",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay d8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1171,7 +1191,8 @@
           "moveSan": "fxg6",
           "moveUci": "f5g6",
           "fenBefore": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1"
+          "fenAfter": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. The pawn that survives matters more than the material temporarily disappearing. Make the capture and remove one of the defender’s useful resources.\n\nPlay fxg6."
         },
         {
           "ply": 2,
@@ -1187,7 +1208,8 @@
           "moveSan": "g7",
           "moveUci": "g6g7",
           "fenBefore": "8/k7/6P1/6P1/8/8/8/K7 w - - 1 2",
-          "fenAfter": "8/k5P1/8/6P1/8/8/8/K7 b - - 0 2"
+          "fenAfter": "8/k5P1/8/6P1/8/8/8/K7 b - - 0 2",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Gain a rank with the pawn, but keep the escort close.\n\nPlay g7."
         },
         {
           "ply": 4,
@@ -1203,7 +1225,8 @@
           "moveSan": "g8=Q",
           "moveUci": "g7g8q",
           "fenBefore": "8/6P1/1k6/6P1/8/8/8/K7 w - - 1 3",
-          "fenAfter": "6Q1/8/1k6/6P1/8/8/8/K7 b - - 0 3"
+          "fenAfter": "6Q1/8/1k6/6P1/8/8/8/K7 b - - 0 3",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay g8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1302,7 +1325,8 @@
           "moveSan": "dxc5",
           "moveUci": "d4c5",
           "fenBefore": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay dxc5."
         },
         {
           "ply": 2,
@@ -1318,7 +1342,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/6k1/8/2P5/2P5/8/8/7K w - - 1 2",
-          "fenAfter": "8/6k1/2P5/8/2P5/8/8/7K b - - 0 2"
+          "fenAfter": "8/6k1/2P5/8/2P5/8/8/7K b - - 0 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 4,
@@ -1334,7 +1359,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/5k2/2P5/8/2P5/8/8/7K w - - 1 3",
-          "fenAfter": "8/2P2k2/8/8/2P5/8/8/7K b - - 0 3"
+          "fenAfter": "8/2P2k2/8/8/2P5/8/8/7K b - - 0 3",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Advance the pawn while the pieces still support its route.\n\nPlay c7."
         },
         {
           "ply": 6,
@@ -1350,7 +1376,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/6k1/8/2P5/8/8/7K w - - 1 4",
-          "fenAfter": "2Q5/8/6k1/8/2P5/8/8/7K b - - 0 4"
+          "fenAfter": "2Q5/8/6k1/8/2P5/8/8/7K b - - 0 4",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1484,7 +1511,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -1500,7 +1528,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "6k1/8/8/2Pp4/3P4/8/8/7K w - - 1 2",
-          "fenAfter": "6k1/8/2P5/3p4/3P4/8/8/7K b - - 0 2"
+          "fenAfter": "6k1/8/2P5/3p4/3P4/8/8/7K b - - 0 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Advance the pawn while the pieces still support its route.\n\nPlay c6."
         },
         {
           "ply": 4,
@@ -1516,7 +1545,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/5k2/2P5/3p4/3P4/8/8/7K w - - 1 3",
-          "fenAfter": "8/2P2k2/8/3p4/3P4/8/8/7K b - - 0 3"
+          "fenAfter": "8/2P2k2/8/3p4/3P4/8/8/7K b - - 0 3",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c7."
         },
         {
           "ply": 6,
@@ -1532,7 +1562,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "4k3/2P5/8/3p4/3P4/8/8/7K w - - 1 4",
-          "fenAfter": "2Q1k3/8/8/3p4/3P4/8/8/7K b - - 0 4"
+          "fenAfter": "2Q1k3/8/8/3p4/3P4/8/8/7K b - - 0 4",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1666,7 +1697,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. The pawn that survives matters more than the material temporarily disappearing. Advance the pawn while the pieces still support its route.\n\nPlay d7."
         },
         {
           "ply": 2,
@@ -1682,7 +1714,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/3Pp1k1/4P3/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3Pp1k1/4P3/8/8/8/7K/8 b - - 2 2"
+          "fenAfter": "8/3Pp1k1/4P3/8/8/8/7K/8 b - - 2 2",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 4,
@@ -1698,7 +1731,8 @@
           "moveSan": "Kg3",
           "moveUci": "h2g3",
           "fenBefore": "8/3Pp3/4Pk2/8/8/8/7K/8 w - - 3 3",
-          "fenAfter": "8/3Pp3/4Pk2/8/8/6K1/8/8 b - - 4 3"
+          "fenAfter": "8/3Pp3/4Pk2/8/8/6K1/8/8 b - - 4 3",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
         },
         {
           "ply": 6,
@@ -1714,7 +1748,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/3Pp3/4P3/4k3/8/6K1/8/8 w - - 5 4",
-          "fenAfter": "3Q4/4p3/4P3/4k3/8/6K1/8/8 b - - 0 4"
+          "fenAfter": "3Q4/4p3/4P3/4k3/8/6K1/8/8 b - - 0 4",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1862,7 +1897,8 @@
           "moveSan": "exf6",
           "moveUci": "e5f6",
           "fenBefore": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1"
+          "fenAfter": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Make the capture and remove one of the defender’s useful resources.\n\nPlay exf6."
         },
         {
           "ply": 2,
@@ -1878,7 +1914,8 @@
           "moveSan": "Ka2",
           "moveUci": "a1a2",
           "fenBefore": "1k6/8/5P2/5P2/8/8/8/K7 w - - 1 2",
-          "fenAfter": "1k6/8/5P2/5P2/8/8/K7/8 b - - 2 2"
+          "fenAfter": "1k6/8/5P2/5P2/8/8/K7/8 b - - 2 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
         },
         {
           "ply": 4,
@@ -1894,7 +1931,8 @@
           "moveSan": "f7",
           "moveUci": "f6f7",
           "fenBefore": "2k5/8/5P2/5P2/8/8/K7/8 w - - 3 3",
-          "fenAfter": "2k5/5P2/8/5P2/8/8/K7/8 b - - 0 3"
+          "fenAfter": "2k5/5P2/8/5P2/8/8/K7/8 b - - 0 3",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Move the pawn while the defender is tied to stopping it.\n\nPlay f7."
         },
         {
           "ply": 6,
@@ -1910,7 +1948,8 @@
           "moveSan": "f8=Q",
           "moveUci": "f7f8q",
           "fenBefore": "8/2k2P2/8/5P2/8/8/K7/8 w - - 1 4",
-          "fenAfter": "5Q2/2k5/8/5P2/8/8/K7/8 b - - 0 4"
+          "fenAfter": "5Q2/2k5/8/5P2/8/8/K7/8 b - - 0 4",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2044,7 +2083,8 @@
           "moveSan": "exd5",
           "moveUci": "e4d5",
           "fenBefore": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay exd5."
         },
         {
           "ply": 2,
@@ -2060,7 +2100,8 @@
           "moveSan": "d6",
           "moveUci": "d5d6",
           "fenBefore": "8/7k/8/3P4/3P4/8/8/7K w - - 1 2",
-          "fenAfter": "8/7k/3P4/8/3P4/8/8/7K b - - 0 2"
+          "fenAfter": "8/7k/3P4/8/3P4/8/8/7K b - - 0 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Move the pawn while the defender is tied to stopping it.\n\nPlay d6."
         },
         {
           "ply": 4,
@@ -2076,7 +2117,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "6k1/8/3P4/8/3P4/8/8/7K w - - 1 3",
-          "fenAfter": "6k1/3P4/8/8/3P4/8/8/7K b - - 0 3"
+          "fenAfter": "6k1/3P4/8/8/3P4/8/8/7K b - - 0 3",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Advance the pawn while the pieces still support its route.\n\nPlay d7."
         },
         {
           "ply": 6,
@@ -2092,7 +2134,8 @@
           "moveSan": "d5",
           "moveUci": "d4d5",
           "fenBefore": "8/3P2k1/8/8/3P4/8/8/7K w - - 1 4",
-          "fenAfter": "8/3P2k1/8/3P4/8/8/8/7K b - - 0 4"
+          "fenAfter": "8/3P2k1/8/3P4/8/8/8/7K b - - 0 4",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
         },
         {
           "ply": 8,
@@ -2108,7 +2151,8 @@
           "moveSan": "d8=Q",
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/7k/3P4/8/8/8/7K w - - 1 5",
-          "fenAfter": "3Q4/8/7k/3P4/8/8/8/7K b - - 0 5"
+          "fenAfter": "3Q4/8/7k/3P4/8/8/8/7K b - - 0 5",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2256,7 +2300,8 @@
           "moveSan": "gxf5",
           "moveUci": "g4f5",
           "fenBefore": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1"
+          "fenAfter": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. The pawn that survives matters more than the material temporarily disappearing. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay gxf5."
         },
         {
           "ply": 2,
@@ -2272,7 +2317,8 @@
           "moveSan": "f6",
           "moveUci": "f5f6",
           "fenBefore": "8/1k6/8/5P2/5P2/8/8/K7 w - - 1 2",
-          "fenAfter": "8/1k6/5P2/8/5P2/8/8/K7 b - - 0 2"
+          "fenAfter": "8/1k6/5P2/8/5P2/8/8/K7 b - - 0 2",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Advance the pawn while the pieces still support its route.\n\nPlay f6."
         },
         {
           "ply": 4,
@@ -2288,7 +2334,8 @@
           "moveSan": "f7",
           "moveUci": "f6f7",
           "fenBefore": "8/k7/5P2/8/5P2/8/8/K7 w - - 1 3",
-          "fenAfter": "8/k4P2/8/8/5P2/8/8/K7 b - - 0 3"
+          "fenAfter": "8/k4P2/8/8/5P2/8/8/K7 b - - 0 3",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Push the passer and make the promotion threat a little less theoretical.\n\nPlay f7."
         },
         {
           "ply": 6,
@@ -2304,7 +2351,8 @@
           "moveSan": "f5",
           "moveUci": "f4f5",
           "fenBefore": "8/5P2/1k6/8/5P2/8/8/K7 w - - 1 4",
-          "fenAfter": "8/5P2/1k6/5P2/8/8/8/K7 b - - 0 4"
+          "fenAfter": "8/5P2/1k6/5P2/8/8/8/K7 b - - 0 4",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay f5."
         },
         {
           "ply": 8,
@@ -2320,7 +2368,8 @@
           "moveSan": "f8=Q",
           "moveUci": "f7f8q",
           "fenBefore": "8/5P2/8/1k3P2/8/8/8/K7 w - - 1 5",
-          "fenAfter": "5Q2/8/8/1k3P2/8/8/8/K7 b - - 0 5"
+          "fenAfter": "5Q2/8/8/1k3P2/8/8/8/K7 b - - 0 5",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay f8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2419,7 +2468,8 @@
           "moveSan": "gxh5",
           "moveUci": "g4h5",
           "fenBefore": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/8/7P/7P/8/8/K7 b - - 0 1"
+          "fenAfter": "k7/8/8/7P/7P/8/8/K7 b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Use a sacrifice to drag one pawn away and create a passer on the other side. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay gxh5."
         },
         {
           "ply": 2,
@@ -2435,7 +2485,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/7P/7P/8/8/K7 w - - 1 2",
-          "fenAfter": "8/1k6/8/7P/7P/8/8/1K6 b - - 2 2"
+          "fenAfter": "8/1k6/8/7P/7P/8/8/1K6 b - - 2 2",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 4,
@@ -2451,7 +2502,8 @@
           "moveSan": "h6",
           "moveUci": "h5h6",
           "fenBefore": "8/2k5/8/7P/7P/8/8/1K6 w - - 3 3",
-          "fenAfter": "8/2k5/7P/8/7P/8/8/1K6 b - - 0 3"
+          "fenAfter": "8/2k5/7P/8/7P/8/8/1K6 b - - 0 3",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Gain a rank with the pawn, but keep the escort close.\n\nPlay h6."
         },
         {
           "ply": 6,
@@ -2467,7 +2519,8 @@
           "moveSan": "Kc1",
           "moveUci": "b1c1",
           "fenBefore": "8/1k6/7P/8/7P/8/8/1K6 w - - 1 4",
-          "fenAfter": "8/1k6/7P/8/7P/8/8/2K5 b - - 2 4"
+          "fenAfter": "8/1k6/7P/8/7P/8/8/2K5 b - - 2 4",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc1."
         },
         {
           "ply": 8,
@@ -2483,7 +2536,8 @@
           "moveSan": "h5",
           "moveUci": "h4h5",
           "fenBefore": "8/8/2k4P/8/7P/8/8/2K5 w - - 3 5",
-          "fenAfter": "8/8/2k4P/7P/8/8/8/2K5 b - - 0 5"
+          "fenAfter": "8/8/2k4P/7P/8/8/8/2K5 b - - 0 5",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Advance the pawn while the pieces still support its route.\n\nPlay h5."
         },
         {
           "ply": 10,
@@ -2499,7 +2553,8 @@
           "moveSan": "h7",
           "moveUci": "h6h7",
           "fenBefore": "8/8/3k3P/7P/8/8/8/2K5 w - - 1 6",
-          "fenAfter": "8/7P/3k4/7P/8/8/8/2K5 b - - 0 6"
+          "fenAfter": "8/7P/3k4/7P/8/8/8/2K5 b - - 0 6",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Push the passer and make the promotion threat a little less theoretical.\n\nPlay h7."
         },
         {
           "ply": 12,
@@ -2515,7 +2570,8 @@
           "moveSan": "h8=Q",
           "moveUci": "h7h8q",
           "fenBefore": "8/7P/4k3/7P/8/8/8/2K5 w - - 1 7",
-          "fenAfter": "7Q/8/4k3/7P/8/8/8/2K5 b - - 0 7"
+          "fenAfter": "7Q/8/4k3/7P/8/8/8/2K5 b - - 0 7",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay h8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2579,7 +2635,8 @@
           "moveSan": "dxe5",
           "moveUci": "d4e5",
           "fenBefore": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1"
+          "fenAfter": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1",
+          "coachText": "Alright, Breakthrough. We’re about to give away pawns on purpose. Please enjoy the rare moment where hanging everything is the lesson. Count the pawn captures carefully — every forced recapture opens a new file. Make the capture and remove one of the defender’s useful resources.\n\nPlay dxe5."
         },
         {
           "ply": 2,
@@ -2595,7 +2652,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/6k1/8/4P3/4P3/8/8/7K w - - 1 2",
-          "fenAfter": "8/6k1/8/4P3/4P3/8/6K1/8 b - - 2 2"
+          "fenAfter": "8/6k1/8/4P3/4P3/8/6K1/8 b - - 2 2",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 4,
@@ -2611,7 +2669,8 @@
           "moveSan": "Kf2",
           "moveUci": "g2f2",
           "fenBefore": "5k2/8/8/4P3/4P3/8/6K1/8 w - - 3 3",
-          "fenAfter": "5k2/8/8/4P3/4P3/8/5K2/8 b - - 4 3"
+          "fenAfter": "5k2/8/8/4P3/4P3/8/5K2/8 b - - 4 3",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -2627,7 +2686,8 @@
           "moveSan": "Kg3",
           "moveUci": "f2g3",
           "fenBefore": "8/4k3/8/4P3/4P3/8/5K2/8 w - - 5 4",
-          "fenAfter": "8/4k3/8/4P3/4P3/6K1/8/8 b - - 6 4"
+          "fenAfter": "8/4k3/8/4P3/4P3/6K1/8/8 b - - 6 4",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 8,
@@ -2643,7 +2703,8 @@
           "moveSan": "Kg4",
           "moveUci": "g3g4",
           "fenBefore": "8/5k2/8/4P3/4P3/6K1/8/8 w - - 7 5",
-          "fenAfter": "8/5k2/8/4P3/4P1K1/8/8/8 b - - 8 5"
+          "fenAfter": "8/5k2/8/4P3/4P1K1/8/8/8 b - - 8 5",
+          "coachText": "The pawn that survives matters more than the material temporarily disappearing. Improve the king and tighten the position one square at a time.\n\nPlay Kg4."
         },
         {
           "ply": 10,
@@ -2659,7 +2720,8 @@
           "moveSan": "Kf4",
           "moveUci": "g4f4",
           "fenBefore": "8/8/4k3/4P3/4P1K1/8/8/8 w - - 9 6",
-          "fenAfter": "8/8/4k3/4P3/4PK2/8/8/8 b - - 10 6"
+          "fenAfter": "8/8/4k3/4P3/4PK2/8/8/8 b - - 10 6",
+          "coachText": "Use a sacrifice to drag one pawn away and create a passer on the other side. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -2675,7 +2737,8 @@
           "moveSan": "Kg5",
           "moveUci": "f4g5",
           "fenBefore": "8/3k4/8/4P3/4PK2/8/8/8 w - - 11 7",
-          "fenAfter": "8/3k4/8/4P1K1/4P3/8/8/8 b - - 12 7"
+          "fenAfter": "8/3k4/8/4P1K1/4P3/8/8/8 b - - 12 7",
+          "coachText": "Count the pawn captures carefully — every forced recapture opens a new file. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg5."
         },
         {
           "ply": 14,

@@ -19,7 +19,8 @@
           "moveSan": "Bh7",
           "moveUci": "b1h7",
           "fenBefore": "8/8/2k5/8/2P5/K7/8/bB6 w - - 0 1",
-          "fenAfter": "8/7B/2k5/8/2P5/K7/8/b7 b - - 1 1"
+          "fenAfter": "8/7B/2k5/8/2P5/K7/8/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh7."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kb3",
           "moveUci": "a3b3",
           "fenBefore": "8/7B/8/2k5/2P5/K7/8/b7 w - - 2 2",
-          "fenAfter": "8/7B/8/2k5/2P5/1K6/8/b7 b - - 3 2"
+          "fenAfter": "8/7B/8/2k5/2P5/1K6/8/b7 b - - 3 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "Kb4",
           "moveUci": "b3b4",
           "fenBefore": "8/7B/2k5/8/2P5/1K6/8/b7 w - - 4 3",
-          "fenAfter": "8/7B/2k5/8/1KP5/8/8/b7 b - - 5 3"
+          "fenAfter": "8/7B/2k5/8/1KP5/8/8/b7 b - - 5 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Bg6",
           "moveUci": "h7g6",
           "fenBefore": "8/7B/2k5/8/1KPb4/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/2k3B1/8/1KPb4/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/2k3B1/8/1KPb4/8/8/8 b - - 7 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg6."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Be8",
           "moveUci": "g6e8",
           "fenBefore": "8/8/1k4B1/8/1KPb4/8/8/8 w - - 8 5",
-          "fenAfter": "4B3/8/1k6/8/1KPb4/8/8/8 b - - 9 5"
+          "fenAfter": "4B3/8/1k6/8/1KPb4/8/8/8 b - - 9 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be8."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Kb3",
           "moveUci": "b4b3",
           "fenBefore": "4B3/8/1k6/2b5/1KP5/8/8/8 w - - 10 6",
-          "fenAfter": "4B3/8/1k6/2b5/2P5/1K6/8/8 b - - 11 6"
+          "fenAfter": "4B3/8/1k6/2b5/2P5/1K6/8/8 b - - 11 6",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Ka3",
           "moveUci": "b3a3",
           "fenBefore": "4B3/8/1k6/8/2P5/1K6/5b2/8 w - - 12 7",
-          "fenAfter": "4B3/8/1k6/8/2P5/K7/5b2/8 b - - 13 7"
+          "fenAfter": "4B3/8/1k6/8/2P5/K7/5b2/8 b - - 13 7",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Bc6",
           "moveUci": "e8c6",
           "fenBefore": "4B3/8/1k6/8/2P5/K5b1/8/8 w - - 14 8",
-          "fenAfter": "8/8/1kB5/8/2P5/K5b1/8/8 b - - 15 8"
+          "fenAfter": "8/8/1kB5/8/2P5/K5b1/8/8 b - - 15 8",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc6."
         },
         {
           "ply": 16,
@@ -147,7 +155,8 @@
           "moveSan": "Bd5",
           "moveUci": "c6d5",
           "fenBefore": "8/8/2B5/2k5/2P5/K5b1/8/8 w - - 16 9",
-          "fenAfter": "8/8/8/2kB4/2P5/K5b1/8/8 b - - 17 9"
+          "fenAfter": "8/8/8/2kB4/2P5/K5b1/8/8 b - - 17 9",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd5."
         },
         {
           "ply": 18,
@@ -163,7 +172,8 @@
           "moveSan": "Kb2",
           "moveUci": "a3b2",
           "fenBefore": "8/8/8/2kB4/2P5/K7/8/4b3 w - - 18 10",
-          "fenAfter": "8/8/8/2kB4/2P5/8/1K6/4b3 b - - 19 10"
+          "fenAfter": "8/8/8/2kB4/2P5/8/1K6/4b3 b - - 19 10",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 20,
@@ -361,7 +371,8 @@
           "moveSan": "Bg6",
           "moveUci": "b1g6",
           "fenBefore": "8/2k5/8/8/2P5/K7/8/bB6 w - - 0 1",
-          "fenAfter": "8/2k5/6B1/8/2P5/K7/8/b7 b - - 1 1"
+          "fenAfter": "8/2k5/6B1/8/2P5/K7/8/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg6."
         },
         {
           "ply": 2,
@@ -377,7 +388,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "8/8/1k4B1/8/2P5/K7/8/b7 w - - 2 2",
-          "fenAfter": "8/8/1k4B1/8/1KP5/8/8/b7 b - - 3 2"
+          "fenAfter": "8/8/1k4B1/8/1KP5/8/8/b7 b - - 3 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 4,
@@ -393,7 +405,8 @@
           "moveSan": "Be8",
           "moveUci": "g6e8",
           "fenBefore": "8/6b1/1k4B1/8/1KP5/8/8/8 w - - 4 3",
-          "fenAfter": "4B3/6b1/1k6/8/1KP5/8/8/8 b - - 5 3"
+          "fenAfter": "4B3/6b1/1k6/8/1KP5/8/8/8 b - - 5 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be8."
         },
         {
           "ply": 6,
@@ -409,7 +422,8 @@
           "moveSan": "Ba4",
           "moveUci": "e8a4",
           "fenBefore": "4B3/8/1k6/4b3/1KP5/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/1k6/4b3/BKP5/8/8/8 b - - 7 4"
+          "fenAfter": "8/8/1k6/4b3/BKP5/8/8/8 b - - 7 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Ba4."
         },
         {
           "ply": 8,
@@ -425,7 +439,8 @@
           "moveSan": "Kc3",
           "moveUci": "b4c3",
           "fenBefore": "8/8/1k1b4/8/BKP5/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/1k1b4/8/B1P5/2K5/8/8 b - - 9 5"
+          "fenAfter": "8/8/1k1b4/8/B1P5/2K5/8/8 b - - 9 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 10,
@@ -441,7 +456,8 @@
           "moveSan": "Be8",
           "moveUci": "a4e8",
           "fenBefore": "8/8/1k6/8/B1P5/2K3b1/8/8 w - - 10 6",
-          "fenAfter": "4B3/8/1k6/8/2P5/2K3b1/8/8 b - - 11 6"
+          "fenAfter": "4B3/8/1k6/8/2P5/2K3b1/8/8 b - - 11 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be8."
         },
         {
           "ply": 12,
@@ -457,7 +473,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "4B3/8/1k6/4b3/2P5/2K5/8/8 w - - 12 7",
-          "fenAfter": "4B3/8/1k6/4b3/1KP5/8/8/8 b - - 13 7"
+          "fenAfter": "4B3/8/1k6/4b3/1KP5/8/8/8 b - - 13 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 14,
@@ -473,7 +490,8 @@
           "moveSan": "Kb3",
           "moveUci": "b4b3",
           "fenBefore": "4B3/8/1k6/8/1KPb4/8/8/8 w - - 14 8",
-          "fenAfter": "4B3/8/1k6/8/2Pb4/1K6/8/8 b - - 15 8"
+          "fenAfter": "4B3/8/1k6/8/2Pb4/1K6/8/8 b - - 15 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
         },
         {
           "ply": 16,
@@ -489,7 +507,8 @@
           "moveSan": "Kb4",
           "moveUci": "b3b4",
           "fenBefore": "4B3/2k5/8/8/2Pb4/1K6/8/8 w - - 16 9",
-          "fenAfter": "4B3/2k5/8/8/1KPb4/8/8/8 b - - 17 9"
+          "fenAfter": "4B3/2k5/8/8/1KPb4/8/8/8 b - - 17 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 18,
@@ -505,7 +524,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "4B3/1k6/8/8/1KPb4/8/8/8 w - - 18 10",
-          "fenAfter": "4B3/1k6/8/1K6/2Pb4/8/8/8 b - - 19 10"
+          "fenAfter": "4B3/1k6/8/1K6/2Pb4/8/8/8 b - - 19 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 20,
@@ -703,7 +723,8 @@
           "moveSan": "Bh7",
           "moveUci": "b1h7",
           "fenBefore": "2k5/8/8/8/2P5/K7/8/bB6 w - - 0 1",
-          "fenAfter": "2k5/7B/8/8/2P5/K7/8/b7 b - - 1 1"
+          "fenAfter": "2k5/7B/8/8/2P5/K7/8/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh7."
         },
         {
           "ply": 2,
@@ -719,7 +740,8 @@
           "moveSan": "Kb3",
           "moveUci": "a3b3",
           "fenBefore": "8/2k4B/8/8/2P5/K7/8/b7 w - - 2 2",
-          "fenAfter": "8/2k4B/8/8/2P5/1K6/8/b7 b - - 3 2"
+          "fenAfter": "8/2k4B/8/8/2P5/1K6/8/b7 b - - 3 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 4,
@@ -735,7 +757,8 @@
           "moveSan": "Bb1",
           "moveUci": "h7b1",
           "fenBefore": "8/7B/1k6/8/2P5/1K6/8/b7 w - - 4 3",
-          "fenAfter": "8/8/1k6/8/2P5/1K6/8/bB6 b - - 5 3"
+          "fenAfter": "8/8/1k6/8/2P5/1K6/8/bB6 b - - 5 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb1."
         },
         {
           "ply": 6,
@@ -751,7 +774,8 @@
           "moveSan": "Ka4",
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/2k5/2P5/1K6/8/bB6 w - - 6 4",
-          "fenAfter": "8/8/8/2k5/K1P5/8/8/bB6 b - - 7 4"
+          "fenAfter": "8/8/8/2k5/K1P5/8/8/bB6 b - - 7 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka4."
         },
         {
           "ply": 8,
@@ -767,7 +791,8 @@
           "moveSan": "Bd3",
           "moveUci": "b1d3",
           "fenBefore": "8/8/8/2k5/K1P5/2b5/8/1B6 w - - 8 5",
-          "fenAfter": "8/8/8/2k5/K1P5/2bB4/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/2k5/K1P5/2bB4/8/8 b - - 9 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd3."
         },
         {
           "ply": 10,
@@ -783,7 +808,8 @@
           "moveSan": "Kb3",
           "moveUci": "a4b3",
           "fenBefore": "8/8/5b2/2k5/K1P5/3B4/8/8 w - - 10 6",
-          "fenAfter": "8/8/5b2/2k5/2P5/1K1B4/8/8 b - - 11 6"
+          "fenAfter": "8/8/5b2/2k5/2P5/1K1B4/8/8 b - - 11 6",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -799,7 +825,8 @@
           "moveSan": "Bf1",
           "moveUci": "d3f1",
           "fenBefore": "8/8/1k3b2/8/2P5/1K1B4/8/8 w - - 12 7",
-          "fenAfter": "8/8/1k3b2/8/2P5/1K6/8/5B2 b - - 13 7"
+          "fenAfter": "8/8/1k3b2/8/2P5/1K6/8/5B2 b - - 13 7",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf1."
         },
         {
           "ply": 14,
@@ -815,7 +842,8 @@
           "moveSan": "Ka3",
           "moveUci": "b3a3",
           "fenBefore": "8/8/5b2/2k5/2P5/1K6/8/5B2 w - - 14 8",
-          "fenAfter": "8/8/5b2/2k5/2P5/K7/8/5B2 b - - 15 8"
+          "fenAfter": "8/8/5b2/2k5/2P5/K7/8/5B2 b - - 15 8",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 16,
@@ -831,7 +859,8 @@
           "moveSan": "Ka2",
           "moveUci": "a3a2",
           "fenBefore": "8/8/8/2k5/2Pb4/K7/8/5B2 w - - 16 9",
-          "fenAfter": "8/8/8/2k5/2Pb4/8/K7/5B2 b - - 17 9"
+          "fenAfter": "8/8/8/2k5/2Pb4/8/K7/5B2 b - - 17 9",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka2."
         },
         {
           "ply": 18,
@@ -847,7 +876,8 @@
           "moveSan": "Bh3",
           "moveUci": "f1h3",
           "fenBefore": "8/8/8/2k5/2P5/8/K7/5Bb1 w - - 18 10",
-          "fenAfter": "8/8/8/2k5/2P5/7B/K7/6b1 b - - 19 10"
+          "fenAfter": "8/8/8/2k5/2P5/7B/K7/6b1 b - - 19 10",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh3."
         },
         {
           "ply": 20,
@@ -1031,7 +1061,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/1k6/8/8/2P5/K7/8/bB6 w - - 0 1",
-          "fenAfter": "8/1k6/8/2P5/8/K7/8/bB6 b - - 0 1"
+          "fenAfter": "8/1k6/8/2P5/8/K7/8/bB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -1047,7 +1078,8 @@
           "moveSan": "Bh7",
           "moveUci": "b1h7",
           "fenBefore": "k7/8/8/2P5/8/K7/8/bB6 w - - 1 2",
-          "fenAfter": "k7/7B/8/2P5/8/K7/8/b7 b - - 2 2"
+          "fenAfter": "k7/7B/8/2P5/8/K7/8/b7 b - - 2 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh7."
         },
         {
           "ply": 4,
@@ -1063,7 +1095,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "k7/6bB/8/2P5/8/K7/8/8 w - - 3 3",
-          "fenAfter": "k7/6bB/8/2P5/1K6/8/8/8 b - - 4 3"
+          "fenAfter": "k7/6bB/8/2P5/1K6/8/8/8 b - - 4 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 6,
@@ -1079,7 +1112,8 @@
           "moveSan": "Kc4",
           "moveUci": "b4c4",
           "fenBefore": "1k6/6bB/8/2P5/1K6/8/8/8 w - - 5 4",
-          "fenAfter": "1k6/6bB/8/2P5/2K5/8/8/8 b - - 6 4"
+          "fenAfter": "1k6/6bB/8/2P5/2K5/8/8/8 b - - 6 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 8,
@@ -1095,7 +1129,8 @@
           "moveSan": "Kd5",
           "moveUci": "c4d5",
           "fenBefore": "1k3b2/7B/8/2P5/2K5/8/8/8 w - - 7 5",
-          "fenAfter": "1k3b2/7B/8/2PK4/8/8/8/8 b - - 8 5"
+          "fenAfter": "1k3b2/7B/8/2PK4/8/8/8/8 b - - 8 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 10,
@@ -1111,7 +1146,8 @@
           "moveSan": "Bg6",
           "moveUci": "h7g6",
           "fenBefore": "5b2/1k5B/8/2PK4/8/8/8/8 w - - 9 6",
-          "fenAfter": "5b2/1k6/6B1/2PK4/8/8/8/8 b - - 10 6"
+          "fenAfter": "5b2/1k6/6B1/2PK4/8/8/8/8 b - - 10 6",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg6."
         },
         {
           "ply": 12,
@@ -1127,7 +1163,8 @@
           "moveSan": "Be4",
           "moveUci": "g6e4",
           "fenBefore": "8/1k2b3/6B1/2PK4/8/8/8/8 w - - 11 7",
-          "fenAfter": "8/1k2b3/8/2PK4/4B3/8/8/8 b - - 12 7"
+          "fenAfter": "8/1k2b3/8/2PK4/4B3/8/8/8 b - - 12 7",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be4."
         },
         {
           "ply": 14,
@@ -1143,7 +1180,8 @@
           "moveSan": "Ke6+",
           "moveUci": "d5e6",
           "fenBefore": "8/1k6/8/2PK4/4B2b/8/8/8 w - - 13 8",
-          "fenAfter": "8/1k6/4K3/2P5/4B2b/8/8/8 b - - 14 8"
+          "fenAfter": "8/1k6/4K3/2P5/4B2b/8/8/8 b - - 14 8",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ke6+."
         },
         {
           "ply": 16,
@@ -1159,7 +1197,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/2k5/4K3/2P5/4B2b/8/8/8 w - - 15 9",
-          "fenAfter": "8/2k5/2P1K3/8/4B2b/8/8/8 b - - 0 9"
+          "fenAfter": "8/2k5/2P1K3/8/4B2b/8/8/8 b - - 0 9",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Advance the pawn while the pieces still support its route.\n\nPlay c6."
         },
         {
           "ply": 18,
@@ -1175,7 +1214,8 @@
           "moveSan": "Bh7",
           "moveUci": "e4h7",
           "fenBefore": "8/2k5/2P1K3/6b1/4B3/8/8/8 w - - 1 10",
-          "fenAfter": "8/2k4B/2P1K3/6b1/8/8/8/8 b - - 2 10"
+          "fenAfter": "8/2k4B/2P1K3/6b1/8/8/8/8 b - - 2 10",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh7."
         },
         {
           "ply": 20,
@@ -1373,7 +1413,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "8/3k4/8/8/2P5/K7/8/bB6 w - - 0 1",
-          "fenAfter": "8/3k4/8/8/1KP5/8/8/bB6 b - - 1 1"
+          "fenAfter": "8/3k4/8/8/1KP5/8/8/bB6 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Improve the king and tighten the position one square at a time.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -1389,7 +1430,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/3k4/8/8/1KPb4/8/8/1B6 w - - 2 2",
-          "fenAfter": "8/3k4/8/2P5/1K1b4/8/8/1B6 b - - 0 2"
+          "fenAfter": "8/3k4/8/2P5/1K1b4/8/8/1B6 b - - 0 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -1405,7 +1447,8 @@
           "moveSan": "Bf5+",
           "moveUci": "b1f5",
           "fenBefore": "8/3k2b1/8/2P5/1K6/8/8/1B6 w - - 1 3",
-          "fenAfter": "8/3k2b1/8/2P2B2/1K6/8/8/8 b - - 2 3"
+          "fenAfter": "8/3k2b1/8/2P2B2/1K6/8/8/8 b - - 2 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bf5+."
         },
         {
           "ply": 6,
@@ -1421,7 +1464,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "3k4/6b1/8/2P2B2/1K6/8/8/8 w - - 3 4",
-          "fenAfter": "3k4/6b1/8/1KP2B2/8/8/8/8 b - - 4 4"
+          "fenAfter": "3k4/6b1/8/1KP2B2/8/8/8/8 b - - 4 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 8,
@@ -1437,7 +1481,8 @@
           "moveSan": "Bb1",
           "moveUci": "f5b1",
           "fenBefore": "3k4/8/8/1KP2B2/8/8/1b6/8 w - - 5 5",
-          "fenAfter": "3k4/8/8/1KP5/8/8/1b6/1B6 b - - 6 5"
+          "fenAfter": "3k4/8/8/1KP5/8/8/1b6/1B6 b - - 6 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb1."
         },
         {
           "ply": 10,
@@ -1453,7 +1498,8 @@
           "moveSan": "Bf5",
           "moveUci": "b1f5",
           "fenBefore": "8/4k3/8/1KP5/8/8/1b6/1B6 w - - 7 6",
-          "fenAfter": "8/4k3/8/1KP2B2/8/8/1b6/8 b - - 8 6"
+          "fenAfter": "8/4k3/8/1KP2B2/8/8/1b6/8 b - - 8 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf5."
         },
         {
           "ply": 12,
@@ -1469,7 +1515,8 @@
           "moveSan": "Bh3",
           "moveUci": "f5h3",
           "fenBefore": "8/4k3/8/1KP2B2/3b4/8/8/8 w - - 9 7",
-          "fenAfter": "8/4k3/8/1KP5/3b4/7B/8/8 b - - 10 7"
+          "fenAfter": "8/4k3/8/1KP5/3b4/7B/8/8 b - - 10 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh3."
         },
         {
           "ply": 14,
@@ -1485,7 +1532,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "3k4/8/8/1KP5/3b4/7B/8/8 w - - 11 8",
-          "fenAfter": "3k4/8/2K5/2P5/3b4/7B/8/8 b - - 12 8"
+          "fenAfter": "3k4/8/2K5/2P5/3b4/7B/8/8 b - - 12 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -1501,7 +1549,8 @@
           "moveSan": "Bd7",
           "moveUci": "h3d7",
           "fenBefore": "3k4/8/2K2b2/2P5/8/7B/8/8 w - - 13 9",
-          "fenAfter": "3k4/3B4/2K2b2/2P5/8/8/8/8 b - - 14 9"
+          "fenAfter": "3k4/3B4/2K2b2/2P5/8/8/8/8 b - - 14 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd7."
         },
         {
           "ply": 18,
@@ -1517,7 +1566,8 @@
           "moveSan": "Bh3",
           "moveUci": "d7h3",
           "fenBefore": "3k3b/3B4/2K5/2P5/8/8/8/8 w - - 15 10",
-          "fenAfter": "3k3b/8/2K5/2P5/8/7B/8/8 b - - 16 10"
+          "fenAfter": "3k3b/8/2K5/2P5/8/7B/8/8 b - - 16 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh3."
         },
         {
           "ply": 20,
@@ -1715,7 +1765,8 @@
           "moveSan": "Kb4",
           "moveUci": "a4b4",
           "fenBefore": "8/8/2k5/8/K1P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "8/8/2k5/8/1KP5/8/8/bB6 b - - 1 1"
+          "fenAfter": "8/8/2k5/8/1KP5/8/8/bB6 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -1731,7 +1782,8 @@
           "moveSan": "Bc2",
           "moveUci": "b1c2",
           "fenBefore": "8/8/2k5/8/1KP5/8/1b6/1B6 w - - 2 2",
-          "fenAfter": "8/8/2k5/8/1KP5/8/1bB5/8 b - - 3 2"
+          "fenAfter": "8/8/2k5/8/1KP5/8/1bB5/8 b - - 3 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc2."
         },
         {
           "ply": 4,
@@ -1747,7 +1799,8 @@
           "moveSan": "Ba4+",
           "moveUci": "c2a4",
           "fenBefore": "8/8/2k5/8/1KPb4/8/2B5/8 w - - 4 3",
-          "fenAfter": "8/8/2k5/8/BKPb4/8/8/8 b - - 5 3"
+          "fenAfter": "8/8/2k5/8/BKPb4/8/8/8 b - - 5 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Give check and make the king move before it can organise any counterplay.\n\nPlay Ba4+."
         },
         {
           "ply": 6,
@@ -1763,7 +1816,8 @@
           "moveSan": "Bc2",
           "moveUci": "a4c2",
           "fenBefore": "8/8/3k4/8/BKPb4/8/8/8 w - - 6 4",
-          "fenAfter": "8/8/3k4/8/1KPb4/8/2B5/8 b - - 7 4"
+          "fenAfter": "8/8/3k4/8/1KPb4/8/2B5/8 b - - 7 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc2."
         },
         {
           "ply": 8,
@@ -1779,7 +1833,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/3k4/8/1KP5/8/2B2b2/8 w - - 8 5",
-          "fenAfter": "8/8/3k4/1K6/2P5/8/2B2b2/8 b - - 9 5"
+          "fenAfter": "8/8/3k4/1K6/2P5/8/2B2b2/8 b - - 9 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 10,
@@ -1795,7 +1850,8 @@
           "moveSan": "Bb1",
           "moveUci": "c2b1",
           "fenBefore": "8/8/3k4/1K6/2Pb4/8/2B5/8 w - - 10 6",
-          "fenAfter": "8/8/3k4/1K6/2Pb4/8/8/1B6 b - - 11 6"
+          "fenAfter": "8/8/3k4/1K6/2Pb4/8/8/1B6 b - - 11 6",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb1."
         },
         {
           "ply": 12,
@@ -1811,7 +1867,8 @@
           "moveSan": "Bf5",
           "moveUci": "b1f5",
           "fenBefore": "8/8/3k4/1Kb5/2P5/8/8/1B6 w - - 12 7",
-          "fenAfter": "8/8/3k4/1Kb2B2/2P5/8/8/8 b - - 13 7"
+          "fenAfter": "8/8/3k4/1Kb2B2/2P5/8/8/8 b - - 13 7",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf5."
         },
         {
           "ply": 14,
@@ -1827,7 +1884,8 @@
           "moveSan": "Bd3",
           "moveUci": "f5d3",
           "fenBefore": "8/b7/3k4/1K3B2/2P5/8/8/8 w - - 14 8",
-          "fenAfter": "8/b7/3k4/1K6/2P5/3B4/8/8 b - - 15 8"
+          "fenAfter": "8/b7/3k4/1K6/2P5/3B4/8/8 b - - 15 8",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd3."
         },
         {
           "ply": 16,
@@ -1843,7 +1901,8 @@
           "moveSan": "Ka5",
           "moveUci": "b5a5",
           "fenBefore": "8/8/3k4/1K6/2Pb4/3B4/8/8 w - - 16 9",
-          "fenAfter": "8/8/3k4/K7/2Pb4/3B4/8/8 b - - 17 9"
+          "fenAfter": "8/8/3k4/K7/2Pb4/3B4/8/8 b - - 17 9",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka5."
         },
         {
           "ply": 18,
@@ -1859,7 +1918,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/8/3k4/K7/2P5/3B4/5b2/8 w - - 18 10",
-          "fenAfter": "8/8/3k4/1K6/2P5/3B4/5b2/8 b - - 19 10"
+          "fenAfter": "8/8/3k4/1K6/2P5/3B4/5b2/8 b - - 19 10",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 20,
@@ -2057,7 +2117,8 @@
           "moveSan": "Kb4",
           "moveUci": "a4b4",
           "fenBefore": "8/2k5/8/8/K1P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "8/2k5/8/8/1KP5/8/8/bB6 b - - 1 1"
+          "fenAfter": "8/2k5/8/8/1KP5/8/8/bB6 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -2073,7 +2134,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1KPb4/8/8/1B6 w - - 2 2",
-          "fenAfter": "8/2k5/8/1K6/2Pb4/8/8/1B6 b - - 3 2"
+          "fenAfter": "8/2k5/8/1K6/2Pb4/8/8/1B6 b - - 3 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 4,
@@ -2089,7 +2151,8 @@
           "moveSan": "Bc2",
           "moveUci": "b1c2",
           "fenBefore": "8/3k4/8/1K6/2Pb4/8/8/1B6 w - - 4 3",
-          "fenAfter": "8/3k4/8/1K6/2Pb4/8/2B5/8 b - - 5 3"
+          "fenAfter": "8/3k4/8/1K6/2Pb4/8/2B5/8 b - - 5 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc2."
         },
         {
           "ply": 6,
@@ -2105,7 +2168,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/2k5/8/1K6/2Pb4/8/2B5/8 w - - 6 4",
-          "fenAfter": "8/2k5/8/1KP5/3b4/8/2B5/8 b - - 0 4"
+          "fenAfter": "8/2k5/8/1KP5/3b4/8/2B5/8 b - - 0 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 8,
@@ -2121,7 +2185,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "8/2k5/8/1KP1b3/8/8/2B5/8 w - - 1 5",
-          "fenAfter": "8/2k5/8/2P1b3/2K5/8/2B5/8 b - - 2 5"
+          "fenAfter": "8/2k5/8/2P1b3/2K5/8/2B5/8 b - - 2 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 10,
@@ -2137,7 +2202,8 @@
           "moveSan": "Bb3",
           "moveUci": "c2b3",
           "fenBefore": "8/2k5/8/2P5/2K5/6b1/2B5/8 w - - 3 6",
-          "fenAfter": "8/2k5/8/2P5/2K5/1B4b1/8/8 b - - 4 6"
+          "fenAfter": "8/2k5/8/2P5/2K5/1B4b1/8/8 b - - 4 6",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb3."
         },
         {
           "ply": 12,
@@ -2153,7 +2219,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/2k5/8/2P5/2K4b/1B6/8/8 w - - 5 7",
-          "fenAfter": "8/2k5/8/2P5/7b/1BK5/8/8 b - - 6 7"
+          "fenAfter": "8/2k5/8/2P5/7b/1BK5/8/8 b - - 6 7",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 14,
@@ -2169,7 +2236,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "8/2k5/5b2/2P5/8/1BK5/8/8 w - - 7 8",
-          "fenAfter": "8/2k5/5b2/2P5/2K5/1B6/8/8 b - - 8 8"
+          "fenAfter": "8/2k5/5b2/2P5/2K5/1B6/8/8 b - - 8 8",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 16,
@@ -2185,7 +2253,8 @@
           "moveSan": "Kd5",
           "moveUci": "c4d5",
           "fenBefore": "8/3k4/5b2/2P5/2K5/1B6/8/8 w - - 9 9",
-          "fenAfter": "8/3k4/5b2/2PK4/8/1B6/8/8 b - - 10 9"
+          "fenAfter": "8/3k4/5b2/2PK4/8/1B6/8/8 b - - 10 9",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -2201,7 +2270,8 @@
           "moveSan": "Ba4",
           "moveUci": "b3a4",
           "fenBefore": "8/2k5/5b2/2PK4/8/1B6/8/8 w - - 11 10",
-          "fenAfter": "8/2k5/5b2/2PK4/B7/8/8/8 b - - 12 10"
+          "fenAfter": "8/2k5/5b2/2PK4/B7/8/8/8 b - - 12 10",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba4."
         },
         {
           "ply": 20,
@@ -2399,7 +2469,8 @@
           "moveSan": "Bc2",
           "moveUci": "b1c2",
           "fenBefore": "2k5/8/8/8/K1P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "2k5/8/8/8/K1P5/8/2B5/b7 b - - 1 1"
+          "fenAfter": "2k5/8/8/8/K1P5/8/2B5/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc2."
         },
         {
           "ply": 2,
@@ -2415,7 +2486,8 @@
           "moveSan": "Kb5",
           "moveUci": "a4b5",
           "fenBefore": "2k5/8/8/8/K1P5/2b5/2B5/8 w - - 2 2",
-          "fenAfter": "2k5/8/8/1K6/2P5/2b5/2B5/8 b - - 3 2"
+          "fenAfter": "2k5/8/8/1K6/2P5/2b5/2B5/8 b - - 3 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 4,
@@ -2431,7 +2503,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K6/2P5/8/2Bb4/8 w - - 4 3",
-          "fenAfter": "2k5/8/2K5/8/2P5/8/2Bb4/8 b - - 5 3"
+          "fenAfter": "2k5/8/2K5/8/2P5/8/2Bb4/8 b - - 5 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -2447,7 +2520,8 @@
           "moveSan": "Bb1",
           "moveUci": "c2b1",
           "fenBefore": "2k5/8/2K5/8/2P2b2/8/2B5/8 w - - 6 4",
-          "fenAfter": "2k5/8/2K5/8/2P2b2/8/8/1B6 b - - 7 4"
+          "fenAfter": "2k5/8/2K5/8/2P2b2/8/8/1B6 b - - 7 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb1."
         },
         {
           "ply": 8,
@@ -2463,7 +2537,8 @@
           "moveSan": "Bf5+",
           "moveUci": "b1f5",
           "fenBefore": "2k5/2b5/2K5/8/2P5/8/8/1B6 w - - 8 5",
-          "fenAfter": "2k5/2b5/2K5/5B2/2P5/8/8/8 b - - 9 5"
+          "fenAfter": "2k5/2b5/2K5/5B2/2P5/8/8/8 b - - 9 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Give check and make the king move before it can organise any counterplay.\n\nPlay Bf5+."
         },
         {
           "ply": 10,
@@ -2479,7 +2554,8 @@
           "moveSan": "Bg4",
           "moveUci": "f5g4",
           "fenBefore": "1k6/2b5/2K5/5B2/2P5/8/8/8 w - - 10 6",
-          "fenAfter": "1k6/2b5/2K5/8/2P3B1/8/8/8 b - - 11 6"
+          "fenAfter": "1k6/2b5/2K5/8/2P3B1/8/8/8 b - - 11 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg4."
         },
         {
           "ply": 12,
@@ -2495,7 +2571,8 @@
           "moveSan": "Kd7",
           "moveUci": "c6d7",
           "fenBefore": "1k6/8/2K5/8/2P3B1/8/7b/8 w - - 12 7",
-          "fenAfter": "1k6/3K4/8/8/2P3B1/8/7b/8 b - - 13 7"
+          "fenAfter": "1k6/3K4/8/8/2P3B1/8/7b/8 b - - 13 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 14,
@@ -2511,7 +2588,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "1k6/2bK4/8/8/2P3B1/8/8/8 w - - 14 8",
-          "fenAfter": "1k6/2bK4/8/2P5/6B1/8/8/8 b - - 0 8"
+          "fenAfter": "1k6/2bK4/8/2P5/6B1/8/8/8 b - - 0 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
         },
         {
           "ply": 16,
@@ -2527,7 +2605,8 @@
           "moveSan": "Be6",
           "moveUci": "g4e6",
           "fenBefore": "1k6/3K4/8/b1P5/6B1/8/8/8 w - - 1 9",
-          "fenAfter": "1k6/3K4/4B3/b1P5/8/8/8/8 b - - 2 9"
+          "fenAfter": "1k6/3K4/4B3/b1P5/8/8/8/8 b - - 2 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be6."
         },
         {
           "ply": 18,
@@ -2543,7 +2622,8 @@
           "moveSan": "Bb3",
           "moveUci": "e6b3",
           "fenBefore": "1k6/3K4/4B3/2P5/8/8/8/4b3 w - - 3 10",
-          "fenAfter": "1k6/3K4/8/2P5/8/1B6/8/4b3 b - - 4 10"
+          "fenAfter": "1k6/3K4/8/2P5/8/1B6/8/4b3 b - - 4 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb3."
         },
         {
           "ply": 20,
@@ -2727,7 +2807,8 @@
           "moveSan": "Kb5",
           "moveUci": "a4b5",
           "fenBefore": "8/1k6/8/8/K1P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "8/1k6/8/1K6/2P5/8/8/bB6 b - - 1 1"
+          "fenAfter": "8/1k6/8/1K6/2P5/8/8/bB6 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -2743,7 +2824,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/bB6 w - - 2 2",
-          "fenAfter": "8/2k5/8/1KP5/8/8/8/bB6 b - - 0 2"
+          "fenAfter": "8/2k5/8/1KP5/8/8/8/bB6 b - - 0 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -2759,7 +2841,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "8/2k5/5b2/1KP5/8/8/8/1B6 w - - 1 3",
-          "fenAfter": "8/2k5/5b2/2P5/2K5/8/8/1B6 b - - 2 3"
+          "fenAfter": "8/2k5/5b2/2P5/2K5/8/8/1B6 b - - 2 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 6,
@@ -2775,7 +2858,8 @@
           "moveSan": "Bc2",
           "moveUci": "b1c2",
           "fenBefore": "8/2k5/8/2P5/2K5/8/8/bB6 w - - 3 4",
-          "fenAfter": "8/2k5/8/2P5/2K5/8/2B5/b7 b - - 4 4"
+          "fenAfter": "8/2k5/8/2P5/2K5/8/2B5/b7 b - - 4 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc2."
         },
         {
           "ply": 8,
@@ -2791,7 +2875,8 @@
           "moveSan": "Kd5",
           "moveUci": "c4d5",
           "fenBefore": "8/2k3b1/8/2P5/2K5/8/2B5/8 w - - 5 5",
-          "fenAfter": "8/2k3b1/8/2PK4/8/8/2B5/8 b - - 6 5"
+          "fenAfter": "8/2k3b1/8/2PK4/8/8/2B5/8 b - - 6 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 10,
@@ -2807,7 +2892,8 @@
           "moveSan": "Kd6",
           "moveUci": "d5d6",
           "fenBefore": "2k5/6b1/8/2PK4/8/8/2B5/8 w - - 7 6",
-          "fenAfter": "2k5/6b1/3K4/2P5/8/8/2B5/8 b - - 8 6"
+          "fenAfter": "2k5/6b1/3K4/2P5/8/8/2B5/8 b - - 8 6",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 12,
@@ -2823,7 +2909,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "2k2b2/8/3K4/2P5/8/8/2B5/8 w - - 9 7",
-          "fenAfter": "2k2b2/8/2K5/2P5/8/8/2B5/8 b - - 10 7"
+          "fenAfter": "2k2b2/8/2K5/2P5/8/8/2B5/8 b - - 10 7",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 14,
@@ -2839,7 +2926,8 @@
           "moveSan": "Bb3",
           "moveUci": "c2b3",
           "fenBefore": "2k5/4b3/2K5/2P5/8/8/2B5/8 w - - 11 8",
-          "fenAfter": "2k5/4b3/2K5/2P5/8/1B6/8/8 b - - 12 8"
+          "fenAfter": "2k5/4b3/2K5/2P5/8/1B6/8/8 b - - 12 8",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb3."
         },
         {
           "ply": 16,
@@ -2855,7 +2943,8 @@
           "moveSan": "Bd1",
           "moveUci": "b3d1",
           "fenBefore": "2k5/8/2K5/2P3b1/8/1B6/8/8 w - - 13 9",
-          "fenAfter": "2k5/8/2K5/2P3b1/8/8/8/3B4 b - - 14 9"
+          "fenAfter": "2k5/8/2K5/2P3b1/8/8/8/3B4 b - - 14 9",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd1."
         },
         {
           "ply": 18,
@@ -2871,7 +2960,8 @@
           "moveSan": "Ba4",
           "moveUci": "d1a4",
           "fenBefore": "3k4/8/2K5/2P3b1/8/8/8/3B4 w - - 15 10",
-          "fenAfter": "3k4/8/2K5/2P3b1/B7/8/8/8 b - - 16 10"
+          "fenAfter": "3k4/8/2K5/2P3b1/B7/8/8/8 b - - 16 10",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba4."
         },
         {
           "ply": 20,
@@ -3069,7 +3159,8 @@
           "moveSan": "Be4+",
           "moveUci": "b1e4",
           "fenBefore": "8/8/2k5/K7/2P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "8/8/2k5/K7/2P1B3/8/8/b7 b - - 1 1"
+          "fenAfter": "8/8/2k5/K7/2P1B3/8/8/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Be4+."
         },
         {
           "ply": 2,
@@ -3085,7 +3176,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "8/3k4/8/K7/2P1B3/8/8/b7 w - - 2 2",
-          "fenAfter": "8/3k4/1K6/8/2P1B3/8/8/b7 b - - 3 2"
+          "fenAfter": "8/3k4/1K6/8/2P1B3/8/8/b7 b - - 3 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -3101,7 +3193,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/3k4/1K6/8/2PbB3/8/8/8 w - - 4 3",
-          "fenAfter": "8/3k4/1K6/2P5/3bB3/8/8/8 b - - 0 3"
+          "fenAfter": "8/3k4/1K6/2P5/3bB3/8/8/8 b - - 0 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 6,
@@ -3117,7 +3210,8 @@
           "moveSan": "Bf5+",
           "moveUci": "e4f5",
           "fenBefore": "8/3k4/1K6/2P1b3/4B3/8/8/8 w - - 1 4",
-          "fenAfter": "8/3k4/1K6/2P1bB2/8/8/8/8 b - - 2 4"
+          "fenAfter": "8/3k4/1K6/2P1bB2/8/8/8/8 b - - 2 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the check to gain a tempo and tighten the net.\n\nPlay Bf5+."
         },
         {
           "ply": 8,
@@ -3133,7 +3227,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "3k4/8/1K6/2P1bB2/8/8/8/8 w - - 3 5",
-          "fenAfter": "3k4/8/1KP5/4bB2/8/8/8/8 b - - 0 5"
+          "fenAfter": "3k4/8/1KP5/4bB2/8/8/8/8 b - - 0 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 10,
@@ -3149,7 +3244,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "1b1k4/8/1KP5/5B2/8/8/8/8 w - - 1 6",
-          "fenAfter": "1b1k4/8/2P5/1K3B2/8/8/8/8 b - - 2 6"
+          "fenAfter": "1b1k4/8/2P5/1K3B2/8/8/8/8 b - - 2 6",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -3165,7 +3261,8 @@
           "moveSan": "Be4",
           "moveUci": "f5e4",
           "fenBefore": "1b6/2k5/2P5/1K3B2/8/8/8/8 w - - 3 7",
-          "fenAfter": "1b6/2k5/2P5/1K6/4B3/8/8/8 b - - 4 7"
+          "fenAfter": "1b6/2k5/2P5/1K6/4B3/8/8/8 b - - 4 7",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be4."
         },
         {
           "ply": 14,
@@ -3181,7 +3278,8 @@
           "moveSan": "Bb1",
           "moveUci": "e4b1",
           "fenBefore": "8/b1k5/2P5/1K6/4B3/8/8/8 w - - 5 8",
-          "fenAfter": "8/b1k5/2P5/1K6/8/8/8/1B6 b - - 6 8"
+          "fenAfter": "8/b1k5/2P5/1K6/8/8/8/1B6 b - - 6 8",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb1."
         },
         {
           "ply": 16,
@@ -3197,7 +3295,8 @@
           "moveSan": "Bg6",
           "moveUci": "b1g6",
           "fenBefore": "8/2k5/2P5/1K6/8/4b3/8/1B6 w - - 7 9",
-          "fenAfter": "8/2k5/2P3B1/1K6/8/4b3/8/8 b - - 8 9"
+          "fenAfter": "8/2k5/2P3B1/1K6/8/4b3/8/8 b - - 8 9",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg6."
         },
         {
           "ply": 18,
@@ -3213,7 +3312,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "8/8/2Pk2B1/1K6/8/4b3/8/8 w - - 9 10",
-          "fenAfter": "8/8/2Pk2B1/8/2K5/4b3/8/8 b - - 10 10"
+          "fenAfter": "8/8/2Pk2B1/8/2K5/4b3/8/8 b - - 10 10",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -3397,7 +3497,8 @@
           "moveSan": "Bd3",
           "moveUci": "b1d3",
           "fenBefore": "8/2k5/8/K7/2P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "8/2k5/8/K7/2P5/3B4/8/b7 b - - 1 1"
+          "fenAfter": "8/2k5/8/K7/2P5/3B4/8/b7 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd3."
         },
         {
           "ply": 2,
@@ -3413,7 +3514,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/2k5/8/K3b3/2P5/3B4/8/8 w - - 2 2",
-          "fenAfter": "8/2k5/8/K1P1b3/8/3B4/8/8 b - - 0 2"
+          "fenAfter": "8/2k5/8/K1P1b3/8/3B4/8/8 b - - 0 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -3429,7 +3531,8 @@
           "moveSan": "Kb5",
           "moveUci": "a5b5",
           "fenBefore": "8/2k5/8/K1P5/8/2bB4/8/8 w - - 1 3",
-          "fenAfter": "8/2k5/8/1KP5/8/2bB4/8/8 b - - 2 3"
+          "fenAfter": "8/2k5/8/1KP5/8/2bB4/8/8 b - - 2 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -3445,7 +3548,8 @@
           "moveSan": "Bg6",
           "moveUci": "d3g6",
           "fenBefore": "8/1k6/8/1KP5/8/2bB4/8/8 w - - 3 4",
-          "fenAfter": "8/1k6/6B1/1KP5/8/2b5/8/8 b - - 4 4"
+          "fenAfter": "8/1k6/6B1/1KP5/8/2b5/8/8 b - - 4 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg6."
         },
         {
           "ply": 8,
@@ -3461,7 +3565,8 @@
           "moveSan": "Kc4",
           "moveUci": "b5c4",
           "fenBefore": "8/2k5/6B1/1KP5/8/2b5/8/8 w - - 5 5",
-          "fenAfter": "8/2k5/6B1/2P5/2K5/2b5/8/8 b - - 6 5"
+          "fenAfter": "8/2k5/6B1/2P5/2K5/2b5/8/8 b - - 6 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 10,
@@ -3477,7 +3582,8 @@
           "moveSan": "Bh7",
           "moveUci": "g6h7",
           "fenBefore": "8/2k5/6B1/2P1b3/2K5/8/8/8 w - - 7 6",
-          "fenAfter": "8/2k4B/8/2P1b3/2K5/8/8/8 b - - 8 6"
+          "fenAfter": "8/2k4B/8/2P1b3/2K5/8/8/8 b - - 8 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh7."
         },
         {
           "ply": 12,
@@ -3493,7 +3599,8 @@
           "moveSan": "Bc2",
           "moveUci": "h7c2",
           "fenBefore": "7b/2k4B/8/2P5/2K5/8/8/8 w - - 9 7",
-          "fenAfter": "7b/2k5/8/2P5/2K5/8/2B5/8 b - - 10 7"
+          "fenAfter": "7b/2k5/8/2P5/2K5/8/2B5/8 b - - 10 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc2."
         },
         {
           "ply": 14,
@@ -3509,7 +3616,8 @@
           "moveSan": "Bf5",
           "moveUci": "c2f5",
           "fenBefore": "7b/8/2k5/2P5/2K5/8/2B5/8 w - - 11 8",
-          "fenAfter": "7b/8/2k5/2P2B2/2K5/8/8/8 b - - 12 8"
+          "fenAfter": "7b/8/2k5/2P2B2/2K5/8/8/8 b - - 12 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf5."
         },
         {
           "ply": 16,
@@ -3525,7 +3633,8 @@
           "moveSan": "Bc2",
           "moveUci": "f5c2",
           "fenBefore": "8/8/2k5/2P1bB2/2K5/8/8/8 w - - 13 9",
-          "fenAfter": "8/8/2k5/2P1b3/2K5/8/2B5/8 b - - 14 9"
+          "fenAfter": "8/8/2k5/2P1b3/2K5/8/2B5/8 b - - 14 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc2."
         },
         {
           "ply": 18,
@@ -3541,7 +3650,8 @@
           "moveSan": "Bb3",
           "moveUci": "c2b3",
           "fenBefore": "8/8/2k5/2P5/2K5/6b1/2B5/8 w - - 15 10",
-          "fenAfter": "8/8/2k5/2P5/2K5/1B4b1/8/8 b - - 16 10"
+          "fenAfter": "8/8/2k5/2P5/2K5/1B4b1/8/8 b - - 16 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb3."
         },
         {
           "ply": 20,
@@ -3739,7 +3849,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "2k5/8/8/K7/2P5/8/8/bB6 w - - 0 1",
-          "fenAfter": "2k5/8/1K6/8/2P5/8/8/bB6 b - - 1 1"
+          "fenAfter": "2k5/8/1K6/8/2P5/8/8/bB6 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3755,7 +3866,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/2P5/2b5/8/1B6 w - - 2 2",
-          "fenAfter": "2k5/8/2K5/8/2P5/2b5/8/1B6 b - - 3 2"
+          "fenAfter": "2k5/8/2K5/8/2P5/2b5/8/1B6 b - - 3 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 4,
@@ -3771,7 +3883,8 @@
           "moveSan": "Bh7",
           "moveUci": "b1h7",
           "fenBefore": "2k5/8/2K5/8/2P5/8/8/1B2b3 w - - 4 3",
-          "fenAfter": "2k5/7B/2K5/8/2P5/8/8/4b3 b - - 5 3"
+          "fenAfter": "2k5/7B/2K5/8/2P5/8/8/4b3 b - - 5 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh7."
         },
         {
           "ply": 6,
@@ -3787,7 +3900,8 @@
           "moveSan": "Bg6",
           "moveUci": "h7g6",
           "fenBefore": "2k5/7B/2K5/8/2P5/6b1/8/8 w - - 6 4",
-          "fenAfter": "2k5/8/2K3B1/8/2P5/6b1/8/8 b - - 7 4"
+          "fenAfter": "2k5/8/2K3B1/8/2P5/6b1/8/8 b - - 7 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg6."
         },
         {
           "ply": 8,
@@ -3803,7 +3917,8 @@
           "moveSan": "Be4",
           "moveUci": "g6e4",
           "fenBefore": "2k5/2b5/2K3B1/8/2P5/8/8/8 w - - 8 5",
-          "fenAfter": "2k5/2b5/2K5/8/2P1B3/8/8/8 b - - 9 5"
+          "fenAfter": "2k5/2b5/2K5/8/2P1B3/8/8/8 b - - 9 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be4."
         },
         {
           "ply": 10,
@@ -3819,7 +3934,8 @@
           "moveSan": "Bg2",
           "moveUci": "e4g2",
           "fenBefore": "2k5/8/2K5/8/2P1B3/6b1/8/8 w - - 10 6",
-          "fenAfter": "2k5/8/2K5/8/2P5/6b1/6B1/8 b - - 11 6"
+          "fenAfter": "2k5/8/2K5/8/2P5/6b1/6B1/8 b - - 11 6",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg2."
         },
         {
           "ply": 12,
@@ -3835,7 +3951,8 @@
           "moveSan": "Bd5",
           "moveUci": "g2d5",
           "fenBefore": "2k5/8/2K5/8/2P5/8/6B1/4b3 w - - 12 7",
-          "fenAfter": "2k5/8/2K5/3B4/2P5/8/8/4b3 b - - 13 7"
+          "fenAfter": "2k5/8/2K5/3B4/2P5/8/8/4b3 b - - 13 7",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd5."
         },
         {
           "ply": 14,
@@ -3851,7 +3968,8 @@
           "moveSan": "Be4",
           "moveUci": "d5e4",
           "fenBefore": "2k5/8/2K5/3B4/1bP5/8/8/8 w - - 14 8",
-          "fenAfter": "2k5/8/2K5/8/1bP1B3/8/8/8 b - - 15 8"
+          "fenAfter": "2k5/8/2K5/8/1bP1B3/8/8/8 b - - 15 8",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be4."
         },
         {
           "ply": 16,
@@ -3867,7 +3985,8 @@
           "moveSan": "Bh1",
           "moveUci": "e4h1",
           "fenBefore": "2k5/8/2K5/b7/2P1B3/8/8/8 w - - 16 9",
-          "fenAfter": "2k5/8/2K5/b7/2P5/8/8/7B b - - 17 9"
+          "fenAfter": "2k5/8/2K5/b7/2P5/8/8/7B b - - 17 9",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh1."
         },
         {
           "ply": 18,
@@ -3883,7 +4002,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "3k4/8/2K5/b7/2P5/8/8/7B w - - 18 10",
-          "fenAfter": "3k4/8/2K5/b1P5/8/8/8/7B b - - 0 10"
+          "fenAfter": "3k4/8/2K5/b1P5/8/8/8/7B b - - 0 10",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c5."
         },
         {
           "ply": 20,
@@ -4067,7 +4187,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "3k4/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
-          "fenAfter": "3k4/8/2PK4/8/8/8/8/bB6 b - - 0 1"
+          "fenAfter": "3k4/8/2PK4/8/8/8/8/bB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -4083,7 +4204,8 @@
           "moveSan": "Bf5+",
           "moveUci": "b1f5",
           "fenBefore": "2k5/8/2PK4/8/8/8/8/bB6 w - - 1 2",
-          "fenAfter": "2k5/8/2PK4/5B2/8/8/8/b7 b - - 2 2"
+          "fenAfter": "2k5/8/2PK4/5B2/8/8/8/b7 b - - 2 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bf5+."
         },
         {
           "ply": 4,
@@ -4099,7 +4221,8 @@
           "moveSan": "c7+",
           "moveUci": "c6c7",
           "fenBefore": "3k4/8/2PK4/5B2/8/8/8/b7 w - - 3 3",
-          "fenAfter": "3k4/2P5/3K4/5B2/8/8/8/b7 b - - 0 3"
+          "fenAfter": "3k4/2P5/3K4/5B2/8/8/8/b7 b - - 0 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c7+."
         },
         {
           "ply": 6,
@@ -4115,7 +4238,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "4k3/2P5/3K4/5B2/8/8/8/b7 w - - 1 4",
-          "fenAfter": "2Q1k3/8/3K4/5B2/8/8/8/b7 b - - 0 4"
+          "fenAfter": "2Q1k3/8/3K4/5B2/8/8/8/b7 b - - 0 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -4172,7 +4296,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "1k6/8/3K4/2P5/8/8/1bB5/8 w - - 0 1",
-          "fenAfter": "1k6/8/2PK4/8/8/8/1bB5/8 b - - 0 1"
+          "fenAfter": "1k6/8/2PK4/8/8/8/1bB5/8 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -4188,7 +4313,8 @@
           "moveSan": "c7+",
           "moveUci": "c6c7",
           "fenBefore": "1k6/8/2PK4/8/8/8/2B5/2b5 w - - 1 2",
-          "fenAfter": "1k6/2P5/3K4/8/8/8/2B5/2b5 b - - 0 2"
+          "fenAfter": "1k6/2P5/3K4/8/8/8/2B5/2b5 b - - 0 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c7+."
         },
         {
           "ply": 4,
@@ -4204,7 +4330,8 @@
           "moveSan": "Kd7",
           "moveUci": "d6d7",
           "fenBefore": "8/1kP5/3K4/8/8/8/2B5/2b5 w - - 1 3",
-          "fenAfter": "8/1kPK4/8/8/8/8/2B5/2b5 b - - 2 3"
+          "fenAfter": "8/1kPK4/8/8/8/8/2B5/2b5 b - - 2 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 6,
@@ -4220,7 +4347,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2PK4/1k6/8/8/8/2B5/2b5 w - - 3 4",
-          "fenAfter": "2Q5/3K4/1k6/8/8/8/2B5/2b5 b - - 0 4"
+          "fenAfter": "2Q5/3K4/1k6/8/8/8/2B5/2b5 b - - 0 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4277,7 +4405,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "2k5/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
-          "fenAfter": "2k5/8/2PK4/8/8/8/8/bB6 b - - 0 1"
+          "fenAfter": "2k5/8/2PK4/8/8/8/8/bB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -4293,7 +4422,8 @@
           "moveSan": "Bf5+",
           "moveUci": "b1f5",
           "fenBefore": "2k4b/8/2PK4/8/8/8/8/1B6 w - - 1 2",
-          "fenAfter": "2k4b/8/2PK4/5B2/8/8/8/8 b - - 2 2"
+          "fenAfter": "2k4b/8/2PK4/5B2/8/8/8/8 b - - 2 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Give check and make the king move before it can organise any counterplay.\n\nPlay Bf5+."
         },
         {
           "ply": 4,
@@ -4309,7 +4439,8 @@
           "moveSan": "c7+",
           "moveUci": "c6c7",
           "fenBefore": "3k3b/8/2PK4/5B2/8/8/8/8 w - - 3 3",
-          "fenAfter": "3k3b/2P5/3K4/5B2/8/8/8/8 b - - 0 3"
+          "fenAfter": "3k3b/2P5/3K4/5B2/8/8/8/8 b - - 0 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the check to gain a tempo and tighten the net.\n\nPlay c7+."
         },
         {
           "ply": 6,
@@ -4325,7 +4456,8 @@
           "moveSan": "Ke6",
           "moveUci": "d6e6",
           "fenBefore": "4k2b/2P5/3K4/5B2/8/8/8/8 w - - 1 4",
-          "fenAfter": "4k2b/2P5/4K3/5B2/8/8/8/8 b - - 2 4"
+          "fenAfter": "4k2b/2P5/4K3/5B2/8/8/8/8 b - - 2 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke6."
         },
         {
           "ply": 8,
@@ -4341,7 +4473,8 @@
           "moveSan": "c8=Q+",
           "moveUci": "c7c8q",
           "fenBefore": "5k1b/2P5/4K3/5B2/8/8/8/8 w - - 3 5",
-          "fenAfter": "2Q2k1b/8/4K3/5B2/8/8/8/8 b - - 0 5"
+          "fenAfter": "2Q2k1b/8/4K3/5B2/8/8/8/8 b - - 0 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -4405,7 +4538,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "1k6/8/3K4/2P5/8/8/8/bB6 w - - 0 1",
-          "fenAfter": "1k6/8/2PK4/8/8/8/8/bB6 b - - 0 1"
+          "fenAfter": "1k6/8/2PK4/8/8/8/8/bB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Advance the pawn while the pieces still support its route.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -4421,7 +4555,8 @@
           "moveSan": "c7+",
           "moveUci": "c6c7",
           "fenBefore": "1k6/8/2PK4/8/3b4/8/8/1B6 w - - 1 2",
-          "fenAfter": "1k6/2P5/3K4/8/3b4/8/8/1B6 b - - 0 2"
+          "fenAfter": "1k6/2P5/3K4/8/3b4/8/8/1B6 b - - 0 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the check to gain a tempo and tighten the net.\n\nPlay c7+."
         },
         {
           "ply": 4,
@@ -4437,7 +4572,8 @@
           "moveSan": "Kd7",
           "moveUci": "d6d7",
           "fenBefore": "8/1kP5/3K4/8/3b4/8/8/1B6 w - - 1 3",
-          "fenAfter": "8/1kPK4/8/8/3b4/8/8/1B6 b - - 2 3"
+          "fenAfter": "8/1kPK4/8/8/3b4/8/8/1B6 b - - 2 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 6,
@@ -4453,7 +4589,8 @@
           "moveSan": "Bd3+",
           "moveUci": "b1d3",
           "fenBefore": "8/2PK4/k7/8/3b4/8/8/1B6 w - - 3 4",
-          "fenAfter": "8/2PK4/k7/8/3b4/3B4/8/8 b - - 4 4"
+          "fenAfter": "8/2PK4/k7/8/3b4/3B4/8/8 b - - 4 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bd3+."
         },
         {
           "ply": 8,
@@ -4469,7 +4606,8 @@
           "moveSan": "c8=Q",
           "moveUci": "c7c8q",
           "fenBefore": "8/2PK4/8/k7/3b4/3B4/8/8 w - - 5 5",
-          "fenAfter": "2Q5/3K4/8/k7/3b4/3B4/8/8 b - - 0 5"
+          "fenAfter": "2Q5/3K4/8/k7/3b4/3B4/8/8 b - - 0 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4540,7 +4678,8 @@
           "moveSan": "Kxa1",
           "moveUci": "a2a1",
           "fenBefore": "8/8/2k5/8/2P5/8/K7/bB6 w - - 0 1",
-          "fenAfter": "8/8/2k5/8/2P5/8/8/KB6 b - - 0 1"
+          "fenAfter": "8/8/2k5/8/2P5/8/8/KB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa1."
         },
         {
           "ply": 2,
@@ -4556,7 +4695,8 @@
           "moveSan": "Ba2",
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/2k5/2P5/8/8/KB6 w - - 1 2",
-          "fenAfter": "8/8/8/2k5/2P5/8/B7/K7 b - - 2 2"
+          "fenAfter": "8/8/8/2k5/2P5/8/B7/K7 b - - 2 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba2."
         },
         {
           "ply": 4,
@@ -4572,7 +4712,8 @@
           "moveSan": "Bb3",
           "moveUci": "a2b3",
           "fenBefore": "8/8/2k5/8/2P5/8/B7/K7 w - - 3 3",
-          "fenAfter": "8/8/2k5/8/2P5/1B6/8/K7 b - - 4 3"
+          "fenAfter": "8/8/2k5/8/2P5/1B6/8/K7 b - - 4 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb3."
         },
         {
           "ply": 6,
@@ -4588,7 +4729,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/2k5/2P5/1B6/8/K7 w - - 5 4",
-          "fenAfter": "8/8/8/2k5/2P5/1B6/8/1K6 b - - 6 4"
+          "fenAfter": "8/8/8/2k5/2P5/1B6/8/1K6 b - - 6 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 8,
@@ -4604,7 +4746,8 @@
           "moveSan": "Kb2",
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/8/2Pk4/1B6/8/1K6 w - - 7 5",
-          "fenAfter": "8/8/8/8/2Pk4/1B6/1K6/8 b - - 8 5"
+          "fenAfter": "8/8/8/8/2Pk4/1B6/1K6/8 b - - 8 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 10,
@@ -4620,7 +4763,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/8/2P5/1B1k4/1K6/8 w - - 9 6",
-          "fenAfter": "8/8/8/2P5/8/1B1k4/1K6/8 b - - 0 6"
+          "fenAfter": "8/8/8/2P5/8/1B1k4/1K6/8 b - - 0 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 12,
@@ -4636,7 +4780,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/3k4/1B6/1K6/8 w - - 1 7",
-          "fenAfter": "8/8/2P5/8/3k4/1B6/1K6/8 b - - 0 7"
+          "fenAfter": "8/8/2P5/8/3k4/1B6/1K6/8 b - - 0 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 14,
@@ -4652,7 +4797,8 @@
           "moveSan": "Bd1",
           "moveUci": "b3d1",
           "fenBefore": "8/8/2P5/4k3/8/1B6/1K6/8 w - - 1 8",
-          "fenAfter": "8/8/2P5/4k3/8/8/1K6/3B4 b - - 2 8"
+          "fenAfter": "8/8/2P5/4k3/8/8/1K6/3B4 b - - 2 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd1."
         },
         {
           "ply": 16,
@@ -4668,7 +4814,8 @@
           "moveSan": "Bb3",
           "moveUci": "d1b3",
           "fenBefore": "8/8/2P5/8/4k3/8/1K6/3B4 w - - 3 9",
-          "fenAfter": "8/8/2P5/8/4k3/1B6/1K6/8 b - - 4 9"
+          "fenAfter": "8/8/2P5/8/4k3/1B6/1K6/8 b - - 4 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb3."
         },
         {
           "ply": 18,
@@ -4684,7 +4831,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/8/2P5/8/5k2/1B6/1K6/8 w - - 5 10",
-          "fenAfter": "8/8/2P5/8/5k2/1BK5/8/8 b - - 6 10"
+          "fenAfter": "8/8/2P5/8/5k2/1BK5/8/8 b - - 6 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 20,
@@ -4868,7 +5016,8 @@
           "moveSan": "Kxa1",
           "moveUci": "a2a1",
           "fenBefore": "2k5/8/8/8/2P5/8/K7/bB6 w - - 0 1",
-          "fenAfter": "2k5/8/8/8/2P5/8/8/KB6 b - - 0 1"
+          "fenAfter": "2k5/8/8/8/2P5/8/8/KB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa1."
         },
         {
           "ply": 2,
@@ -4884,7 +5033,8 @@
           "moveSan": "Bf5",
           "moveUci": "b1f5",
           "fenBefore": "8/2k5/8/8/2P5/8/8/KB6 w - - 1 2",
-          "fenAfter": "8/2k5/8/5B2/2P5/8/8/K7 b - - 2 2"
+          "fenAfter": "8/2k5/8/5B2/2P5/8/8/K7 b - - 2 2",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bf5."
         },
         {
           "ply": 4,
@@ -4900,7 +5050,8 @@
           "moveSan": "Bh7",
           "moveUci": "f5h7",
           "fenBefore": "8/1k6/8/5B2/2P5/8/8/K7 w - - 3 3",
-          "fenAfter": "8/1k5B/8/8/2P5/8/8/K7 b - - 4 3"
+          "fenAfter": "8/1k5B/8/8/2P5/8/8/K7 b - - 4 3",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh7."
         },
         {
           "ply": 6,
@@ -4916,7 +5067,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/7B/1k6/8/2P5/8/8/K7 w - - 5 4",
-          "fenAfter": "8/7B/1k6/8/2P5/8/8/1K6 b - - 6 4"
+          "fenAfter": "8/7B/1k6/8/2P5/8/8/1K6 b - - 6 4",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 8,
@@ -4932,7 +5084,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/7B/8/k7/2P5/8/8/1K6 w - - 7 5",
-          "fenAfter": "8/7B/8/k7/2P5/8/2K5/8 b - - 8 5"
+          "fenAfter": "8/7B/8/k7/2P5/8/2K5/8 b - - 8 5",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -4948,7 +5101,8 @@
           "moveSan": "Bg6",
           "moveUci": "h7g6",
           "fenBefore": "8/7B/1k6/8/2P5/8/2K5/8 w - - 9 6",
-          "fenAfter": "8/8/1k4B1/8/2P5/8/2K5/8 b - - 10 6"
+          "fenAfter": "8/8/1k4B1/8/2P5/8/2K5/8 b - - 10 6",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg6."
         },
         {
           "ply": 12,
@@ -4964,7 +5118,8 @@
           "moveSan": "Kc1",
           "moveUci": "c2c1",
           "fenBefore": "8/2k5/6B1/8/2P5/8/2K5/8 w - - 11 7",
-          "fenAfter": "8/2k5/6B1/8/2P5/8/8/2K5 b - - 12 7"
+          "fenAfter": "8/2k5/6B1/8/2P5/8/8/2K5 b - - 12 7",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 14,
@@ -4980,7 +5135,8 @@
           "moveSan": "Bf5+",
           "moveUci": "g6f5",
           "fenBefore": "8/3k4/6B1/8/2P5/8/8/2K5 w - - 13 8",
-          "fenAfter": "8/3k4/8/5B2/2P5/8/8/2K5 b - - 14 8"
+          "fenAfter": "8/3k4/8/5B2/2P5/8/8/2K5 b - - 14 8",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the check to gain a tempo and tighten the net.\n\nPlay Bf5+."
         },
         {
           "ply": 16,
@@ -4996,7 +5152,8 @@
           "moveSan": "Kd1",
           "moveUci": "c1d1",
           "fenBefore": "8/2k5/8/5B2/2P5/8/8/2K5 w - - 15 9",
-          "fenAfter": "8/2k5/8/5B2/2P5/8/8/3K4 b - - 16 9"
+          "fenAfter": "8/2k5/8/5B2/2P5/8/8/3K4 b - - 16 9",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
         },
         {
           "ply": 18,
@@ -5012,7 +5169,8 @@
           "moveSan": "Bg6",
           "moveUci": "f5g6",
           "fenBefore": "8/1k6/8/5B2/2P5/8/8/3K4 w - - 17 10",
-          "fenAfter": "8/1k6/6B1/8/2P5/8/8/3K4 b - - 18 10"
+          "fenAfter": "8/1k6/6B1/8/2P5/8/8/3K4 b - - 18 10",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg6."
         },
         {
           "ply": 20,
@@ -5196,7 +5354,8 @@
           "moveSan": "Kxa1",
           "moveUci": "a2a1",
           "fenBefore": "8/1k6/8/8/2P5/8/K7/bB6 w - - 0 1",
-          "fenAfter": "8/1k6/8/8/2P5/8/8/KB6 b - - 0 1"
+          "fenAfter": "8/1k6/8/8/2P5/8/8/KB6 b - - 0 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Build a blockade on the colour the attacking bishop cannot challenge. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa1."
         },
         {
           "ply": 2,
@@ -5212,7 +5371,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/k7/8/8/2P5/8/8/KB6 w - - 1 2",
-          "fenAfter": "8/k7/8/8/2P5/8/1K6/1B6 b - - 2 2"
+          "fenAfter": "8/k7/8/8/2P5/8/1K6/1B6 b - - 2 2",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 4,
@@ -5228,7 +5388,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/8/2P5/8/1K6/1B6 w - - 3 3",
-          "fenAfter": "8/8/1k6/8/2P5/2K5/8/1B6 b - - 4 3"
+          "fenAfter": "8/8/1k6/8/2P5/2K5/8/1B6 b - - 4 3",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -5244,7 +5405,8 @@
           "moveSan": "Kd3",
           "moveUci": "c3d3",
           "fenBefore": "8/1k6/8/8/2P5/2K5/8/1B6 w - - 5 4",
-          "fenAfter": "8/1k6/8/8/2P5/3K4/8/1B6 b - - 6 4"
+          "fenAfter": "8/1k6/8/8/2P5/3K4/8/1B6 b - - 6 4",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 8,
@@ -5260,7 +5422,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "2k5/8/8/8/2P5/3K4/8/1B6 w - - 7 5",
-          "fenAfter": "2k5/8/8/8/2PK4/8/8/1B6 b - - 8 5"
+          "fenAfter": "2k5/8/8/8/2PK4/8/8/1B6 b - - 8 5",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
         },
         {
           "ply": 10,
@@ -5276,7 +5439,8 @@
           "moveSan": "Bg6",
           "moveUci": "b1g6",
           "fenBefore": "8/3k4/8/8/2PK4/8/8/1B6 w - - 9 6",
-          "fenAfter": "8/3k4/6B1/8/2PK4/8/8/8 b - - 10 6"
+          "fenAfter": "8/3k4/6B1/8/2PK4/8/8/8 b - - 10 6",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg6."
         },
         {
           "ply": 12,
@@ -5292,7 +5456,8 @@
           "moveSan": "Kc3",
           "moveUci": "d4c3",
           "fenBefore": "2k5/8/6B1/8/2PK4/8/8/8 w - - 11 7",
-          "fenAfter": "2k5/8/6B1/8/2P5/2K5/8/8 b - - 12 7"
+          "fenAfter": "2k5/8/6B1/8/2P5/2K5/8/8 b - - 12 7",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 14,
@@ -5308,7 +5473,8 @@
           "moveSan": "Bh7",
           "moveUci": "g6h7",
           "fenBefore": "8/2k5/6B1/8/2P5/2K5/8/8 w - - 13 8",
-          "fenAfter": "8/2k4B/8/8/2P5/2K5/8/8 b - - 14 8"
+          "fenAfter": "8/2k4B/8/8/2P5/2K5/8/8 b - - 14 8",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh7."
         },
         {
           "ply": 16,
@@ -5324,7 +5490,8 @@
           "moveSan": "Bb1",
           "moveUci": "h7b1",
           "fenBefore": "2k5/7B/8/8/2P5/2K5/8/8 w - - 15 9",
-          "fenAfter": "2k5/8/8/8/2P5/2K5/8/1B6 b - - 16 9"
+          "fenAfter": "2k5/8/8/8/2P5/2K5/8/1B6 b - - 16 9",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb1."
         },
         {
           "ply": 18,
@@ -5340,7 +5507,8 @@
           "moveSan": "Kd3",
           "moveUci": "c3d3",
           "fenBefore": "3k4/8/8/8/2P5/2K5/8/1B6 w - - 17 10",
-          "fenAfter": "3k4/8/8/8/2P5/3K4/8/1B6 b - - 18 10"
+          "fenAfter": "3k4/8/8/8/2P5/3K4/8/1B6 b - - 18 10",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 20,
@@ -5538,7 +5706,8 @@
           "moveSan": "Be4+",
           "moveUci": "c2e4",
           "fenBefore": "8/1k6/8/8/2P5/8/KbB5/8 w - - 0 1",
-          "fenAfter": "8/1k6/8/8/2P1B3/8/Kb6/8 b - - 1 1"
+          "fenAfter": "8/1k6/8/8/2P1B3/8/Kb6/8 b - - 1 1",
+          "coachText": "Alright, Opposite-Coloured Bishops. The bishops live on different colours and may never meet. Very peaceful for them; deeply annoying for anyone trying to win. Keep the defending king and bishop tied to complementary colour complexes. Give check and make the king move before it can organise any counterplay.\n\nPlay Be4+."
         },
         {
           "ply": 2,
@@ -5554,7 +5723,8 @@
           "moveSan": "Kxb2",
           "moveUci": "a2b2",
           "fenBefore": "1k6/8/8/8/2P1B3/8/Kb6/8 w - - 2 2",
-          "fenAfter": "1k6/8/8/8/2P1B3/8/1K6/8 b - - 0 2"
+          "fenAfter": "1k6/8/8/8/2P1B3/8/1K6/8 b - - 0 2",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb2."
         },
         {
           "ply": 4,
@@ -5570,7 +5740,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "2k5/8/8/8/2P1B3/8/1K6/8 w - - 1 3",
-          "fenAfter": "2k5/8/8/8/2P1B3/2K5/8/8 b - - 2 3"
+          "fenAfter": "2k5/8/8/8/2P1B3/2K5/8/8 b - - 2 3",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -5586,7 +5757,8 @@
           "moveSan": "Bd3",
           "moveUci": "e4d3",
           "fenBefore": "3k4/8/8/8/2P1B3/2K5/8/8 w - - 3 4",
-          "fenAfter": "3k4/8/8/8/2P5/2KB4/8/8 b - - 4 4"
+          "fenAfter": "3k4/8/8/8/2P5/2KB4/8/8 b - - 4 4",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd3."
         },
         {
           "ply": 8,
@@ -5602,7 +5774,8 @@
           "moveSan": "Kb4",
           "moveUci": "c3b4",
           "fenBefore": "8/3k4/8/8/2P5/2KB4/8/8 w - - 5 5",
-          "fenAfter": "8/3k4/8/8/1KP5/3B4/8/8 b - - 6 5"
+          "fenAfter": "8/3k4/8/8/1KP5/3B4/8/8 b - - 6 5",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 10,
@@ -5618,7 +5791,8 @@
           "moveSan": "Ka3",
           "moveUci": "b4a3",
           "fenBefore": "8/8/2k5/8/1KP5/3B4/8/8 w - - 7 6",
-          "fenAfter": "8/8/2k5/8/2P5/K2B4/8/8 b - - 8 6"
+          "fenAfter": "8/8/2k5/8/2P5/K2B4/8/8 b - - 8 6",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Improve the king and tighten the position one square at a time.\n\nPlay Ka3."
         },
         {
           "ply": 12,
@@ -5634,7 +5808,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/1k6/8/8/2P5/K2B4/8/8 w - - 9 7",
-          "fenAfter": "8/1k6/8/2P5/8/K2B4/8/8 b - - 0 7"
+          "fenAfter": "8/1k6/8/2P5/8/K2B4/8/8 b - - 0 7",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 14,
@@ -5650,7 +5825,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "8/8/2k5/2P5/8/K2B4/8/8 w - - 1 8",
-          "fenAfter": "8/8/2k5/2P5/1K6/3B4/8/8 b - - 2 8"
+          "fenAfter": "8/8/2k5/2P5/1K6/3B4/8/8 b - - 2 8",
+          "coachText": "Trade pawns where possible; the remaining bishop can hold more than the material count suggests. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb4."
         },
         {
           "ply": 16,
@@ -5666,7 +5842,8 @@
           "moveSan": "Bc4",
           "moveUci": "d3c4",
           "fenBefore": "8/3k4/8/2P5/1K6/3B4/8/8 w - - 3 9",
-          "fenAfter": "8/3k4/8/2P5/1KB5/8/8/8 b - - 4 9"
+          "fenAfter": "8/3k4/8/2P5/1KB5/8/8/8 b - - 4 9",
+          "coachText": "Build a blockade on the colour the attacking bishop cannot challenge. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc4."
         },
         {
           "ply": 18,
@@ -5682,7 +5859,8 @@
           "moveSan": "Bf1",
           "moveUci": "c4f1",
           "fenBefore": "4k3/8/8/2P5/1KB5/8/8/8 w - - 5 10",
-          "fenAfter": "4k3/8/8/2P5/1K6/8/8/5B2 b - - 6 10"
+          "fenAfter": "4k3/8/8/2P5/1K6/8/8/5B2 b - - 6 10",
+          "coachText": "Keep the defending king and bishop tied to complementary colour complexes. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf1."
         },
         {
           "ply": 20,

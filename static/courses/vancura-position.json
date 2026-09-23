@@ -19,7 +19,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
-          "fenAfter": "8/4r3/1R2p3/4k3/8/8/6K1/8 b - - 1 1"
+          "fenAfter": "8/4r3/1R2p3/4k3/8/8/6K1/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kf1",
           "moveUci": "g2f1",
           "fenBefore": "8/4r3/1R2p3/5k2/8/8/6K1/8 w - - 2 2",
-          "fenAfter": "8/4r3/1R2p3/5k2/8/8/8/5K2 b - - 3 2"
+          "fenAfter": "8/4r3/1R2p3/5k2/8/8/8/5K2 b - - 3 2",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "Ke2",
           "moveUci": "f1e2",
           "fenBefore": "8/r7/1R2p3/5k2/8/8/8/5K2 w - - 4 3",
-          "fenAfter": "8/r7/1R2p3/5k2/8/8/4K3/8 b - - 5 3"
+          "fenAfter": "8/r7/1R2p3/5k2/8/8/4K3/8 b - - 5 3",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Kf3",
           "moveUci": "e2f3",
           "fenBefore": "8/r7/1R2p3/4k3/8/8/4K3/8 w - - 6 4",
-          "fenAfter": "8/r7/1R2p3/4k3/8/5K2/8/8 b - - 7 4"
+          "fenAfter": "8/r7/1R2p3/4k3/8/5K2/8/8 b - - 7 4",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Ke2",
           "moveUci": "f3e2",
           "fenBefore": "8/8/1R2p3/4k3/8/r4K2/8/8 w - - 8 5",
-          "fenAfter": "8/8/1R2p3/4k3/8/r7/4K3/8 b - - 9 5"
+          "fenAfter": "8/8/1R2p3/4k3/8/r7/4K3/8 b - - 9 5",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Ke3",
           "moveUci": "e2e3",
           "fenBefore": "8/8/1R2p3/4k3/8/8/r3K3/8 w - - 10 6",
-          "fenAfter": "8/8/1R2p3/4k3/8/4K3/r7/8 b - - 11 6"
+          "fenAfter": "8/8/1R2p3/4k3/8/4K3/r7/8 b - - 11 6",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Kd2",
           "moveUci": "e3d2",
           "fenBefore": "8/8/1R2p3/4k3/8/r3K3/8/8 w - - 12 7",
-          "fenAfter": "8/8/1R2p3/4k3/8/r7/3K4/8 b - - 13 7"
+          "fenAfter": "8/8/1R2p3/4k3/8/r7/3K4/8 b - - 13 7",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Rb4",
           "moveUci": "b6b4",
           "fenBefore": "r7/8/1R2p3/4k3/8/8/3K4/8 w - - 14 8",
-          "fenAfter": "r7/8/4p3/4k3/1R6/8/3K4/8 b - - 15 8"
+          "fenAfter": "r7/8/4p3/4k3/1R6/8/3K4/8 b - - 15 8",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb4."
         },
         {
           "ply": 16,
@@ -329,7 +337,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "4r3/1R2p3/4k3/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "4r3/1R2p3/4k3/8/8/8/8/6K1 b - - 1 1"
+          "fenAfter": "4r3/1R2p3/4k3/8/8/8/8/6K1 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -345,7 +354,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "6r1/1R2p3/4k3/8/8/8/8/6K1 w - - 2 2",
-          "fenAfter": "6r1/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2"
+          "fenAfter": "6r1/1R2p3/4k3/8/8/8/5K2/8 b - - 3 2",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
         },
         {
           "ply": 4,
@@ -361,7 +371,8 @@
           "moveSan": "Rb1",
           "moveUci": "b7b1",
           "fenBefore": "6r1/1R2pk2/8/8/8/8/5K2/8 w - - 4 3",
-          "fenAfter": "6r1/4pk2/8/8/8/8/5K2/1R6 b - - 5 3"
+          "fenAfter": "6r1/4pk2/8/8/8/8/5K2/1R6 b - - 5 3",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb1."
         },
         {
           "ply": 6,
@@ -377,7 +388,8 @@
           "moveSan": "Rb8",
           "moveUci": "b1b8",
           "fenBefore": "8/4pk2/8/8/6r1/8/5K2/1R6 w - - 6 4",
-          "fenAfter": "1R6/4pk2/8/8/6r1/8/5K2/8 b - - 7 4"
+          "fenAfter": "1R6/4pk2/8/8/6r1/8/5K2/8 b - - 7 4",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb8."
         },
         {
           "ply": 8,
@@ -393,7 +405,8 @@
           "moveSan": "Ra8",
           "moveUci": "b8a8",
           "fenBefore": "1R6/4pk2/8/8/3r4/8/5K2/8 w - - 8 5",
-          "fenAfter": "R7/4pk2/8/8/3r4/8/5K2/8 b - - 9 5"
+          "fenAfter": "R7/4pk2/8/8/3r4/8/5K2/8 b - - 9 5",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Reposition the rook while preserving checks and distance.\n\nPlay Ra8."
         },
         {
           "ply": 10,
@@ -409,7 +422,8 @@
           "moveSan": "Rb8",
           "moveUci": "a8b8",
           "fenBefore": "R7/4pk2/8/8/8/3r4/5K2/8 w - - 10 6",
-          "fenAfter": "1R6/4pk2/8/8/8/3r4/5K2/8 b - - 11 6"
+          "fenAfter": "1R6/4pk2/8/8/8/3r4/5K2/8 b - - 11 6",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb8."
         },
         {
           "ply": 12,
@@ -425,7 +439,8 @@
           "moveSan": "Rb6",
           "moveUci": "b8b6",
           "fenBefore": "1R6/5k2/4p3/8/8/3r4/5K2/8 w - - 0 7",
-          "fenAfter": "8/5k2/1R2p3/8/8/3r4/5K2/8 b - - 1 7"
+          "fenAfter": "8/5k2/1R2p3/8/8/3r4/5K2/8 b - - 1 7",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb6."
         },
         {
           "ply": 14,
@@ -441,7 +456,8 @@
           "moveSan": "Rb1",
           "moveUci": "b6b1",
           "fenBefore": "8/5k2/1R2p3/8/8/2r5/5K2/8 w - - 2 8",
-          "fenAfter": "8/5k2/4p3/8/8/2r5/5K2/1R6 b - - 3 8"
+          "fenAfter": "8/5k2/4p3/8/8/2r5/5K2/1R6 b - - 3 8",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb1."
         },
         {
           "ply": 16,
@@ -632,7 +648,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
-          "fenAfter": "8/3r4/3p4/3k4/6R1/8/8/1K6 b - - 1 1"
+          "fenAfter": "8/3r4/3p4/3k4/6R1/8/8/1K6 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -648,7 +665,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/4r3/3p4/3k4/6R1/8/8/1K6 w - - 2 2",
-          "fenAfter": "8/4r3/3p4/3k4/6R1/8/2K5/8 b - - 3 2"
+          "fenAfter": "8/4r3/3p4/3k4/6R1/8/2K5/8 b - - 3 2",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -664,7 +682,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/5r2/3p4/3k4/6R1/8/2K5/8 w - - 4 3",
-          "fenAfter": "8/5r2/3p4/3k4/6R1/2K5/8/8 b - - 5 3"
+          "fenAfter": "8/5r2/3p4/3k4/6R1/2K5/8/8 b - - 5 3",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -680,7 +699,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/3p4/3k4/6R1/2K2r2/8/8 w - - 6 4",
-          "fenAfter": "8/8/3p4/3k4/6R1/5r2/2K5/8 b - - 7 4"
+          "fenAfter": "8/8/3p4/3k4/6R1/5r2/2K5/8 b - - 7 4",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 8,
@@ -696,7 +716,8 @@
           "moveSan": "Kd2",
           "moveUci": "c2d2",
           "fenBefore": "8/8/3p4/2k5/6R1/5r2/2K5/8 w - - 8 5",
-          "fenAfter": "8/8/3p4/2k5/6R1/5r2/3K4/8 b - - 9 5"
+          "fenAfter": "8/8/3p4/2k5/6R1/5r2/3K4/8 b - - 9 5",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
         },
         {
           "ply": 10,
@@ -712,7 +733,8 @@
           "moveSan": "Rg2",
           "moveUci": "g4g2",
           "fenBefore": "8/8/3p4/2k5/6R1/8/3K4/5r2 w - - 10 6",
-          "fenAfter": "8/8/3p4/2k5/8/8/3K2R1/5r2 b - - 11 6"
+          "fenAfter": "8/8/3p4/2k5/8/8/3K2R1/5r2 b - - 11 6",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg2."
         },
         {
           "ply": 12,
@@ -728,7 +750,8 @@
           "moveSan": "Rg4",
           "moveUci": "g2g4",
           "fenBefore": "8/8/3p4/2k5/8/8/3K2R1/7r w - - 12 7",
-          "fenAfter": "8/8/3p4/2k5/6R1/8/3K4/7r b - - 13 7"
+          "fenAfter": "8/8/3p4/2k5/6R1/8/3K4/7r b - - 13 7",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg4."
         },
         {
           "ply": 14,
@@ -744,7 +767,8 @@
           "moveSan": "Re4",
           "moveUci": "g4e4",
           "fenBefore": "8/8/3p4/2k5/6R1/7r/3K4/8 w - - 14 8",
-          "fenAfter": "8/8/3p4/2k5/4R3/7r/3K4/8 b - - 15 8"
+          "fenAfter": "8/8/3p4/2k5/4R3/7r/3K4/8 b - - 15 8",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Reposition the rook while preserving checks and distance.\n\nPlay Re4."
         },
         {
           "ply": 16,
@@ -942,7 +966,8 @@
           "moveSan": "Kb1",
           "moveUci": "a1b1",
           "fenBefore": "3r4/3p4/3k4/6R1/8/8/8/K7 w - - 0 1",
-          "fenAfter": "3r4/3p4/3k4/6R1/8/8/8/1K6 b - - 1 1"
+          "fenAfter": "3r4/3p4/3k4/6R1/8/8/8/1K6 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -958,7 +983,8 @@
           "moveSan": "Rg7",
           "moveUci": "g5g7",
           "fenBefore": "7r/3p4/3k4/6R1/8/8/8/1K6 w - - 2 2",
-          "fenAfter": "7r/3p2R1/3k4/8/8/8/8/1K6 b - - 3 2"
+          "fenAfter": "7r/3p2R1/3k4/8/8/8/8/1K6 b - - 3 2",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg7."
         },
         {
           "ply": 4,
@@ -974,7 +1000,8 @@
           "moveSan": "Kc2",
           "moveUci": "b1c2",
           "fenBefore": "8/3p2R1/3k4/8/7r/8/8/1K6 w - - 4 3",
-          "fenAfter": "8/3p2R1/3k4/8/7r/8/2K5/8 b - - 5 3"
+          "fenAfter": "8/3p2R1/3k4/8/7r/8/2K5/8 b - - 5 3",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 6,
@@ -990,7 +1017,8 @@
           "moveSan": "Rg5",
           "moveUci": "g7g5",
           "fenBefore": "8/3p2R1/3k4/8/8/7r/2K5/8 w - - 6 4",
-          "fenAfter": "8/3p4/3k4/6R1/8/7r/2K5/8 b - - 7 4"
+          "fenAfter": "8/3p4/3k4/6R1/8/7r/2K5/8 b - - 7 4",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg5."
         },
         {
           "ply": 8,
@@ -1006,7 +1034,8 @@
           "moveSan": "Rg2",
           "moveUci": "g5g2",
           "fenBefore": "8/3p4/2k5/6R1/8/7r/2K5/8 w - - 8 5",
-          "fenAfter": "8/3p4/2k5/8/8/7r/2K3R1/8 b - - 9 5"
+          "fenAfter": "8/3p4/2k5/8/8/7r/2K3R1/8 b - - 9 5",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg2."
         },
         {
           "ply": 10,
@@ -1022,7 +1051,8 @@
           "moveSan": "Rg1",
           "moveUci": "g2g1",
           "fenBefore": "8/3p4/2k5/7r/8/8/2K3R1/8 w - - 10 6",
-          "fenAfter": "8/3p4/2k5/7r/8/8/2K5/6R1 b - - 11 6"
+          "fenAfter": "8/3p4/2k5/7r/8/8/2K5/6R1 b - - 11 6",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg1."
         },
         {
           "ply": 12,
@@ -1038,7 +1068,8 @@
           "moveSan": "Rg7",
           "moveUci": "g1g7",
           "fenBefore": "8/3p4/2k4r/8/8/8/2K5/6R1 w - - 12 7",
-          "fenAfter": "8/3p2R1/2k4r/8/8/8/2K5/8 b - - 13 7"
+          "fenAfter": "8/3p2R1/2k4r/8/8/8/2K5/8 b - - 13 7",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Reposition the rook while preserving checks and distance.\n\nPlay Rg7."
         },
         {
           "ply": 14,
@@ -1054,7 +1085,8 @@
           "moveSan": "Rg4",
           "moveUci": "g7g4",
           "fenBefore": "8/3p2R1/3k3r/8/8/8/2K5/8 w - - 14 8",
-          "fenAfter": "8/3p4/3k3r/8/6R1/8/2K5/8 b - - 15 8"
+          "fenAfter": "8/3p4/3k3r/8/6R1/8/2K5/8 b - - 15 8",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg4."
         },
         {
           "ply": 16,
@@ -1252,7 +1284,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/8/2r5/2p5/2k5/6R1/8/K7 w - - 0 1",
-          "fenAfter": "8/8/2r5/2p5/2k5/6R1/1K6/8 b - - 1 1"
+          "fenAfter": "8/8/2r5/2p5/2k5/6R1/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1268,7 +1301,8 @@
           "moveSan": "Rg4+",
           "moveUci": "g3g4",
           "fenBefore": "8/2r5/8/2p5/2k5/6R1/1K6/8 w - - 2 2",
-          "fenAfter": "8/2r5/8/2p5/2k3R1/8/1K6/8 b - - 3 2"
+          "fenAfter": "8/2r5/8/2p5/2k3R1/8/1K6/8 b - - 3 2",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg4+."
         },
         {
           "ply": 4,
@@ -1284,7 +1318,8 @@
           "moveSan": "Rg3",
           "moveUci": "g4g3",
           "fenBefore": "8/2r5/8/1kp5/6R1/8/1K6/8 w - - 4 3",
-          "fenAfter": "8/2r5/8/1kp5/8/6R1/1K6/8 b - - 5 3"
+          "fenAfter": "8/2r5/8/1kp5/8/6R1/1K6/8 b - - 5 3",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg3."
         },
         {
           "ply": 6,
@@ -1300,7 +1335,8 @@
           "moveSan": "Rh3",
           "moveUci": "g3h3",
           "fenBefore": "8/r7/8/1kp5/8/6R1/1K6/8 w - - 6 4",
-          "fenAfter": "8/r7/8/1kp5/8/7R/1K6/8 b - - 7 4"
+          "fenAfter": "8/r7/8/1kp5/8/7R/1K6/8 b - - 7 4",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
         },
         {
           "ply": 8,
@@ -1316,7 +1352,8 @@
           "moveSan": "Rh6",
           "moveUci": "h3h6",
           "fenBefore": "8/r7/8/2p5/1k6/7R/1K6/8 w - - 8 5",
-          "fenAfter": "8/r7/7R/2p5/1k6/8/1K6/8 b - - 9 5"
+          "fenAfter": "8/r7/7R/2p5/1k6/8/1K6/8 b - - 9 5",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh6."
         },
         {
           "ply": 10,
@@ -1332,7 +1369,8 @@
           "moveSan": "Kc2",
           "moveUci": "b2c2",
           "fenBefore": "8/3r4/7R/2p5/1k6/8/1K6/8 w - - 10 6",
-          "fenAfter": "8/3r4/7R/2p5/1k6/8/2K5/8 b - - 11 6"
+          "fenAfter": "8/3r4/7R/2p5/1k6/8/2K5/8 b - - 11 6",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 12,
@@ -1348,7 +1386,8 @@
           "moveSan": "Rh4+",
           "moveUci": "h6h4",
           "fenBefore": "8/6r1/7R/2p5/1k6/8/2K5/8 w - - 12 7",
-          "fenAfter": "8/6r1/8/2p5/1k5R/8/2K5/8 b - - 13 7"
+          "fenAfter": "8/6r1/8/2p5/1k5R/8/2K5/8 b - - 13 7",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh4+."
         },
         {
           "ply": 14,
@@ -1364,7 +1403,8 @@
           "moveSan": "Rh2",
           "moveUci": "h4h2",
           "fenBefore": "8/6r1/8/8/1kp4R/8/2K5/8 w - - 0 8",
-          "fenAfter": "8/6r1/8/8/1kp5/8/2K4R/8 b - - 1 8"
+          "fenAfter": "8/6r1/8/8/1kp5/8/2K4R/8 b - - 1 8",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh2."
         },
         {
           "ply": 16,
@@ -1562,7 +1602,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/2r5/2p3R1/2k5/8/8/8/K7 w - - 0 1",
-          "fenAfter": "8/2r5/2p3R1/2k5/8/8/1K6/8 b - - 1 1"
+          "fenAfter": "8/2r5/2p3R1/2k5/8/8/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1578,7 +1619,8 @@
           "moveSan": "Rg2",
           "moveUci": "g6g2",
           "fenBefore": "8/5r2/2p3R1/2k5/8/8/1K6/8 w - - 2 2",
-          "fenAfter": "8/5r2/2p5/2k5/8/8/1K4R1/8 b - - 3 2"
+          "fenAfter": "8/5r2/2p5/2k5/8/8/1K4R1/8 b - - 3 2",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg2."
         },
         {
           "ply": 4,
@@ -1594,7 +1636,8 @@
           "moveSan": "Rg3",
           "moveUci": "g2g3",
           "fenBefore": "5r2/8/2p5/2k5/8/8/1K4R1/8 w - - 4 3",
-          "fenAfter": "5r2/8/2p5/2k5/8/6R1/1K6/8 b - - 5 3"
+          "fenAfter": "5r2/8/2p5/2k5/8/6R1/1K6/8 b - - 5 3",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg3."
         },
         {
           "ply": 6,
@@ -1610,7 +1653,8 @@
           "moveSan": "Rg5",
           "moveUci": "g3g5",
           "fenBefore": "5r2/8/2p5/8/3k4/6R1/1K6/8 w - - 6 4",
-          "fenAfter": "5r2/8/2p5/6R1/3k4/8/1K6/8 b - - 7 4"
+          "fenAfter": "5r2/8/2p5/6R1/3k4/8/1K6/8 b - - 7 4",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg5."
         },
         {
           "ply": 8,
@@ -1626,7 +1670,8 @@
           "moveSan": "Rg7",
           "moveUci": "g5g7",
           "fenBefore": "8/8/2p5/6R1/3k1r2/8/1K6/8 w - - 8 5",
-          "fenAfter": "8/6R1/2p5/8/3k1r2/8/1K6/8 b - - 9 5"
+          "fenAfter": "8/6R1/2p5/8/3k1r2/8/1K6/8 b - - 9 5",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Reposition the rook while preserving checks and distance.\n\nPlay Rg7."
         },
         {
           "ply": 10,
@@ -1642,7 +1687,8 @@
           "moveSan": "Rg3",
           "moveUci": "g7g3",
           "fenBefore": "8/6R1/2p5/8/2k2r2/8/1K6/8 w - - 10 6",
-          "fenAfter": "8/8/2p5/8/2k2r2/6R1/1K6/8 b - - 11 6"
+          "fenAfter": "8/8/2p5/8/2k2r2/6R1/1K6/8 b - - 11 6",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg3."
         },
         {
           "ply": 12,
@@ -1658,7 +1704,8 @@
           "moveSan": "Ka3",
           "moveUci": "b2a3",
           "fenBefore": "8/8/2p5/8/2k5/6R1/1K3r2/8 w - - 12 7",
-          "fenAfter": "8/8/2p5/8/2k5/K5R1/5r2/8 b - - 13 7"
+          "fenAfter": "8/8/2p5/8/2k5/K5R1/5r2/8 b - - 13 7",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 14,
@@ -1674,7 +1721,8 @@
           "moveSan": "Rg1",
           "moveUci": "g3g1",
           "fenBefore": "8/8/2p5/8/2k5/K5R1/3r4/8 w - - 14 8",
-          "fenAfter": "8/8/2p5/8/2k5/K7/3r4/6R1 b - - 15 8"
+          "fenAfter": "8/8/2p5/8/2k5/K7/3r4/6R1 b - - 15 8",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg1."
         },
         {
           "ply": 16,
@@ -1872,7 +1920,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "2r5/2p3R1/2k5/8/8/8/8/K7 w - - 0 1",
-          "fenAfter": "2r5/2p3R1/2k5/8/8/8/1K6/8 b - - 1 1"
+          "fenAfter": "2r5/2p3R1/2k5/8/8/8/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1888,7 +1937,8 @@
           "moveSan": "Rh7",
           "moveUci": "g7h7",
           "fenBefore": "2r5/2p3R1/3k4/8/8/8/1K6/8 w - - 2 2",
-          "fenAfter": "2r5/2p4R/3k4/8/8/8/1K6/8 b - - 3 2"
+          "fenAfter": "2r5/2p4R/3k4/8/8/8/1K6/8 b - - 3 2",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh7."
         },
         {
           "ply": 4,
@@ -1904,7 +1954,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "2r5/2p4R/2k5/8/8/8/1K6/8 w - - 4 3",
-          "fenAfter": "2r5/2p4R/2k5/8/8/1K6/8/8 b - - 5 3"
+          "fenAfter": "2r5/2p4R/2k5/8/8/1K6/8/8 b - - 5 3",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
         },
         {
           "ply": 6,
@@ -1920,7 +1971,8 @@
           "moveSan": "Kb4",
           "moveUci": "b3b4",
           "fenBefore": "4r3/2p4R/2k5/8/8/1K6/8/8 w - - 6 4",
-          "fenAfter": "4r3/2p4R/2k5/8/1K6/8/8/8 b - - 7 4"
+          "fenAfter": "4r3/2p4R/2k5/8/1K6/8/8/8 b - - 7 4",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 8,
@@ -1936,7 +1988,8 @@
           "moveSan": "Rh6+",
           "moveUci": "h7h6",
           "fenBefore": "8/2p4R/2k5/4r3/1K6/8/8/8 w - - 8 5",
-          "fenAfter": "8/2p5/2k4R/4r3/1K6/8/8/8 b - - 9 5"
+          "fenAfter": "8/2p5/2k4R/4r3/1K6/8/8/8 b - - 9 5",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh6+."
         },
         {
           "ply": 10,
@@ -1952,7 +2005,8 @@
           "moveSan": "Rh1",
           "moveUci": "h6h1",
           "fenBefore": "8/2p5/7R/3kr3/1K6/8/8/8 w - - 10 6",
-          "fenAfter": "8/2p5/8/3kr3/1K6/8/8/7R b - - 11 6"
+          "fenAfter": "8/2p5/8/3kr3/1K6/8/8/7R b - - 11 6",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
         },
         {
           "ply": 12,
@@ -1968,7 +2022,8 @@
           "moveSan": "Rd1+",
           "moveUci": "h1d1",
           "fenBefore": "8/2p5/8/3k1r2/1K6/8/8/7R w - - 12 7",
-          "fenAfter": "8/2p5/8/3k1r2/1K6/8/8/3R4 b - - 13 7"
+          "fenAfter": "8/2p5/8/3k1r2/1K6/8/8/3R4 b - - 13 7",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the check to gain a tempo and tighten the net.\n\nPlay Rd1+."
         },
         {
           "ply": 14,
@@ -1984,7 +2039,8 @@
           "moveSan": "Rg1",
           "moveUci": "d1g1",
           "fenBefore": "8/2p5/2k5/5r2/1K6/8/8/3R4 w - - 14 8",
-          "fenAfter": "8/2p5/2k5/5r2/1K6/8/8/6R1 b - - 15 8"
+          "fenAfter": "8/2p5/2k5/5r2/1K6/8/8/6R1 b - - 15 8",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Reposition the rook while preserving checks and distance.\n\nPlay Rg1."
         },
         {
           "ply": 16,
@@ -2182,7 +2238,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
-          "fenAfter": "8/5r2/5p2/5k2/1R6/8/6K1/8 b - - 1 1"
+          "fenAfter": "8/5r2/5p2/5k2/1R6/8/6K1/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -2198,7 +2255,8 @@
           "moveSan": "Rb5+",
           "moveUci": "b4b5",
           "fenBefore": "8/r7/5p2/5k2/1R6/8/6K1/8 w - - 2 2",
-          "fenAfter": "8/r7/5p2/1R3k2/8/8/6K1/8 b - - 3 2"
+          "fenAfter": "8/r7/5p2/1R3k2/8/8/6K1/8 b - - 3 2",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the check to gain a tempo and tighten the net.\n\nPlay Rb5+."
         },
         {
           "ply": 4,
@@ -2214,7 +2272,8 @@
           "moveSan": "Rc5",
           "moveUci": "b5c5",
           "fenBefore": "8/r7/5p2/1R6/6k1/8/6K1/8 w - - 4 3",
-          "fenAfter": "8/r7/5p2/2R5/6k1/8/6K1/8 b - - 5 3"
+          "fenAfter": "8/r7/5p2/2R5/6k1/8/6K1/8 b - - 5 3",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Reposition the rook while preserving checks and distance.\n\nPlay Rc5."
         },
         {
           "ply": 6,
@@ -2230,7 +2289,8 @@
           "moveSan": "Kf1",
           "moveUci": "g2f1",
           "fenBefore": "8/8/5p2/2R5/6k1/8/r5K1/8 w - - 6 4",
-          "fenAfter": "8/8/5p2/2R5/6k1/8/r7/5K2 b - - 7 4"
+          "fenAfter": "8/8/5p2/2R5/6k1/8/r7/5K2 b - - 7 4",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf1."
         },
         {
           "ply": 8,
@@ -2246,7 +2306,8 @@
           "moveSan": "Rc3+",
           "moveUci": "c5c3",
           "fenBefore": "8/8/5p2/2R5/8/6k1/r7/5K2 w - - 8 5",
-          "fenAfter": "8/8/5p2/8/8/2R3k1/r7/5K2 b - - 9 5"
+          "fenAfter": "8/8/5p2/8/8/2R3k1/r7/5K2 b - - 9 5",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc3+."
         },
         {
           "ply": 10,
@@ -2262,7 +2323,8 @@
           "moveSan": "Rc1",
           "moveUci": "c3c1",
           "fenBefore": "8/8/5p2/8/6k1/2R5/r7/5K2 w - - 10 6",
-          "fenAfter": "8/8/5p2/8/6k1/8/r7/2R2K2 b - - 11 6"
+          "fenAfter": "8/8/5p2/8/6k1/8/r7/2R2K2 b - - 11 6",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc1."
         },
         {
           "ply": 12,
@@ -2278,7 +2340,8 @@
           "moveSan": "Rc4+",
           "moveUci": "c1c4",
           "fenBefore": "8/8/5p2/8/6k1/8/7r/2R2K2 w - - 12 7",
-          "fenAfter": "8/8/5p2/8/2R3k1/8/7r/5K2 b - - 13 7"
+          "fenAfter": "8/8/5p2/8/2R3k1/8/7r/5K2 b - - 13 7",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc4+."
         },
         {
           "ply": 14,
@@ -2294,7 +2357,8 @@
           "moveSan": "Ra4",
           "moveUci": "c4a4",
           "fenBefore": "8/8/5p2/6k1/2R5/8/7r/5K2 w - - 14 8",
-          "fenAfter": "8/8/5p2/6k1/R7/8/7r/5K2 b - - 15 8"
+          "fenAfter": "8/8/5p2/6k1/R7/8/7r/5K2 b - - 15 8",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra4."
         },
         {
           "ply": 16,
@@ -2492,7 +2556,8 @@
           "moveSan": "Ka2",
           "moveUci": "a1a2",
           "fenBefore": "8/8/1r6/1p4R1/1k6/8/8/K7 w - - 0 1",
-          "fenAfter": "8/8/1r6/1p4R1/1k6/8/K7/8 b - - 1 1"
+          "fenAfter": "8/8/1r6/1p4R1/1k6/8/K7/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
         },
         {
           "ply": 2,
@@ -2508,7 +2573,8 @@
           "moveSan": "Rg4+",
           "moveUci": "g5g4",
           "fenBefore": "8/8/3r4/1p4R1/1k6/8/K7/8 w - - 2 2",
-          "fenAfter": "8/8/3r4/1p6/1k4R1/8/K7/8 b - - 3 2"
+          "fenAfter": "8/8/3r4/1p6/1k4R1/8/K7/8 b - - 3 2",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg4+."
         },
         {
           "ply": 4,
@@ -2524,7 +2590,8 @@
           "moveSan": "Rh4",
           "moveUci": "g4h4",
           "fenBefore": "8/8/3r4/1p6/6R1/2k5/K7/8 w - - 4 3",
-          "fenAfter": "8/8/3r4/1p6/7R/2k5/K7/8 b - - 5 3"
+          "fenAfter": "8/8/3r4/1p6/7R/2k5/K7/8 b - - 5 3",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh4."
         },
         {
           "ply": 6,
@@ -2540,7 +2607,8 @@
           "moveSan": "Kb1",
           "moveUci": "a2b1",
           "fenBefore": "8/8/1r6/1p6/7R/2k5/K7/8 w - - 6 4",
-          "fenAfter": "8/8/1r6/1p6/7R/2k5/8/1K6 b - - 7 4"
+          "fenAfter": "8/8/1r6/1p6/7R/2k5/8/1K6 b - - 7 4",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 8,
@@ -2556,7 +2624,8 @@
           "moveSan": "Rh3+",
           "moveUci": "h4h3",
           "fenBefore": "8/8/1r6/8/1p5R/2k5/8/1K6 w - - 0 5",
-          "fenAfter": "8/8/1r6/8/1p6/2k4R/8/1K6 b - - 1 5"
+          "fenAfter": "8/8/1r6/8/1p6/2k4R/8/1K6 b - - 1 5",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the check to gain a tempo and tighten the net.\n\nPlay Rh3+."
         },
         {
           "ply": 10,
@@ -2572,7 +2641,8 @@
           "moveSan": "Kb2",
           "moveUci": "b1b2",
           "fenBefore": "8/8/1r6/8/1p1k4/7R/8/1K6 w - - 2 6",
-          "fenAfter": "8/8/1r6/8/1p1k4/7R/1K6/8 b - - 3 6"
+          "fenAfter": "8/8/1r6/8/1p1k4/7R/1K6/8 b - - 3 6",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 12,
@@ -2588,7 +2658,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/3r4/8/1p1k4/7R/1K6/8 w - - 4 7",
-          "fenAfter": "8/8/3r4/8/1p1k4/1K5R/8/8 b - - 5 7"
+          "fenAfter": "8/8/3r4/8/1p1k4/1K5R/8/8 b - - 5 7",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 14,
@@ -2604,7 +2675,8 @@
           "moveSan": "Rh1",
           "moveUci": "h3h1",
           "fenBefore": "8/8/1r6/8/1p1k4/1K5R/8/8 w - - 6 8",
-          "fenAfter": "8/8/1r6/8/1p1k4/1K6/8/7R b - - 7 8"
+          "fenAfter": "8/8/1r6/8/1p1k4/1K6/8/7R b - - 7 8",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
         },
         {
           "ply": 16,
@@ -2802,7 +2874,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/1r6/1p4R1/1k6/8/8/8/K7 w - - 0 1",
-          "fenAfter": "8/1r6/1p4R1/1k6/8/8/1K6/8 b - - 1 1"
+          "fenAfter": "8/1r6/1p4R1/1k6/8/8/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -2818,7 +2891,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g6g5",
           "fenBefore": "8/5r2/1p4R1/1k6/8/8/1K6/8 w - - 2 2",
-          "fenAfter": "8/5r2/1p6/1k4R1/8/8/1K6/8 b - - 3 2"
+          "fenAfter": "8/5r2/1p6/1k4R1/8/8/1K6/8 b - - 3 2",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 4,
@@ -2834,7 +2908,8 @@
           "moveSan": "Rg4+",
           "moveUci": "g5g4",
           "fenBefore": "8/5r2/1p6/6R1/k7/8/1K6/8 w - - 4 3",
-          "fenAfter": "8/5r2/1p6/8/k5R1/8/1K6/8 b - - 5 3"
+          "fenAfter": "8/5r2/1p6/8/k5R1/8/1K6/8 b - - 5 3",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Give check and make the king move before it can organise any counterplay.\n\nPlay Rg4+."
         },
         {
           "ply": 6,
@@ -2850,7 +2925,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g4g5",
           "fenBefore": "8/5r2/1p6/k7/6R1/8/1K6/8 w - - 6 4",
-          "fenAfter": "8/5r2/1p6/k5R1/8/8/1K6/8 b - - 7 4"
+          "fenAfter": "8/5r2/1p6/k5R1/8/8/1K6/8 b - - 7 4",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the check to gain a tempo and tighten the net.\n\nPlay Rg5+."
         },
         {
           "ply": 8,
@@ -2866,7 +2942,8 @@
           "moveSan": "Rg3",
           "moveUci": "g5g3",
           "fenBefore": "8/5r2/8/kp4R1/8/8/1K6/8 w - - 0 5",
-          "fenAfter": "8/5r2/8/kp6/8/6R1/1K6/8 b - - 1 5"
+          "fenAfter": "8/5r2/8/kp6/8/6R1/1K6/8 b - - 1 5",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Reposition the rook while preserving checks and distance.\n\nPlay Rg3."
         },
         {
           "ply": 10,
@@ -2882,7 +2959,8 @@
           "moveSan": "Rf3",
           "moveUci": "g3f3",
           "fenBefore": "8/2r5/8/kp6/8/6R1/1K6/8 w - - 2 6",
-          "fenAfter": "8/2r5/8/kp6/8/5R2/1K6/8 b - - 3 6"
+          "fenAfter": "8/2r5/8/kp6/8/5R2/1K6/8 b - - 3 6",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf3."
         },
         {
           "ply": 12,
@@ -2898,7 +2976,8 @@
           "moveSan": "Ra3+",
           "moveUci": "f3a3",
           "fenBefore": "8/1r6/8/kp6/8/5R2/1K6/8 w - - 4 7",
-          "fenAfter": "8/1r6/8/kp6/8/R7/1K6/8 b - - 5 7"
+          "fenAfter": "8/1r6/8/kp6/8/R7/1K6/8 b - - 5 7",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra3+."
         },
         {
           "ply": 14,
@@ -2914,7 +2993,8 @@
           "moveSan": "Rf3",
           "moveUci": "a3f3",
           "fenBefore": "8/1r6/1k6/1p6/8/R7/1K6/8 w - - 6 8",
-          "fenAfter": "8/1r6/1k6/1p6/8/5R2/1K6/8 b - - 7 8"
+          "fenAfter": "8/1r6/1k6/1p6/8/5R2/1K6/8 b - - 7 8",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf3."
         },
         {
           "ply": 16,
@@ -3112,7 +3192,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "8/1r6/1p6/1k6/6R1/8/8/K7 w - - 0 1",
-          "fenAfter": "8/1r6/1p6/1k6/6R1/8/1K6/8 b - - 1 1"
+          "fenAfter": "8/1r6/1p6/1k6/6R1/8/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -3128,7 +3209,8 @@
           "moveSan": "Kc3",
           "moveUci": "b2c3",
           "fenBefore": "8/1r6/1p6/2k5/6R1/8/1K6/8 w - - 2 2",
-          "fenAfter": "8/1r6/1p6/2k5/6R1/2K5/8/8 b - - 3 2"
+          "fenAfter": "8/1r6/1p6/2k5/6R1/2K5/8/8 b - - 3 2",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 4,
@@ -3144,7 +3226,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g4g5",
           "fenBefore": "8/7r/1p6/2k5/6R1/2K5/8/8 w - - 4 3",
-          "fenAfter": "8/7r/1p6/2k3R1/8/2K5/8/8 b - - 5 3"
+          "fenAfter": "8/7r/1p6/2k3R1/8/2K5/8/8 b - - 5 3",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the check to gain a tempo and tighten the net.\n\nPlay Rg5+."
         },
         {
           "ply": 6,
@@ -3160,7 +3243,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "8/7r/1pk5/6R1/8/2K5/8/8 w - - 6 4",
-          "fenAfter": "8/7r/1pk5/6R1/2K5/8/8/8 b - - 7 4"
+          "fenAfter": "8/7r/1pk5/6R1/2K5/8/8/8 b - - 7 4",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 8,
@@ -3176,7 +3260,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/1pk5/6R1/2K4r/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/1pk5/6R1/7r/2K5/8/8 b - - 9 5"
+          "fenAfter": "8/8/1pk5/6R1/7r/2K5/8/8 b - - 9 5",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 10,
@@ -3192,7 +3277,8 @@
           "moveSan": "Kb3",
           "moveUci": "c3b3",
           "fenBefore": "8/8/1p1k4/6R1/7r/2K5/8/8 w - - 10 6",
-          "fenAfter": "8/8/1p1k4/6R1/7r/1K6/8/8 b - - 11 6"
+          "fenAfter": "8/8/1p1k4/6R1/7r/1K6/8/8 b - - 11 6",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -3208,7 +3294,8 @@
           "moveSan": "Rg2",
           "moveUci": "g5g2",
           "fenBefore": "8/2k5/1p6/6R1/7r/1K6/8/8 w - - 12 7",
-          "fenAfter": "8/2k5/1p6/8/7r/1K6/6R1/8 b - - 13 7"
+          "fenAfter": "8/2k5/1p6/8/7r/1K6/6R1/8 b - - 13 7",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg2."
         },
         {
           "ply": 14,
@@ -3224,7 +3311,8 @@
           "moveSan": "Rc2",
           "moveUci": "g2c2",
           "fenBefore": "8/3k4/1p6/8/7r/1K6/6R1/8 w - - 14 8",
-          "fenAfter": "8/3k4/1p6/8/7r/1K6/2R5/8 b - - 15 8"
+          "fenAfter": "8/3k4/1p6/8/7r/1K6/2R5/8 b - - 15 8",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
         },
         {
           "ply": 16,
@@ -3422,7 +3510,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "1r6/1p4R1/1k6/8/8/8/8/K7 w - - 0 1",
-          "fenAfter": "1r6/1p4R1/1k6/8/8/8/1K6/8 b - - 1 1"
+          "fenAfter": "1r6/1p4R1/1k6/8/8/8/1K6/8 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -3438,7 +3527,8 @@
           "moveSan": "Rh7",
           "moveUci": "g7h7",
           "fenBefore": "5r2/1p4R1/1k6/8/8/8/1K6/8 w - - 2 2",
-          "fenAfter": "5r2/1p5R/1k6/8/8/8/1K6/8 b - - 3 2"
+          "fenAfter": "5r2/1p5R/1k6/8/8/8/1K6/8 b - - 3 2",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
         },
         {
           "ply": 4,
@@ -3454,7 +3544,8 @@
           "moveSan": "Rh5",
           "moveUci": "h7h5",
           "fenBefore": "8/1p5R/1k6/8/8/5r2/1K6/8 w - - 4 3",
-          "fenAfter": "8/1p6/1k6/7R/8/5r2/1K6/8 b - - 5 3"
+          "fenAfter": "8/1p6/1k6/7R/8/5r2/1K6/8 b - - 5 3",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Reposition the rook while preserving checks and distance.\n\nPlay Rh5."
         },
         {
           "ply": 6,
@@ -3470,7 +3561,8 @@
           "moveSan": "Rh2",
           "moveUci": "h5h2",
           "fenBefore": "8/1p6/1k6/7R/8/3r4/1K6/8 w - - 6 4",
-          "fenAfter": "8/1p6/1k6/8/8/3r4/1K5R/8 b - - 7 4"
+          "fenAfter": "8/1p6/1k6/8/8/3r4/1K5R/8 b - - 7 4",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh2."
         },
         {
           "ply": 8,
@@ -3486,7 +3578,8 @@
           "moveSan": "Kc2",
           "moveUci": "b2c2",
           "fenBefore": "8/1pk5/8/8/8/3r4/1K5R/8 w - - 8 5",
-          "fenAfter": "8/1pk5/8/8/8/3r4/2K4R/8 b - - 9 5"
+          "fenAfter": "8/1pk5/8/8/8/3r4/2K4R/8 b - - 9 5",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -3502,7 +3595,8 @@
           "moveSan": "Rh6",
           "moveUci": "h2h6",
           "fenBefore": "8/1pk5/8/8/8/5r2/2K4R/8 w - - 10 6",
-          "fenAfter": "8/1pk5/7R/8/8/5r2/2K5/8 b - - 11 6"
+          "fenAfter": "8/1pk5/7R/8/8/5r2/2K5/8 b - - 11 6",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh6."
         },
         {
           "ply": 12,
@@ -3518,7 +3612,8 @@
           "moveSan": "Kb2",
           "moveUci": "c2b2",
           "fenBefore": "8/1pk5/7R/8/8/6r1/2K5/8 w - - 12 7",
-          "fenAfter": "8/1pk5/7R/8/8/6r1/1K6/8 b - - 13 7"
+          "fenAfter": "8/1pk5/7R/8/8/6r1/1K6/8 b - - 13 7",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 14,
@@ -3534,7 +3629,8 @@
           "moveSan": "Rh1",
           "moveUci": "h6h1",
           "fenBefore": "8/1pk5/7R/8/8/5r2/1K6/8 w - - 14 8",
-          "fenAfter": "8/1pk5/8/8/8/5r2/1K6/7R b - - 15 8"
+          "fenAfter": "8/1pk5/8/8/8/5r2/1K6/7R b - - 15 8",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh1."
         },
         {
           "ply": 16,
@@ -3711,7 +3807,8 @@
           "moveSan": "Rg4",
           "moveUci": "g5g4",
           "fenBefore": "1r6/1p6/1k6/6R1/8/8/8/K7 w - - 0 1",
-          "fenAfter": "1r6/1p6/1k6/8/6R1/8/8/K7 b - - 1 1"
+          "fenAfter": "1r6/1p6/1k6/8/6R1/8/8/K7 b - - 1 1",
+          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg4."
         },
         {
           "ply": 2,
@@ -3727,7 +3824,8 @@
           "moveSan": "Kb2",
           "moveUci": "a1b2",
           "fenBefore": "1r6/1p6/8/1k6/6R1/8/8/K7 w - - 2 2",
-          "fenAfter": "1r6/1p6/8/1k6/6R1/8/1K6/8 b - - 3 2"
+          "fenAfter": "1r6/1p6/8/1k6/6R1/8/1K6/8 b - - 3 2",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 4,
@@ -3743,7 +3841,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g4g5",
           "fenBefore": "4r3/1p6/8/1k6/6R1/8/1K6/8 w - - 4 3",
-          "fenAfter": "4r3/1p6/8/1k4R1/8/8/1K6/8 b - - 5 3"
+          "fenAfter": "4r3/1p6/8/1k4R1/8/8/1K6/8 b - - 5 3",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 6,
@@ -3759,7 +3858,8 @@
           "moveSan": "Rg4+",
           "moveUci": "g5g4",
           "fenBefore": "4r3/1p6/8/6R1/2k5/8/1K6/8 w - - 6 4",
-          "fenAfter": "4r3/1p6/8/8/2k3R1/8/1K6/8 b - - 7 4"
+          "fenAfter": "4r3/1p6/8/8/2k3R1/8/1K6/8 b - - 7 4",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Give check and make the king move before it can organise any counterplay.\n\nPlay Rg4+."
         },
         {
           "ply": 8,
@@ -3775,7 +3875,8 @@
           "moveSan": "Rg3",
           "moveUci": "g4g3",
           "fenBefore": "4r3/1p6/8/2k5/6R1/8/1K6/8 w - - 8 5",
-          "fenAfter": "4r3/1p6/8/2k5/8/6R1/1K6/8 b - - 9 5"
+          "fenAfter": "4r3/1p6/8/2k5/8/6R1/1K6/8 b - - 9 5",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg3."
         },
         {
           "ply": 10,
@@ -3791,7 +3892,8 @@
           "moveSan": "Rg7",
           "moveUci": "g3g7",
           "fenBefore": "4r3/1p6/8/8/3k4/6R1/1K6/8 w - - 10 6",
-          "fenAfter": "4r3/1p4R1/8/8/3k4/8/1K6/8 b - - 11 6"
+          "fenAfter": "4r3/1p4R1/8/8/3k4/8/1K6/8 b - - 11 6",
+          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Reposition the rook while preserving checks and distance.\n\nPlay Rg7."
         },
         {
           "ply": 12,
@@ -3807,7 +3909,8 @@
           "moveSan": "Ka3",
           "moveUci": "b2a3",
           "fenBefore": "1r6/1p4R1/8/8/3k4/8/1K6/8 w - - 12 7",
-          "fenAfter": "1r6/1p4R1/8/8/3k4/K7/8/8 b - - 13 7"
+          "fenAfter": "1r6/1p4R1/8/8/3k4/K7/8/8 b - - 13 7",
+          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka3."
         },
         {
           "ply": 14,
@@ -3823,7 +3926,8 @@
           "moveSan": "Kb4",
           "moveUci": "a3b4",
           "fenBefore": "1r6/6R1/8/1p6/3k4/K7/8/8 w - - 0 8",
-          "fenAfter": "1r6/6R1/8/1p6/1K1k4/8/8/8 b - - 1 8"
+          "fenAfter": "1r6/6R1/8/1p6/1K1k4/8/8/8 b - - 1 8",
+          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 16,

@@ -19,7 +19,8 @@
           "moveSan": "Kxa6",
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
-          "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1"
+          "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
+          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Shape the pawn structure to favour the minor piece you own. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2"
+          "fenAfter": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3",
-          "fenAfter": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3"
+          "fenAfter": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4",
-          "fenAfter": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4"
+          "fenAfter": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Advance the pawn while the pieces still support its route.\n\nPlay a6."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "a7",
           "moveUci": "a6a7",
           "fenBefore": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5",
-          "fenAfter": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5"
+          "fenAfter": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a7."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "a8=Q+",
           "moveUci": "a7a8q",
           "fenBefore": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6",
-          "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6"
+          "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay a8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -120,7 +126,8 @@
           "moveSan": "Kxa6",
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
-          "fenAfter": "k7/8/K7/8/P2N4/8/8/8 b - - 0 1"
+          "fenAfter": "k7/8/K7/8/P2N4/8/8/8 b - - 0 1",
+          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Improve the king while restricting the opposing minor piece’s best squares. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -136,7 +143,8 @@
           "moveSan": "Ka5",
           "moveUci": "a6a5",
           "fenBefore": "1k6/8/K7/8/P2N4/8/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/8/K7/P2N4/8/8/8 b - - 2 2"
+          "fenAfter": "1k6/8/8/K7/P2N4/8/8/8 b - - 2 2",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka5."
         },
         {
           "ply": 4,
@@ -152,7 +160,8 @@
           "moveSan": "Nb5",
           "moveUci": "d4b5",
           "fenBefore": "2k5/8/8/K7/P2N4/8/8/8 w - - 3 3",
-          "fenAfter": "2k5/8/8/KN6/P7/8/8/8 b - - 4 3"
+          "fenAfter": "2k5/8/8/KN6/P7/8/8/8 b - - 4 3",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nb5."
         },
         {
           "ply": 6,
@@ -168,7 +177,8 @@
           "moveSan": "Kb6",
           "moveUci": "a5b6",
           "fenBefore": "1k6/8/8/KN6/P7/8/8/8 w - - 5 4",
-          "fenAfter": "1k6/8/1K6/1N6/P7/8/8/8 b - - 6 4"
+          "fenAfter": "1k6/8/1K6/1N6/P7/8/8/8 b - - 6 4",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -184,7 +194,8 @@
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/1N6/P7/8/8/8 w - - 7 5",
-          "fenAfter": "2k5/8/2K5/1N6/P7/8/8/8 b - - 8 5"
+          "fenAfter": "2k5/8/2K5/1N6/P7/8/8/8 b - - 8 5",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -200,7 +211,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "3k4/8/2K5/1N6/P7/8/8/8 w - - 9 6",
-          "fenAfter": "3k4/8/2K5/PN6/8/8/8/8 b - - 0 6"
+          "fenAfter": "3k4/8/2K5/PN6/8/8/8/8 b - - 0 6",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Move the pawn while the defender is tied to stopping it.\n\nPlay a5."
         },
         {
           "ply": 12,
@@ -216,7 +228,8 @@
           "moveSan": "Kb6",
           "moveUci": "c6b6",
           "fenBefore": "2k5/8/2K5/PN6/8/8/8/8 w - - 1 7",
-          "fenAfter": "2k5/8/1K6/PN6/8/8/8/8 b - - 2 7"
+          "fenAfter": "2k5/8/1K6/PN6/8/8/8/8 b - - 2 7",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -232,7 +245,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "8/3k4/1K6/PN6/8/8/8/8 w - - 3 8",
-          "fenAfter": "8/3k4/PK6/1N6/8/8/8/8 b - - 0 8"
+          "fenAfter": "8/3k4/PK6/1N6/8/8/8/8 b - - 0 8",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a6."
         },
         {
           "ply": 16,
@@ -248,7 +262,8 @@
           "moveSan": "a7",
           "moveUci": "a6a7",
           "fenBefore": "8/8/PK2k3/1N6/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/P7/1K2k3/1N6/8/8/8/8 b - - 0 9"
+          "fenAfter": "8/P7/1K2k3/1N6/8/8/8/8 b - - 0 9",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Gain a rank with the pawn, but keep the escort close.\n\nPlay a7."
         },
         {
           "ply": 18,
@@ -264,7 +279,8 @@
           "moveSan": "Nd4+",
           "moveUci": "b5d4",
           "fenBefore": "8/P7/1K6/1N3k2/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/P7/1K6/5k2/3N4/8/8/8 b - - 2 10"
+          "fenAfter": "8/P7/1K6/5k2/3N4/8/8/8 b - - 2 10",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd4+."
         },
         {
           "ply": 20,
@@ -293,7 +309,8 @@
           "moveSan": "Kxa6",
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
-          "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1"
+          "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
+          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Use the bishop’s range or the knight’s blockade according to the position in front of you. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -309,7 +326,8 @@
           "moveSan": "Nc2",
           "moveUci": "e3c2",
           "fenBefore": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2",
-          "fenAfter": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2"
+          "fenAfter": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 4,
@@ -325,7 +343,8 @@
           "moveSan": "Nd4",
           "moveUci": "c2d4",
           "fenBefore": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3",
-          "fenAfter": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3"
+          "fenAfter": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd4."
         },
         {
           "ply": 6,
@@ -341,7 +360,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4",
-          "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4"
+          "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -357,7 +377,8 @@
           "moveSan": "Nb5",
           "moveUci": "d4b5",
           "fenBefore": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5",
-          "fenAfter": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5"
+          "fenAfter": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nb5."
         },
         {
           "ply": 10,
@@ -373,7 +394,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6",
-          "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6"
+          "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 12,
@@ -389,7 +411,8 @@
           "moveSan": "Nd6",
           "moveUci": "b5d6",
           "fenBefore": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7",
-          "fenAfter": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7"
+          "fenAfter": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd6."
         },
         {
           "ply": 14,
@@ -405,7 +428,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8",
-          "fenAfter": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8"
+          "fenAfter": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Gain a rank with the pawn, but keep the escort close.\n\nPlay a5."
         },
         {
           "ply": 16,
@@ -421,7 +445,8 @@
           "moveSan": "a6",
           "moveUci": "a5a6",
           "fenBefore": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9"
+          "fenAfter": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
         },
         {
           "ply": 18,
@@ -437,7 +462,8 @@
           "moveSan": "a7",
           "moveUci": "a6a7",
           "fenBefore": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10"
+          "fenAfter": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Advance the pawn while the pieces still support its route.\n\nPlay a7."
         },
         {
           "ply": 20,
@@ -466,7 +492,8 @@
           "moveSan": "a5",
           "moveUci": "a4a5",
           "fenBefore": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
-          "fenAfter": "8/k7/1n6/PK6/3B4/8/8/8 b - - 0 1"
+          "fenAfter": "8/k7/1n6/PK6/3B4/8/8/8 b - - 0 1",
+          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Shape the pawn structure to favour the minor piece you own. Advance the pawn while the pieces still support its route.\n\nPlay a5."
         },
         {
           "ply": 2,
@@ -482,7 +509,8 @@
           "moveSan": "axb6",
           "moveUci": "a5b6",
           "fenBefore": "k7/8/1n6/PK6/3B4/8/8/8 w - - 1 2",
-          "fenAfter": "k7/8/1P6/1K6/3B4/8/8/8 b - - 0 2"
+          "fenAfter": "k7/8/1P6/1K6/3B4/8/8/8 b - - 0 2",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
         },
         {
           "ply": 4,
@@ -498,7 +526,8 @@
           "moveSan": "Bf6",
           "moveUci": "d4f6",
           "fenBefore": "8/1k6/1P6/1K6/3B4/8/8/8 w - - 1 3",
-          "fenAfter": "8/1k6/1P3B2/1K6/8/8/8/8 b - - 2 3"
+          "fenAfter": "8/1k6/1P3B2/1K6/8/8/8/8 b - - 2 3",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
         },
         {
           "ply": 6,
@@ -514,7 +543,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "k7/8/1P3B2/1K6/8/8/8/8 w - - 3 4",
-          "fenAfter": "k7/8/1PK2B2/8/8/8/8/8 b - - 4 4"
+          "fenAfter": "k7/8/1PK2B2/8/8/8/8/8 b - - 4 4",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -530,7 +560,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "1k6/8/1PK2B2/8/8/8/8/8 w - - 5 5",
-          "fenAfter": "1k6/1P6/2K2B2/8/8/8/8/8 b - - 0 5"
+          "fenAfter": "1k6/1P6/2K2B2/8/8/8/8/8 b - - 0 5",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Advance the pawn while the pieces still support its route.\n\nPlay b7."
         },
         {
           "ply": 10,
@@ -546,7 +577,8 @@
           "moveSan": "Be5",
           "moveUci": "f6e5",
           "fenBefore": "8/kP6/2K2B2/8/8/8/8/8 w - - 1 6",
-          "fenAfter": "8/kP6/2K5/4B3/8/8/8/8 b - - 2 6"
+          "fenAfter": "8/kP6/2K5/4B3/8/8/8/8 b - - 2 6",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 12,
@@ -562,7 +594,8 @@
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/k1K5/4B3/8/8/8/8 w - - 3 7",
-          "fenAfter": "1Q6/8/k1K5/4B3/8/8/8/8 b - - 0 7"
+          "fenAfter": "1Q6/8/k1K5/4B3/8/8/8/8 b - - 0 7",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -682,7 +715,8 @@
           "moveSan": "Nxc6",
           "moveUci": "d4c6",
           "fenBefore": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
-          "fenAfter": "8/2k5/2N5/1K6/2P5/8/8/8 b - - 0 1"
+          "fenAfter": "8/2k5/2N5/1K6/2P5/8/8/8 b - - 0 1",
+          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Improve the king while restricting the opposing minor piece’s best squares. Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6."
         },
         {
           "ply": 2,
@@ -698,7 +732,8 @@
           "moveSan": "Ne5+",
           "moveUci": "c6e5",
           "fenBefore": "8/3k4/2N5/1K6/2P5/8/8/8 w - - 1 2",
-          "fenAfter": "8/3k4/8/1K2N3/2P5/8/8/8 b - - 2 2"
+          "fenAfter": "8/3k4/8/1K2N3/2P5/8/8/8 b - - 2 2",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ne5+."
         },
         {
           "ply": 4,
@@ -714,7 +749,8 @@
           "moveSan": "Kc6",
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K2N3/2P5/8/8/8 w - - 3 3",
-          "fenAfter": "2k5/8/2K5/4N3/2P5/8/8/8 b - - 4 3"
+          "fenAfter": "2k5/8/2K5/4N3/2P5/8/8/8 b - - 4 3",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -730,7 +766,8 @@
           "moveSan": "Nd3",
           "moveUci": "e5d3",
           "fenBefore": "1k6/8/2K5/4N3/2P5/8/8/8 w - - 5 4",
-          "fenAfter": "1k6/8/2K5/8/2P5/3N4/8/8 b - - 6 4"
+          "fenAfter": "1k6/8/2K5/8/2P5/3N4/8/8 b - - 6 4",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 8,
@@ -746,7 +783,8 @@
           "moveSan": "Ne1",
           "moveUci": "d3e1",
           "fenBefore": "2k5/8/2K5/8/2P5/3N4/8/8 w - - 7 5",
-          "fenAfter": "2k5/8/2K5/8/2P5/8/8/4N3 b - - 8 5"
+          "fenAfter": "2k5/8/2K5/8/2P5/8/8/4N3 b - - 8 5",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne1."
         },
         {
           "ply": 10,
@@ -762,7 +800,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "1k6/8/2K5/8/2P5/8/8/4N3 w - - 9 6",
-          "fenAfter": "1k6/8/2K5/2P5/8/8/8/4N3 b - - 0 6"
+          "fenAfter": "1k6/8/2K5/2P5/8/8/8/4N3 b - - 0 6",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Gain a rank with the pawn, but keep the escort close.\n\nPlay c5."
         },
         {
           "ply": 12,
@@ -778,7 +817,8 @@
           "moveSan": "Kb5",
           "moveUci": "c6b5",
           "fenBefore": "k7/8/2K5/2P5/8/8/8/4N3 w - - 1 7",
-          "fenAfter": "k7/8/8/1KP5/8/8/8/4N3 b - - 2 7"
+          "fenAfter": "k7/8/8/1KP5/8/8/8/4N3 b - - 2 7",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 14,
@@ -794,7 +834,8 @@
           "moveSan": "Nf3",
           "moveUci": "e1f3",
           "fenBefore": "8/1k6/8/1KP5/8/8/8/4N3 w - - 3 8",
-          "fenAfter": "8/1k6/8/1KP5/8/5N2/8/8 b - - 4 8"
+          "fenAfter": "8/1k6/8/1KP5/8/5N2/8/8 b - - 4 8",
+          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nf3."
         },
         {
           "ply": 16,
@@ -810,7 +851,8 @@
           "moveSan": "Ka6",
           "moveUci": "b5a6",
           "fenBefore": "k7/8/8/1KP5/8/5N2/8/8 w - - 5 9",
-          "fenAfter": "k7/8/K7/2P5/8/5N2/8/8 b - - 6 9"
+          "fenAfter": "k7/8/K7/2P5/8/5N2/8/8 b - - 6 9",
+          "coachText": "Shape the pawn structure to favour the minor piece you own. Improve the king and tighten the position one square at a time.\n\nPlay Ka6."
         },
         {
           "ply": 18,
@@ -826,7 +868,8 @@
           "moveSan": "Ng1",
           "moveUci": "f3g1",
           "fenBefore": "1k6/8/K7/2P5/8/5N2/8/8 w - - 7 10",
-          "fenAfter": "1k6/8/K7/2P5/8/8/8/6N1 b - - 8 10"
+          "fenAfter": "1k6/8/K7/2P5/8/8/8/6N1 b - - 8 10",
+          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Use the knight’s jump to cover several threats at once.\n\nPlay Ng1."
         },
         {
           "ply": 20,

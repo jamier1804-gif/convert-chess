@@ -19,7 +19,8 @@
           "moveSan": "Rxa1",
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1"
+          "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Re1+",
           "moveUci": "a1e1",
           "fenBefore": "6K1/8/8/3pk3/8/8/8/R7 w - - 1 2",
-          "fenAfter": "6K1/8/8/3pk3/8/8/8/4R3 b - - 2 2"
+          "fenAfter": "6K1/8/8/3pk3/8/8/8/4R3 b - - 2 2",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re1+."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "Kg7",
           "moveUci": "g8g7",
           "fenBefore": "6K1/8/8/3p1k2/8/8/8/4R3 w - - 3 3",
-          "fenAfter": "8/6K1/8/3p1k2/8/8/8/4R3 b - - 4 3"
+          "fenAfter": "8/6K1/8/3p1k2/8/8/8/4R3 b - - 4 3",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Kf7",
           "moveUci": "g7f7",
           "fenBefore": "8/6K1/8/3p4/5k2/8/8/4R3 w - - 5 4",
-          "fenAfter": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4"
+          "fenAfter": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Ke6",
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/8/8/3p1k2/8/8/4R3 w - - 0 5",
-          "fenAfter": "8/8/4K3/8/3p1k2/8/8/4R3 b - - 1 5"
+          "fenAfter": "8/8/4K3/8/3p1k2/8/8/4R3 b - - 1 5",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Improve the king and tighten the position one square at a time.\n\nPlay Ke6."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Rh1",
           "moveUci": "e1h1",
           "fenBefore": "8/8/4K3/8/5k2/3p4/8/4R3 w - - 0 6",
-          "fenAfter": "8/8/4K3/8/5k2/3p4/8/7R b - - 1 6"
+          "fenAfter": "8/8/4K3/8/5k2/3p4/8/7R b - - 1 6",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Kd5",
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/5k2/8/3p4/7R w - - 0 7",
-          "fenAfter": "8/8/8/3K4/5k2/8/3p4/7R b - - 1 7"
+          "fenAfter": "8/8/8/3K4/5k2/8/3p4/7R b - - 1 7",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Rh3+",
           "moveUci": "h1h3",
           "fenBefore": "8/8/8/3K4/8/4k3/3p4/7R w - - 2 8",
-          "fenAfter": "8/8/8/3K4/8/4k2R/3p4/8 b - - 3 8"
+          "fenAfter": "8/8/8/3K4/8/4k2R/3p4/8 b - - 3 8",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Give check and make the king move before it can organise any counterplay.\n\nPlay Rh3+."
         },
         {
           "ply": 16,
@@ -259,7 +267,8 @@
           "moveSan": "Rxa1",
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1"
+          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -275,7 +284,8 @@
           "moveSan": "Kh8",
           "moveUci": "g8h8",
           "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/2pk4/8/8/8/R7 b - - 2 2"
+          "fenAfter": "7K/8/8/2pk4/8/8/8/R7 b - - 2 2",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh8."
         },
         {
           "ply": 4,
@@ -291,7 +301,8 @@
           "moveSan": "Rh1",
           "moveUci": "a1h1",
           "fenBefore": "7K/8/8/3k4/2p5/8/8/R7 w - - 0 3",
-          "fenAfter": "7K/8/8/3k4/2p5/8/8/7R b - - 1 3"
+          "fenAfter": "7K/8/8/3k4/2p5/8/8/7R b - - 1 3",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
         },
         {
           "ply": 6,
@@ -307,7 +318,8 @@
           "moveSan": "Kg8",
           "moveUci": "h8g8",
           "fenBefore": "7K/8/8/8/2p1k3/8/8/7R w - - 2 4",
-          "fenAfter": "6K1/8/8/8/2p1k3/8/8/7R b - - 3 4"
+          "fenAfter": "6K1/8/8/8/2p1k3/8/8/7R b - - 3 4",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Improve the king and tighten the position one square at a time.\n\nPlay Kg8."
         },
         {
           "ply": 8,
@@ -323,7 +335,8 @@
           "moveSan": "Rd1+",
           "moveUci": "h1d1",
           "fenBefore": "6K1/8/8/8/2p5/3k4/8/7R w - - 4 5",
-          "fenAfter": "6K1/8/8/8/2p5/3k4/8/3R4 b - - 5 5"
+          "fenAfter": "6K1/8/8/8/2p5/3k4/8/3R4 b - - 5 5",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
         },
         {
           "ply": 10,
@@ -339,7 +352,8 @@
           "moveSan": "Rd6",
           "moveUci": "d1d6",
           "fenBefore": "6K1/8/8/8/2p5/8/2k5/3R4 w - - 6 6",
-          "fenAfter": "6K1/8/3R4/8/2p5/8/2k5/8 b - - 7 6"
+          "fenAfter": "6K1/8/3R4/8/2p5/8/2k5/8 b - - 7 6",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd6."
         },
         {
           "ply": 12,
@@ -355,7 +369,8 @@
           "moveSan": "Rc6",
           "moveUci": "d6c6",
           "fenBefore": "6K1/8/3R4/8/8/2p5/2k5/8 w - - 0 7",
-          "fenAfter": "6K1/8/2R5/8/8/2p5/2k5/8 b - - 1 7"
+          "fenAfter": "6K1/8/2R5/8/8/2p5/2k5/8 b - - 1 7",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc6."
         },
         {
           "ply": 14,
@@ -371,7 +386,8 @@
           "moveSan": "Kg7",
           "moveUci": "g8g7",
           "fenBefore": "6K1/8/2R5/8/8/2p5/1k6/8 w - - 2 8",
-          "fenAfter": "8/6K1/2R5/8/8/2p5/1k6/8 b - - 3 8"
+          "fenAfter": "8/6K1/2R5/8/8/2p5/1k6/8 b - - 3 8",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Improve the king and tighten the position one square at a time.\n\nPlay Kg7."
         },
         {
           "ply": 16,
@@ -520,7 +536,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1"
+          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -536,7 +553,8 @@
           "moveSan": "Kf8",
           "moveUci": "g8f8",
           "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2"
+          "fenAfter": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 4,
@@ -552,7 +570,8 @@
           "moveSan": "Kg7",
           "moveUci": "f8g7",
           "fenBefore": "5K2/8/8/3k4/2p5/8/8/R7 w - - 0 3",
-          "fenAfter": "8/6K1/8/3k4/2p5/8/8/R7 b - - 1 3"
+          "fenAfter": "8/6K1/8/3k4/2p5/8/8/R7 b - - 1 3",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Improve the king and tighten the position one square at a time.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -568,7 +587,8 @@
           "moveSan": "Ra8",
           "moveUci": "a1a8",
           "fenBefore": "8/6K1/8/3k4/8/2p5/8/R7 w - - 0 4",
-          "fenAfter": "R7/6K1/8/3k4/8/2p5/8/8 b - - 1 4"
+          "fenAfter": "R7/6K1/8/3k4/8/2p5/8/8 b - - 1 4",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Reposition the rook while preserving checks and distance.\n\nPlay Ra8."
         },
         {
           "ply": 8,
@@ -584,7 +604,8 @@
           "moveSan": "Rf8",
           "moveUci": "a8f8",
           "fenBefore": "R7/6K1/8/4k3/8/2p5/8/8 w - - 2 5",
-          "fenAfter": "5R2/6K1/8/4k3/8/2p5/8/8 b - - 3 5"
+          "fenAfter": "5R2/6K1/8/4k3/8/2p5/8/8 b - - 3 5",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf8."
         },
         {
           "ply": 10,
@@ -600,7 +621,8 @@
           "moveSan": "Rf1",
           "moveUci": "f8f1",
           "fenBefore": "5R2/6K1/8/8/4k3/2p5/8/8 w - - 4 6",
-          "fenAfter": "8/6K1/8/8/4k3/2p5/8/5R2 b - - 5 6"
+          "fenAfter": "8/6K1/8/8/4k3/2p5/8/5R2 b - - 5 6",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf1."
         },
         {
           "ply": 12,
@@ -616,7 +638,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/4k3/8/2p5/5R2 w - - 0 7",
-          "fenAfter": "8/8/5K2/8/4k3/8/2p5/5R2 b - - 1 7"
+          "fenAfter": "8/8/5K2/8/4k3/8/2p5/5R2 b - - 1 7",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
         },
         {
           "ply": 14,
@@ -632,7 +655,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/4k3/2p5/5R2 w - - 2 8",
-          "fenAfter": "8/8/8/4K3/8/4k3/2p5/5R2 b - - 3 8"
+          "fenAfter": "8/8/8/4K3/8/4k3/2p5/5R2 b - - 3 8",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke5."
         },
         {
           "ply": 16,
@@ -746,7 +770,8 @@
           "moveSan": "Rxa1",
           "moveUci": "g1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1"
+          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -762,7 +787,8 @@
           "moveSan": "Ra7",
           "moveUci": "a1a7",
           "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/R7/8/4pk2/8/8/8/8 b - - 2 2"
+          "fenAfter": "7K/R7/8/4pk2/8/8/8/8 b - - 2 2",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra7."
         },
         {
           "ply": 4,
@@ -778,7 +804,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "7K/R7/8/5k2/4p3/8/8/8 w - - 0 3",
-          "fenAfter": "8/R5K1/8/5k2/4p3/8/8/8 b - - 1 3"
+          "fenAfter": "8/R5K1/8/5k2/4p3/8/8/8 b - - 1 3",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -794,7 +821,8 @@
           "moveSan": "Re7",
           "moveUci": "a7e7",
           "fenBefore": "8/R5K1/8/8/4p1k1/8/8/8 w - - 2 4",
-          "fenAfter": "8/4R1K1/8/8/4p1k1/8/8/8 b - - 3 4"
+          "fenAfter": "8/4R1K1/8/8/4p1k1/8/8/8 b - - 3 4",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re7."
         },
         {
           "ply": 8,
@@ -810,7 +838,8 @@
           "moveSan": "Kg6",
           "moveUci": "g7g6",
           "fenBefore": "8/4R1K1/8/8/4pk2/8/8/8 w - - 4 5",
-          "fenAfter": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5"
+          "fenAfter": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 10,
@@ -826,7 +855,8 @@
           "moveSan": "Rf7+",
           "moveUci": "e7f7",
           "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 6 6",
-          "fenAfter": "8/5R2/6K1/8/4p3/5k2/8/8 b - - 7 6"
+          "fenAfter": "8/5R2/6K1/8/4p3/5k2/8/8 b - - 7 6",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the check to gain a tempo and tighten the net.\n\nPlay Rf7+."
         },
         {
           "ply": 12,
@@ -842,7 +872,8 @@
           "moveSan": "Re7",
           "moveUci": "f7e7",
           "fenBefore": "8/5R2/6K1/8/4p3/8/6k1/8 w - - 8 7",
-          "fenAfter": "8/4R3/6K1/8/4p3/8/6k1/8 b - - 9 7"
+          "fenAfter": "8/4R3/6K1/8/4p3/8/6k1/8 b - - 9 7",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Reposition the rook while preserving checks and distance.\n\nPlay Re7."
         },
         {
           "ply": 14,
@@ -858,7 +889,8 @@
           "moveSan": "Kf6",
           "moveUci": "g6f6",
           "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 10 8",
-          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 11 8"
+          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 11 8",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 16,
@@ -958,7 +990,8 @@
           "moveSan": "Rxa1",
           "moveUci": "g1a1",
           "fenBefore": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1"
+          "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -974,7 +1007,8 @@
           "moveSan": "Re1+",
           "moveUci": "a1e1",
           "fenBefore": "7K/8/8/3pk3/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/3pk3/8/8/8/4R3 b - - 2 2"
+          "fenAfter": "7K/8/8/3pk3/8/8/8/4R3 b - - 2 2",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re1+."
         },
         {
           "ply": 4,
@@ -990,7 +1024,8 @@
           "moveSan": "Rh1",
           "moveUci": "e1h1",
           "fenBefore": "7K/8/8/3p4/5k2/8/8/4R3 w - - 3 3",
-          "fenAfter": "7K/8/8/3p4/5k2/8/8/7R b - - 4 3"
+          "fenAfter": "7K/8/8/3p4/5k2/8/8/7R b - - 4 3",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh1."
         },
         {
           "ply": 6,
@@ -1006,7 +1041,8 @@
           "moveSan": "Rd1",
           "moveUci": "h1d1",
           "fenBefore": "7K/8/8/8/3p1k2/8/8/7R w - - 0 4",
-          "fenAfter": "7K/8/8/8/3p1k2/8/8/3R4 b - - 1 4"
+          "fenAfter": "7K/8/8/8/3p1k2/8/8/3R4 b - - 1 4",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rd1."
         },
         {
           "ply": 8,
@@ -1022,7 +1058,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/8/3pk3/8/8/3R4 w - - 2 5",
-          "fenAfter": "8/6K1/8/8/3pk3/8/8/3R4 b - - 3 5"
+          "fenAfter": "8/6K1/8/8/3pk3/8/8/3R4 b - - 3 5",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Improve the king and tighten the position one square at a time.\n\nPlay Kg7."
         },
         {
           "ply": 10,
@@ -1038,7 +1075,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/3p4/4k3/8/3R4 w - - 4 6",
-          "fenAfter": "8/8/5K2/8/3p4/4k3/8/3R4 b - - 5 6"
+          "fenAfter": "8/8/5K2/8/3p4/4k3/8/3R4 b - - 5 6",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -1054,7 +1092,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/3pk3/8/3R4 w - - 0 7",
-          "fenAfter": "8/8/8/4K3/8/3pk3/8/3R4 b - - 1 7"
+          "fenAfter": "8/8/8/4K3/8/3pk3/8/3R4 b - - 1 7",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -1070,7 +1109,8 @@
           "moveSan": "Ra1",
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/4K3/8/4k3/3p4/3R4 w - - 0 8",
-          "fenAfter": "8/8/8/4K3/8/4k3/3p4/R7 b - - 1 8"
+          "fenAfter": "8/8/8/4K3/8/4k3/3p4/R7 b - - 1 8",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
         },
         {
           "ply": 16,
@@ -1184,7 +1224,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
-          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1"
+          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1200,7 +1241,8 @@
           "moveSan": "Rf1+",
           "moveUci": "a1f1",
           "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2"
+          "fenAfter": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf1+."
         },
         {
           "ply": 4,
@@ -1216,7 +1258,8 @@
           "moveSan": "Rf6",
           "moveUci": "f1f6",
           "fenBefore": "7K/8/8/4p3/6k1/8/8/5R2 w - - 3 3",
-          "fenAfter": "7K/8/5R2/4p3/6k1/8/8/8 b - - 4 3"
+          "fenAfter": "7K/8/5R2/4p3/6k1/8/8/8 b - - 4 3",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf6."
         },
         {
           "ply": 6,
@@ -1232,7 +1275,8 @@
           "moveSan": "Re6",
           "moveUci": "f6e6",
           "fenBefore": "7K/8/5R2/4p3/8/6k1/8/8 w - - 5 4",
-          "fenAfter": "7K/8/4R3/4p3/8/6k1/8/8 b - - 6 4"
+          "fenAfter": "7K/8/4R3/4p3/8/6k1/8/8 b - - 6 4",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re6."
         },
         {
           "ply": 8,
@@ -1248,7 +1292,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "7K/8/4R3/4p3/5k2/8/8/8 w - - 7 5",
-          "fenAfter": "8/6K1/4R3/4p3/5k2/8/8/8 b - - 8 5"
+          "fenAfter": "8/6K1/4R3/4p3/5k2/8/8/8 b - - 8 5",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg7."
         },
         {
           "ply": 10,
@@ -1264,7 +1309,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/4R3/8/4pk2/8/8/8 w - - 0 6",
-          "fenAfter": "8/8/4RK2/8/4pk2/8/8/8 b - - 1 6"
+          "fenAfter": "8/8/4RK2/8/4pk2/8/8/8 b - - 1 6",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -1280,7 +1326,8 @@
           "moveSan": "Kg7",
           "moveUci": "f6g7",
           "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 0 7",
-          "fenAfter": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7"
+          "fenAfter": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 14,
@@ -1296,7 +1343,8 @@
           "moveSan": "Kg6",
           "moveUci": "g7g6",
           "fenBefore": "8/6K1/4R3/8/8/4pk2/8/8 w - - 2 8",
-          "fenAfter": "8/8/4R1K1/8/8/4pk2/8/8 b - - 3 8"
+          "fenAfter": "8/8/4R1K1/8/8/4pk2/8/8 b - - 3 8",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Improve the king and tighten the position one square at a time.\n\nPlay Kg6."
         },
         {
           "ply": 16,
@@ -1396,7 +1444,8 @@
           "moveSan": "Rxa1",
           "moveUci": "h1a1",
           "fenBefore": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-          "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1"
+          "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1412,7 +1461,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2"
+          "fenAfter": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 4,
@@ -1428,7 +1478,8 @@
           "moveSan": "Rc1",
           "moveUci": "a1c1",
           "fenBefore": "8/6K1/8/2p5/4k3/8/8/R7 w - - 3 3",
-          "fenAfter": "8/6K1/8/2p5/4k3/8/8/2R5 b - - 4 3"
+          "fenAfter": "8/6K1/8/2p5/4k3/8/8/2R5 b - - 4 3",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc1."
         },
         {
           "ply": 6,
@@ -1444,7 +1495,8 @@
           "moveSan": "Rh1",
           "moveUci": "c1h1",
           "fenBefore": "8/6K1/8/2p5/3k4/8/8/2R5 w - - 5 4",
-          "fenAfter": "8/6K1/8/2p5/3k4/8/8/7R b - - 6 4"
+          "fenAfter": "8/6K1/8/2p5/3k4/8/8/7R b - - 6 4",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 8,
@@ -1460,7 +1512,8 @@
           "moveSan": "Rh6",
           "moveUci": "h1h6",
           "fenBefore": "8/6K1/8/8/2pk4/8/8/7R w - - 0 5",
-          "fenAfter": "8/6K1/7R/8/2pk4/8/8/8 b - - 1 5"
+          "fenAfter": "8/6K1/7R/8/2pk4/8/8/8 b - - 1 5",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh6."
         },
         {
           "ply": 10,
@@ -1476,7 +1529,8 @@
           "moveSan": "Rh5",
           "moveUci": "h6h5",
           "fenBefore": "8/6K1/7R/8/3k4/2p5/8/8 w - - 0 6",
-          "fenAfter": "8/6K1/8/7R/3k4/2p5/8/8 b - - 1 6"
+          "fenAfter": "8/6K1/8/7R/3k4/2p5/8/8 b - - 1 6",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh5."
         },
         {
           "ply": 12,
@@ -1492,7 +1546,8 @@
           "moveSan": "Rh7",
           "moveUci": "h5h7",
           "fenBefore": "8/6K1/8/7R/2k5/2p5/8/8 w - - 2 7",
-          "fenAfter": "8/6KR/8/8/2k5/2p5/8/8 b - - 3 7"
+          "fenAfter": "8/6KR/8/8/2k5/2p5/8/8 b - - 3 7",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh7."
         },
         {
           "ply": 14,
@@ -1508,7 +1563,8 @@
           "moveSan": "Kg8",
           "moveUci": "g7g8",
           "fenBefore": "8/6KR/8/8/2k5/8/2p5/8 w - - 0 8",
-          "fenAfter": "6K1/7R/8/8/2k5/8/2p5/8 b - - 1 8"
+          "fenAfter": "6K1/7R/8/8/2k5/8/2p5/8 b - - 1 8",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg8."
         },
         {
           "ply": 16,
@@ -1629,7 +1685,8 @@
           "moveSan": "Rxa2",
           "moveUci": "g2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1"
+          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -1645,7 +1702,8 @@
           "moveSan": "Rh2",
           "moveUci": "a2h2",
           "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
-          "fenAfter": "6K1/8/8/2pk4/8/8/7R/8 b - - 2 2"
+          "fenAfter": "6K1/8/8/2pk4/8/8/7R/8 b - - 2 2",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh2."
         },
         {
           "ply": 4,
@@ -1661,7 +1719,8 @@
           "moveSan": "Rh5+",
           "moveUci": "h2h5",
           "fenBefore": "6K1/8/8/3k4/2p5/8/7R/8 w - - 0 3",
-          "fenAfter": "6K1/8/8/3k3R/2p5/8/8/8 b - - 1 3"
+          "fenAfter": "6K1/8/8/3k3R/2p5/8/8/8 b - - 1 3",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh5+."
         },
         {
           "ply": 6,
@@ -1677,7 +1736,8 @@
           "moveSan": "Rh6",
           "moveUci": "h5h6",
           "fenBefore": "6K1/8/8/7R/2pk4/8/8/8 w - - 2 4",
-          "fenAfter": "6K1/8/7R/8/2pk4/8/8/8 b - - 3 4"
+          "fenAfter": "6K1/8/7R/8/2pk4/8/8/8 b - - 3 4",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh6."
         },
         {
           "ply": 8,
@@ -1693,7 +1753,8 @@
           "moveSan": "Rh7",
           "moveUci": "h6h7",
           "fenBefore": "6K1/8/7R/3k4/2p5/8/8/8 w - - 4 5",
-          "fenAfter": "6K1/7R/8/3k4/2p5/8/8/8 b - - 5 5"
+          "fenAfter": "6K1/7R/8/3k4/2p5/8/8/8 b - - 5 5",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh7."
         },
         {
           "ply": 10,
@@ -1709,7 +1770,8 @@
           "moveSan": "Rc7+",
           "moveUci": "h7c7",
           "fenBefore": "6K1/7R/8/2k5/2p5/8/8/8 w - - 6 6",
-          "fenAfter": "6K1/2R5/8/2k5/2p5/8/8/8 b - - 7 6"
+          "fenAfter": "6K1/2R5/8/2k5/2p5/8/8/8 b - - 7 6",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Use the check to gain a tempo and tighten the net.\n\nPlay Rc7+."
         },
         {
           "ply": 12,
@@ -1725,7 +1787,8 @@
           "moveSan": "Kf8",
           "moveUci": "g8f8",
           "fenBefore": "6K1/2R5/8/8/2pk4/8/8/8 w - - 8 7",
-          "fenAfter": "5K2/2R5/8/8/2pk4/8/8/8 b - - 9 7"
+          "fenAfter": "5K2/2R5/8/8/2pk4/8/8/8 b - - 9 7",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf8."
         },
         {
           "ply": 14,
@@ -1741,7 +1804,8 @@
           "moveSan": "Kf7",
           "moveUci": "f8f7",
           "fenBefore": "5K2/2R5/8/8/2p5/3k4/8/8 w - - 10 8",
-          "fenAfter": "8/2R2K2/8/8/2p5/3k4/8/8 b - - 11 8"
+          "fenAfter": "8/2R2K2/8/8/2p5/3k4/8/8 b - - 11 8",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
         },
         {
           "ply": 16,
@@ -1918,7 +1982,8 @@
           "moveSan": "Rxa2",
           "moveUci": "h2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1"
+          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -1934,7 +1999,8 @@
           "moveSan": "Ra8",
           "moveUci": "a2a8",
           "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
-          "fenAfter": "R5K1/8/8/2pk4/8/8/8/8 b - - 2 2"
+          "fenAfter": "R5K1/8/8/2pk4/8/8/8/8 b - - 2 2",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Reposition the rook while preserving checks and distance.\n\nPlay Ra8."
         },
         {
           "ply": 4,
@@ -1950,7 +2016,8 @@
           "moveSan": "Kh7",
           "moveUci": "g8h7",
           "fenBefore": "R5K1/8/8/2p1k3/8/8/8/8 w - - 3 3",
-          "fenAfter": "R7/7K/8/2p1k3/8/8/8/8 b - - 4 3"
+          "fenAfter": "R7/7K/8/2p1k3/8/8/8/8 b - - 4 3",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh7."
         },
         {
           "ply": 6,
@@ -1966,7 +2033,8 @@
           "moveSan": "Rc8",
           "moveUci": "a8c8",
           "fenBefore": "R7/7K/8/4k3/2p5/8/8/8 w - - 0 4",
-          "fenAfter": "2R5/7K/8/4k3/2p5/8/8/8 b - - 1 4"
+          "fenAfter": "2R5/7K/8/4k3/2p5/8/8/8 b - - 1 4",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc8."
         },
         {
           "ply": 8,
@@ -1982,7 +2050,8 @@
           "moveSan": "Kg8",
           "moveUci": "h7g8",
           "fenBefore": "2R5/7K/8/8/2pk4/8/8/8 w - - 2 5",
-          "fenAfter": "2R3K1/8/8/8/2pk4/8/8/8 b - - 3 5"
+          "fenAfter": "2R3K1/8/8/8/2pk4/8/8/8 b - - 3 5",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Improve the king and tighten the position one square at a time.\n\nPlay Kg8."
         },
         {
           "ply": 10,
@@ -1998,7 +2067,8 @@
           "moveSan": "Kh8",
           "moveUci": "g8h8",
           "fenBefore": "2R3K1/8/8/3k4/2p5/8/8/8 w - - 4 6",
-          "fenAfter": "2R4K/8/8/3k4/2p5/8/8/8 b - - 5 6"
+          "fenAfter": "2R4K/8/8/3k4/2p5/8/8/8 b - - 5 6",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh8."
         },
         {
           "ply": 12,
@@ -2014,7 +2084,8 @@
           "moveSan": "Rf8",
           "moveUci": "c8f8",
           "fenBefore": "2R4K/8/8/8/2pk4/8/8/8 w - - 6 7",
-          "fenAfter": "5R1K/8/8/8/2pk4/8/8/8 b - - 7 7"
+          "fenAfter": "5R1K/8/8/8/2pk4/8/8/8 b - - 7 7",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf8."
         },
         {
           "ply": 14,
@@ -2030,7 +2101,8 @@
           "moveSan": "Rd8",
           "moveUci": "f8d8",
           "fenBefore": "5R1K/8/8/2k5/2p5/8/8/8 w - - 8 8",
-          "fenAfter": "3R3K/8/8/2k5/2p5/8/8/8 b - - 9 8"
+          "fenAfter": "3R3K/8/8/2k5/2p5/8/8/8 b - - 9 8",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rd8."
         },
         {
           "ply": 16,
@@ -2165,7 +2237,8 @@
           "moveSan": "Rxa2",
           "moveUci": "h2a2",
           "fenBefore": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
-          "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1"
+          "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -2181,7 +2254,8 @@
           "moveSan": "Rg2+",
           "moveUci": "a2g2",
           "fenBefore": "7K/8/8/5pk1/8/8/R7/8 w - - 1 2",
-          "fenAfter": "7K/8/8/5pk1/8/8/6R1/8 b - - 2 2"
+          "fenAfter": "7K/8/8/5pk1/8/8/6R1/8 b - - 2 2",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg2+."
         },
         {
           "ply": 4,
@@ -2197,7 +2271,8 @@
           "moveSan": "Kg7",
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/5p2/7k/8/6R1/8 w - - 3 3",
-          "fenAfter": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3"
+          "fenAfter": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -2213,7 +2288,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/5p1k/8/6R1/8 w - - 0 4",
-          "fenAfter": "8/8/5K2/8/5p1k/8/6R1/8 b - - 1 4"
+          "fenAfter": "8/8/5K2/8/5p1k/8/6R1/8 b - - 1 4",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
         },
         {
           "ply": 8,
@@ -2229,7 +2305,8 @@
           "moveSan": "Rg5",
           "moveUci": "g2g5",
           "fenBefore": "8/8/5K2/8/7k/5p2/6R1/8 w - - 0 5",
-          "fenAfter": "8/8/5K2/6R1/7k/5p2/8/8 b - - 1 5"
+          "fenAfter": "8/8/5K2/6R1/7k/5p2/8/8 b - - 1 5",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Reposition the rook while preserving checks and distance.\n\nPlay Rg5."
         },
         {
           "ply": 10,
@@ -2245,7 +2322,8 @@
           "moveSan": "Ke7",
           "moveUci": "f6e7",
           "fenBefore": "8/8/5K2/6R1/8/5p1k/8/8 w - - 2 6",
-          "fenAfter": "8/4K3/8/6R1/8/5p1k/8/8 b - - 3 6"
+          "fenAfter": "8/4K3/8/6R1/8/5p1k/8/8 b - - 3 6",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
         },
         {
           "ply": 12,
@@ -2261,7 +2339,8 @@
           "moveSan": "Kf6",
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/8/6R1/8/5p2/7k/8 w - - 4 7",
-          "fenAfter": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7"
+          "fenAfter": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 14,
@@ -2277,7 +2356,8 @@
           "moveSan": "Rh5+",
           "moveUci": "g5h5",
           "fenBefore": "8/8/5K2/6R1/8/8/5p1k/8 w - - 0 8",
-          "fenAfter": "8/8/5K2/7R/8/8/5p1k/8 b - - 1 8"
+          "fenAfter": "8/8/5K2/7R/8/8/5p1k/8 b - - 1 8",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the check to gain a tempo and tighten the net.\n\nPlay Rh5+."
         },
         {
           "ply": 16,
@@ -2370,7 +2450,8 @@
           "moveSan": "Rxa3",
           "moveUci": "h3a3",
           "fenBefore": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
-          "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1"
+          "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa3."
         },
         {
           "ply": 2,
@@ -2386,7 +2467,8 @@
           "moveSan": "Ra7",
           "moveUci": "a3a7",
           "fenBefore": "6K1/8/8/4pk2/8/R7/8/8 w - - 1 2",
-          "fenAfter": "6K1/R7/8/4pk2/8/8/8/8 b - - 2 2"
+          "fenAfter": "6K1/R7/8/4pk2/8/8/8/8 b - - 2 2",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra7."
         },
         {
           "ply": 4,
@@ -2402,7 +2484,8 @@
           "moveSan": "Kg7",
           "moveUci": "g8g7",
           "fenBefore": "6K1/R7/8/4p3/5k2/8/8/8 w - - 3 3",
-          "fenAfter": "8/R5K1/8/4p3/5k2/8/8/8 b - - 4 3"
+          "fenAfter": "8/R5K1/8/4p3/5k2/8/8/8 b - - 4 3",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Improve the king and tighten the position one square at a time.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -2418,7 +2501,8 @@
           "moveSan": "Re7",
           "moveUci": "a7e7",
           "fenBefore": "8/R5K1/8/8/4pk2/8/8/8 w - - 0 4",
-          "fenAfter": "8/4R1K1/8/8/4pk2/8/8/8 b - - 1 4"
+          "fenAfter": "8/4R1K1/8/8/4pk2/8/8/8 b - - 1 4",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Reposition the rook while preserving checks and distance.\n\nPlay Re7."
         },
         {
           "ply": 8,
@@ -2434,7 +2518,8 @@
           "moveSan": "Kf6",
           "moveUci": "g7f6",
           "fenBefore": "8/4R1K1/8/8/4p3/5k2/8/8 w - - 2 5",
-          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 3 5"
+          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 3 5",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 10,
@@ -2450,7 +2535,8 @@
           "moveSan": "Re6",
           "moveUci": "e7e6",
           "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 0 6",
-          "fenAfter": "8/8/4RK2/8/8/4pk2/8/8 b - - 1 6"
+          "fenAfter": "8/8/4RK2/8/8/4pk2/8/8 b - - 1 6",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re6."
         },
         {
           "ply": 12,
@@ -2466,7 +2552,8 @@
           "moveSan": "Re7",
           "moveUci": "e6e7",
           "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 2 7",
-          "fenAfter": "8/4R3/5K2/8/5k2/4p3/8/8 b - - 3 7"
+          "fenAfter": "8/4R3/5K2/8/5k2/4p3/8/8 b - - 3 7",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re7."
         },
         {
           "ply": 14,
@@ -2482,7 +2569,8 @@
           "moveSan": "Kf5",
           "moveUci": "f6f5",
           "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 4 8",
-          "fenAfter": "8/4R3/8/5K2/8/4pk2/8/8 b - - 5 8"
+          "fenAfter": "8/4R3/8/5K2/8/4pk2/8/8 b - - 5 8",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 16,
@@ -2582,7 +2670,8 @@
           "moveSan": "Rxh3",
           "moveUci": "b3h3",
           "fenBefore": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
-          "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1"
+          "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
+          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh3."
         },
         {
           "ply": 2,
@@ -2598,7 +2687,8 @@
           "moveSan": "Ka7",
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/3kp3/8/7R/8/8 w - - 1 2",
-          "fenAfter": "8/K7/8/3kp3/8/7R/8/8 b - - 2 2"
+          "fenAfter": "8/K7/8/3kp3/8/7R/8/8 b - - 2 2",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Improve the king and tighten the position one square at a time.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -2614,7 +2704,8 @@
           "moveSan": "Kb7",
           "moveUci": "a7b7",
           "fenBefore": "8/K7/8/4p3/2k5/7R/8/8 w - - 3 3",
-          "fenAfter": "8/1K6/8/4p3/2k5/7R/8/8 b - - 4 3"
+          "fenAfter": "8/1K6/8/4p3/2k5/7R/8/8 b - - 4 3",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb7."
         },
         {
           "ply": 6,
@@ -2630,7 +2721,8 @@
           "moveSan": "Rh5",
           "moveUci": "h3h5",
           "fenBefore": "8/1K6/8/3kp3/8/7R/8/8 w - - 5 4",
-          "fenAfter": "8/1K6/8/3kp2R/8/8/8/8 b - - 6 4"
+          "fenAfter": "8/1K6/8/3kp2R/8/8/8/8 b - - 6 4",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh5."
         },
         {
           "ply": 8,
@@ -2646,7 +2738,8 @@
           "moveSan": "Rh3",
           "moveUci": "h5h3",
           "fenBefore": "8/1K6/8/4p2R/4k3/8/8/8 w - - 7 5",
-          "fenAfter": "8/1K6/8/4p3/4k3/7R/8/8 b - - 8 5"
+          "fenAfter": "8/1K6/8/4p3/4k3/7R/8/8 b - - 8 5",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh3."
         },
         {
           "ply": 10,
@@ -2662,7 +2755,8 @@
           "moveSan": "Kc6",
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/4p3/3k4/7R/8/8 w - - 9 6",
-          "fenAfter": "8/8/2K5/4p3/3k4/7R/8/8 b - - 10 6"
+          "fenAfter": "8/8/2K5/4p3/3k4/7R/8/8 b - - 10 6",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -2678,7 +2772,8 @@
           "moveSan": "Ra3",
           "moveUci": "h3a3",
           "fenBefore": "8/8/2K5/8/3kp3/7R/8/8 w - - 0 7",
-          "fenAfter": "8/8/2K5/8/3kp3/R7/8/8 b - - 1 7"
+          "fenAfter": "8/8/2K5/8/3kp3/R7/8/8 b - - 1 7",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Reposition the rook while preserving checks and distance.\n\nPlay Ra3."
         },
         {
           "ply": 14,
@@ -2694,7 +2789,8 @@
           "moveSan": "Ra1",
           "moveUci": "a3a1",
           "fenBefore": "8/8/2K5/8/3k4/R3p3/8/8 w - - 0 8",
-          "fenAfter": "8/8/2K5/8/3k4/4p3/8/R7 b - - 1 8"
+          "fenAfter": "8/8/2K5/8/3k4/4p3/8/R7 b - - 1 8",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra1."
         },
         {
           "ply": 16,

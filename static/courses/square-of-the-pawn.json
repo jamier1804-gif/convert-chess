@@ -19,7 +19,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
-          "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1"
+          "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 2"
+          "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "b8=Q+",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/1k6/8/8/7K w - - 1 3",
-          "fenAfter": "1Q6/8/8/8/1k6/8/8/7K b - - 0 3"
+          "fenAfter": "1Q6/8/8/8/1k6/8/8/7K b - - 0 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -115,7 +118,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
-          "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1"
+          "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -131,7 +135,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k5/8/8/7K w - - 1 2",
-          "fenAfter": "8/8/1P6/8/2k5/8/8/7K b - - 0 2"
+          "fenAfter": "8/8/1P6/8/2k5/8/8/7K b - - 0 2",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
         },
         {
           "ply": 4,
@@ -147,7 +152,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 3",
-          "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 3"
+          "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 3",
+          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -163,7 +169,8 @@
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/8/7K w - - 1 4",
-          "fenAfter": "1Q6/8/8/8/2k5/8/8/7K b - - 0 4"
+          "fenAfter": "1Q6/8/8/8/2k5/8/8/7K b - - 0 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -269,7 +276,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1"
+          "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -285,7 +293,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/2k5/7K w - - 1 2",
-          "fenAfter": "8/8/8/1P6/8/8/2k5/7K b - - 0 2"
+          "fenAfter": "8/8/8/1P6/8/8/2k5/7K b - - 0 2",
+          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b5."
         },
         {
           "ply": 4,
@@ -301,7 +310,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
-          "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3"
+          "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
         },
         {
           "ply": 6,
@@ -317,7 +327,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/8/8/1k6/7K w - - 1 4",
-          "fenAfter": "8/1P6/8/8/8/8/1k6/7K b - - 0 4"
+          "fenAfter": "8/1P6/8/8/8/8/1k6/7K b - - 0 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
         },
         {
           "ply": 8,
@@ -333,7 +344,8 @@
           "moveSan": "b8=Q+",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/8/1k6/8/7K w - - 1 5",
-          "fenAfter": "1Q6/8/8/8/8/1k6/8/7K b - - 0 5"
+          "fenAfter": "1Q6/8/8/8/8/1k6/8/7K b - - 0 5",
+          "coachText": "Judge the pawn race before committing the king. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -418,7 +430,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
-          "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1"
+          "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -434,7 +447,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "8/8/1P3k2/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/8/1P3k2/8/8/8/8/6K1 b - - 2 2"
+          "fenAfter": "8/8/1P3k2/8/8/8/8/6K1 b - - 2 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 4,
@@ -450,7 +464,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P4k1/8/8/8/8/6K1 w - - 3 3",
-          "fenAfter": "8/1P6/6k1/8/8/8/8/6K1 b - - 0 3"
+          "fenAfter": "8/1P6/6k1/8/8/8/8/6K1 b - - 0 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -466,7 +481,8 @@
           "moveSan": "Kh1",
           "moveUci": "g1h1",
           "fenBefore": "8/1P5k/8/8/8/8/8/6K1 w - - 1 4",
-          "fenAfter": "8/1P5k/8/8/8/8/8/7K b - - 2 4"
+          "fenAfter": "8/1P5k/8/8/8/8/8/7K b - - 2 4",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh1."
         },
         {
           "ply": 8,
@@ -482,7 +498,8 @@
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/6k1/8/8/8/8/7K w - - 3 5",
-          "fenAfter": "1Q6/8/6k1/8/8/8/8/7K b - - 0 5"
+          "fenAfter": "1Q6/8/6k1/8/8/8/8/7K b - - 0 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -616,7 +633,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/kP6/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1"
+          "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -632,7 +650,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1P6/8/1k6/7K w - - 1 2",
-          "fenAfter": "8/8/8/8/1P6/8/1k4K1/8 b - - 2 2"
+          "fenAfter": "8/8/8/8/1P6/8/1k4K1/8 b - - 2 2",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 4,
@@ -648,7 +667,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/6K1/8 w - - 3 3",
-          "fenAfter": "8/8/8/1P6/8/1k6/6K1/8 b - - 0 3"
+          "fenAfter": "8/8/8/1P6/8/1k6/6K1/8 b - - 0 3",
+          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
         },
         {
           "ply": 6,
@@ -664,7 +684,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/6K1/8 w - - 1 4",
-          "fenAfter": "8/8/1P6/8/k7/8/6K1/8 b - - 0 4"
+          "fenAfter": "8/8/1P6/8/k7/8/6K1/8 b - - 0 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b6."
         },
         {
           "ply": 8,
@@ -680,7 +701,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/6K1/8 w - - 1 5",
-          "fenAfter": "8/1P6/8/1k6/8/8/6K1/8 b - - 0 5"
+          "fenAfter": "8/1P6/8/1k6/8/8/6K1/8 b - - 0 5",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b7."
         },
         {
           "ply": 10,
@@ -696,7 +718,8 @@
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/6K1/8 w - - 1 6",
-          "fenAfter": "1Q6/8/8/8/2k5/8/6K1/8 b - - 0 6"
+          "fenAfter": "1Q6/8/8/8/2k5/8/6K1/8 b - - 0 6",
+          "coachText": "Judge the pawn race before committing the king. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -746,7 +769,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1"
+          "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -762,7 +786,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/k7/7K w - - 1 2",
-          "fenAfter": "8/8/8/1P6/8/8/k7/7K b - - 0 2"
+          "fenAfter": "8/8/8/1P6/8/8/k7/7K b - - 0 2",
+          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b5."
         },
         {
           "ply": 4,
@@ -778,7 +803,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
-          "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3"
+          "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b6."
         },
         {
           "ply": 6,
@@ -794,7 +820,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/2k5/8/7K w - - 1 4",
-          "fenAfter": "8/8/1P6/8/8/2k5/7K/8 b - - 2 4"
+          "fenAfter": "8/8/1P6/8/8/2k5/7K/8 b - - 2 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 8,
@@ -810,7 +837,8 @@
           "moveSan": "Kg3",
           "moveUci": "h2g3",
           "fenBefore": "8/8/1P6/8/3k4/8/7K/8 w - - 3 5",
-          "fenAfter": "8/8/1P6/8/3k4/6K1/8/8 b - - 4 5"
+          "fenAfter": "8/8/1P6/8/3k4/6K1/8/8 b - - 4 5",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
         },
         {
           "ply": 10,
@@ -826,7 +854,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/2k5/8/6K1/8/8 w - - 5 6",
-          "fenAfter": "8/1P6/8/2k5/8/6K1/8/8 b - - 0 6"
+          "fenAfter": "8/1P6/8/2k5/8/6K1/8/8 b - - 0 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
         },
         {
           "ply": 12,
@@ -842,7 +871,8 @@
           "moveSan": "b8=Q+",
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/3k4/8/8/6K1/8/8 w - - 1 7",
-          "fenAfter": "1Q6/8/3k4/8/8/6K1/8/8 b - - 0 7"
+          "fenAfter": "1Q6/8/3k4/8/8/6K1/8/8 b - - 0 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -892,7 +922,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -908,7 +939,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1Pk4K/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/1P6/8/2k4K/8 b - - 0 2"
+          "fenAfter": "8/8/8/8/1P6/8/2k4K/8 b - - 0 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
         },
         {
           "ply": 4,
@@ -924,7 +956,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/1k5K/8 w - - 1 3",
-          "fenAfter": "8/8/8/1P6/8/8/1k5K/8 b - - 0 3"
+          "fenAfter": "8/8/8/1P6/8/8/1k5K/8 b - - 0 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
         },
         {
           "ply": 6,
@@ -940,7 +973,8 @@
           "moveSan": "Kh3",
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/1P6/8/8/7K/k7 w - - 1 4",
-          "fenAfter": "8/8/8/1P6/8/7K/8/k7 b - - 2 4"
+          "fenAfter": "8/8/8/1P6/8/7K/8/k7 b - - 2 4",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
         },
         {
           "ply": 8,
@@ -956,7 +990,8 @@
           "moveSan": "Kg3",
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/1P6/8/7K/1k6/8 w - - 3 5",
-          "fenAfter": "8/8/8/1P6/8/6K1/1k6/8 b - - 4 5"
+          "fenAfter": "8/8/8/1P6/8/6K1/1k6/8 b - - 4 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 10,
@@ -972,7 +1007,8 @@
           "moveSan": "Kf4",
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/1P6/8/1k4K1/8/8 w - - 5 6",
-          "fenAfter": "8/8/8/1P6/5K2/1k6/8/8 b - - 6 6"
+          "fenAfter": "8/8/8/1P6/5K2/1k6/8/8 b - - 6 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -988,7 +1024,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k2K2/8/8/8 w - - 7 7",
-          "fenAfter": "8/8/1P6/8/2k2K2/8/8/8 b - - 0 7"
+          "fenAfter": "8/8/1P6/8/2k2K2/8/8/8 b - - 0 7",
+          "coachText": "Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
         },
         {
           "ply": 14,
@@ -1004,7 +1041,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/3k4/5K2/8/8/8 w - - 1 8",
-          "fenAfter": "8/1P6/8/3k4/5K2/8/8/8 b - - 0 8"
+          "fenAfter": "8/1P6/8/3k4/5K2/8/8/8 b - - 0 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b7."
         },
         {
           "ply": 16,
@@ -1125,7 +1163,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1"
+          "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -1141,7 +1180,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/4k3/8/7K w - - 1 2",
-          "fenAfter": "8/8/8/1P6/8/4k3/8/7K b - - 0 2"
+          "fenAfter": "8/8/8/1P6/8/4k3/8/7K b - - 0 2",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
         },
         {
           "ply": 4,
@@ -1157,7 +1197,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/8/3k4/7K w - - 1 3",
-          "fenAfter": "8/8/1P6/8/8/8/3k4/7K b - - 0 3"
+          "fenAfter": "8/8/1P6/8/8/8/3k4/7K b - - 0 3",
+          "coachText": "Judge the pawn race before committing the king. Gain a rank with the pawn, but keep the escort close.\n\nPlay b6."
         },
         {
           "ply": 6,
@@ -1173,7 +1214,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/4k3/8/7K w - - 1 4",
-          "fenAfter": "8/8/1P6/8/8/4k3/7K/8 b - - 2 4"
+          "fenAfter": "8/8/1P6/8/8/4k3/7K/8 b - - 2 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
         },
         {
           "ply": 8,
@@ -1189,7 +1231,8 @@
           "moveSan": "Kh1",
           "moveUci": "h2h1",
           "fenBefore": "8/8/1P6/8/5k2/8/7K/8 w - - 3 5",
-          "fenAfter": "8/8/1P6/8/5k2/8/8/7K b - - 4 5"
+          "fenAfter": "8/8/1P6/8/5k2/8/8/7K b - - 4 5",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh1."
         },
         {
           "ply": 10,
@@ -1205,7 +1248,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/4k3/8/8/8/7K w - - 5 6",
-          "fenAfter": "8/1P6/8/4k3/8/8/8/7K b - - 0 6"
+          "fenAfter": "8/1P6/8/4k3/8/8/8/7K b - - 0 6",
+          "coachText": "Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b7."
         },
         {
           "ply": 12,
@@ -1221,7 +1265,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/1P6/8/5k2/8/8/8/7K w - - 1 7",
-          "fenAfter": "8/1P6/8/5k2/8/8/7K/8 b - - 2 7"
+          "fenAfter": "8/1P6/8/5k2/8/8/7K/8 b - - 2 7",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 14,
@@ -1237,7 +1282,8 @@
           "moveSan": "Kh3",
           "moveUci": "h2h3",
           "fenBefore": "8/1P6/8/4k3/8/8/7K/8 w - - 3 8",
-          "fenAfter": "8/1P6/8/4k3/8/7K/8/8 b - - 4 8"
+          "fenAfter": "8/1P6/8/4k3/8/7K/8/8 b - - 4 8",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
         },
         {
           "ply": 16,
@@ -1351,7 +1397,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
-          "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1"
+          "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1367,7 +1414,8 @@
           "moveSan": "Kg3",
           "moveUci": "g2g3",
           "fenBefore": "8/6k1/8/8/8/8/1P4K1/8 w - - 2 2",
-          "fenAfter": "8/6k1/8/8/8/6K1/1P6/8 b - - 3 2"
+          "fenAfter": "8/6k1/8/8/8/6K1/1P6/8 b - - 3 2",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
         },
         {
           "ply": 4,
@@ -1383,7 +1431,8 @@
           "moveSan": "Kf4",
           "moveUci": "g3f4",
           "fenBefore": "5k2/8/8/8/8/6K1/1P6/8 w - - 4 3",
-          "fenAfter": "5k2/8/8/8/5K2/8/1P6/8 b - - 5 3"
+          "fenAfter": "5k2/8/8/8/5K2/8/1P6/8 b - - 5 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 6,
@@ -1399,7 +1448,8 @@
           "moveSan": "Ke5",
           "moveUci": "f4e5",
           "fenBefore": "8/4k3/8/8/5K2/8/1P6/8 w - - 6 4",
-          "fenAfter": "8/4k3/8/4K3/8/8/1P6/8 b - - 7 4"
+          "fenAfter": "8/4k3/8/4K3/8/8/1P6/8 b - - 7 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 8,
@@ -1415,7 +1465,8 @@
           "moveSan": "Kd6",
           "moveUci": "e5d6",
           "fenBefore": "8/5k2/8/4K3/8/8/1P6/8 w - - 8 5",
-          "fenAfter": "8/5k2/3K4/8/8/8/1P6/8 b - - 9 5"
+          "fenAfter": "8/5k2/3K4/8/8/8/1P6/8 b - - 9 5",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         },
         {
           "ply": 10,
@@ -1431,7 +1482,8 @@
           "moveSan": "b4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/3K1k2/8/8/8/1P6/8 w - - 10 6",
-          "fenAfter": "8/8/3K1k2/8/1P6/8/8/8 b - - 0 6"
+          "fenAfter": "8/8/3K1k2/8/1P6/8/8/8 b - - 0 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
         },
         {
           "ply": 12,
@@ -1447,7 +1499,8 @@
           "moveSan": "Kd5",
           "moveUci": "d6d5",
           "fenBefore": "8/5k2/3K4/8/1P6/8/8/8 w - - 1 7",
-          "fenAfter": "8/5k2/8/3K4/1P6/8/8/8 b - - 2 7"
+          "fenAfter": "8/5k2/8/3K4/1P6/8/8/8 b - - 2 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -1463,7 +1516,8 @@
           "moveSan": "Kc4",
           "moveUci": "d5c4",
           "fenBefore": "6k1/8/8/3K4/1P6/8/8/8 w - - 3 8",
-          "fenAfter": "6k1/8/8/8/1PK5/8/8/8 b - - 4 8"
+          "fenAfter": "6k1/8/8/8/1PK5/8/8/8 b - - 4 8",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 16,
@@ -1521,7 +1575,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
-          "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1"
+          "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1537,7 +1592,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/5k2/8/1P6/8/8/6K1/8 w - - 2 2",
-          "fenAfter": "8/5k2/1P6/8/8/8/6K1/8 b - - 0 2"
+          "fenAfter": "8/5k2/1P6/8/8/8/6K1/8 b - - 0 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
         },
         {
           "ply": 4,
@@ -1553,7 +1609,8 @@
           "moveSan": "Kh3",
           "moveUci": "g2h3",
           "fenBefore": "8/8/1P3k2/8/8/8/6K1/8 w - - 1 3",
-          "fenAfter": "8/8/1P3k2/8/8/7K/8/8 b - - 2 3"
+          "fenAfter": "8/8/1P3k2/8/8/7K/8/8 b - - 2 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 6,
@@ -1569,7 +1626,8 @@
           "moveSan": "Kg2",
           "moveUci": "h3g2",
           "fenBefore": "8/8/1P6/6k1/8/7K/8/8 w - - 3 4",
-          "fenAfter": "8/8/1P6/6k1/8/8/6K1/8 b - - 4 4"
+          "fenAfter": "8/8/1P6/6k1/8/8/6K1/8 b - - 4 4",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 8,
@@ -1585,7 +1643,8 @@
           "moveSan": "Kf2",
           "moveUci": "g2f2",
           "fenBefore": "8/8/1P6/5k2/8/8/6K1/8 w - - 5 5",
-          "fenAfter": "8/8/1P6/5k2/8/8/5K2/8 b - - 6 5"
+          "fenAfter": "8/8/1P6/5k2/8/8/5K2/8 b - - 6 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 10,
@@ -1601,7 +1660,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/5k2/8/5K2/8 w - - 7 6",
-          "fenAfter": "8/1P6/8/8/5k2/8/5K2/8 b - - 0 6"
+          "fenAfter": "8/1P6/8/8/5k2/8/5K2/8 b - - 0 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
         },
         {
           "ply": 12,
@@ -1617,7 +1677,8 @@
           "moveSan": "Kf1",
           "moveUci": "f2f1",
           "fenBefore": "8/1P6/8/8/4k3/8/5K2/8 w - - 1 7",
-          "fenAfter": "8/1P6/8/8/4k3/8/8/5K2 b - - 2 7"
+          "fenAfter": "8/1P6/8/8/4k3/8/8/5K2 b - - 2 7",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
         },
         {
           "ply": 14,
@@ -1633,7 +1694,8 @@
           "moveSan": "Kg2",
           "moveUci": "f1g2",
           "fenBefore": "8/1P6/8/8/8/3k4/8/5K2 w - - 3 8",
-          "fenAfter": "8/1P6/8/8/8/3k4/6K1/8 b - - 4 8"
+          "fenAfter": "8/1P6/8/8/8/3k4/6K1/8 b - - 4 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 16,
@@ -1755,7 +1817,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/7K w - - 0 2",
-          "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 2"
+          "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -1771,7 +1834,8 @@
           "moveSan": "Kg3",
           "moveUci": "h2g3",
           "fenBefore": "8/8/8/8/8/8/2k4K/8 w - - 2 3",
-          "fenAfter": "8/8/8/8/8/6K1/2k5/8 b - - 3 3"
+          "fenAfter": "8/8/8/8/8/6K1/2k5/8 b - - 3 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
         },
         {
           "ply": 5,
@@ -1787,7 +1851,8 @@
           "moveSan": "Kg4",
           "moveUci": "g3g4",
           "fenBefore": "8/8/8/8/8/2k3K1/8/8 w - - 4 4",
-          "fenAfter": "8/8/8/8/6K1/2k5/8/8 b - - 5 4"
+          "fenAfter": "8/8/8/8/6K1/2k5/8/8 b - - 5 4",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 7,
@@ -1803,7 +1868,8 @@
           "moveSan": "Kg3",
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/8/2k3K1/8/8/8 w - - 6 5",
-          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5"
+          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 9,
@@ -1819,7 +1885,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/1k6/6K1/8/8 w - - 8 6",
-          "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 9 6"
+          "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 9 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 11,
@@ -1835,7 +1902,8 @@
           "moveSan": "Ke1",
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/2k5/8/5K2/8 w - - 10 7",
-          "fenAfter": "8/8/8/8/2k5/8/8/4K3 b - - 11 7"
+          "fenAfter": "8/8/8/8/2k5/8/8/4K3 b - - 11 7",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Ke1."
         },
         {
           "ply": 13,
@@ -1851,7 +1919,8 @@
           "moveSan": "Kd1",
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/8/1k6/8/8/4K3 w - - 12 8",
-          "fenAfter": "8/8/8/8/1k6/8/8/3K4 b - - 13 8"
+          "fenAfter": "8/8/8/8/1k6/8/8/3K4 b - - 13 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
         },
         {
           "ply": 15,
@@ -1867,7 +1936,8 @@
           "moveSan": "Ke2",
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/8/2k5/8/3K4 w - - 14 9",
-          "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 15 9"
+          "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 15 9",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         }
       ],
       "planCheckpoints": [],
@@ -1896,7 +1966,8 @@
           "moveSan": "Kg2+",
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1"
+          "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Give check and make the king move before it can organise any counterplay.\n\nPlay Kg2+."
         },
         {
           "ply": 2,
@@ -1912,7 +1983,8 @@
           "moveSan": "Kf2",
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/8/k7/8/1P4K1/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/k7/8/1P3K2/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/k7/8/1P3K2/8 b - - 3 2",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 4,
@@ -1928,7 +2000,8 @@
           "moveSan": "Ke1",
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/8/1k6/1P3K2/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/8/1k6/1P6/4K3 b - - 5 3"
+          "fenAfter": "8/8/8/8/8/1k6/1P6/4K3 b - - 5 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke1."
         },
         {
           "ply": 6,
@@ -1944,7 +2017,8 @@
           "moveSan": "Kd2",
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/4K3 w - - 0 4",
-          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 4"
+          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
         },
         {
           "ply": 8,
@@ -1960,7 +2034,8 @@
           "moveSan": "Kc1",
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/8/3K4/k7 w - - 2 5",
-          "fenAfter": "8/8/8/8/8/8/8/k1K5 b - - 3 5"
+          "fenAfter": "8/8/8/8/8/8/8/k1K5 b - - 3 5",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 10,
@@ -1976,7 +2051,8 @@
           "moveSan": "Kc2",
           "moveUci": "c1c2",
           "fenBefore": "8/8/8/8/8/8/k7/2K5 w - - 4 6",
-          "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 5 6"
+          "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 5 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 12,
@@ -1992,7 +2068,8 @@
           "moveSan": "Kd2",
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/8/8/2K5/k7 w - - 6 7",
-          "fenAfter": "8/8/8/8/8/8/3K4/k7 b - - 7 7"
+          "fenAfter": "8/8/8/8/8/8/3K4/k7 b - - 7 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
         },
         {
           "ply": 14,
@@ -2008,7 +2085,8 @@
           "moveSan": "Kd3",
           "moveUci": "d2d3",
           "fenBefore": "8/8/8/8/8/8/1k1K4/8 w - - 8 8",
-          "fenAfter": "8/8/8/8/8/3K4/1k6/8 b - - 9 8"
+          "fenAfter": "8/8/8/8/8/3K4/1k6/8 b - - 9 8",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
         },
         {
           "ply": 16,
@@ -2080,7 +2158,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1"
+          "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -2096,7 +2175,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/k7/8/8/1P6/6K1 w - - 2 2",
-          "fenAfter": "8/8/8/k7/8/8/1P3K2/8 b - - 3 2"
+          "fenAfter": "8/8/8/k7/8/8/1P3K2/8 b - - 3 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 4,
@@ -2112,7 +2192,8 @@
           "moveSan": "Ke1",
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/k7/8/1P3K2/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/k7/8/1P6/4K3 b - - 5 3"
+          "fenAfter": "8/8/8/8/k7/8/1P6/4K3 b - - 5 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
         },
         {
           "ply": 6,
@@ -2128,7 +2209,8 @@
           "moveSan": "Kd2",
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 6 4",
-          "fenAfter": "8/8/8/8/8/1k6/1P1K4/8 b - - 7 4"
+          "fenAfter": "8/8/8/8/8/1k6/1P1K4/8 b - - 7 4",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 8,
@@ -2144,7 +2226,8 @@
           "moveSan": "Kd1",
           "moveUci": "d2d1",
           "fenBefore": "8/8/8/8/8/8/1k1K4/8 w - - 0 5",
-          "fenAfter": "8/8/8/8/8/8/1k6/3K4 b - - 1 5"
+          "fenAfter": "8/8/8/8/8/8/1k6/3K4 b - - 1 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
         },
         {
           "ply": 10,
@@ -2160,7 +2243,8 @@
           "moveSan": "Kc2",
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/8/8/8/k7/3K4 w - - 2 6",
-          "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 3 6"
+          "fenAfter": "8/8/8/8/8/8/k1K5/8 b - - 3 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 12,
@@ -2176,7 +2260,8 @@
           "moveSan": "Kd1",
           "moveUci": "c2d1",
           "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 4 7",
-          "fenAfter": "8/8/8/8/8/k7/8/3K4 b - - 5 7"
+          "fenAfter": "8/8/8/8/8/k7/8/3K4 b - - 5 7",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd1."
         },
         {
           "ply": 14,
@@ -2192,7 +2277,8 @@
           "moveSan": "Kd2",
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/1k6/8/3K4 w - - 6 8",
-          "fenAfter": "8/8/8/8/8/1k6/3K4/8 b - - 7 8"
+          "fenAfter": "8/8/8/8/8/1k6/3K4/8 b - - 7 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 16,
@@ -2278,7 +2364,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
-          "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1"
+          "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -2294,7 +2381,8 @@
           "moveSan": "Kg2",
           "moveUci": "h2g2",
           "fenBefore": "8/8/2k5/8/8/8/1P5K/8 w - - 2 2",
-          "fenAfter": "8/8/2k5/8/8/8/1P4K1/8 b - - 3 2"
+          "fenAfter": "8/8/2k5/8/8/8/1P4K1/8 b - - 3 2",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg2."
         },
         {
           "ply": 4,
@@ -2310,7 +2398,8 @@
           "moveSan": "b3",
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/3k4/8/8/1P4K1/8 w - - 4 3",
-          "fenAfter": "8/8/8/3k4/8/1P6/6K1/8 b - - 0 3"
+          "fenAfter": "8/8/8/3k4/8/1P6/6K1/8 b - - 0 3",
+          "coachText": "Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b3."
         },
         {
           "ply": 6,
@@ -2326,7 +2415,8 @@
           "moveSan": "Kf2",
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/8/3k4/1P6/6K1/8 w - - 1 4",
-          "fenAfter": "8/8/8/8/3k4/1P6/5K2/8 b - - 2 4"
+          "fenAfter": "8/8/8/8/3k4/1P6/5K2/8 b - - 2 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 8,
@@ -2342,7 +2432,8 @@
           "moveSan": "Ke2",
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/2k5/8/1P6/5K2/8 w - - 3 5",
-          "fenAfter": "8/8/8/2k5/8/1P6/4K3/8 b - - 4 5"
+          "fenAfter": "8/8/8/2k5/8/1P6/4K3/8 b - - 4 5",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke2."
         },
         {
           "ply": 10,
@@ -2358,7 +2449,8 @@
           "moveSan": "Ke3",
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/8/1k6/1P6/4K3/8 w - - 5 6",
-          "fenAfter": "8/8/8/8/1k6/1P2K3/8/8 b - - 6 6"
+          "fenAfter": "8/8/8/8/1k6/1P2K3/8/8 b - - 6 6",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
         },
         {
           "ply": 12,
@@ -2374,7 +2466,8 @@
           "moveSan": "Ke4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/8/8/kP2K3/8/8 w - - 7 7",
-          "fenAfter": "8/8/8/8/4K3/kP6/8/8 b - - 8 7"
+          "fenAfter": "8/8/8/8/4K3/kP6/8/8 b - - 8 7",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 14,
@@ -2390,7 +2483,8 @@
           "moveSan": "Kd3",
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4K3/1k6/8/8 w - - 0 8",
-          "fenAfter": "8/8/8/8/8/1k1K4/8/8 b - - 1 8"
+          "fenAfter": "8/8/8/8/8/1k1K4/8/8 b - - 1 8",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
         },
         {
           "ply": 16,
@@ -2547,7 +2641,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/2k5/8/1P6/7K w - - 1 2",
-          "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2"
+          "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -2563,7 +2658,8 @@
           "moveSan": "Kg1",
           "moveUci": "h2g1",
           "fenBefore": "8/8/8/8/8/1k6/1P5K/8 w - - 3 3",
-          "fenAfter": "8/8/8/8/8/1k6/1P6/6K1 b - - 4 3"
+          "fenAfter": "8/8/8/8/8/1k6/1P6/6K1 b - - 4 3",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 5,
@@ -2579,7 +2675,8 @@
           "moveSan": "Kh2",
           "moveUci": "g1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/6K1 w - - 0 4",
-          "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 4"
+          "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 7,
@@ -2595,7 +2692,8 @@
           "moveSan": "Kh1",
           "moveUci": "h2h1",
           "fenBefore": "8/8/8/8/8/8/7K/k7 w - - 2 5",
-          "fenAfter": "8/8/8/8/8/8/8/k6K b - - 3 5"
+          "fenAfter": "8/8/8/8/8/8/8/k6K b - - 3 5",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh1."
         },
         {
           "ply": 9,
@@ -2611,7 +2709,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/8/k7/7K w - - 4 6",
-          "fenAfter": "8/8/8/8/8/8/k7/6K1 b - - 5 6"
+          "fenAfter": "8/8/8/8/8/8/k7/6K1 b - - 5 6",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
         },
         {
           "ply": 11,
@@ -2627,7 +2726,8 @@
           "moveSan": "Kg2",
           "moveUci": "g1g2",
           "fenBefore": "8/8/8/8/8/8/8/k5K1 w - - 6 7",
-          "fenAfter": "8/8/8/8/8/8/6K1/k7 b - - 7 7"
+          "fenAfter": "8/8/8/8/8/8/6K1/k7 b - - 7 7",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 13,
@@ -2643,7 +2743,8 @@
           "moveSan": "Kg3",
           "moveUci": "g2g3",
           "fenBefore": "8/8/8/8/8/8/k5K1/8 w - - 8 8",
-          "fenAfter": "8/8/8/8/8/6K1/k7/8 b - - 9 8"
+          "fenAfter": "8/8/8/8/8/6K1/k7/8 b - - 9 8",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg3."
         },
         {
           "ply": 15,
@@ -2659,7 +2760,8 @@
           "moveSan": "Kh2",
           "moveUci": "g3h2",
           "fenBefore": "8/8/8/8/8/k5K1/8/8 w - - 10 9",
-          "fenAfter": "8/8/8/8/8/k7/7K/8 b - - 11 9"
+          "fenAfter": "8/8/8/8/8/k7/7K/8 b - - 11 9",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
         }
       ],
       "planCheckpoints": [],
@@ -2822,7 +2924,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/3k4/8/8/1P6/7K w - - 1 2",
-          "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2"
+          "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -2838,7 +2941,8 @@
           "moveSan": "Kf1",
           "moveUci": "g2f1",
           "fenBefore": "8/8/8/2k5/8/8/1P4K1/8 w - - 3 3",
-          "fenAfter": "8/8/8/2k5/8/8/1P6/5K2 b - - 4 3"
+          "fenAfter": "8/8/8/2k5/8/8/1P6/5K2 b - - 4 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf1."
         },
         {
           "ply": 5,
@@ -2854,7 +2958,8 @@
           "moveSan": "Ke1",
           "moveUci": "f1e1",
           "fenBefore": "8/8/8/8/2k5/8/1P6/5K2 w - - 5 4",
-          "fenAfter": "8/8/8/8/2k5/8/1P6/4K3 b - - 6 4"
+          "fenAfter": "8/8/8/8/2k5/8/1P6/4K3 b - - 6 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
         },
         {
           "ply": 7,
@@ -2870,7 +2975,8 @@
           "moveSan": "Kd1",
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 7 5",
-          "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 8 5"
+          "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 8 5",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
         },
         {
           "ply": 9,
@@ -2886,7 +2992,8 @@
           "moveSan": "Kd2",
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/3K4 w - - 0 6",
-          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6"
+          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd2."
         },
         {
           "ply": 11,
@@ -2902,7 +3009,8 @@
           "moveSan": "Kd3",
           "moveUci": "d2d3",
           "fenBefore": "8/8/8/8/8/8/3K4/1k6 w - - 2 7",
-          "fenAfter": "8/8/8/8/8/3K4/8/1k6 b - - 3 7"
+          "fenAfter": "8/8/8/8/8/3K4/8/1k6 b - - 3 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 13,
@@ -2918,7 +3026,8 @@
           "moveSan": "Ke2",
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3K4/1k6/8 w - - 4 8",
-          "fenAfter": "8/8/8/8/8/8/1k2K3/8 b - - 5 8"
+          "fenAfter": "8/8/8/8/8/8/1k2K3/8 b - - 5 8",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 15,
@@ -2934,7 +3043,8 @@
           "moveSan": "Kf1",
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/8/k7/4K3/8 w - - 6 9",
-          "fenAfter": "8/8/8/8/8/k7/8/5K2 b - - 7 9"
+          "fenAfter": "8/8/8/8/8/k7/8/5K2 b - - 7 9",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
         }
       ],
       "planCheckpoints": [],
@@ -3097,7 +3207,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/3k4/1P6/7K w - - 1 2",
-          "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2"
+          "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -3113,7 +3224,8 @@
           "moveSan": "Kh3",
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/2k5/8/1P5K/8 w - - 3 3",
-          "fenAfter": "8/8/8/8/2k5/7K/1P6/8 b - - 4 3"
+          "fenAfter": "8/8/8/8/2k5/7K/1P6/8 b - - 4 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
         },
         {
           "ply": 5,
@@ -3129,7 +3241,8 @@
           "moveSan": "Kh4",
           "moveUci": "h3h4",
           "fenBefore": "8/8/8/8/8/1k5K/1P6/8 w - - 5 4",
-          "fenAfter": "8/8/8/8/7K/1k6/1P6/8 b - - 6 4"
+          "fenAfter": "8/8/8/8/7K/1k6/1P6/8 b - - 6 4",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh4."
         },
         {
           "ply": 7,
@@ -3145,7 +3258,8 @@
           "moveSan": "Kh5",
           "moveUci": "h4h5",
           "fenBefore": "8/8/8/8/7K/8/1k6/8 w - - 0 5",
-          "fenAfter": "8/8/8/7K/8/8/1k6/8 b - - 1 5"
+          "fenAfter": "8/8/8/7K/8/8/1k6/8 b - - 1 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kh5."
         },
         {
           "ply": 9,
@@ -3161,7 +3275,8 @@
           "moveSan": "Kg6",
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/7K/8/8/8/2k5 w - - 2 6",
-          "fenAfter": "8/8/6K1/8/8/8/8/2k5 b - - 3 6"
+          "fenAfter": "8/8/6K1/8/8/8/8/2k5 b - - 3 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg6."
         },
         {
           "ply": 11,
@@ -3177,7 +3292,8 @@
           "moveSan": "Kf7",
           "moveUci": "g6f7",
           "fenBefore": "8/8/6K1/8/8/8/8/1k6 w - - 4 7",
-          "fenAfter": "8/5K2/8/8/8/8/8/1k6 b - - 5 7"
+          "fenAfter": "8/5K2/8/8/8/8/8/1k6 b - - 5 7",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf7."
         },
         {
           "ply": 13,
@@ -3193,7 +3309,8 @@
           "moveSan": "Ke6",
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/8/8/8/8/2k5/8 w - - 6 8",
-          "fenAfter": "8/8/4K3/8/8/8/2k5/8 b - - 7 8"
+          "fenAfter": "8/8/4K3/8/8/8/2k5/8 b - - 7 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 15,
@@ -3209,7 +3326,8 @@
           "moveSan": "Kd6",
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/8/2k5/8/8 w - - 8 9",
-          "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 9 9"
+          "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 9 9",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kd6."
         }
       ],
       "planCheckpoints": [],
@@ -3357,7 +3475,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
-          "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1"
+          "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -3373,7 +3492,8 @@
           "moveSan": "Kg3",
           "moveUci": "h2g3",
           "fenBefore": "8/8/8/3k4/8/8/1P5K/8 w - - 2 2",
-          "fenAfter": "8/8/8/3k4/8/6K1/1P6/8 b - - 3 2"
+          "fenAfter": "8/8/8/3k4/8/6K1/1P6/8 b - - 3 2",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 4,
@@ -3389,7 +3509,8 @@
           "moveSan": "Kf3",
           "moveUci": "g3f3",
           "fenBefore": "8/8/8/8/2k5/6K1/1P6/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/2k5/5K2/1P6/8 b - - 5 3"
+          "fenAfter": "8/8/8/8/2k5/5K2/1P6/8 b - - 5 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 6,
@@ -3405,7 +3526,8 @@
           "moveSan": "Ke2",
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/8/1k6/5K2/1P6/8 w - - 6 4",
-          "fenAfter": "8/8/8/8/1k6/8/1P2K3/8 b - - 7 4"
+          "fenAfter": "8/8/8/8/1k6/8/1P2K3/8 b - - 7 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -3421,7 +3543,8 @@
           "moveSan": "Kd1",
           "moveUci": "e2d1",
           "fenBefore": "8/8/8/8/8/1k6/1P2K3/8 w - - 8 5",
-          "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 9 5"
+          "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 9 5",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
         },
         {
           "ply": 10,
@@ -3437,7 +3560,8 @@
           "moveSan": "Kd2",
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/8/1k6/3K4 w - - 0 6",
-          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6"
+          "fenAfter": "8/8/8/8/8/8/1k1K4/8 b - - 1 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd2."
         },
         {
           "ply": 12,
@@ -3453,7 +3577,8 @@
           "moveSan": "Kc1",
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/1k6/3K4/8 w - - 2 7",
-          "fenAfter": "8/8/8/8/8/1k6/8/2K5 b - - 3 7"
+          "fenAfter": "8/8/8/8/8/1k6/8/2K5 b - - 3 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 14,
@@ -3469,7 +3594,8 @@
           "moveSan": "Kd1",
           "moveUci": "c1d1",
           "fenBefore": "8/8/8/8/8/2k5/8/2K5 w - - 4 8",
-          "fenAfter": "8/8/8/8/8/2k5/8/3K4 b - - 5 8"
+          "fenAfter": "8/8/8/8/8/2k5/8/3K4 b - - 5 8",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
         },
         {
           "ply": 16,
@@ -3632,7 +3758,8 @@
           "moveSan": "b4",
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1"
+          "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -3648,7 +3775,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
-          "fenAfter": "8/8/8/8/1k6/8/7K/8 b - - 1 2"
+          "fenAfter": "8/8/8/8/1k6/8/7K/8 b - - 1 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 4,
@@ -3664,7 +3792,8 @@
           "moveSan": "Kh3",
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/8/2k5/7K/8 w - - 2 3",
-          "fenAfter": "8/8/8/8/8/2k4K/8/8 b - - 3 3"
+          "fenAfter": "8/8/8/8/8/2k4K/8/8 b - - 3 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kh3."
         },
         {
           "ply": 6,
@@ -3680,7 +3809,8 @@
           "moveSan": "Kh4",
           "moveUci": "h3h4",
           "fenBefore": "8/8/8/8/1k6/7K/8/8 w - - 4 4",
-          "fenAfter": "8/8/8/8/1k5K/8/8/8 b - - 5 4"
+          "fenAfter": "8/8/8/8/1k5K/8/8/8 b - - 5 4",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh4."
         },
         {
           "ply": 8,
@@ -3696,7 +3826,8 @@
           "moveSan": "Kg3",
           "moveUci": "h4g3",
           "fenBefore": "8/8/8/8/2k4K/8/8/8 w - - 6 5",
-          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5"
+          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 7 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 10,
@@ -3712,7 +3843,8 @@
           "moveSan": "Kh3",
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/8/1k4K1/8/8 w - - 8 6",
-          "fenAfter": "8/8/8/8/8/1k5K/8/8 b - - 9 6"
+          "fenAfter": "8/8/8/8/8/1k5K/8/8 b - - 9 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 12,
@@ -3728,7 +3860,8 @@
           "moveSan": "Kh2",
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/8/8/7K/2k5/8 w - - 10 7",
-          "fenAfter": "8/8/8/8/8/8/2k4K/8 b - - 11 7"
+          "fenAfter": "8/8/8/8/8/8/2k4K/8 b - - 11 7",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 14,
@@ -3744,7 +3877,8 @@
           "moveSan": "Kh3",
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/8/8/1k5K/8 w - - 12 8",
-          "fenAfter": "8/8/8/8/8/7K/1k6/8 b - - 13 8"
+          "fenAfter": "8/8/8/8/8/7K/1k6/8 b - - 13 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
         },
         {
           "ply": 16,
@@ -3831,7 +3965,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/1P1k4/8/7K w - - 1 2",
-          "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2"
+          "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 3,
@@ -3847,7 +3982,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/8/4k3/1P6/8/6K1 w - - 3 3",
-          "fenAfter": "8/8/8/8/4k3/1P6/5K2/8 b - - 4 3"
+          "fenAfter": "8/8/8/8/4k3/1P6/5K2/8 b - - 4 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 5,
@@ -3863,7 +3999,8 @@
           "moveSan": "Ke1",
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 5 4",
-          "fenAfter": "8/8/8/8/3k4/1P6/8/4K3 b - - 6 4"
+          "fenAfter": "8/8/8/8/3k4/1P6/8/4K3 b - - 6 4",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
         },
         {
           "ply": 7,
@@ -3879,7 +4016,8 @@
           "moveSan": "b4",
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1P2k3/8/4K3 w - - 7 5",
-          "fenAfter": "8/8/8/8/1P6/4k3/8/4K3 b - - 0 5"
+          "fenAfter": "8/8/8/8/1P6/4k3/8/4K3 b - - 0 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
         },
         {
           "ply": 9,
@@ -3895,7 +4033,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P1k4/8/8/4K3 w - - 1 6",
-          "fenAfter": "8/8/8/1P6/3k4/8/8/4K3 b - - 0 6"
+          "fenAfter": "8/8/8/1P6/3k4/8/8/4K3 b - - 0 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b5."
         },
         {
           "ply": 11,
@@ -3911,7 +4050,8 @@
           "moveSan": "Kd1",
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/1Pk5/8/8/8/4K3 w - - 1 7",
-          "fenAfter": "8/8/8/1Pk5/8/8/8/3K4 b - - 2 7"
+          "fenAfter": "8/8/8/1Pk5/8/8/8/3K4 b - - 2 7",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd1."
         },
         {
           "ply": 13,
@@ -3927,7 +4067,8 @@
           "moveSan": "Kc2",
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/1k6/8/8/8/3K4 w - - 0 8",
-          "fenAfter": "8/8/8/1k6/8/8/2K5/8 b - - 1 8"
+          "fenAfter": "8/8/8/1k6/8/8/2K5/8 b - - 1 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 15,
@@ -3943,7 +4084,8 @@
           "moveSan": "Kb2",
           "moveUci": "c2b2",
           "fenBefore": "8/8/1k6/8/8/8/2K5/8 w - - 2 9",
-          "fenAfter": "8/8/1k6/8/8/8/1K6/8 b - - 3 9"
+          "fenAfter": "8/8/1k6/8/8/8/1K6/8 b - - 3 9",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         }
       ],
       "planCheckpoints": [],
@@ -4099,7 +4241,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/3k4/8/1P6/8/7K w - - 1 2",
-          "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2"
+          "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -4115,7 +4258,8 @@
           "moveSan": "Kg1",
           "moveUci": "h2g1",
           "fenBefore": "8/8/3k4/8/8/1P6/7K/8 w - - 3 3",
-          "fenAfter": "8/8/3k4/8/8/1P6/8/6K1 b - - 4 3"
+          "fenAfter": "8/8/3k4/8/8/1P6/8/6K1 b - - 4 3",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg1."
         },
         {
           "ply": 5,
@@ -4131,7 +4275,8 @@
           "moveSan": "b4",
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/3k4/8/1P6/8/6K1 w - - 5 4",
-          "fenAfter": "8/8/8/3k4/1P6/8/8/6K1 b - - 0 4"
+          "fenAfter": "8/8/8/3k4/1P6/8/8/6K1 b - - 0 4",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
         },
         {
           "ply": 7,
@@ -4147,7 +4292,8 @@
           "moveSan": "Kf1",
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 1 5",
-          "fenAfter": "8/8/8/4k3/1P6/8/8/5K2 b - - 2 5"
+          "fenAfter": "8/8/8/4k3/1P6/8/8/5K2 b - - 2 5",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
         },
         {
           "ply": 9,
@@ -4163,7 +4309,8 @@
           "moveSan": "Kg2",
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/3k4/1P6/8/8/5K2 w - - 3 6",
-          "fenAfter": "8/8/8/3k4/1P6/8/6K1/8 b - - 4 6"
+          "fenAfter": "8/8/8/3k4/1P6/8/6K1/8 b - - 4 6",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 11,
@@ -4179,7 +4326,8 @@
           "moveSan": "Kg3",
           "moveUci": "g2g3",
           "fenBefore": "8/8/8/8/1Pk5/8/6K1/8 w - - 5 7",
-          "fenAfter": "8/8/8/8/1Pk5/6K1/8/8 b - - 6 7"
+          "fenAfter": "8/8/8/8/1Pk5/6K1/8/8 b - - 6 7",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 13,
@@ -4195,7 +4343,8 @@
           "moveSan": "Kh3",
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/1P1k4/6K1/8/8 w - - 7 8",
-          "fenAfter": "8/8/8/8/1P1k4/7K/8/8 b - - 8 8"
+          "fenAfter": "8/8/8/8/1P1k4/7K/8/8 b - - 8 8",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 15,
@@ -4211,7 +4360,8 @@
           "moveSan": "Kh2",
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/8/1Pk5/7K/8/8 w - - 9 9",
-          "fenAfter": "8/8/8/8/1Pk5/8/7K/8 b - - 10 9"
+          "fenAfter": "8/8/8/8/1Pk5/8/7K/8 b - - 10 9",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         }
       ],
       "planCheckpoints": [],
@@ -4359,7 +4509,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
-          "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1"
+          "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -4375,7 +4526,8 @@
           "moveSan": "Kg1",
           "moveUci": "h2g1",
           "fenBefore": "8/8/4k3/8/8/1P6/7K/8 w - - 2 2",
-          "fenAfter": "8/8/4k3/8/8/1P6/8/6K1 b - - 3 2"
+          "fenAfter": "8/8/4k3/8/8/1P6/8/6K1 b - - 3 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg1."
         },
         {
           "ply": 4,
@@ -4391,7 +4543,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/8/1P6/8/6K1 w - - 4 3",
-          "fenAfter": "8/8/8/4k3/8/1P6/5K2/8 b - - 5 3"
+          "fenAfter": "8/8/8/4k3/8/1P6/5K2/8 b - - 5 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -4407,7 +4560,8 @@
           "moveSan": "Kf3",
           "moveUci": "f2f3",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 6 4",
-          "fenAfter": "8/8/8/8/3k4/1P3K2/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/8/3k4/1P3K2/8/8 b - - 7 4",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
         },
         {
           "ply": 8,
@@ -4423,7 +4577,8 @@
           "moveSan": "Ke3",
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/2k5/8/1P3K2/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/2k5/8/1P2K3/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/2k5/8/1P2K3/8/8 b - - 9 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke3."
         },
         {
           "ply": 10,
@@ -4439,7 +4594,8 @@
           "moveSan": "Kd4",
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/1k6/1P2K3/8/8 w - - 10 6",
-          "fenAfter": "8/8/8/8/1k1K4/1P6/8/8 b - - 11 6"
+          "fenAfter": "8/8/8/8/1k1K4/1P6/8/8 b - - 11 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
         },
         {
           "ply": 12,
@@ -4455,7 +4611,8 @@
           "moveSan": "Kc5",
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/8/3K4/1k6/8/8 w - - 0 7",
-          "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 1 7"
+          "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 1 7",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 14,
@@ -4471,7 +4628,8 @@
           "moveSan": "Kd5",
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/8/k7/8/8 w - - 2 8",
-          "fenAfter": "8/8/8/3K4/8/k7/8/8 b - - 3 8"
+          "fenAfter": "8/8/8/3K4/8/k7/8/8 b - - 3 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd5."
         },
         {
           "ply": 16,
@@ -4635,7 +4793,8 @@
           "moveSan": "Kg2",
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
-          "fenAfter": "8/8/8/8/1k6/8/6K1/8 b - - 1 2"
+          "fenAfter": "8/8/8/8/1k6/8/6K1/8 b - - 1 2",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -4651,7 +4810,8 @@
           "moveSan": "Kg1",
           "moveUci": "g2g1",
           "fenBefore": "8/8/8/k7/8/8/6K1/8 w - - 2 3",
-          "fenAfter": "8/8/8/k7/8/8/8/6K1 b - - 3 3"
+          "fenAfter": "8/8/8/k7/8/8/8/6K1 b - - 3 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 5,
@@ -4667,7 +4827,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/8/1k6/8/8/6K1 w - - 4 4",
-          "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 5 4"
+          "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 5 4",
+          "coachText": "Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 7,
@@ -4683,7 +4844,8 @@
           "moveSan": "Ke1",
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/k7/8/8/5K2/8 w - - 6 5",
-          "fenAfter": "8/8/8/k7/8/8/8/4K3 b - - 7 5"
+          "fenAfter": "8/8/8/k7/8/8/8/4K3 b - - 7 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke1."
         },
         {
           "ply": 9,
@@ -4699,7 +4861,8 @@
           "moveSan": "Ke2",
           "moveUci": "e1e2",
           "fenBefore": "8/8/8/1k6/8/8/8/4K3 w - - 8 6",
-          "fenAfter": "8/8/8/1k6/8/8/4K3/8 b - - 9 6"
+          "fenAfter": "8/8/8/1k6/8/8/4K3/8 b - - 9 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 11,
@@ -4715,7 +4878,8 @@
           "moveSan": "Kf1",
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/1k6/8/4K3/8 w - - 10 7",
-          "fenAfter": "8/8/8/8/1k6/8/8/5K2 b - - 11 7"
+          "fenAfter": "8/8/8/8/1k6/8/8/5K2 b - - 11 7",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
         },
         {
           "ply": 13,
@@ -4731,7 +4895,8 @@
           "moveSan": "Kg2",
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/1k6/8/8/8/5K2 w - - 12 8",
-          "fenAfter": "8/8/8/1k6/8/8/6K1/8 b - - 13 8"
+          "fenAfter": "8/8/8/1k6/8/8/6K1/8 b - - 13 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 15,
@@ -4747,7 +4912,8 @@
           "moveSan": "Kh3",
           "moveUci": "g2h3",
           "fenBefore": "8/8/8/8/1k6/8/6K1/8 w - - 14 9",
-          "fenAfter": "8/8/8/8/1k6/7K/8/8 b - - 15 9"
+          "fenAfter": "8/8/8/8/1k6/7K/8/8 b - - 15 9",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
         }
       ],
       "planCheckpoints": [],
@@ -4783,7 +4949,8 @@
           "moveSan": "Kg1",
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1"
+          "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -4799,7 +4966,8 @@
           "moveSan": "Kf2",
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 2 2",
-          "fenAfter": "8/8/8/4k3/1P6/8/5K2/8 b - - 3 2"
+          "fenAfter": "8/8/8/4k3/1P6/8/5K2/8 b - - 3 2",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 4,
@@ -4815,7 +4983,8 @@
           "moveSan": "b5",
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P2k3/8/5K2/8 w - - 4 3",
-          "fenAfter": "8/8/8/1P6/4k3/8/5K2/8 b - - 0 3"
+          "fenAfter": "8/8/8/1P6/4k3/8/5K2/8 b - - 0 3",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
         },
         {
           "ply": 6,
@@ -4831,7 +5000,8 @@
           "moveSan": "b6",
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P1k4/8/8/5K2/8 w - - 1 4",
-          "fenAfter": "8/8/1P6/3k4/8/8/5K2/8 b - - 0 4"
+          "fenAfter": "8/8/1P6/3k4/8/8/5K2/8 b - - 0 4",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b6."
         },
         {
           "ply": 8,
@@ -4847,7 +5017,8 @@
           "moveSan": "Ke2",
           "moveUci": "f2e2",
           "fenBefore": "8/8/1P1k4/8/8/8/5K2/8 w - - 1 5",
-          "fenAfter": "8/8/1P1k4/8/8/8/4K3/8 b - - 2 5"
+          "fenAfter": "8/8/1P1k4/8/8/8/4K3/8 b - - 2 5",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 10,
@@ -4863,7 +5034,8 @@
           "moveSan": "Kd3",
           "moveUci": "e2d3",
           "fenBefore": "8/3k4/1P6/8/8/8/4K3/8 w - - 3 6",
-          "fenAfter": "8/3k4/1P6/8/8/3K4/8/8 b - - 4 6"
+          "fenAfter": "8/3k4/1P6/8/8/3K4/8/8 b - - 4 6",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -4879,7 +5051,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/1P1k4/8/8/3K4/8/8 w - - 5 7",
-          "fenAfter": "8/8/1P1k4/8/3K4/8/8/8 b - - 6 7"
+          "fenAfter": "8/8/1P1k4/8/3K4/8/8/8 b - - 6 7",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 14,
@@ -4895,7 +5068,8 @@
           "moveSan": "b7",
           "moveUci": "b6b7",
           "fenBefore": "8/8/1Pk5/8/3K4/8/8/8 w - - 7 8",
-          "fenAfter": "8/1P6/2k5/8/3K4/8/8/8 b - - 0 8"
+          "fenAfter": "8/1P6/2k5/8/3K4/8/8/8 b - - 0 8",
+          "coachText": "Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b7."
         },
         {
           "ply": 16,
@@ -5016,7 +5190,8 @@
           "moveSan": "Kh2",
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/kP6/8/8/8/7K w - - 0 1",
-          "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1"
+          "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -5032,7 +5207,8 @@
           "moveSan": "Kg1",
           "moveUci": "h2g1",
           "fenBefore": "8/8/8/1k6/8/8/7K/8 w - - 0 2",
-          "fenAfter": "8/8/8/1k6/8/8/8/6K1 b - - 1 2"
+          "fenAfter": "8/8/8/1k6/8/8/8/6K1 b - - 1 2",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg1."
         },
         {
           "ply": 4,
@@ -5048,7 +5224,8 @@
           "moveSan": "Kf1",
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/8/2k5/8/8/6K1 w - - 2 3",
-          "fenAfter": "8/8/8/8/2k5/8/8/5K2 b - - 3 3"
+          "fenAfter": "8/8/8/8/2k5/8/8/5K2 b - - 3 3",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf1."
         },
         {
           "ply": 6,
@@ -5064,7 +5241,8 @@
           "moveSan": "Ke2",
           "moveUci": "f1e2",
           "fenBefore": "8/8/8/8/8/2k5/8/5K2 w - - 4 4",
-          "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 5 4"
+          "fenAfter": "8/8/8/8/8/2k5/4K3/8 b - - 5 4",
+          "coachText": "Judge the pawn race before committing the king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -5080,7 +5258,8 @@
           "moveSan": "Kf1",
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/3k4/8/4K3/8 w - - 6 5",
-          "fenAfter": "8/8/8/8/3k4/8/8/5K2 b - - 7 5"
+          "fenAfter": "8/8/8/8/3k4/8/8/5K2 b - - 7 5",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
         },
         {
           "ply": 10,
@@ -5096,7 +5275,8 @@
           "moveSan": "Kg2",
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/4k3/8/8/8/5K2 w - - 8 6",
-          "fenAfter": "8/8/8/4k3/8/8/6K1/8 b - - 9 6"
+          "fenAfter": "8/8/8/4k3/8/8/6K1/8 b - - 9 6",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 12,
@@ -5112,7 +5292,8 @@
           "moveSan": "Kf3",
           "moveUci": "g2f3",
           "fenBefore": "8/8/8/8/3k4/8/6K1/8 w - - 10 7",
-          "fenAfter": "8/8/8/8/3k4/5K2/8/8 b - - 11 7"
+          "fenAfter": "8/8/8/8/3k4/5K2/8/8 b - - 11 7",
+          "coachText": "Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -5128,7 +5309,8 @@
           "moveSan": "Kg3",
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/2k5/5K2/8/8 w - - 12 8",
-          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 13 8"
+          "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 13 8",
+          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 16,

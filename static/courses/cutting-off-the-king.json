@@ -19,7 +19,8 @@
           "moveSan": "Rg1",
           "moveUci": "f1g1",
           "fenBefore": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
-          "fenAfter": "8/8/8/7k/8/5P2/5K2/6R1 b - - 1 1"
+          "fenAfter": "8/8/8/7k/8/5P2/5K2/6R1 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg1."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "f4",
           "moveUci": "f3f4",
           "fenBefore": "8/8/7k/8/8/5P2/5K2/6R1 w - - 2 2",
-          "fenAfter": "8/8/7k/8/5P2/8/5K2/6R1 b - - 0 2"
+          "fenAfter": "8/8/7k/8/5P2/8/5K2/6R1 b - - 0 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Gain a rank with the pawn, but keep the escort close.\n\nPlay f4."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "f5",
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/7k/5P2/8/5K2/6R1 w - - 1 3",
-          "fenAfter": "8/8/8/5P1k/8/8/5K2/6R1 b - - 0 3"
+          "fenAfter": "8/8/8/5P1k/8/8/5K2/6R1 b - - 0 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Move the pawn while the defender is tied to stopping it.\n\nPlay f5."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "f6",
           "moveUci": "f5f6",
           "fenBefore": "8/8/7k/5P2/8/8/5K2/6R1 w - - 1 4",
-          "fenAfter": "8/8/5P1k/8/8/8/5K2/6R1 b - - 0 4"
+          "fenAfter": "8/8/5P1k/8/8/8/5K2/6R1 b - - 0 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Advance the pawn while the pieces still support its route.\n\nPlay f6."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "f7",
           "moveUci": "f6f7",
           "fenBefore": "8/7k/5P2/8/8/8/5K2/6R1 w - - 1 5",
-          "fenAfter": "8/5P1k/8/8/8/8/5K2/6R1 b - - 0 5"
+          "fenAfter": "8/5P1k/8/8/8/8/5K2/6R1 b - - 0 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Push the passer and make the promotion threat a little less theoretical.\n\nPlay f7."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "f8=Q+",
           "moveUci": "f7f8q",
           "fenBefore": "7k/5P2/8/8/8/8/5K2/6R1 w - - 1 6",
-          "fenAfter": "5Q1k/8/8/8/8/8/5K2/6R1 b - - 0 6"
+          "fenAfter": "5Q1k/8/8/8/8/8/5K2/6R1 b - - 0 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay f8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -289,7 +295,8 @@
           "moveSan": "Kf3",
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
-          "fenAfter": "8/8/8/8/7k/4PK2/8/4R3 b - - 1 1"
+          "fenAfter": "8/8/8/8/7k/4PK2/8/4R3 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
         },
         {
           "ply": 2,
@@ -305,7 +312,8 @@
           "moveSan": "Rg1",
           "moveUci": "e1g1",
           "fenBefore": "8/8/8/7k/8/4PK2/8/4R3 w - - 2 2",
-          "fenAfter": "8/8/8/7k/8/4PK2/8/6R1 b - - 3 2"
+          "fenAfter": "8/8/8/7k/8/4PK2/8/6R1 b - - 3 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg1."
         },
         {
           "ply": 4,
@@ -321,7 +329,8 @@
           "moveSan": "e4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/7k/8/8/4PK2/8/6R1 w - - 4 3",
-          "fenAfter": "8/8/7k/8/4P3/5K2/8/6R1 b - - 0 3"
+          "fenAfter": "8/8/7k/8/4P3/5K2/8/6R1 b - - 0 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Advance the pawn while the pieces still support its route.\n\nPlay e4."
         },
         {
           "ply": 6,
@@ -337,7 +346,8 @@
           "moveSan": "e5",
           "moveUci": "e4e5",
           "fenBefore": "8/7k/8/8/4P3/5K2/8/6R1 w - - 1 4",
-          "fenAfter": "8/7k/8/4P3/8/5K2/8/6R1 b - - 0 4"
+          "fenAfter": "8/7k/8/4P3/8/5K2/8/6R1 b - - 0 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Push the passer and make the promotion threat a little less theoretical.\n\nPlay e5."
         },
         {
           "ply": 8,
@@ -353,7 +363,8 @@
           "moveSan": "e6",
           "moveUci": "e5e6",
           "fenBefore": "8/8/7k/4P3/8/5K2/8/6R1 w - - 1 5",
-          "fenAfter": "8/8/4P2k/8/8/5K2/8/6R1 b - - 0 5"
+          "fenAfter": "8/8/4P2k/8/8/5K2/8/6R1 b - - 0 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Gain a rank with the pawn, but keep the escort close.\n\nPlay e6."
         },
         {
           "ply": 10,
@@ -369,7 +380,8 @@
           "moveSan": "e7",
           "moveUci": "e6e7",
           "fenBefore": "8/7k/4P3/8/8/5K2/8/6R1 w - - 1 6",
-          "fenAfter": "8/4P2k/8/8/8/5K2/8/6R1 b - - 0 6"
+          "fenAfter": "8/4P2k/8/8/8/5K2/8/6R1 b - - 0 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Move the pawn while the defender is tied to stopping it.\n\nPlay e7."
         },
         {
           "ply": 12,
@@ -385,7 +397,8 @@
           "moveSan": "e8=Q",
           "moveUci": "e7e8q",
           "fenBefore": "8/4P3/7k/8/8/5K2/8/6R1 w - - 1 7",
-          "fenAfter": "4Q3/8/7k/8/8/5K2/8/6R1 b - - 0 7"
+          "fenAfter": "4Q3/8/7k/8/8/5K2/8/6R1 b - - 0 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Cash in the passer now — it has done enough walking for one lesson.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -575,7 +588,8 @@
           "moveSan": "Rg1+",
           "moveUci": "e1g1",
           "fenBefore": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
-          "fenAfter": "6r1/8/8/8/6k1/4P3/4K3/6R1 b - - 1 1"
+          "fenAfter": "6r1/8/8/8/6k1/4P3/4K3/6R1 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg1+."
         },
         {
           "ply": 2,
@@ -591,7 +605,8 @@
           "moveSan": "Rxg8",
           "moveUci": "g1g8",
           "fenBefore": "6r1/8/8/8/8/4P2k/4K3/6R1 w - - 2 2",
-          "fenAfter": "6R1/8/8/8/8/4P2k/4K3/8 b - - 0 2"
+          "fenAfter": "6R1/8/8/8/8/4P2k/4K3/8 b - - 0 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxg8."
         },
         {
           "ply": 4,
@@ -607,7 +622,8 @@
           "moveSan": "e4",
           "moveUci": "e3e4",
           "fenBefore": "6R1/8/8/8/7k/4P3/4K3/8 w - - 1 3",
-          "fenAfter": "6R1/8/8/8/4P2k/8/4K3/8 b - - 0 3"
+          "fenAfter": "6R1/8/8/8/4P2k/8/4K3/8 b - - 0 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Push the passer and make the promotion threat a little less theoretical.\n\nPlay e4."
         },
         {
           "ply": 6,
@@ -623,7 +639,8 @@
           "moveSan": "e5",
           "moveUci": "e4e5",
           "fenBefore": "6R1/8/8/7k/4P3/8/4K3/8 w - - 1 4",
-          "fenAfter": "6R1/8/8/4P2k/8/8/4K3/8 b - - 0 4"
+          "fenAfter": "6R1/8/8/4P2k/8/8/4K3/8 b - - 0 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Gain a rank with the pawn, but keep the escort close.\n\nPlay e5."
         },
         {
           "ply": 8,
@@ -639,7 +656,8 @@
           "moveSan": "e6",
           "moveUci": "e5e6",
           "fenBefore": "6R1/8/7k/4P3/8/8/4K3/8 w - - 1 5",
-          "fenAfter": "6R1/8/4P2k/8/8/8/4K3/8 b - - 0 5"
+          "fenAfter": "6R1/8/4P2k/8/8/8/4K3/8 b - - 0 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Move the pawn while the defender is tied to stopping it.\n\nPlay e6."
         },
         {
           "ply": 10,
@@ -655,7 +673,8 @@
           "moveSan": "Rg1",
           "moveUci": "g8g1",
           "fenBefore": "6R1/7k/4P3/8/8/8/4K3/8 w - - 1 6",
-          "fenAfter": "8/7k/4P3/8/8/8/4K3/6R1 b - - 2 6"
+          "fenAfter": "8/7k/4P3/8/8/8/4K3/6R1 b - - 2 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg1."
         },
         {
           "ply": 12,
@@ -671,7 +690,8 @@
           "moveSan": "e7",
           "moveUci": "e6e7",
           "fenBefore": "7k/8/4P3/8/8/8/4K3/6R1 w - - 3 7",
-          "fenAfter": "7k/4P3/8/8/8/8/4K3/6R1 b - - 0 7"
+          "fenAfter": "7k/4P3/8/8/8/8/4K3/6R1 b - - 0 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Push the passer and make the promotion threat a little less theoretical.\n\nPlay e7."
         },
         {
           "ply": 14,
@@ -687,7 +707,8 @@
           "moveSan": "e8=Q",
           "moveUci": "e7e8q",
           "fenBefore": "8/4P2k/8/8/8/8/4K3/6R1 w - - 1 8",
-          "fenAfter": "4Q3/7k/8/8/8/8/4K3/6R1 b - - 0 8"
+          "fenAfter": "4Q3/7k/8/8/8/8/4K3/6R1 b - - 0 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -877,7 +898,8 @@
           "moveSan": "Rb1",
           "moveUci": "d1b1",
           "fenBefore": "8/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "8/8/8/8/5k2/3P4/3K4/1R6 b - - 1 1"
+          "fenAfter": "8/8/8/8/5k2/3P4/3K4/1R6 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb1."
         },
         {
           "ply": 2,
@@ -893,7 +915,8 @@
           "moveSan": "Rb4",
           "moveUci": "b1b4",
           "fenBefore": "8/8/8/4k3/8/3P4/3K4/1R6 w - - 2 2",
-          "fenAfter": "8/8/8/4k3/1R6/3P4/3K4/8 b - - 3 2"
+          "fenAfter": "8/8/8/4k3/1R6/3P4/3K4/8 b - - 3 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb4."
         },
         {
           "ply": 4,
@@ -909,7 +932,8 @@
           "moveSan": "Rb2",
           "moveUci": "b4b2",
           "fenBefore": "8/8/5k2/8/1R6/3P4/3K4/8 w - - 4 3",
-          "fenAfter": "8/8/5k2/8/8/3P4/1R1K4/8 b - - 5 3"
+          "fenAfter": "8/8/5k2/8/8/3P4/1R1K4/8 b - - 5 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rb2."
         },
         {
           "ply": 6,
@@ -925,7 +949,8 @@
           "moveSan": "Rb4",
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/5k2/8/3P4/1R1K4/8 w - - 6 4",
-          "fenAfter": "8/8/8/5k2/1R6/3P4/3K4/8 b - - 7 4"
+          "fenAfter": "8/8/8/5k2/1R6/3P4/3K4/8 b - - 7 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb4."
         },
         {
           "ply": 8,
@@ -941,7 +966,8 @@
           "moveSan": "Rb2",
           "moveUci": "b4b2",
           "fenBefore": "8/8/4k3/8/1R6/3P4/3K4/8 w - - 8 5",
-          "fenAfter": "8/8/4k3/8/8/3P4/1R1K4/8 b - - 9 5"
+          "fenAfter": "8/8/4k3/8/8/3P4/1R1K4/8 b - - 9 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb2."
         },
         {
           "ply": 10,
@@ -957,7 +983,8 @@
           "moveSan": "Kc3",
           "moveUci": "d2c3",
           "fenBefore": "8/4k3/8/8/8/3P4/1R1K4/8 w - - 10 6",
-          "fenAfter": "8/4k3/8/8/8/2KP4/1R6/8 b - - 11 6"
+          "fenAfter": "8/4k3/8/8/8/2KP4/1R6/8 b - - 11 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -973,7 +1000,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "4k3/8/8/8/8/2KP4/1R6/8 w - - 12 7",
-          "fenAfter": "4k3/8/8/8/2K5/3P4/1R6/8 b - - 13 7"
+          "fenAfter": "4k3/8/8/8/2K5/3P4/1R6/8 b - - 13 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 14,
@@ -989,7 +1017,8 @@
           "moveSan": "Rb1",
           "moveUci": "b2b1",
           "fenBefore": "3k4/8/8/8/2K5/3P4/1R6/8 w - - 14 8",
-          "fenAfter": "3k4/8/8/8/2K5/3P4/8/1R6 b - - 15 8"
+          "fenAfter": "3k4/8/8/8/2K5/3P4/8/1R6 b - - 15 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb1."
         },
         {
           "ply": 16,
@@ -1187,7 +1216,8 @@
           "moveSan": "Rh1",
           "moveUci": "e1h1",
           "fenBefore": "8/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
-          "fenAfter": "8/8/8/8/6k1/4P3/4K3/7R b - - 1 1"
+          "fenAfter": "8/8/8/8/6k1/4P3/4K3/7R b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
         },
         {
           "ply": 2,
@@ -1203,7 +1233,8 @@
           "moveSan": "Kd3",
           "moveUci": "e2d3",
           "fenBefore": "8/8/8/5k2/8/4P3/4K3/7R w - - 2 2",
-          "fenAfter": "8/8/8/5k2/8/3KP3/8/7R b - - 3 2"
+          "fenAfter": "8/8/8/5k2/8/3KP3/8/7R b - - 3 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 4,
@@ -1219,7 +1250,8 @@
           "moveSan": "Rb1",
           "moveUci": "h1b1",
           "fenBefore": "8/8/5k2/8/8/3KP3/8/7R w - - 4 3",
-          "fenAfter": "8/8/5k2/8/8/3KP3/8/1R6 b - - 5 3"
+          "fenAfter": "8/8/5k2/8/8/3KP3/8/1R6 b - - 5 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rb1."
         },
         {
           "ply": 6,
@@ -1235,7 +1267,8 @@
           "moveSan": "Rf1",
           "moveUci": "b1f1",
           "fenBefore": "8/8/8/6k1/8/3KP3/8/1R6 w - - 6 4",
-          "fenAfter": "8/8/8/6k1/8/3KP3/8/5R2 b - - 7 4"
+          "fenAfter": "8/8/8/6k1/8/3KP3/8/5R2 b - - 7 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf1."
         },
         {
           "ply": 8,
@@ -1251,7 +1284,8 @@
           "moveSan": "e4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/6k1/8/8/3KP3/8/5R2 w - - 8 5",
-          "fenAfter": "8/8/6k1/8/4P3/3K4/8/5R2 b - - 0 5"
+          "fenAfter": "8/8/6k1/8/4P3/3K4/8/5R2 b - - 0 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Push the passer and make the promotion threat a little less theoretical.\n\nPlay e4."
         },
         {
           "ply": 10,
@@ -1267,7 +1301,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/7k/4P3/3K4/8/5R2 w - - 1 6",
-          "fenAfter": "8/8/8/7k/3KP3/8/8/5R2 b - - 2 6"
+          "fenAfter": "8/8/8/7k/3KP3/8/8/5R2 b - - 2 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 12,
@@ -1283,7 +1318,8 @@
           "moveSan": "e5",
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/6k1/3KP3/8/8/5R2 w - - 3 7",
-          "fenAfter": "8/8/8/4P1k1/3K4/8/8/5R2 b - - 0 7"
+          "fenAfter": "8/8/8/4P1k1/3K4/8/8/5R2 b - - 0 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Move the pawn while the defender is tied to stopping it.\n\nPlay e5."
         },
         {
           "ply": 14,
@@ -1299,7 +1335,8 @@
           "moveSan": "e6",
           "moveUci": "e5e6",
           "fenBefore": "8/8/8/4P3/3K2k1/8/8/5R2 w - - 1 8",
-          "fenAfter": "8/8/4P3/8/3K2k1/8/8/5R2 b - - 0 8"
+          "fenAfter": "8/8/4P3/8/3K2k1/8/8/5R2 b - - 0 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Advance the pawn while the pieces still support its route.\n\nPlay e6."
         },
         {
           "ply": 16,
@@ -1497,7 +1534,8 @@
           "moveSan": "Kb2",
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
-          "fenAfter": "8/8/8/8/4k3/2P5/1K6/2R5 b - - 1 1"
+          "fenAfter": "8/8/8/8/4k3/2P5/1K6/2R5 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1513,7 +1551,8 @@
           "moveSan": "c4",
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/8/2Pk4/1K6/2R5 w - - 2 2",
-          "fenAfter": "8/8/8/8/2P5/3k4/1K6/2R5 b - - 0 2"
+          "fenAfter": "8/8/8/8/2P5/3k4/1K6/2R5 b - - 0 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Move the pawn while the defender is tied to stopping it.\n\nPlay c4."
         },
         {
           "ply": 4,
@@ -1529,7 +1568,8 @@
           "moveSan": "c5",
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/8/2P5/8/1K1k4/2R5 w - - 1 3",
-          "fenAfter": "8/8/8/2P5/8/8/1K1k4/2R5 b - - 0 3"
+          "fenAfter": "8/8/8/2P5/8/8/1K1k4/2R5 b - - 0 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 6,
@@ -1545,7 +1585,8 @@
           "moveSan": "c6",
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/8/8/1K2k3/2R5 w - - 1 4",
-          "fenAfter": "8/8/2P5/8/8/8/1K2k3/2R5 b - - 0 4"
+          "fenAfter": "8/8/2P5/8/8/8/1K2k3/2R5 b - - 0 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 8,
@@ -1561,7 +1602,8 @@
           "moveSan": "c7",
           "moveUci": "c6c7",
           "fenBefore": "8/8/2P5/8/8/8/1K3k2/2R5 w - - 1 5",
-          "fenAfter": "8/2P5/8/8/8/8/1K3k2/2R5 b - - 0 5"
+          "fenAfter": "8/2P5/8/8/8/8/1K3k2/2R5 b - - 0 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Gain a rank with the pawn, but keep the escort close.\n\nPlay c7."
         },
         {
           "ply": 10,
@@ -1577,7 +1619,8 @@
           "moveSan": "Kb3",
           "moveUci": "b2b3",
           "fenBefore": "8/2P5/8/8/8/6k1/1K6/2R5 w - - 1 6",
-          "fenAfter": "8/2P5/8/8/8/1K4k1/8/2R5 b - - 2 6"
+          "fenAfter": "8/2P5/8/8/8/1K4k1/8/2R5 b - - 2 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -1593,7 +1636,8 @@
           "moveSan": "Rf1+",
           "moveUci": "c1f1",
           "fenBefore": "8/2P5/8/8/5k2/1K6/8/2R5 w - - 3 7",
-          "fenAfter": "8/2P5/8/8/5k2/1K6/8/5R2 b - - 4 7"
+          "fenAfter": "8/2P5/8/8/5k2/1K6/8/5R2 b - - 4 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Give check and make the king move before it can organise any counterplay.\n\nPlay Rf1+."
         },
         {
           "ply": 14,
@@ -1609,7 +1653,8 @@
           "moveSan": "Kc4",
           "moveUci": "b3c4",
           "fenBefore": "8/2P5/8/4k3/8/1K6/8/5R2 w - - 5 8",
-          "fenAfter": "8/2P5/8/4k3/2K5/8/8/5R2 b - - 6 8"
+          "fenAfter": "8/2P5/8/4k3/2K5/8/8/5R2 b - - 6 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 16,
@@ -1807,7 +1852,8 @@
           "moveSan": "Ke2",
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1",
-          "fenAfter": "8/8/8/8/7k/5P2/4K3/5R2 b - - 1 1"
+          "fenAfter": "8/8/8/8/7k/5P2/4K3/5R2 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -1823,7 +1869,8 @@
           "moveSan": "Ke3",
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/6k1/8/5P2/4K3/5R2 w - - 2 2",
-          "fenAfter": "8/8/8/6k1/8/4KP2/8/5R2 b - - 3 2"
+          "fenAfter": "8/8/8/6k1/8/4KP2/8/5R2 b - - 3 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 4,
@@ -1839,7 +1886,8 @@
           "moveSan": "Rh1",
           "moveUci": "f1h1",
           "fenBefore": "8/8/5k2/8/8/4KP2/8/5R2 w - - 4 3",
-          "fenAfter": "8/8/5k2/8/8/4KP2/8/7R b - - 5 3"
+          "fenAfter": "8/8/5k2/8/8/4KP2/8/7R b - - 5 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
         },
         {
           "ply": 6,
@@ -1855,7 +1903,8 @@
           "moveSan": "f4",
           "moveUci": "f3f4",
           "fenBefore": "8/4k3/8/8/8/4KP2/8/7R w - - 6 4",
-          "fenAfter": "8/4k3/8/8/5P2/4K3/8/7R b - - 0 4"
+          "fenAfter": "8/4k3/8/8/5P2/4K3/8/7R b - - 0 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Gain a rank with the pawn, but keep the escort close.\n\nPlay f4."
         },
         {
           "ply": 8,
@@ -1871,7 +1920,8 @@
           "moveSan": "Rh5",
           "moveUci": "h1h5",
           "fenBefore": "8/8/4k3/8/5P2/4K3/8/7R w - - 1 5",
-          "fenAfter": "8/8/4k3/7R/5P2/4K3/8/8 b - - 2 5"
+          "fenAfter": "8/8/4k3/7R/5P2/4K3/8/8 b - - 2 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh5."
         },
         {
           "ply": 10,
@@ -1887,7 +1937,8 @@
           "moveSan": "f5",
           "moveUci": "f4f5",
           "fenBefore": "8/3k4/8/7R/5P2/4K3/8/8 w - - 3 6",
-          "fenAfter": "8/3k4/8/5P1R/8/4K3/8/8 b - - 0 6"
+          "fenAfter": "8/3k4/8/5P1R/8/4K3/8/8 b - - 0 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Advance the pawn while the pieces still support its route.\n\nPlay f5."
         },
         {
           "ply": 12,
@@ -1903,7 +1954,8 @@
           "moveSan": "Ke4",
           "moveUci": "e3e4",
           "fenBefore": "8/2k5/8/5P1R/8/4K3/8/8 w - - 1 7",
-          "fenAfter": "8/2k5/8/5P1R/4K3/8/8/8 b - - 2 7"
+          "fenAfter": "8/2k5/8/5P1R/4K3/8/8/8 b - - 2 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 14,
@@ -1919,7 +1971,8 @@
           "moveSan": "Rh1",
           "moveUci": "h5h1",
           "fenBefore": "8/8/3k4/5P1R/4K3/8/8/8 w - - 3 8",
-          "fenAfter": "8/8/3k4/5P2/4K3/8/8/7R b - - 4 8"
+          "fenAfter": "8/8/3k4/5P2/4K3/8/8/7R b - - 4 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 16,
@@ -2117,7 +2170,8 @@
           "moveSan": "d4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "8/8/8/5k2/3P4/8/3K4/3R4 b - - 0 1"
+          "fenAfter": "8/8/8/5k2/3P4/8/3K4/3R4 b - - 0 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Advance the pawn while the pieces still support its route.\n\nPlay d4."
         },
         {
           "ply": 2,
@@ -2133,7 +2187,8 @@
           "moveSan": "Kc3",
           "moveUci": "d2c3",
           "fenBefore": "8/8/8/8/3P1k2/8/3K4/3R4 w - - 1 2",
-          "fenAfter": "8/8/8/8/3P1k2/2K5/8/3R4 b - - 2 2"
+          "fenAfter": "8/8/8/8/3P1k2/2K5/8/3R4 b - - 2 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 4,
@@ -2149,7 +2204,8 @@
           "moveSan": "d5",
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/8/3P4/2K3k1/8/3R4 w - - 3 3",
-          "fenAfter": "8/8/8/3P4/8/2K3k1/8/3R4 b - - 0 3"
+          "fenAfter": "8/8/8/3P4/8/2K3k1/8/3R4 b - - 0 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
         },
         {
           "ply": 6,
@@ -2165,7 +2221,8 @@
           "moveSan": "Ra1",
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/3P4/8/2K2k2/8/3R4 w - - 1 4",
-          "fenAfter": "8/8/8/3P4/8/2K2k2/8/R7 b - - 2 4"
+          "fenAfter": "8/8/8/3P4/8/2K2k2/8/R7 b - - 2 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra1."
         },
         {
           "ply": 8,
@@ -2181,7 +2238,8 @@
           "moveSan": "d6",
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3P4/8/2K3k1/8/R7 w - - 3 5",
-          "fenAfter": "8/8/3P4/8/8/2K3k1/8/R7 b - - 0 5"
+          "fenAfter": "8/8/3P4/8/8/2K3k1/8/R7 b - - 0 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Advance the pawn while the pieces still support its route.\n\nPlay d6."
         },
         {
           "ply": 10,
@@ -2197,7 +2255,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P4/8/7k/2K5/8/R7 w - - 1 6",
-          "fenAfter": "8/3P4/8/8/7k/2K5/8/R7 b - - 0 6"
+          "fenAfter": "8/3P4/8/8/7k/2K5/8/R7 b - - 0 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
         },
         {
           "ply": 12,
@@ -2213,7 +2272,8 @@
           "moveSan": "Kd4",
           "moveUci": "c3d4",
           "fenBefore": "8/3P4/8/8/8/2K4k/8/R7 w - - 1 7",
-          "fenAfter": "8/3P4/8/8/3K4/7k/8/R7 b - - 2 7"
+          "fenAfter": "8/3P4/8/8/3K4/7k/8/R7 b - - 2 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 14,
@@ -2229,7 +2289,8 @@
           "moveSan": "Rc1",
           "moveUci": "a1c1",
           "fenBefore": "8/3P4/8/8/3K4/8/6k1/R7 w - - 3 8",
-          "fenAfter": "8/3P4/8/8/3K4/8/6k1/2R5 b - - 4 8"
+          "fenAfter": "8/3P4/8/8/3K4/8/6k1/2R5 b - - 4 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc1."
         },
         {
           "ply": 16,
@@ -2427,7 +2488,8 @@
           "moveSan": "Kd3",
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/4k3/8/2P5/2K5/2R5 w - - 0 1",
-          "fenAfter": "8/8/8/4k3/8/2PK4/8/2R5 b - - 1 1"
+          "fenAfter": "8/8/8/4k3/8/2PK4/8/2R5 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
         },
         {
           "ply": 2,
@@ -2443,7 +2505,8 @@
           "moveSan": "Kd4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/3k4/8/8/2PK4/8/2R5 w - - 2 2",
-          "fenAfter": "8/8/3k4/8/3K4/2P5/8/2R5 b - - 3 2"
+          "fenAfter": "8/8/3k4/8/3K4/2P5/8/2R5 b - - 3 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 4,
@@ -2459,7 +2522,8 @@
           "moveSan": "Ke4",
           "moveUci": "d4e4",
           "fenBefore": "8/3k4/8/8/3K4/2P5/8/2R5 w - - 4 3",
-          "fenAfter": "8/3k4/8/8/4K3/2P5/8/2R5 b - - 5 3"
+          "fenAfter": "8/3k4/8/8/4K3/2P5/8/2R5 b - - 5 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
         },
         {
           "ply": 6,
@@ -2475,7 +2539,8 @@
           "moveSan": "Ra1",
           "moveUci": "c1a1",
           "fenBefore": "8/8/4k3/8/4K3/2P5/8/2R5 w - - 6 4",
-          "fenAfter": "8/8/4k3/8/4K3/2P5/8/R7 b - - 7 4"
+          "fenAfter": "8/8/4k3/8/4K3/2P5/8/R7 b - - 7 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra1."
         },
         {
           "ply": 8,
@@ -2491,7 +2556,8 @@
           "moveSan": "Rf1",
           "moveUci": "a1f1",
           "fenBefore": "8/8/3k4/8/4K3/2P5/8/R7 w - - 8 5",
-          "fenAfter": "8/8/3k4/8/4K3/2P5/8/5R2 b - - 9 5"
+          "fenAfter": "8/8/3k4/8/4K3/2P5/8/5R2 b - - 9 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf1."
         },
         {
           "ply": 10,
@@ -2507,7 +2573,8 @@
           "moveSan": "Rh1",
           "moveUci": "f1h1",
           "fenBefore": "8/2k5/8/8/4K3/2P5/8/5R2 w - - 10 6",
-          "fenAfter": "8/2k5/8/8/4K3/2P5/8/7R b - - 11 6"
+          "fenAfter": "8/2k5/8/8/4K3/2P5/8/7R b - - 11 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 12,
@@ -2523,7 +2590,8 @@
           "moveSan": "c4",
           "moveUci": "c3c4",
           "fenBefore": "1k6/8/8/8/4K3/2P5/8/7R w - - 12 7",
-          "fenAfter": "1k6/8/8/8/2P1K3/8/8/7R b - - 0 7"
+          "fenAfter": "1k6/8/8/8/2P1K3/8/8/7R b - - 0 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Move the pawn while the defender is tied to stopping it.\n\nPlay c4."
         },
         {
           "ply": 14,
@@ -2539,7 +2607,8 @@
           "moveSan": "Kd5",
           "moveUci": "e4d5",
           "fenBefore": "2k5/8/8/8/2P1K3/8/8/7R w - - 1 8",
-          "fenAfter": "2k5/8/8/3K4/2P5/8/8/7R b - - 2 8"
+          "fenAfter": "2k5/8/8/3K4/2P5/8/8/7R b - - 2 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 16,
@@ -2737,7 +2806,8 @@
           "moveSan": "Rf1+",
           "moveUci": "d1f1",
           "fenBefore": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "5r2/8/8/8/5k2/3P4/3K4/5R2 b - - 1 1"
+          "fenAfter": "5r2/8/8/8/5k2/3P4/3K4/5R2 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rf1+."
         },
         {
           "ply": 2,
@@ -2753,7 +2823,8 @@
           "moveSan": "Rxf8",
           "moveUci": "f1f8",
           "fenBefore": "5r2/8/8/6k1/8/3P4/3K4/5R2 w - - 2 2",
-          "fenAfter": "5R2/8/8/6k1/8/3P4/3K4/8 b - - 0 2"
+          "fenAfter": "5R2/8/8/6k1/8/3P4/3K4/8 b - - 0 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxf8."
         },
         {
           "ply": 4,
@@ -2769,7 +2840,8 @@
           "moveSan": "Rf2",
           "moveUci": "f8f2",
           "fenBefore": "5R2/8/6k1/8/8/3P4/3K4/8 w - - 1 3",
-          "fenAfter": "8/8/6k1/8/8/3P4/3K1R2/8 b - - 2 3"
+          "fenAfter": "8/8/6k1/8/8/3P4/3K1R2/8 b - - 2 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
         },
         {
           "ply": 6,
@@ -2785,7 +2857,8 @@
           "moveSan": "d4",
           "moveUci": "d3d4",
           "fenBefore": "8/8/7k/8/8/3P4/3K1R2/8 w - - 3 4",
-          "fenAfter": "8/8/7k/8/3P4/8/3K1R2/8 b - - 0 4"
+          "fenAfter": "8/8/7k/8/3P4/8/3K1R2/8 b - - 0 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d4."
         },
         {
           "ply": 8,
@@ -2801,7 +2874,8 @@
           "moveSan": "d5",
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/7k/3P4/8/3K1R2/8 w - - 1 5",
-          "fenAfter": "8/8/8/3P3k/8/8/3K1R2/8 b - - 0 5"
+          "fenAfter": "8/8/8/3P3k/8/8/3K1R2/8 b - - 0 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
         },
         {
           "ply": 10,
@@ -2817,7 +2891,8 @@
           "moveSan": "Rf8",
           "moveUci": "f2f8",
           "fenBefore": "8/8/8/3P4/6k1/8/3K1R2/8 w - - 1 6",
-          "fenAfter": "5R2/8/8/3P4/6k1/8/3K4/8 b - - 2 6"
+          "fenAfter": "5R2/8/8/3P4/6k1/8/3K4/8 b - - 2 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf8."
         },
         {
           "ply": 12,
@@ -2833,7 +2908,8 @@
           "moveSan": "d6",
           "moveUci": "d5d6",
           "fenBefore": "5R2/8/8/3P4/8/6k1/3K4/8 w - - 3 7",
-          "fenAfter": "5R2/8/3P4/8/8/6k1/3K4/8 b - - 0 7"
+          "fenAfter": "5R2/8/3P4/8/8/6k1/3K4/8 b - - 0 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Advance the pawn while the pieces still support its route.\n\nPlay d6."
         },
         {
           "ply": 14,
@@ -2849,7 +2925,8 @@
           "moveSan": "d7",
           "moveUci": "d6d7",
           "fenBefore": "5R2/8/3P4/8/6k1/8/3K4/8 w - - 1 8",
-          "fenAfter": "5R2/3P4/8/8/6k1/8/3K4/8 b - - 0 8"
+          "fenAfter": "5R2/3P4/8/8/6k1/8/3K4/8 b - - 0 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d7."
         },
         {
           "ply": 16,
@@ -3047,7 +3124,8 @@
           "moveSan": "Re1+",
           "moveUci": "c1e1",
           "fenBefore": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
-          "fenAfter": "4r3/8/8/8/4k3/2P5/2K5/4R3 b - - 1 1"
+          "fenAfter": "4r3/8/8/8/4k3/2P5/2K5/4R3 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Re1+."
         },
         {
           "ply": 2,
@@ -3063,7 +3141,8 @@
           "moveSan": "c4+",
           "moveUci": "c3c4",
           "fenBefore": "4r3/8/8/3k4/8/2P5/2K5/4R3 w - - 2 2",
-          "fenAfter": "4r3/8/8/3k4/2P5/8/2K5/4R3 b - - 0 2"
+          "fenAfter": "4r3/8/8/3k4/2P5/8/2K5/4R3 b - - 0 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Give check and make the king move before it can organise any counterplay.\n\nPlay c4+."
         },
         {
           "ply": 4,
@@ -3079,7 +3158,8 @@
           "moveSan": "Rxe8",
           "moveUci": "e1e8",
           "fenBefore": "4r3/8/8/8/2k5/8/2K5/4R3 w - - 0 3",
-          "fenAfter": "4R3/8/8/8/2k5/8/2K5/8 b - - 0 3"
+          "fenAfter": "4R3/8/8/8/2k5/8/2K5/8 b - - 0 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxe8."
         },
         {
           "ply": 6,
@@ -3095,7 +3175,8 @@
           "moveSan": "Re1",
           "moveUci": "e8e1",
           "fenBefore": "4R3/8/8/8/3k4/8/2K5/8 w - - 1 4",
-          "fenAfter": "8/8/8/8/3k4/8/2K5/4R3 b - - 2 4"
+          "fenAfter": "8/8/8/8/3k4/8/2K5/4R3 b - - 2 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Re1."
         },
         {
           "ply": 8,
@@ -3111,7 +3192,8 @@
           "moveSan": "Kc3",
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/2k5/8/8/2K5/4R3 w - - 3 5",
-          "fenAfter": "8/8/8/2k5/8/2K5/8/4R3 b - - 4 5"
+          "fenAfter": "8/8/8/2k5/8/2K5/8/4R3 b - - 4 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 10,
@@ -3127,7 +3209,8 @@
           "moveSan": "Re3",
           "moveUci": "e1e3",
           "fenBefore": "8/8/8/3k4/8/2K5/8/4R3 w - - 5 6",
-          "fenAfter": "8/8/8/3k4/8/2K1R3/8/8 b - - 6 6"
+          "fenAfter": "8/8/8/3k4/8/2K1R3/8/8 b - - 6 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re3."
         },
         {
           "ply": 12,
@@ -3143,7 +3226,8 @@
           "moveSan": "Rd3",
           "moveUci": "e3d3",
           "fenBefore": "8/8/8/2k5/8/2K1R3/8/8 w - - 7 7",
-          "fenAfter": "8/8/8/2k5/8/2KR4/8/8 b - - 8 7"
+          "fenAfter": "8/8/8/2k5/8/2KR4/8/8 b - - 8 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rd3."
         },
         {
           "ply": 14,
@@ -3159,7 +3243,8 @@
           "moveSan": "Kd4",
           "moveUci": "c3d4",
           "fenBefore": "8/8/8/1k6/8/2KR4/8/8 w - - 9 8",
-          "fenAfter": "8/8/8/1k6/3K4/3R4/8/8 b - - 10 8"
+          "fenAfter": "8/8/8/1k6/3K4/3R4/8/8 b - - 10 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 16,
@@ -3357,7 +3442,8 @@
           "moveSan": "Rf1+",
           "moveUci": "d1f1",
           "fenBefore": "5r2/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "5r2/8/8/5k2/8/3P4/3K4/5R2 b - - 1 1"
+          "fenAfter": "5r2/8/8/5k2/8/3P4/3K4/5R2 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Give check and make the king move before it can organise any counterplay.\n\nPlay Rf1+."
         },
         {
           "ply": 2,
@@ -3373,7 +3459,8 @@
           "moveSan": "Rxf8",
           "moveUci": "f1f8",
           "fenBefore": "5r2/8/4k3/8/8/3P4/3K4/5R2 w - - 2 2",
-          "fenAfter": "5R2/8/4k3/8/8/3P4/3K4/8 b - - 0 2"
+          "fenAfter": "5R2/8/4k3/8/8/3P4/3K4/8 b - - 0 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxf8."
         },
         {
           "ply": 4,
@@ -3389,7 +3476,8 @@
           "moveSan": "Rf4",
           "moveUci": "f8f4",
           "fenBefore": "5R2/4k3/8/8/8/3P4/3K4/8 w - - 1 3",
-          "fenAfter": "8/4k3/8/8/5R2/3P4/3K4/8 b - - 2 3"
+          "fenAfter": "8/4k3/8/8/5R2/3P4/3K4/8 b - - 2 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Rf4."
         },
         {
           "ply": 6,
@@ -3405,7 +3493,8 @@
           "moveSan": "d4",
           "moveUci": "d3d4",
           "fenBefore": "3k4/8/8/8/5R2/3P4/3K4/8 w - - 3 4",
-          "fenAfter": "3k4/8/8/8/3P1R2/8/3K4/8 b - - 0 4"
+          "fenAfter": "3k4/8/8/8/3P1R2/8/3K4/8 b - - 0 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Move the pawn while the defender is tied to stopping it.\n\nPlay d4."
         },
         {
           "ply": 8,
@@ -3421,7 +3510,8 @@
           "moveSan": "Rf2",
           "moveUci": "f4f2",
           "fenBefore": "2k5/8/8/8/3P1R2/8/3K4/8 w - - 1 5",
-          "fenAfter": "2k5/8/8/8/3P4/8/3K1R2/8 b - - 2 5"
+          "fenAfter": "2k5/8/8/8/3P4/8/3K1R2/8 b - - 2 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
         },
         {
           "ply": 10,
@@ -3437,7 +3527,8 @@
           "moveSan": "Kc3",
           "moveUci": "d2c3",
           "fenBefore": "8/1k6/8/8/3P4/8/3K1R2/8 w - - 3 6",
-          "fenAfter": "8/1k6/8/8/3P4/2K5/5R2/8 b - - 4 6"
+          "fenAfter": "8/1k6/8/8/3P4/2K5/5R2/8 b - - 4 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -3453,7 +3544,8 @@
           "moveSan": "Kc4",
           "moveUci": "c3c4",
           "fenBefore": "8/8/2k5/8/3P4/2K5/5R2/8 w - - 5 7",
-          "fenAfter": "8/8/2k5/8/2KP4/8/5R2/8 b - - 6 7"
+          "fenAfter": "8/8/2k5/8/2KP4/8/5R2/8 b - - 6 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 14,
@@ -3469,7 +3561,8 @@
           "moveSan": "Rd2",
           "moveUci": "f2d2",
           "fenBefore": "8/8/3k4/8/2KP4/8/5R2/8 w - - 7 8",
-          "fenAfter": "8/8/3k4/8/2KP4/8/3R4/8 b - - 8 8"
+          "fenAfter": "8/8/3k4/8/2KP4/8/3R4/8 b - - 8 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rd2."
         },
         {
           "ply": 16,
@@ -3667,7 +3760,8 @@
           "moveSan": "Rg1+",
           "moveUci": "e1g1",
           "fenBefore": "6r1/8/8/6k1/8/4P3/4K3/4R3 w - - 0 1",
-          "fenAfter": "6r1/8/8/6k1/8/4P3/4K3/6R1 b - - 1 1"
+          "fenAfter": "6r1/8/8/6k1/8/4P3/4K3/6R1 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Use the check to gain a tempo and tighten the net.\n\nPlay Rg1+."
         },
         {
           "ply": 2,
@@ -3683,7 +3777,8 @@
           "moveSan": "Rxg8",
           "moveUci": "g1g8",
           "fenBefore": "6r1/8/5k2/8/8/4P3/4K3/6R1 w - - 2 2",
-          "fenAfter": "6R1/8/5k2/8/8/4P3/4K3/8 b - - 0 2"
+          "fenAfter": "6R1/8/5k2/8/8/4P3/4K3/8 b - - 0 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxg8."
         },
         {
           "ply": 4,
@@ -3699,7 +3794,8 @@
           "moveSan": "Rh8",
           "moveUci": "g8h8",
           "fenBefore": "6R1/5k2/8/8/8/4P3/4K3/8 w - - 1 3",
-          "fenAfter": "7R/5k2/8/8/8/4P3/4K3/8 b - - 2 3"
+          "fenAfter": "7R/5k2/8/8/8/4P3/4K3/8 b - - 2 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh8."
         },
         {
           "ply": 6,
@@ -3715,7 +3811,8 @@
           "moveSan": "Ra8",
           "moveUci": "h8a8",
           "fenBefore": "7R/8/6k1/8/8/4P3/4K3/8 w - - 3 4",
-          "fenAfter": "R7/8/6k1/8/8/4P3/4K3/8 b - - 4 4"
+          "fenAfter": "R7/8/6k1/8/8/4P3/4K3/8 b - - 4 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Ra8."
         },
         {
           "ply": 8,
@@ -3731,7 +3828,8 @@
           "moveSan": "Ra1",
           "moveUci": "a8a1",
           "fenBefore": "R7/7k/8/8/8/4P3/4K3/8 w - - 5 5",
-          "fenAfter": "8/7k/8/8/8/4P3/4K3/R7 b - - 6 5"
+          "fenAfter": "8/7k/8/8/8/4P3/4K3/R7 b - - 6 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra1."
         },
         {
           "ply": 10,
@@ -3747,7 +3845,8 @@
           "moveSan": "Rf1",
           "moveUci": "a1f1",
           "fenBefore": "8/8/7k/8/8/4P3/4K3/R7 w - - 7 6",
-          "fenAfter": "8/8/7k/8/8/4P3/4K3/5R2 b - - 8 6"
+          "fenAfter": "8/8/7k/8/8/4P3/4K3/5R2 b - - 8 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rf1."
         },
         {
           "ply": 12,
@@ -3763,7 +3862,8 @@
           "moveSan": "Rg1",
           "moveUci": "f1g1",
           "fenBefore": "8/8/8/7k/8/4P3/4K3/5R2 w - - 9 7",
-          "fenAfter": "8/8/8/7k/8/4P3/4K3/6R1 b - - 10 7"
+          "fenAfter": "8/8/8/7k/8/4P3/4K3/6R1 b - - 10 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg1."
         },
         {
           "ply": 14,
@@ -3779,7 +3879,8 @@
           "moveSan": "e4",
           "moveUci": "e3e4",
           "fenBefore": "8/8/7k/8/8/4P3/4K3/6R1 w - - 11 8",
-          "fenAfter": "8/8/7k/8/4P3/8/4K3/6R1 b - - 0 8"
+          "fenAfter": "8/8/7k/8/4P3/8/4K3/6R1 b - - 0 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Advance the pawn while the pieces still support its route.\n\nPlay e4."
         },
         {
           "ply": 16,
@@ -3977,7 +4078,8 @@
           "moveSan": "Rh1+",
           "moveUci": "f1h1",
           "fenBefore": "7r/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
-          "fenAfter": "7r/8/8/7k/8/5P2/5K2/7R b - - 1 1"
+          "fenAfter": "7r/8/8/7k/8/5P2/5K2/7R b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh1+."
         },
         {
           "ply": 2,
@@ -3993,7 +4095,8 @@
           "moveSan": "Rxh8",
           "moveUci": "h1h8",
           "fenBefore": "7r/8/6k1/8/8/5P2/5K2/7R w - - 2 2",
-          "fenAfter": "7R/8/6k1/8/8/5P2/5K2/8 b - - 0 2"
+          "fenAfter": "7R/8/6k1/8/8/5P2/5K2/8 b - - 0 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh8."
         },
         {
           "ply": 4,
@@ -4009,7 +4112,8 @@
           "moveSan": "Rh4",
           "moveUci": "h8h4",
           "fenBefore": "7R/6k1/8/8/8/5P2/5K2/8 w - - 1 3",
-          "fenAfter": "8/6k1/8/8/7R/5P2/5K2/8 b - - 2 3"
+          "fenAfter": "8/6k1/8/8/7R/5P2/5K2/8 b - - 2 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh4."
         },
         {
           "ply": 6,
@@ -4025,7 +4129,8 @@
           "moveSan": "Rb4",
           "moveUci": "h4b4",
           "fenBefore": "8/8/5k2/8/7R/5P2/5K2/8 w - - 3 4",
-          "fenAfter": "8/8/5k2/8/1R6/5P2/5K2/8 b - - 4 4"
+          "fenAfter": "8/8/5k2/8/1R6/5P2/5K2/8 b - - 4 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb4."
         },
         {
           "ply": 8,
@@ -4041,7 +4146,8 @@
           "moveSan": "Rb8",
           "moveUci": "b4b8",
           "fenBefore": "8/8/4k3/8/1R6/5P2/5K2/8 w - - 5 5",
-          "fenAfter": "1R6/8/4k3/8/8/5P2/5K2/8 b - - 6 5"
+          "fenAfter": "1R6/8/4k3/8/8/5P2/5K2/8 b - - 6 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rb8."
         },
         {
           "ply": 10,
@@ -4057,7 +4163,8 @@
           "moveSan": "Ke3",
           "moveUci": "f2e3",
           "fenBefore": "1R6/8/5k2/8/8/5P2/5K2/8 w - - 7 6",
-          "fenAfter": "1R6/8/5k2/8/8/4KP2/8/8 b - - 8 6"
+          "fenAfter": "1R6/8/5k2/8/8/4KP2/8/8 b - - 8 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
         },
         {
           "ply": 12,
@@ -4073,7 +4180,8 @@
           "moveSan": "Ke2",
           "moveUci": "e3e2",
           "fenBefore": "1R6/5k2/8/8/8/4KP2/8/8 w - - 9 7",
-          "fenAfter": "1R6/5k2/8/8/8/5P2/4K3/8 b - - 10 7"
+          "fenAfter": "1R6/5k2/8/8/8/5P2/4K3/8 b - - 10 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 14,
@@ -4089,7 +4197,8 @@
           "moveSan": "Rb2",
           "moveUci": "b8b2",
           "fenBefore": "1R6/8/4k3/8/8/5P2/4K3/8 w - - 11 8",
-          "fenAfter": "8/8/4k3/8/8/5P2/1R2K3/8 b - - 12 8"
+          "fenAfter": "8/8/4k3/8/8/5P2/1R2K3/8 b - - 12 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb2."
         },
         {
           "ply": 16,
@@ -4280,7 +4389,8 @@
           "moveSan": "Rd1+",
           "moveUci": "f1d1",
           "fenBefore": "3r4/8/8/3k4/8/5P2/5K2/5R2 w - - 0 1",
-          "fenAfter": "3r4/8/8/3k4/8/5P2/5K2/3R4 b - - 1 1"
+          "fenAfter": "3r4/8/8/3k4/8/5P2/5K2/3R4 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -4296,7 +4406,8 @@
           "moveSan": "Rxd8",
           "moveUci": "d1d8",
           "fenBefore": "3r4/8/4k3/8/8/5P2/5K2/3R4 w - - 2 2",
-          "fenAfter": "3R4/8/4k3/8/8/5P2/5K2/8 b - - 0 2"
+          "fenAfter": "3R4/8/4k3/8/8/5P2/5K2/8 b - - 0 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxd8."
         },
         {
           "ply": 4,
@@ -4312,7 +4423,8 @@
           "moveSan": "Rh8",
           "moveUci": "d8h8",
           "fenBefore": "3R4/4k3/8/8/8/5P2/5K2/8 w - - 1 3",
-          "fenAfter": "7R/4k3/8/8/8/5P2/5K2/8 b - - 2 3"
+          "fenAfter": "7R/4k3/8/8/8/5P2/5K2/8 b - - 2 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh8."
         },
         {
           "ply": 6,
@@ -4328,7 +4440,8 @@
           "moveSan": "Rh1",
           "moveUci": "h8h1",
           "fenBefore": "7R/8/4k3/8/8/5P2/5K2/8 w - - 3 4",
-          "fenAfter": "8/8/4k3/8/8/5P2/5K2/7R b - - 4 4"
+          "fenAfter": "8/8/4k3/8/8/5P2/5K2/7R b - - 4 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 8,
@@ -4344,7 +4457,8 @@
           "moveSan": "Ke2",
           "moveUci": "f2e2",
           "fenBefore": "8/4k3/8/8/8/5P2/5K2/7R w - - 5 5",
-          "fenAfter": "8/4k3/8/8/8/5P2/4K3/7R b - - 6 5"
+          "fenAfter": "8/4k3/8/8/8/5P2/4K3/7R b - - 6 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 10,
@@ -4360,7 +4474,8 @@
           "moveSan": "Kd3",
           "moveUci": "e2d3",
           "fenBefore": "8/8/5k2/8/8/5P2/4K3/7R w - - 7 6",
-          "fenAfter": "8/8/5k2/8/8/3K1P2/8/7R b - - 8 6"
+          "fenAfter": "8/8/5k2/8/8/3K1P2/8/7R b - - 8 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -4376,7 +4491,8 @@
           "moveSan": "Rf1",
           "moveUci": "h1f1",
           "fenBefore": "8/4k3/8/8/8/3K1P2/8/7R w - - 9 7",
-          "fenAfter": "8/4k3/8/8/8/3K1P2/8/5R2 b - - 10 7"
+          "fenAfter": "8/4k3/8/8/8/3K1P2/8/5R2 b - - 10 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf1."
         },
         {
           "ply": 14,
@@ -4392,7 +4508,8 @@
           "moveSan": "Rf2",
           "moveUci": "f1f2",
           "fenBefore": "8/5k2/8/8/8/3K1P2/8/5R2 w - - 11 8",
-          "fenAfter": "8/5k2/8/8/8/3K1P2/5R2/8 b - - 12 8"
+          "fenAfter": "8/5k2/8/8/8/3K1P2/5R2/8 b - - 12 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Reposition the rook while preserving checks and distance.\n\nPlay Rf2."
         },
         {
           "ply": 16,
@@ -4590,7 +4707,8 @@
           "moveSan": "Rc1",
           "moveUci": "d1c1",
           "fenBefore": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "8/8/8/8/6k1/3P4/3K4/2R5 b - - 1 1"
+          "fenAfter": "8/8/8/8/6k1/3P4/3K4/2R5 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc1."
         },
         {
           "ply": 2,
@@ -4606,7 +4724,8 @@
           "moveSan": "Ke3",
           "moveUci": "d2e3",
           "fenBefore": "8/8/8/5k2/8/3P4/3K4/2R5 w - - 2 2",
-          "fenAfter": "8/8/8/5k2/8/3PK3/8/2R5 b - - 3 2"
+          "fenAfter": "8/8/8/5k2/8/3PK3/8/2R5 b - - 3 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
         },
         {
           "ply": 4,
@@ -4622,7 +4741,8 @@
           "moveSan": "Rc5",
           "moveUci": "c1c5",
           "fenBefore": "8/8/4k3/8/8/3PK3/8/2R5 w - - 4 3",
-          "fenAfter": "8/8/4k3/2R5/8/3PK3/8/8 b - - 5 3"
+          "fenAfter": "8/8/4k3/2R5/8/3PK3/8/8 b - - 5 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rc5."
         },
         {
           "ply": 6,
@@ -4638,7 +4758,8 @@
           "moveSan": "Rc2",
           "moveUci": "c5c2",
           "fenBefore": "8/3k4/8/2R5/8/3PK3/8/8 w - - 6 4",
-          "fenAfter": "8/3k4/8/8/8/3PK3/2R5/8 b - - 7 4"
+          "fenAfter": "8/3k4/8/8/8/3PK3/2R5/8 b - - 7 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc2."
         },
         {
           "ply": 8,
@@ -4654,7 +4775,8 @@
           "moveSan": "Ke4",
           "moveUci": "e3e4",
           "fenBefore": "3k4/8/8/8/8/3PK3/2R5/8 w - - 8 5",
-          "fenAfter": "3k4/8/8/8/4K3/3P4/2R5/8 b - - 9 5"
+          "fenAfter": "3k4/8/8/8/4K3/3P4/2R5/8 b - - 9 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 10,
@@ -4670,7 +4792,8 @@
           "moveSan": "Rc8",
           "moveUci": "c2c8",
           "fenBefore": "8/4k3/8/8/4K3/3P4/2R5/8 w - - 10 6",
-          "fenAfter": "2R5/4k3/8/8/4K3/3P4/8/8 b - - 11 6"
+          "fenAfter": "2R5/4k3/8/8/4K3/3P4/8/8 b - - 11 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc8."
         },
         {
           "ply": 12,
@@ -4686,7 +4809,8 @@
           "moveSan": "Rg8",
           "moveUci": "c8g8",
           "fenBefore": "2R5/3k4/8/8/4K3/3P4/8/8 w - - 12 7",
-          "fenAfter": "6R1/3k4/8/8/4K3/3P4/8/8 b - - 13 7"
+          "fenAfter": "6R1/3k4/8/8/4K3/3P4/8/8 b - - 13 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Reposition the rook while preserving checks and distance.\n\nPlay Rg8."
         },
         {
           "ply": 14,
@@ -4702,7 +4826,8 @@
           "moveSan": "Rg2",
           "moveUci": "g8g2",
           "fenBefore": "6R1/8/2k5/8/4K3/3P4/8/8 w - - 14 8",
-          "fenAfter": "8/8/2k5/8/4K3/3P4/6R1/8 b - - 15 8"
+          "fenAfter": "8/8/2k5/8/4K3/3P4/6R1/8 b - - 15 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg2."
         },
         {
           "ply": 16,
@@ -4900,7 +5025,8 @@
           "moveSan": "Re4",
           "moveUci": "b4e4",
           "fenBefore": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
-          "fenAfter": "8/8/2k5/8/4R3/8/3P4/3K4 b - - 1 1"
+          "fenAfter": "8/8/2k5/8/4R3/8/3P4/3K4 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re4."
         },
         {
           "ply": 2,
@@ -4916,7 +5042,8 @@
           "moveSan": "Rg4",
           "moveUci": "e4g4",
           "fenBefore": "8/8/8/3k4/4R3/8/3P4/3K4 w - - 2 2",
-          "fenAfter": "8/8/8/3k4/6R1/8/3P4/3K4 b - - 3 2"
+          "fenAfter": "8/8/8/3k4/6R1/8/3P4/3K4 b - - 3 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Reposition the rook while preserving checks and distance.\n\nPlay Rg4."
         },
         {
           "ply": 4,
@@ -4932,7 +5059,8 @@
           "moveSan": "Re4",
           "moveUci": "g4e4",
           "fenBefore": "8/8/8/2k5/6R1/8/3P4/3K4 w - - 4 3",
-          "fenAfter": "8/8/8/2k5/4R3/8/3P4/3K4 b - - 5 3"
+          "fenAfter": "8/8/8/2k5/4R3/8/3P4/3K4 b - - 5 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re4."
         },
         {
           "ply": 6,
@@ -4948,7 +5076,8 @@
           "moveSan": "Re2",
           "moveUci": "e4e2",
           "fenBefore": "8/8/2k5/8/4R3/8/3P4/3K4 w - - 6 4",
-          "fenAfter": "8/8/2k5/8/8/8/3PR3/3K4 b - - 7 4"
+          "fenAfter": "8/8/2k5/8/8/8/3PR3/3K4 b - - 7 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re2."
         },
         {
           "ply": 8,
@@ -4964,7 +5093,8 @@
           "moveSan": "Kc2",
           "moveUci": "d1c2",
           "fenBefore": "8/8/8/2k5/8/8/3PR3/3K4 w - - 8 5",
-          "fenAfter": "8/8/8/2k5/8/8/2KPR3/8 b - - 9 5"
+          "fenAfter": "8/8/8/2k5/8/8/2KPR3/8 b - - 9 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -4980,7 +5110,8 @@
           "moveSan": "Re5",
           "moveUci": "e2e5",
           "fenBefore": "8/8/1k6/8/8/8/2KPR3/8 w - - 10 6",
-          "fenAfter": "8/8/1k6/4R3/8/8/2KP4/8 b - - 11 6"
+          "fenAfter": "8/8/1k6/4R3/8/8/2KP4/8 b - - 11 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Reposition the rook while preserving checks and distance.\n\nPlay Re5."
         },
         {
           "ply": 12,
@@ -4996,7 +5127,8 @@
           "moveSan": "d4",
           "moveUci": "d2d4",
           "fenBefore": "8/8/k7/4R3/8/8/2KP4/8 w - - 12 7",
-          "fenAfter": "8/8/k7/4R3/3P4/8/2K5/8 b - - 0 7"
+          "fenAfter": "8/8/k7/4R3/3P4/8/2K5/8 b - - 0 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Move the pawn while the defender is tied to stopping it.\n\nPlay d4."
         },
         {
           "ply": 14,
@@ -5012,7 +5144,8 @@
           "moveSan": "Re2",
           "moveUci": "e5e2",
           "fenBefore": "8/8/1k6/4R3/3P4/8/2K5/8 w - - 1 8",
-          "fenAfter": "8/8/1k6/8/3P4/8/2K1R3/8 b - - 2 8"
+          "fenAfter": "8/8/1k6/8/3P4/8/2K1R3/8 b - - 2 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re2."
         },
         {
           "ply": 16,
@@ -5210,7 +5343,8 @@
           "moveSan": "Rg6+",
           "moveUci": "g4g6",
           "fenBefore": "8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1",
-          "fenAfter": "8/8/3k2R1/8/8/8/4P3/4K3 b - - 1 1"
+          "fenAfter": "8/8/3k2R1/8/8/8/4P3/4K3 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Do not release the cut-off until the pawn and king are ready to advance. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg6+."
         },
         {
           "ply": 2,
@@ -5226,7 +5360,8 @@
           "moveSan": "Rh6",
           "moveUci": "g6h6",
           "fenBefore": "8/8/6R1/3k4/8/8/4P3/4K3 w - - 2 2",
-          "fenAfter": "8/8/7R/3k4/8/8/4P3/4K3 b - - 3 2"
+          "fenAfter": "8/8/7R/3k4/8/8/4P3/4K3 b - - 3 2",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh6."
         },
         {
           "ply": 4,
@@ -5242,7 +5377,8 @@
           "moveSan": "Rh4",
           "moveUci": "h6h4",
           "fenBefore": "8/8/7R/4k3/8/8/4P3/4K3 w - - 4 3",
-          "fenAfter": "8/8/8/4k3/7R/8/4P3/4K3 b - - 5 3"
+          "fenAfter": "8/8/8/4k3/7R/8/4P3/4K3 b - - 5 3",
+          "coachText": "Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh4."
         },
         {
           "ply": 6,
@@ -5258,7 +5394,8 @@
           "moveSan": "Ra4",
           "moveUci": "h4a4",
           "fenBefore": "8/8/8/5k2/7R/8/4P3/4K3 w - - 6 4",
-          "fenAfter": "8/8/8/5k2/R7/8/4P3/4K3 b - - 7 4"
+          "fenAfter": "8/8/8/5k2/R7/8/4P3/4K3 b - - 7 4",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra4."
         },
         {
           "ply": 8,
@@ -5274,7 +5411,8 @@
           "moveSan": "Rf4",
           "moveUci": "a4f4",
           "fenBefore": "8/8/6k1/8/R7/8/4P3/4K3 w - - 8 5",
-          "fenAfter": "8/8/6k1/8/5R2/8/4P3/4K3 b - - 9 5"
+          "fenAfter": "8/8/6k1/8/5R2/8/4P3/4K3 b - - 9 5",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Reposition the rook while preserving checks and distance.\n\nPlay Rf4."
         },
         {
           "ply": 10,
@@ -5290,7 +5428,8 @@
           "moveSan": "Rf1",
           "moveUci": "f4f1",
           "fenBefore": "8/7k/8/8/5R2/8/4P3/4K3 w - - 10 6",
-          "fenAfter": "8/7k/8/8/8/8/4P3/4KR2 b - - 11 6"
+          "fenAfter": "8/7k/8/8/8/8/4P3/4KR2 b - - 11 6",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf1."
         },
         {
           "ply": 12,
@@ -5306,7 +5445,8 @@
           "moveSan": "e4",
           "moveUci": "e2e4",
           "fenBefore": "8/8/6k1/8/8/8/4P3/4KR2 w - - 12 7",
-          "fenAfter": "8/8/6k1/8/4P3/8/8/4KR2 b - - 0 7"
+          "fenAfter": "8/8/6k1/8/4P3/8/8/4KR2 b - - 0 7",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Advance the pawn while the pieces still support its route.\n\nPlay e4."
         },
         {
           "ply": 14,
@@ -5322,7 +5462,8 @@
           "moveSan": "e5",
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/7k/4P3/8/8/4KR2 w - - 1 8",
-          "fenAfter": "8/8/8/4P2k/8/8/8/4KR2 b - - 0 8"
+          "fenAfter": "8/8/8/4P2k/8/8/8/4KR2 b - - 0 8",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Push the passer and make the promotion threat a little less theoretical.\n\nPlay e5."
         },
         {
           "ply": 16,
@@ -5520,7 +5661,8 @@
           "moveSan": "Ra4",
           "moveUci": "b4a4",
           "fenBefore": "8/8/3k4/8/1R6/8/2P5/2K5 w - - 0 1",
-          "fenAfter": "8/8/3k4/8/R7/8/2P5/2K5 b - - 1 1"
+          "fenAfter": "8/8/3k4/8/R7/8/2P5/2K5 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Use the rook to deny a rank or file and keep the defending king away. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra4."
         },
         {
           "ply": 2,
@@ -5536,7 +5678,8 @@
           "moveSan": "Kd1",
           "moveUci": "c1d1",
           "fenBefore": "8/8/8/3k4/R7/8/2P5/2K5 w - - 2 2",
-          "fenAfter": "8/8/8/3k4/R7/8/2P5/3K4 b - - 3 2"
+          "fenAfter": "8/8/8/3k4/R7/8/2P5/3K4 b - - 3 2",
+          "coachText": "Improve the king while the rook maintains the barrier. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
         },
         {
           "ply": 4,
@@ -5552,7 +5695,8 @@
           "moveSan": "Ra5",
           "moveUci": "a4a5",
           "fenBefore": "8/8/3k4/8/R7/8/2P5/3K4 w - - 4 3",
-          "fenAfter": "8/8/3k4/R7/8/8/2P5/3K4 b - - 5 3"
+          "fenAfter": "8/8/3k4/R7/8/8/2P5/3K4 b - - 5 3",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Ra5."
         },
         {
           "ply": 6,
@@ -5568,7 +5712,8 @@
           "moveSan": "Ra7+",
           "moveUci": "a5a7",
           "fenBefore": "8/3k4/8/R7/8/8/2P5/3K4 w - - 6 4",
-          "fenAfter": "8/R2k4/8/8/8/8/2P5/3K4 b - - 7 4"
+          "fenAfter": "8/R2k4/8/8/8/8/2P5/3K4 b - - 7 4",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ra7+."
         },
         {
           "ply": 8,
@@ -5584,7 +5729,8 @@
           "moveSan": "Rh7",
           "moveUci": "a7h7",
           "fenBefore": "8/R7/2k5/8/8/8/2P5/3K4 w - - 8 5",
-          "fenAfter": "8/7R/2k5/8/8/8/2P5/3K4 b - - 9 5"
+          "fenAfter": "8/7R/2k5/8/8/8/2P5/3K4 b - - 9 5",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh7."
         },
         {
           "ply": 10,
@@ -5600,7 +5746,8 @@
           "moveSan": "Ke1",
           "moveUci": "d1e1",
           "fenBefore": "8/7R/3k4/8/8/8/2P5/3K4 w - - 10 6",
-          "fenAfter": "8/7R/3k4/8/8/8/2P5/4K3 b - - 11 6"
+          "fenAfter": "8/7R/3k4/8/8/8/2P5/4K3 b - - 11 6",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke1."
         },
         {
           "ply": 12,
@@ -5616,7 +5763,8 @@
           "moveSan": "Ke2",
           "moveUci": "e1e2",
           "fenBefore": "8/7R/8/2k5/8/8/2P5/4K3 w - - 12 7",
-          "fenAfter": "8/7R/8/2k5/8/8/2P1K3/8 b - - 13 7"
+          "fenAfter": "8/7R/8/2k5/8/8/2P1K3/8 b - - 13 7",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
         },
         {
           "ply": 14,
@@ -5632,7 +5780,8 @@
           "moveSan": "Rh1",
           "moveUci": "h7h1",
           "fenBefore": "8/7R/8/3k4/8/8/2P1K3/8 w - - 14 8",
-          "fenAfter": "8/8/8/3k4/8/8/2P1K3/7R b - - 15 8"
+          "fenAfter": "8/8/8/3k4/8/8/2P1K3/7R b - - 15 8",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Rh1."
         },
         {
           "ply": 16,
@@ -5830,7 +5979,8 @@
           "moveSan": "Rf5",
           "moveUci": "b5f5",
           "fenBefore": "8/2k5/8/1R6/8/8/3P4/3K4 w - - 0 1",
-          "fenAfter": "8/2k5/8/5R2/8/8/3P4/3K4 b - - 1 1"
+          "fenAfter": "8/2k5/8/5R2/8/8/3P4/3K4 b - - 1 1",
+          "coachText": "Alright, Cutting Off the King. The rook is not just a checking machine. Today it becomes a very long, very annoying fence. Improve the king while the rook maintains the barrier. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf5."
         },
         {
           "ply": 2,
@@ -5846,7 +5996,8 @@
           "moveSan": "Rb5",
           "moveUci": "f5b5",
           "fenBefore": "3k4/8/8/5R2/8/8/3P4/3K4 w - - 2 2",
-          "fenAfter": "3k4/8/8/1R6/8/8/3P4/3K4 b - - 3 2"
+          "fenAfter": "3k4/8/8/1R6/8/8/3P4/3K4 b - - 3 2",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb5."
         },
         {
           "ply": 4,
@@ -5862,7 +6013,8 @@
           "moveSan": "d3",
           "moveUci": "d2d3",
           "fenBefore": "2k5/8/8/1R6/8/8/3P4/3K4 w - - 4 3",
-          "fenAfter": "2k5/8/8/1R6/8/3P4/8/3K4 b - - 0 3"
+          "fenAfter": "2k5/8/8/1R6/8/3P4/8/3K4 b - - 0 3",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Gain a rank with the pawn, but keep the escort close.\n\nPlay d3."
         },
         {
           "ply": 6,
@@ -5878,7 +6030,8 @@
           "moveSan": "Rg5",
           "moveUci": "b5g5",
           "fenBefore": "8/2k5/8/1R6/8/3P4/8/3K4 w - - 1 4",
-          "fenAfter": "8/2k5/8/6R1/8/3P4/8/3K4 b - - 2 4"
+          "fenAfter": "8/2k5/8/6R1/8/3P4/8/3K4 b - - 2 4",
+          "coachText": "Improve the king while the rook maintains the barrier. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg5."
         },
         {
           "ply": 8,
@@ -5894,7 +6047,8 @@
           "moveSan": "Kc1",
           "moveUci": "d1c1",
           "fenBefore": "3k4/8/8/6R1/8/3P4/8/3K4 w - - 3 5",
-          "fenAfter": "3k4/8/8/6R1/8/3P4/8/2K5 b - - 4 5"
+          "fenAfter": "3k4/8/8/6R1/8/3P4/8/2K5 b - - 4 5",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 10,
@@ -5910,7 +6064,8 @@
           "moveSan": "Kd1",
           "moveUci": "c1d1",
           "fenBefore": "8/3k4/8/6R1/8/3P4/8/2K5 w - - 5 6",
-          "fenAfter": "8/3k4/8/6R1/8/3P4/8/3K4 b - - 6 6"
+          "fenAfter": "8/3k4/8/6R1/8/3P4/8/3K4 b - - 6 6",
+          "coachText": "Use the rook to deny a rank or file and keep the defending king away. Improve the king and tighten the position one square at a time.\n\nPlay Kd1."
         },
         {
           "ply": 12,
@@ -5926,7 +6081,8 @@
           "moveSan": "Rh5",
           "moveUci": "g5h5",
           "fenBefore": "8/8/3k4/6R1/8/3P4/8/3K4 w - - 7 7",
-          "fenAfter": "8/8/3k4/7R/8/3P4/8/3K4 b - - 8 7"
+          "fenAfter": "8/8/3k4/7R/8/3P4/8/3K4 b - - 8 7",
+          "coachText": "Improve the king while the rook maintains the barrier. Reposition the rook while preserving checks and distance.\n\nPlay Rh5."
         },
         {
           "ply": 14,
@@ -5942,7 +6098,8 @@
           "moveSan": "Rh1",
           "moveUci": "h5h1",
           "fenBefore": "8/4k3/8/7R/8/3P4/8/3K4 w - - 9 8",
-          "fenAfter": "8/4k3/8/8/8/3P4/8/3K3R b - - 10 8"
+          "fenAfter": "8/4k3/8/8/8/3P4/8/3K3R b - - 10 8",
+          "coachText": "Do not release the cut-off until the pawn and king are ready to advance. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh1."
         },
         {
           "ply": 16,

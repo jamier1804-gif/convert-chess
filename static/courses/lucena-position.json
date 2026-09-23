@@ -37,7 +37,8 @@
           "moveSan": "Re5",
           "moveUci": "e1e5",
           "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
-          "fenAfter": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2"
+          "fenAfter": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Reposition the rook while preserving checks and distance.\n\nPlay Re5."
         },
         {
           "ply": 4,
@@ -53,7 +54,8 @@
           "moveSan": "Rf5+",
           "moveUci": "e5f5",
           "fenBefore": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3",
-          "fenAfter": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3"
+          "fenAfter": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf5+."
         },
         {
           "ply": 6,
@@ -87,7 +89,8 @@
           "moveSan": "Kf8",
           "moveUci": "e8f8",
           "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5",
-          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5"
+          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Improve the king and tighten the position one square at a time.\n\nPlay Kf8."
         },
         {
           "ply": 10,
@@ -103,7 +106,8 @@
           "moveSan": "Rf7",
           "moveUci": "f5f7",
           "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6",
-          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6"
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Reposition the rook while preserving checks and distance.\n\nPlay Rf7."
         },
         {
           "ply": 12,
@@ -119,7 +123,8 @@
           "moveSan": "Ke8",
           "moveUci": "f8e8",
           "fenBefore": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7",
-          "fenAfter": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7"
+          "fenAfter": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke8."
         },
         {
           "ply": 14,
@@ -153,7 +158,8 @@
           "moveSan": "Kf8",
           "moveUci": "e8f8",
           "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9",
-          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9"
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Improve the king and tighten the position one square at a time.\n\nPlay Kf8."
         },
         {
           "ply": 18,
@@ -169,7 +175,8 @@
           "moveSan": "Ke7",
           "moveUci": "f8e7",
           "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10",
-          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10"
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke7."
         },
         {
           "ply": 20,
@@ -185,7 +192,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11",
-          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11"
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 22,
@@ -201,7 +209,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12",
-          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12"
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 24,
@@ -217,7 +226,8 @@
           "moveSan": "Rc4",
           "moveUci": "f4c4",
           "fenBefore": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13",
-          "fenAfter": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13"
+          "fenAfter": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rc4."
         },
         {
           "ply": 26,
@@ -233,7 +243,8 @@
           "moveSan": "Kc7",
           "moveUci": "c6c7",
           "fenBefore": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14",
-          "fenAfter": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14"
+          "fenAfter": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 28,
@@ -479,7 +490,8 @@
           "moveSan": "Rf1+",
           "moveUci": "e1f1",
           "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2",
-          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2"
+          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf1+."
         },
         {
           "ply": 4,
@@ -513,7 +525,8 @@
           "moveSan": "Kd8",
           "moveUci": "e8d8",
           "fenBefore": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4",
-          "fenAfter": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4"
+          "fenAfter": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Improve the king and tighten the position one square at a time.\n\nPlay Kd8."
         },
         {
           "ply": 8,
@@ -547,7 +560,8 @@
           "moveSan": "Ke7",
           "moveUci": "d8e7",
           "fenBefore": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6",
-          "fenAfter": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6"
+          "fenAfter": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke7."
         },
         {
           "ply": 12,
@@ -563,7 +577,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7",
-          "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7"
+          "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 14,
@@ -579,7 +594,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8",
-          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8"
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -595,7 +611,8 @@
           "moveSan": "Rc4",
           "moveUci": "f4c4",
           "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9",
-          "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9"
+          "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Reposition the rook while preserving checks and distance.\n\nPlay Rc4."
         },
         {
           "ply": 18,
@@ -611,7 +628,8 @@
           "moveSan": "Kc7",
           "moveUci": "c6c7",
           "fenBefore": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10",
-          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10"
+          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc7."
         },
         {
           "ply": 20,
@@ -627,7 +645,8 @@
           "moveSan": "Rc5+",
           "moveUci": "c4c5",
           "fenBefore": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11",
-          "fenAfter": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11"
+          "fenAfter": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc5+."
         },
         {
           "ply": 22,
@@ -643,7 +662,8 @@
           "moveSan": "Rc4+",
           "moveUci": "c5c4",
           "fenBefore": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12",
-          "fenAfter": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12"
+          "fenAfter": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the check to gain a tempo and tighten the net.\n\nPlay Rc4+."
         },
         {
           "ply": 24,
@@ -659,7 +679,8 @@
           "moveSan": "Rc3+",
           "moveUci": "c4c3",
           "fenBefore": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13",
-          "fenAfter": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13"
+          "fenAfter": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc3+."
         },
         {
           "ply": 26,
@@ -675,7 +696,8 @@
           "moveSan": "Rf3+",
           "moveUci": "c3f3",
           "fenBefore": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14",
-          "fenAfter": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14"
+          "fenAfter": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf3+."
         },
         {
           "ply": 28,
@@ -921,7 +943,8 @@
           "moveSan": "Rh1",
           "moveUci": "e1h1",
           "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2",
-          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2"
+          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rh1."
         },
         {
           "ply": 4,
@@ -955,7 +978,8 @@
           "moveSan": "Kf8",
           "moveUci": "e8f8",
           "fenBefore": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4",
-          "fenAfter": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4"
+          "fenAfter": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf8."
         },
         {
           "ply": 8,
@@ -989,7 +1013,8 @@
           "moveSan": "Rg4",
           "moveUci": "h4g4",
           "fenBefore": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6",
-          "fenAfter": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6"
+          "fenAfter": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg4."
         },
         {
           "ply": 12,
@@ -1005,7 +1030,8 @@
           "moveSan": "Rg7",
           "moveUci": "g4g7",
           "fenBefore": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7",
-          "fenAfter": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7"
+          "fenAfter": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg7."
         },
         {
           "ply": 14,
@@ -1021,7 +1047,8 @@
           "moveSan": "Kg8",
           "moveUci": "f8g8",
           "fenBefore": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8",
-          "fenAfter": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8"
+          "fenAfter": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg8."
         },
         {
           "ply": 16,
@@ -1037,7 +1064,8 @@
           "moveSan": "Rg5+",
           "moveUci": "g7g5",
           "fenBefore": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9",
-          "fenAfter": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9"
+          "fenAfter": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 18,
@@ -1053,7 +1081,8 @@
           "moveSan": "Rg1",
           "moveUci": "g5g1",
           "fenBefore": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10",
-          "fenAfter": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10"
+          "fenAfter": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg1."
         },
         {
           "ply": 20,
@@ -1069,7 +1098,8 @@
           "moveSan": "Rg7",
           "moveUci": "g1g7",
           "fenBefore": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11",
-          "fenAfter": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11"
+          "fenAfter": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg7."
         },
         {
           "ply": 22,
@@ -1287,7 +1317,8 @@
           "moveSan": "Kb7",
           "moveUci": "b8b7",
           "fenBefore": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2",
-          "fenAfter": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2"
+          "fenAfter": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 4,
@@ -1339,7 +1370,8 @@
           "moveSan": "Ka6",
           "moveUci": "b7a6",
           "fenBefore": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5",
-          "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5"
+          "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 10,
@@ -1355,7 +1387,8 @@
           "moveSan": "Re4+",
           "moveUci": "b4e4",
           "fenBefore": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6",
-          "fenAfter": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6"
+          "fenAfter": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Use the check to gain a tempo and tighten the net.\n\nPlay Re4+."
         },
         {
           "ply": 12,
@@ -1371,7 +1404,8 @@
           "moveSan": "Rxe8",
           "moveUci": "e4e8",
           "fenBefore": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7",
-          "fenAfter": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7"
+          "fenAfter": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxe8."
         },
         {
           "ply": 14,
@@ -1387,7 +1421,8 @@
           "moveSan": "Re4",
           "moveUci": "e8e4",
           "fenBefore": "4R3/P7/K7/2k5/8/8/8/8 w - - 1 8",
-          "fenAfter": "8/P7/K7/2k5/4R3/8/8/8 b - - 2 8"
+          "fenAfter": "8/P7/K7/2k5/4R3/8/8/8 b - - 2 8",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re4."
         },
         {
           "ply": 16,
@@ -1403,7 +1438,8 @@
           "moveSan": "Re1",
           "moveUci": "e4e1",
           "fenBefore": "8/P7/K1k5/8/4R3/8/8/8 w - - 3 9",
-          "fenAfter": "8/P7/K1k5/8/8/8/8/4R3 b - - 4 9"
+          "fenAfter": "8/P7/K1k5/8/8/8/8/4R3 b - - 4 9",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Re1."
         },
         {
           "ply": 18,
@@ -1419,7 +1455,8 @@
           "moveSan": "Re8",
           "moveUci": "e1e8",
           "fenBefore": "8/P7/K7/2k5/8/8/8/4R3 w - - 5 10",
-          "fenAfter": "4R3/P7/K7/2k5/8/8/8/8 b - - 6 10"
+          "fenAfter": "4R3/P7/K7/2k5/8/8/8/8 b - - 6 10",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re8."
         },
         {
           "ply": 20,
@@ -1435,7 +1472,8 @@
           "moveSan": "Kb5",
           "moveUci": "a6b5",
           "fenBefore": "4R3/P7/K7/8/3k4/8/8/8 w - - 7 11",
-          "fenAfter": "4R3/P7/8/1K6/3k4/8/8/8 b - - 8 11"
+          "fenAfter": "4R3/P7/8/1K6/3k4/8/8/8 b - - 8 11",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb5."
         },
         {
           "ply": 22,
@@ -1451,7 +1489,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "4R3/P7/8/1K6/8/3k4/8/8 w - - 9 12",
-          "fenAfter": "4R3/P7/1K6/8/8/3k4/8/8 b - - 10 12"
+          "fenAfter": "4R3/P7/1K6/8/8/3k4/8/8 b - - 10 12",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 24,
@@ -1467,7 +1506,8 @@
           "moveSan": "Kb5",
           "moveUci": "b6b5",
           "fenBefore": "4R3/P7/1K6/8/8/8/2k5/8 w - - 11 13",
-          "fenAfter": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13"
+          "fenAfter": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 26,
@@ -1483,7 +1523,8 @@
           "moveSan": "Re7",
           "moveUci": "e8e7",
           "fenBefore": "4R3/P7/8/1K6/8/8/8/3k4 w - - 13 14",
-          "fenAfter": "8/P3R3/8/1K6/8/8/8/3k4 b - - 14 14"
+          "fenAfter": "8/P3R3/8/1K6/8/8/8/3k4 b - - 14 14",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re7."
         },
         {
           "ply": 28,
@@ -1499,7 +1540,8 @@
           "moveSan": "Re8",
           "moveUci": "e7e8",
           "fenBefore": "8/P3R3/8/1K6/8/8/8/2k5 w - - 15 15",
-          "fenAfter": "4R3/P7/8/1K6/8/8/8/2k5 b - - 16 15"
+          "fenAfter": "4R3/P7/8/1K6/8/8/8/2k5 b - - 16 15",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Reposition the rook while preserving checks and distance.\n\nPlay Re8."
         },
         {
           "ply": 30,
@@ -1515,7 +1557,8 @@
           "moveSan": "Re2",
           "moveUci": "e8e2",
           "fenBefore": "4R3/P7/8/1K6/8/8/8/1k6 w - - 17 16",
-          "fenAfter": "8/P7/8/1K6/8/8/4R3/1k6 b - - 18 16"
+          "fenAfter": "8/P7/8/1K6/8/8/4R3/1k6 b - - 18 16",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Re2."
         },
         {
           "ply": 32,
@@ -1531,7 +1574,8 @@
           "moveSan": "Rg2",
           "moveUci": "e2g2",
           "fenBefore": "8/P7/8/1K6/8/8/4R3/2k5 w - - 19 17",
-          "fenAfter": "8/P7/8/1K6/8/8/6R1/2k5 b - - 20 17"
+          "fenAfter": "8/P7/8/1K6/8/8/6R1/2k5 b - - 20 17",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg2."
         },
         {
           "ply": 34,
@@ -1741,7 +1785,8 @@
           "moveSan": "Rd1+",
           "moveUci": "c1d1",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2",
-          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2"
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
         },
         {
           "ply": 4,
@@ -1757,7 +1802,8 @@
           "moveSan": "Rc1+",
           "moveUci": "d1c1",
           "fenBefore": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3",
-          "fenAfter": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3"
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rc1+."
         },
         {
           "ply": 6,
@@ -1773,7 +1819,8 @@
           "moveSan": "Rd1+",
           "moveUci": "c1d1",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4",
-          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4"
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Give check and make the king move before it can organise any counterplay.\n\nPlay Rd1+."
         },
         {
           "ply": 8,
@@ -1885,7 +1932,8 @@
           "moveSan": "Ka6",
           "moveUci": "b7a6",
           "fenBefore": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2",
-          "fenAfter": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2"
+          "fenAfter": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka6."
         },
         {
           "ply": 4,
@@ -1901,7 +1949,8 @@
           "moveSan": "Kb6",
           "moveUci": "a6b6",
           "fenBefore": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3",
-          "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3"
+          "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -1917,7 +1966,8 @@
           "moveSan": "Kc5",
           "moveUci": "b6c5",
           "fenBefore": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4",
-          "fenAfter": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4"
+          "fenAfter": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 8,
@@ -1933,7 +1983,8 @@
           "moveSan": "Kb4",
           "moveUci": "c5b4",
           "fenBefore": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5",
-          "fenAfter": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5"
+          "fenAfter": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 10,
@@ -1949,7 +2000,8 @@
           "moveSan": "Kb5",
           "moveUci": "b4b5",
           "fenBefore": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6",
-          "fenAfter": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6"
+          "fenAfter": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -2001,7 +2053,8 @@
           "moveSan": "Ra4",
           "moveUci": "d4a4",
           "fenBefore": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9",
-          "fenAfter": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9"
+          "fenAfter": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Reposition the rook while preserving checks and distance.\n\nPlay Ra4."
         },
         {
           "ply": 18,
@@ -2017,7 +2070,8 @@
           "moveSan": "Kb6",
           "moveUci": "b5b6",
           "fenBefore": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10",
-          "fenAfter": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10"
+          "fenAfter": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 20,
@@ -2033,7 +2087,8 @@
           "moveSan": "Kb7",
           "moveUci": "b6b7",
           "fenBefore": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11",
-          "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11"
+          "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 22,
@@ -2049,7 +2104,8 @@
           "moveSan": "Ra6+",
           "moveUci": "a4a6",
           "fenBefore": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12",
-          "fenAfter": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12"
+          "fenAfter": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Use the check to gain a tempo and tighten the net.\n\nPlay Ra6+."
         },
         {
           "ply": 24,
@@ -2065,7 +2121,8 @@
           "moveSan": "Ra5+",
           "moveUci": "a6a5",
           "fenBefore": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13",
-          "fenAfter": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13"
+          "fenAfter": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ra5+."
         },
         {
           "ply": 26,
@@ -2081,7 +2138,8 @@
           "moveSan": "Ra4+",
           "moveUci": "a5a4",
           "fenBefore": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14",
-          "fenAfter": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14"
+          "fenAfter": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra4+."
         },
         {
           "ply": 28,
@@ -2097,7 +2155,8 @@
           "moveSan": "Ra3+",
           "moveUci": "a4a3",
           "fenBefore": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15",
-          "fenAfter": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15"
+          "fenAfter": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra3+."
         },
         {
           "ply": 30,
@@ -2279,7 +2338,8 @@
           "moveSan": "Kd6",
           "moveUci": "c6d6",
           "fenBefore": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2",
-          "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2"
+          "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 4,
@@ -2295,7 +2355,8 @@
           "moveSan": "Kc7",
           "moveUci": "d6c7",
           "fenBefore": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3",
-          "fenAfter": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3"
+          "fenAfter": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Improve the king and tighten the position one square at a time.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -2365,7 +2426,8 @@
           "moveSan": "Ke7",
           "moveUci": "d8e7",
           "fenBefore": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7",
-          "fenAfter": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7"
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Improve the king and tighten the position one square at a time.\n\nPlay Ke7."
         },
         {
           "ply": 14,
@@ -2381,7 +2443,8 @@
           "moveSan": "Kf8",
           "moveUci": "e7f8",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8",
-          "fenAfter": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8"
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf8."
         },
         {
           "ply": 16,
@@ -2397,7 +2460,8 @@
           "moveSan": "Rf7",
           "moveUci": "f4f7",
           "fenBefore": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9",
-          "fenAfter": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9"
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rf7."
         },
         {
           "ply": 18,
@@ -2413,7 +2477,8 @@
           "moveSan": "Ke8",
           "moveUci": "f8e8",
           "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10",
-          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10"
+          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
+          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke8."
         },
         {
           "ply": 20,
@@ -2658,7 +2723,8 @@
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5",
-          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5"
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
+          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 8,
@@ -2674,7 +2740,8 @@
           "moveSan": "Kc6",
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6",
-          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6"
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
+          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 10,

@@ -19,7 +19,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
-          "fenAfter": "8/8/4K3/8/2B5/8/2N5/7k b - - 1 1"
+          "fenAfter": "8/8/4K3/8/2B5/8/2N5/7k b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -35,7 +36,8 @@
           "moveSan": "Be2",
           "moveUci": "c4e2",
           "fenBefore": "8/8/4K3/8/2B5/8/2N3k1/8 w - - 2 2",
-          "fenAfter": "8/8/4K3/8/8/8/2N1B1k1/8 b - - 3 2"
+          "fenAfter": "8/8/4K3/8/8/8/2N1B1k1/8 b - - 3 2",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be2."
         },
         {
           "ply": 4,
@@ -51,7 +53,8 @@
           "moveSan": "Bg4",
           "moveUci": "e2g4",
           "fenBefore": "8/8/4K3/8/8/8/2N1Bk2/8 w - - 4 3",
-          "fenAfter": "8/8/4K3/8/6B1/8/2N2k2/8 b - - 5 3"
+          "fenAfter": "8/8/4K3/8/6B1/8/2N2k2/8 b - - 5 3",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg4."
         },
         {
           "ply": 6,
@@ -67,7 +70,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/6B1/6k1/2N5/8 w - - 6 4",
-          "fenAfter": "8/8/8/5K2/6B1/6k1/2N5/8 b - - 7 4"
+          "fenAfter": "8/8/8/5K2/6B1/6k1/2N5/8 b - - 7 4",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
         },
         {
           "ply": 8,
@@ -83,7 +87,8 @@
           "moveSan": "Bf3",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/5K2/6Bk/8/2N5/8 w - - 8 5",
-          "fenAfter": "8/8/8/5K2/7k/5B2/2N5/8 b - - 9 5"
+          "fenAfter": "8/8/8/5K2/7k/5B2/2N5/8 b - - 9 5",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf3."
         },
         {
           "ply": 10,
@@ -99,7 +104,8 @@
           "moveSan": "Ke4",
           "moveUci": "f5e4",
           "fenBefore": "8/8/8/5K2/8/5Bk1/2N5/8 w - - 10 6",
-          "fenAfter": "8/8/8/8/4K3/5Bk1/2N5/8 b - - 11 6"
+          "fenAfter": "8/8/8/8/4K3/5Bk1/2N5/8 b - - 11 6",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
         },
         {
           "ply": 12,
@@ -115,7 +121,8 @@
           "moveSan": "Kf4",
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/8/4K3/5B2/2N4k/8 w - - 12 7",
-          "fenAfter": "8/8/8/8/5K2/5B2/2N4k/8 b - - 13 7"
+          "fenAfter": "8/8/8/8/5K2/5B2/2N4k/8 b - - 13 7",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 14,
@@ -131,7 +138,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/8/5K2/5B1k/2N5/8 w - - 14 8",
-          "fenAfter": "8/8/8/8/5K2/4NB1k/8/8 b - - 15 8"
+          "fenAfter": "8/8/8/8/5K2/4NB1k/8/8 b - - 15 8",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 16,
@@ -147,7 +155,8 @@
           "moveSan": "Bd1",
           "moveUci": "f3d1",
           "fenBefore": "8/8/8/8/5K1k/4NB2/8/8 w - - 16 9",
-          "fenAfter": "8/8/8/8/5K1k/4N3/8/3B4 b - - 17 9"
+          "fenAfter": "8/8/8/8/5K1k/4N3/8/3B4 b - - 17 9",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd1."
         },
         {
           "ply": 18,
@@ -163,7 +172,8 @@
           "moveSan": "Bg4+",
           "moveUci": "d1g4",
           "fenBefore": "8/8/8/8/5K2/4N2k/8/3B4 w - - 18 10",
-          "fenAfter": "8/8/8/8/5KB1/4N2k/8/8 b - - 19 10"
+          "fenAfter": "8/8/8/8/5KB1/4N2k/8/8 b - - 19 10",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bg4+."
         },
         {
           "ply": 20,
@@ -179,7 +189,8 @@
           "moveSan": "Kf3",
           "moveUci": "f4f3",
           "fenBefore": "8/8/8/8/5KB1/4N3/7k/8 w - - 20 11",
-          "fenAfter": "8/8/8/8/6B1/4NK2/7k/8 b - - 21 11"
+          "fenAfter": "8/8/8/8/6B1/4NK2/7k/8 b - - 21 11",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf3."
         },
         {
           "ply": 22,
@@ -195,7 +206,8 @@
           "moveSan": "Kg3",
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/6B1/4NK2/8/6k1 w - - 22 12",
-          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 23 12"
+          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 23 12",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 24,
@@ -211,7 +223,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/6B1/4N1K1/8/7k w - - 24 13",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 25 13"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 25 13",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 26,
@@ -227,7 +240,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 26 14",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 27 14"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 27 14",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nf1+."
         },
         {
           "ply": 28,
@@ -243,7 +257,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 28 15",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 29 15"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 29 15",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -264,7 +279,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
-          "fenAfter": "8/8/8/5K2/2BN4/6k1/8/8 b - - 1 1"
+          "fenAfter": "8/8/8/5K2/2BN4/6k1/8/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -280,7 +296,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/8/5K2/2BN4/8/5k2/8 w - - 2 2",
-          "fenAfter": "8/8/8/5K2/2B5/8/2N2k2/8 b - - 3 2"
+          "fenAfter": "8/8/8/5K2/2B5/8/2N2k2/8 b - - 3 2",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc2."
         },
         {
           "ply": 4,
@@ -296,7 +313,8 @@
           "moveSan": "Bd3",
           "moveUci": "c4d3",
           "fenBefore": "8/8/8/5K2/2B5/5k2/2N5/8 w - - 4 3",
-          "fenAfter": "8/8/8/5K2/8/3B1k2/2N5/8 b - - 5 3"
+          "fenAfter": "8/8/8/5K2/8/3B1k2/2N5/8 b - - 5 3",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd3."
         },
         {
           "ply": 6,
@@ -312,7 +330,8 @@
           "moveSan": "Be2",
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/5K2/8/3B2k1/2N5/8 w - - 6 4",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be2."
         },
         {
           "ply": 8,
@@ -328,7 +347,8 @@
           "moveSan": "Bh5",
           "moveUci": "e2h5",
           "fenBefore": "8/8/8/5K2/8/8/2N1Bk2/8 w - - 8 5",
-          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5"
+          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh5."
         },
         {
           "ply": 10,
@@ -344,7 +364,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/8/8/5K1B/8/6k1/2N5/8 w - - 10 6",
-          "fenAfter": "8/8/8/6KB/8/6k1/2N5/8 b - - 11 6"
+          "fenAfter": "8/8/8/6KB/8/6k1/2N5/8 b - - 11 6",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg5."
         },
         {
           "ply": 12,
@@ -360,7 +381,8 @@
           "moveSan": "Kh4",
           "moveUci": "g5h4",
           "fenBefore": "8/8/8/6KB/8/8/2N2k2/8 w - - 12 7",
-          "fenAfter": "8/8/8/7B/7K/8/2N2k2/8 b - - 13 7"
+          "fenAfter": "8/8/8/7B/7K/8/2N2k2/8 b - - 13 7",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh4."
         },
         {
           "ply": 14,
@@ -376,7 +398,8 @@
           "moveSan": "Bd1",
           "moveUci": "h5d1",
           "fenBefore": "8/8/8/7B/7K/8/2N3k1/8 w - - 14 8",
-          "fenAfter": "8/8/8/8/7K/8/2N3k1/3B4 b - - 15 8"
+          "fenAfter": "8/8/8/8/7K/8/2N3k1/3B4 b - - 15 8",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd1."
         },
         {
           "ply": 16,
@@ -392,7 +415,8 @@
           "moveSan": "Kh3",
           "moveUci": "h4h3",
           "fenBefore": "8/8/8/8/7K/8/2N2k2/3B4 w - - 16 9",
-          "fenAfter": "8/8/8/8/8/7K/2N2k2/3B4 b - - 17 9"
+          "fenAfter": "8/8/8/8/8/7K/2N2k2/3B4 b - - 17 9",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh3."
         },
         {
           "ply": 18,
@@ -408,7 +432,8 @@
           "moveSan": "Kg3",
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/8/8/7K/2N5/3B1k2 w - - 18 10",
-          "fenAfter": "8/8/8/8/8/6K1/2N5/3B1k2 b - - 19 10"
+          "fenAfter": "8/8/8/8/8/6K1/2N5/3B1k2 b - - 19 10",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg3."
         },
         {
           "ply": 20,
@@ -424,7 +449,8 @@
           "moveSan": "Bf3",
           "moveUci": "d1f3",
           "fenBefore": "8/8/8/8/8/6K1/2N5/3B2k1 w - - 20 11",
-          "fenAfter": "8/8/8/8/8/5BK1/2N5/6k1 b - - 21 11"
+          "fenAfter": "8/8/8/8/8/5BK1/2N5/6k1 b - - 21 11",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
         },
         {
           "ply": 22,
@@ -440,7 +466,8 @@
           "moveSan": "Bg4",
           "moveUci": "f3g4",
           "fenBefore": "8/8/8/8/8/5BK1/2N5/5k2 w - - 22 12",
-          "fenAfter": "8/8/8/8/6B1/6K1/2N5/5k2 b - - 23 12"
+          "fenAfter": "8/8/8/8/6B1/6K1/2N5/5k2 b - - 23 12",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg4."
         },
         {
           "ply": 24,
@@ -456,7 +483,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/8/6B1/6K1/2N5/6k1 w - - 24 13",
-          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 25 13"
+          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 25 13",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Ne3."
         },
         {
           "ply": 26,
@@ -472,7 +500,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/6B1/4N1K1/8/7k w - - 26 14",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
         },
         {
           "ply": 28,
@@ -488,7 +517,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 28 15",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Give check and make the king move before it can organise any counterplay.\n\nPlay Nf1+."
         },
         {
           "ply": 30,
@@ -504,7 +534,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 30 16",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16",
+          "coachText": "Drive the king toward the corner controlled by the bishop. The net is closed. Deliver checkmate before the defender invents any last-second nonsense.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -525,7 +556,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
-          "fenAfter": "8/8/8/5K2/2BN4/8/7k/8 b - - 1 1"
+          "fenAfter": "8/8/8/5K2/2BN4/8/7k/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -541,7 +573,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/8/5K2/2BN4/6k1/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/5K2/2B5/6k1/2N5/8 b - - 3 2"
+          "fenAfter": "8/8/8/5K2/2B5/6k1/2N5/8 b - - 3 2",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 4,
@@ -557,7 +590,8 @@
           "moveSan": "Bb5",
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/5K2/2B5/5k2/2N5/8 w - - 4 3",
-          "fenAfter": "8/8/8/1B3K2/8/5k2/2N5/8 b - - 5 3"
+          "fenAfter": "8/8/8/1B3K2/8/5k2/2N5/8 b - - 5 3",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb5."
         },
         {
           "ply": 6,
@@ -573,7 +607,8 @@
           "moveSan": "Be2",
           "moveUci": "b5e2",
           "fenBefore": "8/8/8/1B3K2/8/6k1/2N5/8 w - - 6 4",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be2."
         },
         {
           "ply": 8,
@@ -589,7 +624,8 @@
           "moveSan": "Bh5",
           "moveUci": "e2h5",
           "fenBefore": "8/8/8/5K2/8/8/2N1Bk2/8 w - - 8 5",
-          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5"
+          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bh5."
         },
         {
           "ply": 10,
@@ -605,7 +641,8 @@
           "moveSan": "Bd1",
           "moveUci": "h5d1",
           "fenBefore": "8/8/8/5K1B/8/6k1/2N5/8 w - - 10 6",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N5/3B4 b - - 11 6"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N5/3B4 b - - 11 6",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd1."
         },
         {
           "ply": 12,
@@ -621,7 +658,8 @@
           "moveSan": "Kf4",
           "moveUci": "f5f4",
           "fenBefore": "8/8/8/5K2/8/8/2N2k2/3B4 w - - 12 7",
-          "fenAfter": "8/8/8/8/5K2/8/2N2k2/3B4 b - - 13 7"
+          "fenAfter": "8/8/8/8/5K2/8/2N2k2/3B4 b - - 13 7",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
         },
         {
           "ply": 14,
@@ -637,7 +675,8 @@
           "moveSan": "Kg4",
           "moveUci": "f4g4",
           "fenBefore": "8/8/8/8/5K2/8/2N3k1/3B4 w - - 14 8",
-          "fenAfter": "8/8/8/8/6K1/8/2N3k1/3B4 b - - 15 8"
+          "fenAfter": "8/8/8/8/6K1/8/2N3k1/3B4 b - - 15 8",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 16,
@@ -653,7 +692,8 @@
           "moveSan": "Kh3",
           "moveUci": "g4h3",
           "fenBefore": "8/8/8/8/6K1/8/2N2k2/3B4 w - - 16 9",
-          "fenAfter": "8/8/8/8/8/7K/2N2k2/3B4 b - - 17 9"
+          "fenAfter": "8/8/8/8/8/7K/2N2k2/3B4 b - - 17 9",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh3."
         },
         {
           "ply": 18,
@@ -669,7 +709,8 @@
           "moveSan": "Kg3",
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/8/8/7K/2N5/3B1k2 w - - 18 10",
-          "fenAfter": "8/8/8/8/8/6K1/2N5/3B1k2 b - - 19 10"
+          "fenAfter": "8/8/8/8/8/6K1/2N5/3B1k2 b - - 19 10",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 20,
@@ -685,7 +726,8 @@
           "moveSan": "Be2",
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/8/6K1/2N5/3B2k1 w - - 20 11",
-          "fenAfter": "8/8/8/8/8/6K1/2N1B3/6k1 b - - 21 11"
+          "fenAfter": "8/8/8/8/8/6K1/2N1B3/6k1 b - - 21 11",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be2."
         },
         {
           "ply": 22,
@@ -701,7 +743,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/8/6K1/2N1B3/7k w - - 22 12",
-          "fenAfter": "8/8/8/8/8/8/2N1BK2/7k b - - 23 12"
+          "fenAfter": "8/8/8/8/8/8/2N1BK2/7k b - - 23 12",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 24,
@@ -717,7 +760,8 @@
           "moveSan": "Bg4",
           "moveUci": "e2g4",
           "fenBefore": "8/8/8/8/8/8/2N1BK1k/8 w - - 24 13",
-          "fenAfter": "8/8/8/8/6B1/8/2N2K1k/8 b - - 25 13"
+          "fenAfter": "8/8/8/8/6B1/8/2N2K1k/8 b - - 25 13",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg4."
         },
         {
           "ply": 26,
@@ -733,7 +777,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/8/6B1/8/2N2K2/7k w - - 26 14",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 28,
@@ -749,7 +794,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 28 15",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the check to gain a tempo and tighten the net.\n\nPlay Nf1+."
         },
         {
           "ply": 30,
@@ -765,7 +811,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 30 16",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -786,7 +833,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/2B5/8/2N5/6k1 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/2B5/8/2N5/6k1 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -802,7 +850,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2B5/8/2N2k2/8 w - - 2 2",
-          "fenAfter": "8/8/8/5K2/2B5/8/2N2k2/8 b - - 3 2"
+          "fenAfter": "8/8/8/5K2/2B5/8/2N2k2/8 b - - 3 2",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
         },
         {
           "ply": 4,
@@ -818,7 +867,8 @@
           "moveSan": "Bb5",
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/5K2/2B5/5k2/2N5/8 w - - 4 3",
-          "fenAfter": "8/8/8/1B3K2/8/5k2/2N5/8 b - - 5 3"
+          "fenAfter": "8/8/8/1B3K2/8/5k2/2N5/8 b - - 5 3",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb5."
         },
         {
           "ply": 6,
@@ -834,7 +884,8 @@
           "moveSan": "Be2",
           "moveUci": "b5e2",
           "fenBefore": "8/8/8/1B3K2/8/6k1/2N5/8 w - - 6 4",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 7 4",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be2."
         },
         {
           "ply": 8,
@@ -850,7 +901,8 @@
           "moveSan": "Bh5",
           "moveUci": "e2h5",
           "fenBefore": "8/8/8/5K2/8/8/2N1Bk2/8 w - - 8 5",
-          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5"
+          "fenAfter": "8/8/8/5K1B/8/8/2N2k2/8 b - - 9 5",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh5."
         },
         {
           "ply": 10,
@@ -866,7 +918,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/8/8/5K1B/8/6k1/2N5/8 w - - 10 6",
-          "fenAfter": "8/8/8/6KB/8/6k1/2N5/8 b - - 11 6"
+          "fenAfter": "8/8/8/6KB/8/6k1/2N5/8 b - - 11 6",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kg5."
         },
         {
           "ply": 12,
@@ -882,7 +935,8 @@
           "moveSan": "Kf4",
           "moveUci": "g5f4",
           "fenBefore": "8/8/8/6KB/8/8/2N2k2/8 w - - 12 7",
-          "fenAfter": "8/8/8/7B/5K2/8/2N2k2/8 b - - 13 7"
+          "fenAfter": "8/8/8/7B/5K2/8/2N2k2/8 b - - 13 7",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 14,
@@ -898,7 +952,8 @@
           "moveSan": "Kg4",
           "moveUci": "f4g4",
           "fenBefore": "8/8/8/7B/5K2/8/2N3k1/8 w - - 14 8",
-          "fenAfter": "8/8/8/7B/6K1/8/2N3k1/8 b - - 15 8"
+          "fenAfter": "8/8/8/7B/6K1/8/2N3k1/8 b - - 15 8",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg4."
         },
         {
           "ply": 16,
@@ -914,7 +969,8 @@
           "moveSan": "Kh3",
           "moveUci": "g4h3",
           "fenBefore": "8/8/8/7B/6K1/8/2N2k2/8 w - - 16 9",
-          "fenAfter": "8/8/8/7B/8/7K/2N2k2/8 b - - 17 9"
+          "fenAfter": "8/8/8/7B/8/7K/2N2k2/8 b - - 17 9",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 18,
@@ -930,7 +986,8 @@
           "moveSan": "Kg3",
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/7B/8/7K/2N5/5k2 w - - 18 10",
-          "fenAfter": "8/8/8/7B/8/6K1/2N5/5k2 b - - 19 10"
+          "fenAfter": "8/8/8/7B/8/6K1/2N5/5k2 b - - 19 10",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
         },
         {
           "ply": 20,
@@ -946,7 +1003,8 @@
           "moveSan": "Be2",
           "moveUci": "h5e2",
           "fenBefore": "8/8/8/7B/8/6K1/2N5/6k1 w - - 20 11",
-          "fenAfter": "8/8/8/8/8/6K1/2N1B3/6k1 b - - 21 11"
+          "fenAfter": "8/8/8/8/8/6K1/2N1B3/6k1 b - - 21 11",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be2."
         },
         {
           "ply": 22,
@@ -962,7 +1020,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/8/6K1/2N1B3/7k w - - 22 12",
-          "fenAfter": "8/8/8/8/8/8/2N1BK2/7k b - - 23 12"
+          "fenAfter": "8/8/8/8/8/8/2N1BK2/7k b - - 23 12",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf2."
         },
         {
           "ply": 24,
@@ -978,7 +1037,8 @@
           "moveSan": "Bg4",
           "moveUci": "e2g4",
           "fenBefore": "8/8/8/8/8/8/2N1BK1k/8 w - - 24 13",
-          "fenAfter": "8/8/8/8/6B1/8/2N2K1k/8 b - - 25 13"
+          "fenAfter": "8/8/8/8/6B1/8/2N2K1k/8 b - - 25 13",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg4."
         },
         {
           "ply": 26,
@@ -994,7 +1054,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/8/6B1/8/2N2K2/7k w - - 26 14",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 27 14",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne3."
         },
         {
           "ply": 28,
@@ -1010,7 +1071,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 28 15",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 29 15",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nf1+."
         },
         {
           "ply": 30,
@@ -1026,7 +1088,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 30 16",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 31 16",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -1047,7 +1110,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/2B2k2/8/2N5/8 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/2B2k2/8/2N5/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1063,7 +1127,8 @@
           "moveSan": "Bd3",
           "moveUci": "c4d3",
           "fenBefore": "8/8/4K3/6k1/2B5/8/2N5/8 w - - 2 2",
-          "fenAfter": "8/8/4K3/6k1/8/3B4/2N5/8 b - - 3 2"
+          "fenAfter": "8/8/4K3/6k1/8/3B4/2N5/8 b - - 3 2",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd3."
         },
         {
           "ply": 4,
@@ -1079,7 +1144,8 @@
           "moveSan": "Kf6",
           "moveUci": "e6f6",
           "fenBefore": "8/8/4K3/8/5k2/3B4/2N5/8 w - - 4 3",
-          "fenAfter": "8/8/5K2/8/5k2/3B4/2N5/8 b - - 5 3"
+          "fenAfter": "8/8/5K2/8/5k2/3B4/2N5/8 b - - 5 3",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf6."
         },
         {
           "ply": 6,
@@ -1095,7 +1161,8 @@
           "moveSan": "Ke5",
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/6k1/3B4/2N5/8 w - - 6 4",
-          "fenAfter": "8/8/8/4K3/6k1/3B4/2N5/8 b - - 7 4"
+          "fenAfter": "8/8/8/4K3/6k1/3B4/2N5/8 b - - 7 4",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 8,
@@ -1111,7 +1178,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/4K1k1/8/3B4/2N5/8 w - - 8 5",
-          "fenAfter": "8/8/8/4K1k1/8/3BN3/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/4K1k1/8/3BN3/8/8 b - - 9 5",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne3."
         },
         {
           "ply": 10,
@@ -1127,7 +1195,8 @@
           "moveSan": "Kf6",
           "moveUci": "e5f6",
           "fenBefore": "8/8/7k/4K3/8/3BN3/8/8 w - - 10 6",
-          "fenAfter": "8/8/5K1k/8/8/3BN3/8/8 b - - 11 6"
+          "fenAfter": "8/8/5K1k/8/8/3BN3/8/8 b - - 11 6",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -1143,7 +1212,8 @@
           "moveSan": "Bc2",
           "moveUci": "d3c2",
           "fenBefore": "8/8/5K2/7k/8/3BN3/8/8 w - - 12 7",
-          "fenAfter": "8/8/5K2/7k/8/4N3/2B5/8 b - - 13 7"
+          "fenAfter": "8/8/5K2/7k/8/4N3/2B5/8 b - - 13 7",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc2."
         },
         {
           "ply": 14,
@@ -1159,7 +1229,8 @@
           "moveSan": "Bf5",
           "moveUci": "c2f5",
           "fenBefore": "8/8/5K1k/8/8/4N3/2B5/8 w - - 14 8",
-          "fenAfter": "8/8/5K1k/5B2/8/4N3/8/8 b - - 15 8"
+          "fenAfter": "8/8/5K1k/5B2/8/4N3/8/8 b - - 15 8",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf5."
         },
         {
           "ply": 16,
@@ -1175,7 +1246,8 @@
           "moveSan": "Be4",
           "moveUci": "f5e4",
           "fenBefore": "8/8/5K2/5B1k/8/4N3/8/8 w - - 16 9",
-          "fenAfter": "8/8/5K2/7k/4B3/4N3/8/8 b - - 17 9"
+          "fenAfter": "8/8/5K2/7k/4B3/4N3/8/8 b - - 17 9",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be4."
         },
         {
           "ply": 18,
@@ -1191,7 +1263,8 @@
           "moveSan": "Kf5",
           "moveUci": "f6f5",
           "fenBefore": "8/8/5K2/8/4B2k/4N3/8/8 w - - 18 10",
-          "fenAfter": "8/8/8/5K2/4B2k/4N3/8/8 b - - 19 10"
+          "fenAfter": "8/8/8/5K2/4B2k/4N3/8/8 b - - 19 10",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 20,
@@ -1207,7 +1280,8 @@
           "moveSan": "Ng4",
           "moveUci": "e3g4",
           "fenBefore": "8/8/8/5K1k/4B3/4N3/8/8 w - - 20 11",
-          "fenAfter": "8/8/8/5K1k/4B1N1/8/8/8 b - - 21 11"
+          "fenAfter": "8/8/8/5K1k/4B1N1/8/8/8 b - - 21 11",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ng4."
         },
         {
           "ply": 22,
@@ -1223,7 +1297,8 @@
           "moveSan": "Kf4",
           "moveUci": "f5f4",
           "fenBefore": "8/8/8/5K2/4B1Nk/8/8/8 w - - 22 12",
-          "fenAfter": "8/8/8/8/4BKNk/8/8/8 b - - 23 12"
+          "fenAfter": "8/8/8/8/4BKNk/8/8/8 b - - 23 12",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 24,
@@ -1239,7 +1314,8 @@
           "moveSan": "Bc2",
           "moveUci": "e4c2",
           "fenBefore": "8/8/8/7k/4BKN1/8/8/8 w - - 24 13",
-          "fenAfter": "8/8/8/7k/5KN1/8/2B5/8 b - - 25 13"
+          "fenAfter": "8/8/8/7k/5KN1/8/2B5/8 b - - 25 13",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc2."
         },
         {
           "ply": 26,
@@ -1255,7 +1331,8 @@
           "moveSan": "Bg6",
           "moveUci": "c2g6",
           "fenBefore": "8/8/8/8/5KNk/8/2B5/8 w - - 26 14",
-          "fenAfter": "8/8/6B1/8/5KNk/8/8/8 b - - 27 14"
+          "fenAfter": "8/8/6B1/8/5KNk/8/8/8 b - - 27 14",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg6."
         },
         {
           "ply": 28,
@@ -1271,7 +1348,8 @@
           "moveSan": "Ne3",
           "moveUci": "g4e3",
           "fenBefore": "8/8/6B1/8/5KN1/7k/8/8 w - - 28 15",
-          "fenAfter": "8/8/6B1/8/5K2/4N2k/8/8 b - - 29 15"
+          "fenAfter": "8/8/6B1/8/5K2/4N2k/8/8 b - - 29 15",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ne3."
         },
         {
           "ply": 30,
@@ -1287,7 +1365,8 @@
           "moveSan": "Bf7",
           "moveUci": "g6f7",
           "fenBefore": "8/8/6B1/8/5K1k/4N3/8/8 w - - 30 16",
-          "fenAfter": "8/5B2/8/8/5K1k/4N3/8/8 b - - 31 16"
+          "fenAfter": "8/5B2/8/8/5K1k/4N3/8/8 b - - 31 16",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf7."
         },
         {
           "ply": 32,
@@ -1303,7 +1382,8 @@
           "moveSan": "Bh5",
           "moveUci": "f7h5",
           "fenBefore": "8/5B2/8/8/5K2/4N2k/8/8 w - - 32 17",
-          "fenAfter": "8/8/8/7B/5K2/4N2k/8/8 b - - 33 17"
+          "fenAfter": "8/8/8/7B/5K2/4N2k/8/8 b - - 33 17",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh5."
         },
         {
           "ply": 34,
@@ -1319,7 +1399,8 @@
           "moveSan": "Bf3",
           "moveUci": "h5f3",
           "fenBefore": "8/8/8/7B/5K1k/4N3/8/8 w - - 34 18",
-          "fenAfter": "8/8/8/8/5K1k/4NB2/8/8 b - - 35 18"
+          "fenAfter": "8/8/8/8/5K1k/4NB2/8/8 b - - 35 18",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf3."
         },
         {
           "ply": 36,
@@ -1335,7 +1416,8 @@
           "moveSan": "Bg4+",
           "moveUci": "f3g4",
           "fenBefore": "8/8/8/8/5K2/4NB1k/8/8 w - - 36 19",
-          "fenAfter": "8/8/8/8/5KB1/4N2k/8/8 b - - 37 19"
+          "fenAfter": "8/8/8/8/5KB1/4N2k/8/8 b - - 37 19",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bg4+."
         },
         {
           "ply": 38,
@@ -1351,7 +1433,8 @@
           "moveSan": "Kf3",
           "moveUci": "f4f3",
           "fenBefore": "8/8/8/8/5KB1/4N3/7k/8 w - - 38 20",
-          "fenAfter": "8/8/8/8/6B1/4NK2/7k/8 b - - 39 20"
+          "fenAfter": "8/8/8/8/6B1/4NK2/7k/8 b - - 39 20",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 40,
@@ -1367,7 +1450,8 @@
           "moveSan": "Kg3",
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/6B1/4NK2/8/6k1 w - - 40 21",
-          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 41 21"
+          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 41 21",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
         },
         {
           "ply": 42,
@@ -1383,7 +1467,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/6B1/4N1K1/8/7k w - - 42 22",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 43 22"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 43 22",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 44,
@@ -1399,7 +1484,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 44 23",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 45 23"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 45 23",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nf1+."
         },
         {
           "ply": 46,
@@ -1415,7 +1501,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 46 24",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 47 24"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 47 24",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -1436,7 +1523,8 @@
           "moveSan": "Nc2",
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/2B1k3/8/2N5/8 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/2B1k3/8/2N5/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Use the knight’s jump to cover several threats at once.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1452,7 +1540,8 @@
           "moveSan": "Bd3",
           "moveUci": "c4d3",
           "fenBefore": "8/8/4K3/8/2B2k2/8/2N5/8 w - - 2 2",
-          "fenAfter": "8/8/4K3/8/5k2/3B4/2N5/8 b - - 3 2"
+          "fenAfter": "8/8/4K3/8/5k2/3B4/2N5/8 b - - 3 2",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd3."
         },
         {
           "ply": 4,
@@ -1468,7 +1557,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/4K3/6k1/8/3B4/2N5/8 w - - 4 3",
-          "fenAfter": "8/8/4K3/6k1/8/3BN3/8/8 b - - 5 3"
+          "fenAfter": "8/8/4K3/6k1/8/3BN3/8/8 b - - 5 3",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 6,
@@ -1484,7 +1574,8 @@
           "moveSan": "Nd1",
           "moveUci": "e3d1",
           "fenBefore": "8/8/4K3/8/5k2/3BN3/8/8 w - - 6 4",
-          "fenAfter": "8/8/4K3/8/5k2/3B4/8/3N4 b - - 7 4"
+          "fenAfter": "8/8/4K3/8/5k2/3B4/8/3N4 b - - 7 4",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd1."
         },
         {
           "ply": 8,
@@ -1500,7 +1591,8 @@
           "moveSan": "Ne3",
           "moveUci": "d1e3",
           "fenBefore": "8/8/4K3/6k1/8/3B4/8/3N4 w - - 8 5",
-          "fenAfter": "8/8/4K3/6k1/8/3BN3/8/8 b - - 9 5"
+          "fenAfter": "8/8/4K3/6k1/8/3BN3/8/8 b - - 9 5",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the knight’s jump to cover several threats at once.\n\nPlay Ne3."
         },
         {
           "ply": 10,
@@ -1516,7 +1608,8 @@
           "moveSan": "Nd1",
           "moveUci": "e3d1",
           "fenBefore": "8/8/4K3/8/5k2/3BN3/8/8 w - - 10 6",
-          "fenAfter": "8/8/4K3/8/5k2/3B4/8/3N4 b - - 11 6"
+          "fenAfter": "8/8/4K3/8/5k2/3B4/8/3N4 b - - 11 6",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd1."
         },
         {
           "ply": 12,
@@ -1532,7 +1625,8 @@
           "moveSan": "Ke5",
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/6k1/8/3B4/8/3N4 w - - 12 7",
-          "fenAfter": "8/8/8/4K1k1/8/3B4/8/3N4 b - - 13 7"
+          "fenAfter": "8/8/8/4K1k1/8/3B4/8/3N4 b - - 13 7",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -1548,7 +1642,8 @@
           "moveSan": "Kf6",
           "moveUci": "e5f6",
           "fenBefore": "8/8/7k/4K3/8/3B4/8/3N4 w - - 14 8",
-          "fenAfter": "8/8/5K1k/8/8/3B4/8/3N4 b - - 15 8"
+          "fenAfter": "8/8/5K1k/8/8/3B4/8/3N4 b - - 15 8",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
         },
         {
           "ply": 16,
@@ -1564,7 +1659,8 @@
           "moveSan": "Ne3",
           "moveUci": "d1e3",
           "fenBefore": "8/8/5K2/7k/8/3B4/8/3N4 w - - 16 9",
-          "fenAfter": "8/8/5K2/7k/8/3BN3/8/8 b - - 17 9"
+          "fenAfter": "8/8/5K2/7k/8/3BN3/8/8 b - - 17 9",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Ne3."
         },
         {
           "ply": 18,
@@ -1580,7 +1676,8 @@
           "moveSan": "Kg6",
           "moveUci": "f6g6",
           "fenBefore": "8/8/5K2/8/7k/3BN3/8/8 w - - 18 10",
-          "fenAfter": "8/8/6K1/8/7k/3BN3/8/8 b - - 19 10"
+          "fenAfter": "8/8/6K1/8/7k/3BN3/8/8 b - - 19 10",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg6."
         },
         {
           "ply": 20,
@@ -1596,7 +1693,8 @@
           "moveSan": "Kg5",
           "moveUci": "g6g5",
           "fenBefore": "8/8/6K1/8/8/3BN1k1/8/8 w - - 20 11",
-          "fenAfter": "8/8/8/6K1/8/3BN1k1/8/8 b - - 21 11"
+          "fenAfter": "8/8/8/6K1/8/3BN1k1/8/8 b - - 21 11",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
         },
         {
           "ply": 22,
@@ -1612,7 +1710,8 @@
           "moveSan": "Nc2",
           "moveUci": "e3c2",
           "fenBefore": "8/8/8/6K1/8/3BN3/5k2/8 w - - 22 12",
-          "fenAfter": "8/8/8/6K1/8/3B4/2N2k2/8 b - - 23 12"
+          "fenAfter": "8/8/8/6K1/8/3B4/2N2k2/8 b - - 23 12",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
         },
         {
           "ply": 24,
@@ -1628,7 +1727,8 @@
           "moveSan": "Kf5",
           "moveUci": "g5f5",
           "fenBefore": "8/8/8/6K1/8/3B1k2/2N5/8 w - - 24 13",
-          "fenAfter": "8/8/8/5K2/8/3B1k2/2N5/8 b - - 25 13"
+          "fenAfter": "8/8/8/5K2/8/3B1k2/2N5/8 b - - 25 13",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 26,
@@ -1644,7 +1744,8 @@
           "moveSan": "Be2",
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/5K2/8/3B2k1/2N5/8 w - - 26 14",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 27 14"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N1B3/8 b - - 27 14",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be2."
         },
         {
           "ply": 28,
@@ -1660,7 +1761,8 @@
           "moveSan": "Bg4",
           "moveUci": "e2g4",
           "fenBefore": "8/8/8/5K2/8/8/2N1Bk2/8 w - - 28 15",
-          "fenAfter": "8/8/8/5K2/6B1/8/2N2k2/8 b - - 29 15"
+          "fenAfter": "8/8/8/5K2/6B1/8/2N2k2/8 b - - 29 15",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg4."
         },
         {
           "ply": 30,
@@ -1676,7 +1778,8 @@
           "moveSan": "Bd1",
           "moveUci": "g4d1",
           "fenBefore": "8/8/8/5K2/6B1/6k1/2N5/8 w - - 30 16",
-          "fenAfter": "8/8/8/5K2/8/6k1/2N5/3B4 b - - 31 16"
+          "fenAfter": "8/8/8/5K2/8/6k1/2N5/3B4 b - - 31 16",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd1."
         },
         {
           "ply": 32,
@@ -1692,7 +1795,8 @@
           "moveSan": "Kg4",
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/5K2/8/8/2N2k2/3B4 w - - 32 17",
-          "fenAfter": "8/8/8/8/6K1/8/2N2k2/3B4 b - - 33 17"
+          "fenAfter": "8/8/8/8/6K1/8/2N2k2/3B4 b - - 33 17",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 34,
@@ -1708,7 +1812,8 @@
           "moveSan": "Be2",
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/6K1/8/2N3k1/3B4 w - - 34 18",
-          "fenAfter": "8/8/8/8/6K1/8/2N1B1k1/8 b - - 35 18"
+          "fenAfter": "8/8/8/8/6K1/8/2N1B1k1/8 b - - 35 18",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be2."
         },
         {
           "ply": 36,
@@ -1724,7 +1829,8 @@
           "moveSan": "Bf3",
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/8/6K1/8/2N1Bk2/8 w - - 36 19",
-          "fenAfter": "8/8/8/8/6K1/5B2/2N2k2/8 b - - 37 19"
+          "fenAfter": "8/8/8/8/6K1/5B2/2N2k2/8 b - - 37 19",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
         },
         {
           "ply": 38,
@@ -1740,7 +1846,8 @@
           "moveSan": "Kg3",
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/8/6K1/5B2/2N5/5k2 w - - 38 20",
-          "fenAfter": "8/8/8/8/8/5BK1/2N5/5k2 b - - 39 20"
+          "fenAfter": "8/8/8/8/8/5BK1/2N5/5k2 b - - 39 20",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kg3."
         },
         {
           "ply": 40,
@@ -1756,7 +1863,8 @@
           "moveSan": "Bh5",
           "moveUci": "f3h5",
           "fenBefore": "8/8/8/8/8/5BK1/2N5/6k1 w - - 40 21",
-          "fenAfter": "8/8/8/7B/8/6K1/2N5/6k1 b - - 41 21"
+          "fenAfter": "8/8/8/7B/8/6K1/2N5/6k1 b - - 41 21",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh5."
         },
         {
           "ply": 42,
@@ -1772,7 +1880,8 @@
           "moveSan": "Bg4",
           "moveUci": "h5g4",
           "fenBefore": "8/8/8/7B/8/6K1/2N5/5k2 w - - 42 22",
-          "fenAfter": "8/8/8/8/6B1/6K1/2N5/5k2 b - - 43 22"
+          "fenAfter": "8/8/8/8/6B1/6K1/2N5/5k2 b - - 43 22",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg4."
         },
         {
           "ply": 44,
@@ -1788,7 +1897,8 @@
           "moveSan": "Ne3",
           "moveUci": "c2e3",
           "fenBefore": "8/8/8/8/6B1/6K1/2N5/6k1 w - - 44 23",
-          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 45 23"
+          "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 45 23",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 46,
@@ -1804,7 +1914,8 @@
           "moveSan": "Kf2",
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/6B1/4N1K1/8/7k w - - 46 24",
-          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 47 24"
+          "fenAfter": "8/8/8/8/6B1/4N3/5K2/7k b - - 47 24",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kf2."
         },
         {
           "ply": 48,
@@ -1820,7 +1931,8 @@
           "moveSan": "Nf1+",
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 48 25",
-          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 49 25"
+          "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 49 25",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nf1+."
         },
         {
           "ply": 50,
@@ -1836,7 +1948,8 @@
           "moveSan": "Bf3#",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6B1/8/5K2/5N1k w - - 50 26",
-          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 51 26"
+          "fenAfter": "8/8/8/8/8/5B2/5K2/5N1k b - - 51 26",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -1857,7 +1970,8 @@
           "moveSan": "Nd2",
           "moveUci": "c4d2",
           "fenBefore": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
-          "fenAfter": "6k1/8/4K3/8/3B4/8/3N4/8 b - - 1 1"
+          "fenAfter": "6k1/8/4K3/8/3B4/8/3N4/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -1873,7 +1987,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "8/7k/4K3/8/3B4/8/3N4/8 w - - 2 2",
-          "fenAfter": "8/7k/4K3/8/3BN3/8/8/8 b - - 3 2"
+          "fenAfter": "8/7k/4K3/8/3BN3/8/8/8 b - - 3 2",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 4,
@@ -1889,7 +2004,8 @@
           "moveSan": "Be5",
           "moveUci": "d4e5",
           "fenBefore": "8/8/4K1k1/8/3BN3/8/8/8 w - - 4 3",
-          "fenAfter": "8/8/4K1k1/4B3/4N3/8/8/8 b - - 5 3"
+          "fenAfter": "8/8/4K1k1/4B3/4N3/8/8/8 b - - 5 3",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 6,
@@ -1905,7 +2021,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/7k/4K3/4B3/4N3/8/8/8 w - - 6 4",
-          "fenAfter": "8/7k/8/4BK2/4N3/8/8/8 b - - 7 4"
+          "fenAfter": "8/7k/8/4BK2/4N3/8/8/8 b - - 7 4",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 8,
@@ -1921,7 +2038,8 @@
           "moveSan": "Nd2",
           "moveUci": "e4d2",
           "fenBefore": "8/8/7k/4BK2/4N3/8/8/8 w - - 8 5",
-          "fenAfter": "8/8/7k/4BK2/8/8/3N4/8 b - - 9 5"
+          "fenAfter": "8/8/7k/4BK2/8/8/3N4/8 b - - 9 5",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
         },
         {
           "ply": 10,
@@ -1937,7 +2055,8 @@
           "moveSan": "Bd4",
           "moveUci": "e5d4",
           "fenBefore": "8/7k/8/4BK2/8/8/3N4/8 w - - 10 6",
-          "fenAfter": "8/7k/8/5K2/3B4/8/3N4/8 b - - 11 6"
+          "fenAfter": "8/7k/8/5K2/3B4/8/3N4/8 b - - 11 6",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd4."
         },
         {
           "ply": 12,
@@ -1953,7 +2072,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "6k1/8/8/5K2/3B4/8/3N4/8 w - - 12 7",
-          "fenAfter": "6k1/8/8/5K2/3BN3/8/8/8 b - - 13 7"
+          "fenAfter": "6k1/8/8/5K2/3BN3/8/8/8 b - - 13 7",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne4."
         },
         {
           "ply": 14,
@@ -1969,7 +2089,8 @@
           "moveSan": "Bf6",
           "moveUci": "d4f6",
           "fenBefore": "8/5k2/8/5K2/3BN3/8/8/8 w - - 14 8",
-          "fenAfter": "8/5k2/5B2/5K2/4N3/8/8/8 b - - 15 8"
+          "fenAfter": "8/5k2/5B2/5K2/4N3/8/8/8 b - - 15 8",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
         },
         {
           "ply": 16,
@@ -1985,7 +2106,8 @@
           "moveSan": "Ke6",
           "moveUci": "f5e6",
           "fenBefore": "4k3/8/5B2/5K2/4N3/8/8/8 w - - 16 9",
-          "fenAfter": "4k3/8/4KB2/8/4N3/8/8/8 b - - 17 9"
+          "fenAfter": "4k3/8/4KB2/8/4N3/8/8/8 b - - 17 9",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke6."
         },
         {
           "ply": 18,
@@ -2001,7 +2123,8 @@
           "moveSan": "Nd6",
           "moveUci": "e4d6",
           "fenBefore": "5k2/8/4KB2/8/4N3/8/8/8 w - - 18 10",
-          "fenAfter": "5k2/8/3NKB2/8/8/8/8/8 b - - 19 10"
+          "fenAfter": "5k2/8/3NKB2/8/8/8/8/8 b - - 19 10",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd6."
         },
         {
           "ply": 20,
@@ -2017,7 +2140,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "6k1/8/3NKB2/8/8/8/8/8 w - - 20 11",
-          "fenAfter": "6k1/8/3N1B2/5K2/8/8/8/8 b - - 21 11"
+          "fenAfter": "6k1/8/3N1B2/5K2/8/8/8/8 b - - 21 11",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
         },
         {
           "ply": 22,
@@ -2033,7 +2157,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/7k/3N1B2/5K2/8/8/8/8 w - - 22 12",
-          "fenAfter": "8/7k/3N1B2/6K1/8/8/8/8 b - - 23 12"
+          "fenAfter": "8/7k/3N1B2/6K1/8/8/8/8 b - - 23 12",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg5."
         },
         {
           "ply": 24,
@@ -2049,7 +2174,8 @@
           "moveSan": "Kg6",
           "moveUci": "g5g6",
           "fenBefore": "6k1/8/3N1B2/6K1/8/8/8/8 w - - 24 13",
-          "fenAfter": "6k1/8/3N1BK1/8/8/8/8/8 b - - 25 13"
+          "fenAfter": "6k1/8/3N1BK1/8/8/8/8/8 b - - 25 13",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg6."
         },
         {
           "ply": 26,
@@ -2065,7 +2191,8 @@
           "moveSan": "Bh4",
           "moveUci": "f6h4",
           "fenBefore": "5k2/8/3N1BK1/8/8/8/8/8 w - - 26 14",
-          "fenAfter": "5k2/8/3N2K1/8/7B/8/8/8 b - - 27 14"
+          "fenAfter": "5k2/8/3N2K1/8/7B/8/8/8 b - - 27 14",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
         },
         {
           "ply": 28,
@@ -2081,7 +2208,8 @@
           "moveSan": "Be7",
           "moveUci": "h4e7",
           "fenBefore": "6k1/8/3N2K1/8/7B/8/8/8 w - - 28 15",
-          "fenAfter": "6k1/4B3/3N2K1/8/8/8/8/8 b - - 29 15"
+          "fenAfter": "6k1/4B3/3N2K1/8/8/8/8/8 b - - 29 15",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be7."
         },
         {
           "ply": 30,
@@ -2097,7 +2225,8 @@
           "moveSan": "Nf7+",
           "moveUci": "d6f7",
           "fenBefore": "7k/4B3/3N2K1/8/8/8/8/8 w - - 30 16",
-          "fenAfter": "7k/4BN2/6K1/8/8/8/8/8 b - - 31 16"
+          "fenAfter": "7k/4BN2/6K1/8/8/8/8/8 b - - 31 16",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nf7+."
         },
         {
           "ply": 32,
@@ -2113,7 +2242,8 @@
           "moveSan": "Nh6+",
           "moveUci": "f7h6",
           "fenBefore": "6k1/4BN2/6K1/8/8/8/8/8 w - - 32 17",
-          "fenAfter": "6k1/4B3/6KN/8/8/8/8/8 b - - 33 17"
+          "fenAfter": "6k1/4B3/6KN/8/8/8/8/8 b - - 33 17",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nh6+."
         },
         {
           "ply": 34,
@@ -2129,7 +2259,8 @@
           "moveSan": "Bf6#",
           "moveUci": "e7f6",
           "fenBefore": "7k/4B3/6KN/8/8/8/8/8 w - - 34 18",
-          "fenAfter": "7k/8/5BKN/8/8/8/8/8 b - - 35 18"
+          "fenAfter": "7k/8/5BKN/8/8/8/8/8 b - - 35 18",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Bf6#."
         }
       ],
       "planCheckpoints": [],
@@ -2150,7 +2281,8 @@
           "moveSan": "Nd2",
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/3B4/8/3N2k1/8 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/3B4/8/3N2k1/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -2166,7 +2298,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/3B4/7k/3N4/8 w - - 2 2",
-          "fenAfter": "8/8/8/5K2/3B4/7k/3N4/8 b - - 3 2"
+          "fenAfter": "8/8/8/5K2/3B4/7k/3N4/8 b - - 3 2",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kf5."
         },
         {
           "ply": 4,
@@ -2182,7 +2315,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/8/8/5K2/3B4/6k1/3N4/8 w - - 4 3",
-          "fenAfter": "8/8/8/6K1/3B4/6k1/3N4/8 b - - 5 3"
+          "fenAfter": "8/8/8/6K1/3B4/6k1/3N4/8 b - - 5 3",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg5."
         },
         {
           "ply": 6,
@@ -2198,7 +2332,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "8/8/8/6K1/3B4/7k/3N4/8 w - - 6 4",
-          "fenAfter": "8/8/8/6K1/3BN3/7k/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/6K1/3BN3/7k/8/8 b - - 7 4",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ne4."
         },
         {
           "ply": 8,
@@ -2214,7 +2349,8 @@
           "moveSan": "Kg4",
           "moveUci": "g5g4",
           "fenBefore": "8/8/8/6K1/3BN3/8/7k/8 w - - 8 5",
-          "fenAfter": "8/8/8/8/3BN1K1/8/7k/8 b - - 9 5"
+          "fenAfter": "8/8/8/8/3BN1K1/8/7k/8 b - - 9 5",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 10,
@@ -2230,7 +2366,8 @@
           "moveSan": "Be5",
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/8/3BN1K1/8/6k1/8 w - - 10 6",
-          "fenAfter": "8/8/8/4B3/4N1K1/8/6k1/8 b - - 11 6"
+          "fenAfter": "8/8/8/4B3/4N1K1/8/6k1/8 b - - 11 6",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 12,
@@ -2246,7 +2383,8 @@
           "moveSan": "Kf3",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/4B3/4N1K1/8/8/5k2 w - - 12 7",
-          "fenAfter": "8/8/8/4B3/4N3/5K2/8/5k2 b - - 13 7"
+          "fenAfter": "8/8/8/4B3/4N3/5K2/8/5k2 b - - 13 7",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -2262,7 +2400,8 @@
           "moveSan": "Bd4",
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4B3/4N3/5K2/8/4k3 w - - 14 8",
-          "fenAfter": "8/8/8/8/3BN3/5K2/8/4k3 b - - 15 8"
+          "fenAfter": "8/8/8/8/3BN3/5K2/8/4k3 b - - 15 8",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd4."
         },
         {
           "ply": 16,
@@ -2278,7 +2417,8 @@
           "moveSan": "Ba7",
           "moveUci": "d4a7",
           "fenBefore": "8/8/8/8/3BN3/5K2/8/5k2 w - - 16 9",
-          "fenAfter": "8/B7/8/8/4N3/5K2/8/5k2 b - - 17 9"
+          "fenAfter": "8/B7/8/8/4N3/5K2/8/5k2 b - - 17 9",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba7."
         },
         {
           "ply": 18,
@@ -2294,7 +2434,8 @@
           "moveSan": "Be3",
           "moveUci": "a7e3",
           "fenBefore": "8/B7/8/8/4N3/5K2/8/4k3 w - - 18 10",
-          "fenAfter": "8/8/8/8/4N3/4BK2/8/4k3 b - - 19 10"
+          "fenAfter": "8/8/8/8/4N3/4BK2/8/4k3 b - - 19 10",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
         },
         {
           "ply": 20,
@@ -2310,7 +2451,8 @@
           "moveSan": "Ng3+",
           "moveUci": "e4g3",
           "fenBefore": "8/8/8/8/4N3/4BK2/8/5k2 w - - 20 11",
-          "fenAfter": "8/8/8/8/8/4BKN1/8/5k2 b - - 21 11"
+          "fenAfter": "8/8/8/8/8/4BKN1/8/5k2 b - - 21 11",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ng3+."
         },
         {
           "ply": 22,
@@ -2326,7 +2468,8 @@
           "moveSan": "Ne4",
           "moveUci": "g3e4",
           "fenBefore": "8/8/8/8/8/4BKN1/8/4k3 w - - 22 12",
-          "fenAfter": "8/8/8/8/4N3/4BK2/8/4k3 b - - 23 12"
+          "fenAfter": "8/8/8/8/4N3/4BK2/8/4k3 b - - 23 12",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ne4."
         },
         {
           "ply": 24,
@@ -2342,7 +2485,8 @@
           "moveSan": "Bd2",
           "moveUci": "e3d2",
           "fenBefore": "8/8/8/8/4N3/4BK2/8/3k4 w - - 24 13",
-          "fenAfter": "8/8/8/8/4N3/5K2/3B4/3k4 b - - 25 13"
+          "fenAfter": "8/8/8/8/4N3/5K2/3B4/3k4 b - - 25 13",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd2."
         },
         {
           "ply": 26,
@@ -2358,7 +2502,8 @@
           "moveSan": "Ke3",
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/8/4N3/5K2/2kB4/8 w - - 26 14",
-          "fenAfter": "8/8/8/8/4N3/4K3/2kB4/8 b - - 27 14"
+          "fenAfter": "8/8/8/8/4N3/4K3/2kB4/8 b - - 27 14",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Ke3."
         },
         {
           "ply": 28,
@@ -2374,7 +2519,8 @@
           "moveSan": "Kd4",
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/4N3/1k2K3/3B4/8 w - - 28 15",
-          "fenAfter": "8/8/8/8/3KN3/1k6/3B4/8 b - - 29 15"
+          "fenAfter": "8/8/8/8/3KN3/1k6/3B4/8 b - - 29 15",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 30,
@@ -2390,7 +2536,8 @@
           "moveSan": "Bc3",
           "moveUci": "d2c3",
           "fenBefore": "8/8/8/8/3KN3/8/2kB4/8 w - - 30 16",
-          "fenAfter": "8/8/8/8/3KN3/2B5/2k5/8 b - - 31 16"
+          "fenAfter": "8/8/8/8/3KN3/2B5/2k5/8 b - - 31 16",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc3."
         },
         {
           "ply": 32,
@@ -2406,7 +2553,8 @@
           "moveSan": "Kd3",
           "moveUci": "d4d3",
           "fenBefore": "8/8/8/8/3KN3/1kB5/8/8 w - - 32 17",
-          "fenAfter": "8/8/8/8/4N3/1kBK4/8/8 b - - 33 17"
+          "fenAfter": "8/8/8/8/4N3/1kBK4/8/8 b - - 33 17",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 34,
@@ -2422,7 +2570,8 @@
           "moveSan": "Kc4",
           "moveUci": "d3c4",
           "fenBefore": "8/8/8/8/k3N3/2BK4/8/8 w - - 34 18",
-          "fenAfter": "8/8/8/8/k1K1N3/2B5/8/8 b - - 35 18"
+          "fenAfter": "8/8/8/8/k1K1N3/2B5/8/8 b - - 35 18",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 36,
@@ -2438,7 +2587,8 @@
           "moveSan": "Nc5",
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/2K1N3/k1B5/8/8 w - - 36 19",
-          "fenAfter": "8/8/8/2N5/2K5/k1B5/8/8 b - - 37 19"
+          "fenAfter": "8/8/8/2N5/2K5/k1B5/8/8 b - - 37 19",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Nc5."
         },
         {
           "ply": 38,
@@ -2454,7 +2604,8 @@
           "moveSan": "Kd3",
           "moveUci": "c4d3",
           "fenBefore": "8/8/8/2N5/2K5/2B5/k7/8 w - - 38 20",
-          "fenAfter": "8/8/8/2N5/8/2BK4/k7/8 b - - 39 20"
+          "fenAfter": "8/8/8/2N5/8/2BK4/k7/8 b - - 39 20",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
         },
         {
           "ply": 40,
@@ -2470,7 +2621,8 @@
           "moveSan": "Kd2",
           "moveUci": "d3d2",
           "fenBefore": "8/8/8/2N5/8/2BK4/8/1k6 w - - 40 21",
-          "fenAfter": "8/8/8/2N5/8/2B5/3K4/1k6 b - - 41 21"
+          "fenAfter": "8/8/8/2N5/8/2B5/3K4/1k6 b - - 41 21",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 42,
@@ -2486,7 +2638,8 @@
           "moveSan": "Kc2",
           "moveUci": "d2c2",
           "fenBefore": "8/8/8/2N5/8/2B5/k2K4/8 w - - 42 22",
-          "fenAfter": "8/8/8/2N5/8/2B5/k1K5/8 b - - 43 22"
+          "fenAfter": "8/8/8/2N5/8/2B5/k1K5/8 b - - 43 22",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 44,
@@ -2502,7 +2655,8 @@
           "moveSan": "Bd2",
           "moveUci": "c3d2",
           "fenBefore": "8/8/8/2N5/8/k1B5/2K5/8 w - - 44 23",
-          "fenAfter": "8/8/8/2N5/8/k7/2KB4/8 b - - 45 23"
+          "fenAfter": "8/8/8/2N5/8/k7/2KB4/8 b - - 45 23",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd2."
         },
         {
           "ply": 46,
@@ -2518,7 +2672,8 @@
           "moveSan": "Bb4",
           "moveUci": "d2b4",
           "fenBefore": "8/8/8/2N5/8/8/k1KB4/8 w - - 46 24",
-          "fenAfter": "8/8/8/2N5/1B6/8/k1K5/8 b - - 47 24"
+          "fenAfter": "8/8/8/2N5/1B6/8/k1K5/8 b - - 47 24",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bb4."
         },
         {
           "ply": 48,
@@ -2534,7 +2689,8 @@
           "moveSan": "Nd3",
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/1B6/8/2K5/k7 w - - 48 25",
-          "fenAfter": "8/8/8/8/1B6/3N4/2K5/k7 b - - 49 25"
+          "fenAfter": "8/8/8/8/1B6/3N4/2K5/k7 b - - 49 25",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 50,
@@ -2550,7 +2706,8 @@
           "moveSan": "Nc1+",
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/1B6/3N4/k1K5/8 w - - 50 26",
-          "fenAfter": "8/8/8/8/1B6/8/k1K5/2N5 b - - 51 26"
+          "fenAfter": "8/8/8/8/1B6/8/k1K5/2N5 b - - 51 26",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the check to gain a tempo and tighten the net.\n\nPlay Nc1+."
         },
         {
           "ply": 52,
@@ -2566,7 +2723,8 @@
           "moveSan": "Bc3#",
           "moveUci": "b4c3",
           "fenBefore": "8/8/8/8/1B6/8/2K5/k1N5 w - - 52 27",
-          "fenAfter": "8/8/8/8/8/2B5/2K5/k1N5 b - - 53 27"
+          "fenAfter": "8/8/8/8/8/2B5/2K5/k1N5 b - - 53 27",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Bc3#."
         }
       ],
       "planCheckpoints": [],
@@ -2587,7 +2745,8 @@
           "moveSan": "Be5",
           "moveUci": "d4e5",
           "fenBefore": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/4K3/4B3/2N1k3/8/8/8 b - - 1 1"
+          "fenAfter": "8/8/4K3/4B3/2N1k3/8/8/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 2,
@@ -2603,7 +2762,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/4B3/2N5/5k2/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/4BK2/2N5/5k2/8/8 b - - 3 2"
+          "fenAfter": "8/8/8/4BK2/2N5/5k2/8/8 b - - 3 2",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 4,
@@ -2619,7 +2779,8 @@
           "moveSan": "Kf4",
           "moveUci": "f5f4",
           "fenBefore": "8/8/8/4BK2/2N5/8/6k1/8 w - - 4 3",
-          "fenAfter": "8/8/8/4B3/2N2K2/8/6k1/8 b - - 5 3"
+          "fenAfter": "8/8/8/4B3/2N2K2/8/6k1/8 b - - 5 3",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf4."
         },
         {
           "ply": 6,
@@ -2635,7 +2796,8 @@
           "moveSan": "Ne3",
           "moveUci": "c4e3",
           "fenBefore": "8/8/8/4B3/2N2K2/8/5k2/8 w - - 6 4",
-          "fenAfter": "8/8/8/4B3/5K2/4N3/5k2/8 b - - 7 4"
+          "fenAfter": "8/8/8/4B3/5K2/4N3/5k2/8 b - - 7 4",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 8,
@@ -2651,7 +2813,8 @@
           "moveSan": "Ke4",
           "moveUci": "f4e4",
           "fenBefore": "8/8/8/4B3/5K2/4N3/4k3/8 w - - 8 5",
-          "fenAfter": "8/8/8/4B3/4K3/4N3/4k3/8 b - - 9 5"
+          "fenAfter": "8/8/8/4B3/4K3/4N3/4k3/8 b - - 9 5",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Ke4."
         },
         {
           "ply": 10,
@@ -2667,7 +2830,8 @@
           "moveSan": "Bf4",
           "moveUci": "e5f4",
           "fenBefore": "8/8/8/4B3/4K3/4N3/5k2/8 w - - 10 6",
-          "fenAfter": "8/8/8/8/4KB2/4N3/5k2/8 b - - 11 6"
+          "fenAfter": "8/8/8/8/4KB2/4N3/5k2/8 b - - 11 6",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf4."
         },
         {
           "ply": 12,
@@ -2683,7 +2847,8 @@
           "moveSan": "Kd3",
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4KB2/4N3/8/4k3 w - - 12 7",
-          "fenAfter": "8/8/8/8/5B2/3KN3/8/4k3 b - - 13 7"
+          "fenAfter": "8/8/8/8/5B2/3KN3/8/4k3 b - - 13 7",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
         },
         {
           "ply": 14,
@@ -2699,7 +2864,8 @@
           "moveSan": "Ke4",
           "moveUci": "d3e4",
           "fenBefore": "8/8/8/8/5B2/3KN3/5k2/8 w - - 14 8",
-          "fenAfter": "8/8/8/8/4KB2/4N3/5k2/8 b - - 15 8"
+          "fenAfter": "8/8/8/8/4KB2/4N3/5k2/8 b - - 15 8",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 16,
@@ -2715,7 +2881,8 @@
           "moveSan": "Ng4",
           "moveUci": "e3g4",
           "fenBefore": "8/8/8/8/4KB2/4N3/4k3/8 w - - 16 9",
-          "fenAfter": "8/8/8/8/4KBN1/8/4k3/8 b - - 17 9"
+          "fenAfter": "8/8/8/8/4KBN1/8/4k3/8 b - - 17 9",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ng4."
         },
         {
           "ply": 18,
@@ -2731,7 +2898,8 @@
           "moveSan": "Kf3",
           "moveUci": "e4f3",
           "fenBefore": "8/8/8/8/4KBN1/8/8/5k2 w - - 18 10",
-          "fenAfter": "8/8/8/8/5BN1/5K2/8/5k2 b - - 19 10"
+          "fenAfter": "8/8/8/8/5BN1/5K2/8/5k2 b - - 19 10",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
         },
         {
           "ply": 20,
@@ -2747,7 +2915,8 @@
           "moveSan": "Be3",
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/8/5BN1/5K2/8/4k3 w - - 20 11",
-          "fenAfter": "8/8/8/8/6N1/4BK2/8/4k3 b - - 21 11"
+          "fenAfter": "8/8/8/8/6N1/4BK2/8/4k3 b - - 21 11",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Be3."
         },
         {
           "ply": 22,
@@ -2763,7 +2932,8 @@
           "moveSan": "Ke4",
           "moveUci": "f3e4",
           "fenBefore": "8/8/8/8/6N1/4BK2/8/3k4 w - - 22 12",
-          "fenAfter": "8/8/8/8/4K1N1/4B3/8/3k4 b - - 23 12"
+          "fenAfter": "8/8/8/8/4K1N1/4B3/8/3k4 b - - 23 12",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 24,
@@ -2779,7 +2949,8 @@
           "moveSan": "Nh2",
           "moveUci": "g4h2",
           "fenBefore": "8/8/8/8/4K1N1/4B3/4k3/8 w - - 24 13",
-          "fenAfter": "8/8/8/8/4K3/4B3/4k2N/8 b - - 25 13"
+          "fenAfter": "8/8/8/8/4K3/4B3/4k2N/8 b - - 25 13",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nh2."
         },
         {
           "ply": 26,
@@ -2795,7 +2966,8 @@
           "moveSan": "Kd3",
           "moveUci": "e4d3",
           "fenBefore": "8/8/8/8/4K3/4B3/7N/4k3 w - - 26 14",
-          "fenAfter": "8/8/8/8/8/3KB3/7N/4k3 b - - 27 14"
+          "fenAfter": "8/8/8/8/8/3KB3/7N/4k3 b - - 27 14",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd3."
         },
         {
           "ply": 28,
@@ -2811,7 +2983,8 @@
           "moveSan": "Nf1",
           "moveUci": "h2f1",
           "fenBefore": "8/8/8/8/8/3KB3/7N/3k4 w - - 28 15",
-          "fenAfter": "8/8/8/8/8/3KB3/8/3k1N2 b - - 29 15"
+          "fenAfter": "8/8/8/8/8/3KB3/8/3k1N2 b - - 29 15",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf1."
         },
         {
           "ply": 30,
@@ -2827,7 +3000,8 @@
           "moveSan": "Ng3",
           "moveUci": "f1g3",
           "fenBefore": "8/8/8/8/8/3KB3/8/4kN2 w - - 30 16",
-          "fenAfter": "8/8/8/8/8/3KB1N1/8/4k3 b - - 31 16"
+          "fenAfter": "8/8/8/8/8/3KB1N1/8/4k3 b - - 31 16",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng3."
         },
         {
           "ply": 32,
@@ -2843,7 +3017,8 @@
           "moveSan": "Bb6",
           "moveUci": "e3b6",
           "fenBefore": "8/8/8/8/8/3KB1N1/8/3k4 w - - 32 17",
-          "fenAfter": "8/8/1B6/8/8/3K2N1/8/3k4 b - - 33 17"
+          "fenAfter": "8/8/1B6/8/8/3K2N1/8/3k4 b - - 33 17",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb6."
         },
         {
           "ply": 34,
@@ -2859,7 +3034,8 @@
           "moveSan": "Bd4",
           "moveUci": "b6d4",
           "fenBefore": "8/8/1B6/8/8/3K2N1/8/4k3 w - - 34 18",
-          "fenAfter": "8/8/8/8/3B4/3K2N1/8/4k3 b - - 35 18"
+          "fenAfter": "8/8/8/8/3B4/3K2N1/8/4k3 b - - 35 18",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd4."
         },
         {
           "ply": 36,
@@ -2875,7 +3051,8 @@
           "moveSan": "Bc3",
           "moveUci": "d4c3",
           "fenBefore": "8/8/8/8/3B4/3K2N1/8/3k4 w - - 36 19",
-          "fenAfter": "8/8/8/8/8/2BK2N1/8/3k4 b - - 37 19"
+          "fenAfter": "8/8/8/8/8/2BK2N1/8/3k4 b - - 37 19",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc3."
         },
         {
           "ply": 38,
@@ -2891,7 +3068,8 @@
           "moveSan": "Ne4",
           "moveUci": "g3e4",
           "fenBefore": "8/8/8/8/8/2BK2N1/8/2k5 w - - 38 20",
-          "fenAfter": "8/8/8/8/4N3/2BK4/8/2k5 b - - 39 20"
+          "fenAfter": "8/8/8/8/4N3/2BK4/8/2k5 b - - 39 20",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 40,
@@ -2907,7 +3085,8 @@
           "moveSan": "Bb4",
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/4N3/2BK4/8/3k4 w - - 40 21",
-          "fenAfter": "8/8/8/8/1B2N3/3K4/8/3k4 b - - 41 21"
+          "fenAfter": "8/8/8/8/1B2N3/3K4/8/3k4 b - - 41 21",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bb4."
         },
         {
           "ply": 42,
@@ -2923,7 +3102,8 @@
           "moveSan": "Bd2+",
           "moveUci": "b4d2",
           "fenBefore": "8/8/8/8/1B2N3/3K4/8/2k5 w - - 42 22",
-          "fenAfter": "8/8/8/8/4N3/3K4/3B4/2k5 b - - 43 22"
+          "fenAfter": "8/8/8/8/4N3/3K4/3B4/2k5 b - - 43 22",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bd2+."
         },
         {
           "ply": 44,
@@ -2939,7 +3119,8 @@
           "moveSan": "Nc5",
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/4N3/3K4/1k1B4/8 w - - 44 23",
-          "fenAfter": "8/8/8/2N5/8/3K4/1k1B4/8 b - - 45 23"
+          "fenAfter": "8/8/8/2N5/8/3K4/1k1B4/8 b - - 45 23",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc5."
         },
         {
           "ply": 46,
@@ -2955,7 +3136,8 @@
           "moveSan": "Bc1",
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/2N5/8/3K4/k2B4/8 w - - 46 24",
-          "fenAfter": "8/8/8/2N5/8/3K4/k7/2B5 b - - 47 24"
+          "fenAfter": "8/8/8/2N5/8/3K4/k7/2B5 b - - 47 24",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc1."
         },
         {
           "ply": 48,
@@ -2971,7 +3153,8 @@
           "moveSan": "Kd2",
           "moveUci": "d3d2",
           "fenBefore": "8/8/8/2N5/8/3K4/8/1kB5 w - - 48 25",
-          "fenAfter": "8/8/8/2N5/8/8/3K4/1kB5 b - - 49 25"
+          "fenAfter": "8/8/8/2N5/8/8/3K4/1kB5 b - - 49 25",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kd2."
         },
         {
           "ply": 50,
@@ -2987,7 +3170,8 @@
           "moveSan": "Kc2",
           "moveUci": "d2c2",
           "fenBefore": "8/8/8/2N5/8/8/3K4/k1B5 w - - 50 26",
-          "fenAfter": "8/8/8/2N5/8/8/2K5/k1B5 b - - 51 26"
+          "fenAfter": "8/8/8/2N5/8/8/2K5/k1B5 b - - 51 26",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 52,
@@ -3003,7 +3187,8 @@
           "moveSan": "Nd3",
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/8/k1K5/2B5 w - - 52 27",
-          "fenAfter": "8/8/8/8/8/3N4/k1K5/2B5 b - - 53 27"
+          "fenAfter": "8/8/8/8/8/3N4/k1K5/2B5 b - - 53 27",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd3."
         },
         {
           "ply": 54,
@@ -3019,7 +3204,8 @@
           "moveSan": "Bb2+",
           "moveUci": "c1b2",
           "fenBefore": "8/8/8/8/8/3N4/2K5/k1B5 w - - 54 28",
-          "fenAfter": "8/8/8/8/8/3N4/1BK5/k7 b - - 55 28"
+          "fenAfter": "8/8/8/8/8/3N4/1BK5/k7 b - - 55 28",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Give check and make the king move before it can organise any counterplay.\n\nPlay Bb2+."
         },
         {
           "ply": 56,
@@ -3035,7 +3221,8 @@
           "moveSan": "Nc1#",
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/3N4/kBK5/8 w - - 56 29",
-          "fenAfter": "8/8/8/8/8/8/kBK5/2N5 b - - 57 29"
+          "fenAfter": "8/8/8/8/8/8/kBK5/2N5 b - - 57 29",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Nc1#."
         }
       ],
       "planCheckpoints": [],
@@ -3056,7 +3243,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
-          "fenAfter": "8/8/8/5K2/2NB4/5k2/8/8 b - - 1 1"
+          "fenAfter": "8/8/8/5K2/2NB4/5k2/8/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -3072,7 +3260,8 @@
           "moveSan": "Nd2",
           "moveUci": "c4d2",
           "fenBefore": "8/8/8/5K2/2NB4/6k1/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/5K2/3B4/6k1/3N4/8 b - - 3 2"
+          "fenAfter": "8/8/8/5K2/3B4/6k1/3N4/8 b - - 3 2",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
         },
         {
           "ply": 4,
@@ -3088,7 +3277,8 @@
           "moveSan": "Bb6",
           "moveUci": "d4b6",
           "fenBefore": "8/8/8/5K2/3B4/7k/3N4/8 w - - 4 3",
-          "fenAfter": "8/8/1B6/5K2/8/7k/3N4/8 b - - 5 3"
+          "fenAfter": "8/8/1B6/5K2/8/7k/3N4/8 b - - 5 3",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb6."
         },
         {
           "ply": 6,
@@ -3104,7 +3294,8 @@
           "moveSan": "Kf4",
           "moveUci": "f5f4",
           "fenBefore": "8/8/1B6/5K2/8/8/3N2k1/8 w - - 6 4",
-          "fenAfter": "8/8/1B6/8/5K2/8/3N2k1/8 b - - 7 4"
+          "fenAfter": "8/8/1B6/8/5K2/8/3N2k1/8 b - - 7 4",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kf4."
         },
         {
           "ply": 8,
@@ -3120,7 +3311,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "8/8/1B6/8/5K2/7k/3N4/8 w - - 8 5",
-          "fenAfter": "8/8/1B6/8/4NK2/7k/8/8 b - - 9 5"
+          "fenAfter": "8/8/1B6/8/4NK2/7k/8/8 b - - 9 5",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Ne4."
         },
         {
           "ply": 10,
@@ -3136,7 +3328,8 @@
           "moveSan": "Nf2",
           "moveUci": "e4f2",
           "fenBefore": "8/8/1B6/8/4NK2/8/6k1/8 w - - 10 6",
-          "fenAfter": "8/8/1B6/8/5K2/8/5Nk1/8 b - - 11 6"
+          "fenAfter": "8/8/1B6/8/5K2/8/5Nk1/8 b - - 11 6",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf2."
         },
         {
           "ply": 12,
@@ -3152,7 +3345,8 @@
           "moveSan": "Kf3",
           "moveUci": "f4f3",
           "fenBefore": "8/8/1B6/8/5K2/8/5N2/5k2 w - - 12 7",
-          "fenAfter": "8/8/1B6/8/8/5K2/5N2/5k2 b - - 13 7"
+          "fenAfter": "8/8/1B6/8/8/5K2/5N2/5k2 b - - 13 7",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -3168,7 +3362,8 @@
           "moveSan": "Bd4",
           "moveUci": "b6d4",
           "fenBefore": "8/8/1B6/8/8/5K2/5N2/6k1 w - - 14 8",
-          "fenAfter": "8/8/8/8/3B4/5K2/5N2/6k1 b - - 15 8"
+          "fenAfter": "8/8/8/8/3B4/5K2/5N2/6k1 b - - 15 8",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
         },
         {
           "ply": 16,
@@ -3184,7 +3379,8 @@
           "moveSan": "Be3",
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3B4/5K2/5N1k/8 w - - 16 9",
-          "fenAfter": "8/8/8/8/8/4BK2/5N1k/8 b - - 17 9"
+          "fenAfter": "8/8/8/8/8/4BK2/5N1k/8 b - - 17 9",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be3."
         },
         {
           "ply": 18,
@@ -3200,7 +3396,8 @@
           "moveSan": "Bd4",
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/8/4BK2/5N2/6k1 w - - 18 10",
-          "fenAfter": "8/8/8/8/3B4/5K2/5N2/6k1 b - - 19 10"
+          "fenAfter": "8/8/8/8/3B4/5K2/5N2/6k1 b - - 19 10",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd4."
         },
         {
           "ply": 20,
@@ -3216,7 +3413,8 @@
           "moveSan": "Bb6",
           "moveUci": "d4b6",
           "fenBefore": "8/8/8/8/3B4/5K2/5N1k/8 w - - 20 11",
-          "fenAfter": "8/8/1B6/8/8/5K2/5N1k/8 b - - 21 11"
+          "fenAfter": "8/8/1B6/8/8/5K2/5N1k/8 b - - 21 11",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb6."
         },
         {
           "ply": 22,
@@ -3232,7 +3430,8 @@
           "moveSan": "Bc5",
           "moveUci": "b6c5",
           "fenBefore": "8/8/1B6/8/8/5K2/5N2/6k1 w - - 22 12",
-          "fenAfter": "8/8/8/2B5/8/5K2/5N2/6k1 b - - 23 12"
+          "fenAfter": "8/8/8/2B5/8/5K2/5N2/6k1 b - - 23 12",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bc5."
         },
         {
           "ply": 24,
@@ -3248,7 +3447,8 @@
           "moveSan": "Bd6+",
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2B5/8/5K2/5N1k/8 w - - 24 13",
-          "fenAfter": "8/8/3B4/8/8/5K2/5N1k/8 b - - 25 13"
+          "fenAfter": "8/8/3B4/8/8/5K2/5N1k/8 b - - 25 13",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bd6+."
         },
         {
           "ply": 26,
@@ -3264,7 +3464,8 @@
           "moveSan": "Bc7",
           "moveUci": "d6c7",
           "fenBefore": "8/8/3B4/8/8/5K2/5N2/6k1 w - - 26 14",
-          "fenAfter": "8/2B5/8/8/8/5K2/5N2/6k1 b - - 27 14"
+          "fenAfter": "8/2B5/8/8/8/5K2/5N2/6k1 b - - 27 14",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc7."
         },
         {
           "ply": 28,
@@ -3280,7 +3481,8 @@
           "moveSan": "Bg3",
           "moveUci": "c7g3",
           "fenBefore": "8/2B5/8/8/8/5K2/5N2/5k2 w - - 28 15",
-          "fenAfter": "8/8/8/8/8/5KB1/5N2/5k2 b - - 29 15"
+          "fenAfter": "8/8/8/8/8/5KB1/5N2/5k2 b - - 29 15",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg3."
         },
         {
           "ply": 30,
@@ -3296,7 +3498,8 @@
           "moveSan": "Ne4+",
           "moveUci": "f2e4",
           "fenBefore": "8/8/8/8/8/5KB1/5N2/4k3 w - - 30 16",
-          "fenAfter": "8/8/8/8/4N3/5KB1/8/4k3 b - - 31 16"
+          "fenAfter": "8/8/8/8/4N3/5KB1/8/4k3 b - - 31 16",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the check to gain a tempo and tighten the net.\n\nPlay Ne4+."
         },
         {
           "ply": 32,
@@ -3312,7 +3515,8 @@
           "moveSan": "Bc7",
           "moveUci": "g3c7",
           "fenBefore": "8/8/8/8/4N3/5KB1/8/3k4 w - - 32 17",
-          "fenAfter": "8/2B5/8/8/4N3/5K2/8/3k4 b - - 33 17"
+          "fenAfter": "8/2B5/8/8/4N3/5K2/8/3k4 b - - 33 17",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bc7."
         },
         {
           "ply": 34,
@@ -3328,7 +3532,8 @@
           "moveSan": "Ke2",
           "moveUci": "f3e2",
           "fenBefore": "8/2B5/8/8/4N3/5K2/8/2k5 w - - 34 18",
-          "fenAfter": "8/2B5/8/8/4N3/8/4K3/2k5 b - - 35 18"
+          "fenAfter": "8/2B5/8/8/4N3/8/4K3/2k5 b - - 35 18",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
         },
         {
           "ply": 36,
@@ -3344,7 +3549,8 @@
           "moveSan": "Ba5",
           "moveUci": "c7a5",
           "fenBefore": "8/2B5/8/8/4N3/8/1k2K3/8 w - - 36 19",
-          "fenAfter": "8/8/8/B7/4N3/8/1k2K3/8 b - - 37 19"
+          "fenAfter": "8/8/8/B7/4N3/8/1k2K3/8 b - - 37 19",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba5."
         },
         {
           "ply": 38,
@@ -3360,7 +3566,8 @@
           "moveSan": "Nd6",
           "moveUci": "e4d6",
           "fenBefore": "8/8/8/B7/4N3/1k6/4K3/8 w - - 38 20",
-          "fenAfter": "8/8/3N4/B7/8/1k6/4K3/8 b - - 39 20"
+          "fenAfter": "8/8/3N4/B7/8/1k6/4K3/8 b - - 39 20",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd6."
         },
         {
           "ply": 40,
@@ -3376,7 +3583,8 @@
           "moveSan": "Be1",
           "moveUci": "a5e1",
           "fenBefore": "8/8/3N4/B7/k7/8/4K3/8 w - - 40 21",
-          "fenAfter": "8/8/3N4/8/k7/8/4K3/4B3 b - - 41 21"
+          "fenAfter": "8/8/3N4/8/k7/8/4K3/4B3 b - - 41 21",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be1."
         },
         {
           "ply": 42,
@@ -3392,7 +3600,8 @@
           "moveSan": "Bd2",
           "moveUci": "e1d2",
           "fenBefore": "8/8/3N4/8/8/k7/4K3/4B3 w - - 42 22",
-          "fenAfter": "8/8/3N4/8/8/k7/3BK3/8 b - - 43 22"
+          "fenAfter": "8/8/3N4/8/8/k7/3BK3/8 b - - 43 22",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd2."
         },
         {
           "ply": 44,
@@ -3408,7 +3617,8 @@
           "moveSan": "Kd3",
           "moveUci": "e2d3",
           "fenBefore": "8/8/3N4/8/8/8/k2BK3/8 w - - 44 23",
-          "fenAfter": "8/8/3N4/8/8/3K4/k2B4/8 b - - 45 23"
+          "fenAfter": "8/8/3N4/8/8/3K4/k2B4/8 b - - 45 23",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 46,
@@ -3424,7 +3634,8 @@
           "moveSan": "Ne4",
           "moveUci": "d6e4",
           "fenBefore": "8/8/3N4/8/8/k2K4/3B4/8 w - - 46 24",
-          "fenAfter": "8/8/8/8/4N3/k2K4/3B4/8 b - - 47 24"
+          "fenAfter": "8/8/8/8/4N3/k2K4/3B4/8 b - - 47 24",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne4."
         },
         {
           "ply": 48,
@@ -3440,7 +3651,8 @@
           "moveSan": "Kc4",
           "moveUci": "d3c4",
           "fenBefore": "8/8/8/8/k3N3/3K4/3B4/8 w - - 48 25",
-          "fenAfter": "8/8/8/8/k1K1N3/8/3B4/8 b - - 49 25"
+          "fenAfter": "8/8/8/8/k1K1N3/8/3B4/8 b - - 49 25",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 50,
@@ -3456,7 +3668,8 @@
           "moveSan": "Nc5",
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/2K1N3/k7/3B4/8 w - - 50 26",
-          "fenAfter": "8/8/8/2N5/2K5/k7/3B4/8 b - - 51 26"
+          "fenAfter": "8/8/8/2N5/2K5/k7/3B4/8 b - - 51 26",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nc5."
         },
         {
           "ply": 52,
@@ -3472,7 +3685,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/2N5/2K5/8/k2B4/8 w - - 52 27",
-          "fenAfter": "8/8/8/2N5/8/2K5/k2B4/8 b - - 53 27"
+          "fenAfter": "8/8/8/2N5/8/2K5/k2B4/8 b - - 53 27",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 54,
@@ -3488,7 +3702,8 @@
           "moveSan": "Be3",
           "moveUci": "d2e3",
           "fenBefore": "8/8/8/2N5/8/2K5/3B4/1k6 w - - 54 28",
-          "fenAfter": "8/8/8/2N5/8/2K1B3/8/1k6 b - - 55 28"
+          "fenAfter": "8/8/8/2N5/8/2K1B3/8/1k6 b - - 55 28",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
         },
         {
           "ply": 56,
@@ -3504,7 +3719,8 @@
           "moveSan": "Kc2",
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/2N5/8/2K1B3/8/k7 w - - 56 29",
-          "fenAfter": "8/8/8/2N5/8/4B3/2K5/k7 b - - 57 29"
+          "fenAfter": "8/8/8/2N5/8/4B3/2K5/k7 b - - 57 29",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 58,
@@ -3520,7 +3736,8 @@
           "moveSan": "Bc1",
           "moveUci": "e3c1",
           "fenBefore": "8/8/8/2N5/8/4B3/k1K5/8 w - - 58 30",
-          "fenAfter": "8/8/8/2N5/8/8/k1K5/2B5 b - - 59 30"
+          "fenAfter": "8/8/8/2N5/8/8/k1K5/2B5 b - - 59 30",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc1."
         },
         {
           "ply": 60,
@@ -3536,7 +3753,8 @@
           "moveSan": "Ne4",
           "moveUci": "c5e4",
           "fenBefore": "8/8/8/2N5/8/8/2K5/k1B5 w - - 60 31",
-          "fenAfter": "8/8/8/8/4N3/8/2K5/k1B5 b - - 61 31"
+          "fenAfter": "8/8/8/8/4N3/8/2K5/k1B5 b - - 61 31",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 62,
@@ -3552,7 +3770,8 @@
           "moveSan": "Nc3+",
           "moveUci": "e4c3",
           "fenBefore": "8/8/8/8/4N3/8/k1K5/2B5 w - - 62 32",
-          "fenAfter": "8/8/8/8/8/2N5/k1K5/2B5 b - - 63 32"
+          "fenAfter": "8/8/8/8/8/2N5/k1K5/2B5 b - - 63 32",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the check to gain a tempo and tighten the net.\n\nPlay Nc3+."
         },
         {
           "ply": 64,
@@ -3568,7 +3787,8 @@
           "moveSan": "Bb2#",
           "moveUci": "c1b2",
           "fenBefore": "8/8/8/8/8/2N5/2K5/k1B5 w - - 64 33",
-          "fenAfter": "8/8/8/8/8/2N5/1BK5/k7 b - - 65 33"
+          "fenAfter": "8/8/8/8/8/2N5/1BK5/k7 b - - 65 33",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. The escape squares are gone and the pieces are finally coordinated. Finish the job.\n\nPlay Bb2#."
         }
       ],
       "planCheckpoints": [],
@@ -3589,7 +3809,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
-          "fenAfter": "8/8/8/5K2/2NB4/8/8/7k b - - 1 1"
+          "fenAfter": "8/8/8/5K2/2NB4/8/8/7k b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -3605,7 +3826,8 @@
           "moveSan": "Kg4",
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/5K2/2NB4/8/7k/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/2NB2K1/8/7k/8 b - - 3 2"
+          "fenAfter": "8/8/8/8/2NB2K1/8/7k/8 b - - 3 2",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 4,
@@ -3621,7 +3843,8 @@
           "moveSan": "Be3",
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/2NB2K1/8/6k1/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/2N3K1/4B3/6k1/8 b - - 5 3"
+          "fenAfter": "8/8/8/8/2N3K1/4B3/6k1/8 b - - 5 3",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be3."
         },
         {
           "ply": 6,
@@ -3637,7 +3860,8 @@
           "moveSan": "Nd6",
           "moveUci": "c4d6",
           "fenBefore": "8/8/8/8/2N3K1/4B3/7k/8 w - - 6 4",
-          "fenAfter": "8/8/3N4/8/6K1/4B3/7k/8 b - - 7 4"
+          "fenAfter": "8/8/3N4/8/6K1/4B3/7k/8 b - - 7 4",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Nd6."
         },
         {
           "ply": 8,
@@ -3653,7 +3877,8 @@
           "moveSan": "Ne4",
           "moveUci": "d6e4",
           "fenBefore": "8/8/3N4/8/6K1/4B3/8/7k w - - 8 5",
-          "fenAfter": "8/8/8/8/4N1K1/4B3/8/7k b - - 9 5"
+          "fenAfter": "8/8/8/8/4N1K1/4B3/8/7k b - - 9 5",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Ne4."
         },
         {
           "ply": 10,
@@ -3669,7 +3894,8 @@
           "moveSan": "Kf4",
           "moveUci": "g4f4",
           "fenBefore": "8/8/8/8/4N1K1/4B3/7k/8 w - - 10 6",
-          "fenAfter": "8/8/8/8/4NK2/4B3/7k/8 b - - 11 6"
+          "fenAfter": "8/8/8/8/4NK2/4B3/7k/8 b - - 11 6",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -3685,7 +3911,8 @@
           "moveSan": "Kf3",
           "moveUci": "f4f3",
           "fenBefore": "8/8/8/8/4NK2/4B2k/8/8 w - - 12 7",
-          "fenAfter": "8/8/8/8/4N3/4BK1k/8/8 b - - 13 7"
+          "fenAfter": "8/8/8/8/4N3/4BK1k/8/8 b - - 13 7",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -3701,7 +3928,8 @@
           "moveSan": "Bf4+",
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/8/4N3/4BK2/7k/8 w - - 14 8",
-          "fenAfter": "8/8/8/8/4NB2/5K2/7k/8 b - - 15 8"
+          "fenAfter": "8/8/8/8/4NB2/5K2/7k/8 b - - 15 8",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Bf4+."
         },
         {
           "ply": 16,
@@ -3717,7 +3945,8 @@
           "moveSan": "Bd6",
           "moveUci": "f4d6",
           "fenBefore": "8/8/8/8/4NB2/5K2/8/6k1 w - - 16 9",
-          "fenAfter": "8/8/3B4/8/4N3/5K2/8/6k1 b - - 17 9"
+          "fenAfter": "8/8/3B4/8/4N3/5K2/8/6k1 b - - 17 9",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd6."
         },
         {
           "ply": 18,
@@ -3733,7 +3962,8 @@
           "moveSan": "Bb8",
           "moveUci": "d6b8",
           "fenBefore": "8/8/3B4/8/4N3/5K2/8/7k w - - 18 10",
-          "fenAfter": "1B6/8/8/8/4N3/5K2/8/7k b - - 19 10"
+          "fenAfter": "1B6/8/8/8/4N3/5K2/8/7k b - - 19 10",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb8."
         },
         {
           "ply": 20,
@@ -3749,7 +3979,8 @@
           "moveSan": "Bg3",
           "moveUci": "b8g3",
           "fenBefore": "1B6/8/8/8/4N3/5K2/8/6k1 w - - 20 11",
-          "fenAfter": "8/8/8/8/4N3/5KB1/8/6k1 b - - 21 11"
+          "fenAfter": "8/8/8/8/4N3/5KB1/8/6k1 b - - 21 11",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg3."
         },
         {
           "ply": 22,
@@ -3765,7 +3996,8 @@
           "moveSan": "Nf2",
           "moveUci": "e4f2",
           "fenBefore": "8/8/8/8/4N3/5KB1/8/5k2 w - - 22 12",
-          "fenAfter": "8/8/8/8/8/5KB1/5N2/5k2 b - - 23 12"
+          "fenAfter": "8/8/8/8/8/5KB1/5N2/5k2 b - - 23 12",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the knight’s jump to cover several threats at once.\n\nPlay Nf2."
         },
         {
           "ply": 24,
@@ -3781,7 +4013,8 @@
           "moveSan": "Ne4+",
           "moveUci": "f2e4",
           "fenBefore": "8/8/8/8/8/5KB1/5N2/4k3 w - - 24 13",
-          "fenAfter": "8/8/8/8/4N3/5KB1/8/4k3 b - - 25 13"
+          "fenAfter": "8/8/8/8/4N3/5KB1/8/4k3 b - - 25 13",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ne4+."
         },
         {
           "ply": 26,
@@ -3797,7 +4030,8 @@
           "moveSan": "Bc7",
           "moveUci": "g3c7",
           "fenBefore": "8/8/8/8/4N3/5KB1/8/5k2 w - - 26 14",
-          "fenAfter": "8/2B5/8/8/4N3/5K2/8/5k2 b - - 27 14"
+          "fenAfter": "8/2B5/8/8/4N3/5K2/8/5k2 b - - 27 14",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc7."
         },
         {
           "ply": 28,
@@ -3813,7 +4047,8 @@
           "moveSan": "Be5",
           "moveUci": "c7e5",
           "fenBefore": "8/2B5/8/8/4N3/5K2/8/6k1 w - - 28 15",
-          "fenAfter": "8/8/8/4B3/4N3/5K2/8/6k1 b - - 29 15"
+          "fenAfter": "8/8/8/4B3/4N3/5K2/8/6k1 b - - 29 15",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 30,
@@ -3829,7 +4064,8 @@
           "moveSan": "Bb8",
           "moveUci": "e5b8",
           "fenBefore": "8/8/8/4B3/4N3/5K2/8/5k2 w - - 30 16",
-          "fenAfter": "1B6/8/8/8/4N3/5K2/8/5k2 b - - 31 16"
+          "fenAfter": "1B6/8/8/8/4N3/5K2/8/5k2 b - - 31 16",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb8."
         },
         {
           "ply": 32,
@@ -3845,7 +4081,8 @@
           "moveSan": "Bd6",
           "moveUci": "b8d6",
           "fenBefore": "1B6/8/8/8/4N3/5K2/8/4k3 w - - 32 17",
-          "fenAfter": "8/8/3B4/8/4N3/5K2/8/4k3 b - - 33 17"
+          "fenAfter": "8/8/3B4/8/4N3/5K2/8/4k3 b - - 33 17",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd6."
         },
         {
           "ply": 34,
@@ -3861,7 +4098,8 @@
           "moveSan": "Ke3",
           "moveUci": "f3e3",
           "fenBefore": "8/8/3B4/8/4N3/5K2/8/3k4 w - - 34 18",
-          "fenAfter": "8/8/3B4/8/4N3/4K3/8/3k4 b - - 35 18"
+          "fenAfter": "8/8/3B4/8/4N3/4K3/8/3k4 b - - 35 18",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 36,
@@ -3877,7 +4115,8 @@
           "moveSan": "Nd2",
           "moveUci": "e4d2",
           "fenBefore": "8/8/3B4/8/4N3/4K3/2k5/8 w - - 36 19",
-          "fenAfter": "8/8/3B4/8/8/4K3/2kN4/8 b - - 37 19"
+          "fenAfter": "8/8/3B4/8/8/4K3/2kN4/8 b - - 37 19",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd2."
         },
         {
           "ply": 38,
@@ -3893,7 +4132,8 @@
           "moveSan": "Be7",
           "moveUci": "d6e7",
           "fenBefore": "8/8/3B4/8/8/2k1K3/3N4/8 w - - 38 20",
-          "fenAfter": "8/4B3/8/8/8/2k1K3/3N4/8 b - - 39 20"
+          "fenAfter": "8/4B3/8/8/8/2k1K3/3N4/8 b - - 39 20",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Be7."
         },
         {
           "ply": 40,
@@ -3909,7 +4149,8 @@
           "moveSan": "Kd3",
           "moveUci": "e3d3",
           "fenBefore": "8/4B3/8/8/8/4K3/1k1N4/8 w - - 40 21",
-          "fenAfter": "8/4B3/8/8/8/3K4/1k1N4/8 b - - 41 21"
+          "fenAfter": "8/4B3/8/8/8/3K4/1k1N4/8 b - - 41 21",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd3."
         },
         {
           "ply": 42,
@@ -3925,7 +4166,8 @@
           "moveSan": "Bb4",
           "moveUci": "e7b4",
           "fenBefore": "8/4B3/8/8/8/3K4/3N4/2k5 w - - 42 22",
-          "fenAfter": "8/8/8/8/1B6/3K4/3N4/2k5 b - - 43 22"
+          "fenAfter": "8/8/8/8/1B6/3K4/3N4/2k5 b - - 43 22",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb4."
         },
         {
           "ply": 44,
@@ -3941,7 +4183,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "8/8/8/8/1B6/3K4/1k1N4/8 w - - 44 23",
-          "fenAfter": "8/8/8/8/1B2N3/3K4/1k6/8 b - - 45 23"
+          "fenAfter": "8/8/8/8/1B2N3/3K4/1k6/8 b - - 45 23",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Ne4."
         },
         {
           "ply": 46,
@@ -3957,7 +4200,8 @@
           "moveSan": "Bd2",
           "moveUci": "b4d2",
           "fenBefore": "8/8/8/8/1B2N3/1k1K4/8/8 w - - 46 24",
-          "fenAfter": "8/8/8/8/4N3/1k1K4/3B4/8 b - - 47 24"
+          "fenAfter": "8/8/8/8/4N3/1k1K4/3B4/8 b - - 47 24",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd2."
         },
         {
           "ply": 48,
@@ -3973,7 +4217,8 @@
           "moveSan": "Kc4",
           "moveUci": "d3c4",
           "fenBefore": "8/8/8/8/k3N3/3K4/3B4/8 w - - 48 25",
-          "fenAfter": "8/8/8/8/k1K1N3/8/3B4/8 b - - 49 25"
+          "fenAfter": "8/8/8/8/k1K1N3/8/3B4/8 b - - 49 25",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 50,
@@ -3989,7 +4234,8 @@
           "moveSan": "Nc5",
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/2K1N3/k7/3B4/8 w - - 50 26",
-          "fenAfter": "8/8/8/2N5/2K5/k7/3B4/8 b - - 51 26"
+          "fenAfter": "8/8/8/2N5/2K5/k7/3B4/8 b - - 51 26",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
         },
         {
           "ply": 52,
@@ -4005,7 +4251,8 @@
           "moveSan": "Kc3",
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/2N5/2K5/8/k2B4/8 w - - 52 27",
-          "fenAfter": "8/8/8/2N5/8/2K5/k2B4/8 b - - 53 27"
+          "fenAfter": "8/8/8/2N5/8/2K5/k2B4/8 b - - 53 27",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the king and tighten the position one square at a time.\n\nPlay Kc3."
         },
         {
           "ply": 54,
@@ -4021,7 +4268,8 @@
           "moveSan": "Kb3",
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/2N5/8/2K5/3B4/1k6 w - - 54 28",
-          "fenAfter": "8/8/8/2N5/8/1K6/3B4/1k6 b - - 55 28"
+          "fenAfter": "8/8/8/2N5/8/1K6/3B4/1k6 b - - 55 28",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb3."
         },
         {
           "ply": 56,
@@ -4037,7 +4285,8 @@
           "moveSan": "Nd3",
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/1K6/3B4/k7 w - - 56 29",
-          "fenAfter": "8/8/8/8/8/1K1N4/3B4/k7 b - - 57 29"
+          "fenAfter": "8/8/8/8/8/1K1N4/3B4/k7 b - - 57 29",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd3."
         },
         {
           "ply": 58,
@@ -4053,7 +4302,8 @@
           "moveSan": "Bb4",
           "moveUci": "d2b4",
           "fenBefore": "8/8/8/8/8/1K1N4/3B4/1k6 w - - 58 30",
-          "fenAfter": "8/8/8/8/1B6/1K1N4/8/1k6 b - - 59 30"
+          "fenAfter": "8/8/8/8/1B6/1K1N4/8/1k6 b - - 59 30",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb4."
         },
         {
           "ply": 60,
@@ -4069,7 +4319,8 @@
           "moveSan": "Kc2",
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/1B6/1K1N4/8/k7 w - - 60 31",
-          "fenAfter": "8/8/8/8/1B6/3N4/2K5/k7 b - - 61 31"
+          "fenAfter": "8/8/8/8/1B6/3N4/2K5/k7 b - - 61 31",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 62,
@@ -4085,7 +4336,8 @@
           "moveSan": "Nc1+",
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/1B6/3N4/k1K5/8 w - - 62 32",
-          "fenAfter": "8/8/8/8/1B6/8/k1K5/2N5 b - - 63 32"
+          "fenAfter": "8/8/8/8/1B6/8/k1K5/2N5 b - - 63 32",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nc1+."
         },
         {
           "ply": 64,
@@ -4101,7 +4353,8 @@
           "moveSan": "Bc3#",
           "moveUci": "b4c3",
           "fenBefore": "8/8/8/8/1B6/8/2K5/k1N5 w - - 64 33",
-          "fenAfter": "8/8/8/8/8/2B5/2K5/k1N5 b - - 65 33"
+          "fenAfter": "8/8/8/8/8/2B5/2K5/k1N5 b - - 65 33",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. No more setup required — the king is boxed in and mate is ready.\n\nPlay Bc3#."
         }
       ],
       "planCheckpoints": [],
@@ -4122,7 +4375,8 @@
           "moveSan": "Nd2",
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/4K3/8/3B1k2/8/3N4/8 b - - 1 1"
+          "fenAfter": "8/8/4K3/8/3B1k2/8/3N4/8 b - - 1 1",
+          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -4138,7 +4392,8 @@
           "moveSan": "Be3+",
           "moveUci": "d4e3",
           "fenBefore": "8/8/4K3/6k1/3B4/8/3N4/8 w - - 2 2",
-          "fenAfter": "8/8/4K3/6k1/8/4B3/3N4/8 b - - 3 2"
+          "fenAfter": "8/8/4K3/6k1/8/4B3/3N4/8 b - - 3 2",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the check to gain a tempo and tighten the net.\n\nPlay Be3+."
         },
         {
           "ply": 4,
@@ -4154,7 +4409,8 @@
           "moveSan": "Ne4",
           "moveUci": "d2e4",
           "fenBefore": "8/8/4K1k1/8/8/4B3/3N4/8 w - - 4 3",
-          "fenAfter": "8/8/4K1k1/8/4N3/4B3/8/8 b - - 5 3"
+          "fenAfter": "8/8/4K1k1/8/4N3/4B3/8/8 b - - 5 3",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Ne4."
         },
         {
           "ply": 6,
@@ -4170,7 +4426,8 @@
           "moveSan": "Kf5",
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/7k/4N3/4B3/8/8 w - - 6 4",
-          "fenAfter": "8/8/8/5K1k/4N3/4B3/8/8 b - - 7 4"
+          "fenAfter": "8/8/8/5K1k/4N3/4B3/8/8 b - - 7 4",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 8,
@@ -4186,7 +4443,8 @@
           "moveSan": "Bd4",
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/5K2/4N2k/4B3/8/8 w - - 8 5",
-          "fenAfter": "8/8/8/5K2/3BN2k/8/8/8 b - - 9 5"
+          "fenAfter": "8/8/8/5K2/3BN2k/8/8/8 b - - 9 5",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd4."
         },
         {
           "ply": 10,
@@ -4202,7 +4460,8 @@
           "moveSan": "Kg5",
           "moveUci": "f5g5",
           "fenBefore": "8/8/8/5K2/3BN3/7k/8/8 w - - 10 6",
-          "fenAfter": "8/8/8/6K1/3BN3/7k/8/8 b - - 11 6"
+          "fenAfter": "8/8/8/6K1/3BN3/7k/8/8 b - - 11 6",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kg5."
         },
         {
           "ply": 12,
@@ -4218,7 +4477,8 @@
           "moveSan": "Kg4",
           "moveUci": "g5g4",
           "fenBefore": "8/8/8/6K1/3BN3/8/6k1/8 w - - 12 7",
-          "fenAfter": "8/8/8/8/3BN1K1/8/6k1/8 b - - 13 7"
+          "fenAfter": "8/8/8/8/3BN1K1/8/6k1/8 b - - 13 7",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg4."
         },
         {
           "ply": 14,
@@ -4234,7 +4494,8 @@
           "moveSan": "Nf2",
           "moveUci": "e4f2",
           "fenBefore": "8/8/8/8/3BN1K1/8/7k/8 w - - 14 8",
-          "fenAfter": "8/8/8/8/3B2K1/8/5N1k/8 b - - 15 8"
+          "fenAfter": "8/8/8/8/3B2K1/8/5N1k/8 b - - 15 8",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nf2."
         },
         {
           "ply": 16,
@@ -4250,7 +4511,8 @@
           "moveSan": "Be3",
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3B2K1/8/5Nk1/8 w - - 16 9",
-          "fenAfter": "8/8/8/8/6K1/4B3/5Nk1/8 b - - 17 9"
+          "fenAfter": "8/8/8/8/6K1/4B3/5Nk1/8 b - - 17 9",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Be3."
         },
         {
           "ply": 18,
@@ -4266,7 +4528,8 @@
           "moveSan": "Kf3",
           "moveUci": "g4f3",
           "fenBefore": "8/8/8/8/6K1/4B3/5N2/5k2 w - - 18 10",
-          "fenAfter": "8/8/8/8/8/4BK2/5N2/5k2 b - - 19 10"
+          "fenAfter": "8/8/8/8/8/4BK2/5N2/5k2 b - - 19 10",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kf3."
         },
         {
           "ply": 20,
@@ -4282,7 +4545,8 @@
           "moveSan": "Bf4",
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/8/8/4BK2/5N2/4k3 w - - 20 11",
-          "fenAfter": "8/8/8/8/5B2/5K2/5N2/4k3 b - - 21 11"
+          "fenAfter": "8/8/8/8/5B2/5K2/5N2/4k3 b - - 21 11",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf4."
         },
         {
           "ply": 22,
@@ -4298,7 +4562,8 @@
           "moveSan": "Bd6",
           "moveUci": "f4d6",
           "fenBefore": "8/8/8/8/5B2/5K2/5N2/5k2 w - - 22 12",
-          "fenAfter": "8/8/3B4/8/8/5K2/5N2/5k2 b - - 23 12"
+          "fenAfter": "8/8/3B4/8/8/5K2/5N2/5k2 b - - 23 12",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd6."
         },
         {
           "ply": 24,
@@ -4314,7 +4579,8 @@
           "moveSan": "Ne4",
           "moveUci": "f2e4",
           "fenBefore": "8/8/3B4/8/8/5K2/5N2/4k3 w - - 24 13",
-          "fenAfter": "8/8/3B4/8/4N3/5K2/8/4k3 b - - 25 13"
+          "fenAfter": "8/8/3B4/8/4N3/5K2/8/4k3 b - - 25 13",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 26,
@@ -4330,7 +4596,8 @@
           "moveSan": "Bf4",
           "moveUci": "d6f4",
           "fenBefore": "8/8/3B4/8/4N3/5K2/8/5k2 w - - 26 14",
-          "fenAfter": "8/8/8/8/4NB2/5K2/8/5k2 b - - 27 14"
+          "fenAfter": "8/8/8/8/4NB2/5K2/8/5k2 b - - 27 14",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bf4."
         },
         {
           "ply": 28,
@@ -4346,7 +4613,8 @@
           "moveSan": "Nf2",
           "moveUci": "e4f2",
           "fenBefore": "8/8/8/8/4NB2/5K2/8/6k1 w - - 28 15",
-          "fenAfter": "8/8/8/8/5B2/5K2/5N2/6k1 b - - 29 15"
+          "fenAfter": "8/8/8/8/5B2/5K2/5N2/6k1 b - - 29 15",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the knight’s jump to cover several threats at once.\n\nPlay Nf2."
         },
         {
           "ply": 30,
@@ -4362,7 +4630,8 @@
           "moveSan": "Bc7",
           "moveUci": "f4c7",
           "fenBefore": "8/8/8/8/5B2/5K2/5N2/5k2 w - - 30 16",
-          "fenAfter": "8/2B5/8/8/8/5K2/5N2/5k2 b - - 31 16"
+          "fenAfter": "8/2B5/8/8/8/5K2/5N2/5k2 b - - 31 16",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bc7."
         },
         {
           "ply": 32,
@@ -4378,7 +4647,8 @@
           "moveSan": "Bg3",
           "moveUci": "c7g3",
           "fenBefore": "8/2B5/8/8/8/5K2/5N2/6k1 w - - 32 17",
-          "fenAfter": "8/8/8/8/8/5KB1/5N2/6k1 b - - 33 17"
+          "fenAfter": "8/8/8/8/8/5KB1/5N2/6k1 b - - 33 17",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg3."
         },
         {
           "ply": 34,
@@ -4394,7 +4664,8 @@
           "moveSan": "Bh2",
           "moveUci": "g3h2",
           "fenBefore": "8/8/8/8/8/5KB1/5N2/5k2 w - - 34 18",
-          "fenAfter": "8/8/8/8/8/5K2/5N1B/5k2 b - - 35 18"
+          "fenAfter": "8/8/8/8/8/5K2/5N1B/5k2 b - - 35 18",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bh2."
         },
         {
           "ply": 36,
@@ -4410,7 +4681,8 @@
           "moveSan": "Ne4",
           "moveUci": "f2e4",
           "fenBefore": "8/8/8/8/8/5K2/5N1B/4k3 w - - 36 19",
-          "fenAfter": "8/8/8/8/4N3/5K2/7B/4k3 b - - 37 19"
+          "fenAfter": "8/8/8/8/4N3/5K2/7B/4k3 b - - 37 19",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the knight’s jump to cover several threats at once.\n\nPlay Ne4."
         },
         {
           "ply": 38,
@@ -4426,7 +4698,8 @@
           "moveSan": "Ke3",
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/8/4N3/5K2/7B/3k4 w - - 38 20",
-          "fenAfter": "8/8/8/8/4N3/4K3/7B/3k4 b - - 39 20"
+          "fenAfter": "8/8/8/8/4N3/4K3/7B/3k4 b - - 39 20",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke3."
         },
         {
           "ply": 40,
@@ -4442,7 +4715,8 @@
           "moveSan": "Bc7",
           "moveUci": "h2c7",
           "fenBefore": "8/8/8/8/4N3/4K3/2k4B/8 w - - 40 21",
-          "fenAfter": "8/2B5/8/8/4N3/4K3/2k5/8 b - - 41 21"
+          "fenAfter": "8/2B5/8/8/4N3/4K3/2k5/8 b - - 41 21",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc7."
         },
         {
           "ply": 42,
@@ -4458,7 +4732,8 @@
           "moveSan": "Kd4",
           "moveUci": "e3d4",
           "fenBefore": "8/2B5/8/8/4N3/1k2K3/8/8 w - - 42 22",
-          "fenAfter": "8/2B5/8/8/3KN3/1k6/8/8 b - - 43 22"
+          "fenAfter": "8/2B5/8/8/3KN3/1k6/8/8 b - - 43 22",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 44,
@@ -4474,7 +4749,8 @@
           "moveSan": "Nd6",
           "moveUci": "e4d6",
           "fenBefore": "8/2B5/8/8/1k1KN3/8/8/8 w - - 44 23",
-          "fenAfter": "8/2B5/3N4/8/1k1K4/8/8/8 b - - 45 23"
+          "fenAfter": "8/2B5/3N4/8/1k1K4/8/8/8 b - - 45 23",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Use the knight’s jump to cover several threats at once.\n\nPlay Nd6."
         },
         {
           "ply": 46,
@@ -4490,7 +4766,8 @@
           "moveSan": "Kc4",
           "moveUci": "d4c4",
           "fenBefore": "8/2B5/3N4/8/3K4/k7/8/8 w - - 46 24",
-          "fenAfter": "8/2B5/3N4/8/2K5/k7/8/8 b - - 47 24"
+          "fenAfter": "8/2B5/3N4/8/2K5/k7/8/8 b - - 47 24",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 48,
@@ -4506,7 +4783,8 @@
           "moveSan": "Ne4",
           "moveUci": "d6e4",
           "fenBefore": "8/2B5/3N4/8/2K5/8/k7/8 w - - 48 25",
-          "fenAfter": "8/2B5/8/8/2K1N3/8/k7/8 b - - 49 25"
+          "fenAfter": "8/2B5/8/8/2K1N3/8/k7/8 b - - 49 25",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 50,
@@ -4522,7 +4800,8 @@
           "moveSan": "Nf2",
           "moveUci": "e4f2",
           "fenBefore": "8/2B5/8/8/2K1N3/8/1k6/8 w - - 50 26",
-          "fenAfter": "8/2B5/8/8/2K5/8/1k3N2/8 b - - 51 26"
+          "fenAfter": "8/2B5/8/8/2K5/8/1k3N2/8 b - - 51 26",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nf2."
         },
         {
           "ply": 52,
@@ -4538,7 +4817,8 @@
           "moveSan": "Ba5",
           "moveUci": "c7a5",
           "fenBefore": "8/2B5/8/8/2K5/8/2k2N2/8 w - - 52 27",
-          "fenAfter": "8/8/8/B7/2K5/8/2k2N2/8 b - - 53 27"
+          "fenAfter": "8/8/8/B7/2K5/8/2k2N2/8 b - - 53 27",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Ba5."
         },
         {
           "ply": 54,
@@ -4554,7 +4834,8 @@
           "moveSan": "Bd2",
           "moveUci": "a5d2",
           "fenBefore": "8/8/8/B7/2K5/8/1k3N2/8 w - - 54 28",
-          "fenAfter": "8/8/8/8/2K5/8/1k1B1N2/8 b - - 55 28"
+          "fenAfter": "8/8/8/8/2K5/8/1k1B1N2/8 b - - 55 28",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bd2."
         },
         {
           "ply": 56,
@@ -4570,7 +4851,8 @@
           "moveSan": "Bc3",
           "moveUci": "d2c3",
           "fenBefore": "8/8/8/8/2K5/8/2kB1N2/8 w - - 56 29",
-          "fenAfter": "8/8/8/8/2K5/2B5/2k2N2/8 b - - 57 29"
+          "fenAfter": "8/8/8/8/2K5/2B5/2k2N2/8 b - - 57 29",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
         },
         {
           "ply": 58,
@@ -4586,7 +4868,8 @@
           "moveSan": "Kb3",
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/8/2K5/2B5/5N2/2k5 w - - 58 30",
-          "fenAfter": "8/8/8/8/8/1KB5/5N2/2k5 b - - 59 30"
+          "fenAfter": "8/8/8/8/8/1KB5/5N2/2k5 b - - 59 30",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Improve the king and tighten the position one square at a time.\n\nPlay Kb3."
         },
         {
           "ply": 60,
@@ -4602,7 +4885,8 @@
           "moveSan": "Bd2",
           "moveUci": "c3d2",
           "fenBefore": "8/8/8/8/8/1KB5/5N2/1k6 w - - 60 31",
-          "fenAfter": "8/8/8/8/8/1K6/3B1N2/1k6 b - - 61 31"
+          "fenAfter": "8/8/8/8/8/1K6/3B1N2/1k6 b - - 61 31",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bd2."
         },
         {
           "ply": 62,
@@ -4618,7 +4902,8 @@
           "moveSan": "Kc2",
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1K6/3B1N2/k7 w - - 62 32",
-          "fenAfter": "8/8/8/8/8/8/2KB1N2/k7 b - - 63 32"
+          "fenAfter": "8/8/8/8/8/8/2KB1N2/k7 b - - 63 32",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 64,
@@ -4634,7 +4919,8 @@
           "moveSan": "Bc1",
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/8/k1KB1N2/8 w - - 64 33",
-          "fenAfter": "8/8/8/8/8/8/k1K2N2/2B5 b - - 65 33"
+          "fenAfter": "8/8/8/8/8/8/k1K2N2/2B5 b - - 65 33",
+          "coachText": "Drive the king toward the corner controlled by the bishop. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc1."
         },
         {
           "ply": 66,
@@ -4650,7 +4936,8 @@
           "moveSan": "Nd3",
           "moveUci": "f2d3",
           "fenBefore": "8/8/8/8/8/8/2K2N2/k1B5 w - - 66 34",
-          "fenAfter": "8/8/8/8/8/3N4/2K5/k1B5 b - - 67 34"
+          "fenAfter": "8/8/8/8/8/3N4/2K5/k1B5 b - - 67 34",
+          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nd3."
         },
         {
           "ply": 68,
@@ -4666,7 +4953,8 @@
           "moveSan": "Nb4+",
           "moveUci": "d3b4",
           "fenBefore": "8/8/8/8/8/3N4/k1K5/2B5 w - - 68 35",
-          "fenAfter": "8/8/8/8/1N6/8/k1K5/2B5 b - - 69 35"
+          "fenAfter": "8/8/8/8/1N6/8/k1K5/2B5 b - - 69 35",
+          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Nb4+."
         },
         {
           "ply": 70,
@@ -4682,7 +4970,8 @@
           "moveSan": "Bb2#",
           "moveUci": "c1b2",
           "fenBefore": "8/8/8/8/1N6/8/2K5/k1B5 w - - 70 36",
-          "fenAfter": "8/8/8/8/1N6/8/1BK5/k7 b - - 71 36"
+          "fenAfter": "8/8/8/8/1N6/8/1BK5/k7 b - - 71 36",
+          "coachText": "Drive the king toward the corner controlled by the bishop. The net is closed. Deliver checkmate before the defender invents any last-second nonsense.\n\nPlay Bb2#."
         }
       ],
       "planCheckpoints": [],
