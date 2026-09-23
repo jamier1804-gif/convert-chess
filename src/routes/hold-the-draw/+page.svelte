@@ -13,6 +13,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+  import { HOLD_CONCEPT } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -589,6 +590,7 @@
         answer: held,
         correct: held,
         category: roundCategory,
+        concept: currentType ? HOLD_CONCEPT[currentType] : null,
       });
     }
 

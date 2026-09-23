@@ -5,15 +5,18 @@ import {
   type EndgameCategory,
 } from '$lib/endgame/categories';
 import type { GameKey } from '$lib/data/skills';
+import { CONCEPT_INFO, ENDGAME_CONCEPTS, type EndgameConcept } from '$lib/endgame/concepts';
 
 const KEY = 'cc-endgame-evidence';
 const MAX_EVIDENCE = 1000;
 export const DIAGNOSTIC_MIN_ATTEMPTS = 8;
+export const CONCEPT_MIN_ATTEMPTS = 5;
 
 interface LocalEvidence {
   key: string;
   gameKey: GameKey;
   category: EndgameCategory;
+  concept?: EndgameConcept | null;
   correct: boolean;
   occurredAt: string;
 }
@@ -32,6 +35,20 @@ export interface DiagnosticCategoryStat {
 export interface CourseRecommendation {
   courseId: string;
   title: string;
+  reason: string;
+}
+
+export interface DiagnosticConceptStat {
+  concept: EndgameConcept;
+  label: string;
+  attempts: number;
+  correct: number;
+  accuracy: number | null;
+  trend: 'up' | 'down' | 'flat' | null;
+  enoughData: boolean;
+  lastAttemptAt: string | null;
+  courseId: string;
+  courseTitle: string;
   reason: string;
 }
 
@@ -77,6 +94,7 @@ export function recordLocalDiagnosticAttempt(input: {
   gameKey: GameKey;
   contentId: string | number;
   category: EndgameCategory | null | undefined;
+  concept?: EndgameConcept | null;
   correct: boolean | undefined;
 }): void {
   if (!browser || !input.category || typeof input.correct !== 'boolean') return;
@@ -87,14 +105,15 @@ export function recordLocalDiagnosticAttempt(input: {
     key,
     gameKey: input.gameKey,
     category: input.category,
+    concept: input.concept ?? null,
     correct: input.correct,
     occurredAt: new Date().toISOString(),
   });
   try { localStorage.setItem(KEY, JSON.stringify(evidence.slice(-MAX_EVIDENCE))); } catch { /* quota */ }
 }
 
-function trendFor(sequence: boolean[]): 'up' | 'down' | 'flat' | null {
-  if (sequence.length < DIAGNOSTIC_MIN_ATTEMPTS) return null;
+function trendFor(sequence: boolean[], minimum = DIAGNOSTIC_MIN_ATTEMPTS): 'up' | 'down' | 'flat' | null {
+  if (sequence.length < minimum) return null;
   const midpoint = Math.floor(sequence.length / 2);
   const accuracy = (items: boolean[]) => items.filter(Boolean).length / items.length;
   const delta = accuracy(sequence.slice(midpoint)) - accuracy(sequence.slice(0, midpoint));
@@ -105,8 +124,11 @@ function trendFor(sequence: boolean[]): 'up' | 'down' | 'flat' | null {
 
 export function readLocalDiagnostics(): {
   categories: DiagnosticCategoryStat[];
+  concepts: DiagnosticConceptStat[];
   weakestCategory: EndgameCategory | null;
+  weakestConcept: EndgameConcept | null;
   minAttempts: number;
+  conceptMinAttempts: number;
   totalAttempts: number;
 } {
   const evidence = readEvidence();
@@ -129,10 +151,35 @@ export function readLocalDiagnostics(): {
   const weakest = rated.length
     ? rated.reduce((a, b) => b.accuracy! < a.accuracy! ? b : a)
     : null;
+  const concepts = ENDGAME_CONCEPTS.map((concept): DiagnosticConceptStat => {
+    const rows = evidence.filter((item) => item.concept === concept);
+    const correct = rows.filter((item) => item.correct).length;
+    const enoughData = rows.length >= CONCEPT_MIN_ATTEMPTS;
+    return {
+      concept,
+      label: CONCEPT_INFO[concept].label,
+      attempts: rows.length,
+      correct,
+      accuracy: enoughData ? Math.round((correct / rows.length) * 100) : null,
+      trend: trendFor(rows.map((item) => item.correct), CONCEPT_MIN_ATTEMPTS),
+      enoughData,
+      lastAttemptAt: rows.at(-1)?.occurredAt ?? null,
+      courseId: CONCEPT_INFO[concept].courseId,
+      courseTitle: CONCEPT_INFO[concept].courseTitle,
+      reason: CONCEPT_INFO[concept].reason,
+    };
+  }).filter((concept) => concept.attempts > 0);
+  const ratedConcepts = concepts.filter((concept) => concept.accuracy != null);
+  const weakestConcept = ratedConcepts.length
+    ? ratedConcepts.reduce((a, b) => b.accuracy! < a.accuracy! ? b : a)
+    : null;
   return {
     categories,
+    concepts,
     weakestCategory: weakest?.category ?? null,
+    weakestConcept: weakestConcept?.concept ?? null,
     minAttempts: DIAGNOSTIC_MIN_ATTEMPTS,
+    conceptMinAttempts: CONCEPT_MIN_ATTEMPTS,
     totalAttempts: evidence.length,
   };
 }

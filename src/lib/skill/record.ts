@@ -12,6 +12,7 @@
 import { browser } from '$app/environment';
 import type { GameKey } from '$lib/data/skills';
 import type { EndgameCategory } from '$lib/endgame/categories';
+import type { EndgameConcept } from '$lib/endgame/concepts';
 import { recordLocalDiagnosticAttempt } from './diagnostics';
 
 export interface SkillAttemptInput {
@@ -30,6 +31,8 @@ export interface SkillAttemptInput {
   /** Endgame category of the position. Only sent by client-graded modes;
    *  table-backed modes get it from the drill row. */
   category?: EndgameCategory | null;
+  /** Specific course technique represented by this position, when known. */
+  concept?: EndgameConcept | null;
   responseMs?: number | null;
 }
 
@@ -39,6 +42,7 @@ export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void
     gameKey: input.gameKey,
     contentId: input.contentId,
     category: input.category,
+    concept: input.concept,
     correct: input.correct ?? (typeof input.answer === 'boolean' ? input.answer : undefined),
   });
   try {

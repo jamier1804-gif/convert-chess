@@ -5,12 +5,11 @@
 //   SECURITY: the server trusts ONLY the bearer token and the raw `answer`.
 //   For table-backed modes it looks up the position's ground truth and derives
 //   correctness / difficulty / category / previously_seen itself. For the
-//   client-graded pool mode (countdown) it trusts the boolean + `category` but
-//   still stamps user_id and dedupes per puzzle.
+//   client-graded pool modes it accepts an allowlisted technique tag alongside
+//   the boolean + category, then stamps user_id and dedupes per position.
 //
 // GET /api/skill-attempts?range=30d|90d|all — the signed-in user's accuracy by
-//   endgame category over first-exposure attempts. This is the "strengths &
-//   weaknesses" data; there is no per-skill rating anymore.
+//   broad category and named technique over first-exposure attempts.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -26,6 +25,12 @@ import {
   categoryFromFen,
   type EndgameCategory,
 } from '$lib/endgame/categories';
+import {
+  CONCEPT_INFO,
+  ENDGAME_CONCEPTS,
+  asEndgameConcept,
+  type EndgameConcept,
+} from '$lib/endgame/concepts';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -39,6 +44,7 @@ interface Verdict {
   difficulty: number | null;
   difficultyBand: string | null;
   category: EndgameCategory | null;
+  concept: EndgameConcept | null;
   qualifies: boolean; // false → accepted but not recorded
 }
 type Validator = {
@@ -65,6 +71,7 @@ const VALIDATORS: Partial<Record<GameKey, Validator>> = {
         difficultyBand: null,
         category: asEndgameCategory(row.endgame_category)
           ?? (typeof row.fen === 'string' ? categoryFromFen(row.fen) : null),
+        concept: null,
         qualifies: true,
       };
     },
@@ -92,6 +99,7 @@ export const POST: RequestHandler = async ({ request }) => {
     const difficulty = Number.isFinite(body.difficulty) ? Math.max(0, Math.min(4000, Math.trunc(body.difficulty))) : null;
     const responseMs = Number.isFinite(body.responseMs) ? Math.max(0, Math.trunc(body.responseMs)) : null;
     const category = asEndgameCategory(body.category);
+    const concept = asEndgameConcept(body.concept);
 
     const { data: existing } = await supabase
       .from('skill_attempts')
@@ -113,7 +121,7 @@ export const POST: RequestHandler = async ({ request }) => {
       category,
       response_ms: responseMs,
       previously_seen: previouslySeen,
-      meta: {},
+      meta: concept ? { concept } : {},
     });
     if (error) {
       console.error('skill_attempts insert error:', error.message);
@@ -174,7 +182,7 @@ export const POST: RequestHandler = async ({ request }) => {
     category: verdict.category,       // endgame type, from the DB row
     response_ms: responseMs,
     previously_seen: previouslySeen,  // server-derived
-    meta: {},                         // client meta is not trusted / not needed
+    meta: verdict.concept ? { concept: verdict.concept } : {},
   });
 
   if (error) {
@@ -202,8 +210,8 @@ export interface CategoryStat {
 }
 
 /** Split an ordered correctness list in half and compare accuracy. */
-function computeTrend(ordered: boolean[]): 'up' | 'down' | 'flat' | null {
-  if (ordered.length < MIN_ATTEMPTS) return null;
+function computeTrend(ordered: boolean[], minimum = MIN_ATTEMPTS): 'up' | 'down' | 'flat' | null {
+  if (ordered.length < minimum) return null;
   const mid = Math.floor(ordered.length / 2);
   const earlier = ordered.slice(0, mid);
   const recent = ordered.slice(mid);
@@ -217,6 +225,7 @@ function computeTrend(ordered: boolean[]): 'up' | 'down' | 'flat' | null {
 // Below this many first-exposure attempts we show the count but no % — a
 // handful of tries isn't a signal.
 const MIN_ATTEMPTS = 8;
+const CONCEPT_MIN_ATTEMPTS = 5;
 
 export const GET: RequestHandler = async ({ request, url }) => {
   const user = await requireUser(request);
@@ -226,7 +235,7 @@ export const GET: RequestHandler = async ({ request, url }) => {
 
   let q = supabase
     .from('skill_attempts')
-    .select('category, correct, occurred_at')
+    .select('category, correct, occurred_at, meta')
     .eq('user_id', user.id)
     .eq('previously_seen', false)
     .not('category', 'is', null)
@@ -271,6 +280,39 @@ export const GET: RequestHandler = async ({ request, url }) => {
     ? rated.reduce((a, b) => (b.accuracy! < a.accuracy! ? b : a))
     : null;
 
+  const conceptAcc = new Map<EndgameConcept, { seq: boolean[]; last: string | null }>();
+  for (const concept of ENDGAME_CONCEPTS) conceptAcc.set(concept, { seq: [], last: null });
+  for (const r of data ?? []) {
+    const concept = asEndgameConcept(r.meta?.concept);
+    if (!concept) continue;
+    const bucket = conceptAcc.get(concept)!;
+    bucket.seq.push(!!r.correct);
+    bucket.last = r.occurred_at;
+  }
+  const concepts = ENDGAME_CONCEPTS.map((concept) => {
+    const bucket = conceptAcc.get(concept)!;
+    const attempts = bucket.seq.length;
+    const correct = bucket.seq.reduce((sum, value) => sum + (value ? 1 : 0), 0);
+    const enoughData = attempts >= CONCEPT_MIN_ATTEMPTS;
+    return {
+      concept,
+      label: CONCEPT_INFO[concept].label,
+      attempts,
+      correct,
+      accuracy: enoughData ? Math.round((correct / attempts) * 100) : null,
+      trend: computeTrend(bucket.seq, CONCEPT_MIN_ATTEMPTS),
+      enoughData,
+      lastAttemptAt: bucket.last,
+      courseId: CONCEPT_INFO[concept].courseId,
+      courseTitle: CONCEPT_INFO[concept].courseTitle,
+      reason: CONCEPT_INFO[concept].reason,
+    };
+  }).filter((concept) => concept.attempts > 0);
+  const ratedConcepts = concepts.filter((concept) => concept.accuracy != null);
+  const weakestConcept = ratedConcepts.length
+    ? ratedConcepts.reduce((a, b) => b.accuracy! < a.accuracy! ? b : a)
+    : null;
+
   return json({
     range,
     generatedAt: new Date().toISOString(),
@@ -278,5 +320,8 @@ export const GET: RequestHandler = async ({ request, url }) => {
     totalAttempts: (data ?? []).length,
     categories,
     weakestCategory: weakest?.category ?? null,
+    concepts,
+    weakestConcept: weakestConcept?.concept ?? null,
+    conceptMinAttempts: CONCEPT_MIN_ATTEMPTS,
   });
 };

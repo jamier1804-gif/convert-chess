@@ -8,6 +8,7 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { recordModeScore } from '$lib/skill/history';
   import { classifyEndgame } from '$lib/endgame/categories';
+  import { conceptFromPuzzle } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -330,6 +331,7 @@
           correct: !hasWrongedCurrentPuzzle,
           difficulty: rating,
           category: classifyEndgame(currentDrill.fen, (currentDrill as any).themes ?? []),
+          concept: conceptFromPuzzle((currentDrill as any).themes ?? []),
         });
       }
 

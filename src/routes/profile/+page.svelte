@@ -9,8 +9,7 @@
   import { authedFetch } from '$lib/authedFetch';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
-  import { COURSE_RECOMMENDATION, readLocalDiagnostics } from '$lib/skill/diagnostics';
-  import { asEndgameCategory } from '$lib/endgame/categories';
+  import { readLocalDiagnostics } from '$lib/skill/diagnostics';
   import '$lib/styles/theme.css';
 
   onMount(() => {
@@ -25,28 +24,27 @@
     return unsub;
   });
 
-  // ── ENDGAME ACCURACY BY TYPE ─────────────────────────────────────────────
-  // Server-side, cross-mode: first-exposure accuracy bucketed by endgame
-  // category (pawn / rook / minor / queen / other), from /api/skill-attempts.
-  interface CategoryStat {
-    category: string; label: string; attempts: number; correct: number;
+  // ── ENDGAME ACCURACY BY TECHNIQUE ────────────────────────────────────────
+  // Server-side, cross-mode: first-exposure accuracy bucketed by a named,
+  // course-linked technique such as triangulation or the Philidor defence.
+  interface TechniqueStat {
+    concept: string; label: string; attempts: number; correct: number;
     accuracy: number | null; trend: 'up' | 'down' | 'flat' | null;
     enoughData: boolean; lastAttemptAt: string | null;
+    courseId: string; courseTitle: string; reason: string;
   }
-  let endgameStats: CategoryStat[] = [];
+  let endgameStats: TechniqueStat[] = [];
   let endgameWeakest: string | null = null;
-  let endgameMinAttempts = 8;
+  let endgameMinAttempts = 5;
   let endgameLoaded = false;
 
-  $: endgameWeakestStat = endgameStats.find((c) => c.category === endgameWeakest) ?? null;
-  $: weakestCategoryKey = asEndgameCategory(endgameWeakest);
-  $: endgameRecommendation = weakestCategoryKey ? COURSE_RECOMMENDATION[weakestCategoryKey] : null;
+  $: endgameWeakestStat = endgameStats.find((c) => c.concept === endgameWeakest) ?? null;
 
   function loadLocalEndgameStats() {
     const d = readLocalDiagnostics();
-    endgameStats = d.categories;
-    endgameWeakest = d.weakestCategory;
-    endgameMinAttempts = d.minAttempts;
+    endgameStats = d.concepts;
+    endgameWeakest = d.weakestConcept;
+    endgameMinAttempts = d.conceptMinAttempts;
     endgameLoaded = true;
   }
 
@@ -55,9 +53,9 @@
       const res = await authedFetch('/api/skill-attempts?range=all');
       if (!res.ok) { endgameLoaded = true; return; }
       const d = await res.json();
-      endgameStats = Array.isArray(d?.categories) ? d.categories : [];
-      endgameWeakest = d?.weakestCategory ?? null;
-      endgameMinAttempts = d?.minAttempts ?? 8;
+      endgameStats = Array.isArray(d?.concepts) ? d.concepts : [];
+      endgameWeakest = d?.weakestConcept ?? null;
+      endgameMinAttempts = d?.conceptMinAttempts ?? 5;
     } catch { /* offline — leave empty */ }
     endgameLoaded = true;
   }
@@ -389,48 +387,43 @@
 
     </div>
 
-    <!-- ── ENDGAME ACCURACY BY TYPE ───────────────────────────────────────── -->
+    <!-- ── ENDGAME ACCURACY BY TECHNIQUE ──────────────────────────────────── -->
     {#if endgameLoaded}
       <section class="eg-stats">
-        <h2 class="gs-title">Endgame strengths &amp; weaknesses</h2>
+        <h2 class="gs-title">Your endgame weaknesses</h2>
         <p class="eg-sub">
-          First-try accuracy by ending type, pooled across all five minigames.
-          A type needs {endgameMinAttempts} first-time attempts
-          before it shows a real number.
+          First-try accuracy by specific technique, pooled across the minigames.
+          A technique needs {endgameMinAttempts} first-time attempts before it can be diagnosed.
         </p>
 
         {#if endgameWeakestStat}
           <div class="eg-callout">
             <div class="eg-callout-copy">
-              <span class="eg-callout-k">Weakest area</span>
+              <span class="eg-callout-k">Recommended next course</span>
               <span class="eg-callout-v">
-                {endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try
+                You struggle with {endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try.
               </span>
-              {#if endgameRecommendation}
-                <span class="eg-recommend-reason">{endgameRecommendation.reason}</span>
-              {/if}
+              <span class="eg-recommend-reason">{endgameWeakestStat.reason}</span>
             </div>
-            {#if endgameRecommendation}
-              <a class="eg-course-cta" href="/courses/{endgameRecommendation.courseId}">
-                Try {endgameRecommendation.title} →
-              </a>
-            {/if}
+            <a class="eg-course-cta" href="/courses/{endgameWeakestStat.courseId}">
+              Try {endgameWeakestStat.courseTitle} →
+            </a>
           </div>
         {:else}
           <div class="eg-callout eg-callout-muted">
-            <span class="eg-callout-k">Weakest area</span>
+            <span class="eg-callout-k">Recommended next course</span>
             <span class="eg-callout-v">
-              Not enough data yet — no type has {endgameMinAttempts} first-time attempts.
+              Not enough data yet — play {endgameMinAttempts} positions from the same technique.
             </span>
           </div>
         {/if}
 
         <div class="eg-rows">
-          {#each endgameStats as c (c.category)}
-            <div class="eg-row" class:eg-weak={c.enoughData && c.category === endgameWeakest} class:eg-thin={!c.enoughData}>
+          {#each endgameStats as c (c.concept)}
+            <div class="eg-row" class:eg-weak={c.enoughData && c.concept === endgameWeakest} class:eg-thin={!c.enoughData}>
               <span class="eg-label">
                 {c.label}
-                {#if c.enoughData && c.category === endgameWeakest}<span class="eg-flag">weakest</span>{/if}
+                {#if c.enoughData && c.concept === endgameWeakest}<span class="eg-flag">weakest</span>{/if}
               </span>
               <div class="eg-bar-bg">
                 {#if c.accuracy != null}

@@ -11,6 +11,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+  import { CONVERT_CONCEPT } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -714,6 +715,7 @@
         answer: outcome === 'converted',
         correct: outcome === 'converted',
         category: roundCategory,
+        concept: currentType ? CONVERT_CONCEPT[currentType] : null,
       });
     }
 

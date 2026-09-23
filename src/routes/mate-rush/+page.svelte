@@ -10,6 +10,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+  import { MATE_CONCEPT } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -320,6 +321,7 @@
         answer: outcome === 'mated',
         correct: outcome === 'mated',
         category: roundCategory,
+        concept: currentType ? MATE_CONCEPT[currentType] : null,
         responseMs: finalElapsed,
       });
     }
