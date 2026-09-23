@@ -79,6 +79,7 @@ const COURSE_MOTIFS = {
 };
 
 const KEEP_SCENARIO_NAME = new Set([
+  'basic-checkmates',
   'lucena-position',
   'queen-vs-rook',
 ]);

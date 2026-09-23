@@ -446,7 +446,9 @@
       disabled={!engineReady}
       loading={startingRun}
       on:start={startRun}
-    />
+    >
+      <a class="mate-course-link" href="/courses/basic-checkmates">Learn the mating techniques first →</a>
+    </GameIntro>
   {/if}
 
   {#if phase === 'results'}
@@ -566,6 +568,11 @@
 
 <style>
   .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  .mate-course-link {
+    display: block; color: #f8a4b1; font-size: 0.86rem; font-weight: 800;
+    text-align: center; text-decoration: none;
+  }
+  .mate-course-link:hover { color: #ffd0d7; text-decoration: underline; }
 
   /* ── Shared arena layout (same pattern as guess-the-elo / TimeTrial) ── */
   .arena-grid {

@@ -41,7 +41,7 @@
       const res = await fetch('/tracks.json');
       if (!res.ok) throw new Error('tracks unavailable');
       const data: TracksFile = await res.json();
-      // Course JSON used to load one file at a time. With 26 courses that made
+      // Course JSON used to load one file at a time. With 27 courses that made
       // a refresh sit on the placeholder for several seconds. Fetch every
       // course concurrently, while preserving the order from tracks.json.
       const sections = await Promise.all(data.tracks.map(async (t): Promise<TrackSection> => {
@@ -162,7 +162,7 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Learn through 26 guided endgame courses and sharpen your play across 5 training modes. Your profile tracks what you’ve mastered and pinpoints the endgames that still need work.</p>
+      <p>Learn through 27 guided endgame courses and sharpen your play across 5 training modes. Your profile tracks what you’ve mastered and pinpoints the endgames that still need work.</p>
       <div class="hero-actions">
         <a
           class="hero-cta"

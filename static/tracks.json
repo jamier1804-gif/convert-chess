@@ -1,6 +1,19 @@
 {
   "tracks": [
     {
+      "id": "basic-checkmates",
+      "title": "Basic Checkmates",
+      "description": "The essential mating patterns behind Mate Rush: restrict the king, bring support, and finish cleanly.",
+      "courses": [
+        {
+          "id": "basic-checkmates",
+          "title": "Basic Checkmating Techniques",
+          "description": "Master queen, rook, two-rook, and queen-and-rook mates before proving them at speed in Mate Rush.",
+          "available": true
+        }
+      ]
+    },
+    {
       "id": "pawn-endgame-foundations",
       "title": "Pawn Endgame Foundations",
       "description": "The core rules of king-and-pawn endings, building from opposition up to the rook-ending decisions that turn into them.",

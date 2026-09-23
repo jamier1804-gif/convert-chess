@@ -1,0 +1,664 @@
+{
+  "id": "basic-checkmates",
+  "trackId": "basic-checkmates",
+  "title": "Basic Checkmating Techniques",
+  "description": "Master queen, rook, two-rook, and queen-and-rook mates before proving them at speed in Mate Rush.",
+  "lines": [
+    {
+      "id": "queen-shrink-the-box",
+      "name": "Level 1 — Queen Mate — Shrink the Box",
+      "techniqueSummary": "Use the queen to take away ranks and files, then bring your king in to finish safely.",
+      "distinctnessNote": "The full queen-mate method from an open board: restrict, approach, and mate without stalemating.",
+      "startFen": "8/8/8/4k3/8/8/3QK3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/8/4k3/8/8/3QK3/8 w - - 0 1",
+          "fenAfter": "8/8/8/4k3/8/4K3/3Q4/8 b - - 1 1",
+          "coachText": "Use the queen to take away ranks and files, then bring your king in to finish safely. Play Ke3."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e5f5",
+          "fenBefore": "8/8/8/4k3/8/4K3/3Q4/8 b - - 1 1",
+          "fenAfter": "8/8/8/5k2/8/4K3/3Q4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qd8",
+          "moveUci": "d2d8",
+          "fenBefore": "8/8/8/5k2/8/4K3/3Q4/8 w - - 2 2",
+          "fenAfter": "3Q4/8/8/5k2/8/4K3/8/8 b - - 3 2",
+          "coachText": "Make the king's box smaller, but leave it a legal square until your king is ready. Play Qd8."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "3Q4/8/8/5k2/8/4K3/8/8 b - - 3 2",
+          "fenAfter": "3Q4/8/6k1/8/8/4K3/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e3f4",
+          "fenBefore": "3Q4/8/6k1/8/8/4K3/8/8 w - - 4 3",
+          "fenAfter": "3Q4/8/6k1/8/5K2/8/8/8 b - - 5 3",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g6h7",
+          "fenBefore": "3Q4/8/6k1/8/5K2/8/8/8 b - - 5 3",
+          "fenAfter": "3Q4/7k/8/8/5K2/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "3Q4/7k/8/8/5K2/8/8/8 w - - 6 4",
+          "fenAfter": "3Q4/7k/8/5K2/8/8/8/8 b - - 7 4",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "h7g7",
+          "fenBefore": "3Q4/7k/8/5K2/8/8/8/8 b - - 7 4",
+          "fenAfter": "3Q4/6k1/8/5K2/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qd7+",
+          "moveUci": "d8d7",
+          "fenBefore": "3Q4/6k1/8/5K2/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/3Q2k1/8/5K2/8/8/8/8 b - - 9 5",
+          "coachText": "Use the check to tighten the net without leaving the checking piece loose. Play Qd7+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g7h8",
+          "fenBefore": "8/3Q2k1/8/5K2/8/8/8/8 b - - 9 5",
+          "fenAfter": "7k/3Q4/8/5K2/8/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "7k/3Q4/8/5K2/8/8/8/8 w - - 10 6",
+          "fenAfter": "7k/3Q4/6K1/8/8/8/8/8 b - - 11 6",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kg6."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/3Q4/6K1/8/8/8/8/8 b - - 11 6",
+          "fenAfter": "6k1/3Q4/6K1/8/8/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qg7#",
+          "moveUci": "d7g7",
+          "fenBefore": "6k1/3Q4/6K1/8/8/8/8/8 w - - 12 7",
+          "fenAfter": "6k1/6Q1/6K1/8/8/8/8/8 b - - 13 7",
+          "coachText": "Every escape square is covered; this is the finish. Play Qg7#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "queen-shrink-the-box-variant-1",
+          "fen": "8/8/8/3k4/8/8/3KQ3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "queen-supported-finish",
+      "name": "Level 2 — Queen Mate — The Supported Finish",
+      "techniqueSummary": "With the king boxed on the edge, coordinate your king and queen for the final mate.",
+      "distinctnessNote": "A near-edge queen ending focused on the final supported mating pattern and stalemate awareness.",
+      "startFen": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qg7#",
+          "moveUci": "g4g7",
+          "fenBefore": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
+          "fenAfter": "7k/6Q1/5K2/8/8/8/8/8 b - - 1 1",
+          "coachText": "With the king boxed on the edge, coordinate your king and queen for the final mate. Play Qg7#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "queen-supported-finish-variant-1",
+          "fen": "k7/8/2K5/8/1Q6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "rook-build-the-barrier",
+      "name": "Level 3 — Rook Mate — Build the Barrier",
+      "techniqueSummary": "Cut the king off with the rook, walk your king forward, and force the defender onto the edge.",
+      "distinctnessNote": "The complete rook-mate method from the centre, where king opposition is essential.",
+      "startFen": "8/8/8/4k3/8/8/3RK3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf3",
+          "moveUci": "e2f3",
+          "fenBefore": "8/8/8/4k3/8/8/3RK3/8 w - - 0 1",
+          "fenAfter": "8/8/8/4k3/8/5K2/3R4/8 b - - 1 1",
+          "coachText": "Cut the king off with the rook, walk your king forward, and force the defender onto the edge. Play Kf3."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/5K2/3R4/8 b - - 1 1",
+          "fenAfter": "8/8/5k2/8/8/5K2/3R4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/5k2/8/8/5K2/3R4/8 w - - 2 2",
+          "fenAfter": "8/8/5k2/8/8/5K2/4R3/8 b - - 3 2",
+          "coachText": "Keep the rook protected and reduce the defender's space. Play Re2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "f6g5",
+          "fenBefore": "8/8/5k2/8/8/5K2/4R3/8 b - - 3 2",
+          "fenAfter": "8/8/8/6k1/8/5K2/4R3/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "e2e1",
+          "fenBefore": "8/8/8/6k1/8/5K2/4R3/8 w - - 4 3",
+          "fenAfter": "8/8/8/6k1/8/5K2/8/4R3 b - - 5 3",
+          "coachText": "Keep the rook protected and reduce the defender's space. Play Re1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g5f5",
+          "fenBefore": "8/8/8/6k1/8/5K2/8/4R3 b - - 5 3",
+          "fenAfter": "8/8/8/5k2/8/5K2/8/4R3 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "f3g3",
+          "fenBefore": "8/8/8/5k2/8/5K2/8/4R3 w - - 6 4",
+          "fenAfter": "8/8/8/5k2/8/6K1/8/4R3 b - - 7 4",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kg3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/8/8/5k2/8/6K1/8/4R3 b - - 7 4",
+          "fenAfter": "8/8/6k1/8/8/6K1/8/4R3 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "g3f4",
+          "fenBefore": "8/8/6k1/8/8/6K1/8/4R3 w - - 8 5",
+          "fenAfter": "8/8/6k1/8/5K2/8/8/4R3 b - - 9 5",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "8/8/6k1/8/5K2/8/8/4R3 b - - 9 5",
+          "fenAfter": "8/8/5k2/8/5K2/8/8/4R3 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "f4g4",
+          "fenBefore": "8/8/5k2/8/5K2/8/8/4R3 w - - 10 6",
+          "fenAfter": "8/8/5k2/8/6K1/8/8/4R3 b - - 11 6",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kg4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f6g7",
+          "fenBefore": "8/8/5k2/8/6K1/8/8/4R3 b - - 11 6",
+          "fenAfter": "8/6k1/8/8/6K1/8/8/4R3 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/6k1/8/8/6K1/8/8/4R3 w - - 12 7",
+          "fenAfter": "8/6k1/8/5K2/8/8/8/4R3 b - - 13 7",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf5."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g7f7",
+          "fenBefore": "8/6k1/8/5K2/8/8/8/4R3 b - - 13 7",
+          "fenAfter": "8/5k2/8/5K2/8/8/8/4R3 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kg5",
+          "moveUci": "f5g5",
+          "fenBefore": "8/5k2/8/5K2/8/8/8/4R3 w - - 14 8",
+          "fenAfter": "8/5k2/8/6K1/8/8/8/4R3 b - - 15 8",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kg5."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k2/8/6K1/8/8/8/4R3 b - - 15 8",
+          "fenAfter": "8/6k1/8/6K1/8/8/8/4R3 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "e1f1",
+          "fenBefore": "8/6k1/8/6K1/8/8/8/4R3 w - - 16 9",
+          "fenAfter": "8/6k1/8/6K1/8/8/8/5R2 b - - 17 9",
+          "coachText": "Keep the rook protected and reduce the defender's space. Play Rf1."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "8/6k1/8/6K1/8/8/8/5R2 b - - 17 9",
+          "fenAfter": "8/7k/8/6K1/8/8/8/5R2 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g5f6",
+          "fenBefore": "8/7k/8/6K1/8/8/8/5R2 w - - 18 10",
+          "fenAfter": "8/7k/5K2/8/8/8/8/5R2 b - - 19 10",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf6."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "h7h8",
+          "fenBefore": "8/7k/5K2/8/8/8/8/5R2 b - - 19 10",
+          "fenAfter": "7k/8/5K2/8/8/8/8/5R2 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "7k/8/5K2/8/8/8/8/5R2 w - - 20 11",
+          "fenAfter": "7k/5K2/8/8/8/8/8/5R2 b - - 21 11",
+          "coachText": "Bring your king closer so the heavy pieces can work safely. Play Kf7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "h8h7",
+          "fenBefore": "7k/5K2/8/8/8/8/8/5R2 b - - 21 11",
+          "fenAfter": "8/5K1k/8/8/8/8/8/5R2 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rh1#",
+          "moveUci": "f1h1",
+          "fenBefore": "8/5K1k/8/8/8/8/8/5R2 w - - 22 12",
+          "fenAfter": "8/5K1k/8/8/8/8/8/7R b - - 23 12",
+          "coachText": "Every escape square is covered; this is the finish. Play Rh1#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "rook-build-the-barrier-variant-1",
+          "fen": "8/8/8/3k4/8/8/3KR3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "rook-opposition-finish",
+      "name": "Level 4 — Rook Mate — The Opposition Finish",
+      "techniqueSummary": "Use king opposition to hold the defender on the edge, then check along the final rank.",
+      "distinctnessNote": "The final rook-mate pattern with the attacking king already close enough to protect the rook.",
+      "startFen": "7k/8/5K2/8/6R1/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "7k/8/5K2/8/6R1/8/8/8 w - - 0 1",
+          "fenAfter": "7k/5K2/8/8/6R1/8/8/8 b - - 1 1",
+          "coachText": "Use king opposition to hold the defender on the edge, then check along the final rank. Play Kf7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "h8h7",
+          "fenBefore": "7k/5K2/8/8/6R1/8/8/8 b - - 1 1",
+          "fenAfter": "8/5K1k/8/8/6R1/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh4#",
+          "moveUci": "g4h4",
+          "fenBefore": "8/5K1k/8/8/6R1/8/8/8 w - - 2 2",
+          "fenAfter": "8/5K1k/8/8/7R/8/8/8 b - - 3 2",
+          "coachText": "Every escape square is covered; this is the finish. Play Rh4#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "rook-opposition-finish-variant-1",
+          "fen": "k7/8/2K5/8/1R6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "two-rook-ladder",
+      "name": "Level 5 — Two Rooks — The Ladder Mate",
+      "techniqueSummary": "Alternate the rooks to close one rank at a time until the king has nowhere left to run.",
+      "distinctnessNote": "The classic two-rook ladder used by Mate Rush, including when a rook must move out of attack.",
+      "startFen": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra4",
+          "moveUci": "a1a4",
+          "fenBefore": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
+          "fenAfter": "8/8/8/4k3/R7/8/1R6/7K b - - 1 1",
+          "coachText": "Alternate the rooks to close one rank at a time until the king has nowhere left to run. Play Ra4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/R7/8/1R6/7K b - - 1 1",
+          "fenAfter": "8/8/5k2/8/R7/8/1R6/7K w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb5",
+          "moveUci": "b2b5",
+          "fenBefore": "8/8/5k2/8/R7/8/1R6/7K w - - 2 2",
+          "fenAfter": "8/8/5k2/1R6/R7/8/8/7K b - - 3 2",
+          "coachText": "Keep the rooks working as a ladder, with one barrier behind the next. Play Rb5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/1R6/R7/8/8/7K b - - 3 2",
+          "fenAfter": "8/8/4k3/1R6/R7/8/8/7K w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "a4a6",
+          "fenBefore": "8/8/4k3/1R6/R7/8/8/7K w - - 4 3",
+          "fenAfter": "8/8/R3k3/1R6/8/8/8/7K b - - 5 3",
+          "coachText": "Use the check to tighten the net without leaving the checking piece loose. Play Ra6+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/R3k3/1R6/8/8/8/7K b - - 5 3",
+          "fenAfter": "8/3k4/R7/1R6/8/8/8/7K w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "b5b7",
+          "fenBefore": "8/3k4/R7/1R6/8/8/8/7K w - - 6 4",
+          "fenAfter": "8/1R1k4/R7/8/8/8/8/7K b - - 7 4",
+          "coachText": "Use the check to tighten the net without leaving the checking piece loose. Play Rb7+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "8/1R1k4/R7/8/8/8/8/7K b - - 7 4",
+          "fenAfter": "2k5/1R6/R7/8/8/8/8/7K w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Raa7",
+          "moveUci": "a6a7",
+          "fenBefore": "2k5/1R6/R7/8/8/8/8/7K w - - 8 5",
+          "fenAfter": "2k5/RR6/8/8/8/8/8/7K b - - 9 5",
+          "coachText": "Keep the rooks working as a ladder, with one barrier behind the next. Play Raa7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/RR6/8/8/8/8/8/7K b - - 9 5",
+          "fenAfter": "3k4/RR6/8/8/8/8/8/7K w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra8#",
+          "moveUci": "a7a8",
+          "fenBefore": "3k4/RR6/8/8/8/8/8/7K w - - 10 6",
+          "fenAfter": "R2k4/1R6/8/8/8/8/8/7K b - - 11 6",
+          "coachText": "Every escape square is covered; this is the finish. Play Ra8#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "two-rook-ladder-variant-1",
+          "fen": "8/8/8/3k4/8/8/6R1/K6R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "queen-rook-ladder",
+      "name": "Level 6 — Queen and Rook — The Fast Ladder",
+      "techniqueSummary": "Use the queen and rook as a protected ladder to drive the king straight to the edge.",
+      "distinctnessNote": "The fastest Mate Rush material set: queen-and-rook coordination without giving either piece away.",
+      "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "b2f2",
+          "fenBefore": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
+          "fenAfter": "8/8/8/4k3/8/8/5R2/Q6K b - - 1 1",
+          "coachText": "Use the queen and rook as a protected ladder to drive the king straight to the edge. Play Rf2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/8/4k3/8/8/5R2/Q6K b - - 1 1",
+          "fenAfter": "8/8/8/3k4/8/8/5R2/Q6K w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qe1",
+          "moveUci": "a1e1",
+          "fenBefore": "8/8/8/3k4/8/8/5R2/Q6K w - - 2 2",
+          "fenAfter": "8/8/8/3k4/8/8/5R2/4Q2K b - - 3 2",
+          "coachText": "Close the next rank while keeping the queen and rook coordinated. Play Qe1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/8/3k4/8/8/5R2/4Q2K b - - 3 2",
+          "fenAfter": "8/8/8/8/2k5/8/5R2/4Q2K w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rd2",
+          "moveUci": "f2d2",
+          "fenBefore": "8/8/8/8/2k5/8/5R2/4Q2K w - - 4 3",
+          "fenAfter": "8/8/8/8/2k5/8/3R4/4Q2K b - - 5 3",
+          "coachText": "Close the next rank while keeping the queen and rook coordinated. Play Rd2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c4b3",
+          "fenBefore": "8/8/8/8/2k5/8/3R4/4Q2K b - - 5 3",
+          "fenAfter": "8/8/8/8/8/1k6/3R4/4Q2K w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qc1",
+          "moveUci": "e1c1",
+          "fenBefore": "8/8/8/8/8/1k6/3R4/4Q2K w - - 6 4",
+          "fenAfter": "8/8/8/8/8/1k6/3R4/2Q4K b - - 7 4",
+          "coachText": "Close the next rank while keeping the queen and rook coordinated. Play Qc1."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/8/1k6/3R4/2Q4K b - - 7 4",
+          "fenAfter": "8/8/8/8/1k6/8/3R4/2Q4K w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rb2+",
+          "moveUci": "d2b2",
+          "fenBefore": "8/8/8/8/1k6/8/3R4/2Q4K w - - 8 5",
+          "fenAfter": "8/8/8/8/1k6/8/1R6/2Q4K b - - 9 5",
+          "coachText": "Use the check to tighten the net without leaving the checking piece loose. Play Rb2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/8/8/1k6/8/1R6/2Q4K b - - 9 5",
+          "fenAfter": "8/8/8/8/8/k7/1R6/2Q4K w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qa1#",
+          "moveUci": "c1a1",
+          "fenBefore": "8/8/8/8/8/k7/1R6/2Q4K w - - 10 6",
+          "fenAfter": "8/8/8/8/8/k7/1R6/Q6K b - - 11 6",
+          "coachText": "Every escape square is covered; this is the finish. Play Qa1#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "queen-rook-ladder-variant-1",
+          "fen": "8/8/8/3k4/8/8/6R1/K6Q w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    }
+  ]
+}

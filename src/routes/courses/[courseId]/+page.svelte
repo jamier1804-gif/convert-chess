@@ -67,7 +67,7 @@
         <div class="premium-notice">
           <strong>Premium course</strong>
           <span>Preview the syllabus below, then start a 7-day trial to train every level.</span>
-          <a href="/pricing">Unlock all 26 courses →</a>
+          <a href="/pricing">Unlock all 27 courses →</a>
         </div>
       {:else if isFreeCourse(courseId)}
         <span class="free-badge">Free starter course</span>

@@ -14,7 +14,7 @@ import { browser } from '$app/environment';
 
 const KEY = 'cc-course-progress';
 const LAST_COURSE_HREF_KEY = 'cc-last-course-href';
-export const DEFAULT_COURSE_HREF = '/courses/opposition-key-squares/win-e5-pawn-king-d6-vs-king-d8-white-to-move-5/learn';
+export const DEFAULT_COURSE_HREF = '/courses/basic-checkmates/queen-shrink-the-box/learn';
 
 export interface LineProgress {
   learnCompletedAt?: string;

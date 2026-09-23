@@ -2,6 +2,7 @@
 // course in each track before upgrading; Premium unlocks the full library.
 // Keep this list aligned with the first available course in static/tracks.json.
 export const FREE_COURSE_IDS = new Set([
+  'basic-checkmates',
   'opposition-key-squares',
   'cutting-off-the-king',
   'bishop-knight-mate',
