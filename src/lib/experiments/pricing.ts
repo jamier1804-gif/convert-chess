@@ -39,6 +39,23 @@ export const PRICE_DISPLAY: Record<PricingVariant, {
   },
 };
 
+function pounds(amount: string): number {
+  return Number(amount.replace(/[^0-9.]/g, ''));
+}
+
+export function yearlySavingsPercent(variant: PricingVariant): number {
+  const plan = PRICE_DISPLAY[variant];
+  const monthlyYear = pounds(plan.monthly.amount) * 12;
+  const yearly = pounds(plan.yearly.amount);
+  if (!monthlyYear || !yearly) return 0;
+  return Math.round((1 - yearly / monthlyYear) * 100);
+}
+
+export function priceSummary(variant: PricingVariant): string {
+  const plan = PRICE_DISPLAY[variant];
+  return `${plan.monthly.amount}/month or ${plan.yearly.amount}/year`;
+}
+
 function hashToUnit(input: string): number {
   let h = 0;
   for (let i = 0; i < input.length; i++) h = (h * 31 + input.charCodeAt(i)) >>> 0;

@@ -22,6 +22,31 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
+async function recordRevenueEvent(
+  name: string,
+  userId: string,
+  custom: Record<string, unknown>,
+  event: any,
+): Promise<void> {
+  const anonymousId = typeof custom.anonymous_id === 'string'
+    ? custom.anonymous_id.slice(0, 64)
+    : `user:${userId}`;
+  const { error: analyticsError } = await supabase.from('analytics_events').insert({
+    event: name,
+    anonymous_id: anonymousId,
+    user_id: userId,
+    environment: 'production',
+    path: '/api/lemonsqueezy/webhook',
+    props: {
+      cadence: custom.cadence ?? null,
+      price_variant: custom.price_variant ?? 'control',
+      webhook_event_id: event?.meta?.webhook_id ?? event?.data?.id ?? null,
+      variant_id: event?.data?.attributes?.variant_id ?? null,
+    },
+  });
+  if (analyticsError) console.warn('[ls-webhook] analytics insert failed:', analyticsError.message);
+}
+
 export const POST: RequestHandler = async ({ request }) => {
   // 1. Verify signature against the raw body BEFORE parsing JSON.
   const raw = await request.text();
@@ -35,7 +60,8 @@ export const POST: RequestHandler = async ({ request }) => {
   catch { throw error(400, 'Invalid JSON'); }
 
   const eventName: string = event?.meta?.event_name ?? '';
-  const userId: string | null = event?.meta?.custom_data?.user_id ?? null;
+  const customData: Record<string, unknown> = event?.meta?.custom_data ?? {};
+  const userId: string | null = typeof customData.user_id === 'string' ? customData.user_id : null;
   if (!userId) {
     // Spurious event with no user attribution (e.g. order without
     // custom_data). Acknowledge so LS doesn't retry forever.
@@ -106,6 +132,10 @@ export const POST: RequestHandler = async ({ request }) => {
         throw error(500, 'Profile sync failed');
       }
 
+      if (eventName === 'subscription_created') {
+        await recordRevenueEvent(attrs.status === 'on_trial' ? 'trial_started' : 'checkout_paid', userId, customData, event);
+      }
+
       // Real-time trigger, not a scan — the cancellation-feedback ask is
       // most relevant right when someone cancels, not hours later. Dedupe
       // is keyed on (user, subscription) so a webhook retry never resends.
@@ -125,9 +155,19 @@ export const POST: RequestHandler = async ({ request }) => {
       break;
 
     case 'subscription_payment_success':
+      await recordRevenueEvent('checkout_paid', userId, customData, event);
+      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
+      break;
     case 'subscription_payment_failed':
+      await recordRevenueEvent('payment_failed', userId, customData, event);
+      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
+      break;
     case 'subscription_payment_recovered':
+      await recordRevenueEvent('payment_recovered', userId, customData, event);
+      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
+      break;
     case 'subscription_payment_refunded':
+      await recordRevenueEvent('payment_refunded', userId, customData, event);
       // Invoice events, not subscription-state events — see the comment
       // above the switch. subscription_created/updated already cover the
       // actual state change; these are purely informational here.

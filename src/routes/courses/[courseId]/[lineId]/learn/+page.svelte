@@ -13,6 +13,10 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete } from '$lib/courses/progress';
+  import { isFreeCourse } from '$lib/courses/entitlements';
+  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
+  import { get } from 'svelte/store';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -22,7 +26,7 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'prompt' | 'auto' | 'wrong' | 'complete';
   let phase: Phase = 'loading';
 
   let course: Course | null = null;
@@ -37,6 +41,15 @@
   let wrongAttempts = 0;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function waitForAuth(): Promise<void> {
+    if (!get(authLoading)) return Promise.resolve();
+    return new Promise((resolve) => {
+      const unsubscribe = authLoading.subscribe((loading) => {
+        if (!loading) { unsubscribe(); resolve(); }
+      });
+    });
+  }
 
   function currentStep(): MainLineStep | null {
     return line?.mainLine[stepIndex] ?? null;
@@ -115,6 +128,12 @@
   onMount(async () => {
     track('course_learn_opened', { courseId, lineId });
     try {
+      if (!isFreeCourse(courseId)) {
+        await waitForAuth();
+        const user = get(currentUser);
+        if (user && !get(tierState).loaded) await loadUserTier(user.id);
+        if (!get(isPremium)) { phase = 'premium-locked'; return; }
+      }
       const res = await fetch(`/courses/${courseId}.json`);
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
@@ -174,6 +193,14 @@
         <h1>Couldn't load this lesson</h1>
         <p>It may not be published yet.</p>
         <a class="empty-cta" href="/">Back to home →</a>
+      </div>
+    </div>
+  {:else if phase === 'premium-locked'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>Unlock this course</h1>
+        <p>Premium includes all 26 guided courses, final practice levels, and unlimited training modes.</p>
+        <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>
   {:else}

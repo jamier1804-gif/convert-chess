@@ -8,11 +8,12 @@ describe('trialEndingEmail', () => {
     expect(email.subject).not.toContain('1 days');
   });
 
-  it('pluralises correctly for multiple days and names the category', () => {
+  it('pluralises correctly for multiple days and links to live product surfaces', () => {
     const email = trialEndingEmail({ daysLeft: 3, category: 'rook' });
     expect(email.subject).toContain('in 3 days');
-    expect(email.text).toContain('rook');
-    expect(email.html).toContain('/plan');
+    expect(email.text).toContain('Continue your endgame training');
+    expect(email.html).toContain('Continue training');
+    expect(email.html).not.toContain('/plan');
   });
 });
 
@@ -25,7 +26,7 @@ describe('abandonedCheckoutEmail', () => {
   it('falls back to generic copy without a category', () => {
     const email = abandonedCheckoutEmail({ category: null });
     expect(email.subject).not.toContain('null');
-    expect(email.subject.toLowerCase()).toContain('repair plan');
+    expect(email.subject.toLowerCase()).toContain('endgame training');
   });
 
   it('never claims a charge happened', () => {

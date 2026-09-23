@@ -10,11 +10,12 @@
   export let ctaLabel: string = 'Start learning';
   export let badge: string | null = null; // e.g. 'New'
   export let completed: boolean = false;
+  export let locked: boolean = false;
 
   $: pct = linesTotal > 0 ? Math.round((linesLearned / linesTotal) * 100) : 0;
 </script>
 
-<a class="course-card" {href}>
+<a class="course-card" class:locked href={locked ? '/pricing' : href}>
   <div class="cc-board">
     <MiniBoard fen={startFen} size={148} />
   </div>
@@ -22,13 +23,14 @@
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
       {#if completed}<span class="cc-complete" aria-label="Course completed">✓</span>{/if}
+      {#if locked}<span class="cc-badge premium">Premium</span>{/if}
       {#if badge}<span class="cc-badge">{badge}</span>{/if}
     </div>
     <p class="cc-desc">{description}</p>
     <div class="cc-foot">
       <span class="cc-lines">{linesTotal} {linesTotal === 1 ? 'line' : 'lines'} total</span>
       <div class="cc-bar"><span class="cc-bar-fill" style="width: {pct}%"></span></div>
-      <span class="cc-cta">{ctaLabel} →</span>
+      <span class="cc-cta">{locked ? 'Unlock course' : ctaLabel} →</span>
     </div>
   </div>
 </a>
@@ -49,6 +51,7 @@
     border-color: color-mix(in srgb, #60a5fa 40%, #2b2925);
     transform: translateY(-2px);
   }
+  .course-card.locked { opacity: 0.78; }
   .cc-board {
     flex-shrink: 0;
     border-radius: 10px;
@@ -80,6 +83,7 @@
     padding: 3px 8px;
     border-radius: 999px;
   }
+  .cc-badge.premium { background: #dcebb8; }
   .cc-complete {
     width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
     border-radius: 50%; background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 1000;

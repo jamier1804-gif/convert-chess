@@ -1,9 +1,9 @@
-const ALLOWED_CHECKOUT_RETURNS = new Set(['/plan', '/profile']);
+const ALLOWED_CHECKOUT_RETURNS = new Set(['/profile']);
 
 /** Keep Lemon Squeezy redirects on known first-party product surfaces. */
-export function normalizeCheckoutReturn(value: unknown): '/plan' | '/profile' {
+export function normalizeCheckoutReturn(value: unknown): '/profile' {
   return typeof value === 'string' && ALLOWED_CHECKOUT_RETURNS.has(value)
-    ? value as '/plan' | '/profile'
+    ? value as '/profile'
     : '/profile';
 }
 

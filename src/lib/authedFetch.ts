@@ -10,6 +10,7 @@
 
 import { supabase } from './supabase';
 import { showPaywall, type QuotaExceededPayload } from './stores/paywall';
+import { showSignInModal } from './stores/auth';
 
 export async function authedFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
   const { data } = await supabase.auth.getSession();
@@ -20,6 +21,11 @@ export async function authedFetch(input: RequestInfo | URL, init: RequestInit = 
     headers.set('Authorization', `Bearer ${token}`);
   }
   const res = await fetch(input, { ...init, headers });
+
+  // Authenticated product endpoints must never silently degrade into an
+  // unlimited guest mode. Open the existing sign-in prompt and let callers
+  // stop before beginning the run.
+  if (res.status === 401) showSignInModal();
 
   if (res.status === 429) {
     // SvelteKit serialises thrown errors as { message: "<our-payload>" }.

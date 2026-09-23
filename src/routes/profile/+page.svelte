@@ -418,9 +418,10 @@
           </div>
         {/if}
 
-        <div class="eg-rows">
-          {#each endgameStats as c (c.concept)}
-            <div class="eg-row" class:eg-weak={c.enoughData && c.concept === endgameWeakest} class:eg-thin={!c.enoughData}>
+        {#if $isPremium}
+          <div class="eg-rows">
+            {#each endgameStats as c (c.concept)}
+              <div class="eg-row" class:eg-weak={c.enoughData && c.concept === endgameWeakest} class:eg-thin={!c.enoughData}>
               <span class="eg-label">
                 {c.label}
                 {#if c.enoughData && c.concept === endgameWeakest}<span class="eg-flag">weakest</span>{/if}
@@ -448,9 +449,18 @@
                   <span class="eg-n">{c.attempts}/{endgameMinAttempts}</span>
                 </span>
               {/if}
+              </div>
+            {/each}
+          </div>
+        {:else}
+          <div class="eg-premium-lock">
+            <div>
+              <strong>See every technique, trend, and accuracy breakdown</strong>
+              <span>Your weakest-course recommendation stays free. Premium unlocks the complete diagnosis.</span>
             </div>
-          {/each}
-        </div>
+            <a href="/pricing">Unlock full diagnosis →</a>
+          </div>
+        {/if}
       </section>
     {/if}
 
@@ -804,6 +814,11 @@
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
   .eg-recommend-reason { max-width: 62ch; font-size: 0.78rem; line-height: 1.4; color: #aaa7a0; }
+  .eg-premium-lock { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; padding: 18px; border: 1px solid #303b22; border-radius: 14px; background: #10150d; }
+  .eg-premium-lock div { display: flex; flex-direction: column; gap: 5px; }
+  .eg-premium-lock strong { color: #dcebb8; font-size: .9rem; }
+  .eg-premium-lock span { color: #8d8a82; font-size: .8rem; }
+  .eg-premium-lock a { color: #44cc44; font-size: .82rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
   .eg-course-cta {
     flex-shrink: 0; padding: 9px 13px; border-radius: 9px; text-decoration: none;
     background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;

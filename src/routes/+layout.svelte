@@ -68,7 +68,18 @@
     '/terms',
     '/support',
   ]);
-  let onPublicRoute = $derived(PUBLIC_ROUTES.has($page.route.id ?? ''));
+  const PUBLIC_ROUTE_PREFIXES = [
+    '/mate-rush',
+    '/safe-or-blunder',
+    '/convert-it',
+    '/hold-the-draw',
+    '/endgame-rush',
+    '/courses/',
+  ];
+  let onPublicRoute = $derived(
+    PUBLIC_ROUTES.has($page.route.id ?? '')
+      || PUBLIC_ROUTE_PREFIXES.some((prefix) => ($page.route.id ?? '').startsWith(prefix))
+  );
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
   let showModal = $derived(
     !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested)

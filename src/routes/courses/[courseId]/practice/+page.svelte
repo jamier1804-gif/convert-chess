@@ -14,6 +14,10 @@
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import type { Course, Line } from '$lib/courses/types';
+  import { isFreeCourse } from '$lib/courses/entitlements';
+  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
+  import { get } from 'svelte/store';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -21,7 +25,7 @@
 
   const courseId = $page.params.courseId as string;
 
-  type Phase = 'loading' | 'not-found' | 'locked' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'locked' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
   let phase: Phase = 'loading';
 
   let course: Course | null = null;
@@ -39,6 +43,15 @@
   let failInfo: { correctSan: string | null } | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  function waitForAuth(): Promise<void> {
+    if (!get(authLoading)) return Promise.resolve();
+    return new Promise((resolve) => {
+      const unsubscribe = authLoading.subscribe((loading) => {
+        if (!loading) { unsubscribe(); resolve(); }
+      });
+    });
+  }
 
   function pickStartFen(l: Line): string {
     const pool = [l.startFen, ...l.variants.map((v) => v.fen)];
@@ -175,6 +188,12 @@
   onMount(async () => {
     track('course_final_practice_opened', { courseId });
     try {
+      if (!isFreeCourse(courseId)) {
+        await waitForAuth();
+        const user = get(currentUser);
+        if (user && !get(tierState).loaded) await loadUserTier(user.id);
+        if (!get(isPremium)) { phase = 'premium-locked'; return; }
+      }
       const res = await fetch(`/courses/${courseId}.json`);
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
@@ -236,6 +255,14 @@
         <h1>Practice is locked</h1>
         <p>Complete every course level first. The final level mixes all of them together.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
+      </div>
+    </div>
+  {:else if phase === 'premium-locked'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>Unlock course practice</h1>
+        <p>Premium includes every guided course and its final mixed practice level.</p>
+        <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>
   {:else if phase === 'error'}

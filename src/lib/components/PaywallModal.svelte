@@ -6,6 +6,9 @@
   import { paywall, dismissPaywall } from '$lib/stores/paywall';
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
+  import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
+
+  const displayedPrice = priceSummary(pricingVariant());
 
   // Reactive readout of the store. Null = hide.
   let payload = $state($paywall);
@@ -94,12 +97,12 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Your complete 14-session endgame repair plan</li>
-            <li>Deeper loss analysis — every category explained, not just your weakest</li>
+            <li>All 26 guided endgame courses and course practice</li>
+            <li>Technique-level progress and personalized recommendations</li>
             <li>Unlimited runs on every training mode</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
-          <p class="pw-fineprint">£2.99/month or £29/year after the trial.</p>
+          <p class="pw-fineprint">{displayedPrice} after the trial.</p>
         </div>
 
         <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>

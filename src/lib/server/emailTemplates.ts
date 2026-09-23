@@ -36,26 +36,26 @@ function button(label: string, href: string): string {
 }
 
 export function trialEndingEmail(input: { daysLeft: number; category: string }): EmailContent {
-  const planUrl = `${SITE_URL}/plan`;
+  const trainingUrl = `${SITE_URL}/`;
   const dayWord = input.daysLeft === 1 ? 'tomorrow' : `in ${input.daysLeft} days`;
   return {
     subject: `Your trial ends ${dayWord}`,
-    text: `Your ConvertChess Premium trial ends ${dayWord}. You'll be charged unless you cancel first.\n\nContinue your ${input.category} repair plan: ${planUrl}\nManage or cancel: ${SITE_URL}/profile`,
+    text: `Your ConvertChess Premium trial ends ${dayWord}. You'll be charged unless you cancel first.\n\nContinue your endgame training: ${trainingUrl}\nManage or cancel: ${SITE_URL}/account`,
     html: wrap(
       `Your trial ends ${dayWord}.`,
       `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your trial ends ${dayWord}</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">
-         You'll be charged when it ends unless you cancel first. If you're still working through your ${input.category} repair plan, this is a good time to pick it back up.
+         You'll be charged when it ends unless you cancel first. If you're still working through a course or improving a personal best, this is a good time to pick it back up.
        </td></tr>
-       <tr><td style="padding-bottom:12px;">${button('Continue my plan', planUrl)}</td></tr>
-       <tr><td style="color:#77746d;font-size:0.82rem;">Manage or cancel anytime from your <a href="${SITE_URL}/profile" style="color:#8a8a83;">profile</a>.</td></tr>`,
+       <tr><td style="padding-bottom:12px;">${button('Continue training', trainingUrl)}</td></tr>
+       <tr><td style="color:#77746d;font-size:0.82rem;">Manage or cancel anytime from your <a href="${SITE_URL}/account" style="color:#8a8a83;">account</a>.</td></tr>`,
     ),
   };
 }
 
 export function abandonedCheckoutEmail(input: { category: string | null }): EmailContent {
   const pricingUrl = `${SITE_URL}/pricing`;
-  const subjectFocus = input.category ? `your ${input.category} repair plan` : 'your repair plan';
+  const subjectFocus = input.category ? `${input.category} endgame training` : 'endgame training';
   return {
     subject: `Still want ${subjectFocus}?`,
     text: `You started checking out for ConvertChess Premium but didn't finish. Nothing was charged — pick up where you left off: ${pricingUrl}`,

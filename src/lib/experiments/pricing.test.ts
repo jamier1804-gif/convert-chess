@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bucketFor, PRICE_DISPLAY } from './pricing';
+import { bucketFor, PRICE_DISPLAY, priceSummary, yearlySavingsPercent } from './pricing';
 
 describe('bucketFor', () => {
   it('is deterministic for the same anonymous id', () => {
@@ -31,5 +31,11 @@ describe('PRICE_DISPLAY', () => {
   it('defines copy for both buckets', () => {
     expect(PRICE_DISPLAY.control.monthly.amount).toBeTruthy();
     expect(PRICE_DISPLAY.high.monthly.amount).toBeTruthy();
+  });
+
+  it('derives savings and shared price copy from the selected bucket', () => {
+    expect(yearlySavingsPercent('control')).toBe(19);
+    expect(yearlySavingsPercent('high')).toBe(35);
+    expect(priceSummary('high')).toBe('£4.99/month or £39/year');
   });
 });

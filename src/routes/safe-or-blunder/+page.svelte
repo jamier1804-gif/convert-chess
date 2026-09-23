@@ -752,9 +752,8 @@
   let sobSessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
 
-  // Returns true if play should be blocked (free-tier daily cap hit — the
-  // paywall modal is already shown by authedFetch via the 429 it received).
-  // Any other failure (network error, not signed in) fails open.
+  // Returns true when play should be blocked. authedFetch opens the correct
+  // auth or upgrade modal for 401/429 responses.
   async function fetchLeaderboardSession(): Promise<boolean> {
     sobSessionToken = null;
     try {
@@ -764,10 +763,11 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'safe-or-blunder' }),
       });
-      if (res.status === 429) return true;
-      if (res.ok) { const d = await res.json(); sobSessionToken = d?.token ?? null; }
-    } catch { /* guest / offline — submit will silently no-op */ }
-    return false;
+      if (!res.ok) return true;
+      const d = await res.json();
+      sobSessionToken = d?.token ?? null;
+      return !sobSessionToken;
+    } catch { return true; }
   }
 
   async function submitRunScore() {

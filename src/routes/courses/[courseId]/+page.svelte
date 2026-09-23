@@ -6,25 +6,27 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { COURSE_PRACTICE_LINE_ID, readLineProgress } from '$lib/courses/progress';
   import type { Course, Line } from '$lib/courses/types';
+  import { isPremium } from '$lib/stores/tier';
+  import { isFreeCourse } from '$lib/courses/entitlements';
+
+  export let data: { course: Course };
 
   const courseId = $page.params.courseId as string;
 
   type Phase = 'loading' | 'not-found' | 'ready';
-  let phase: Phase = 'loading';
-  let course: Course | null = null;
+  let phase: Phase = data.course ? 'ready' : 'loading';
+  let course: Course | null = data.course ?? null;
 
   interface LineRow {
     line: Line;
     completed: boolean;
   }
-  let rows: LineRow[] = [];
+  let rows: LineRow[] = (data.course?.lines ?? []).map((line) => ({ line, completed: false }));
   let practiceCompleted = false;
+  $: courseLocked = !isFreeCourse(courseId) && !$isPremium;
 
   onMount(async () => {
     try {
-      const res = await fetch(`/courses/${courseId}.json`);
-      if (!res.ok) { phase = 'not-found'; return; }
-      course = await res.json();
       if (!course) { phase = 'not-found'; return; }
       rows = course.lines.map((line) => {
         const p = readLineProgress(course!.id, line.id);
@@ -43,6 +45,7 @@
 
 <svelte:head>
   <title>{course ? course.title : 'Course'} — ConvertChess</title>
+  <meta name="description" content={course?.description ?? 'Learn a practical chess endgame technique with interactive, step-by-step training.'} />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
@@ -60,11 +63,20 @@
       <span class="course-label">Course</span>
       <h1 class="course-title">{course.title}</h1>
       <p class="course-desc">{course.description}</p>
+      {#if courseLocked}
+        <div class="premium-notice">
+          <strong>Premium course</strong>
+          <span>Preview the syllabus below, then start a 7-day trial to train every level.</span>
+          <a href="/pricing">Unlock all 26 courses →</a>
+        </div>
+      {:else if isFreeCourse(courseId)}
+        <span class="free-badge">Free starter course</span>
+      {/if}
     </header>
 
     <div class="lines-list">
       {#each rows as row (row.line.id)}
-        <a class="line-row" href="/courses/{course.id}/{row.line.id}/learn">
+        <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`}>
           <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
           <div class="line-info">
             <div class="line-name-row">
@@ -73,11 +85,11 @@
             </div>
             <p class="line-desc">{row.line.techniqueSummary}</p>
           </div>
-          <span class="line-arrow" aria-hidden="true">›</span>
+          <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
         </a>
       {/each}
 
-      <a class="line-row practice-row" href="/courses/{course.id}/practice">
+      <a class="line-row practice-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/practice`}>
         <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
         <div class="line-info">
           <div class="line-name-row">
@@ -86,7 +98,7 @@
           </div>
           <p class="line-desc">Face every course position without guidance. Reveal a hint only when you need one.</p>
         </div>
-        <span class="line-arrow" aria-hidden="true">›</span>
+        <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
       </a>
     </div>
   {/if}
@@ -111,6 +123,10 @@
     margin: 8px 0 10px; color: #f2f0ec;
   }
   .course-desc { color: #918e86; font-size: 0.95rem; line-height: 1.55; max-width: 65ch; margin: 0; }
+  .free-badge { display: inline-flex; margin-top: 14px; padding: 5px 10px; border-radius: 999px; background: #17351f; color: #72e294; font-size: 0.75rem; font-weight: 800; }
+  .premium-notice { margin-top: 18px; padding: 16px 18px; border: 1px solid #334121; border-radius: 12px; background: #11170d; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: #aaa79f; }
+  .premium-notice strong { color: #dcebb8; }
+  .premium-notice a { margin-left: auto; color: #44cc44; font-weight: 800; text-decoration: none; }
 
   .lines-list { display: flex; flex-direction: column; gap: 14px; }
   .line-row {
@@ -121,6 +137,7 @@
     transition: border-color 0.18s ease, transform 0.18s ease;
   }
   .line-row:hover { border-color: rgba(67,199,106,0.55); transform: translateY(-1px); }
+  .line-row.line-locked { opacity: 0.72; }
   .practice-row { border-color: rgba(67,199,106,0.28); }
   .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
   .line-info { min-width: 0; flex: 1; }

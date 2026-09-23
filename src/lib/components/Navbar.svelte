@@ -256,6 +256,7 @@
     .logo-frame { width: 32px; height: 32px; }
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
+    .lb-btn { display: none; }
   }
   @media (max-width: 380px) {
     .lb-btn { display: none; }

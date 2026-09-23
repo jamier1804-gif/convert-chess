@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { checkoutSuccessPath, normalizeCheckoutReturn } from './checkoutReturn';
 
 describe('checkout return paths', () => {
-  it('allows the plan and profile product surfaces', () => {
-    expect(normalizeCheckoutReturn('/plan')).toBe('/plan');
+  it('allows the profile product surface', () => {
     expect(normalizeCheckoutReturn('/profile')).toBe('/profile');
   });
 
@@ -15,7 +14,7 @@ describe('checkout return paths', () => {
   });
 
   it('adds the Premium welcome state to a safe destination', () => {
-    expect(checkoutSuccessPath('/plan')).toBe('/plan?welcome=premium');
+    expect(checkoutSuccessPath('/profile')).toBe('/profile?welcome=premium');
     expect(checkoutSuccessPath('https://attacker.test')).toBe('/profile?welcome=premium');
   });
 });

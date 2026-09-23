@@ -210,13 +210,12 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'hold-the-draw' }),
       });
-      if (res.status === 429) return; // paywall modal already shown
-      if (res.ok) {
-        const d = await res.json();
-        if (d?.token) sessionToken = d.token;
-      }
+      if (!res.ok) return; // 401 opens auth; 429 opens the paywall
+      const d = await res.json();
+      if (!d?.token) return;
+      sessionToken = d.token;
     } catch {
-      // Network error / not signed in — fail open.
+      return;
     } finally {
       startingRun = false;
     }

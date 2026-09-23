@@ -24,6 +24,9 @@ export interface CheckoutArgs {
   variantId:  string;
   // Where to send the user after checkout completes.
   successUrl: string;
+  cadence: 'monthly' | 'yearly';
+  priceVariant: 'control' | 'high';
+  anonymousId: string;
 }
 
 // Creates a hosted checkout session via the LS API and returns the URL.
@@ -39,7 +42,12 @@ export async function createCheckout(args: CheckoutArgs): Promise<string> {
       attributes: {
         checkout_data: {
           email: args.userEmail,
-          custom: { user_id: args.userId },
+          custom: {
+            user_id: args.userId,
+            anonymous_id: args.anonymousId,
+            cadence: args.cadence,
+            price_variant: args.priceVariant,
+          },
         },
         product_options: {
           redirect_url: args.successUrl,
@@ -116,5 +124,7 @@ export function classifyVariant(variantId: number | string | null | undefined): 
   if (!id) return null;
   if (id === env.LEMONSQUEEZY_MONTHLY_VARIANT_ID) return 'monthly';
   if (id === env.LEMONSQUEEZY_YEARLY_VARIANT_ID)  return 'yearly';
+  if (id === env.LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH) return 'monthly';
+  if (id === env.LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH)  return 'yearly';
   return null;
 }

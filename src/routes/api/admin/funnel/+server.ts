@@ -26,6 +26,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 const FUNNEL_STEPS = [
   { key: 'pricing_viewed', label: 'Pricing viewed', event: 'pricing_viewed' },
   { key: 'checkout_created', label: 'Checkout created', event: 'checkout_created' },
+  { key: 'trial_started', label: 'Trial started', event: 'trial_started' },
   { key: 'paid', label: 'Paid', event: 'checkout_paid' },
 ] as const;
 

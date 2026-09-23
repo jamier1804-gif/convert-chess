@@ -11,6 +11,9 @@
   import { currentUser } from '$lib/stores/auth';
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
+  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+
+  const displayedPrice = PRICE_DISPLAY[pricingVariant()];
 
   let portalLoading = false;
   let portalError = '';
@@ -95,12 +98,12 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Finish your complete 14-session repair plan, scan more of your losses, and practise without limits. Try Premium free for 7 days.
+        Unlock all 26 guided courses, full technique recommendations, and unlimited practice across every mode. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
       </button>
-      <p class="sub-fineprint">From £2.42/month when billed yearly.</p>
+      <p class="sub-fineprint">{displayedPrice.yearly.effective}.</p>
     </section>
   {/if}
 {/if}

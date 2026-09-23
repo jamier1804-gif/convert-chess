@@ -5,14 +5,15 @@
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import { onMount } from 'svelte';
-  import { track } from '$lib/analytics';
-  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { track, anonymousId } from '$lib/analytics';
+  import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
   // change mid-session. See $lib/experiments/pricing.ts.
   const priceVariant = pricingVariant();
   const price = PRICE_DISPLAY[priceVariant];
+  const yearlySavings = yearlySavingsPercent(priceVariant);
 
   let billing      = $state<'monthly' | 'yearly'>('yearly');
   let loading      = $state(false);
@@ -42,7 +43,7 @@
       const res = await authedFetch('/api/checkout/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ variant, returnTo, priceVariant }),
+        body: JSON.stringify({ variant, returnTo, priceVariant, anonymousId: anonymousId() }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
@@ -69,9 +70,9 @@
   });
 
   const FEATURES = [
-    'Unlimited runs every day across every training mode',
-    'No daily cap on Safe or Blunder, Endgame Rush, Mate Rush, Convert It, or Hold the Draw',
-    'Full access to every course as they launch',
+    'Unlimited runs across all five specialized endgame modes',
+    'Full access to all 26 guided courses and course practice',
+    'Technique-level progress, synced stats, and personalized recommendations',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -79,6 +80,9 @@
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Runs per mode / day', free: '5', premium: 'Unlimited' },
+    { feature: 'Guided course library', free: '4 starter courses', premium: 'All 26 courses' },
+    { feature: 'Technique recommendations', free: 'Basic', premium: 'Full' },
+    { feature: 'Progress across devices', free: 'Included', premium: 'Included' },
   ];
 
   onMount(() => track('pricing_viewed', {
@@ -120,7 +124,7 @@
         class="toggle-btn"
         class:active={billing === 'yearly'}
         onclick={() => chooseBilling('yearly')}
-      >Yearly <span class="save-pill">save 19%</span></button>
+      >Yearly <span class="save-pill">save {yearlySavings}%</span></button>
     </div>
   </header>
 
@@ -177,13 +181,13 @@
   <section class="why">
     <h3>Why we charge for Premium</h3>
     <p>
-      Every mode runs on a real chess engine and verified tablebase — not canned puzzles.
-      A subscription is what keeps that running and new courses and modes coming, without
-      ads and without selling your data.
+      Premium is the complete ConvertChess training system: every guided course,
+      every practice level, unlimited specialized runs, and the progress data that
+      shows which endgame technique to train next.
     </p>
     <p>
-      The free tier gives you five runs per mode every day, so you can get a genuine feel
-      for the training before committing.
+      The free tier gives you five runs per mode each day and four complete starter
+      courses, so you can experience the training before committing.
     </p>
   </section>
 
@@ -191,7 +195,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Five runs in every practice mode each day. Premium removes the daily cap.</dd>
+      <dd>Five runs in every practice mode each day, four starter courses, synced progress, and basic stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>

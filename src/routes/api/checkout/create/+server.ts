@@ -18,6 +18,7 @@ interface ReqBody {
   /** Which pricing-experiment bucket the client was shown — see
    *  $lib/experiments/pricing.ts. Anything but 'high' resolves to control. */
   priceVariant?: string;
+  anonymousId?: string;
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
@@ -31,6 +32,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
   catch { throw error(400, 'Invalid JSON'); }
 
   const cadence = body.variant === 'yearly' ? 'yearly' : 'monthly';
+  const priceBucket = asPricingBucket(body.priceVariant);
   const variantId = resolveVariantId(
     {
       control: { monthly: env.LEMONSQUEEZY_MONTHLY_VARIANT_ID, yearly: env.LEMONSQUEEZY_YEARLY_VARIANT_ID },
@@ -39,7 +41,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
       // this is inert by default (see $lib/experiments/pricing.ts).
       high: { monthly: env.LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH, yearly: env.LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH },
     },
-    asPricingBucket(body.priceVariant),
+    priceBucket,
     cadence,
   );
   if (!variantId) {
@@ -58,6 +60,11 @@ export const POST: RequestHandler = async ({ request, url }) => {
       userEmail:  user.email,
       variantId,
       successUrl,
+      cadence,
+      priceVariant: priceBucket,
+      anonymousId: typeof body.anonymousId === 'string' && body.anonymousId.length <= 64
+        ? body.anonymousId
+        : `user:${user.id}`,
     });
     return json({ url: checkoutUrl });
   } catch (e: any) {
