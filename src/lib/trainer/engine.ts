@@ -143,14 +143,14 @@ export function createTrainerEngine() {
           red:    { key: 'r', color: '#cc2222', opacity: 0.8, lineWidth: 10 },
           blue:   { key: 'b', color: '#3b82f6', opacity: 0.8, lineWidth: 10 },
           yellow: { key: 'y', color: '#f97316', opacity: 0.85, lineWidth: 10 },
-          // Move-quality square tints (setMoveAnnotation) — deliberately
-          // lower opacity than the arrow/square brushes above since these
-          // sit under the piece (unlike the corner badge), not standing alone.
-          annBlunder:    { key: 'ab', color: '#cc2222', opacity: 0.55, lineWidth: 10 },
-          annMistake:    { key: 'am', color: '#e2882e', opacity: 0.5,  lineWidth: 10 },
-          annInaccuracy: { key: 'ai', color: '#c9a52a', opacity: 0.45, lineWidth: 10 },
-          annGood:       { key: 'ag', color: '#3f9142', opacity: 0.4,  lineWidth: 10 },
-          annBest:       { key: 'ax', color: '#2fae4e', opacity: 0.45, lineWidth: 10 },
+          // Move-quality square tints (setMoveAnnotation) — solid-looking
+          // full-square fill like chess.com's move review, on both the
+          // origin and destination square of the graded move.
+          annBlunder:    { key: 'ab', color: '#cc2222', opacity: 0.75, lineWidth: 10 },
+          annMistake:    { key: 'am', color: '#e2882e', opacity: 0.7,  lineWidth: 10 },
+          annInaccuracy: { key: 'ai', color: '#c9a52a', opacity: 0.65, lineWidth: 10 },
+          annGood:       { key: 'ag', color: '#3f9142', opacity: 0.6,  lineWidth: 10 },
+          annBest:       { key: 'ax', color: '#2fae4e', opacity: 0.65, lineWidth: 10 },
         }
       }
     });
@@ -207,10 +207,11 @@ export function createTrainerEngine() {
     if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
   }
 
-  // Chess.com-style move-quality badge: a tinted square (brush shape — same
-  // layer as pieces, so it sits under them, not painted over the top) plus a
-  // small corner glyph (customSvg — chessground renders that layer above
-  // pieces), matching the corner-badge-over-full-piece look chess.com uses.
+  // Chess.com-style move-quality marking: both the origin and destination
+  // squares get a full, solid tint (brush shapes — same layer as pieces, so
+  // the piece itself still shows clearly on top), plus a small corner glyph
+  // on the destination square only (customSvg — chessground renders that
+  // layer above pieces).
   let moveAnnotationShapes: any[] = [];
   const QUALITY_STYLE: Record<string, { brush: string; badge: string; glyph: string }> = {
     blunder:     { brush: 'annBlunder',    badge: '#cc2222', glyph: '??' },
@@ -220,16 +221,17 @@ export function createTrainerEngine() {
     best:        { brush: 'annBest',       badge: '#e0a600', glyph: '★' },
   };
 
-  function setMoveAnnotation(square: string | null, quality: string | null) {
-    const style = square && quality ? QUALITY_STYLE[quality] : null;
+  function setMoveAnnotation(origin: string | null, dest: string | null, quality: string | null) {
+    const style = origin && dest && quality ? QUALITY_STYLE[quality] : null;
     if (!style) {
       moveAnnotationShapes = [];
     } else {
       const fontSize = style.glyph.length > 1 ? 14 : 19;
       moveAnnotationShapes = [
-        { orig: square as Key, brush: style.brush },
+        { orig: origin as Key, brush: style.brush },
+        { orig: dest as Key, brush: style.brush },
         {
-          orig: square as Key,
+          orig: dest as Key,
           customSvg: {
             center: 'orig',
             html: `<circle cx="80" cy="20" r="17" fill="${style.badge}" stroke="#0a0a09" stroke-width="2.5"/>` +

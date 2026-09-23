@@ -125,6 +125,16 @@
   let analysisLines: AnalysisLine[] = [];
   const ANALYSIS_MULTIPV = 3;
 
+  // Move-quality badges (chess.com-style ?? / ?! / ★) for the player's own
+  // moves — see convert-it/+page.svelte's classifyRoundMoves for the full
+  // rationale. The player is always White here (engine.setOrientation is
+  // hardcoded 'white' below), so no per-round color to track.
+  type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
+  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality }
+  let moveAnnotations: (MoveAnnotation | null)[] = [];
+  let annotationsReady = false;
+  let annotationToken = 0;
+
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let awaitingOpeningMove = false;
 
@@ -136,7 +146,13 @@
   $: evalBarBlackHeightPct = analysisEvalCp === null ? 50 : Math.max(5, Math.min(95, 50 - analysisEvalCp / 20));
   $: evalBarLabel = analysisEvalCp === null ? (analysisEvalPending ? '…' : '—') : formatEval(analysisEvalCp, analysisMateInN);
 
-  const SENTINEL_CP_FLOOR = 20000;
+  // See convert-it/+page.svelte's SENTINEL_CP_FLOOR comment — same fix:
+  // catches both the ±100000 tablebase sentinel AND the shallower case
+  // where Stockfish "smells" a forced mate at these movetimes but hasn't
+  // proven the exact line, reporting a very high (non-mate-flagged) cp
+  // instead. No genuine non-mate material edge here realistically nears
+  // this magnitude, so anything past it reads as an unresolved mate.
+  const SENTINEL_CP_FLOOR = 2000;
   function formatEvalBarCp(cp: number): string {
     if (Math.abs(cp) >= SENTINEL_CP_FLOOR) return cp > 0 ? '+M' : '-M';
     const pawns = (Math.abs(cp) / 100).toFixed(1);
@@ -314,14 +330,68 @@
     engine.setAnalysisMode(true);
     engine.cancelPremove();
     loadAnalysisPosition(analysisIndex);
+    void classifyRoundMoves();
   }
   function exitAnalysisMode() {
     analysisMode = false;
     analysisEvalToken += 1;
+    annotationToken += 1;
     analysisEvalPending = false;
     analysisLines = [];
+    moveAnnotations = [];
+    annotationsReady = false;
     engine.setAnalysisMode(false);
+    engine.setMoveAnnotation(null, null, null);
   }
+
+  // See convert-it/+page.svelte's classifyRoundMoves — identical approach,
+  // minus the color-sign flip (the player is always White here).
+  async function classifyRoundMoves() {
+    const token = ++annotationToken;
+    annotationsReady = false;
+    if (!stockfish || roundHistory.length === 0) { moveAnnotations = []; annotationsReady = true; return; }
+
+    const cps: (number | null)[] = [];
+    const bestUcis: (string | null)[] = [];
+    for (const posFen of roundHistoryFens) {
+      if (token !== annotationToken) return;
+      try {
+        const ev = await evalPosition(posFen, stockfish, { movetimeMs: 350 });
+        cps.push(ev.whiteCp);
+        bestUcis.push(ev.uci);
+      } catch {
+        cps.push(null);
+        bestUcis.push(null);
+      }
+    }
+    if (token !== annotationToken) return;
+
+    moveAnnotations = roundHistory.map((move, i) => {
+      if (i % 2 !== 0) return null; // odd plies are the attacker's automated replies
+      const before = cps[i];
+      const after = cps[i + 1];
+      if (before === null || after === null) return null;
+      const origin = move.uci.slice(0, 2);
+      const dest = move.uci.slice(2, 4);
+      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const };
+      const swing = after - before;
+      if (swing <= -200) return { origin, dest, quality: 'blunder' as const };
+      if (swing <= -100) return { origin, dest, quality: 'mistake' as const };
+      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const };
+      return { origin, dest, quality: 'good' as const };
+    });
+    annotationsReady = true;
+    applyMoveAnnotationForIndex(analysisIndex);
+  }
+
+  function applyMoveAnnotationForIndex(index: number) {
+    const ply = index - 1;
+    const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
+    const annotation = onOriginalLine ? moveAnnotations[ply] : null;
+    engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
+  }
+
+  $: if (analysisMode) applyMoveAnnotationForIndex(analysisIndex);
   function loadAnalysisPosition(index: number) {
     analysisIndex = Math.max(0, Math.min(index, analysisFens.length - 1));
     const fen = analysisFens[analysisIndex];

@@ -52,7 +52,17 @@
   // 0-fallback bug: a value on the wrong scale reading as a plausible
   // number. Anything past a real position's possible cp range is a mate,
   // not a pawn count, and should read as one.
-  const SENTINEL_CP_FLOOR = 20000;
+  //
+  // Also doubles as a floor for the shallower non-mate case: at these
+  // movetimes (350-700ms) Stockfish sometimes "smells" a forced mate well
+  // before it can actually prove the exact line, and reports a very high
+  // (but not literally mate-flagged) cp instead — e.g. 7700 rendering as
+  // an absurd "+77.0". No genuine non-mate material edge in these curated
+  // endgame positions realistically approaches this magnitude (that's
+  // several extra queens' worth), so treating anything past it as an
+  // unresolved mate — generic "M", since the exact count isn't known — is
+  // far more honest than printing the raw number.
+  const SENTINEL_CP_FLOOR = 2000;
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
@@ -165,7 +175,7 @@
   // player's own moves). Requires an eval at every ply, which is exactly
   // what an engine search at each roundHistoryFens position gives us.
   type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
-  interface MoveAnnotation { square: string; quality: MoveQuality }
+  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality }
   let roundPlayerColor: 'white' | 'black' = 'white';
   let moveAnnotations: (MoveAnnotation | null)[] = [];
   let annotationsReady = false;
@@ -404,7 +414,7 @@
     moveAnnotations = [];
     annotationsReady = false;
     engine.setAnalysisMode(false);
-    engine.setMoveAnnotation(null, null);
+    engine.setMoveAnnotation(null, null, null);
   }
 
   // Evaluate every position the player actually reached (roundHistoryFens)
@@ -438,13 +448,14 @@
       const before = cps[i];
       const after = cps[i + 1];
       if (before === null || after === null) return null;
-      const square = move.uci.slice(2, 4);
-      if (move.uci === bestUcis[i]) return { square, quality: 'best' as const };
+      const origin = move.uci.slice(0, 2);
+      const dest = move.uci.slice(2, 4);
+      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const };
       const swing = (after - before) * sign;
-      if (swing <= -200) return { square, quality: 'blunder' as const };
-      if (swing <= -100) return { square, quality: 'mistake' as const };
-      if (swing <= -50) return { square, quality: 'inaccuracy' as const };
-      return { square, quality: 'good' as const };
+      if (swing <= -200) return { origin, dest, quality: 'blunder' as const };
+      if (swing <= -100) return { origin, dest, quality: 'mistake' as const };
+      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const };
+      return { origin, dest, quality: 'good' as const };
     });
     annotationsReady = true;
     applyMoveAnnotationForIndex(analysisIndex);
@@ -460,7 +471,7 @@
     const ply = index - 1;
     const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
     const annotation = onOriginalLine ? moveAnnotations[ply] : null;
-    engine.setMoveAnnotation(annotation?.square ?? null, annotation?.quality ?? null);
+    engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
   }
 
   $: if (analysisMode) applyMoveAnnotationForIndex(analysisIndex);
