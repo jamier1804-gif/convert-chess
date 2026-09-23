@@ -21,7 +21,7 @@
           "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
           "fenAfter": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
           "checkpointId": "cut-off-king",
-          "coachText": "White's king on d8 is standing directly in front of a pawn that's one step from queening on d7 — but there's a catch: the king itself is sitting on the exact square the pawn needs. Black's king on f7 is much too slow to interfere, so the only defensive try is checking with the rook once White's king steps aside. The winning method is the classic Lucena bridge: walk the king off d8 and across to shelter beside the pawn, ride out the checks along the way, then bring the rook down to block the last one so the king can hop clear and the pawn can promote untouched. Re1 begins that walk by clearing the rook off the corner and toward the fourth rank, where it'll eventually do the shielding."
+          "coachText": "The winning method is the classic Lucena bridge: walk the king off d8 and across to shelter beside the pawn, ride out the checks along the way, then bring the rook down to block the last one so the king can hop clear and the pawn can promote untouched. Play Re1."
         },
         {
           "ply": 2,
@@ -38,7 +38,7 @@
           "moveUci": "e1e5",
           "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
           "fenAfter": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
-          "coachText": "Rc2 just slides Black's rook off the d-file without creating any real threat — the king still isn't going anywhere near it. Re5 keeps advancing the rook toward the middle ranks, getting it ready to swing wherever it's needed once the king starts its walk forward."
+          "coachText": "Re5 keeps advancing the rook toward the middle ranks, getting it ready to swing wherever it's needed once the king starts its walk forward. Play Re5."
         },
         {
           "ply": 4,
@@ -55,7 +55,7 @@
           "moveUci": "e5f5",
           "fenBefore": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3",
           "fenAfter": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
-          "coachText": "Rc1 tucks the rook back onto the back rank, still not touching anything of White's. Rf5+ swings across to check Black's king directly — since the king has to move, White gains a free tempo to keep the plan moving forward."
+          "coachText": "Rf5+ swings across to check Black's king directly — since the king has to move, White gains a free tempo to keep the plan moving forward. Play Rf5+."
         },
         {
           "ply": 6,
@@ -73,7 +73,7 @@
           "fenBefore": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4",
           "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
           "checkpointId": "king-out",
-          "coachText": "Kg6 is Black's only legal reply to the check, and it does nothing to slow White down. With d8 finally not needed as a shield, Ke8 starts the walk that clears the king off its own pawn's promotion square. This is the 'king out' step — once the king leaves that square, everything from here is about escorting it safely back to shelter so the pawn can queen."
+          "coachText": "With d8 finally not needed as a shield, Ke8 starts the walk that clears the king off its own pawn's promotion square. Play Ke8."
         },
         {
           "ply": 8,
@@ -90,7 +90,7 @@
           "moveUci": "e8f8",
           "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5",
           "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
-          "coachText": "Re1+ pounces the instant White's king lands on the e-file, showing why the walk has to be careful. Kf8 sidesteps onto a file the rook can't reach in one move, keeping the march alive."
+          "coachText": "Kf8 sidesteps onto a file the rook can't reach in one move, keeping the march alive. Play Kf8."
         },
         {
           "ply": 10,
@@ -107,7 +107,7 @@
           "moveUci": "f5f7",
           "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6",
           "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
-          "coachText": "Rd1 drops the rook back behind the pawn's file, ready to check again once White's king commits to the d-file. Rf7 cuts the seventh rank in front of Black's king instead, so it can never cross over to help its own rook or block the pawn's path."
+          "coachText": "Rf7 cuts the seventh rank in front of Black's king instead, so it can never cross over to help its own rook or block the pawn's path. Play Rf7."
         },
         {
           "ply": 12,
@@ -124,7 +124,7 @@
           "moveUci": "f8e8",
           "fenBefore": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7",
           "fenAfter": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
-          "coachText": "Kg5 is forced — Black's king can't cross the seventh rank while White's rook sits on f7, so it just retreats. That frees White to walk the king back through e8, still hunting a safe square beside the pawn."
+          "coachText": "That frees White to walk the king back through e8, still hunting a safe square beside the pawn. Play Ke8."
         },
         {
           "ply": 14,
@@ -142,7 +142,7 @@
           "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8",
           "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
           "checkpointId": "build-bridge",
-          "coachText": "Kg6 creeps back now that the rook's no longer occupying its path, but it still can't get anywhere near the pawn in time. Rf4 drops the rook to the fourth rank — from here it can slide sideways to whichever file is needed to block Black's next check. This is the bridge itself: once it's parked on this rank, no check can get through to the king again."
+          "coachText": "Rf4 drops the rook to the fourth rank — from here it can slide sideways to whichever file is needed to block Black's next check. Play Rf4."
         },
         {
           "ply": 16,
@@ -159,7 +159,7 @@
           "moveUci": "e8f8",
           "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9",
           "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
-          "coachText": "Re1+ catches the king on the e-file again the moment it strays there. Kf8 steps aside once more, and this time the king is only a couple of moves from a safe square beside its own pawn."
+          "coachText": "Kf8 steps aside once more, and this time the king is only a couple of moves from a safe square beside its own pawn. Play Kf8."
         },
         {
           "ply": 18,
@@ -176,7 +176,7 @@
           "moveUci": "f8e7",
           "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10",
           "fenAfter": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
-          "coachText": "Rd1 slides back to the d-file, waiting for White's king to cross it. Ke7 pushes forward anyway — the king needs to keep closing the distance to the pawn, and there's no square Black can check it on yet."
+          "coachText": "Ke7 pushes forward anyway — the king needs to keep closing the distance to the pawn, and there's no square Black can check it on yet. Play Ke7."
         },
         {
           "ply": 20,
@@ -193,7 +193,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11",
           "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
-          "coachText": "Re1+ checks again along the e-file, the only file that still catches the king. Kd6 steps off it and keeps heading toward c7, the square beside the pawn where no check can reach it."
+          "coachText": "Kd6 steps off it and keeps heading toward c7, the square beside the pawn where no check can reach it. Play Kd6."
         },
         {
           "ply": 22,
@@ -210,7 +210,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12",
           "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
-          "coachText": "Rd1+ finds the king the moment it touches the d-file, since nothing stands between the rook on d1 and the king on d6. Kc6 sidesteps onto the c-file, one step closer to shelter beside the pawn."
+          "coachText": "Kc6 sidesteps onto the c-file, one step closer to shelter beside the pawn. Play Kc6."
         },
         {
           "ply": 24,
@@ -227,7 +227,7 @@
           "moveUci": "f4c4",
           "fenBefore": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13",
           "fenAfter": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
-          "coachText": "Kg5 is just Black's king marking time — it still can't reach anywhere useful. Rc4 brings the rook across to the fourth rank on the c-file, guarding the file White's king is about to settle on and cutting off any future check along it."
+          "coachText": "Rc4 brings the rook across to the fourth rank on the c-file, guarding the file White's king is about to settle on and cutting off any future check along it. Play Rc4."
         },
         {
           "ply": 26,
@@ -244,7 +244,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14",
           "fenAfter": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
-          "coachText": "Rd3 repositions behind the pawn's file again, but with the rook already covering c4, it has nothing to check. Kc7 completes the walk — the king is now right beside its own pawn, completely safe from checks, and d8 is finally clear."
+          "coachText": "Kc7 completes the walk — the king is now right beside its own pawn, completely safe from checks, and d8 is finally clear. Play Kc7."
         },
         {
           "ply": 28,
@@ -261,7 +261,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15",
           "fenAfter": "3Q4/2K5/8/6k1/2R5/8/3r4/8 b - - 0 15",
-          "coachText": "Rd2 shuffles the rook one more time, but it's too late to stop what's coming. d8=Q+ promotes the pawn with check, since the new queen commands the long diagonal straight into Black's king — the win is over in all but name."
+          "coachText": "d8=Q+ promotes the pawn with check, since the new queen commands the long diagonal straight into Black's king — the win is over in all but name. Play d8=Q+."
         }
       ],
       "planCheckpoints": [
@@ -474,7 +474,7 @@
           "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
           "fenAfter": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
           "checkpointId": "cut-off-king",
-          "coachText": "White's king sits on d8 — the exact square the pawn on d7 needs to promote on — while Black's king is stuck on f7 and Black's rook is already active on g3, ready to switch to rank checks instead of file checks. That's the twist in this position: because the checks will come across a rank rather than up a file, the rook needs a different route to build its shelter. The plan is still the winning Lucena bridge — walk the king clear of d8, survive the checks, then park the rook where it can block whichever rank the checks arrive on — but here it means aiming the rook at the fourth rank instead of matching Black's file. Re1 gets the rook off the corner and started on that route."
+          "coachText": "The plan is still the winning Lucena bridge — walk the king clear of d8, survive the checks, then park the rook where it can block whichever rank the checks arrive on — but here it means aiming the rook at the fourth rank instead of matching Black's file. Play Re1."
         },
         {
           "ply": 2,
@@ -491,7 +491,7 @@
           "moveUci": "e1f1",
           "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2",
           "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
-          "coachText": "Rc3 slides the rook toward the center, keeping it flexible on the third rank rather than the g-file. Rf1+ swings around to check Black's king immediately, picking up a tempo before White's own king has even had to move."
+          "coachText": "Rf1+ swings around to check Black's king immediately, picking up a tempo before White's own king has even had to move. Play Rf1+."
         },
         {
           "ply": 4,
@@ -509,7 +509,7 @@
           "fenBefore": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3",
           "fenAfter": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
           "checkpointId": "king-out",
-          "coachText": "Kg7 is forced off the check, and it barely changes anything for Black. Ke8 finally steps the king off d8, clearing the promotion square — the price is walking into more checks, but that's the whole point of the plan. That's the king-out step done — from here the job is just weathering checks until the rook can build its shelter."
+          "coachText": "Ke8 finally steps the king off d8, clearing the promotion square — the price is walking into more checks, but that's the whole point of the plan. Play Ke8."
         },
         {
           "ply": 6,
@@ -526,7 +526,7 @@
           "moveUci": "e8d8",
           "fenBefore": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4",
           "fenAfter": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
-          "coachText": "Re3+ catches the king the instant it lands on the e-file, so the walk has to backtrack. Kd8 is the only square that escapes the check here, even though it means briefly sitting back on the queening square again."
+          "coachText": "Kd8 is the only square that escapes the check here, even though it means briefly sitting back on the queening square again. Play Kd8."
         },
         {
           "ply": 8,
@@ -544,7 +544,7 @@
           "fenBefore": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5",
           "fenAfter": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
           "checkpointId": "build-bridge",
-          "coachText": "Kg6 edges Black's king forward, but it's still nowhere near fast enough to help. Rf4 brings the rook to the fourth rank, the platform it needs to shift sideways and block whatever rank Black checks on next. That's the bridge going up — any check from here can be answered by sliding along this rank."
+          "coachText": "Rf4 brings the rook to the fourth rank, the platform it needs to shift sideways and block whatever rank Black checks on next. Play Rf4."
         },
         {
           "ply": 10,
@@ -561,7 +561,7 @@
           "moveUci": "d8e7",
           "fenBefore": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6",
           "fenAfter": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
-          "coachText": "Rc3 pulls the rook back to the third rank, out of reach of the king's current path. Ke7 pushes on toward the pawn — nothing on the board can check the king on e7 right now, so there's no reason not to advance."
+          "coachText": "Ke7 pushes on toward the pawn — nothing on the board can check the king on e7 right now, so there's no reason not to advance. Play Ke7."
         },
         {
           "ply": 12,
@@ -578,7 +578,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7",
           "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
-          "coachText": "Re3+ finds the king again the moment it steps onto the e-file — the third-rank rook was always going to catch that file. Kd6 sidesteps toward c-file territory, still hunting the safe square beside the pawn."
+          "coachText": "Kd6 sidesteps toward c-file territory, still hunting the safe square beside the pawn. Play Kd6."
         },
         {
           "ply": 14,
@@ -595,7 +595,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8",
           "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
-          "coachText": "Rd3+ switches the check to the d-file, since the king just crossed it with nothing to block. Kc6 steps clear again, one file closer to a square where none of these checks can reach."
+          "coachText": "Kc6 steps clear again, one file closer to a square where none of these checks can reach. Play Kc6."
         },
         {
           "ply": 16,
@@ -612,7 +612,7 @@
           "moveUci": "f4c4",
           "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9",
           "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
-          "coachText": "Rd1 drops the rook back to the first rank, regrouping rather than chasing. Rc4 answers by shifting White's rook onto the c-file at the fourth rank — exactly the file the king is about to settle on, so no future check can land there."
+          "coachText": "Rc4 answers by shifting White's rook onto the c-file at the fourth rank — exactly the file the king is about to settle on, so no future check can land there. Play Rc4."
         },
         {
           "ply": 18,
@@ -629,7 +629,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10",
           "fenAfter": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
-          "coachText": "Kf5 is just Black's king drifting — it's still much too far to threaten anything near the pawn. Kc7 completes the march: the king is now tucked beside its own pawn, d8 is empty, and nothing on the board can check it."
+          "coachText": "Kc7 completes the march: the king is now tucked beside its own pawn, d8 is empty, and nothing on the board can check it. Play Kc7."
         },
         {
           "ply": 20,
@@ -646,7 +646,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11",
           "fenAfter": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
-          "coachText": "Ra1 tucks Black's rook into the corner, well out of the game — it can't get back in time to stop what's coming. With the king already completely safe, Rc5+ just uses the spare tempo to shove Black's king even further from the action before the pawn queens."
+          "coachText": "With the king already completely safe, Rc5+ just uses the spare tempo to shove Black's king even further from the action before the pawn queens. Play Rc5+."
         },
         {
           "ply": 22,
@@ -663,7 +663,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12",
           "fenAfter": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
-          "coachText": "Kf4 is the only way to answer the check, and it walks the king no closer to anything useful. Rc4+ keeps harrying it along the fourth rank — there's no downside to squeezing a little more before finishing the job."
+          "coachText": "Rc4+ keeps harrying it along the fourth rank — there's no downside to squeezing a little more before finishing the job. Play Rc4+."
         },
         {
           "ply": 24,
@@ -680,7 +680,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13",
           "fenAfter": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
-          "coachText": "Kf3 answers the check but creeps toward White's rook rather than away from it. Rc3+ keeps the checks coming from a safe distance, still with all the time in the world since the pawn isn't going anywhere."
+          "coachText": "Rc3+ keeps the checks coming from a safe distance, still with all the time in the world since the pawn isn't going anywhere. Play Rc3+."
         },
         {
           "ply": 26,
@@ -697,7 +697,7 @@
           "moveUci": "c3f3",
           "fenBefore": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14",
           "fenAfter": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
-          "coachText": "Kf4 backs off again, but the black king is now close enough to finally reach the rook. Rf3+ offers the rook up on purpose — Black's own rook is stranded on a1, so giving this one away costs nothing and clears the last checking piece off the board."
+          "coachText": "Rf3+ offers the rook up on purpose — Black's own rook is stranded on a1, so giving this one away costs nothing and clears the last checking piece off the board. Play Rf3+."
         },
         {
           "ply": 28,
@@ -714,7 +714,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15",
           "fenAfter": "3Q4/2K5/8/8/8/5k2/8/r7 b - - 0 15",
-          "coachText": "Kxf3 takes the free rook, exactly as invited — it's a fine trade when the alternative is nothing at all. d8=Q promotes at last, and it doesn't matter that the rook is gone: a queen against Black's lone, distant rook is a walkover from here."
+          "coachText": "d8=Q promotes at last, and it doesn't matter that the rook is gone: a queen against Black's lone, distant rook is a walkover from here. Play d8=Q."
         }
       ],
       "planCheckpoints": [
@@ -927,7 +927,7 @@
           "fenBefore": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
           "fenAfter": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
           "checkpointId": "cut-off-king",
-          "coachText": "White's king is already on f8, the exact square the pawn on f7 needs to promote — and this time Black's king on d7 is close enough to matter, while Black's rook has swung to h3, aiming its checks from the kingside instead of down the middle. Because the checks are coming from the opposite flank this time, White's own rook can't just head to the center — it needs to cross all the way to the h- and g-files to set up the same kind of shelter. The plan is still the winning Lucena idea: get the king clear of f8, survive the checks by finding squares the rook can't reach, then park White's rook on the right rank to block the final check so the pawn can queen. Re1 is the first step of that long crossing."
+          "coachText": "The plan is still the winning Lucena idea: get the king clear of f8, survive the checks by finding squares the rook can't reach, then park White's rook on the right rank to block the final check so the pawn can queen. Re1 is the first step of that long crossing. Play Re1."
         },
         {
           "ply": 2,
@@ -944,7 +944,7 @@
           "moveUci": "e1h1",
           "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2",
           "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
-          "coachText": "Rg3 slides the rook one file closer to the corner, still lining up kingside checks. Rh1 answers by committing all the way to the h-file — the far side from where the rook started, exactly where it needs to be to police these checks."
+          "coachText": "Rh1 answers by committing all the way to the h-file — the far side from where the rook started, exactly where it needs to be to police these checks. Play Rh1."
         },
         {
           "ply": 4,
@@ -962,7 +962,7 @@
           "fenBefore": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3",
           "fenAfter": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
           "checkpointId": "king-out",
-          "coachText": "Kd6 pulls Black's king back rather than pressing closer, giving White a free moment. Ke8 uses it to step off f8 and clear the promotion square, accepting the checks that are about to come. That's the king-out step — the rest of the plan is about surviving until the rook can shelter it."
+          "coachText": "Ke8 uses it to step off f8 and clear the promotion square, accepting the checks that are about to come. Play Ke8."
         },
         {
           "ply": 6,
@@ -979,7 +979,7 @@
           "moveUci": "e8f8",
           "fenBefore": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4",
           "fenAfter": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
-          "coachText": "Re3+ catches the king the moment it reaches the e-file, just like the checks always do here. Kf8 retreats to the only square that dodges it — this side of the board, that means going back rather than forward."
+          "coachText": "Kf8 retreats to the only square that dodges it — this side of the board, that means going back rather than forward. Play Kf8."
         },
         {
           "ply": 8,
@@ -997,7 +997,7 @@
           "fenBefore": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5",
           "fenAfter": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
           "checkpointId": "build-bridge",
-          "coachText": "Rf3 lines the rook up on the f-file, aiming straight at the pawn's own file for the next check. Rh4 brings White's rook to the fourth rank, ready to slide across and block that exact file when the check comes. That's the bridge started on this side of the board — from the fourth rank it can meet a check on any file Black tries."
+          "coachText": "Rh4 brings White's rook to the fourth rank, ready to slide across and block that exact file when the check comes. Play Rh4."
         },
         {
           "ply": 10,
@@ -1014,7 +1014,7 @@
           "moveUci": "h4g4",
           "fenBefore": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6",
           "fenAfter": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
-          "coachText": "Kd5 is Black's king marking time again, still too far from the action. Rg4 shifts one file over on the fourth rank, closing in on the file Black's rook is threatening from."
+          "coachText": "Rg4 shifts one file over on the fourth rank, closing in on the file Black's rook is threatening from. Play Rg4."
         },
         {
           "ply": 12,
@@ -1031,7 +1031,7 @@
           "moveUci": "g4g7",
           "fenBefore": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7",
           "fenAfter": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
-          "coachText": "Ke6 finally brings Black's king toward the pawn — the first real attempt to interfere. Rg7 cuts the seventh rank in front of it, sealing off the approach so the king can never cross to help its rook."
+          "coachText": "Rg7 cuts the seventh rank in front of it, sealing off the approach so the king can never cross to help its rook. Play Rg7."
         },
         {
           "ply": 14,
@@ -1048,7 +1048,7 @@
           "moveUci": "f8g8",
           "fenBefore": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8",
           "fenAfter": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
-          "coachText": "Ke5 is forced back off the seventh rank — there's no way through with White's rook controlling it. Kg8 takes advantage by tucking the king safely into the corner, off every file and rank Black's rook currently covers."
+          "coachText": "Kg8 takes advantage by tucking the king safely into the corner, off every file and rank Black's rook currently covers. Play Kg8."
         },
         {
           "ply": 16,
@@ -1065,7 +1065,7 @@
           "moveUci": "g7g5",
           "fenBefore": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9",
           "fenAfter": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
-          "coachText": "Re3 repositions the rook back toward the center, hunting a new checking file. Rg5+ answers with a check of White's own along the fifth rank, using the spare tempo to nudge Black's king further from any useful square."
+          "coachText": "Rg5+ answers with a check of White's own along the fifth rank, using the spare tempo to nudge Black's king further from any useful square. Play Rg5+."
         },
         {
           "ply": 18,
@@ -1082,7 +1082,7 @@
           "moveUci": "g5g1",
           "fenBefore": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10",
           "fenAfter": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
-          "coachText": "Ke6 is the only reply to the check and drifts the king no closer to helping. Rg1 drops the rook all the way back to the first rank, out of reach of anything Black can throw at it next."
+          "coachText": "Rg1 drops the rook all the way back to the first rank, out of reach of anything Black can throw at it next. Play Rg1."
         },
         {
           "ply": 20,
@@ -1099,7 +1099,7 @@
           "moveUci": "g1g7",
           "fenBefore": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11",
           "fenAfter": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
-          "coachText": "Rf3 lines up on the f-file one more time, still hoping for a check on that file. Rg7 seals the seventh rank again — with the king already tucked on g8, this rook is all that's needed to keep Black's king shut out for good."
+          "coachText": "Rg7 seals the seventh rank again — with the king already tucked on g8, this rook is all that's needed to keep Black's king shut out for good. Play Rg7."
         },
         {
           "ply": 22,
@@ -1116,7 +1116,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12",
           "fenAfter": "5QK1/6R1/3k4/8/8/5r2/8/8 b - - 0 12",
-          "coachText": "Kd6 gives up trying to cross the seventh rank and retreats instead, but it's already too late to matter. f8=Q+ promotes with check — the new queen catches Black's king on the long diagonal, and the game is effectively over."
+          "coachText": "f8=Q+ promotes with check — the new queen catches Black's king on the long diagonal, and the game is effectively over. Play f8=Q+."
         }
       ],
       "planCheckpoints": [
@@ -1301,7 +1301,7 @@
           "fenBefore": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
           "fenAfter": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
           "checkpointId": "king-out",
-          "coachText": "White's pawn on a7 is one step from promoting, but the king on a8 has nowhere to go — it's tucked into the very corner of the board, and Black's rook on e7 is ready to start checking the moment anything moves. That's the wrinkle with a rook-pawn this close to the edge: there's no room on one side to build the usual shelter, so the king has to create some space for itself first. The plan is still to win — free the king, dodge the checks, and get the pawn home — but here that starts with simply stepping off the back rank rather than heading toward the pawn's file. Kb8 takes the first square of breathing room."
+          "coachText": "The plan is still to win — free the king, dodge the checks, and get the pawn home — but here that starts with simply stepping off the back rank rather than heading toward the pawn's file. Kb8 takes the first square of breathing room. Play Kb8."
         },
         {
           "ply": 2,
@@ -1318,7 +1318,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2",
           "fenAfter": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
-          "coachText": "Re8+ shows exactly why the corner was so cramped — with the king boxed on the back rank, that check was unavoidable to prepare for. Kb7 steps down off the rank, finally giving the king some real room to maneuver."
+          "coachText": "Kb7 steps down off the rank, finally giving the king some real room to maneuver. Play Kb7."
         },
         {
           "ply": 4,
@@ -1336,7 +1336,7 @@
           "fenBefore": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3",
           "fenAfter": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
           "checkpointId": "cut-off-king",
-          "coachText": "Re2 drops Black's rook down the board, staying flexible about which file or rank it checks from next. Rb1 brings White's own rook off the corner and into the game, ready to support the king's next steps. From here the rook starts limiting where Black's king and rook can coordinate, the real start of shutting them out."
+          "coachText": "Rb1 brings White's own rook off the corner and into the game, ready to support the king's next steps. Play Rb1."
         },
         {
           "ply": 6,
@@ -1354,7 +1354,7 @@
           "fenBefore": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4",
           "fenAfter": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
           "checkpointId": "build-bridge",
-          "coachText": "Re7 slides the rook back to the seventh rank, eyeing a check along that rank the next time White's king strays onto it. Rb4 centralizes the rook and quietly threatens to jump into the middle of the board with tempo. This centralization is what lets the rook reach any rank or file in one move — the shelter is ready even before the king needs it."
+          "coachText": "Rb4 centralizes the rook and quietly threatens to jump into the middle of the board with tempo. Play Rb4."
         },
         {
           "ply": 8,
@@ -1371,7 +1371,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5",
           "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
-          "coachText": "Ke6+ looks like a quiet king move, but it's actually a discovered check — stepping off d7 opens the seventh rank for Black's rook on e7 to hit the king. Ka6 gets off that rank and, just as importantly, out of the corner for good."
+          "coachText": "Ka6 gets off that rank and, just as importantly, out of the corner for good. Play Ka6."
         },
         {
           "ply": 10,
@@ -1388,7 +1388,7 @@
           "moveUci": "b4e4",
           "fenBefore": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6",
           "fenAfter": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
-          "coachText": "Re8 pulls the rook back to defend the back rank, but it leaves the rook without any real support if the king ever has to move. Re4+ checks Black's king on the e-file, and because the king now has to step away, the rook on e8 is about to be left completely undefended."
+          "coachText": "Re4+ checks Black's king on the e-file, and because the king now has to step away, the rook on e8 is about to be left completely undefended. Play Re4+."
         },
         {
           "ply": 12,
@@ -1405,7 +1405,7 @@
           "moveUci": "e4e8",
           "fenBefore": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7",
           "fenAfter": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7",
-          "coachText": "Kd6 answers the check, but it does nothing to save the rook that was just abandoned on e8. Rxe8 scoops it up for free — Black is down to a bare king, and the rest of this is just technique."
+          "coachText": "Rxe8 scoops it up for free — Black is down to a bare king, and the rest of this is just technique. Play Rxe8."
         },
         {
           "ply": 14,
@@ -1422,7 +1422,7 @@
           "moveUci": "e8e4",
           "fenBefore": "4R3/P7/K7/2k5/8/8/8/8 w - - 1 8",
           "fenAfter": "8/P7/K7/2k5/4R3/8/8/8 b - - 2 8",
-          "coachText": "Kc5 is Black's king trying to run back toward the action, but there's nothing left to attack. Re4 brings the rook back down to help control the center while the king and pawn walk home."
+          "coachText": "Re4 brings the rook back down to help control the center while the king and pawn walk home. Play Re4."
         },
         {
           "ply": 16,
@@ -1439,7 +1439,7 @@
           "moveUci": "e4e1",
           "fenBefore": "8/P7/K1k5/8/4R3/8/8/8 w - - 3 9",
           "fenAfter": "8/P7/K1k5/8/8/8/8/4R3 b - - 4 9",
-          "coachText": "Kc6 keeps drifting toward the queenside, the only place Black's king can still cause any trouble near the pawn. Re1 drops the rook to the back rank, ready to cut off the king's path along whichever file it commits to."
+          "coachText": "Re1 drops the rook to the back rank, ready to cut off the king's path along whichever file it commits to. Play Re1."
         },
         {
           "ply": 18,
@@ -1456,7 +1456,7 @@
           "moveUci": "e1e8",
           "fenBefore": "8/P7/K7/2k5/8/8/8/4R3 w - - 5 10",
           "fenAfter": "4R3/P7/K7/2k5/8/8/8/8 b - - 6 10",
-          "coachText": "Kc5 shuffles again without finding anything useful to do. Re8 lifts the rook back up, keeping it flexible rather than letting Black's king settle into a pattern."
+          "coachText": "Re8 lifts the rook back up, keeping it flexible rather than letting Black's king settle into a pattern. Play Re8."
         },
         {
           "ply": 20,
@@ -1473,7 +1473,7 @@
           "moveUci": "a6b5",
           "fenBefore": "4R3/P7/K7/8/3k4/8/8/8 w - - 7 11",
           "fenAfter": "4R3/P7/8/1K6/3k4/8/8/8 b - - 8 11",
-          "coachText": "Kd4 pushes further across, trying to beat White's king to the queenside. Kb5 advances to meet it, staying close enough to shepherd the pawn while the rook watches from a distance."
+          "coachText": "Kb5 advances to meet it, staying close enough to shepherd the pawn while the rook watches from a distance. Play Kb5."
         },
         {
           "ply": 22,
@@ -1490,7 +1490,7 @@
           "moveUci": "b5b6",
           "fenBefore": "4R3/P7/8/1K6/8/3k4/8/8 w - - 9 12",
           "fenAfter": "4R3/P7/1K6/8/8/3k4/8/8 b - - 10 12",
-          "coachText": "Kd3 keeps creeping toward the corner, hunting for any way to interfere with the promotion. Kb6 continues shadowing it, making sure the king never gets close enough to matter."
+          "coachText": "Kb6 continues shadowing it, making sure the king never gets close enough to matter. Play Kb6."
         },
         {
           "ply": 24,
@@ -1507,7 +1507,7 @@
           "moveUci": "b6b5",
           "fenBefore": "4R3/P7/1K6/8/8/8/2k5/8 w - - 11 13",
           "fenAfter": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13",
-          "coachText": "Kc2 finally reaches the queenside, but a lone king with no rook can't threaten anything real here. Kb5 holds its ground rather than rushing — there's no need to take any risks with the win already secure."
+          "coachText": "Kb5 holds its ground rather than rushing — there's no need to take any risks with the win already secure. Play Kb5."
         },
         {
           "ply": 26,
@@ -1524,7 +1524,7 @@
           "moveUci": "e8e7",
           "fenBefore": "4R3/P7/8/1K6/8/8/8/3k4 w - - 13 14",
           "fenAfter": "8/P3R3/8/1K6/8/8/8/3k4 b - - 14 14",
-          "coachText": "Kd1 edges toward the corner where the pawn wants to promote. Re7 brings the rook back to help control the approach, making sure Black's king can never set up a stalemate trick near a8."
+          "coachText": "Re7 brings the rook back to help control the approach, making sure Black's king can never set up a stalemate trick near a8. Play Re7."
         },
         {
           "ply": 28,
@@ -1541,7 +1541,7 @@
           "moveUci": "e7e8",
           "fenBefore": "8/P3R3/8/1K6/8/8/8/2k5 w - - 15 15",
           "fenAfter": "4R3/P7/8/1K6/8/8/8/2k5 b - - 16 15",
-          "coachText": "Kc1 keeps circling near the queenside corner, still with nothing to actually attack. Re8 repositions again, watching the back rank so the king can never sneak in behind the pawn."
+          "coachText": "Re8 repositions again, watching the back rank so the king can never sneak in behind the pawn. Play Re8."
         },
         {
           "ply": 30,
@@ -1558,7 +1558,7 @@
           "moveUci": "e8e2",
           "fenBefore": "4R3/P7/8/1K6/8/8/8/1k6 w - - 17 16",
           "fenAfter": "8/P7/8/1K6/8/8/4R3/1k6 b - - 18 16",
-          "coachText": "Kb1 gets as close to the corner as it's going to manage. Re2 keeps the rook active and ready to check or cut off the king the instant it tries anything near a8."
+          "coachText": "Re2 keeps the rook active and ready to check or cut off the king the instant it tries anything near a8. Play Re2."
         },
         {
           "ply": 32,
@@ -1575,7 +1575,7 @@
           "moveUci": "e2g2",
           "fenBefore": "8/P7/8/1K6/8/8/4R3/2k5 w - - 19 17",
           "fenAfter": "8/P7/8/1K6/8/8/6R1/2k5 b - - 20 17",
-          "coachText": "Kc1 shuffles back, unable to find a useful square. Rg2 shifts the rook off the e-file — a small precaution so nothing Black's king does can ever pin or trap it before the pawn queens."
+          "coachText": "Rg2 shifts the rook off the e-file — a small precaution so nothing Black's king does can ever pin or trap it before the pawn queens. Play Rg2."
         },
         {
           "ply": 34,
@@ -1592,7 +1592,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/1K6/8/8/6R1/1k6 w - - 21 18",
           "fenAfter": "Q7/8/8/1K6/8/8/6R1/1k6 b - - 0 18",
-          "coachText": "Kb1 has nowhere better to go, and it's far too late to matter anyway. a8=Q finally promotes the pawn — with the black rook long gone, this is now a simple, overwhelming material win."
+          "coachText": "a8=Q finally promotes the pawn — with the black rook long gone, this is now a simple, overwhelming material win. Play a8=Q."
         }
       ],
       "planCheckpoints": [
@@ -1769,7 +1769,7 @@
           "moveUci": "h1c1",
           "fenBefore": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
           "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
-          "coachText": "This looks like the same winning setup as before — king on a8, pawn on a7, one step from queening — but Black's king is on c7, and that's enough to draw. With the rook-pawn on the edge of the board, White's king only has the a- and b-files to hide on, and Black's king controls both b8 and b7 from c7, so there's never enough room to build a shelter the way the bridge technique needs. The result here is a draw, and the position basically has to admit it: any attempt to make progress just runs into checks that repeat. Rc1+ is one of those checks — necessary, but it isn't going to change the outcome."
+          "coachText": "With the rook-pawn on the edge of the board, White's king only has the a- and b-files to hide on, and Black's king controls both b8 and b7 from c7, so there's never enough room to build a shelter the way the bridge technique needs. Play Rc1+."
         },
         {
           "ply": 2,
@@ -1786,7 +1786,7 @@
           "moveUci": "c1d1",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2",
           "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
-          "coachText": "Kd7 sidesteps the check but immediately threatens to slide back toward c8, keeping the same grip on the corner. Rd1+ checks again — there's nothing better, since the king still can't find a square that actually makes progress."
+          "coachText": "Rd1+ checks again — there's nothing better, since the king still can't find a square that actually makes progress. Play Rd1+."
         },
         {
           "ply": 4,
@@ -1803,7 +1803,7 @@
           "moveUci": "d1c1",
           "fenBefore": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3",
           "fenAfter": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
-          "coachText": "Kc8 returns to the key square, right back where this all started. Rc1+ repeats the check, and if White keeps trying, the position will simply repeat with it — that's the draw."
+          "coachText": "Rc1+ repeats the check, and if White keeps trying, the position will simply repeat with it — that's the draw. Play Rc1+."
         },
         {
           "ply": 6,
@@ -1820,7 +1820,7 @@
           "moveUci": "c1d1",
           "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4",
           "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
-          "coachText": "Kd7 shuffles back exactly as before, showing there's no way to break the cycle. Rd1+ checks once more, and this repetition is the draw being confirmed rather than avoided."
+          "coachText": "Rd1+ checks once more, and this repetition is the draw being confirmed rather than avoided. Play Rd1+."
         },
         {
           "ply": 8,
@@ -1916,7 +1916,7 @@
           "fenBefore": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
           "fenAfter": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
           "checkpointId": "king-out",
-          "coachText": "White has the same rook-pawn setup as in the drawn version — king a8, pawn a7 — but this time Black's king is one file further out, on d7 instead of c7, and that half-tempo is the whole difference. Because the king isn't quite close enough to grab the key squares in time, White can actually escape the corner and win, rather than being stuck in the draw. The plan is to walk the king out via b7 and a6, using each of Black's rook checks as a free tempo, while the rook comes over to meet Black's rook on the a-file and shepherd the pawn home. Kb7 starts that walk out of the corner."
+          "coachText": "Because the king isn't quite close enough to grab the key squares in time, White can actually escape the corner and win, rather than being stuck in the draw. Kb7 starts that walk out of the corner. Play Kb7."
         },
         {
           "ply": 2,
@@ -1933,7 +1933,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2",
           "fenAfter": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
-          "coachText": "Rb2+ is check, but it also nudges the White king exactly where it wants to go. Ka6 steps into it — the corner is behind now, and Black's rook has gained nothing but a wasted move."
+          "coachText": "Ka6 steps into it — the corner is behind now, and Black's rook has gained nothing but a wasted move. Play Ka6."
         },
         {
           "ply": 4,
@@ -1950,7 +1950,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3",
           "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
-          "coachText": "Ra2+ checks again from the other side, but it's still just chasing rather than trapping. Kb6 keeps advancing — every check Black throws only helps clear a path forward."
+          "coachText": "Kb6 keeps advancing — every check Black throws only helps clear a path forward. Play Kb6."
         },
         {
           "ply": 6,
@@ -1967,7 +1967,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4",
           "fenAfter": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
-          "coachText": "Rb2+ repeats the pattern once more, and once more it does nothing but cost Black a tempo. Kc5 pushes all the way into the center, well clear of the corner and heading to support the pawn."
+          "coachText": "Kc5 pushes all the way into the center, well clear of the corner and heading to support the pawn. Play Kc5."
         },
         {
           "ply": 8,
@@ -1984,7 +1984,7 @@
           "moveUci": "c5b4",
           "fenBefore": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5",
           "fenAfter": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
-          "coachText": "Rc2+ is the last of these checks — Black's rook is starting to run out of useful squares. Kb4 sidesteps it, and the king is now completely free to go wherever it's needed."
+          "coachText": "Kb4 sidesteps it, and the king is now completely free to go wherever it's needed. Play Kb4."
         },
         {
           "ply": 10,
@@ -2001,7 +2001,7 @@
           "moveUci": "b4b5",
           "fenBefore": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6",
           "fenAfter": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
-          "coachText": "Rc8 pulls the rook back behind the pawn, trying a blockade instead of more checks. Kb5 advances toward the pawn, ready to support its march now that the king has all the room it needs."
+          "coachText": "Kb5 advances toward the pawn, ready to support its march now that the king has all the room it needs. Play Kb5."
         },
         {
           "ply": 12,
@@ -2019,7 +2019,7 @@
           "fenBefore": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7",
           "fenAfter": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
           "checkpointId": "cut-off-king",
-          "coachText": "Ke6 finally brings Black's king into the game, but it's arriving far too late to catch up. Rd1 brings White's own rook off the corner and into the center, ready to help finish the job. This is the moment the rook starts actively cutting Black's pieces away from the pawn's path."
+          "coachText": "Rd1 brings White's own rook off the corner and into the center, ready to help finish the job. Play Rd1."
         },
         {
           "ply": 14,
@@ -2037,7 +2037,7 @@
           "fenBefore": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8",
           "fenAfter": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
           "checkpointId": "build-bridge",
-          "coachText": "Kf5 keeps Black's king wandering without a real target. Rd4 climbs to the fourth rank, centralizing the rook where it can swing to either side as needed. That's the bridge in place — it can meet Black's rook or shield the king from either flank now."
+          "coachText": "Rd4 climbs to the fourth rank, centralizing the rook where it can swing to either side as needed. Play Rd4."
         },
         {
           "ply": 16,
@@ -2054,7 +2054,7 @@
           "moveUci": "d4a4",
           "fenBefore": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9",
           "fenAfter": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
-          "coachText": "Ra8 puts Black's rook right behind the pawn, hoping to blockade the a-file. Ra4 meets it head-on on the same file — with White's rook controlling the file in front of it, that blockade never gets the chance to matter."
+          "coachText": "Ra4 meets it head-on on the same file — with White's rook controlling the file in front of it, that blockade never gets the chance to matter. Play Ra4."
         },
         {
           "ply": 18,
@@ -2071,7 +2071,7 @@
           "moveUci": "b5b6",
           "fenBefore": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10",
           "fenAfter": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
-          "coachText": "Ke5 is Black's king still hunting for a way in that doesn't exist. Kb6 keeps closing in on the pawn, one step from being able to escort it all the way home."
+          "coachText": "Kb6 keeps closing in on the pawn, one step from being able to escort it all the way home. Play Kb6."
         },
         {
           "ply": 20,
@@ -2088,7 +2088,7 @@
           "moveUci": "b6b7",
           "fenBefore": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11",
           "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
-          "coachText": "Ke6 shuffles back again, no closer to anything useful. Kb7 tucks the king in beside its own pawn — completely safe, and ready to support the final push."
+          "coachText": "Kb7 tucks the king in beside its own pawn — completely safe, and ready to support the final push. Play Kb7."
         },
         {
           "ply": 22,
@@ -2105,7 +2105,7 @@
           "moveUci": "a4a6",
           "fenBefore": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12",
           "fenAfter": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
-          "coachText": "Rg8 finally gives up on the a-file, since it was never going to stop the pawn from there. Ra6+ uses the moment to check Black's king and shove it even further from the action before the pawn queens."
+          "coachText": "Ra6+ uses the moment to check Black's king and shove it even further from the action before the pawn queens. Play Ra6+."
         },
         {
           "ply": 24,
@@ -2122,7 +2122,7 @@
           "moveUci": "a6a5",
           "fenBefore": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13",
           "fenAfter": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
-          "coachText": "Kf5 answers the check but drifts no closer to helping. Ra5+ keeps up the pressure, driving the king further away while there's no rush to promote."
+          "coachText": "Ra5+ keeps up the pressure, driving the king further away while there's no rush to promote. Play Ra5+."
         },
         {
           "ply": 26,
@@ -2139,7 +2139,7 @@
           "moveUci": "a5a4",
           "fenBefore": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14",
           "fenAfter": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
-          "coachText": "Kf4 keeps retreating under the checks. Ra4+ continues the chase — every one of these checks is free, since nothing Black has left can punish them."
+          "coachText": "Ra4+ continues the chase — every one of these checks is free, since nothing Black has left can punish them. Play Ra4+."
         },
         {
           "ply": 28,
@@ -2156,7 +2156,7 @@
           "moveUci": "a4a3",
           "fenBefore": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15",
           "fenAfter": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
-          "coachText": "Kg3 dodges toward the kingside, but there's still nothing there for it. Ra3+ checks once more, tidying up before the pawn finally runs home."
+          "coachText": "Ra3+ checks once more, tidying up before the pawn finally runs home. Play Ra3+."
         },
         {
           "ply": 30,
@@ -2173,7 +2173,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16",
           "fenAfter": "Q5r1/1K6/8/8/5k2/R7/8/8 b - - 0 16",
-          "coachText": "Kf4 has run out of anywhere useful to go. a8=Q promotes the pawn at last — the extra half-tempo at the start was all the difference between this win and the earlier draw."
+          "coachText": "a8=Q promotes the pawn at last — the extra half-tempo at the start was all the difference between this win and the earlier draw. Play a8=Q."
         }
       ],
       "planCheckpoints": [
@@ -2322,7 +2322,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
           "fenAfter": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
-          "coachText": "White's king is still on c5, a couple of squares from the pawn on d7, while Black's king is stuck all the way over on f7 and can only harass with the rook. Before any bridge can be built, the king first has to walk over and take up the classic Lucena post beside its own pawn — right now it hasn't even gotten there yet. Black's checks along the way can only push the king sideways, never actually stop the winning march, since there's always a square that both escapes the check and keeps heading toward the pawn. Kc6 begins that walk, advancing straight toward d7 while Black's rook can only chase from behind."
+          "coachText": "Black's checks along the way can only push the king sideways, never actually stop the winning march, since there's always a square that both escapes the check and keeps heading toward the pawn. Kc6 begins that walk, advancing straight toward d7 while Black's rook can only chase from behind. Play Kc6."
         },
         {
           "ply": 2,
@@ -2339,7 +2339,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2",
           "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
-          "coachText": "Rc2+ checks from the side, trying to slow the king down. Kd6 shrugs it off and keeps advancing — the check only shifted the king one square, and it's still heading the same direction."
+          "coachText": "Kd6 shrugs it off and keeps advancing — the check only shifted the king one square, and it's still heading the same direction. Play Kd6."
         },
         {
           "ply": 4,
@@ -2356,7 +2356,7 @@
           "moveUci": "d6c7",
           "fenBefore": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3",
           "fenAfter": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
-          "coachText": "Rd2+ switches the check to the other side, but it's the same story. Kc7 keeps marching forward, now just one step from tucking in right beside the pawn."
+          "coachText": "Kc7 keeps marching forward, now just one step from tucking in right beside the pawn. Play Kc7."
         },
         {
           "ply": 6,
@@ -2374,7 +2374,7 @@
           "fenBefore": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4",
           "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
           "checkpointId": "king-to-queening-square",
-          "coachText": "Rc2+ checks one more time, and there's still nothing behind it. Kd8 finally reaches the pawn's own square — the king has arrived, and now the real bridge-building can begin. This is the king-to-queening-square step complete — everything from here follows the standard Lucena pattern."
+          "coachText": "Kd8 finally reaches the pawn's own square — the king has arrived, and now the real bridge-building can begin. Play Kd8."
         },
         {
           "ply": 8,
@@ -2392,7 +2392,7 @@
           "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5",
           "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
           "checkpointId": "cut-off-king",
-          "coachText": "Kg6 is Black's king finally starting to move in, far too late to have stopped the march. Rf1 gets the rook off the corner and moving toward the fourth rank, the next stage of the standard plan. This starts cutting Black's rook and king away from any real coordination against the pawn."
+          "coachText": "Rf1 gets the rook off the corner and moving toward the fourth rank, the next stage of the standard plan. Play Rf1."
         },
         {
           "ply": 10,
@@ -2410,7 +2410,7 @@
           "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6",
           "fenAfter": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
           "checkpointId": "build-bridge",
-          "coachText": "Kg7 keeps drifting, still with no real target. Rf4 climbs to the fourth rank, exactly where the rook needs to be to block whichever check comes next. The bridge is built — from here any check Black tries can be answered along this rank."
+          "coachText": "Rf4 climbs to the fourth rank, exactly where the rook needs to be to block whichever check comes next. Play Rf4."
         },
         {
           "ply": 12,
@@ -2427,7 +2427,7 @@
           "moveUci": "d8e7",
           "fenBefore": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7",
           "fenAfter": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
-          "coachText": "Kg6 shuffles back without achieving anything. Ke7 steps the king off d8 at last, clearing the promotion square and accepting whatever checks come with it."
+          "coachText": "Ke7 steps the king off d8 at last, clearing the promotion square and accepting whatever checks come with it. Play Ke7."
         },
         {
           "ply": 14,
@@ -2444,7 +2444,7 @@
           "moveUci": "e7f8",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8",
           "fenAfter": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
-          "coachText": "Re2+ catches the king right on cue, the moment it left d8. Kf8 dodges to the only safe square, and the walk toward shelter continues from there."
+          "coachText": "Kf8 dodges to the only safe square, and the walk toward shelter continues from there. Play Kf8."
         },
         {
           "ply": 16,
@@ -2461,7 +2461,7 @@
           "moveUci": "f4f7",
           "fenBefore": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9",
           "fenAfter": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
-          "coachText": "Rd2 slides the rook back to the d-file, waiting for another chance to check. Rf7 cuts off the seventh rank, keeping Black's king from ever crossing over to help."
+          "coachText": "Rf7 cuts off the seventh rank, keeping Black's king from ever crossing over to help. Play Rf7."
         },
         {
           "ply": 18,
@@ -2478,7 +2478,7 @@
           "moveUci": "f8e8",
           "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10",
           "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
-          "coachText": "Rd1 drops to the back rank, regrouping rather than committing to a check yet. Ke8 continues the king's approach, closing in on the safe square beside the pawn just as in the standard bridge."
+          "coachText": "Ke8 continues the king's approach, closing in on the safe square beside the pawn just as in the standard bridge. Play Ke8."
         },
         {
           "ply": 20,
@@ -2672,7 +2672,7 @@
           "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
           "fenAfter": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
           "checkpointId": "build-bridge",
-          "coachText": "This is the exact same king-on-d8, pawn-on-d7 tangle from the main bridge line, and it's a good test of whether you've spotted the pattern: White's king still can't leave d8 without inviting a check, and Black's rook on c2 is just waiting for a file to jump onto. Winning this depends on finding the right check at the right moment — get the move order wrong and Black's checks start coming from an angle the king can't easily hide from. Re4 sets that up by centralizing the rook first. From e4 it's one move from the check that actually helps build the shelter, rather than one that just spends a tempo."
+          "coachText": "Winning this depends on finding the right check at the right moment — get the move order wrong and Black's checks start coming from an angle the king can't easily hide from. From e4 it's one move from the check that actually helps build the shelter, rather than one that just spends a tempo. Play Re4."
         },
         {
           "ply": 2,
@@ -2689,7 +2689,7 @@
           "moveUci": "e4f4",
           "fenBefore": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3",
           "fenAfter": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
-          "coachText": "Rc1 tucks the rook onto the back rank without touching anything of White's. Rf4+ is the check to spot — it comes from a square the rook can hold, forcing Black's king to move while keeping the shelter plan completely intact."
+          "coachText": "Rf4+ is the check to spot — it comes from a square the rook can hold, forcing Black's king to move while keeping the shelter plan completely intact. Play Rf4+."
         },
         {
           "ply": 4,
@@ -2707,7 +2707,7 @@
           "fenBefore": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4",
           "fenAfter": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
           "checkpointId": "king-out",
-          "coachText": "Kg6 is forced off the check and does nothing to help Black. Ke7 steps the king off d8 at last, clearing the promotion square while the rook on f4 already stands ready to block whatever comes next. That's the king-out step — the hard part is already behind you."
+          "coachText": "Ke7 steps the king off d8 at last, clearing the promotion square while the rook on f4 already stands ready to block whatever comes next. Play Ke7."
         },
         {
           "ply": 6,
@@ -2724,7 +2724,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5",
           "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
-          "coachText": "Re1+ catches the king the instant it lands on the e-file. Kd6 sidesteps toward the queenside, still hunting the safe square beside the pawn."
+          "coachText": "Kd6 sidesteps toward the queenside, still hunting the safe square beside the pawn. Play Kd6."
         },
         {
           "ply": 8,
@@ -2741,7 +2741,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6",
           "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
-          "coachText": "Rd1+ finds the king again on the d-file, since nothing stood in the way. Kc6 steps clear once more — one more square and the king reaches complete safety beside its own pawn."
+          "coachText": "Kc6 steps clear once more — one more square and the king reaches complete safety beside its own pawn. Play Kc6."
         },
         {
           "ply": 10,

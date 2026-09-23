@@ -20,7 +20,7 @@
           "moveUci": "g4g7",
           "fenBefore": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
           "fenAfter": "7k/6Q1/5K2/8/8/8/8/8 b - - 1 1",
-          "coachText": "White's king on f6 already stands guard next to h8's escape squares, and the queen on g4 has a clear diagonal onto g7 — that's the winning setup for a supported mate. Qg7 delivers check right next to the king while your own king on f6 protects the queen and blankets f7 and f8, so h8's king has nowhere to run: g8, h7, and h8 itself are all covered by the queen. That's checkmate. Play Qg7#."
+          "coachText": "Qg7 delivers check right next to the king while your own king on f6 protects the queen and blankets f7 and f8, so h8's king has nowhere to run: g8, h7, and h8 itself are all covered by the queen. That's checkmate. Play Qg7#."
         }
       ],
       "planCheckpoints": [],
@@ -50,7 +50,7 @@
           "moveUci": "f6f7",
           "fenBefore": "7k/8/5K2/8/6R1/8/8/8 w - - 0 1",
           "fenAfter": "7k/5K2/8/8/6R1/8/8/8 b - - 1 1",
-          "coachText": "White's king on f6 and rook on g4 are already close to Black's king on h8, and with the rook still on the board this is a straightforward win — the rook alone just can't checkmate until Black's king is pinned to the edge with no room to sidestep. Kf7 takes over the key squares next to h8 — g6, g7, and g8 — leaving Black only the shuffle between h7 and h8. Once that box is sealed, the rook can swing to the h-file and deliver mate with the king cut off. That's why Kf7 comes first, before the rook ever needs to move."
+          "coachText": "Kf7 takes over the key squares next to h8 — g6, g7, and g8 — leaving Black only the shuffle between h7 and h8. Once that box is sealed, the rook can swing to the h-file and deliver mate with the king cut off. Play Kf7."
         },
         {
           "ply": 2,
@@ -67,7 +67,7 @@
           "moveUci": "g4h4",
           "fenBefore": "8/5K1k/8/8/6R1/8/8/8 w - - 2 2",
           "fenAfter": "8/5K1k/8/8/7R/8/8/8 b - - 3 2",
-          "coachText": "Kh7 was Black's only square, but your king on f7 already owns g6, g7, and g8, so that shuffle didn't create any real defense. Rh4 checks along the h-file, and since the king has no flight square left, this is mate."
+          "coachText": "Rh4 checks along the h-file, and since the king has no flight square left, this is mate. Play Rh4#."
         }
       ],
       "planCheckpoints": [],
@@ -97,7 +97,7 @@
           "moveUci": "a1a4",
           "fenBefore": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
           "fenAfter": "8/8/8/4k3/R7/8/1R6/7K b - - 1 1",
-          "coachText": "Right now Black's king on e5 has the whole board in front of it, and neither of your rooks does anything yet from a1 and b2. The winning method is the ladder: use one rook to wall off a rank the king can't cross, then leap the other rook past it to wall off the next rank once the king is pushed there, repeating until the king is pinned to the back rank for mate. Ra4 starts that ladder by taking the fourth rank away from Black's king — since e5 is two ranks above a4, the king can't touch this rook while the wall is up. From here the plan is just repetition: keep leapfrogging rooks up ranks until Black runs out of board."
+          "coachText": "The winning method is the ladder: use one rook to wall off a rank the king can't cross, then leap the other rook past it to wall off the next rank once the king is pushed there, repeating until the king is pinned to the back rank for mate. Play Ra4."
         },
         {
           "ply": 2,
@@ -114,7 +114,7 @@
           "moveUci": "b2b5",
           "fenBefore": "8/8/5k2/8/R7/8/1R6/7K w - - 2 2",
           "fenAfter": "8/8/5k2/1R6/R7/8/8/7K b - - 3 2",
-          "coachText": "Kf6 stepped up to the sixth rank, still clear of your a4 rook's wall. Rb5 raises the barrier to the fifth rank, boxing Black's king into ranks six through eight while staying a safe two ranks away from capture."
+          "coachText": "Rb5 raises the barrier to the fifth rank, boxing Black's king into ranks six through eight while staying a safe two ranks away from capture. Play Rb5."
         },
         {
           "ply": 4,
@@ -131,7 +131,7 @@
           "moveUci": "a4a6",
           "fenBefore": "8/8/4k3/1R6/R7/8/8/7K w - - 4 3",
           "fenAfter": "8/8/R3k3/1R6/8/8/8/7K b - - 5 3",
-          "coachText": "Ke6 stayed on the sixth rank, right in range of your a-rook. Ra6 slides onto that rank with check, driving Black's king up to the seventh and tightening the box again."
+          "coachText": "Ra6 slides onto that rank with check, driving Black's king up to the seventh and tightening the box again. Play Ra6+."
         },
         {
           "ply": 6,
@@ -148,7 +148,7 @@
           "moveUci": "b5b7",
           "fenBefore": "8/3k4/R7/1R6/8/8/8/7K w - - 6 4",
           "fenAfter": "8/1R1k4/R7/8/8/8/8/7K b - - 7 4",
-          "coachText": "Kd7 left the seventh rank as the last unwalled territory. Rb7 checks along it, forcing Black's king onto the back rank where the ladder will finish it off."
+          "coachText": "Rb7 checks along it, forcing Black's king onto the back rank where the ladder will finish it off. Play Rb7+."
         },
         {
           "ply": 8,
@@ -165,7 +165,7 @@
           "moveUci": "a6a7",
           "fenBefore": "2k5/1R6/R7/8/8/8/8/7K w - - 8 5",
           "fenAfter": "2k5/RR6/8/8/8/8/8/7K b - - 9 5",
-          "coachText": "Kc8 reached the last rank, but jumping the a-rook straight to a8 would let the king simply capture the undefended rook on b7. Raa7 joins the rooks on the seventh rank, defending b7 and sealing every escape so Black can only shuffle between c8 and d8."
+          "coachText": "Raa7 joins the rooks on the seventh rank, defending b7 and sealing every escape so Black can only shuffle between c8 and d8. Play Raa7."
         },
         {
           "ply": 10,
@@ -182,7 +182,7 @@
           "moveUci": "a7a8",
           "fenBefore": "3k4/RR6/8/8/8/8/8/7K w - - 10 6",
           "fenAfter": "R2k4/1R6/8/8/8/8/8/7K b - - 11 6",
-          "coachText": "Kd8 was forced, since c8 remains covered by the rook pair. Ra8 checks along the back rank while Rb7 blankets the seventh, leaving the king no square to escape to — mate."
+          "coachText": "Ra8 checks along the back rank while Rb7 blankets the seventh, leaving the king no square to escape to — mate. Play Ra8#."
         }
       ],
       "planCheckpoints": [],
@@ -212,7 +212,7 @@
           "moveUci": "b2f2",
           "fenBefore": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
           "fenAfter": "8/8/8/4k3/8/8/5R2/Q6K b - - 1 1",
-          "coachText": "White's queen on a1 and rook on b2 look passive, but with a queen and rook against a bare king this is a winning position — they're actually aimed right at Black's king on e5, since the rook sits on the same a1-e5 diagonal as the queen, blocking it. The plan is to wall off files and ranks one at a time, squeezing the king toward a corner faster than two rooks could alone. Rf2 unmasks that diagonal for a discovered check while also parking the rook on a useful square for the next wall, so Black's king is forced off e5 immediately. This kind of double-duty move — check plus repositioning — is exactly the shortcut this method is built on."
+          "coachText": "The plan is to wall off files and ranks one at a time, squeezing the king toward a corner faster than two rooks could alone. Rf2 unmasks that diagonal for a discovered check while also parking the rook on a useful square for the next wall, so Black's king is forced off e5 immediately. Play Rf2+."
         },
         {
           "ply": 2,
@@ -229,7 +229,7 @@
           "moveUci": "a1e1",
           "fenBefore": "8/8/8/3k4/8/8/5R2/Q6K w - - 2 2",
           "fenAfter": "8/8/8/3k4/8/8/5R2/4Q2K b - - 3 2",
-          "coachText": "Kd5 ran toward the center, but that just put the king in range of a new wall. Qe1 leaves the long diagonal to seal the e-file instead, and combined with the rook on f2 covering f, Black's king is now barred from ever crossing east of the d-file."
+          "coachText": "Qe1 leaves the long diagonal to seal the e-file instead, and combined with the rook on f2 covering f, Black's king is now barred from ever crossing east of the d-file. Play Qe1."
         },
         {
           "ply": 4,
@@ -246,7 +246,7 @@
           "moveUci": "f2d2",
           "fenBefore": "8/8/8/8/2k5/8/5R2/4Q2K w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/8/3R4/4Q2K b - - 5 3",
-          "coachText": "Kc4 stayed on the queenside, exactly where the box is pushing it. Rd2 slides over from f2 to take the d-file, tightening the king's world down to just the b- and c-files."
+          "coachText": "Rd2 slides over from f2 to take the d-file, tightening the king's world down to just the b- and c-files. Play Rd2."
         },
         {
           "ply": 6,
@@ -263,7 +263,7 @@
           "moveUci": "e1c1",
           "fenBefore": "8/8/8/8/8/1k6/3R4/4Q2K w - - 6 4",
           "fenAfter": "8/8/8/8/8/1k6/3R4/2Q4K b - - 7 4",
-          "coachText": "Kb3 kept sliding along the squeeze. Qc1 seals the c-file too, and suddenly Black's king has only a4 and b4 left — the box is nearly a cage."
+          "coachText": "Qc1 seals the c-file too, and suddenly Black's king has only a4 and b4 left — the box is nearly a cage. Play Qc1."
         },
         {
           "ply": 8,
@@ -280,7 +280,7 @@
           "moveUci": "d2b2",
           "fenBefore": "8/8/8/8/1k6/8/3R4/2Q4K w - - 8 5",
           "fenAfter": "8/8/8/8/1k6/8/1R6/2Q4K b - - 9 5",
-          "coachText": "Kb4 was one of the only two squares left. Rb2 checks along the b-file, driving the king off it entirely and onto the a-file — the edge of the board."
+          "coachText": "Rb2 checks along the b-file, driving the king off it entirely and onto the a-file — the edge of the board. Play Rb2+."
         },
         {
           "ply": 10,
@@ -297,7 +297,7 @@
           "moveUci": "c1a1",
           "fenBefore": "8/8/8/8/8/k7/1R6/2Q4K w - - 10 6",
           "fenAfter": "8/8/8/8/8/k7/1R6/Q6K b - - 11 6",
-          "coachText": "Ka3 is now trapped on the edge with the rook covering the b-file behind it. Qa1 delivers mate along the a-file and first rank, and the king can't step anywhere the queen or rook doesn't already reach."
+          "coachText": "Qa1 delivers mate along the a-file and first rank, and the king can't step anywhere the queen or rook doesn't already reach. Play Qa1#."
         }
       ],
       "planCheckpoints": [],
@@ -327,7 +327,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/4k3/8/8/3QK3/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/8/4K3/3Q4/8 b - - 1 1",
-          "coachText": "White is up a full queen against a bare king, so this position wins itself with correct technique — the only danger is stalemating Black by accident. The plan is a two-step squeeze: use the queen to keep boxing the king into a smaller rectangle from a safe distance, then bring your own king up close enough to deliver the final mate. Right now your king on e2 is still too far back to help, so Ke3 starts that walk forward while the queen on d2 keeps Black's king on e5 from finding any real room to maneuver. Once your king reaches the action, the mate will follow quickly."
+          "coachText": "White is up a full queen against a bare king, so this position wins itself with correct technique — the only danger is stalemating Black by accident. Once your king reaches the action, the mate will follow quickly. Play Ke3."
         },
         {
           "ply": 2,
@@ -344,7 +344,7 @@
           "moveUci": "d2d8",
           "fenBefore": "8/8/8/5k2/8/4K3/3Q4/8 w - - 2 2",
           "fenAfter": "3Q4/8/8/5k2/8/4K3/8/8 b - - 3 2",
-          "coachText": "Kf6 tried to slide away from the queen, but there's nowhere safe on this board. Qd8 seizes the entire eighth rank, cutting off that whole side and squeezing Black's king into a small pocket around e5 and g6."
+          "coachText": "Qd8 seizes the entire eighth rank, cutting off that whole side and squeezing Black's king into a small pocket around e5 and g6. Play Qd8."
         },
         {
           "ply": 4,
@@ -361,7 +361,7 @@
           "moveUci": "e3f4",
           "fenBefore": "3Q4/8/6k1/8/8/4K3/8/8 w - - 4 3",
           "fenAfter": "3Q4/8/6k1/8/5K2/8/8/8 b - - 5 3",
-          "coachText": "Kg6 kept hunting for space away from the queen's rank. Kf4 brings your king a step closer to the action, ready to help finish the mate once the queen has boxed things in tighter."
+          "coachText": "Kf4 brings your king a step closer to the action, ready to help finish the mate once the queen has boxed things in tighter. Play Kf4."
         },
         {
           "ply": 6,
@@ -378,7 +378,7 @@
           "moveUci": "f4f5",
           "fenBefore": "3Q4/7k/8/8/5K2/8/8/8 w - - 6 4",
           "fenAfter": "3Q4/7k/8/5K2/8/8/8/8 b - - 7 4",
-          "coachText": "Kh7 retreated toward the corner, exactly where a lone king runs out of room. Kf5 keeps closing the distance, ready to support the queen's final check."
+          "coachText": "Kf5 keeps closing the distance, ready to support the queen's final check. Play Kf5."
         },
         {
           "ply": 8,
@@ -395,7 +395,7 @@
           "moveUci": "d8d7",
           "fenBefore": "3Q4/6k1/8/5K2/8/8/8/8 w - - 8 5",
           "fenAfter": "8/3Q2k1/8/5K2/8/8/8/8 b - - 9 5",
-          "coachText": "Kg7 was forced back toward the queen's side since h6 was the only real alternative. Qd7 checks from a safe distance while your king on f5 already covers g6, so Black's king is pushed to the back rank with only f8, g8, or h8 to choose from."
+          "coachText": "Qd7 checks from a safe distance while your king on f5 already covers g6, so Black's king is pushed to the back rank with only f8, g8, or h8 to choose from. Play Qd7+."
         },
         {
           "ply": 10,
@@ -412,7 +412,7 @@
           "moveUci": "f5g6",
           "fenBefore": "7k/3Q4/8/5K2/8/8/8/8 w - - 10 6",
           "fenAfter": "7k/3Q4/6K1/8/8/8/8/8 b - - 11 6",
-          "coachText": "Kh8 tucked into the corner, the last resort for a king with no pieces of its own. Kg6 steps in to cover g7, h7, and f7, leaving Black only g8 to shuffle to before the net closes."
+          "coachText": "Kg6 steps in to cover g7, h7, and f7, leaving Black only g8 to shuffle to before the net closes. Play Kg6."
         },
         {
           "ply": 12,
@@ -429,7 +429,7 @@
           "moveUci": "d7g7",
           "fenBefore": "6k1/3Q4/6K1/8/8/8/8/8 w - - 12 7",
           "fenAfter": "6k1/6Q1/6K1/8/8/8/8/8 b - - 13 7",
-          "coachText": "Kg8 had no other option. Qg7 delivers mate — protected by your king on g6, it covers every remaining square around the king: checkmate."
+          "coachText": "Qg7 delivers mate — protected by your king on g6, it covers every remaining square around the king: checkmate. Play Qg7#."
         }
       ],
       "planCheckpoints": [],
@@ -459,7 +459,7 @@
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/4k3/8/8/3RK3/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/8/5K2/3R4/8 b - - 1 1",
-          "coachText": "White's rook on d2 already slices the board in half, sealing the d-file so Black's king on e5 can never cross back to the queenside. With a lone king on the other side, the winning method is to walk your own king up to meet Black's while the rook holds that file, driving the king rank by rank toward the edge where the rook can finally deliver mate along a wall. Kf3 starts that walk — heading toward the kingside where Black's king already sits, ready to contest key squares as it approaches. Everything else in this line is just repeating that idea: advance, meet the king, and only move the rook when a bigger cutoff becomes available."
+          "coachText": "Kf3 starts that walk — heading toward the kingside where Black's king already sits, ready to contest key squares as it approaches. Everything else in this line is just repeating that idea: advance, meet the king, and only move the rook when a bigger cutoff becomes available. Play Kf3."
         },
         {
           "ply": 2,
@@ -476,7 +476,7 @@
           "moveUci": "d2e2",
           "fenBefore": "8/8/5k2/8/8/5K2/3R4/8 w - - 2 2",
           "fenAfter": "8/8/5k2/8/8/5K2/4R3/8 b - - 3 2",
-          "coachText": "Kf6 slid across to the f-file, stepping past where the d-file cutoff could reach it. Re2 slides the barrier over to the e-file instead, so Black's king is now walled into just the f, g, and h files."
+          "coachText": "Re2 slides the barrier over to the e-file instead, so Black's king is now walled into just the f, g, and h files. Play Re2."
         },
         {
           "ply": 4,
@@ -493,7 +493,7 @@
           "moveUci": "e2e1",
           "fenBefore": "8/8/8/6k1/8/5K2/4R3/8 w - - 4 3",
           "fenAfter": "8/8/8/6k1/8/5K2/8/4R3 b - - 5 3",
-          "coachText": "Kg5 continued drifting toward the corner, well clear of the e-file wall. Re1 tucks the rook back a rank, keeping that same file sealed while staying safely out of range as your king continues its approach."
+          "coachText": "Re1 tucks the rook back a rank, keeping that same file sealed while staying safely out of range as your king continues its approach. Play Re1."
         },
         {
           "ply": 6,
@@ -510,7 +510,7 @@
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/5k2/8/5K2/8/4R3 w - - 6 4",
           "fenAfter": "8/8/8/5k2/8/6K1/8/4R3 b - - 7 4",
-          "coachText": "Kf5 came back toward the center, looking to contest space with your king. Kg3 keeps pace and prepares to meet that king face-to-face, since your king still needs to get past this square to finish the job."
+          "coachText": "Kg3 keeps pace and prepares to meet that king face-to-face, since your king still needs to get past this square to finish the job. Play Kg3."
         },
         {
           "ply": 8,
@@ -527,7 +527,7 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/6k1/8/8/6K1/8/4R3 w - - 8 5",
           "fenAfter": "8/8/6k1/8/5K2/8/8/4R3 b - - 9 5",
-          "coachText": "Kg6 gave ground rather than let your king advance for free. Kf4 immediately claims the square Black just vacated, continuing the squeeze toward the top of the board."
+          "coachText": "Kf4 immediately claims the square Black just vacated, continuing the squeeze toward the top of the board. Play Kf4."
         },
         {
           "ply": 10,
@@ -544,7 +544,7 @@
           "moveUci": "f4g4",
           "fenBefore": "8/8/5k2/8/5K2/8/8/4R3 w - - 10 6",
           "fenAfter": "8/8/5k2/8/6K1/8/8/4R3 b - - 11 6",
-          "coachText": "Kf6 shuffled back again rather than allow your king any closer. Kg4 mirrors that shuffle, closing the gap once more while the e-file cutoff keeps Black's king from using those escape squares."
+          "coachText": "Kg4 mirrors that shuffle, closing the gap once more while the e-file cutoff keeps Black's king from using those escape squares. Play Kg4."
         },
         {
           "ply": 12,
@@ -561,7 +561,7 @@
           "moveUci": "g4f5",
           "fenBefore": "8/6k1/8/8/6K1/8/8/4R3 w - - 12 7",
           "fenAfter": "8/6k1/8/5K2/8/8/8/4R3 b - - 13 7",
-          "coachText": "Kg7 retreated another step toward the back rank as the walls close in. Kf5 advances right behind it, now only two ranks from pushing Black's king all the way to the edge."
+          "coachText": "Kf5 advances right behind it, now only two ranks from pushing Black's king all the way to the edge. Play Kf5."
         },
         {
           "ply": 14,
@@ -578,7 +578,7 @@
           "moveUci": "f5g5",
           "fenBefore": "8/5k2/8/5K2/8/8/8/4R3 w - - 14 8",
           "fenAfter": "8/5k2/8/6K1/8/8/8/4R3 b - - 15 8",
-          "coachText": "Kf7 kept dancing along the seventh rank, trying to stay one step ahead. Kg5 continues the chase, and with the king running out of open squares, the mating net is nearly complete."
+          "coachText": "Kg5 continues the chase, and with the king running out of open squares, the mating net is nearly complete. Play Kg5."
         },
         {
           "ply": 16,
@@ -595,7 +595,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/6k1/8/6K1/8/8/8/4R3 w - - 16 9",
           "fenAfter": "8/6k1/8/6K1/8/8/8/5R2 b - - 17 9",
-          "coachText": "Kg7 returned to the same corner it keeps circling back to. Rf1 begins shifting the rook toward the h-file, positioning it for the mating check once your king finishes pushing Black's king to the edge."
+          "coachText": "Rf1 begins shifting the rook toward the h-file, positioning it for the mating check once your king finishes pushing Black's king to the edge. Play Rf1."
         },
         {
           "ply": 18,
@@ -612,7 +612,7 @@
           "moveUci": "g5f6",
           "fenBefore": "8/7k/8/6K1/8/8/8/5R2 w - - 18 10",
           "fenAfter": "8/7k/5K2/8/8/8/8/5R2 b - - 19 10",
-          "coachText": "Kh7 finally ran out of central squares and ducked into the corner. Kf6 closes in further, cutting off g6 and g7 so the king has nowhere left but the back rank."
+          "coachText": "Kf6 closes in further, cutting off g6 and g7 so the king has nowhere left but the back rank. Play Kf6."
         },
         {
           "ply": 20,
@@ -629,7 +629,7 @@
           "moveUci": "f6f7",
           "fenBefore": "7k/8/5K2/8/8/8/8/5R2 w - - 20 11",
           "fenAfter": "7k/5K2/8/8/8/8/8/5R2 b - - 21 11",
-          "coachText": "Kh8 retreated all the way to the corner — there's nothing left behind it. Kf7 takes the last key square, covering g7 and g8 so Black's king is confined to the h-file alone."
+          "coachText": "Kf7 takes the last key square, covering g7 and g8 so Black's king is confined to the h-file alone. Play Kf7."
         },
         {
           "ply": 22,
@@ -646,7 +646,7 @@
           "moveUci": "f1h1",
           "fenBefore": "8/5K1k/8/8/8/8/8/5R2 w - - 22 12",
           "fenAfter": "8/5K1k/8/8/8/8/8/7R b - - 23 12",
-          "coachText": "Kh7 was forced, since g7 and g8 are both covered by your king. Rh1 delivers check along the h-file, and with your king blocking every escape onto the g-file, this is checkmate."
+          "coachText": "Rh1 delivers check along the h-file, and with your king blocking every escape onto the g-file, this is checkmate. Play Rh1#."
         }
       ],
       "planCheckpoints": [],

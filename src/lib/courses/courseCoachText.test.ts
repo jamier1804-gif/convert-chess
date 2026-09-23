@@ -18,14 +18,18 @@ const BANNED_FILLER = [
 ];
 
 describe('course coach text', () => {
-  it('introduces every lesson with the position, the goal, and a position-specific plan', () => {
+  it('introduces every lesson with a concise, position-specific plan', () => {
     for (const course of courses) {
       for (const line of course.lines) {
         const opening = line.mainLine.find((step) => step.mover === 'white');
         expect(opening, `${course.id}/${line.id} has no White move`).toBeDefined();
         const copy = opening?.coachText ?? '';
-        expect(copy.length, `${course.id}/${line.id} opening coach text is too short to explain anything`).toBeGreaterThan(120);
-        expect(copy, `${course.id}/${line.id} does not state the target result`).toMatch(/win|draw|held|hold/i);
+        const wordCount = copy.trim().split(/\s+/).length;
+        expect(wordCount, `${course.id}/${line.id} opening coach text is too dense`).toBeLessThanOrEqual(70);
+        expect(copy, `${course.id}/${line.id} restates the visible board position`).not.toMatch(/^White has\b.*;\s*Black has\b/i);
+        expect(copy, `${course.id}/${line.id} does not finish with the move instruction`).toMatch(
+          new RegExp(`Play ${escapeRegex(opening?.moveSan ?? '')}\\.$`),
+        );
         for (const pattern of BANNED_FILLER) {
           expect(copy, `${course.id}/${line.id} still uses banned filler phrasing (${pattern})`).not.toMatch(pattern);
         }
@@ -33,7 +37,7 @@ describe('course coach text', () => {
     }
   });
 
-  it('explains what changed and why the move matters for every later player move', () => {
+  it('keeps every later player move scannable and puts the instruction last', () => {
     for (const course of courses) {
       for (const line of course.lines) {
         let seenWhite = false;
@@ -42,7 +46,11 @@ describe('course coach text', () => {
           if (step.mover !== 'white') continue;
           if (!seenWhite) { seenWhite = true; continue; }
           const copy = step.coachText ?? '';
-          expect(copy.length, `${course.id}/${line.id} ply ${step.ply} coach text is too short to explain anything`).toBeGreaterThan(60);
+          const wordCount = copy.trim().split(/\s+/).length;
+          expect(wordCount, `${course.id}/${line.id} ply ${step.ply} coach text is too dense`).toBeLessThanOrEqual(55);
+          expect(copy, `${course.id}/${line.id} ply ${step.ply} does not finish with the move instruction`).toMatch(
+            new RegExp(`Play ${escapeRegex(step.moveSan)}\\.$`),
+          );
           for (const pattern of BANNED_FILLER) {
             expect(copy, `${course.id}/${line.id} ply ${step.ply} still uses banned filler phrasing (${pattern})`).not.toMatch(pattern);
           }

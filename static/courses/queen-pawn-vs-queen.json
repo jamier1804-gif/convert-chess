@@ -20,7 +20,7 @@
           "moveUci": "a5c7",
           "fenBefore": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/2Q5/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on c8 and a queen on c7, standing right next to it. Grabbing the queen looks tempting, but the calculation matters more than the material: whoever recaptures on c7 puts Black's king one step from c6 — the square right in front of the pawn — while White's king is still three moves away on b2 and has no real hope of arriving in time to help. That means the resulting king-and-pawn ending is a draw no matter how it's reached, since Black's king will always be able to plant itself in front of the pawn and hold it there forever. Qxc7+ trades right away, since there's no better version of this available — the position was always going to resolve to that same drawn pawn ending. Play Qxc7+."
+          "coachText": "Qxc7+ trades right away, since there's no better version of this available — the position was always going to resolve to that same drawn pawn ending. Play Qxc7+."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/2k5/8/2P5/8/8/1K6/8 w - - 0 2",
           "fenAfter": "8/2k5/8/2P5/8/1K6/8/8 b - - 1 2",
-          "coachText": "Black's king stepped to c7. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "b3a3",
           "fenBefore": "1k6/8/8/2P5/8/1K6/8/8 w - - 2 3",
           "fenAfter": "1k6/8/8/2P5/8/K7/8/8 b - - 3 3",
-          "coachText": "That brings Black's king to b8. With Ka3, the king heads to a3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka3."
+          "coachText": "With Ka3, the king heads to a3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka3."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "a3a4",
           "fenBefore": "2k5/8/8/2P5/8/K7/8/8 w - - 4 4",
           "fenAfter": "2k5/8/8/2P5/K7/8/8/8 b - - 5 4",
-          "coachText": "Black's king went to c8. Ka4 brings the king to a4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka4."
+          "coachText": "Ka4 brings the king to a4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka4."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "a4b3",
           "fenBefore": "8/1k6/8/2P5/K7/8/8/8 w - - 6 5",
           "fenAfter": "8/1k6/8/2P5/8/1K6/8/8 b - - 7 5",
-          "coachText": "Black's king stepped to b7. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/k7/8/2P5/8/1K6/8/8 w - - 8 6",
           "fenAfter": "8/k7/8/2P5/8/8/1K6/8 b - - 9 6",
-          "coachText": "That brings Black's king to a7. With Kb2, the king heads to b2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb2."
+          "coachText": "With Kb2, the king heads to b2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb2."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/1k6/8/2P5/8/8/1K6/8 w - - 10 7",
           "fenAfter": "8/1k6/8/2P5/8/2K5/8/8 b - - 11 7",
-          "coachText": "Black's king went to b7. Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
+          "coachText": "Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/2k5/2P5/8/2K5/8/8 w - - 12 8",
           "fenAfter": "8/8/2k5/2P5/3K4/8/8/8 b - - 13 8",
-          "coachText": "Black's king stepped to c6. Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
+          "coachText": "Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2k5/8/2P5/3K4/8/8/8 w - - 14 9",
           "fenAfter": "8/2k5/8/2PK4/8/8/8/8 b - - 15 9",
-          "coachText": "That brings Black's king to c7. With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
+          "coachText": "With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/3k4/8/2PK4/8/8/8/8 w - - 16 10",
           "fenAfter": "8/3k4/8/2P5/4K3/8/8/8 b - - 17 10",
-          "coachText": "Black's king went to d7. Ke4 brings the king to e4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke4."
+          "coachText": "Ke4 brings the king to e4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke4."
         },
         {
           "ply": 20,
@@ -190,7 +190,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/4k3/2P5/4K3/8/8/8 w - - 18 11",
           "fenAfter": "8/8/4k3/2P5/3K4/8/8/8 b - - 19 11",
-          "coachText": "Black's king stepped to e6. Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
+          "coachText": "Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
         },
         {
           "ply": 22,
@@ -207,7 +207,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/4k3/8/2P5/3K4/8/8/8 w - - 20 12",
           "fenAfter": "8/4k3/8/2P5/4K3/8/8/8 b - - 21 12",
-          "coachText": "That brings Black's king to e7. With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
+          "coachText": "With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
         },
         {
           "ply": 24,
@@ -224,7 +224,7 @@
           "moveUci": "e4f3",
           "fenBefore": "3k4/8/8/2P5/4K3/8/8/8 w - - 22 13",
           "fenAfter": "3k4/8/8/2P5/8/5K2/8/8 b - - 23 13",
-          "coachText": "Black's king went to d8. Kf3 brings the king to f3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kf3."
+          "coachText": "Kf3 brings the king to f3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kf3."
         },
         {
           "ply": 26,
@@ -241,7 +241,7 @@
           "moveUci": "f3e4",
           "fenBefore": "8/2k5/8/2P5/8/5K2/8/8 w - - 24 14",
           "fenAfter": "8/2k5/8/2P5/4K3/8/8/8 b - - 25 14",
-          "coachText": "Black's king stepped to c7. Ke4 shuffles the king to e4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke4."
+          "coachText": "Ke4 shuffles the king to e4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke4."
         },
         {
           "ply": 28,
@@ -258,7 +258,7 @@
           "moveUci": "e4d3",
           "fenBefore": "8/3k4/8/2P5/4K3/8/8/8 w - - 26 15",
           "fenAfter": "8/3k4/8/2P5/8/3K4/8/8 b - - 27 15",
-          "coachText": "That brings Black's king to d7. With Kd3, the king heads to d3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd3."
+          "coachText": "With Kd3, the king heads to d3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd3."
         },
         {
           "ply": 30,
@@ -416,7 +416,7 @@
           "moveUci": "a5c7",
           "fenBefore": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "1k6/2Q5/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on b8 and a queen on c7. The queen trade on c7 is unavoidable and, crucially, it leaves whichever king recaptures right next to the pawn's path — Black's king included — while White's own king is still stuck on b2, three squares from the action. Once Black's king reaches c6 or c7 it can blockade the pawn indefinitely, since White has no way to bring more force to bear; that makes this a drawn pawn ending regardless of who initiates the trade. Qxc7+ takes it now, because waiting doesn't change that underlying arithmetic. Play Qxc7+."
+          "coachText": "Once Black's king reaches c6 or c7 it can blockade the pawn indefinitely, since White has no way to bring more force to bear; that makes this a drawn pawn ending regardless of who initiates the trade. Qxc7+ takes it now, because waiting doesn't change that underlying arithmetic. Play Qxc7+."
         },
         {
           "ply": 2,
@@ -433,7 +433,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/2k5/8/2P5/8/8/1K6/8 w - - 0 2",
           "fenAfter": "8/2k5/8/2P5/8/K7/8/8 b - - 1 2",
-          "coachText": "Black's king went to c7. Ka3 brings the king to a3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka3."
+          "coachText": "Ka3 brings the king to a3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka3."
         },
         {
           "ply": 4,
@@ -450,7 +450,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/2P5/8/K7/8/8 w - - 2 3",
           "fenAfter": "8/1k6/8/2P5/K7/8/8/8 b - - 3 3",
-          "coachText": "Black's king stepped to b7. Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
+          "coachText": "Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
         },
         {
           "ply": 6,
@@ -467,7 +467,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/2k5/2P5/K7/8/8/8 w - - 4 4",
           "fenAfter": "8/8/2k5/2P5/1K6/8/8/8 b - - 5 4",
-          "coachText": "That brings Black's king to c6. With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
+          "coachText": "With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
         },
         {
           "ply": 8,
@@ -484,7 +484,7 @@
           "moveUci": "b4c3",
           "fenBefore": "8/2k5/8/2P5/1K6/8/8/8 w - - 6 5",
           "fenAfter": "8/2k5/8/2P5/8/2K5/8/8 b - - 7 5",
-          "coachText": "Black's king went to c7. Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
+          "coachText": "Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
         },
         {
           "ply": 10,
@@ -501,7 +501,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/3k4/8/2P5/8/2K5/8/8 w - - 8 6",
           "fenAfter": "8/3k4/8/2P5/8/1K6/8/8 b - - 9 6",
-          "coachText": "Black's king stepped to d7. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 12,
@@ -518,7 +518,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/2k5/8/2P5/8/1K6/8/8 w - - 10 7",
           "fenAfter": "8/2k5/8/2P5/1K6/8/8/8 b - - 11 7",
-          "coachText": "That brings Black's king to c7. With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
+          "coachText": "With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
         },
         {
           "ply": 14,
@@ -535,7 +535,7 @@
           "moveUci": "b4c3",
           "fenBefore": "2k5/8/8/2P5/1K6/8/8/8 w - - 12 8",
           "fenAfter": "2k5/8/8/2P5/8/2K5/8/8 b - - 13 8",
-          "coachText": "Black's king went to c8. Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
+          "coachText": "Kc3 brings the king to c3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc3."
         },
         {
           "ply": 16,
@@ -552,7 +552,7 @@
           "moveUci": "c3d4",
           "fenBefore": "3k4/8/8/2P5/8/2K5/8/8 w - - 14 9",
           "fenAfter": "3k4/8/8/2P5/3K4/8/8/8 b - - 15 9",
-          "coachText": "Black's king stepped to d8. Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
+          "coachText": "Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
         },
         {
           "ply": 18,
@@ -569,7 +569,7 @@
           "moveUci": "d4c4",
           "fenBefore": "2k5/8/8/2P5/3K4/8/8/8 w - - 16 10",
           "fenAfter": "2k5/8/8/2P5/2K5/8/8/8 b - - 17 10",
-          "coachText": "That brings Black's king to c8. With Kc4, the king heads to c4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc4."
+          "coachText": "With Kc4, the king heads to c4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc4."
         },
         {
           "ply": 20,
@@ -586,7 +586,7 @@
           "moveUci": "c4b5",
           "fenBefore": "3k4/8/8/2P5/2K5/8/8/8 w - - 18 11",
           "fenAfter": "3k4/8/8/1KP5/8/8/8/8 b - - 19 11",
-          "coachText": "Black's king went to d8. Kb5 brings the king to b5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb5."
+          "coachText": "Kb5 brings the king to b5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb5."
         },
         {
           "ply": 22,
@@ -603,7 +603,7 @@
           "moveUci": "b5a4",
           "fenBefore": "8/2k5/8/1KP5/8/8/8/8 w - - 20 12",
           "fenAfter": "8/2k5/8/2P5/K7/8/8/8 b - - 21 12",
-          "coachText": "Black's king stepped to c7. Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
+          "coachText": "Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
         },
         {
           "ply": 24,
@@ -620,7 +620,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/3k4/8/2P5/K7/8/8/8 w - - 22 13",
           "fenAfter": "8/3k4/8/1KP5/8/8/8/8 b - - 23 13",
-          "coachText": "That brings Black's king to d7. With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
+          "coachText": "With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
         },
         {
           "ply": 26,
@@ -637,7 +637,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/2k5/8/1KP5/8/8/8/8 w - - 24 14",
           "fenAfter": "8/2k5/2P5/1K6/8/8/8/8 b - - 0 14",
-          "coachText": "Black's king went to c7. c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
+          "coachText": "c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
         },
         {
           "ply": 28,
@@ -654,7 +654,7 @@
           "moveUci": "b5a4",
           "fenBefore": "2k5/8/2P5/1K6/8/8/8/8 w - - 1 15",
           "fenAfter": "2k5/8/2P5/8/K7/8/8/8 b - - 2 15",
-          "coachText": "Black's king stepped to c8. Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
+          "coachText": "Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
         },
         {
           "ply": 30,
@@ -812,7 +812,7 @@
           "moveUci": "a5a8",
           "fenBefore": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "Q2k4/2q5/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on d8 and a queen on c7. Black's queen defends itself with the king, so there's no free capture here, and even repositioning first won't change the outcome: Black's king is close enough to reach the pawn's blockading squares well before White's king — stuck on b2 — can ever arrive to support a breakthrough. Qa8+ starts by improving the queen's square with a check, keeping options open before the eventual trade, though the position was always heading for a drawn king-and-pawn ending regardless of exact move order. Play Qa8+."
+          "coachText": "Qa8+ starts by improving the queen's square with a check, keeping options open before the eventual trade, though the position was always heading for a drawn king-and-pawn ending regardless of exact move order. Play Qa8+."
         },
         {
           "ply": 2,
@@ -829,7 +829,7 @@
           "moveUci": "a8d5",
           "fenBefore": "Q7/2q1k3/8/2P5/8/8/1K6/8 w - - 2 2",
           "fenAfter": "8/2q1k3/8/2PQ4/8/8/1K6/8 b - - 3 2",
-          "coachText": "That brings Black's king to e7. With Qd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Qd5."
+          "coachText": "With Qd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Qd5."
         },
         {
           "ply": 4,
@@ -846,7 +846,7 @@
           "moveUci": "d5d7",
           "fenBefore": "8/3qk3/8/2PQ4/8/8/1K6/8 w - - 4 3",
           "fenAfter": "8/3Qk3/8/2P5/8/8/1K6/8 b - - 0 3",
-          "coachText": "Black's queen moved to d7. Qxd7+ trades queens on d7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxd7+."
+          "coachText": "Qxd7+ trades queens on d7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxd7+."
         },
         {
           "ply": 6,
@@ -863,7 +863,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/3k4/8/2P5/8/8/1K6/8 w - - 0 4",
           "fenAfter": "8/3k4/8/2P5/8/2K5/8/8 b - - 1 4",
-          "coachText": "Black's king stepped to d7. Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
+          "coachText": "Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
         },
         {
           "ply": 8,
@@ -880,7 +880,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/4k3/2P5/8/2K5/8/8 w - - 2 5",
           "fenAfter": "8/8/4k3/2P5/3K4/8/8/8 b - - 3 5",
-          "coachText": "That brings Black's king to e6. With Kd4, the king heads to d4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd4."
+          "coachText": "With Kd4, the king heads to d4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd4."
         },
         {
           "ply": 10,
@@ -897,7 +897,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/3k4/8/2P5/3K4/8/8/8 w - - 4 6",
           "fenAfter": "8/3k4/8/2PK4/8/8/8/8 b - - 5 6",
-          "coachText": "Black's king went to d7. Kd5 brings the king to d5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd5."
+          "coachText": "Kd5 brings the king to d5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd5."
         },
         {
           "ply": 12,
@@ -914,7 +914,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/2k5/8/2PK4/8/8/8/8 w - - 6 7",
           "fenAfter": "8/2k5/8/2P1K3/8/8/8/8 b - - 7 7",
-          "coachText": "Black's king stepped to c7. Ke5 shuffles the king to e5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke5."
+          "coachText": "Ke5 shuffles the king to e5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke5."
         },
         {
           "ply": 14,
@@ -931,7 +931,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/3k4/8/2P1K3/8/8/8/8 w - - 8 8",
           "fenAfter": "8/3k4/8/2P5/3K4/8/8/8 b - - 9 8",
-          "coachText": "That brings Black's king to d7. With Kd4, the king heads to d4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd4."
+          "coachText": "With Kd4, the king heads to d4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd4."
         },
         {
           "ply": 16,
@@ -948,7 +948,7 @@
           "moveUci": "d4d3",
           "fenBefore": "8/4k3/8/2P5/3K4/8/8/8 w - - 10 9",
           "fenAfter": "8/4k3/8/2P5/8/3K4/8/8 b - - 11 9",
-          "coachText": "Black's king went to e7. Kd3 brings the king to d3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd3."
+          "coachText": "Kd3 brings the king to d3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd3."
         },
         {
           "ply": 18,
@@ -965,7 +965,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/3k4/8/2P5/8/3K4/8/8 w - - 12 10",
           "fenAfter": "8/3k4/8/2P5/2K5/8/8/8 b - - 13 10",
-          "coachText": "Black's king stepped to d7. Kc4 shuffles the king to c4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc4."
+          "coachText": "Kc4 shuffles the king to c4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc4."
         },
         {
           "ply": 20,
@@ -982,7 +982,7 @@
           "moveUci": "c4c3",
           "fenBefore": "3k4/8/8/2P5/2K5/8/8/8 w - - 14 11",
           "fenAfter": "3k4/8/8/2P5/8/2K5/8/8 b - - 15 11",
-          "coachText": "That brings Black's king to d8. With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
+          "coachText": "With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
         },
         {
           "ply": 22,
@@ -999,7 +999,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/4k3/8/2P5/8/2K5/8/8 w - - 16 12",
           "fenAfter": "8/4k3/8/2P5/8/1K6/8/8 b - - 17 12",
-          "coachText": "Black's king went to e7. Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
+          "coachText": "Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
         },
         {
           "ply": 24,
@@ -1016,7 +1016,7 @@
           "moveUci": "b3a4",
           "fenBefore": "4k3/8/8/2P5/8/1K6/8/8 w - - 18 13",
           "fenAfter": "4k3/8/8/2P5/K7/8/8/8 b - - 19 13",
-          "coachText": "Black's king stepped to e8. Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
+          "coachText": "Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
         },
         {
           "ply": 26,
@@ -1033,7 +1033,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/3k4/8/2P5/K7/8/8/8 w - - 20 14",
           "fenAfter": "8/3k4/8/1KP5/8/8/8/8 b - - 21 14",
-          "coachText": "That brings Black's king to d7. With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
+          "coachText": "With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
         },
         {
           "ply": 28,
@@ -1050,7 +1050,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/2k5/8/1KP5/8/8/8/8 w - - 22 15",
           "fenAfter": "8/2k5/2P5/1K6/8/8/8/8 b - - 0 15",
-          "coachText": "Black's king went to c7. c6 pushes the pawn to c6; it's safe for the moment, but Black's king is already close enough to meet it and hold the draw. Play c6."
+          "coachText": "c6 pushes the pawn to c6; it's safe for the moment, but Black's king is already close enough to meet it and hold the draw. Play c6."
         },
         {
           "ply": 30,
@@ -1187,7 +1187,7 @@
           "moveUci": "a5c7",
           "fenBefore": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "2k5/2Q5/8/2P5/8/8/3K4/8 b - - 0 1",
-          "coachText": "White has a king on d2, a queen on a5, and a pawn on c5; Black has a king on c8 and a queen on c7. Trading on c7 puts a king right next to the pawn immediately, and it's Black's king that gets there — White's own king is on d2, still three squares from the pawn and with no way to close that gap before Black locks the blockade in. Qxc7+ trades right away, since the position was always going to end up a drawn king-and-pawn ending no matter how the trade is delayed. Play Qxc7+."
+          "coachText": "Trading on c7 puts a king right next to the pawn immediately, and it's Black's king that gets there — White's own king is on d2, still three squares from the pawn and with no way to close that gap before Black locks the blockade in. Play Qxc7+."
         },
         {
           "ply": 2,
@@ -1204,7 +1204,7 @@
           "moveUci": "d2c3",
           "fenBefore": "8/2k5/8/2P5/8/8/3K4/8 w - - 0 2",
           "fenAfter": "8/2k5/8/2P5/8/2K5/8/8 b - - 1 2",
-          "coachText": "Black's king stepped to c7. Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
+          "coachText": "Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
         },
         {
           "ply": 4,
@@ -1221,7 +1221,7 @@
           "moveUci": "c3b2",
           "fenBefore": "2k5/8/8/2P5/8/2K5/8/8 w - - 2 3",
           "fenAfter": "2k5/8/8/2P5/8/8/1K6/8 b - - 3 3",
-          "coachText": "That brings Black's king to c8. With Kb2, the king heads to b2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb2."
+          "coachText": "With Kb2, the king heads to b2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb2."
         },
         {
           "ply": 6,
@@ -1238,7 +1238,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/2k5/8/2P5/8/8/1K6/8 w - - 4 4",
           "fenAfter": "8/2k5/8/2P5/8/1K6/8/8 b - - 5 4",
-          "coachText": "Black's king went to c7. Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
+          "coachText": "Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
         },
         {
           "ply": 8,
@@ -1255,7 +1255,7 @@
           "moveUci": "b3a3",
           "fenBefore": "3k4/8/8/2P5/8/1K6/8/8 w - - 6 5",
           "fenAfter": "3k4/8/8/2P5/8/K7/8/8 b - - 7 5",
-          "coachText": "Black's king stepped to d8. Ka3 shuffles the king to a3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka3."
+          "coachText": "Ka3 shuffles the king to a3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka3."
         },
         {
           "ply": 10,
@@ -1272,7 +1272,7 @@
           "moveUci": "a3a4",
           "fenBefore": "2k5/8/8/2P5/8/K7/8/8 w - - 8 6",
           "fenAfter": "2k5/8/8/2P5/K7/8/8/8 b - - 9 6",
-          "coachText": "That brings Black's king to c8. With Ka4, the king heads to a4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka4."
+          "coachText": "With Ka4, the king heads to a4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka4."
         },
         {
           "ply": 12,
@@ -1289,7 +1289,7 @@
           "moveUci": "a4a5",
           "fenBefore": "1k6/8/8/2P5/K7/8/8/8 w - - 10 7",
           "fenAfter": "1k6/8/8/K1P5/8/8/8/8 b - - 11 7",
-          "coachText": "Black's king went to b8. Ka5 brings the king to a5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka5."
+          "coachText": "Ka5 brings the king to a5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ka5."
         },
         {
           "ply": 14,
@@ -1306,7 +1306,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/2k5/8/K1P5/8/8/8/8 w - - 12 8",
           "fenAfter": "8/2k5/8/2P5/K7/8/8/8 b - - 13 8",
-          "coachText": "Black's king stepped to c7. Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
+          "coachText": "Ka4 shuffles the king to a4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ka4."
         },
         {
           "ply": 16,
@@ -1323,7 +1323,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/1k6/8/2P5/K7/8/8/8 w - - 14 9",
           "fenAfter": "8/1k6/8/1KP5/8/8/8/8 b - - 15 9",
-          "coachText": "That brings Black's king to b7. With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
+          "coachText": "With Kb5, the king heads to b5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb5."
         },
         {
           "ply": 18,
@@ -1340,7 +1340,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/2k5/8/1KP5/8/8/8/8 w - - 16 10",
           "fenAfter": "8/2k5/2P5/1K6/8/8/8/8 b - - 0 10",
-          "coachText": "Black's king went to c7. c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
+          "coachText": "c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
         },
         {
           "ply": 20,
@@ -1357,7 +1357,7 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/8/2P5/1K6/8/8/8/8 w - - 1 11",
           "fenAfter": "2k5/8/1KP5/8/8/8/8/8 b - - 2 11",
-          "coachText": "Black's king stepped to c8. Kb6 shuffles the king to b6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb6."
+          "coachText": "Kb6 shuffles the king to b6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb6."
         },
         {
           "ply": 22,
@@ -1374,7 +1374,7 @@
           "moveUci": "b6a5",
           "fenBefore": "1k6/8/1KP5/8/8/8/8/8 w - - 3 12",
           "fenAfter": "1k6/8/2P5/K7/8/8/8/8 b - - 4 12",
-          "coachText": "That brings Black's king to b8. With Ka5, the king heads to a5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka5."
+          "coachText": "With Ka5, the king heads to a5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka5."
         },
         {
           "ply": 24,
@@ -1391,7 +1391,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/2k5/2P5/K7/8/8/8/8 w - - 5 13",
           "fenAfter": "8/2k5/2P5/8/1K6/8/8/8 b - - 6 13",
-          "coachText": "Black's king went to c7. Kb4 brings the king to b4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb4."
+          "coachText": "Kb4 brings the king to b4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb4."
         },
         {
           "ply": 26,
@@ -1408,7 +1408,7 @@
           "moveUci": "b4b3",
           "fenBefore": "8/8/1kP5/8/1K6/8/8/8 w - - 7 14",
           "fenAfter": "8/8/1kP5/8/8/1K6/8/8 b - - 8 14",
-          "coachText": "Black's king stepped to b6. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 28,
@@ -1425,7 +1425,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/2k5/2P5/8/8/1K6/8/8 w - - 9 15",
           "fenAfter": "8/2k5/2P5/8/8/K7/8/8 b - - 10 15",
-          "coachText": "That brings Black's king to c7. With Ka3, the king heads to a3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka3."
+          "coachText": "With Ka3, the king heads to a3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ka3."
         },
         {
           "ply": 30,
@@ -1583,7 +1583,7 @@
           "moveUci": "a5b6",
           "fenBefore": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "1kq5/8/1Q6/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on b8 and a queen on c8, one step away. Qb6+ checks first, and if Black blocks with the queen it walks straight into a trade on a square that still leaves Black's king close enough to reach the pawn's path before White's own king — stuck on b2 — can catch up. That's the whole story here: whichever way the queens come off, this resolves into a drawn king-and-pawn ending, so the check is really just about choosing the cleanest way to get there. Play Qb6+."
+          "coachText": "That's the whole story here: whichever way the queens come off, this resolves into a drawn king-and-pawn ending, so the check is really just about choosing the cleanest way to get there. Play Qb6+."
         },
         {
           "ply": 2,
@@ -1600,7 +1600,7 @@
           "moveUci": "b6b7",
           "fenBefore": "1k6/1q6/1Q6/2P5/8/8/1K6/8 w - - 2 2",
           "fenAfter": "1k6/1Q6/8/2P5/8/8/1K6/8 b - - 0 2",
-          "coachText": "Black's queen moved to b7. Qxb7+ trades queens on b7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxb7+."
+          "coachText": "Qxb7+ trades queens on b7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxb7+."
         },
         {
           "ply": 4,
@@ -1617,7 +1617,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/1k6/8/2P5/8/8/1K6/8 w - - 0 3",
           "fenAfter": "8/1k6/8/2P5/8/2K5/8/8 b - - 1 3",
-          "coachText": "Black's king stepped to b7. Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
+          "coachText": "Kc3 shuffles the king to c3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc3."
         },
         {
           "ply": 6,
@@ -1634,7 +1634,7 @@
           "moveUci": "c5c6",
           "fenBefore": "k7/8/8/2P5/8/2K5/8/8 w - - 2 4",
           "fenAfter": "k7/8/2P5/8/8/2K5/8/8 b - - 0 4",
-          "coachText": "That brings Black's king to a8. c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
+          "coachText": "c6 advances to c6 — it doesn't change the evaluation, since Black's king can always get in front of it in time. Play c6."
         },
         {
           "ply": 8,
@@ -1651,7 +1651,7 @@
           "moveUci": "c3b4",
           "fenBefore": "1k6/8/2P5/8/8/2K5/8/8 w - - 1 5",
           "fenAfter": "1k6/8/2P5/8/1K6/8/8/8 b - - 2 5",
-          "coachText": "Black's king went to b8. Kb4 brings the king to b4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb4."
+          "coachText": "Kb4 brings the king to b4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb4."
         },
         {
           "ply": 10,
@@ -1668,7 +1668,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/2k5/2P5/8/1K6/8/8/8 w - - 3 6",
           "fenAfter": "8/2k5/2P5/2K5/8/8/8/8 b - - 4 6",
-          "coachText": "Black's king stepped to c7. Kc5 shuffles the king to c5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc5."
+          "coachText": "Kc5 shuffles the king to c5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc5."
         },
         {
           "ply": 12,
@@ -1685,7 +1685,7 @@
           "moveUci": "c5d5",
           "fenBefore": "2k5/8/2P5/2K5/8/8/8/8 w - - 5 7",
           "fenAfter": "2k5/8/2P5/3K4/8/8/8/8 b - - 6 7",
-          "coachText": "That brings Black's king to c8. With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
+          "coachText": "With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
         },
         {
           "ply": 14,
@@ -1702,7 +1702,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/2k5/2P5/3K4/8/8/8/8 w - - 7 8",
           "fenAfter": "8/2k5/2P5/8/3K4/8/8/8 b - - 8 8",
-          "coachText": "Black's king went to c7. Kd4 brings the king to d4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd4."
+          "coachText": "Kd4 brings the king to d4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd4."
         },
         {
           "ply": 16,
@@ -1719,7 +1719,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/2k5/8/3K4/8/8/8 w - - 0 9",
           "fenAfter": "8/8/2k5/8/8/4K3/8/8 b - - 1 9",
-          "coachText": "Black's king stepped to c6. Ke3 shuffles the king to e3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke3."
+          "coachText": "Ke3 shuffles the king to e3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke3."
         },
         {
           "ply": 18,
@@ -1736,7 +1736,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/2k5/8/8/8/4K3/8/8 w - - 2 10",
           "fenAfter": "8/2k5/8/8/4K3/8/8/8 b - - 3 10",
-          "coachText": "That brings Black's king to c7. With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
+          "coachText": "With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
         },
         {
           "ply": 20,
@@ -1753,7 +1753,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/2k5/8/4K3/8/8/8 w - - 4 11",
           "fenAfter": "8/8/2k5/4K3/8/8/8/8 b - - 5 11",
-          "coachText": "Black's king went to c6. Ke5 brings the king to e5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke5."
+          "coachText": "Ke5 brings the king to e5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke5."
         },
         {
           "ply": 22,
@@ -1770,7 +1770,7 @@
           "moveUci": "e5f6",
           "fenBefore": "8/8/8/2k1K3/8/8/8/8 w - - 6 12",
           "fenAfter": "8/8/5K2/2k5/8/8/8/8 b - - 7 12",
-          "coachText": "Black's king stepped to c5. Kf6 shuffles the king to f6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kf6."
+          "coachText": "Kf6 shuffles the king to f6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kf6."
         },
         {
           "ply": 24,
@@ -1787,7 +1787,7 @@
           "moveUci": "f6f7",
           "fenBefore": "8/8/3k1K2/8/8/8/8/8 w - - 8 13",
           "fenAfter": "8/5K2/3k4/8/8/8/8/8 b - - 9 13",
-          "coachText": "That brings Black's king to d6. With Kf7, the king heads to f7 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kf7."
+          "coachText": "With Kf7, the king heads to f7 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kf7."
         },
         {
           "ply": 26,
@@ -1804,7 +1804,7 @@
           "moveUci": "f7f6",
           "fenBefore": "8/3k1K2/8/8/8/8/8/8 w - - 10 14",
           "fenAfter": "8/3k4/5K2/8/8/8/8/8 b - - 11 14",
-          "coachText": "Black's king went to d7. Kf6 brings the king to f6, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kf6."
+          "coachText": "Kf6 brings the king to f6, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kf6."
         },
         {
           "ply": 28,
@@ -1821,7 +1821,7 @@
           "moveUci": "f6e6",
           "fenBefore": "2k5/8/5K2/8/8/8/8/8 w - - 12 15",
           "fenAfter": "2k5/8/4K3/8/8/8/8/8 b - - 13 15",
-          "coachText": "Black's king stepped to c8. Ke6 shuffles the king to e6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke6."
+          "coachText": "Ke6 shuffles the king to e6, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Ke6."
         },
         {
           "ply": 30,
@@ -1944,7 +1944,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2qk4/Q7/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on d8 and a queen on c8, two squares away — not defended by the king, but well placed to meet any queen trade with the king close behind. Instead of forcing matters immediately, Qa7 repositions to keep the queen active and flexible; with the king still on b2, a long way from being able to support the pawn, there's no way to force a favorable trade yet, so the game continues as a queen contest where accurate checking keeps Black safe and holds the draw. Qa7 sets that up without committing to anything premature. Play Qa7."
+          "coachText": "Instead of forcing matters immediately, Qa7 repositions to keep the queen active and flexible; with the king still on b2, a long way from being able to support the pawn, there's no way to force a favorable trade yet, so the game continues as a queen contest where accurate checking keeps Black safe and holds the draw. Play Qa7."
         },
         {
           "ply": 2,
@@ -1961,7 +1961,7 @@
           "moveUci": "a7a3",
           "fenBefore": "3k4/Q7/2q5/2P5/8/8/1K6/8 w - - 2 2",
           "fenAfter": "3k4/8/2q5/2P5/8/Q7/1K6/8 b - - 3 2",
-          "coachText": "That's the black queen shifting to c6. Qa3 shifts to a3, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qa3."
+          "coachText": "Qa3 shifts to a3, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qa3."
         },
         {
           "ply": 4,
@@ -1978,7 +1978,7 @@
           "moveUci": "b2b3",
           "fenBefore": "3k4/8/8/2P5/8/Q7/1K4q1/8 w - - 4 3",
           "fenAfter": "3k4/8/8/2P5/8/QK6/6q1/8 b - - 5 3",
-          "coachText": "Black checked with Qg2+. Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
+          "coachText": "Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
         },
         {
           "ply": 6,
@@ -1995,7 +1995,7 @@
           "moveUci": "a3a5",
           "fenBefore": "3k4/8/8/2P5/8/QK6/4q3/8 w - - 6 4",
           "fenAfter": "3k4/8/8/Q1P5/8/1K6/4q3/8 b - - 7 4",
-          "coachText": "Black repositioned the queen to e2. Qa5+ checks right back from a5 — neither side's king is finding real shelter yet, and the position stays level. Play Qa5+."
+          "coachText": "Qa5+ checks right back from a5 — neither side's king is finding real shelter yet, and the position stays level. Play Qa5+."
         },
         {
           "ply": 8,
@@ -2012,7 +2012,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/3k4/8/Q1P5/8/1K6/4q3/8 w - - 8 5",
           "fenAfter": "8/3k4/8/2P5/Q7/1K6/4q3/8 b - - 9 5",
-          "coachText": "That brings Black's king to d7. Qa4+ answers with its own check from a4, keeping the position balanced without letting Black's checks build into anything. Play Qa4+."
+          "coachText": "Qa4+ answers with its own check from a4, keeping the position balanced without letting Black's checks build into anything. Play Qa4+."
         },
         {
           "ply": 10,
@@ -2029,7 +2029,7 @@
           "moveUci": "a4c4",
           "fenBefore": "2k5/8/8/2P5/Q7/1K6/4q3/8 w - - 10 6",
           "fenAfter": "2k5/8/8/2P5/2Q5/1K6/4q3/8 b - - 11 6",
-          "coachText": "Black's king went to c8. Qc4 shifts to c4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qc4."
+          "coachText": "Qc4 shifts to c4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qc4."
         },
         {
           "ply": 12,
@@ -2046,7 +2046,7 @@
           "moveUci": "b3a4",
           "fenBefore": "2k5/8/8/2P5/2Q5/1K2q3/8/8 w - - 12 7",
           "fenAfter": "2k5/8/8/2P5/K1Q5/4q3/8/8 b - - 13 7",
-          "coachText": "That's a check — Black's queen landing on e3. Ka4 tucks the king to a4, out of the immediate line of fire while the queens keep maneuvering. Play Ka4."
+          "coachText": "Ka4 tucks the king to a4, out of the immediate line of fire while the queens keep maneuvering. Play Ka4."
         },
         {
           "ply": 14,
@@ -2063,7 +2063,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/2k5/8/2P5/K1Q5/4q3/8/8 w - - 14 8",
           "fenAfter": "8/2k5/8/2P5/KQ6/4q3/8/8 b - - 15 8",
-          "coachText": "That brings Black's king to c7. Qb4 shifts to b4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qb4."
+          "coachText": "Qb4 shifts to b4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qb4."
         },
         {
           "ply": 16,
@@ -2080,7 +2080,7 @@
           "moveUci": "b4b5",
           "fenBefore": "4q3/2k5/8/2P5/KQ6/8/8/8 w - - 16 9",
           "fenAfter": "4q3/2k5/8/1QP5/K7/8/8/8 b - - 17 9",
-          "coachText": "Black checked with Qe8+. Qb5 repositions the queen to b5, staying safe from further checks while keeping the pressure on Black's king. Play Qb5."
+          "coachText": "Qb5 repositions the queen to b5, staying safe from further checks while keeping the pressure on Black's king. Play Qb5."
         },
         {
           "ply": 18,
@@ -2097,7 +2097,7 @@
           "moveUci": "a4a3",
           "fenBefore": "8/2k5/8/1QP5/K3q3/8/8/8 w - - 18 10",
           "fenAfter": "8/2k5/8/1QP5/4q3/K7/8/8 b - - 19 10",
-          "coachText": "That's a check — Black's queen landing on e4. Ka3 steps the king to a3, staying safe while looking for a moment to trade queens on better terms. Play Ka3."
+          "coachText": "Ka3 steps the king to a3, staying safe while looking for a moment to trade queens on better terms. Play Ka3."
         },
         {
           "ply": 20,
@@ -2114,7 +2114,7 @@
           "moveUci": "b5b4",
           "fenBefore": "8/2k5/4q3/1QP5/8/K7/8/8 w - - 20 11",
           "fenAfter": "8/2k5/4q3/2P5/1Q6/K7/8/8 b - - 21 11",
-          "coachText": "That's the black queen shifting to e6. Qb4 repositions the queen to b4, staying safe from further checks while keeping the pressure on Black's king. Play Qb4."
+          "coachText": "Qb4 repositions the queen to b4, staying safe from further checks while keeping the pressure on Black's king. Play Qb4."
         },
         {
           "ply": 22,
@@ -2131,7 +2131,7 @@
           "moveUci": "b4f4",
           "fenBefore": "2k5/8/4q3/2P5/1Q6/K7/8/8 w - - 22 12",
           "fenAfter": "2k5/8/4q3/2P5/5Q2/K7/8/8 b - - 23 12",
-          "coachText": "Black's king went to c8. Qf4 shifts to f4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qf4."
+          "coachText": "Qf4 shifts to f4, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qf4."
         },
         {
           "ply": 24,
@@ -2148,7 +2148,7 @@
           "moveUci": "a3b4",
           "fenBefore": "2k5/8/8/2Pq4/5Q2/K7/8/8 w - - 24 13",
           "fenAfter": "2k5/8/8/2Pq4/1K3Q2/8/8/8 b - - 25 13",
-          "coachText": "Black repositioned the queen to d5. Kb4 tucks the king to b4, out of the immediate line of fire while the queens keep maneuvering. Play Kb4."
+          "coachText": "Kb4 tucks the king to b4, out of the immediate line of fire while the queens keep maneuvering. Play Kb4."
         },
         {
           "ply": 26,
@@ -2165,7 +2165,7 @@
           "moveUci": "b4c4",
           "fenBefore": "2k5/1q6/8/2P5/1K3Q2/8/8/8 w - - 26 14",
           "fenAfter": "2k5/1q6/8/2P5/2K2Q2/8/8/8 b - - 27 14",
-          "coachText": "Black answered with a check on b7. Kc4 steps the king to c4, staying safe while looking for a moment to trade queens on better terms. Play Kc4."
+          "coachText": "Kc4 steps the king to c4, staying safe while looking for a moment to trade queens on better terms. Play Kc4."
         },
         {
           "ply": 28,
@@ -2182,7 +2182,7 @@
           "moveUci": "f4f6",
           "fenBefore": "2k5/3q4/8/2P5/2K2Q2/8/8/8 w - - 28 15",
           "fenAfter": "2k5/3q4/5Q2/2P5/2K5/8/8/8 b - - 29 15",
-          "coachText": "Black's queen moved to d7. Qf6 repositions the queen to f6, staying safe from further checks while keeping the pressure on Black's king. Play Qf6."
+          "coachText": "Qf6 repositions the queen to f6, staying safe from further checks while keeping the pressure on Black's king. Play Qf6."
         },
         {
           "ply": 30,
@@ -2319,7 +2319,7 @@
           "moveUci": "a5b4",
           "fenBefore": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "1kq5/8/8/2P5/1Q6/8/3K4/8 b - - 1 1",
-          "coachText": "White has a king on d2, a queen on a5, and a pawn on c5; Black has a king on b8 and a queen on c8. Qb4+ checks first, and however Black responds, any resulting trade still leaves Black's king within reach of the pawn's path while White's own king sits on d2, three squares back with no way to close that gap in time. This is a drawn king-and-pawn ending waiting to happen regardless of the exact move order, so the check is just the cleanest route there. Play Qb4+."
+          "coachText": "This is a drawn king-and-pawn ending waiting to happen regardless of the exact move order, so the check is just the cleanest route there. Play Qb4+."
         },
         {
           "ply": 2,
@@ -2336,7 +2336,7 @@
           "moveUci": "b4b7",
           "fenBefore": "1k6/1q6/8/2P5/1Q6/8/3K4/8 w - - 2 2",
           "fenAfter": "1k6/1Q6/8/2P5/8/8/3K4/8 b - - 0 2",
-          "coachText": "Black repositioned the queen to b7. Qxb7+ trades queens on b7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxb7+."
+          "coachText": "Qxb7+ trades queens on b7; the recapturing king lands right next to the pawn, and that proximity is what secures the draw. Play Qxb7+."
         },
         {
           "ply": 4,
@@ -2353,7 +2353,7 @@
           "moveUci": "d2c3",
           "fenBefore": "8/1k6/8/2P5/8/8/3K4/8 w - - 0 3",
           "fenAfter": "8/1k6/8/2P5/8/2K5/8/8 b - - 1 3",
-          "coachText": "That brings Black's king to b7. With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
+          "coachText": "With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
         },
         {
           "ply": 6,
@@ -2370,7 +2370,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/2k5/2P5/8/2K5/8/8 w - - 2 4",
           "fenAfter": "8/8/2k5/2P5/2K5/8/8/8 b - - 3 4",
-          "coachText": "Black's king went to c6. Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
+          "coachText": "Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
         },
         {
           "ply": 8,
@@ -2387,7 +2387,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/2k5/8/2P5/2K5/8/8/8 w - - 4 5",
           "fenAfter": "8/2k5/8/2P5/8/1K6/8/8 b - - 5 5",
-          "coachText": "Black's king stepped to c7. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 10,
@@ -2404,7 +2404,7 @@
           "moveUci": "b3c3",
           "fenBefore": "2k5/8/8/2P5/8/1K6/8/8 w - - 6 6",
           "fenAfter": "2k5/8/8/2P5/8/2K5/8/8 b - - 7 6",
-          "coachText": "That brings Black's king to c8. With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
+          "coachText": "With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
         },
         {
           "ply": 12,
@@ -2421,7 +2421,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/1k6/8/2P5/8/2K5/8/8 w - - 8 7",
           "fenAfter": "8/1k6/8/2P5/2K5/8/8/8 b - - 9 7",
-          "coachText": "Black's king went to b7. Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
+          "coachText": "Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
         },
         {
           "ply": 14,
@@ -2438,7 +2438,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/2k5/2P5/2K5/8/8/8 w - - 10 8",
           "fenAfter": "8/8/2k5/2P5/3K4/8/8/8 b - - 11 8",
-          "coachText": "Black's king stepped to c6. Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
+          "coachText": "Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
         },
         {
           "ply": 16,
@@ -2455,7 +2455,7 @@
           "moveUci": "d4d3",
           "fenBefore": "8/1k6/8/2P5/3K4/8/8/8 w - - 12 9",
           "fenAfter": "8/1k6/8/2P5/8/3K4/8/8 b - - 13 9",
-          "coachText": "That brings Black's king to b7. With Kd3, the king heads to d3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd3."
+          "coachText": "With Kd3, the king heads to d3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd3."
         },
         {
           "ply": 18,
@@ -2472,7 +2472,7 @@
           "moveUci": "d3c2",
           "fenBefore": "1k6/8/8/2P5/8/3K4/8/8 w - - 14 10",
           "fenAfter": "1k6/8/8/2P5/8/8/2K5/8 b - - 15 10",
-          "coachText": "Black's king went to b8. Kc2 brings the king to c2, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc2."
+          "coachText": "Kc2 brings the king to c2, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc2."
         },
         {
           "ply": 20,
@@ -2489,7 +2489,7 @@
           "moveUci": "c2d3",
           "fenBefore": "2k5/8/8/2P5/8/8/2K5/8 w - - 16 11",
           "fenAfter": "2k5/8/8/2P5/8/3K4/8/8 b - - 17 11",
-          "coachText": "Black's king stepped to c8. Kd3 shuffles the king to d3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd3."
+          "coachText": "Kd3 shuffles the king to d3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd3."
         },
         {
           "ply": 22,
@@ -2506,7 +2506,7 @@
           "moveUci": "d3e3",
           "fenBefore": "8/1k6/8/2P5/8/3K4/8/8 w - - 18 12",
           "fenAfter": "8/1k6/8/2P5/8/4K3/8/8 b - - 19 12",
-          "coachText": "That brings Black's king to b7. With Ke3, the king heads to e3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke3."
+          "coachText": "With Ke3, the king heads to e3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke3."
         },
         {
           "ply": 24,
@@ -2523,7 +2523,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/k7/2P5/8/4K3/8/8 w - - 20 13",
           "fenAfter": "8/8/k7/2P5/4K3/8/8/8 b - - 21 13",
-          "coachText": "Black's king went to a6. Ke4 brings the king to e4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke4."
+          "coachText": "Ke4 brings the king to e4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke4."
         },
         {
           "ply": 26,
@@ -2540,7 +2540,7 @@
           "moveUci": "e4d5",
           "fenBefore": "8/1k6/8/2P5/4K3/8/8/8 w - - 22 14",
           "fenAfter": "8/1k6/8/2PK4/8/8/8/8 b - - 23 14",
-          "coachText": "Black's king stepped to b7. Kd5 shuffles the king to d5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd5."
+          "coachText": "Kd5 shuffles the king to d5, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd5."
         },
         {
           "ply": 28,
@@ -2557,7 +2557,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/2k5/8/2PK4/8/8/8/8 w - - 24 15",
           "fenAfter": "8/2k5/8/2P5/4K3/8/8/8 b - - 25 15",
-          "coachText": "That brings Black's king to c7. With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
+          "coachText": "With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
         },
         {
           "ply": 30,
@@ -2680,7 +2680,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "2qk4/Q7/8/2P5/8/8/3K4/8 b - - 1 1",
-          "coachText": "White has a king on d2, a queen on a5, and a pawn on c5; Black has a king on d8 and a queen on c8, two squares away and not directly defended by the king. Qa7 keeps the queen flexible rather than forcing an immediate resolution — with White's own king still on d2, three squares from the pawn, there's no clean way yet to steer the coming complications toward a favorable pawn ending, so the position stays a queen fight for now, and a draw with correct play. Qa7 improves the queen's reach without giving anything away. Play Qa7."
+          "coachText": "Qa7 keeps the queen flexible rather than forcing an immediate resolution — with White's own king still on d2, three squares from the pawn, there's no clean way yet to steer the coming complications toward a favorable pawn ending, so the position stays a queen fight for now, and a draw with correct play. Play Qa7."
         },
         {
           "ply": 2,
@@ -2697,7 +2697,7 @@
           "moveUci": "a7b8",
           "fenBefore": "3k4/Q7/8/2P2q2/8/8/3K4/8 w - - 2 2",
           "fenAfter": "1Q1k4/8/8/2P2q2/8/8/3K4/8 b - - 3 2",
-          "coachText": "Black's queen moved to f5. Qb8+ checks right back from b8 — neither side's king is finding real shelter yet, and the position stays level. Play Qb8+."
+          "coachText": "Qb8+ checks right back from b8 — neither side's king is finding real shelter yet, and the position stays level. Play Qb8+."
         },
         {
           "ply": 4,
@@ -2714,7 +2714,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1Q6/3k4/8/2P2q2/8/8/3K4/8 w - - 4 3",
           "fenAfter": "8/1Q1k4/8/2P2q2/8/8/3K4/8 b - - 5 3",
-          "coachText": "Black's king stepped to d7. Qb7+ answers with its own check from b7, keeping the position balanced without letting Black's checks build into anything. Play Qb7+."
+          "coachText": "Qb7+ answers with its own check from b7, keeping the position balanced without letting Black's checks build into anything. Play Qb7+."
         },
         {
           "ply": 6,
@@ -2731,7 +2731,7 @@
           "moveUci": "d2c3",
           "fenBefore": "3k4/1Q6/8/2P2q2/8/8/3K4/8 w - - 6 4",
           "fenAfter": "3k4/1Q6/8/2P2q2/8/2K5/8/8 b - - 7 4",
-          "coachText": "That brings Black's king to d8. Kc3 steps the king to c3, staying safe while looking for a moment to trade queens on better terms. Play Kc3."
+          "coachText": "Kc3 steps the king to c3, staying safe while looking for a moment to trade queens on better terms. Play Kc3."
         },
         {
           "ply": 8,
@@ -2748,7 +2748,7 @@
           "moveUci": "c3b2",
           "fenBefore": "3k4/1Q6/8/2q5/8/2K5/8/8 w - - 0 5",
           "fenAfter": "3k4/1Q6/8/2q5/8/8/1K6/8 b - - 1 5",
-          "coachText": "Black checked with Qxc5+. Kb2 tucks the king to b2, out of the immediate line of fire while the queens keep maneuvering. Play Kb2."
+          "coachText": "Kb2 tucks the king to b2, out of the immediate line of fire while the queens keep maneuvering. Play Kb2."
         },
         {
           "ply": 10,
@@ -2765,7 +2765,7 @@
           "moveUci": "b2b3",
           "fenBefore": "3k4/1Q6/8/4q3/8/8/1K6/8 w - - 2 6",
           "fenAfter": "3k4/1Q6/8/4q3/8/1K6/8/8 b - - 3 6",
-          "coachText": "That's a check — Black's queen landing on e5. Kb3 steps the king to b3, staying safe while looking for a moment to trade queens on better terms. Play Kb3."
+          "coachText": "Kb3 steps the king to b3, staying safe while looking for a moment to trade queens on better terms. Play Kb3."
         },
         {
           "ply": 12,
@@ -2782,7 +2782,7 @@
           "moveUci": "b3a4",
           "fenBefore": "3k4/1Q6/8/8/8/1K4q1/8/8 w - - 4 7",
           "fenAfter": "3k4/1Q6/8/8/K7/6q1/8/8 b - - 5 7",
-          "coachText": "Black answered with a check on g3. Ka4 tucks the king to a4, out of the immediate line of fire while the queens keep maneuvering. Play Ka4."
+          "coachText": "Ka4 tucks the king to a4, out of the immediate line of fire while the queens keep maneuvering. Play Ka4."
         },
         {
           "ply": 14,
@@ -2799,7 +2799,7 @@
           "moveUci": "b7f3",
           "fenBefore": "3k4/1Q6/3q4/8/K7/8/8/8 w - - 6 8",
           "fenAfter": "3k4/8/3q4/8/K7/5Q2/8/8 b - - 7 8",
-          "coachText": "Black's queen moved to d6. Qf3 shifts to f3, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qf3."
+          "coachText": "Qf3 shifts to f3, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qf3."
         },
         {
           "ply": 16,
@@ -2816,7 +2816,7 @@
           "moveUci": "a4b3",
           "fenBefore": "3k4/8/8/8/K2q4/5Q2/8/8 w - - 8 9",
           "fenAfter": "3k4/8/8/8/3q4/1K3Q2/8/8 b - - 9 9",
-          "coachText": "That's a check — Black's queen landing on d4. Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
+          "coachText": "Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
         },
         {
           "ply": 18,
@@ -2833,7 +2833,7 @@
           "moveUci": "f3c6",
           "fenBefore": "8/4k3/8/8/3q4/1K3Q2/8/8 w - - 10 10",
           "fenAfter": "8/4k3/2Q5/8/3q4/1K6/8/8 b - - 11 10",
-          "coachText": "That brings Black's king to e7. Qc6 shifts to c6, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qc6."
+          "coachText": "Qc6 shifts to c6, sidestepping the check and keeping the position under control without forcing anything prematurely. Play Qc6."
         },
         {
           "ply": 20,
@@ -2850,7 +2850,7 @@
           "moveUci": "c6c2",
           "fenBefore": "8/4k3/2Q5/8/8/1K6/8/3q4 w - - 12 11",
           "fenAfter": "8/4k3/8/8/8/1K6/2Q5/3q4 b - - 13 11",
-          "coachText": "Black checked with Qd1+. Qc2 repositions the queen to c2, staying safe from further checks while keeping the pressure on Black's king. Play Qc2."
+          "coachText": "Qc2 repositions the queen to c2, staying safe from further checks while keeping the pressure on Black's king. Play Qc2."
         },
         {
           "ply": 22,
@@ -2867,7 +2867,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/4k3/8/8/8/1K6/2q5/8 w - - 0 12",
           "fenAfter": "8/4k3/8/8/8/8/2K5/8 b - - 0 12",
-          "coachText": "That's a check — Black's queen landing on c2. Kxc2 finally trades queens on c2 — from here it's a straightforward king-and-pawn race, and Black's king is close enough to hold the draw. Play Kxc2."
+          "coachText": "Kxc2 finally trades queens on c2 — from here it's a straightforward king-and-pawn race, and Black's king is close enough to hold the draw. Play Kxc2."
         },
         {
           "ply": 24,
@@ -2884,7 +2884,7 @@
           "moveUci": "c2b1",
           "fenBefore": "8/8/5k2/8/8/8/2K5/8 w - - 1 13",
           "fenAfter": "8/8/5k2/8/8/8/8/1K6 b - - 2 13",
-          "coachText": "That brings Black's king to f6. Kb1 tucks the king to b1, out of the immediate line of fire while the queens keep maneuvering. Play Kb1."
+          "coachText": "Kb1 tucks the king to b1, out of the immediate line of fire while the queens keep maneuvering. Play Kb1."
         },
         {
           "ply": 26,
@@ -2901,7 +2901,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/8/8/8/8/1K6 w - - 3 14",
           "fenAfter": "8/8/4k3/8/8/8/2K5/8 b - - 4 14",
-          "coachText": "Black's king went to e6. Kc2 steps the king to c2, staying safe while looking for a moment to trade queens on better terms. Play Kc2."
+          "coachText": "Kc2 steps the king to c2, staying safe while looking for a moment to trade queens on better terms. Play Kc2."
         },
         {
           "ply": 28,
@@ -2918,7 +2918,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/5k2/8/8/8/8/2K5/8 w - - 5 15",
           "fenAfter": "8/5k2/8/8/8/1K6/8/8 b - - 6 15",
-          "coachText": "Black's king stepped to f7. Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
+          "coachText": "Kb3 tucks the king to b3, out of the immediate line of fire while the queens keep maneuvering. Play Kb3."
         },
         {
           "ply": 30,
@@ -3055,7 +3055,7 @@
           "moveUci": "a5a7",
           "fenBefore": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "1k6/Q7/8/2P5/8/8/3K4/8 b - - 0 1",
-          "coachText": "White has a king on d2, a queen on a5, and a pawn on c5; Black has a king on b8 and a queen on a7, right next to it. Qxa7+ trades immediately, but the point to notice is what comes after: recapturing puts Black's king only two squares from the pawn, while White's king is still on d2, three squares back and with no realistic way to arrive first. That gap is exactly why this position holds as a draw — Black's king simply reaches the blockading squares in front of the pawn before White's king can offer any support. Play Qxa7+."
+          "coachText": "Qxa7+ trades immediately, but the point to notice is what comes after: recapturing puts Black's king only two squares from the pawn, while White's king is still on d2, three squares back and with no realistic way to arrive first. Play Qxa7+."
         },
         {
           "ply": 2,
@@ -3072,7 +3072,7 @@
           "moveUci": "d2c2",
           "fenBefore": "8/k7/8/2P5/8/8/3K4/8 w - - 0 2",
           "fenAfter": "8/k7/8/2P5/8/8/2K5/8 b - - 1 2",
-          "coachText": "That brings Black's king to a7. With Kc2, the king heads to c2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc2."
+          "coachText": "With Kc2, the king heads to c2 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc2."
         },
         {
           "ply": 4,
@@ -3089,7 +3089,7 @@
           "moveUci": "c2b3",
           "fenBefore": "k7/8/8/2P5/8/8/2K5/8 w - - 2 3",
           "fenAfter": "k7/8/8/2P5/8/1K6/8/8 b - - 3 3",
-          "coachText": "Black's king went to a8. Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
+          "coachText": "Kb3 brings the king to b3, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kb3."
         },
         {
           "ply": 6,
@@ -3106,7 +3106,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/k7/8/2P5/8/1K6/8/8 w - - 4 4",
           "fenAfter": "8/k7/8/2P5/2K5/8/8/8 b - - 5 4",
-          "coachText": "Black's king stepped to a7. Kc4 shuffles the king to c4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc4."
+          "coachText": "Kc4 shuffles the king to c4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kc4."
         },
         {
           "ply": 8,
@@ -3123,7 +3123,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/1k6/8/2P5/2K5/8/8/8 w - - 6 5",
           "fenAfter": "8/1k6/8/2P5/1K6/8/8/8 b - - 7 5",
-          "coachText": "That brings Black's king to b7. With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
+          "coachText": "With Kb4, the king heads to b4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kb4."
         },
         {
           "ply": 10,
@@ -3140,7 +3140,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/k7/2P5/1K6/8/8/8 w - - 8 6",
           "fenAfter": "8/8/k7/2P5/2K5/8/8/8 b - - 9 6",
-          "coachText": "Black's king went to a6. Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
+          "coachText": "Kc4 brings the king to c4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kc4."
         },
         {
           "ply": 12,
@@ -3157,7 +3157,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/1k6/8/2P5/2K5/8/8/8 w - - 10 7",
           "fenAfter": "8/1k6/8/2P5/8/1K6/8/8 b - - 11 7",
-          "coachText": "Black's king stepped to b7. Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
+          "coachText": "Kb3 shuffles the king to b3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kb3."
         },
         {
           "ply": 14,
@@ -3174,7 +3174,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/2k5/8/2P5/8/1K6/8/8 w - - 12 8",
           "fenAfter": "8/2k5/8/2P5/8/2K5/8/8 b - - 13 8",
-          "coachText": "That brings Black's king to c7. With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
+          "coachText": "With Kc3, the king heads to c3 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kc3."
         },
         {
           "ply": 16,
@@ -3191,7 +3191,7 @@
           "moveUci": "c3d4",
           "fenBefore": "2k5/8/8/2P5/8/2K5/8/8 w - - 14 9",
           "fenAfter": "2k5/8/8/2P5/3K4/8/8/8 b - - 15 9",
-          "coachText": "Black's king went to c8. Kd4 brings the king to d4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd4."
+          "coachText": "Kd4 brings the king to d4, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Kd4."
         },
         {
           "ply": 18,
@@ -3208,7 +3208,7 @@
           "moveUci": "d4d3",
           "fenBefore": "8/1k6/8/2P5/3K4/8/8/8 w - - 16 10",
           "fenAfter": "8/1k6/8/2P5/8/3K4/8/8 b - - 17 10",
-          "coachText": "Black's king stepped to b7. Kd3 shuffles the king to d3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd3."
+          "coachText": "Kd3 shuffles the king to d3, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd3."
         },
         {
           "ply": 20,
@@ -3225,7 +3225,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/8/k7/2P5/8/3K4/8/8 w - - 18 11",
           "fenAfter": "8/8/k7/2P5/4K3/8/8/8 b - - 19 11",
-          "coachText": "That brings Black's king to a6. With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
+          "coachText": "With Ke4, the king heads to e4 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Ke4."
         },
         {
           "ply": 22,
@@ -3242,7 +3242,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/1k6/8/2P5/4K3/8/8/8 w - - 20 12",
           "fenAfter": "8/1k6/8/2P1K3/8/8/8/8 b - - 21 12",
-          "coachText": "Black's king went to b7. Ke5 brings the king to e5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke5."
+          "coachText": "Ke5 brings the king to e5, still trying to close the distance to the pawn — but Black's king already covers the key squares in front of it, so there's no way through. Play Ke5."
         },
         {
           "ply": 24,
@@ -3259,7 +3259,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/2k5/8/2P1K3/8/8/8/8 w - - 22 13",
           "fenAfter": "8/2k5/8/2P5/3K4/8/8/8 b - - 23 13",
-          "coachText": "Black's king stepped to c7. Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
+          "coachText": "Kd4 shuffles the king to d4, probing for a moment where Black's king drifts out of position, though correct defense holds the draw regardless. Play Kd4."
         },
         {
           "ply": 26,
@@ -3276,7 +3276,7 @@
           "moveUci": "d4d5",
           "fenBefore": "1k6/8/8/2P5/3K4/8/8/8 w - - 24 14",
           "fenAfter": "1k6/8/8/2PK4/8/8/8/8 b - - 25 14",
-          "coachText": "That brings Black's king to b8. With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
+          "coachText": "With Kd5, the king heads to d5 — useful activity, but it doesn't change the fact that Black's king is already blockading the pawn's path. Play Kd5."
         },
         {
           "ply": 28,
@@ -3293,7 +3293,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/2k5/8/2PK4/8/8/8/8 w - - 26 15",
           "fenAfter": "8/2k5/2P5/3K4/8/8/8/8 b - - 0 15",
-          "coachText": "Black's king went to c7. c6 pushes the pawn to c6; it's safe for the moment, but Black's king is already close enough to meet it and hold the draw. Play c6."
+          "coachText": "c6 pushes the pawn to c6; it's safe for the moment, but Black's king is already close enough to meet it and hold the draw. Play c6."
         },
         {
           "ply": 30,
@@ -3423,7 +3423,7 @@
           "moveUci": "a5a8",
           "fenBefore": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "Q1k5/4q3/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on c8 and a queen on e7, two squares away and unable to defend itself if captured, but well placed to check back the moment White's queen gets close. Rather than force anything with the king still stuck on b2, Qa8+ starts a string of checks, testing whether Black's king can be driven somewhere it can't answer safely — the position stays balanced as a running check contest for now, since neither side can convert its edge without the other slipping up, so the result stays a draw. Qa8+ opens that sequence. Play Qa8+."
+          "coachText": "Rather than force anything with the king still stuck on b2, Qa8+ starts a string of checks, testing whether Black's king can be driven somewhere it can't answer safely — the position stays balanced as a running check contest for now. Qa8+ opens that sequence. Play Qa8+."
         },
         {
           "ply": 2,
@@ -3440,7 +3440,7 @@
           "moveUci": "a8a7",
           "fenBefore": "Q7/2k1q3/8/2P5/8/8/1K6/8 w - - 2 2",
           "fenAfter": "8/Q1k1q3/8/2P5/8/8/1K6/8 b - - 3 2",
-          "coachText": "Black's king stepped to c7. Qa7+ checks right back from a7 — neither side's king is finding real shelter yet, and the position stays level. Play Qa7+."
+          "coachText": "Qa7+ checks right back from a7 — neither side's king is finding real shelter yet, and the position stays level. Play Qa7+."
         },
         {
           "ply": 4,
@@ -3457,7 +3457,7 @@
           "moveUci": "a7a8",
           "fenBefore": "3k4/Q3q3/8/2P5/8/8/1K6/8 w - - 4 3",
           "fenAfter": "Q2k4/4q3/8/2P5/8/8/1K6/8 b - - 5 3",
-          "coachText": "That brings Black's king to d8. Qa8+ answers with its own check from a8, keeping the position balanced without letting Black's checks build into anything. Play Qa8+."
+          "coachText": "Qa8+ answers with its own check from a8, keeping the position balanced without letting Black's checks build into anything. Play Qa8+."
         },
         {
           "ply": 6,
@@ -3474,7 +3474,7 @@
           "moveUci": "a8b7",
           "fenBefore": "Q7/3kq3/8/2P5/8/8/1K6/8 w - - 6 4",
           "fenAfter": "8/1Q1kq3/8/2P5/8/8/1K6/8 b - - 7 4",
-          "coachText": "Black's king went to d7. Qb7+ checks right back from b7 — neither side's king is finding real shelter yet, and the position stays level. Play Qb7+."
+          "coachText": "Qb7+ checks right back from b7 — neither side's king is finding real shelter yet, and the position stays level. Play Qb7+."
         },
         {
           "ply": 8,
@@ -3491,7 +3491,7 @@
           "moveUci": "b7b8",
           "fenBefore": "3k4/1Q2q3/8/2P5/8/8/1K6/8 w - - 8 5",
           "fenAfter": "1Q1k4/4q3/8/2P5/8/8/1K6/8 b - - 9 5",
-          "coachText": "Black's king stepped to d8. Qb8+ answers with its own check from b8, keeping the position balanced without letting Black's checks build into anything. Play Qb8+."
+          "coachText": "Qb8+ answers with its own check from b8, keeping the position balanced without letting Black's checks build into anything. Play Qb8+."
         },
         {
           "ply": 10,
@@ -3508,7 +3508,7 @@
           "moveUci": "b8a7",
           "fenBefore": "1Q6/3kq3/8/2P5/8/8/1K6/8 w - - 10 6",
           "fenAfter": "8/Q2kq3/8/2P5/8/8/1K6/8 b - - 11 6",
-          "coachText": "That brings Black's king to d7. Qa7+ checks right back from a7 — neither side's king is finding real shelter yet, and the position stays level. Play Qa7+."
+          "coachText": "Qa7+ checks right back from a7 — neither side's king is finding real shelter yet, and the position stays level. Play Qa7+."
         },
         {
           "ply": 12,
@@ -3525,7 +3525,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/Q3q3/4k3/2P5/8/8/1K6/8 w - - 12 7",
           "fenAfter": "8/4q3/Q3k3/2P5/8/8/1K6/8 b - - 13 7",
-          "coachText": "Black's king went to e6. Qa6+ answers with its own check from a6, keeping the position balanced without letting Black's checks build into anything. Play Qa6+."
+          "coachText": "Qa6+ answers with its own check from a6, keeping the position balanced without letting Black's checks build into anything. Play Qa6+."
         },
         {
           "ply": 14,
@@ -3542,7 +3542,7 @@
           "moveUci": "a6d3",
           "fenBefore": "8/4q3/Q7/2Pk4/8/8/1K6/8 w - - 14 8",
           "fenAfter": "8/4q3/8/2Pk4/8/3Q4/1K6/8 b - - 15 8",
-          "coachText": "Black's king stepped to d5. Qd3+ checks right back from d3 — neither side's king is finding real shelter yet, and the position stays level. Play Qd3+."
+          "coachText": "Qd3+ checks right back from d3 — neither side's king is finding real shelter yet, and the position stays level. Play Qd3+."
         },
         {
           "ply": 16,
@@ -3559,7 +3559,7 @@
           "moveUci": "d3a6",
           "fenBefore": "8/4q3/2k5/2P5/8/3Q4/1K6/8 w - - 16 9",
           "fenAfter": "8/4q3/Q1k5/2P5/8/8/1K6/8 b - - 17 9",
-          "coachText": "That brings Black's king to c6. Qa6+ answers with its own check from a6, keeping the position balanced without letting Black's checks build into anything. Play Qa6+."
+          "coachText": "Qa6+ answers with its own check from a6, keeping the position balanced without letting Black's checks build into anything. Play Qa6+."
         },
         {
           "ply": 18,
@@ -3576,7 +3576,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/3kq3/Q7/2P5/8/8/1K6/8 w - - 18 10",
           "fenAfter": "8/3kq3/8/1QP5/8/8/1K6/8 b - - 19 10",
-          "coachText": "Black's king went to d7. Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
+          "coachText": "Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
         },
         {
           "ply": 20,
@@ -3593,7 +3593,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/2k1q3/8/1QP5/8/8/1K6/8 w - - 20 11",
           "fenAfter": "8/2k1q3/8/Q1P5/8/8/1K6/8 b - - 21 11",
-          "coachText": "Black's king stepped to c7. Qa5+ answers with its own check from a5, keeping the position balanced without letting Black's checks build into anything. Play Qa5+."
+          "coachText": "Qa5+ answers with its own check from a5, keeping the position balanced without letting Black's checks build into anything. Play Qa5+."
         },
         {
           "ply": 22,
@@ -3610,7 +3610,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/1k2q3/8/Q1P5/8/8/1K6/8 w - - 22 12",
           "fenAfter": "8/1k2q3/8/1QP5/8/8/1K6/8 b - - 23 12",
-          "coachText": "That brings Black's king to b7. Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
+          "coachText": "Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
         },
         {
           "ply": 24,
@@ -3627,7 +3627,7 @@
           "moveUci": "b5c6",
           "fenBefore": "2k5/4q3/8/1QP5/8/8/1K6/8 w - - 24 13",
           "fenAfter": "2k5/4q3/2Q5/2P5/8/8/1K6/8 b - - 25 13",
-          "coachText": "Black's king went to c8. Qc6+ answers with its own check from c6, keeping the position balanced without letting Black's checks build into anything. Play Qc6+."
+          "coachText": "Qc6+ answers with its own check from c6, keeping the position balanced without letting Black's checks build into anything. Play Qc6+."
         },
         {
           "ply": 26,
@@ -3644,7 +3644,7 @@
           "moveUci": "c6b5",
           "fenBefore": "1k6/4q3/2Q5/2P5/8/8/1K6/8 w - - 26 14",
           "fenAfter": "1k6/4q3/8/1QP5/8/8/1K6/8 b - - 27 14",
-          "coachText": "Black's king stepped to b8. Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
+          "coachText": "Qb5+ checks right back from b5 — neither side's king is finding real shelter yet, and the position stays level. Play Qb5+."
         },
         {
           "ply": 28,
@@ -3661,7 +3661,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/k3q3/8/1QP5/8/8/1K6/8 w - - 28 15",
           "fenAfter": "8/k3q3/1Q6/2P5/8/8/1K6/8 b - - 29 15",
-          "coachText": "That brings Black's king to a7. Qb6+ answers with its own check from b6, keeping the position balanced without letting Black's checks build into anything. Play Qb6+."
+          "coachText": "Qb6+ answers with its own check from b6, keeping the position balanced without letting Black's checks build into anything. Play Qb6+."
         },
         {
           "ply": 30,
@@ -3805,7 +3805,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/Q7/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "White has a king on b2, a queen on a5, and a pawn on c5; Black has a king on c8 and a queen on a7 — two squares from its own king, so nothing actually defends it. Qxa7 simply wins the queen outright for free, and once that's off the board Black is left with just a lone king against a queen and a passed pawn, which is a completely routine win. Qxa7 is the whole game right there. Play Qxa7."
+          "coachText": "Qxa7 simply wins the queen outright for free, and once that's off the board Black is left with just a lone king against a queen and a passed pawn, which is a completely routine win. Qxa7 is the whole game right there. Play Qxa7."
         },
         {
           "ply": 2,
@@ -3822,7 +3822,7 @@
           "moveUci": "a7g7",
           "fenBefore": "3k4/Q7/8/2P5/8/8/1K6/8 w - - 1 2",
           "fenAfter": "3k4/6Q1/8/2P5/8/8/1K6/8 b - - 2 2",
-          "coachText": "Black's king went to d8. Qg7 repositions the queen to g7, tightening the net around the lone king with the extra material doing all the work. Play Qg7."
+          "coachText": "Qg7 repositions the queen to g7, tightening the net around the lone king with the extra material doing all the work. Play Qg7."
         },
         {
           "ply": 4,
@@ -3839,7 +3839,7 @@
           "moveUci": "c5c6",
           "fenBefore": "2k5/6Q1/8/2P5/8/8/1K6/8 w - - 3 3",
           "fenAfter": "2k5/6Q1/2P5/8/8/8/1K6/8 b - - 0 3",
-          "coachText": "Black's king stepped to c8. c6 pushes on to c6; Black's king is nowhere near close enough to stop it now. Play c6."
+          "coachText": "c6 pushes on to c6; Black's king is nowhere near close enough to stop it now. Play c6."
         },
         {
           "ply": 6,
@@ -3856,7 +3856,7 @@
           "moveUci": "g7d7",
           "fenBefore": "3k4/6Q1/2P5/8/8/8/1K6/8 w - - 1 4",
           "fenAfter": "3k4/3Q4/2P5/8/8/8/1K6/8 b - - 2 4",
-          "coachText": "That brings Black's king to d8. Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
+          "coachText": "Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
         }
       ],
       "planCheckpoints": [],
@@ -3956,7 +3956,7 @@
           "moveUci": "e5e7",
           "fenBefore": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/4Q3/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "White has a king on b2, a queen on e5, and a pawn on c5; Black has a king on c8 and a queen on e7, two squares from its own king and completely undefended. Qxe7 wins it for nothing, turning this into queen and pawn against a bare king — a trivial win from here. Qxe7 ends the contest before it starts. Play Qxe7."
+          "coachText": "Qxe7 wins it for nothing, turning this into queen and pawn against a bare king — a trivial win from here. Qxe7 ends the contest before it starts. Play Qxe7."
         },
         {
           "ply": 2,
@@ -3973,7 +3973,7 @@
           "moveUci": "c5c6",
           "fenBefore": "1k6/4Q3/8/2P5/8/8/1K6/8 w - - 1 2",
           "fenAfter": "1k6/4Q3/2P5/8/8/8/1K6/8 b - - 0 2",
-          "coachText": "Black's king went to b8. c6 pushes on to c6; Black's king is nowhere near close enough to stop it now. Play c6."
+          "coachText": "c6 pushes on to c6; Black's king is nowhere near close enough to stop it now. Play c6."
         },
         {
           "ply": 4,
@@ -3990,7 +3990,7 @@
           "moveUci": "b2b3",
           "fenBefore": "2k5/4Q3/2P5/8/8/8/1K6/8 w - - 1 3",
           "fenAfter": "2k5/4Q3/2P5/8/8/1K6/8/8 b - - 2 3",
-          "coachText": "Black's king stepped to c8. Kb3 advances the king to b3, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kb3."
+          "coachText": "Kb3 advances the king to b3, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kb3."
         },
         {
           "ply": 6,
@@ -4007,7 +4007,7 @@
           "moveUci": "e7b7",
           "fenBefore": "1k6/4Q3/2P5/8/8/1K6/8/8 w - - 3 4",
           "fenAfter": "1k6/1Q6/2P5/8/8/1K6/8/8 b - - 4 4",
-          "coachText": "That brings Black's king to b8. Qb7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qb7#."
+          "coachText": "Qb7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qb7#."
         }
       ],
       "planCheckpoints": [],
@@ -4121,7 +4121,7 @@
           "moveUci": "d3d2",
           "fenBefore": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
           "fenAfter": "3k4/8/8/3P4/K7/8/3Q4/8 b - - 0 1",
-          "coachText": "White has a king on a4, a queen on d3, and a pawn on d5; Black has a king on d8 and a queen on d2 — miles from its own king and undefended. Qxd2 wins the queen for free, and with nothing left to stop the pawn, it simply marches home. Qxd2 decides the game immediately. Play Qxd2."
+          "coachText": "Qxd2 wins the queen for free, and with nothing left to stop the pawn, it simply marches home. Qxd2 decides the game immediately. Play Qxd2."
         },
         {
           "ply": 2,
@@ -4138,7 +4138,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4k3/8/3P4/K7/8/3Q4/8 w - - 1 2",
           "fenAfter": "8/4k3/3P4/8/K7/8/3Q4/8 b - - 0 2",
-          "coachText": "Black's king went to e7. d6+ advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6+."
+          "coachText": "d6+ advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6+."
         },
         {
           "ply": 4,
@@ -4155,7 +4155,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P1k2/8/K7/8/3Q4/8 w - - 1 3",
           "fenAfter": "8/3P4/5k2/8/K7/8/3Q4/8 b - - 0 3",
-          "coachText": "Black's king stepped to f6. d7 pushes on to d7; Black's king is nowhere near close enough to stop it now. Play d7."
+          "coachText": "d7 pushes on to d7; Black's king is nowhere near close enough to stop it now. Play d7."
         },
         {
           "ply": 6,
@@ -4172,7 +4172,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/8/4k3/K7/8/3Q4/8 w - - 1 4",
           "fenAfter": "3Q4/8/8/4k3/K7/8/3Q4/8 b - - 0 4",
-          "coachText": "That brings Black's king to e5. d8=Q queens the pawn, completing the win the king race had already secured. Play d8=Q."
+          "coachText": "d8=Q queens the pawn, completing the win the king race had already secured. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4349,7 +4349,7 @@
           "moveUci": "g5g7",
           "fenBefore": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
           "fenAfter": "4k3/6Q1/8/4P3/1K6/8/8/8 b - - 0 1",
-          "coachText": "White has a king on b4, a queen on g5, and a pawn on e5; Black has a king on e8 and a queen on g7, two squares from its own king and undefended. Qxg7 takes it for nothing, leaving Black with just a king against a queen and pawn — a straightforward win from here. Qxg7 is the move that settles it. Play Qxg7."
+          "coachText": "Qxg7 takes it for nothing, leaving Black with just a king against a queen and pawn — a straightforward win from here. Qxg7 is the move that settles it. Play Qxg7."
         },
         {
           "ply": 2,
@@ -4366,7 +4366,7 @@
           "moveUci": "b4b5",
           "fenBefore": "3k4/6Q1/8/4P3/1K6/8/8/8 w - - 1 2",
           "fenAfter": "3k4/6Q1/8/1K2P3/8/8/8/8 b - - 2 2",
-          "coachText": "Black's king went to d8. Kb5 brings the king to b5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kb5."
+          "coachText": "Kb5 brings the king to b5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kb5."
         },
         {
           "ply": 4,
@@ -4383,7 +4383,7 @@
           "moveUci": "e5e6",
           "fenBefore": "4k3/6Q1/8/1K2P3/8/8/8/8 w - - 3 3",
           "fenAfter": "4k3/6Q1/4P3/1K6/8/8/8/8 b - - 0 3",
-          "coachText": "Black's king stepped to e8. e6 advances to e6 — the race is already decided, and this keeps the pawn moving toward promotion. Play e6."
+          "coachText": "e6 advances to e6 — the race is already decided, and this keeps the pawn moving toward promotion. Play e6."
         },
         {
           "ply": 6,
@@ -4400,7 +4400,7 @@
           "moveUci": "g7d7",
           "fenBefore": "3k4/6Q1/4P3/1K6/8/8/8/8 w - - 1 4",
           "fenAfter": "3k4/3Q4/4P3/1K6/8/8/8/8 b - - 2 4",
-          "coachText": "That brings Black's king to d8. Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
+          "coachText": "Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
         }
       ],
       "planCheckpoints": [],
@@ -4514,7 +4514,7 @@
           "moveUci": "d3d2",
           "fenBefore": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
           "fenAfter": "2k5/8/8/3P4/K7/8/3Q4/8 b - - 0 1",
-          "coachText": "White has a king on a4, a queen on d3, and a pawn on d5; Black has a king on c8 and a queen on d2, far from its own king and undefended. Qxd2 wins it outright, and with the extra queen and pawn there's nothing left for Black to hold onto. Qxd2 is the move that ends the argument. Play Qxd2."
+          "coachText": "Qxd2 wins it outright, and with the extra queen and pawn there's nothing left for Black to hold onto. Qxd2 is the move that ends the argument. Play Qxd2."
         },
         {
           "ply": 2,
@@ -4531,7 +4531,7 @@
           "moveUci": "d5d6",
           "fenBefore": "3k4/8/8/3P4/K7/8/3Q4/8 w - - 1 2",
           "fenAfter": "3k4/8/3P4/8/K7/8/3Q4/8 b - - 0 2",
-          "coachText": "Black's king went to d8. d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
+          "coachText": "d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
         },
         {
           "ply": 4,
@@ -4548,7 +4548,7 @@
           "moveUci": "d6d7",
           "fenBefore": "4k3/8/3P4/8/K7/8/3Q4/8 w - - 1 3",
           "fenAfter": "4k3/3P4/8/8/K7/8/3Q4/8 b - - 0 3",
-          "coachText": "Black's king stepped to e8. d7+ pushes on to d7; Black's king is nowhere near close enough to stop it now. Play d7+."
+          "coachText": "d7+ pushes on to d7; Black's king is nowhere near close enough to stop it now. Play d7+."
         },
         {
           "ply": 6,
@@ -4565,7 +4565,7 @@
           "moveUci": "d2g5",
           "fenBefore": "8/3P1k2/8/8/K7/8/3Q4/8 w - - 1 4",
           "fenAfter": "8/3P1k2/8/6Q1/K7/8/8/8 b - - 2 4",
-          "coachText": "That brings Black's king to f7. Qg5 repositions the queen to g5, tightening the net around the lone king with the extra material doing all the work. Play Qg5."
+          "coachText": "Qg5 repositions the queen to g5, tightening the net around the lone king with the extra material doing all the work. Play Qg5."
         },
         {
           "ply": 8,
@@ -4582,7 +4582,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "5k2/3P4/8/6Q1/K7/8/8/8 w - - 3 5",
           "fenAfter": "3Q1k2/8/8/6Q1/K7/8/8/8 b - - 0 5",
-          "coachText": "Black's king went to f8. d8=Q+ promotes — the race was already won, and this just cashes it in. Play d8=Q+."
+          "coachText": "d8=Q+ promotes — the race was already won, and this just cashes it in. Play d8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -4752,7 +4752,7 @@
           "moveUci": "e3e2",
           "fenBefore": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
           "fenAfter": "4k3/8/8/4P3/1K6/8/4Q3/8 b - - 0 1",
-          "coachText": "White has a king on b4, a queen on e3, and a pawn on e5; Black has a king on e8 and a queen on e2 — six squares from its own king, completely undefended. Qxe2 wins the queen for free, leaving a totally winning queen-and-pawn ending against a bare king. Qxe2 is the move that decides everything. Play Qxe2."
+          "coachText": "Qxe2 wins the queen for free, leaving a totally winning queen-and-pawn ending against a bare king. Qxe2 is the move that decides everything. Play Qxe2."
         },
         {
           "ply": 2,
@@ -4769,7 +4769,7 @@
           "moveUci": "e2a6",
           "fenBefore": "8/3k4/8/4P3/1K6/8/4Q3/8 w - - 1 2",
           "fenAfter": "8/3k4/Q7/4P3/1K6/8/8/8 b - - 2 2",
-          "coachText": "Black's king stepped to d7. Qa6 repositions the queen to a6, tightening the net around the lone king with the extra material doing all the work. Play Qa6."
+          "coachText": "Qa6 repositions the queen to a6, tightening the net around the lone king with the extra material doing all the work. Play Qa6."
         },
         {
           "ply": 4,
@@ -4786,7 +4786,7 @@
           "moveUci": "a6f6",
           "fenBefore": "8/4k3/Q7/4P3/1K6/8/8/8 w - - 3 3",
           "fenAfter": "8/4k3/5Q2/4P3/1K6/8/8/8 b - - 4 3",
-          "coachText": "That brings Black's king to e7. Qf6+ repositions the queen to f6, tightening the net around the lone king with the extra material doing all the work. Play Qf6+."
+          "coachText": "Qf6+ repositions the queen to f6, tightening the net around the lone king with the extra material doing all the work. Play Qf6+."
         },
         {
           "ply": 6,
@@ -4803,7 +4803,7 @@
           "moveUci": "f6g7",
           "fenBefore": "4k3/8/5Q2/4P3/1K6/8/8/8 w - - 5 4",
           "fenAfter": "4k3/6Q1/8/4P3/1K6/8/8/8 b - - 6 4",
-          "coachText": "Black's king went to e8. Qg7 repositions the queen to g7, tightening the net around the lone king with the extra material doing all the work. Play Qg7."
+          "coachText": "Qg7 repositions the queen to g7, tightening the net around the lone king with the extra material doing all the work. Play Qg7."
         },
         {
           "ply": 8,
@@ -4820,7 +4820,7 @@
           "moveUci": "b4c5",
           "fenBefore": "3k4/6Q1/8/4P3/1K6/8/8/8 w - - 7 5",
           "fenAfter": "3k4/6Q1/8/2K1P3/8/8/8/8 b - - 8 5",
-          "coachText": "Black's king stepped to d8. Kc5 advances the king to c5, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc5."
+          "coachText": "Kc5 advances the king to c5, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc5."
         },
         {
           "ply": 10,
@@ -4837,7 +4837,7 @@
           "moveUci": "e5e6",
           "fenBefore": "4k3/6Q1/8/2K1P3/8/8/8/8 w - - 9 6",
           "fenAfter": "4k3/6Q1/4P3/2K5/8/8/8/8 b - - 0 6",
-          "coachText": "That brings Black's king to e8. e6 advances to e6 — the race is already decided, and this keeps the pawn moving toward promotion. Play e6."
+          "coachText": "e6 advances to e6 — the race is already decided, and this keeps the pawn moving toward promotion. Play e6."
         },
         {
           "ply": 12,
@@ -4854,7 +4854,7 @@
           "moveUci": "g7d7",
           "fenBefore": "3k4/6Q1/4P3/2K5/8/8/8/8 w - - 1 7",
           "fenAfter": "3k4/3Q4/4P3/2K5/8/8/8/8 b - - 2 7",
-          "coachText": "Black's king went to d8. Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
+          "coachText": "Qd7# delivers mate — the extra queen and pawn left no way to build any real defense. Play Qd7#."
         }
       ],
       "planCheckpoints": [],
@@ -5045,7 +5045,7 @@
           "moveUci": "g5g7",
           "fenBefore": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
           "fenAfter": "5k2/6Q1/8/4P3/1K6/8/8/8 b - - 0 1",
-          "coachText": "White has a king on b4, a queen on g5, and a pawn on e5; Black has a king on f8 and a queen on g7, right next to it and fully defended, so this trade is forced rather than free. Qxg7+ still wins because of what happens afterward: the resulting king-and-pawn race favors White, whose king can reach the key squares in front of the e-pawn well before Black's king, stuck on the kingside, can build a blockade. Qxg7+ starts that winning race. Play Qxg7+."
+          "coachText": "Qxg7+ still wins because of what happens afterward: the resulting king-and-pawn race favors White, whose king can reach the key squares in front of the e-pawn well before Black's king, stuck on the kingside, can build a blockade. Qxg7+ starts that winning race. Play Qxg7+."
         },
         {
           "ply": 2,
@@ -5062,7 +5062,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/6k1/8/4P3/1K6/8/8/8 w - - 0 2",
           "fenAfter": "8/6k1/8/2K1P3/8/8/8/8 b - - 1 2",
-          "coachText": "Black's king stepped to g7. Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
+          "coachText": "Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
         },
         {
           "ply": 4,
@@ -5079,7 +5079,7 @@
           "moveUci": "c5d6",
           "fenBefore": "5k2/8/8/2K1P3/8/8/8/8 w - - 2 3",
           "fenAfter": "5k2/8/3K4/4P3/8/8/8/8 b - - 3 3",
-          "coachText": "That brings Black's king to f8. With Kd6, the king heads to d6, staying on the winning side of this race to control the pawn's promotion path. Play Kd6."
+          "coachText": "With Kd6, the king heads to d6, staying on the winning side of this race to control the pawn's promotion path. Play Kd6."
         },
         {
           "ply": 6,
@@ -5096,7 +5096,7 @@
           "moveUci": "d6c5",
           "fenBefore": "6k1/8/3K4/4P3/8/8/8/8 w - - 4 4",
           "fenAfter": "6k1/8/8/2K1P3/8/8/8/8 b - - 5 4",
-          "coachText": "Black's king went to g8. Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
+          "coachText": "Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
         },
         {
           "ply": 8,
@@ -5113,7 +5113,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/7k/8/2K1P3/8/8/8/8 w - - 6 5",
           "fenAfter": "8/7k/4P3/2K5/8/8/8/8 b - - 0 5",
-          "coachText": "Black's king stepped to h7. e6 pushes on to e6; Black's king is nowhere near close enough to stop it now. Play e6."
+          "coachText": "e6 pushes on to e6; Black's king is nowhere near close enough to stop it now. Play e6."
         },
         {
           "ply": 10,
@@ -5130,7 +5130,7 @@
           "moveUci": "c5d6",
           "fenBefore": "7k/8/4P3/2K5/8/8/8/8 w - - 1 6",
           "fenAfter": "7k/8/3KP3/8/8/8/8/8 b - - 2 6",
-          "coachText": "That brings Black's king to h8. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 12,
@@ -5147,7 +5147,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/7k/3KP3/8/8/8/8/8 w - - 3 7",
           "fenAfter": "8/3K3k/4P3/8/8/8/8/8 b - - 4 7",
-          "coachText": "Black's king went to h7. Kd7 brings the king to d7, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd7."
+          "coachText": "Kd7 brings the king to d7, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd7."
         },
         {
           "ply": 14,
@@ -5164,7 +5164,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 8",
           "fenAfter": "8/6k1/3KP3/8/8/8/8/8 b - - 6 8",
-          "coachText": "Black's king stepped to g7. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 16,
@@ -5181,7 +5181,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/3KPk2/8/8/8/8/8 w - - 7 9",
           "fenAfter": "8/4P3/3K1k2/8/8/8/8/8 b - - 0 9",
-          "coachText": "That brings Black's king to f6. e7 pushes on to e7; Black's king is nowhere near close enough to stop it now. Play e7."
+          "coachText": "e7 pushes on to e7; Black's king is nowhere near close enough to stop it now. Play e7."
         },
         {
           "ply": 18,
@@ -5198,7 +5198,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 10",
           "fenAfter": "8/3KPk2/8/8/8/8/8/8 b - - 2 10",
-          "coachText": "Black's king went to f7. Kd7 moves to d7, keeping Black's king shut out of the pawn's path for good. Play Kd7."
+          "coachText": "Kd7 moves to d7, keeping Black's king shut out of the pawn's path for good. Play Kd7."
         },
         {
           "ply": 20,
@@ -5215,7 +5215,7 @@
           "moveUci": "e7e8q",
           "fenBefore": "8/3KP3/5k2/8/8/8/8/8 w - - 3 11",
           "fenAfter": "4Q3/3K4/5k2/8/8/8/8/8 b - - 0 11",
-          "coachText": "Black's king stepped to f6. e8=Q promotes — the race was already won, and this just cashes it in. Play e8=Q."
+          "coachText": "e8=Q promotes — the race was already won, and this just cashes it in. Play e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -5343,7 +5343,7 @@
           "moveUci": "b5b8",
           "fenBefore": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
           "fenAfter": "1Q1k4/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "White has a king on a4, a queen on b5, and a pawn on d5; Black has a king on d8 and a queen on f7, two squares from its own king and not directly defended yet. Rather than just grabbing it, Qb8+ starts a sequence of checks that pushes Black's king toward the kingside — away from the d-pawn — before the queens ever come off, so that whenever the trade does happen, White's king will already be closer to the pawn's path than Black's, turning this into a winning pawn ending. Qb8+ is the first check in that plan. Play Qb8+."
+          "coachText": "Qb8+ is the first check in that plan. Play Qb8+."
         },
         {
           "ply": 2,
@@ -5360,7 +5360,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1Q6/3k1q2/8/3P4/K7/8/8/8 w - - 2 2",
           "fenAfter": "8/1Q1k1q2/8/3P4/K7/8/8/8 b - - 3 2",
-          "coachText": "That brings Black's king to d7. Qb7+ gives check on b7, using the tempo to keep the initiative firmly in hand. Play Qb7+."
+          "coachText": "Qb7+ gives check on b7, using the tempo to keep the initiative firmly in hand. Play Qb7+."
         },
         {
           "ply": 4,
@@ -5377,7 +5377,7 @@
           "moveUci": "b7f7",
           "fenBefore": "4k3/1Q3q2/8/3P4/K7/8/8/8 w - - 4 3",
           "fenAfter": "4k3/5Q2/8/3P4/K7/8/8/8 b - - 0 3",
-          "coachText": "Black's king went to e8. Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
+          "coachText": "Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
         },
         {
           "ply": 6,
@@ -5394,7 +5394,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/5k2/8/3P4/K7/8/8/8 w - - 0 4",
           "fenAfter": "8/5k2/8/1K1P4/8/8/8/8 b - - 1 4",
-          "coachText": "Black's king stepped to f7. Kb5 moves to b5, keeping Black's king shut out of the pawn's path for good. Play Kb5."
+          "coachText": "Kb5 moves to b5, keeping Black's king shut out of the pawn's path for good. Play Kb5."
         },
         {
           "ply": 8,
@@ -5411,7 +5411,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/4k3/8/1K1P4/8/8/8/8 w - - 2 5",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 3 5",
-          "coachText": "That brings Black's king to e7. With Kc6, the king heads to c6, staying on the winning side of this race to control the pawn's promotion path. Play Kc6."
+          "coachText": "With Kc6, the king heads to c6, staying on the winning side of this race to control the pawn's promotion path. Play Kc6."
         },
         {
           "ply": 10,
@@ -5428,7 +5428,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 w - - 4 6",
           "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 5 6",
-          "coachText": "Black's king went to d8. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 12,
@@ -5445,7 +5445,7 @@
           "moveUci": "d6c6",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 6 7",
           "fenAfter": "4k3/8/2K5/3P4/8/8/8/8 b - - 7 7",
-          "coachText": "Black's king stepped to e8. Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
+          "coachText": "Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
         },
         {
           "ply": 14,
@@ -5462,7 +5462,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/5k2/2K5/3P4/8/8/8/8 w - - 8 8",
           "fenAfter": "8/5k2/8/2KP4/8/8/8/8 b - - 9 8",
-          "coachText": "That brings Black's king to f7. Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
+          "coachText": "Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
         },
         {
           "ply": 16,
@@ -5479,7 +5479,7 @@
           "moveUci": "c5d6",
           "fenBefore": "4k3/8/8/2KP4/8/8/8/8 w - - 10 9",
           "fenAfter": "4k3/8/3K4/3P4/8/8/8/8 b - - 11 9",
-          "coachText": "Black's king went to e8. Kd6 brings the king to d6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd6."
+          "coachText": "Kd6 brings the king to d6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd6."
         },
         {
           "ply": 18,
@@ -5496,7 +5496,7 @@
           "moveUci": "d6e6",
           "fenBefore": "5k2/8/3K4/3P4/8/8/8/8 w - - 12 10",
           "fenAfter": "5k2/8/4K3/3P4/8/8/8/8 b - - 13 10",
-          "coachText": "Black's king stepped to f8. Ke6 moves to e6, keeping Black's king shut out of the pawn's path for good. Play Ke6."
+          "coachText": "Ke6 moves to e6, keeping Black's king shut out of the pawn's path for good. Play Ke6."
         },
         {
           "ply": 20,
@@ -5513,7 +5513,7 @@
           "moveUci": "d5d6",
           "fenBefore": "4k3/8/4K3/3P4/8/8/8/8 w - - 14 11",
           "fenAfter": "4k3/8/3PK3/8/8/8/8/8 b - - 0 11",
-          "coachText": "That brings Black's king to e8. d6 pushes on to d6; Black's king is nowhere near close enough to stop it now. Play d6."
+          "coachText": "d6 pushes on to d6; Black's king is nowhere near close enough to stop it now. Play d6."
         },
         {
           "ply": 22,
@@ -5530,7 +5530,7 @@
           "moveUci": "d6d7",
           "fenBefore": "3k4/8/3PK3/8/8/8/8/8 w - - 1 12",
           "fenAfter": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 12",
-          "coachText": "Black's king went to d8. d7 advances to d7 — the race is already decided, and this keeps the pawn moving toward promotion. Play d7."
+          "coachText": "d7 advances to d7 — the race is already decided, and this keeps the pawn moving toward promotion. Play d7."
         },
         {
           "ply": 24,
@@ -5547,7 +5547,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 13",
           "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 13",
-          "coachText": "Black's king stepped to c7. Ke7 advances the king to e7, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Ke7."
+          "coachText": "Ke7 advances the king to e7, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Ke7."
         },
         {
           "ply": 26,
@@ -5564,7 +5564,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 3 14",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14",
-          "coachText": "That brings Black's king to c6. d8=Q queens the pawn, completing the win the king race had already secured. Play d8=Q."
+          "coachText": "d8=Q queens the pawn, completing the win the king race had already secured. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -5643,7 +5643,7 @@
           "moveUci": "f5c8",
           "fenBefore": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
           "fenAfter": "2Q1k3/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "White has a king on a4, a queen on f5, and a pawn on d5; Black has a king on e8 and a queen on f7, right next to it. Qc8+ starts driving Black's king with checks before any trade happens, aiming to push it toward the kingside corner — far from the d-pawn — so that once the queens do come off, White's king is unquestionably the faster one to the pawn's path, and the resulting pawn ending is a clean win. Qc8+ begins that maneuver. Play Qc8+."
+          "coachText": "Qc8+ starts driving Black's king with checks before any trade happens, aiming to push it toward the kingside corner — far from the d-pawn — so that once the queens do come off, White's king is unquestionably the faster one to the pawn's path, and the resulting pawn ending is a clean win. Play Qc8+."
         },
         {
           "ply": 2,
@@ -5660,7 +5660,7 @@
           "moveUci": "c8c7",
           "fenBefore": "2Q5/4kq2/8/3P4/K7/8/8/8 w - - 2 2",
           "fenAfter": "8/2Q1kq2/8/3P4/K7/8/8/8 b - - 3 2",
-          "coachText": "Black's king went to e7. Qc7+ checks from c7, keeping Black's king from settling anywhere useful. Play Qc7+."
+          "coachText": "Qc7+ checks from c7, keeping Black's king from settling anywhere useful. Play Qc7+."
         },
         {
           "ply": 4,
@@ -5677,7 +5677,7 @@
           "moveUci": "c7f7",
           "fenBefore": "5k2/2Q2q2/8/3P4/K7/8/8/8 w - - 4 3",
           "fenAfter": "5k2/5Q2/8/3P4/K7/8/8/8 b - - 0 3",
-          "coachText": "Black's king stepped to f8. Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
+          "coachText": "Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
         },
         {
           "ply": 6,
@@ -5694,7 +5694,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/5k2/8/3P4/K7/8/8/8 w - - 0 4",
           "fenAfter": "8/5k2/8/1K1P4/8/8/8/8 b - - 1 4",
-          "coachText": "That brings Black's king to f7. With Kb5, the king heads to b5, staying on the winning side of this race to control the pawn's promotion path. Play Kb5."
+          "coachText": "With Kb5, the king heads to b5, staying on the winning side of this race to control the pawn's promotion path. Play Kb5."
         },
         {
           "ply": 8,
@@ -5711,7 +5711,7 @@
           "moveUci": "b5c5",
           "fenBefore": "5k2/8/8/1K1P4/8/8/8/8 w - - 2 5",
           "fenAfter": "5k2/8/8/2KP4/8/8/8/8 b - - 3 5",
-          "coachText": "Black's king went to f8. Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
+          "coachText": "Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
         },
         {
           "ply": 10,
@@ -5728,7 +5728,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2KP4/8/8/8/8 w - - 4 6",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 5 6",
-          "coachText": "Black's king stepped to e7. Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
+          "coachText": "Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
         },
         {
           "ply": 12,
@@ -5745,7 +5745,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 w - - 6 7",
           "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 7 7",
-          "coachText": "That brings Black's king to d8. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 14,
@@ -5762,7 +5762,7 @@
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/3P4/8/8/8/8 w - - 8 8",
           "fenAfter": "2k5/8/2K5/3P4/8/8/8/8 b - - 9 8",
-          "coachText": "Black's king went to c8. Kc6 brings the king to c6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kc6."
+          "coachText": "Kc6 brings the king to c6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kc6."
         },
         {
           "ply": 16,
@@ -5779,7 +5779,7 @@
           "moveUci": "c6d6",
           "fenBefore": "1k6/8/2K5/3P4/8/8/8/8 w - - 10 9",
           "fenAfter": "1k6/8/3K4/3P4/8/8/8/8 b - - 11 9",
-          "coachText": "Black's king stepped to b8. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 18,
@@ -5796,7 +5796,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 12 10",
           "fenAfter": "8/1k6/4K3/3P4/8/8/8/8 b - - 13 10",
-          "coachText": "That brings Black's king to b7. With Ke6, the king heads to e6, staying on the winning side of this race to control the pawn's promotion path. Play Ke6."
+          "coachText": "With Ke6, the king heads to e6, staying on the winning side of this race to control the pawn's promotion path. Play Ke6."
         },
         {
           "ply": 20,
@@ -5813,7 +5813,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/1k2K3/3P4/8/8/8/8 w - - 14 11",
           "fenAfter": "8/8/1k1K4/3P4/8/8/8/8 b - - 15 11",
-          "coachText": "Black's king went to b6. Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
+          "coachText": "Kd6 moves to d6, keeping Black's king shut out of the pawn's path for good. Play Kd6."
         },
         {
           "ply": 22,
@@ -5830,7 +5830,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/k7/3K4/3P4/8/8/8/8 w - - 16 12",
           "fenAfter": "8/k7/2K5/3P4/8/8/8/8 b - - 17 12",
-          "coachText": "Black's king stepped to a7. Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
+          "coachText": "Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
         },
         {
           "ply": 24,
@@ -5847,7 +5847,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/k1K5/3P4/8/8/8/8 w - - 18 13",
           "fenAfter": "8/8/k1KP4/8/8/8/8/8 b - - 0 13",
-          "coachText": "That brings Black's king to a6. d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
+          "coachText": "d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
         },
         {
           "ply": 26,
@@ -5864,7 +5864,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2KP4/k7/8/8/8/8 w - - 1 14",
           "fenAfter": "8/8/3P4/k1K5/8/8/8/8 b - - 2 14",
-          "coachText": "Black's king went to a5. Kc5 brings the king to c5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kc5."
+          "coachText": "Kc5 brings the king to c5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kc5."
         },
         {
           "ply": 28,
@@ -5881,7 +5881,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P4/2K5/k7/8/8/8 w - - 3 15",
           "fenAfter": "8/3P4/8/2K5/k7/8/8/8 b - - 0 15",
-          "coachText": "Black's king stepped to a4. d7 advances to d7 — the race is already decided, and this keeps the pawn moving toward promotion. Play d7."
+          "coachText": "d7 advances to d7 — the race is already decided, and this keeps the pawn moving toward promotion. Play d7."
         },
         {
           "ply": 30,
@@ -6018,7 +6018,7 @@
           "moveUci": "c4c8",
           "fenBefore": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
           "fenAfter": "2Q1k3/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "White has a king on a4, a queen on c4, and a pawn on d5; Black has a king on e8 and a queen on f7, right next to it. Qc8+ opens a series of checks meant to herd Black's king toward the kingside before any trade happens, so that when the queens do finally come off, White's king already has the shorter route back to the d-pawn, winning the game. Qc8+ is the first step of that plan. Play Qc8+."
+          "coachText": "Qc8+ opens a series of checks meant to herd Black's king toward the kingside before any trade happens, so that when the queens do finally come off, White's king already has the shorter route back to the d-pawn, winning the game. Qc8+ is the first step of that plan. Play Qc8+."
         },
         {
           "ply": 2,
@@ -6035,7 +6035,7 @@
           "moveUci": "c8b7",
           "fenBefore": "2Q5/4kq2/8/3P4/K7/8/8/8 w - - 2 2",
           "fenAfter": "8/1Q2kq2/8/3P4/K7/8/8/8 b - - 3 2",
-          "coachText": "That brings Black's king to e7. Qb7+ checks from b7, keeping Black's king from settling anywhere useful. Play Qb7+."
+          "coachText": "Qb7+ checks from b7, keeping Black's king from settling anywhere useful. Play Qb7+."
         },
         {
           "ply": 4,
@@ -6052,7 +6052,7 @@
           "moveUci": "b7f7",
           "fenBefore": "4k3/1Q3q2/8/3P4/K7/8/8/8 w - - 4 3",
           "fenAfter": "4k3/5Q2/8/3P4/K7/8/8/8 b - - 0 3",
-          "coachText": "Black's king went to e8. Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
+          "coachText": "Qxf7+ trades queens on f7 — by now Black's king has been pushed to the wrong side of the board, so the resulting race favors White. Play Qxf7+."
         },
         {
           "ply": 6,
@@ -6069,7 +6069,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/5k2/8/3P4/K7/8/8/8 w - - 0 4",
           "fenAfter": "8/5k2/8/1K1P4/8/8/8/8 b - - 1 4",
-          "coachText": "Black's king stepped to f7. Kb5 advances the king to b5, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kb5."
+          "coachText": "Kb5 advances the king to b5, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kb5."
         },
         {
           "ply": 8,
@@ -6086,7 +6086,7 @@
           "moveUci": "b5c6",
           "fenBefore": "4k3/8/8/1K1P4/8/8/8/8 w - - 2 5",
           "fenAfter": "4k3/8/2K5/3P4/8/8/8/8 b - - 3 5",
-          "coachText": "That brings Black's king to e8. Kc6 moves to c6, keeping Black's king shut out of the pawn's path for good. Play Kc6."
+          "coachText": "Kc6 moves to c6, keeping Black's king shut out of the pawn's path for good. Play Kc6."
         },
         {
           "ply": 10,
@@ -6103,7 +6103,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 w - - 4 6",
           "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 5 6",
-          "coachText": "Black's king went to d8. Kd6 brings the king to d6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd6."
+          "coachText": "Kd6 brings the king to d6, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd6."
         },
         {
           "ply": 12,
@@ -6120,7 +6120,7 @@
           "moveUci": "d6e6",
           "fenBefore": "2k5/8/3K4/3P4/8/8/8/8 w - - 6 7",
           "fenAfter": "2k5/8/4K3/3P4/8/8/8/8 b - - 7 7",
-          "coachText": "Black's king stepped to c8. Ke6 moves to e6, keeping Black's king shut out of the pawn's path for good. Play Ke6."
+          "coachText": "Ke6 moves to e6, keeping Black's king shut out of the pawn's path for good. Play Ke6."
         },
         {
           "ply": 14,
@@ -6137,7 +6137,7 @@
           "moveUci": "e6d6",
           "fenBefore": "3k4/8/4K3/3P4/8/8/8/8 w - - 8 8",
           "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 9 8",
-          "coachText": "That brings Black's king to d8. With Kd6, the king heads to d6, staying on the winning side of this race to control the pawn's promotion path. Play Kd6."
+          "coachText": "With Kd6, the king heads to d6, staying on the winning side of this race to control the pawn's promotion path. Play Kd6."
         },
         {
           "ply": 16,
@@ -6154,7 +6154,7 @@
           "moveUci": "d6c7",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 10 9",
           "fenAfter": "4k3/2K5/8/3P4/8/8/8/8 b - - 11 9",
-          "coachText": "Black's king went to e8. Kc7 moves to c7, keeping Black's king shut out of the pawn's path for good. Play Kc7."
+          "coachText": "Kc7 moves to c7, keeping Black's king shut out of the pawn's path for good. Play Kc7."
         },
         {
           "ply": 18,
@@ -6171,7 +6171,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/2K1k3/8/3P4/8/8/8/8 w - - 12 10",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 13 10",
-          "coachText": "Black's king stepped to e7. Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
+          "coachText": "Kc6 advances the king to c6, keeping ahead of Black's king in the fight for the squares in front of the pawn. Play Kc6."
         },
         {
           "ply": 20,
@@ -6188,7 +6188,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/2K2k2/3P4/8/8/8/8 w - - 14 11",
           "fenAfter": "8/8/2KP1k2/8/8/8/8/8 b - - 0 11",
-          "coachText": "That brings Black's king to f6. d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
+          "coachText": "d6 advances to d6 — the race is already decided, and this keeps the pawn moving toward promotion. Play d6."
         },
         {
           "ply": 22,
@@ -6205,7 +6205,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/5k2/2KP4/8/8/8/8/8 w - - 1 12",
           "fenAfter": "8/5k2/3P4/3K4/8/8/8/8 b - - 2 12",
-          "coachText": "Black's king went to f7. Kd5 brings the king to d5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd5."
+          "coachText": "Kd5 brings the king to d5, continuing the race toward the pawn's key squares — a race White's king is already winning. Play Kd5."
         },
         {
           "ply": 24,
@@ -6222,7 +6222,7 @@
           "moveUci": "d5c6",
           "fenBefore": "5k2/8/3P4/3K4/8/8/8/8 w - - 3 13",
           "fenAfter": "5k2/8/2KP4/8/8/8/8/8 b - - 4 13",
-          "coachText": "Black's king stepped to f8. Kc6 moves to c6, keeping Black's king shut out of the pawn's path for good. Play Kc6."
+          "coachText": "Kc6 moves to c6, keeping Black's king shut out of the pawn's path for good. Play Kc6."
         },
         {
           "ply": 26,
@@ -6239,7 +6239,7 @@
           "moveUci": "c6b6",
           "fenBefore": "6k1/8/2KP4/8/8/8/8/8 w - - 5 14",
           "fenAfter": "6k1/8/1K1P4/8/8/8/8/8 b - - 6 14",
-          "coachText": "That brings Black's king to g8. With Kb6, the king heads to b6, staying on the winning side of this race to control the pawn's promotion path. Play Kb6."
+          "coachText": "With Kb6, the king heads to b6, staying on the winning side of this race to control the pawn's promotion path. Play Kb6."
         },
         {
           "ply": 28,
@@ -6256,7 +6256,7 @@
           "moveUci": "b6c5",
           "fenBefore": "5k2/8/1K1P4/8/8/8/8/8 w - - 7 15",
           "fenAfter": "5k2/8/3P4/2K5/8/8/8/8 b - - 8 15",
-          "coachText": "Black's king went to f8. Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
+          "coachText": "Kc5 moves to c5, keeping Black's king shut out of the pawn's path for good. Play Kc5."
         },
         {
           "ply": 30,
