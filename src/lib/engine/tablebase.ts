@@ -9,13 +9,25 @@
 // The API returns each side's candidate moves already sorted best-first
 // for the side to move, so the best defensive move is simply moves[0].
 
+export type TablebaseCategory =
+  | 'win'
+  | 'syzygy-win'
+  | 'maybe-win'
+  | 'cursed-win'
+  | 'draw'
+  | 'blessed-loss'
+  | 'maybe-loss'
+  | 'syzygy-loss'
+  | 'loss'
+  | 'unknown';
+
 interface TablebaseMove {
   uci: string;
-  category: 'win' | 'loss' | 'draw' | 'unknown' | 'maybe-win' | 'maybe-loss';
+  category: TablebaseCategory;
 }
 
 interface TablebaseResponse {
-  category: 'win' | 'loss' | 'draw' | 'unknown' | 'maybe-win' | 'maybe-loss';
+  category: TablebaseCategory;
   dtz: number | null;
   // Distance to mate, in plies — not always populated (Lichess's 7-man
   // extension tables carry DTZ but not DTM for every position), unlike

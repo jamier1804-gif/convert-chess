@@ -63,12 +63,12 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'sob_streak',   name: 'Hot Hands',        description: '15-correct streak in Safe or Blunder.', xp: 2500,
     check: s => s.sobBestStreak >= 15 ? { earned: true } : { earned: false, progress: s.sobBestStreak, goal: 15 } },
 
-  // ── Puzzle Rush — scaling tiers ───
-  { id: 'speedrun',     name: 'Speedrun',         description: 'Score 15+ in Puzzle Rush.',            xp: 1500,
+  // ── Endgame Puzzle Rush — scaling tiers ───
+  { id: 'speedrun',     name: 'Speedrun',         description: 'Score 15+ in Endgame Puzzle Rush.',    xp: 1500,
     check: s => s.countdownBestMax >= 15 ? { earned: true } : { earned: false, progress: s.countdownBestMax, goal: 15 } },
-  { id: 'beast_mode',   name: 'Beast Mode',       description: 'Score 25+ in Puzzle Rush.',            xp: 4000,
+  { id: 'beast_mode',   name: 'Beast Mode',       description: 'Score 25+ in Endgame Puzzle Rush.',    xp: 4000,
     check: s => s.countdownBestMax >= 25 ? { earned: true } : { earned: false, progress: s.countdownBestMax, goal: 25 } },
-  { id: 'untouchable',  name: 'Untouchable',      description: 'Score 35+ in Puzzle Rush.',            xp: 8000,
+  { id: 'untouchable',  name: 'Untouchable',      description: 'Score 35+ in Endgame Puzzle Rush.',    xp: 8000,
     check: s => s.countdownBestMax >= 35 ? { earned: true } : { earned: false, progress: s.countdownBestMax, goal: 35 } },
 
   // ── Habit ───

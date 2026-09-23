@@ -162,7 +162,7 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Master one technique at a time, practise it with guidance, then prove you can convert it against an engine that fights back.</p>
+      <p>Learn through 26 guided endgame courses and sharpen your play across 5 training modes. Your profile tracks what you’ve mastered and pinpoints the endgames that still need work.</p>
       <div class="hero-actions">
         <a
           class="hero-cta"

@@ -82,7 +82,7 @@ const ACCENT = {
 // Ordered by difficulty / prerequisite, not arbitrarily — the homepage grid
 // renders in this order, so it reads as a progression:
 //   Mate Rush        — mate a lone king; the technique everything else assumes
-//   Puzzle Rush      — solve mixed endgames against the clock
+//   Endgame Puzzle Rush — solve mixed endgames against the clock
 //   Convert It       — convert a winning position vs a real engine
 //   Hold the Draw    — defend a drawn position (harder: only 1–3 moves hold)
 //   Safe or Blunder? — judge a move; a meta-skill that needs the rest first
@@ -112,7 +112,7 @@ export const GAMES: GameDef[] = [
   },
   {
     key: 'countdown',
-    name: 'Puzzle Rush',
+    name: 'Endgame Puzzle Rush',
     route: '/endgame-rush/mixed?time=120',
     objective: 'Solve as many endgame puzzles as you can before time runs out.',
     format: '120s time trial',

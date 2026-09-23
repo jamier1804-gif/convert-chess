@@ -4,7 +4,7 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
-  import { getTablebaseMove } from '$lib/engine/tablebase';
+  import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
   import { playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
@@ -36,9 +36,8 @@
   const mrGame = GAME_BY_KEY['mate-rush'];
 
   const ROUNDS = 10;
-  // These are ≤5-piece endgames — Stockfish finds the objectively best
-  // defensive move almost instantly, so there's no real strength tradeoff
-  // in keeping this low; it's purely about feeling snappy in a speedrun mode.
+  // Stockfish is only the fallback when the online tablebase is unavailable.
+  // Keep its search short so that fallback still feels snappy in a speedrun.
   const BOT_MOVETIME_MS = 100;
   const DEFENDER_PIECE_LABEL: Record<DefenderPiece, string> = { n: 'knight', b: 'bishop', r: 'rook' };
 
@@ -209,17 +208,49 @@
     liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
   }
 
+  // Tablebase categories are always from the side-to-move's point of view.
+  // Before the bot moves, a forced player win therefore appears as a loss
+  // for Black. After the bot moves it appears as a win for White.
+  function playerStillHasForcedWin(category: TablebaseCategory, playerToMove: boolean): boolean | null {
+    if (category === 'unknown') return null;
+    const sideToMoveWins = category === 'win'
+      || category === 'syzygy-win'
+      || category === 'maybe-win'
+      || category === 'cursed-win';
+    const sideToMoveLoses = category === 'loss'
+      || category === 'syzygy-loss'
+      || category === 'maybe-loss'
+      || category === 'blessed-loss';
+    return playerToMove ? sideToMoveWins : sideToMoveLoses;
+  }
+
+  function whiteHasMatingPiece(fen: string): boolean {
+    const board = fen.split(' ')[0] ?? '';
+    return board.includes('Q') || board.includes('R');
+  }
+
   async function playBotMove() {
     if (!stockfish) return;
     const fenAtRequest = engine.getFen();
 
-    // All Mate Rush positions are ≤5 pieces, so the Lichess tablebase always
-    // has an answer — and, unlike a heuristic engine search, it plays the
-    // defending king to maximise moves-to-mate rather than wandering into
-    // whatever line the search happened to see first. Only fall back to
-    // Stockfish if the lookup fails (network hiccup, rate limit, timeout).
-    let uci = await getTablebaseMove(fenAtRequest);
+    // The tablebase both chooses the best defence and tells us whether the
+    // player's last move preserved a forced win. This matters in defended
+    // rounds: losing a mating piece can make the position drawn or lost even
+    // though normal chess play could continue for many more moves.
+    const tablebase = await getTablebaseAll(fenAtRequest);
     if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
+
+    const beforeBotVerdict = tablebase
+      ? playerStillHasForcedWin(tablebase.category, false)
+      : null;
+    if (beforeBotVerdict === false || !whiteHasMatingPiece(fenAtRequest)) {
+      resumeClockAfterBotThink();
+      finishRound('drawn');
+      return;
+    }
+
+    let uci = tablebase?.moves?.[0]?.uci ?? null;
+    const afterBotCategory = tablebase?.moves?.[0]?.category ?? null;
 
     if (!uci) {
       let result;
@@ -261,8 +292,13 @@
     engine.syncBoard([from as any, to as any]);
 
     // The bot's best defensive move may be to grab an undefended piece —
-    // a completely legitimate escape if it leaves insufficient material.
-    if (engine.isDraw()) {
+    // a completely legitimate escape if it kills the forced win. The child
+    // category is already part of the root tablebase response, so this check
+    // adds no extra request or delay.
+    const afterBotVerdict = afterBotCategory
+      ? playerStillHasForcedWin(afterBotCategory, true)
+      : null;
+    if (engine.isDraw() || afterBotVerdict === false || !whiteHasMatingPiece(engine.getFen())) {
       finishRound('drawn');
       return;
     }

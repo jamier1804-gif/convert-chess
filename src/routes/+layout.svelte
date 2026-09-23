@@ -11,6 +11,7 @@
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify } from '$lib/analytics';
+  import '$lib/styles/theme.css';
 
   let { children } = $props();
 

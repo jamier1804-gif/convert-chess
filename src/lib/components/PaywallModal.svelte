@@ -30,7 +30,7 @@
   // Per-mode display names for the `arcade_run:<mode>` endpoint key.
   const MODE_LABEL: Record<string, string> = {
     'safe-or-blunder': 'Safe or Blunder',
-    countdown:         'Puzzle Rush',
+    countdown:         'Endgame Puzzle Rush',
     'mate-rush':       'Mate Rush',
     'convert-it':      'Convert It',
     'hold-the-draw':   'Hold the Draw',
