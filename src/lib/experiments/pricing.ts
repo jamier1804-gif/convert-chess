@@ -1,8 +1,8 @@
-// Pricing A/B test harness — deterministic per-visitor bucketing plus the
-// display copy for each bucket. OFF by default (always 'control') until
-// PUBLIC_PRICING_EXPERIMENT_ENABLED=1 is set, so this file ships inert.
+// Pricing display plus the legacy deterministic A/B harness. Both buckets
+// intentionally carry today's live base price, so the storefront stays
+// aligned with Lemon Squeezy even if an old experiment flag is still set.
 //
-// To actually run the "higher price" test:
+// To run a future pricing test:
 //   1. Create matching monthly/yearly variants at the new price in the
 //      Lemon Squeezy dashboard.
 //   2. Set LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH / _YEARLY_..._HIGH in
@@ -29,10 +29,12 @@ export const PRICE_DISPLAY: Record<PricingVariant, {
   yearly: { amount: string; effective: string };
 }> = {
   control: {
-    monthly: { amount: '£2.99' },
-    yearly: { amount: '£29', effective: '£2.42/month, billed annually' },
+    monthly: { amount: '£4.99' },
+    yearly: { amount: '£39', effective: '£3.25/month, billed annually' },
   },
-  // Placeholder — see step 3 above before enabling.
+  // Kept aligned with the new base price so a stale experiment flag can
+  // never display or charge a different amount. Use a fresh bucket name and
+  // matching Lemon Squeezy variants for the next pricing experiment.
   high: {
     monthly: { amount: '£4.99' },
     yearly: { amount: '£39', effective: '£3.25/month, billed annually' },

@@ -34,8 +34,9 @@ describe('PRICE_DISPLAY', () => {
   });
 
   it('derives savings and shared price copy from the selected bucket', () => {
-    expect(yearlySavingsPercent('control')).toBe(19);
+    expect(yearlySavingsPercent('control')).toBe(35);
     expect(yearlySavingsPercent('high')).toBe(35);
     expect(priceSummary('high')).toBe('£4.99/month or £39/year');
+    expect(priceSummary('control')).toBe('£4.99/month or £39/year');
   });
 });
