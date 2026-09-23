@@ -242,7 +242,9 @@
               {/if}
             </div>
           </div>
-          <a class="btn btn-primary" href={nextHref}>{nextLabel} →</a>
+          <!-- The next lesson uses the same dynamic route component. Force a
+               fresh mount so its captured line id and chess engine reset. -->
+          <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
           <a class="btn btn-ghost" href="/courses/{courseId}">Course overview</a>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
