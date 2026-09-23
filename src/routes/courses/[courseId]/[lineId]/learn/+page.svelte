@@ -151,6 +151,12 @@
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
+  $: currentLineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
+  $: nextLine = course && currentLineIndex >= 0 ? course.lines[currentLineIndex + 1] ?? null : null;
+  $: nextHref = nextLine
+    ? `/courses/${courseId}/${nextLine.id}/learn`
+    : `/courses/${courseId}/practice`;
+  $: nextLabel = nextLine ? 'Next level' : 'Start practice';
 </script>
 
 <svelte:head>
@@ -196,11 +202,15 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Lesson complete.</strong>
-              <p>You’ve completed “{line?.name}”. Keep going through the course or replay this level any time.</p>
+              {#if nextLine}
+                <p>You’ve completed “{line?.name}”. Next up: “{nextLine.name}”.</p>
+              {:else}
+                <p>You’ve completed every lesson in this course. Now test the full technique without move-by-move coaching.</p>
+              {/if}
             </div>
           </div>
-          <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
-          <a class="btn btn-ghost" href="/">Back to home</a>
+          <a class="btn btn-primary" href={nextHref}>{nextLabel} →</a>
+          <a class="btn btn-ghost" href="/courses/{courseId}">Course overview</a>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
             <img class="bubble-avatar" src="/logo1.png" alt="" />
@@ -239,7 +249,7 @@
   .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
 
   .arena-grid {
-    margin: auto; display: grid; grid-template-columns: auto 380px;
+    margin: auto; display: grid; grid-template-columns: auto 410px;
     background: #262421; border-radius: 4px; overflow: hidden;
   }
   .arena-board-container {
@@ -257,21 +267,22 @@
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
 
   .bubble {
-    display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px;
+    display: flex; gap: 14px; padding: 17px 18px; border-radius: 14px;
     background: rgba(96,165,250,0.07); border: 1px solid rgba(96,165,250,0.22);
     transition: background 0.2s, border-color 0.2s;
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
-  .bubble-avatar { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
+  .bubble-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
   .bubble-text { min-width: 0; }
   .bubble-checkpoint {
     display: inline-block; margin-bottom: 4px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
     text-transform: uppercase; color: #93c5fd; background: rgba(96,165,250,0.14);
     border: 1px solid rgba(96,165,250,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin: 0; font-size: 0.9rem; color: #e6e3db; line-height: 1.5; white-space: pre-line; }
-  .bubble-hint { margin-top: 6px !important; color: #9a978f !important; font-size: 0.82rem !important; }
+  .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
+  .bubble-text strong { font-size: 1.08rem; }
+  .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
 
   .hint-btn { align-self: flex-start; }
