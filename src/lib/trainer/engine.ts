@@ -53,7 +53,7 @@ export function createTrainerEngine() {
       brush: brushMap[s.brush ?? 'g'] ?? 'green'
     }));
 
-    return [...arrowShapes, ...squareShapes];
+    return [...arrowShapes, ...squareShapes, ...moveAnnotationShapes];
   }
 
   function toCgDests() {
@@ -142,7 +142,15 @@ export function createTrainerEngine() {
           green:  { key: 'g', color: '#15781B', opacity: 1,   lineWidth: 10 },
           red:    { key: 'r', color: '#cc2222', opacity: 0.8, lineWidth: 10 },
           blue:   { key: 'b', color: '#3b82f6', opacity: 0.8, lineWidth: 10 },
-          yellow: { key: 'y', color: '#f97316', opacity: 0.85, lineWidth: 10 }
+          yellow: { key: 'y', color: '#f97316', opacity: 0.85, lineWidth: 10 },
+          // Move-quality square tints (setMoveAnnotation) — deliberately
+          // lower opacity than the arrow/square brushes above since these
+          // sit under the piece (unlike the corner badge), not standing alone.
+          annBlunder:    { key: 'ab', color: '#cc2222', opacity: 0.55, lineWidth: 10 },
+          annMistake:    { key: 'am', color: '#e2882e', opacity: 0.5,  lineWidth: 10 },
+          annInaccuracy: { key: 'ai', color: '#c9a52a', opacity: 0.45, lineWidth: 10 },
+          annGood:       { key: 'ag', color: '#3f9142', opacity: 0.4,  lineWidth: 10 },
+          annBest:       { key: 'ax', color: '#2fae4e', opacity: 0.45, lineWidth: 10 },
         }
       }
     });
@@ -196,6 +204,40 @@ export function createTrainerEngine() {
   function setAutoArrowsAndSquares(arrows: Arrow[] | undefined, squares: Square[] | undefined) {
     autoArrows = arrows ?? [];
     autoSquares = squares ?? [];
+    if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
+  }
+
+  // Chess.com-style move-quality badge: a tinted square (brush shape — same
+  // layer as pieces, so it sits under them, not painted over the top) plus a
+  // small corner glyph (customSvg — chessground renders that layer above
+  // pieces), matching the corner-badge-over-full-piece look chess.com uses.
+  let moveAnnotationShapes: any[] = [];
+  const QUALITY_STYLE: Record<string, { brush: string; badge: string; glyph: string }> = {
+    blunder:     { brush: 'annBlunder',    badge: '#cc2222', glyph: '??' },
+    mistake:     { brush: 'annMistake',    badge: '#e2882e', glyph: '?' },
+    inaccuracy:  { brush: 'annInaccuracy', badge: '#c9a52a', glyph: '?!' },
+    good:        { brush: 'annGood',       badge: '#3f9142', glyph: '✓' },
+    best:        { brush: 'annBest',       badge: '#e0a600', glyph: '★' },
+  };
+
+  function setMoveAnnotation(square: string | null, quality: string | null) {
+    const style = square && quality ? QUALITY_STYLE[quality] : null;
+    if (!style) {
+      moveAnnotationShapes = [];
+    } else {
+      const fontSize = style.glyph.length > 1 ? 14 : 19;
+      moveAnnotationShapes = [
+        { orig: square as Key, brush: style.brush },
+        {
+          orig: square as Key,
+          customSvg: {
+            center: 'orig',
+            html: `<circle cx="80" cy="20" r="17" fill="${style.badge}" stroke="#0a0a09" stroke-width="2.5"/>` +
+              `<text x="80" y="26" font-size="${fontSize}" font-weight="800" text-anchor="middle" fill="#fff">${style.glyph}</text>`,
+          },
+        },
+      ];
+    }
     if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
   }
 
@@ -399,6 +441,7 @@ export function createTrainerEngine() {
     setAutoArrows,
     setAutoSquares,
     setAutoArrowsAndSquares,
+    setMoveAnnotation,
     syncBoard,
     setTurn,
     enableUserMoves,

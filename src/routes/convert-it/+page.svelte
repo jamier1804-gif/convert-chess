@@ -158,6 +158,19 @@
   let analysisLines: AnalysisLine[] = [];
   const ANALYSIS_MULTIPV = 3;
 
+  // Move-quality badges (chess.com-style ?? / ?! / ★) for the moves the
+  // player actually made. Computed once per round, lazily, when analysis
+  // mode opens — indexed to match roundHistory 1:1 (odd indices are the
+  // defender's automated replies and are left null; we only grade the
+  // player's own moves). Requires an eval at every ply, which is exactly
+  // what an engine search at each roundHistoryFens position gives us.
+  type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
+  interface MoveAnnotation { square: string; quality: MoveQuality }
+  let roundPlayerColor: 'white' | 'black' = 'white';
+  let moveAnnotations: (MoveAnnotation | null)[] = [];
+  let annotationsReady = false;
+  let annotationToken = 0;
+
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let isSuccess = false;
   let isFailed = false;
@@ -282,6 +295,7 @@
     if (!generated) return; // pool is empty — nothing playable, bail out of the round
     if (currentType !== roundToken) return; // user backed out / advanced while this was resolving
     const { fen, playerColor, preFen } = generated;
+    roundPlayerColor = playerColor;
     roundStartCp = generated.startCp;
     currentTimeLimitSecs = generated.timeLimitSecs;
     currentMoveCap = generated.moveCap;
@@ -378,15 +392,78 @@
     engine.setAnalysisMode(true);
     engine.cancelPremove();
     loadAnalysisPosition(analysisIndex);
+    void classifyRoundMoves();
   }
 
   function exitAnalysisMode() {
     analysisMode = false;
     analysisEvalToken += 1; // invalidate any eval/lines request still in flight
+    annotationToken += 1;   // invalidate any classification pass still running
     analysisEvalPending = false;
     analysisLines = [];
+    moveAnnotations = [];
+    annotationsReady = false;
     engine.setAnalysisMode(false);
+    engine.setMoveAnnotation(null, null);
   }
+
+  // Evaluate every position the player actually reached (roundHistoryFens)
+  // once, then diff consecutive evals to grade each of the player's own
+  // moves. whiteCp is always from White's perspective, so a Black player's
+  // "good" move shows up as whiteCp getting MORE negative — flip the sign
+  // for a Black round before comparing against the (White-framed) thresholds.
+  async function classifyRoundMoves() {
+    const token = ++annotationToken;
+    annotationsReady = false;
+    if (!stockfish || roundHistory.length === 0) { moveAnnotations = []; annotationsReady = true; return; }
+
+    const cps: (number | null)[] = [];
+    const bestUcis: (string | null)[] = [];
+    for (const posFen of roundHistoryFens) {
+      if (token !== annotationToken) return;
+      try {
+        const ev = await evalPosition(posFen, stockfish, { movetimeMs: 350 });
+        cps.push(ev.whiteCp);
+        bestUcis.push(ev.uci);
+      } catch {
+        cps.push(null);
+        bestUcis.push(null);
+      }
+    }
+    if (token !== annotationToken) return;
+
+    const sign = roundPlayerColor === 'black' ? -1 : 1;
+    moveAnnotations = roundHistory.map((move, i) => {
+      if (i % 2 !== 0) return null; // odd plies are the defender's automated replies
+      const before = cps[i];
+      const after = cps[i + 1];
+      if (before === null || after === null) return null;
+      const square = move.uci.slice(2, 4);
+      if (move.uci === bestUcis[i]) return { square, quality: 'best' as const };
+      const swing = (after - before) * sign;
+      if (swing <= -200) return { square, quality: 'blunder' as const };
+      if (swing <= -100) return { square, quality: 'mistake' as const };
+      if (swing <= -50) return { square, quality: 'inaccuracy' as const };
+      return { square, quality: 'good' as const };
+    });
+    annotationsReady = true;
+    applyMoveAnnotationForIndex(analysisIndex);
+  }
+
+  // The move that reaches analysisIndex is roundHistory[analysisIndex - 1]
+  // (analysisFens[0] is the pre-move position). Only show the badge while
+  // we're still on the original recorded line — the moment the player
+  // branches off (onAnalysisMove/playAnalysisLine), analysisSans stops
+  // matching roundHistory's SANs at that ply and the badge no longer means
+  // anything for the position now on the board.
+  function applyMoveAnnotationForIndex(index: number) {
+    const ply = index - 1;
+    const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
+    const annotation = onOriginalLine ? moveAnnotations[ply] : null;
+    engine.setMoveAnnotation(annotation?.square ?? null, annotation?.quality ?? null);
+  }
+
+  $: if (analysisMode) applyMoveAnnotationForIndex(analysisIndex);
 
   function loadAnalysisPosition(index: number) {
     analysisIndex = Math.max(0, Math.min(index, analysisFens.length - 1));
