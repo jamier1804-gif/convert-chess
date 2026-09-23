@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1",
-      "name": "Level 1 — Reach the Safe Corner: Ka1 Pa2 vs Ka3",
+      "name": "Level 1 — The Straight Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -316,7 +316,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2",
-      "name": "Level 2 — Reach the Safe Corner: Ka1 Pa2 vs Ka4",
+      "name": "Level 2 — The Cross-Counter Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
@@ -330,7 +330,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -654,7 +654,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a6-black-to-move-3",
-      "name": "Level 3 — Reach the Safe Corner: Ka1 Pa2 vs Ka6",
+      "name": "Level 3 — The Heavy Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a6, Black to move (draw)",
       "startFen": "8/8/k7/8/8/8/P7/K7 b - - 0 1",
@@ -676,7 +676,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a3."
         },
         {
           "ply": 3,
@@ -999,7 +999,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a7-black-to-move-4",
-      "name": "Level 4 — Reach the Safe Corner: Ka1 Pa2 vs Ka7",
+      "name": "Level 4 — The Quiet Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a7, Black to move (draw)",
       "startFen": "8/k7/8/8/8/8/P7/K7 b - - 0 1",
@@ -1021,7 +1021,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1323,7 +1323,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5",
-      "name": "Level 5 — Reach the Safe Corner: Ka1 Pa2 vs Ka8",
+      "name": "Level 5 — The Patient Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a8, Black to move (draw)",
       "startFen": "k7/8/8/8/8/8/P7/K7 b - - 0 1",
@@ -1345,7 +1345,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1563,7 +1563,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
-      "name": "Level 6 — Reach the Safe Corner: Ka1 Pa2 vs Kb3",
+      "name": "Level 6 — The Distant Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b3, White to move (draw)",
       "startFen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
@@ -1577,7 +1577,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kb1+."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1+."
         },
         {
           "ply": 2,
@@ -1880,7 +1880,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b7-white-to-move-7",
-      "name": "Level 7 — Reach the Safe Corner: Ka1 Pa2 vs Kb7",
+      "name": "Level 7 — The Narrow Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b7, White to move (draw)",
       "startFen": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
@@ -1894,7 +1894,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -2218,7 +2218,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-d4-white-to-move-8",
-      "name": "Level 8 — Reach the Safe Corner: Ka1 Pa2 vs Kd4",
+      "name": "Level 8 — The Wide Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d4, White to move (draw)",
       "startFen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
@@ -2232,7 +2232,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -2486,7 +2486,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
-      "name": "Level 9 — Reach the Safe Corner: Ka1 Pa2 vs Ke2",
+      "name": "Level 9 — The Hidden Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king e2, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/P3k3/K7 b - - 0 1",
@@ -2508,7 +2508,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
         },
         {
           "ply": 3,
@@ -2698,7 +2698,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
-      "name": "Level 10 — Reach the Safe Corner: Ka3 Pa2 vs Kb5",
+      "name": "Level 10 — The Bold Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king b5, Black to move (draw)",
       "startFen": "8/8/8/1k6/8/K7/P7/8 b - - 0 1",
@@ -2720,7 +2720,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb3."
         },
         {
           "ply": 3,
@@ -2959,7 +2959,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
-      "name": "Level 11 — Reach the Safe Corner: Ka3 Pa2 vs Ke5",
+      "name": "Level 11 — The Steady Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/K7/P7/8 b - - 0 1",
@@ -2981,7 +2981,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka4."
         },
         {
           "ply": 3,
@@ -3199,7 +3199,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
-      "name": "Level 12 — Reach the Safe Corner: Ka4 Pa2 vs Kb2",
+      "name": "Level 12 — The Sharp Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, Black to move (draw)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
@@ -3221,7 +3221,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
           "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb5."
         },
         {
           "ply": 3,
@@ -3382,7 +3382,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
-      "name": "Level 13 — Reach the Safe Corner: Kb2 Pa2 vs Kb4",
+      "name": "Level 13 — The Long Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
@@ -3396,7 +3396,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3685,7 +3685,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
-      "name": "Level 14 — Reach the Safe Corner: Kb3 Pa2 vs Kc5",
+      "name": "Level 14 — The Short Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
@@ -3699,7 +3699,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka3."
         },
         {
           "ply": 2,
@@ -3946,7 +3946,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
-      "name": "Level 15 — Reach the Safe Corner: Kb4 Pa2 vs Kc6",
+      "name": "Level 15 — The Central Corner Hold",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
@@ -3968,7 +3968,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -4193,7 +4193,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
-      "name": "Level 16 — Force the Pawn Through: Ka1 Pa2 vs Kc2",
+      "name": "Level 16 — The Flanking Rook-Pawn Break",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
@@ -4207,7 +4207,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a4."
         },
         {
           "ply": 2,
@@ -4410,7 +4410,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
-      "name": "Level 17 — Force the Pawn Through: Ka1 Pa2 vs Kd2",
+      "name": "Level 17 — The Timely Rook-Pawn Break",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
@@ -4424,7 +4424,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -4748,7 +4748,7 @@
     },
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
-      "name": "Level 18 — Force the Pawn Through: Ka3 Pa2 vs Ke3",
+      "name": "Level 18 — The Forcing Rook-Pawn Break",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
@@ -4762,7 +4762,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -5100,7 +5100,7 @@
     },
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
-      "name": "Level 19 — Force the Pawn Through: Ka4 Pa2 vs Kb2",
+      "name": "Level 19 — The Deep Rook-Pawn Break",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
@@ -5114,7 +5114,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -5410,7 +5410,7 @@
     },
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
-      "name": "Level 20 — Force the Pawn Through: Kb4 Pa2 vs Kb2",
+      "name": "Level 20 — The Clean Rook-Pawn Break",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
@@ -5424,7 +5424,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Rook pawns change the usual king-and-pawn rules because there is no room to outflank beyond the board edge. You can win this one, but only by starting with the right plan.\n\nPlay a3."
         },
         {
           "ply": 2,

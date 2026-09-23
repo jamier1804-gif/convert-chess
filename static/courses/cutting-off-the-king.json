@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--9",
-      "name": "Level 1 — Shut Out the King: Kf2 Rf1 Pf3 vs Kh5",
+      "name": "Level 1 — The Straight Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "f1g1",
           "fenBefore": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
           "fenAfter": "8/8/8/7k/8/5P2/5K2/6R1 b - - 1 1",
-          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg1."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rg1."
         },
         {
           "ply": 2,
@@ -282,7 +282,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-3--20",
-      "name": "Level 2 — Shut Out the King: Ke2 Re1 Pe3 vs Kh4",
+      "name": "Level 2 — The Cross-Counter Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
@@ -296,7 +296,7 @@
           "moveUci": "e2f3",
           "fenBefore": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
           "fenAfter": "8/8/8/8/7k/4PK2/8/4R3 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Kf3."
         },
         {
           "ply": 2,
@@ -575,7 +575,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--12",
-      "name": "Level 3 — Shut Out the King: Ke2 Re1 Pe3 vs Kg4 Rg8",
+      "name": "Level 3 — The Heavy Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
@@ -589,7 +589,7 @@
           "moveUci": "e1g1",
           "fenBefore": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
           "fenAfter": "6r1/8/8/8/6k1/4P3/4K3/6R1 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rg1+."
         },
         {
           "ply": 2,
@@ -885,7 +885,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--1",
-      "name": "Level 4 — Shut Out the King: Kd2 Rd1 Pd3 vs Kf4",
+      "name": "Level 4 — The Quiet Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
@@ -899,7 +899,7 @@
           "moveUci": "d1b1",
           "fenBefore": "8/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "8/8/8/8/5k2/3P4/3K4/1R6 b - - 1 1",
-          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rb1."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rb1."
         },
         {
           "ply": 2,
@@ -1203,7 +1203,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--2",
-      "name": "Level 5 — Shut Out the King: Ke2 Re1 Pe3 vs Kg4",
+      "name": "Level 5 — The Patient Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
@@ -1217,7 +1217,7 @@
           "moveUci": "e1h1",
           "fenBefore": "8/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
           "fenAfter": "8/8/8/8/6k1/4P3/4K3/7R b - - 1 1",
-          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rh1."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rh1."
         },
         {
           "ply": 2,
@@ -1521,7 +1521,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--3",
-      "name": "Level 6 — Shut Out the King: Kc2 Rc1 Pc3 vs Ke4",
+      "name": "Level 6 — The Distant Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
@@ -1535,7 +1535,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
           "fenAfter": "8/8/8/8/4k3/2P5/1K6/2R5 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1839,7 +1839,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--4",
-      "name": "Level 7 — Shut Out the King: Kf2 Rf1 Pf3 vs Kh4",
+      "name": "Level 7 — The Narrow Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1",
@@ -1853,7 +1853,7 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1",
           "fenAfter": "8/8/8/8/7k/5P2/4K3/5R2 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke2."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -2157,7 +2157,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--7",
-      "name": "Level 8 — Shut Out the King: Kd2 Rd1 Pd3 vs Kf5",
+      "name": "Level 8 — The Wide Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
@@ -2171,7 +2171,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "8/8/8/5k2/3P4/8/3K4/3R4 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay d4."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay d4."
         },
         {
           "ply": 2,
@@ -2475,7 +2475,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--8",
-      "name": "Level 9 — Shut Out the King: Kc2 Rc1 Pc3 vs Ke5",
+      "name": "Level 9 — The Hidden Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/4k3/8/2P5/2K5/2R5 w - - 0 1",
@@ -2489,7 +2489,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/4k3/8/2P5/2K5/2R5 w - - 0 1",
           "fenAfter": "8/8/8/4k3/8/2PK4/8/2R5 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kd3."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Kd3."
         },
         {
           "ply": 2,
@@ -2793,7 +2793,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--11",
-      "name": "Level 10 — Shut Out the King: Kd2 Rd1 Pd3 vs Kf4 Rf8",
+      "name": "Level 10 — The Bold Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
@@ -2807,7 +2807,7 @@
           "moveUci": "d1f1",
           "fenBefore": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "5r2/8/8/8/5k2/3P4/3K4/5R2 b - - 1 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rf1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rf1+."
         },
         {
           "ply": 2,
@@ -3111,7 +3111,7 @@
     },
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--13",
-      "name": "Level 11 — Shut Out the King: Kc2 Rc1 Pc3 vs Ke4 Re8",
+      "name": "Level 11 — The Steady Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
@@ -3125,7 +3125,7 @@
           "moveUci": "c1e1",
           "fenBefore": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
           "fenAfter": "4r3/8/8/8/4k3/2P5/2K5/4R3 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Re1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Re1+."
         },
         {
           "ply": 2,
@@ -3429,7 +3429,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--15",
-      "name": "Level 12 — Shut Out the King: Kd2 Rd1 Pd3 vs Kf5 Rf8",
+      "name": "Level 12 — The Sharp Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
@@ -3443,7 +3443,7 @@
           "moveUci": "d1f1",
           "fenBefore": "5r2/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "5r2/8/8/5k2/8/3P4/3K4/5R2 b - - 1 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Rf1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rf1+."
         },
         {
           "ply": 2,
@@ -3747,7 +3747,7 @@
     },
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--16",
-      "name": "Level 13 — Shut Out the King: Ke2 Re1 Pe3 vs Kg5 Rg8",
+      "name": "Level 13 — The Long Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/6k1/8/4P3/4K3/4R3 w - - 0 1",
@@ -3761,7 +3761,7 @@
           "moveUci": "e1g1",
           "fenBefore": "6r1/8/8/6k1/8/4P3/4K3/4R3 w - - 0 1",
           "fenAfter": "6r1/8/8/6k1/8/4P3/4K3/6R1 b - - 1 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Rg1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rg1+."
         },
         {
           "ply": 2,
@@ -4065,7 +4065,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--17",
-      "name": "Level 14 — Shut Out the King: Kf2 Rf1 Pf3 vs Kh5 Rh8",
+      "name": "Level 14 — The Short Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "7r/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
@@ -4079,7 +4079,7 @@
           "moveUci": "f1h1",
           "fenBefore": "7r/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
           "fenAfter": "7r/8/8/7k/8/5P2/5K2/7R b - - 1 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rh1+."
         },
         {
           "ply": 2,
@@ -4376,7 +4376,7 @@
     },
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--18",
-      "name": "Level 15 — Shut Out the King: Kf2 Rf1 Pf3 vs Kd5 Rd8",
+      "name": "Level 15 — The Central Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "3r4/8/8/3k4/8/5P2/5K2/5R2 w - - 0 1",
@@ -4390,7 +4390,7 @@
           "moveUci": "f1d1",
           "fenBefore": "3r4/8/8/3k4/8/5P2/5K2/5R2 w - - 0 1",
           "fenAfter": "3r4/8/8/3k4/8/5P2/5K2/3R4 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd1+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -4694,7 +4694,7 @@
     },
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-3--19",
-      "name": "Level 16 — Shut Out the King: Kd2 Rd1 Pd3 vs Kg4",
+      "name": "Level 16 — The Flanking Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
@@ -4708,7 +4708,7 @@
           "moveUci": "d1c1",
           "fenBefore": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "8/8/8/8/6k1/3P4/3K4/2R5 b - - 1 1",
-          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc1."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rc1."
         },
         {
           "ply": 2,
@@ -5012,7 +5012,7 @@
     },
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-2--5",
-      "name": "Level 17 — Shut Out the King: Kd1 Rb4 Pd2 vs Kc6",
+      "name": "Level 17 — The Timely Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
@@ -5026,7 +5026,7 @@
           "moveUci": "b4e4",
           "fenBefore": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
           "fenAfter": "8/8/2k5/8/4R3/8/3P4/3K4 b - - 1 1",
-          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Re4."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Re4."
         },
         {
           "ply": 2,
@@ -5330,7 +5330,7 @@
     },
     {
       "id": "rank-cutoff-e-file-pawn-on-rank-2-gap-2--6",
-      "name": "Level 18 — Shut Out the King: Ke1 Rg4 Pe2 vs Kd6",
+      "name": "Level 18 — The Forcing Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, e-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1",
@@ -5344,7 +5344,7 @@
           "moveUci": "g4g6",
           "fenBefore": "8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1",
           "fenAfter": "8/8/3k2R1/8/8/8/4P3/4K3 b - - 1 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg6+."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rg6+."
         },
         {
           "ply": 2,
@@ -5648,7 +5648,7 @@
     },
     {
       "id": "rank-cutoff-c-file-pawn-on-rank-2-gap-2--10",
-      "name": "Level 19 — Shut Out the King: Kc1 Rb4 Pc2 vs Kd6",
+      "name": "Level 19 — The Deep Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, c-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/1R6/8/2P5/2K5 w - - 0 1",
@@ -5662,7 +5662,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/3k4/8/1R6/8/2P5/2K5 w - - 0 1",
           "fenAfter": "8/8/3k4/8/R7/8/2P5/2K5 b - - 1 1",
-          "coachText": "Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Ra4."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Ra4."
         },
         {
           "ply": 2,
@@ -5966,7 +5966,7 @@
     },
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-3--14",
-      "name": "Level 20 — Shut Out the King: Kd1 Rb5 Pd2 vs Kc7",
+      "name": "Level 20 — The Clean Rook Barrier",
       "techniqueSummary": "Use your rook as a barrier to shut out the enemy king, then escort the passed pawn to promotion.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 3 — against a bare king",
       "startFen": "8/2k5/8/1R6/8/8/3P4/3K4 w - - 0 1",
@@ -5980,7 +5980,7 @@
           "moveUci": "b5f5",
           "fenBefore": "8/2k5/8/1R6/8/8/3P4/3K4 w - - 0 1",
           "fenAfter": "8/2k5/8/5R2/8/8/3P4/3K4 b - - 1 1",
-          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf5."
+          "coachText": "Before pushing the pawn, use the rook as a barrier and keep the defending king away from the action. You can win this one, but only by starting with the right plan.\n\nPlay Rf5."
         },
         {
           "ply": 2,

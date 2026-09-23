@@ -265,14 +265,14 @@
       radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
   }
 
-  .hero { padding: clamp(26px, 4vw, 44px) 0 24px; }
+  .hero { padding: clamp(26px, 4vw, 44px) 0 24px; display: flex; justify-content: center; }
 
   /* ── Hero ──────────────────────────────────────────────────────────────── */
-  .hero-copy { min-width: 0; max-width: 780px; }
+  .hero-copy { min-width: 0; max-width: 780px; text-align: center; }
   .connect-eyebrow { display: block; margin-bottom: 9px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero-copy h1 { margin: 0; max-width: 15ch; color: #f5f3ee; font-size: clamp(2.35rem, 4.6vw, 3.85rem); line-height: 1; letter-spacing: -0.05em; font-weight: 950; }
-  .hero-copy > p { max-width: 58ch; margin: 14px 0 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
-  .hero-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+  .hero-copy h1 { margin: 0 auto; max-width: 15ch; color: #f5f3ee; font-size: clamp(2.35rem, 4.6vw, 3.85rem); line-height: 1; letter-spacing: -0.05em; font-weight: 950; }
+  .hero-copy > p { max-width: 58ch; margin: 14px auto 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
+  .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .hero-cta, .hero-secondary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
   .hero-cta { color: #071009; background: #44cc44; }
   .hero-secondary { color: #cbc8c0; border: 1px solid #34322e; background: #151412; }

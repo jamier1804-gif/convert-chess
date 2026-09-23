@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
-      "name": "Level 1 — Find the Saving Resource: Ka1 Ra2 vs Kc3 Qc2",
+      "name": "Level 1 — The Straight Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
-          "coachText": "Play Rxc2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxc2+."
         },
         {
           "ply": 2,
@@ -190,7 +190,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-d-4",
-      "name": "Level 2 — Find the Saving Resource: Ka1 Ra2 vs Kd2 Qc2",
+      "name": "Level 2 — The Cross-Counter Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
@@ -204,7 +204,7 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1",
-          "coachText": "Play Rxc2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxc2+."
         },
         {
           "ply": 2,
@@ -374,7 +374,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
-      "name": "Level 3 — Find the Saving Resource: Ka1 Rb1 vs Kc3 Qb3",
+      "name": "Level 3 — The Heavy Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
@@ -388,7 +388,7 @@
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "coachText": "Play Rxb3+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxb3+."
         },
         {
           "ply": 2,
@@ -558,7 +558,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
-      "name": "Level 4 — Find the Saving Resource: Ka1 Rb1 vs Kd2 Qc1",
+      "name": "Level 4 — The Quiet Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
@@ -572,7 +572,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
-          "coachText": "Play Rxc1."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxc1."
         },
         {
           "ply": 2,
@@ -742,7 +742,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
-      "name": "Level 5 — Find the Saving Resource: Ka1 Ra2 vs Kc3 Qb3",
+      "name": "Level 5 — The Patient Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
@@ -756,7 +756,7 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
-          "coachText": "Play Rc2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rc2+."
         },
         {
           "ply": 2,
@@ -926,7 +926,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
-      "name": "Level 6 — Find the Saving Resource: Ka1 Ra2 vs Kd2 Qb3",
+      "name": "Level 6 — The Distant Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
@@ -940,7 +940,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
-          "coachText": "Play Rb2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rb2+."
         },
         {
           "ply": 2,
@@ -1110,7 +1110,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
-      "name": "Level 7 — Find the Saving Resource: Ka1 Ra2 vs Ka5 Qc2",
+      "name": "Level 7 — The Narrow Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
       "startFen": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
@@ -1124,7 +1124,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
           "fenAfter": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
-          "coachText": "Play Ra3+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ra3+."
         },
         {
           "ply": 2,
@@ -1294,7 +1294,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
-      "name": "Level 8 — Find the Saving Resource: Ka1 Rb1 vs Kc3 Qc2",
+      "name": "Level 8 — The Wide Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
@@ -1308,7 +1308,7 @@
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1",
-          "coachText": "Play Rb3+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rb3+."
         },
         {
           "ply": 2,
@@ -1478,7 +1478,7 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
-      "name": "Level 9 — Find the Saving Resource: Ka1 Rb1 vs Ke1 Qb3",
+      "name": "Level 9 — The Hidden Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
@@ -1492,7 +1492,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
-          "coachText": "Play Rc1+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rc1+."
         },
         {
           "ply": 2,
@@ -1662,7 +1662,7 @@
     },
     {
       "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
-      "name": "Level 10 — Find the Saving Resource: Ka1 Rb2 vs Kd2 Qb3",
+      "name": "Level 10 — The Bold Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
@@ -1676,7 +1676,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
-          "coachText": "Play Rc2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rc2+."
         },
         {
           "ply": 2,
@@ -1846,7 +1846,7 @@
     },
     {
       "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
-      "name": "Level 11 — Find the Saving Resource: Ka1 Ra3 vs Kd2 Qc2",
+      "name": "Level 11 — The Steady Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
@@ -1860,7 +1860,7 @@
           "moveUci": "a3a2",
           "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
-          "coachText": "Play Ra2."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ra2."
         },
         {
           "ply": 2,
@@ -2030,7 +2030,7 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
-      "name": "Level 12 — Find the Saving Resource: Ka1 Ra2 vs Ke1 Qb3",
+      "name": "Level 12 — The Sharp Saving Trick",
       "techniqueSummary": "Find the saving check, trade or stalemate that turns a lost-looking rook-versus-queen ending into a draw.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
@@ -2044,7 +2044,7 @@
           "moveUci": "a2e2",
           "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
-          "coachText": "Play Re2+."
+          "coachText": "You are under heavy pressure, but forcing checks or a stalemate net can save the position. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Re2+."
         },
         {
           "ply": 2,

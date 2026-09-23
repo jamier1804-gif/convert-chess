@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "knight-win-b5-pawn-knights-on-d5-c7-win-4",
-      "name": "Level 1 — Break the Blockade: Kb3 Nd5 Pb5 vs Ka8 Nc7",
+      "name": "Level 1 — The Straight Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b5 pawn, knights on d5/c7 (win)",
       "startFen": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "d5c7",
           "fenBefore": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
           "fenAfter": "k7/2N5/8/1P6/8/1K6/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc7+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc7+."
         },
         {
           "ply": 2,
@@ -273,7 +273,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-1",
-      "name": "Level 2 — Break the Blockade: Kd3 Nd4 Pb4 vs Ka7 Nc6",
+      "name": "Level 2 — The Cross-Counter Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -287,7 +287,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -610,7 +610,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-2",
-      "name": "Level 3 — Break the Blockade: Kd3 Nd4 Pb4 vs Kb8 Nc6",
+      "name": "Level 3 — The Heavy Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -624,7 +624,7 @@
           "moveUci": "d4c6",
           "fenBefore": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxc6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -961,7 +961,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-3",
-      "name": "Level 4 — Break the Blockade: Kb2 Nd4 Pb4 vs Ka7 Nc6",
+      "name": "Level 4 — The Quiet Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
@@ -975,7 +975,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxc6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-5",
-      "name": "Level 5 — Break the Blockade: Kb3 Nb4 Pd4 vs Kd8 Nc6",
+      "name": "Level 5 — The Patient Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
@@ -1312,7 +1312,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/1K6/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -1663,7 +1663,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-6",
-      "name": "Level 6 — Break the Blockade: Kd2 Nb4 Pd4 vs Kd8 Nc6",
+      "name": "Level 6 — The Distant Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
@@ -1677,7 +1677,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -2028,7 +2028,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-f4-e6-win-7",
-      "name": "Level 7 — Break the Blockade: Kd2 Nf4 Pd4 vs Kd8 Ne6",
+      "name": "Level 7 — The Narrow Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on f4/e6 (win)",
       "startFen": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
@@ -2042,7 +2042,7 @@
           "moveUci": "f4e6",
           "fenBefore": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/4N3/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxe6+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Nxe6+."
         },
         {
           "ply": 2,
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-1",
-      "name": "Level 8 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb7 Nb6",
+      "name": "Level 8 — The Wide Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -2428,7 +2428,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/1n6/1P6/8/3K4/1N6/8 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -2800,7 +2800,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-2",
-      "name": "Level 9 — Hold the Blockade: Kd3 Nb2 Pb4 vs Ka7 Nb6",
+      "name": "Level 9 — The Hidden Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -2814,7 +2814,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -3172,7 +3172,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-3",
-      "name": "Level 10 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kc7 Nb6",
+      "name": "Level 10 — The Bold Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3186,7 +3186,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/2k5/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -3558,7 +3558,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-4",
-      "name": "Level 11 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb8 Nb6",
+      "name": "Level 11 — The Steady Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3572,7 +3572,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/8/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -3944,7 +3944,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-5",
-      "name": "Level 12 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kc7 Nb7",
+      "name": "Level 12 — The Sharp Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3958,7 +3958,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1nk5/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4330,7 +4330,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-6",
-      "name": "Level 13 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb8 Nb7",
+      "name": "Level 13 — The Long Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4344,7 +4344,7 @@
           "moveUci": "d3c4",
           "fenBefore": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/1n6/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4695,7 +4695,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-7",
-      "name": "Level 14 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb7 Na6",
+      "name": "Level 14 — The Short Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4709,7 +4709,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -5081,7 +5081,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-8",
-      "name": "Level 15 — Hold the Blockade: Kd3 Nb2 Pb4 vs Ka7 Na6",
+      "name": "Level 15 — The Central Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -5095,7 +5095,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -5439,7 +5439,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-2",
-      "name": "Level 16 — Break the Blockade: Kb2 Bd4 Pb4 vs Kb8 Bb6",
+      "name": "Level 16 — The Flanking Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
@@ -5453,7 +5453,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Bxb6."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxb6."
         },
         {
           "ply": 2,
@@ -5741,7 +5741,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-1",
-      "name": "Level 17 — Break the Blockade: Kd3 Bd4 Pb4 vs Kb8 Bb6",
+      "name": "Level 17 — The Timely Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
@@ -5755,7 +5755,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxb6."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxb6."
         },
         {
           "ply": 2,
@@ -6085,7 +6085,7 @@
     },
     {
       "id": "bishop-win-e4-pawn-bishops-on-g4-e6-win-3",
-      "name": "Level 18 — Break the Blockade: Kc3 Bg4 Pe4 vs Ke8 Be6",
+      "name": "Level 18 — The Forcing Blockade Break",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "e4 pawn, bishops on g4/e6 (win)",
       "startFen": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
@@ -6099,7 +6099,7 @@
           "moveUci": "g4e6",
           "fenBefore": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
           "fenAfter": "4k3/8/4B3/8/4P3/2K5/8/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxe6."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. You can win this one, but only by starting with the right plan.\n\nPlay Bxe6."
         },
         {
           "ply": 2,
@@ -6422,7 +6422,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1",
-      "name": "Level 19 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb7 Bb6",
+      "name": "Level 19 — The Deep Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6436,7 +6436,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/1b6/8/1P6/2K5/1B6/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -6808,7 +6808,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-2",
-      "name": "Level 20 — Hold the Blockade: Kd3 Bb2 Pb4 vs Ka7 Bb6",
+      "name": "Level 20 — The Clean Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6822,7 +6822,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/k7/1b6/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -7173,7 +7173,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-3",
-      "name": "Level 21 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kc7 Bb6",
+      "name": "Level 21 — The Tactical Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7187,7 +7187,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/2k5/1b6/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4."
         },
         {
           "ply": 2,
@@ -7559,7 +7559,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-4",
-      "name": "Level 22 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb8 Bb6",
+      "name": "Level 22 — The Positional Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7573,7 +7573,7 @@
           "moveUci": "b2f6",
           "fenBefore": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/8/1b3B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf6."
         },
         {
           "ply": 2,
@@ -7945,7 +7945,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-5",
-      "name": "Level 23 — Hold the Blockade: Kd3 Bb2 Pb4 vs Ka7 Bb7",
+      "name": "Level 23 — The Edge Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7959,7 +7959,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/kb6/8/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bd4+."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4+."
         },
         {
           "ply": 2,
@@ -8303,7 +8303,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-6",
-      "name": "Level 24 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kc7 Bb7",
+      "name": "Level 24 — The Corner Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8317,7 +8317,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1bk5/8/8/1PK5/8/1B6/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -8689,7 +8689,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-7",
-      "name": "Level 25 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb8 Bb7",
+      "name": "Level 25 — The Last-Tempo Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8703,7 +8703,7 @@
           "moveUci": "d3e2",
           "fenBefore": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/1b6/8/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -9054,7 +9054,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-c6-draw-8",
-      "name": "Level 26 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb7 Bc6",
+      "name": "Level 26 — The Second-Wave Blockade",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/c6 (draw)",
       "startFen": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -9068,7 +9068,7 @@
           "moveUci": "b2f6",
           "fenBefore": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/2b2B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
+          "coachText": "The key question is whether the defending minor piece can blockade the pawn or be driven away. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf6."
         },
         {
           "ply": 2,

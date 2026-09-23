@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10",
-      "name": "Level 1 — Stop the Passed Pawn: Kc2 Bb6 vs Ka3 Pa2",
+      "name": "Level 1 — The Straight Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b6 (draw for White)",
       "startFen": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b6d4",
           "fenBefore": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/3B4/k7/p1K5/8 b - - 1 1",
-          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd4."
         },
         {
           "ply": 2,
@@ -142,7 +142,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11",
-      "name": "Level 2 — Stop the Passed Pawn: Kc2 Bc3 vs Ka3 Pa2",
+      "name": "Level 2 — The Cross-Counter Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c3 (draw for White)",
       "startFen": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
@@ -156,7 +156,7 @@
           "moveUci": "c3h8",
           "fenBefore": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
           "fenAfter": "7B/8/8/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh8."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bh8."
         },
         {
           "ply": 2,
@@ -271,7 +271,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8",
-      "name": "Level 3 — Stop the Passed Pawn: Kc2 Bb4 vs Ka3 Pa2",
+      "name": "Level 3 — The Heavy Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b4 (draw for White)",
       "startFen": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
@@ -285,7 +285,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/2B5/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bc5+."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bc5+."
         },
         {
           "ply": 2,
@@ -417,7 +417,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12",
-      "name": "Level 4 — Stop the Passed Pawn: Kc2 Bc5 vs Ka3 Pa2",
+      "name": "Level 4 — The Quiet Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c5 (draw for White)",
       "startFen": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
@@ -431,7 +431,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/3B4/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Bd6+."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bd6+."
         },
         {
           "ply": 2,
@@ -549,7 +549,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a5-draw-fo-3",
-      "name": "Level 5 — Stop the Passed Pawn: Kc2 Ba5 vs Ka3 Pa2",
+      "name": "Level 5 — The Patient Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a5 (draw for White)",
       "startFen": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
@@ -563,7 +563,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1B6/k7/p1K5/8 b - - 1 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Bb4+."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bb4+."
         },
         {
           "ply": 2,
@@ -705,7 +705,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-6",
-      "name": "Level 6 — Stop the Passed Pawn: Kc2 Bb1 vs Ka3 Pa2",
+      "name": "Level 6 — The Distant Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
@@ -719,7 +719,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -976,7 +976,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a1-draw-fo-1",
-      "name": "Level 7 — Stop the Passed Pawn: Kc2 Ba1 vs Ka3 Pa2",
+      "name": "Level 7 — The Narrow Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
@@ -990,7 +990,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/B7 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a4-draw-fo-2",
-      "name": "Level 8 — Stop the Passed Pawn: Ka1 Ba4 vs Ka3 Pa2",
+      "name": "Level 8 — The Wide Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a4 (draw for White)",
       "startFen": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
@@ -1279,7 +1279,7 @@
           "moveUci": "a4c2",
           "fenBefore": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p1B5/K7 b - - 1 1",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bc2."
         },
         {
           "ply": 2,
@@ -1554,7 +1554,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-4",
-      "name": "Level 9 — Stop the Passed Pawn: Ka1 Bb1 vs Ka3 Pa2",
+      "name": "Level 9 — The Hidden Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
@@ -1568,7 +1568,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B7/K7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxa2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -1871,7 +1871,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-5",
-      "name": "Level 10 — Stop the Passed Pawn: Kc2 Bb1 vs Ka1 Pa2",
+      "name": "Level 10 — The Bold Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
@@ -1885,7 +1885,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/B1K5/k7 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -2132,7 +2132,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b3-draw-fo-7",
-      "name": "Level 11 — Stop the Passed Pawn: Kc2 Bb3 vs Ka3 Pa2",
+      "name": "Level 11 — The Steady Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
@@ -2146,7 +2146,7 @@
           "moveUci": "b3a2",
           "fenBefore": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Bxa2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -2428,7 +2428,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b5-draw-fo-9",
-      "name": "Level 12 — Stop the Passed Pawn: Ka1 Bb5 vs Ka3 Pa2",
+      "name": "Level 12 — The Sharp Diagonal Blockade",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b5 (draw for White)",
       "startFen": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
@@ -2442,7 +2442,7 @@
           "moveUci": "b5f1",
           "fenBefore": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K4B2 b - - 1 1",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf1."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bf1."
         },
         {
           "ply": 2,
@@ -2745,7 +2745,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-7",
-      "name": "Level 13 — Break Through with the Pawn: Kd4 Pc5 vs Kb4 Ba3",
+      "name": "Level 13 — The Long Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
@@ -2759,7 +2759,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/8/1k1K4/b7/8/8 b - - 0 1",
-          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -2809,7 +2809,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-8",
-      "name": "Level 14 — Break Through with the Pawn: Ke5 Pc5 vs Kc4 Ba3",
+      "name": "Level 14 — The Short Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
@@ -2823,7 +2823,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/2k5/b7/8/8 b - - 0 1",
-          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -2932,7 +2932,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-9",
-      "name": "Level 15 — Break Through with the Pawn: Ke5 Pc5 vs Kb4 Ba3",
+      "name": "Level 15 — The Central Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
@@ -2946,7 +2946,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/1k6/b7/8/8 b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -3065,7 +3065,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-3",
-      "name": "Level 16 — Break Through with the Pawn: Kd1 Pc2 vs Kb1 Bb3",
+      "name": "Level 16 — The Flanking Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b3 (win for White)",
       "startFen": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
@@ -3079,7 +3079,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb3."
         },
         {
           "ply": 2,
@@ -3298,7 +3298,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-1",
-      "name": "Level 17 — Break Through with the Pawn: Kb1 Pc2 vs Kd1 Bb2",
+      "name": "Level 17 — The Timely Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
@@ -3312,7 +3312,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb2."
         },
         {
           "ply": 2,
@@ -3622,7 +3622,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-2",
-      "name": "Level 18 — Break Through with the Pawn: Ka2 Pc2 vs Kd1 Bb2",
+      "name": "Level 18 — The Forcing Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
@@ -3636,7 +3636,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb2."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb2."
         },
         {
           "ply": 2,
@@ -3918,7 +3918,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-4",
-      "name": "Level 19 — Break Through with the Pawn: Kd1 Pc2 vs Kb1 Bd3",
+      "name": "Level 19 — The Deep Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on d3 (win for White)",
       "startFen": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
@@ -3932,7 +3932,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/3P4/8/1k1K4 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd3."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxd3."
         },
         {
           "ply": 2,
@@ -4200,7 +4200,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-5",
-      "name": "Level 20 — Break Through with the Pawn: Ke3 Pc3 vs Kc2 Bb4",
+      "name": "Level 20 — The Clean Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c3 pawn queens despite the defending bishop on b4 (win for White)",
       "startFen": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
@@ -4214,7 +4214,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -4524,7 +4524,7 @@
     },
     {
       "id": "fails-white-c4-pawn-queens-despite-the-defendi-6",
-      "name": "Level 21 — Break Through with the Pawn: Ke4 Pc4 vs Kc3 Bb5",
+      "name": "Level 21 — The Tactical Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c4 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
@@ -4538,7 +4538,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1P6/4K3/2k5/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb5."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay cxb5."
         },
         {
           "ply": 2,
@@ -4855,7 +4855,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "Level 22 — Break Through with the Pawn: Kb4 Pc5 vs Kd4 Bb5",
+      "name": "Level 22 — The Positional Pawn Break",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
@@ -4869,7 +4869,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1KP5/3k4/8/8/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb5."
+          "coachText": "First read the pawn race and the bishop’s colour complex; one well-timed diagonal decides whether the pawn survives. You can win this one, but only by starting with the right plan.\n\nPlay Kxb5."
         },
         {
           "ply": 2,

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "c4-pawn-king-b7-vs-king-c8-triangulation-11",
-      "name": "Level 1 — Lose a Tempo to Win: Kb7 Pc4 vs Kc8",
+      "name": "Level 1 — The Straight Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king c8 — triangulation required",
       "startFen": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b7c6",
           "fenBefore": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -173,7 +173,7 @@
     },
     {
       "id": "c4-pawn-king-d5-vs-king-b7-triangulation-20",
-      "name": "Level 2 — Lose a Tempo to Win: Kd5 Pc4 vs Kb7",
+      "name": "Level 2 — The Cross-Counter Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king d5 vs king b7 — triangulation required",
       "startFen": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
@@ -187,7 +187,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -466,7 +466,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-d6-triangulation-19",
-      "name": "Level 3 — Lose a Tempo to Win: Kc7 Pc4 vs Kd6",
+      "name": "Level 3 — The Heavy Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king d6 — triangulation required",
       "startFen": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
@@ -480,7 +480,7 @@
           "moveUci": "c7b6",
           "fenBefore": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -708,7 +708,7 @@
     },
     {
       "id": "c4-pawn-king-a5-vs-king-d6-triangulation-2",
-      "name": "Level 4 — Lose a Tempo to Win: Ka5 Pc4 vs Kd6",
+      "name": "Level 4 — The Quiet Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
@@ -722,7 +722,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "c4-pawn-king-a6-vs-king-d6-triangulation-3",
-      "name": "Level 5 — Lose a Tempo to Win: Ka6 Pc4 vs Kd6",
+      "name": "Level 5 — The Patient Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a6 vs king d6 — triangulation required",
       "startFen": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
@@ -1086,7 +1086,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "c4-pawn-king-b7-vs-king-d6-triangulation-12",
-      "name": "Level 6 — Lose a Tempo to Win: Kb7 Pc4 vs Kd6",
+      "name": "Level 6 — The Distant Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king d6 — triangulation required",
       "startFen": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
@@ -1467,7 +1467,7 @@
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1851,7 +1851,7 @@
     },
     {
       "id": "c4-pawn-king-b4-vs-king-d6-triangulation-4",
-      "name": "Level 7 — Lose a Tempo to Win: Kb4 Pc4 vs Kd6",
+      "name": "Level 7 — The Narrow Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b4 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
@@ -1865,7 +1865,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -2280,7 +2280,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-c8-triangulation-16",
-      "name": "Level 8 — Lose a Tempo to Win: Kc6 Pc4 vs Kc8",
+      "name": "Level 8 — The Wide Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c8 — triangulation required",
       "startFen": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -2294,7 +2294,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay c5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -2646,7 +2646,7 @@
     },
     {
       "id": "c4-pawn-king-a5-vs-king-d7-triangulation-1",
-      "name": "Level 9 — Lose a Tempo to Win: Ka5 Pc4 vs Kd7",
+      "name": "Level 9 — The Hidden Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
@@ -2660,7 +2660,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -3076,7 +3076,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-c7-triangulation-5",
-      "name": "Level 10 — Lose a Tempo to Win: Kb5 Pc4 vs Kc7",
+      "name": "Level 10 — The Bold Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king c7 — triangulation required",
       "startFen": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
@@ -3090,7 +3090,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -3506,7 +3506,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-d7-triangulation-6",
-      "name": "Level 11 — Lose a Tempo to Win: Kb5 Pc4 vs Kd7",
+      "name": "Level 11 — The Steady Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
@@ -3520,7 +3520,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-d6-triangulation-7",
-      "name": "Level 12 — Lose a Tempo to Win: Kb5 Pc4 vs Kd6",
+      "name": "Level 12 — The Sharp Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
@@ -3957,7 +3957,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -4380,7 +4380,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-d7-triangulation-8",
-      "name": "Level 13 — Lose a Tempo to Win: Kb6 Pc4 vs Kd7",
+      "name": "Level 13 — The Long Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d7 — triangulation required",
       "startFen": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
@@ -4394,7 +4394,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb7."
         },
         {
           "ply": 2,
@@ -4817,7 +4817,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-c8-triangulation-9",
-      "name": "Level 14 — Lose a Tempo to Win: Kb6 Pc4 vs Kc8",
+      "name": "Level 14 — The Short Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king c8 — triangulation required",
       "startFen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
@@ -4831,7 +4831,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -5233,7 +5233,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-d6-triangulation-10",
-      "name": "Level 15 — Lose a Tempo to Win: Kb6 Pc4 vs Kd6",
+      "name": "Level 15 — The Central Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d6 — triangulation required",
       "startFen": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
@@ -5247,7 +5247,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay c5+."
         },
         {
           "ply": 2,
@@ -5670,7 +5670,7 @@
     },
     {
       "id": "c4-pawn-king-c5-vs-king-d6-triangulation-13",
-      "name": "Level 16 — Lose a Tempo to Win: Kc5 Pc4 vs Kd6",
+      "name": "Level 16 — The Flanking Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
@@ -5684,7 +5684,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -6023,7 +6023,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-c7-triangulation-14",
-      "name": "Level 17 — Lose a Tempo to Win: Kc6 Pc4 vs Kc7",
+      "name": "Level 17 — The Timely Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c7 — triangulation required",
       "startFen": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -6037,7 +6037,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -6348,7 +6348,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-b7-triangulation-15",
-      "name": "Level 18 — Lose a Tempo to Win: Kc6 Pc4 vs Kb7",
+      "name": "Level 18 — The Forcing Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king b7 — triangulation required",
       "startFen": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -6362,7 +6362,7 @@
           "moveUci": "c6d7",
           "fenBefore": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1k1K4/8/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kd7."
         },
         {
           "ply": 2,
@@ -6687,7 +6687,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-c8-triangulation-17",
-      "name": "Level 19 — Lose a Tempo to Win: Kc7 Pc4 vs Kc8",
+      "name": "Level 19 — The Deep Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king c8 — triangulation required",
       "startFen": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
@@ -6701,7 +6701,7 @@
           "moveUci": "c7d6",
           "fenBefore": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/3K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -6970,7 +6970,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-b6-triangulation-18",
-      "name": "Level 20 — Lose a Tempo to Win: Kc7 Pc4 vs Kb6",
+      "name": "Level 20 — The Clean Tempo Switch",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king b6 — triangulation required",
       "startFen": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
@@ -6984,7 +6984,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Both kings want the same critical squares, so losing a tempo is the only way to hand over the move. You can win this one, but only by starting with the right plan.\n\nPlay Kd6."
         },
         {
           "ply": 2,

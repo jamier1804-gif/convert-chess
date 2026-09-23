@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-1",
-      "name": "Level 1 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kc8 Qc7",
+      "name": "Level 1 — The Straight Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a5c7",
           "fenBefore": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/2Q5/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qxc7+."
         },
         {
           "ply": 2,
@@ -402,7 +402,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-2",
-      "name": "Level 2 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kb8 Qc7",
+      "name": "Level 2 — The Cross-Counter Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -416,7 +416,7 @@
           "moveUci": "a5c7",
           "fenBefore": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "1k6/2Q5/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qxc7+."
         },
         {
           "ply": 2,
@@ -798,7 +798,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-3",
-      "name": "Level 3 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kd8 Qc7",
+      "name": "Level 3 — The Heavy Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -812,7 +812,7 @@
           "moveUci": "a5a8",
           "fenBefore": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "Q2k4/2q5/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa8+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qa8+."
         },
         {
           "ply": 2,
@@ -1173,7 +1173,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-4",
-      "name": "Level 4 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kc8 Qc7",
+      "name": "Level 4 — The Quiet Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -1187,7 +1187,7 @@
           "moveUci": "a5c7",
           "fenBefore": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "2k5/2Q5/8/2P5/8/8/3K4/8 b - - 0 1",
-          "coachText": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxc7+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qxc7+."
         },
         {
           "ply": 2,
@@ -1569,7 +1569,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-5",
-      "name": "Level 5 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kb8 Qc8",
+      "name": "Level 5 — The Patient Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -1583,7 +1583,7 @@
           "moveUci": "a5b6",
           "fenBefore": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "1kq5/8/1Q6/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qb6+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qb6+."
         },
         {
           "ply": 2,
@@ -1930,7 +1930,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-6",
-      "name": "Level 6 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kd8 Qc8",
+      "name": "Level 6 — The Distant Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -1944,7 +1944,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2qk4/Q7/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa7."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qa7."
         },
         {
           "ply": 2,
@@ -2305,7 +2305,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-7",
-      "name": "Level 7 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kb8 Qc8",
+      "name": "Level 7 — The Narrow Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -2319,7 +2319,7 @@
           "moveUci": "a5b4",
           "fenBefore": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "1kq5/8/8/2P5/1Q6/8/3K4/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qb4+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qb4+."
         },
         {
           "ply": 2,
@@ -2666,7 +2666,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-8",
-      "name": "Level 8 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kd8 Qc8",
+      "name": "Level 8 — The Wide Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -2680,7 +2680,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "2qk4/Q7/8/2P5/8/8/3K4/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa7."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qa7."
         },
         {
           "ply": 2,
@@ -3041,7 +3041,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-a7-draw-9",
-      "name": "Level 9 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kb8 Qa7",
+      "name": "Level 9 — The Hidden Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (draw)",
       "startFen": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -3055,7 +3055,7 @@
           "moveUci": "a5a7",
           "fenBefore": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "1k6/Q7/8/2P5/8/8/3K4/8 b - - 0 1",
-          "coachText": "Before trading queens, always check the resulting pawn ending first — here, even up a pawn, the king and pawn ending on its own is just a draw. Play Qxa7+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qxa7+."
         },
         {
           "ply": 2,
@@ -3409,7 +3409,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-e7-draw-10",
-      "name": "Level 10 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kc8 Qe7",
+      "name": "Level 10 — The Bold Queen Save",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/e7 (draw)",
       "startFen": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -3423,7 +3423,7 @@
           "moveUci": "a5a8",
           "fenBefore": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "Q1k5/4q3/8/2P5/8/8/1K6/8 b - - 1 1",
-          "coachText": "The extra pawn isn't enough on its own — Black's checks keep coming, and there's no way to escape them without giving up the pawn (or worse) to trade queens off. Play Qa8+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qa8+."
         },
         {
           "ply": 2,
@@ -3791,7 +3791,7 @@
     },
     {
       "id": "win-c5-pawn-queens-a5-a7-win-1",
-      "name": "Level 11 — Convert the Extra Pawn: Kb2 Qa5 Pc5 vs Kc8 Qa7",
+      "name": "Level 11 — The Steady Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (win)",
       "startFen": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -3805,7 +3805,7 @@
           "moveUci": "a5a7",
           "fenBefore": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/Q7/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxa7."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxa7."
         },
         {
           "ply": 2,
@@ -3942,7 +3942,7 @@
     },
     {
       "id": "win-c5-pawn-queens-e5-e7-win-2",
-      "name": "Level 12 — Convert the Extra Pawn: Kb2 Qe5 Pc5 vs Kc8 Qe7",
+      "name": "Level 12 — The Sharp Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens e5/e7 (win)",
       "startFen": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
@@ -3956,7 +3956,7 @@
           "moveUci": "e5e7",
           "fenBefore": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
           "fenAfter": "2k5/4Q3/8/2P5/8/8/1K6/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxe7."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxe7."
         },
         {
           "ply": 2,
@@ -4107,7 +4107,7 @@
     },
     {
       "id": "win-d5-pawn-queens-d3-d2-win-5",
-      "name": "Level 13 — Convert the Extra Pawn: Ka4 Qd3 Pd5 vs Kd8 Qd2",
+      "name": "Level 13 — The Long Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
@@ -4121,7 +4121,7 @@
           "moveUci": "d3d2",
           "fenBefore": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
           "fenAfter": "3k4/8/8/3P4/K7/8/3Q4/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxd2."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxd2."
         },
         {
           "ply": 2,
@@ -4335,7 +4335,7 @@
     },
     {
       "id": "win-e5-pawn-queens-g5-g7-win-8",
-      "name": "Level 14 — Convert the Extra Pawn: Kb4 Qg5 Pe5 vs Ke8 Qg7",
+      "name": "Level 14 — The Short Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
@@ -4349,7 +4349,7 @@
           "moveUci": "g5g7",
           "fenBefore": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
           "fenAfter": "4k3/6Q1/8/4P3/1K6/8/8/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxg7."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxg7."
         },
         {
           "ply": 2,
@@ -4500,7 +4500,7 @@
     },
     {
       "id": "win-d5-pawn-queens-d3-d2-win-6",
-      "name": "Level 15 — Convert the Extra Pawn: Ka4 Qd3 Pd5 vs Kc8 Qd2",
+      "name": "Level 15 — The Central Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
@@ -4514,7 +4514,7 @@
           "moveUci": "d3d2",
           "fenBefore": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
           "fenAfter": "2k5/8/8/3P4/K7/8/3Q4/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxd2."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxd2."
         },
         {
           "ply": 2,
@@ -4738,7 +4738,7 @@
     },
     {
       "id": "win-e5-pawn-queens-e3-e2-win-10",
-      "name": "Level 16 — Convert the Extra Pawn: Kb4 Qe3 Pe5 vs Ke8 Qe2",
+      "name": "Level 16 — The Flanking Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens e3/e2 (win)",
       "startFen": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
@@ -4752,7 +4752,7 @@
           "moveUci": "e3e2",
           "fenBefore": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
           "fenAfter": "4k3/8/8/4P3/1K6/8/4Q3/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxe2."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxe2."
         },
         {
           "ply": 2,
@@ -5031,7 +5031,7 @@
     },
     {
       "id": "win-e5-pawn-queens-g5-g7-win-9",
-      "name": "Level 17 — Convert the Extra Pawn: Kb4 Qg5 Pe5 vs Kf8 Qg7",
+      "name": "Level 17 — The Timely Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
@@ -5045,7 +5045,7 @@
           "moveUci": "g5g7",
           "fenBefore": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
           "fenAfter": "5k2/6Q1/8/4P3/1K6/8/8/8 b - - 0 1",
-          "coachText": "Check the pawn ending before trading queens — here it's a clean win on its own, so simplifying is exactly right. Play Qxg7+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qxg7+."
         },
         {
           "ply": 2,
@@ -5329,7 +5329,7 @@
     },
     {
       "id": "win-d5-pawn-queens-b5-f7-win-3",
-      "name": "Level 18 — Convert the Extra Pawn: Ka4 Qb5 Pd5 vs Kd8 Qf7",
+      "name": "Level 18 — The Forcing Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens b5/f7 (win)",
       "startFen": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
@@ -5343,7 +5343,7 @@
           "moveUci": "b5b8",
           "fenBefore": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
           "fenAfter": "1Q1k4/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qb8+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qb8+."
         },
         {
           "ply": 2,
@@ -5629,7 +5629,7 @@
     },
     {
       "id": "win-d5-pawn-queens-f5-f7-win-4",
-      "name": "Level 19 — Convert the Extra Pawn: Ka4 Qf5 Pd5 vs Ke8 Qf7",
+      "name": "Level 19 — The Deep Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens f5/f7 (win)",
       "startFen": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
@@ -5643,7 +5643,7 @@
           "moveUci": "f5c8",
           "fenBefore": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
           "fenAfter": "2Q1k3/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qc8+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qc8+."
         },
         {
           "ply": 2,
@@ -6004,7 +6004,7 @@
     },
     {
       "id": "win-d5-pawn-queens-c4-f7-win-7",
-      "name": "Level 20 — Convert the Extra Pawn: Ka4 Qc4 Pd5 vs Ke8 Qf7",
+      "name": "Level 20 — The Clean Queen Conversion",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens c4/f7 (win)",
       "startFen": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
@@ -6018,7 +6018,7 @@
           "moveUci": "c4c8",
           "fenBefore": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
           "fenAfter": "2Q1k3/5q2/8/3P4/K7/8/8/8 b - - 1 1",
-          "coachText": "Keep the extra pawn's promotion threat alive and meet every check — eventually the checks run out and the pawn queens. Play Qc8+."
+          "coachText": "Queen endings turn on checks and king safety, so improve your queen before committing the pawn. You can win this one, but only by starting with the right plan.\n\nPlay Qc8+."
         },
         {
           "ply": 2,

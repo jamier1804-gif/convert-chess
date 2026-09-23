@@ -20,7 +20,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
           "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1",
-          "coachText": "Play Qe8+."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Qe8+."
         },
         {
           "ply": 2,
@@ -59,7 +59,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
           "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1",
-          "coachText": "Play Kd4."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -268,7 +268,7 @@
           "moveUci": "a1g7",
           "fenBefore": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
           "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1",
-          "coachText": "Play Qg7+."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Qg7+."
         },
         {
           "ply": 2,
@@ -630,7 +630,7 @@
           "moveUci": "g2g7",
           "fenBefore": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
           "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1",
-          "coachText": "Play Qg7+."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Qg7+."
         },
         {
           "ply": 2,
@@ -1009,7 +1009,7 @@
           "moveUci": "h6h7",
           "fenBefore": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
           "fenAfter": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1",
-          "coachText": "Play Qh7+."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Qh7+."
         },
         {
           "ply": 2,
@@ -1473,7 +1473,7 @@
           "moveUci": "g1e3",
           "fenBefore": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
           "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1",
-          "coachText": "Play Qe3."
+          "coachText": "The rook is resilient while it stays close to its king; your queen and king must separate them methodically. You can win this one, but only by starting with the right plan.\n\nPlay Qe3."
         },
         {
           "ply": 2,

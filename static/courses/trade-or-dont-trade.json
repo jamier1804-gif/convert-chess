@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-1",
-      "name": "Level 1 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc7 Ra6",
+      "name": "Level 1 — The Straight Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a2a6",
           "fenBefore": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -358,7 +358,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-2",
-      "name": "Level 2 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc8 Ra6",
+      "name": "Level 2 — The Cross-Counter Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
@@ -372,7 +372,7 @@
           "moveUci": "a2a6",
           "fenBefore": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -710,7 +710,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-3",
-      "name": "Level 3 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc7 Ra7",
+      "name": "Level 3 — The Heavy Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -724,7 +724,7 @@
           "moveUci": "a2a7",
           "fenBefore": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/R1k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa7+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa7+."
         },
         {
           "ply": 2,
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-4",
-      "name": "Level 4 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc8 Ra7",
+      "name": "Level 4 — The Quiet Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1076,7 +1076,7 @@
           "moveUci": "a2a7",
           "fenBefore": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/R7/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa7."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa7."
         },
         {
           "ply": 2,
@@ -1400,7 +1400,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-5",
-      "name": "Level 5 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc7 Ra8",
+      "name": "Level 5 — The Patient Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1414,7 +1414,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R7/2k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa8."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa8."
         },
         {
           "ply": 2,
@@ -1752,7 +1752,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-6",
-      "name": "Level 6 — Trade into the Win: Ka1 Ra2 Pb3 vs Kc8 Ra8",
+      "name": "Level 6 — The Distant Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
@@ -1766,7 +1766,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R1k5/8/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa8+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa8+."
         },
         {
           "ply": 2,
@@ -2083,7 +2083,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-7",
-      "name": "Level 7 — Trade into the Win: Ka1 Ra3 Pb3 vs Kc7 Ra6",
+      "name": "Level 7 — The Narrow Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
@@ -2097,7 +2097,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -2435,7 +2435,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-8",
-      "name": "Level 8 — Trade into the Win: Ka1 Ra3 Pb3 vs Kc8 Ra6",
+      "name": "Level 8 — The Wide Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
@@ -2449,7 +2449,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -2787,7 +2787,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-9",
-      "name": "Level 9 — Trade into the Win: Ka2 Ra3 Pb3 vs Kc7 Ra6",
+      "name": "Level 9 — The Hidden Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
@@ -2801,7 +2801,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -3139,7 +3139,7 @@
     },
     {
       "id": "b3-pawn-rooks-on-the-a-file-trading-wins-10",
-      "name": "Level 10 — Trade into the Win: Ka2 Ra3 Pb3 vs Kc8 Ra6",
+      "name": "Level 10 — The Bold Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "b3 pawn, rooks on the a-file — trading wins",
       "startFen": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
@@ -3153,7 +3153,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa6."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay Rxa6."
         },
         {
           "ply": 2,
@@ -3491,7 +3491,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-10",
-      "name": "Level 11 — Trade into the Win: Ke2 Rh2 Pf6 vs Kg8 Rh8",
+      "name": "Level 11 — The Steady Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
@@ -3505,7 +3505,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay f7+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
         },
         {
           "ply": 2,
@@ -3681,7 +3681,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-6",
-      "name": "Level 12 — Trade into the Win: Ke2 Rh3 Pf5 vs Kg7 Rh8",
+      "name": "Level 12 — The Sharp Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
@@ -3695,7 +3695,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/4K3/8 b - - 0 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -3956,7 +3956,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-1",
-      "name": "Level 13 — Trade into the Win: Ke1 Rh1 Pf5 vs Kg7 Rh8",
+      "name": "Level 13 — The Long Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
@@ -3970,7 +3970,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -4259,7 +4259,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-2",
-      "name": "Level 14 — Trade into the Win: Ke2 Rh1 Pf5 vs Kg7 Rh8",
+      "name": "Level 14 — The Short Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
@@ -4273,7 +4273,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -4562,7 +4562,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-3",
-      "name": "Level 15 — Trade into the Win: Ke1 Rh2 Pf5 vs Kg7 Rh8",
+      "name": "Level 15 — The Central Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
@@ -4576,7 +4576,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -4872,7 +4872,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-4",
-      "name": "Level 16 — Trade into the Win: Ke2 Rh2 Pf5 vs Kg7 Rh8",
+      "name": "Level 16 — The Flanking Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
@@ -4886,7 +4886,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -5182,7 +5182,7 @@
     },
     {
       "id": "f5-pawn-rooks-on-the-h-file-trading-thro-5",
-      "name": "Level 17 — Trade into the Win: Ke1 Rh3 Pf5 vs Kg7 Rh8",
+      "name": "Level 17 — The Timely Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f5 pawn, rooks on the h-file — trading throws it away",
       "startFen": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
@@ -5196,7 +5196,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/8/4K3 b - - 0 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay f6+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f6+."
         },
         {
           "ply": 2,
@@ -5499,7 +5499,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-7",
-      "name": "Level 18 — Trade into the Win: Ke1 Rh1 Pf6 vs Kg8 Rh8",
+      "name": "Level 18 — The Forcing Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
@@ -5513,7 +5513,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay f7+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
         },
         {
           "ply": 2,
@@ -5809,7 +5809,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-8",
-      "name": "Level 19 — Trade into the Win: Ke2 Rh1 Pf6 vs Kg8 Rh8",
+      "name": "Level 19 — The Deep Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
@@ -5823,7 +5823,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay f7+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
         },
         {
           "ply": 2,
@@ -6119,7 +6119,7 @@
     },
     {
       "id": "f6-pawn-rooks-on-the-h-file-trading-thro-9",
-      "name": "Level 20 — Trade into the Win: Ke1 Rh2 Pf6 vs Kg8 Rh8",
+      "name": "Level 20 — The Clean Winning Trade",
       "techniqueSummary": "Calculate the pawn ending before swapping rooks, because the same trade can win or throw the win away.",
       "distinctnessNote": "f6 pawn, rooks on the h-file — trading throws it away",
       "startFen": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",
@@ -6133,7 +6133,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay f7+."
+          "coachText": "Do not trade rooks automatically; first decide whether the resulting pawn ending is actually favourable. You can win this one, but only by starting with the right plan.\n\nPlay f7+."
         },
         {
           "ply": 2,

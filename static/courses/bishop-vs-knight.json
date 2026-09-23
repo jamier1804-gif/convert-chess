@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
-      "name": "Level 1 — Test the Minor Piece: Kb5 Nc3 Pa4 vs Ka8 Ba6",
+      "name": "Level 1 — The Straight Minor-Piece Test",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa6."
+          "coachText": "This ending is a test of reach against control: the bishop and knight want very different kinds of position. You can win this one, but only by starting with the right plan.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -113,7 +113,7 @@
     },
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-1",
-      "name": "Level 2 — Test the Minor Piece: Kb5 Nd4 Pa4 vs Ka8 Ba6",
+      "name": "Level 2 — The Cross-Counter Minor-Piece Test",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
@@ -127,7 +127,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P2N4/8/8/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa6."
+          "coachText": "This ending is a test of reach against control: the bishop and knight want very different kinds of position. You can win this one, but only by starting with the right plan.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -296,7 +296,7 @@
     },
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
-      "name": "Level 3 — Test the Minor Piece: Kb5 Ne3 Pa4 vs Ka8 Ba6",
+      "name": "Level 3 — The Heavy Minor-Piece Test",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
@@ -310,7 +310,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa6."
+          "coachText": "This ending is a test of reach against control: the bishop and knight want very different kinds of position. You can win this one, but only by starting with the right plan.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -479,7 +479,7 @@
     },
     {
       "id": "a4-pawn-with-a-bishop-this-wins-with-a-k-2",
-      "name": "Level 4 — Test the Minor Piece: Kb5 Bd4 Pa4 vs Ka7 Nb6",
+      "name": "Level 4 — The Quiet Minor-Piece Test",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a bishop this wins, with a knight in the same spot it only draws",
       "startFen": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
@@ -493,7 +493,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/PK6/3B4/8/8/8 b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "This ending is a test of reach against control: the bishop and knight want very different kinds of position. You can win this one, but only by starting with the right plan.\n\nPlay a5."
         },
         {
           "ply": 2,
@@ -702,7 +702,7 @@
     },
     {
       "id": "c4-pawn-with-a-knight-this-wins-with-a-b-5",
-      "name": "Level 5 — Test the Minor Piece: Kb5 Nd4 Pc4 vs Kc7 Bc6",
+      "name": "Level 5 — The Patient Minor-Piece Test",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "c4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
@@ -716,7 +716,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/2N5/1K6/2P5/8/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6."
+          "coachText": "This ending is a test of reach against control: the bishop and knight want very different kinds of position. You can win this one, but only by starting with the right plan.\n\nPlay Nxc6."
         },
         {
           "ply": 2,

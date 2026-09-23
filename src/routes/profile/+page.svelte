@@ -318,9 +318,11 @@
           {/each}
         </div>
 
-        <!-- Appearance is useful, but secondary to training. -->
-        <details class="preferences">
-          <summary><span>Appearance preferences</span><small>Pieces and board theme</small></summary>
+        <section class="preferences">
+          <div class="preferences-heading">
+            <span>Appearance preferences</span>
+            <small>Pieces and board theme</small>
+          </div>
           <div class="appearance-inline">
           <div class="settings-row">
             <div class="settings-label">Piece Style</div>
@@ -382,14 +384,12 @@
             </div>
           </div>
           </div>
-        </details>
+        </section>
       </div>
-
-    </div>
 
     <!-- ── ENDGAME ACCURACY BY TECHNIQUE ──────────────────────────────────── -->
     {#if endgameLoaded}
-      <section class="eg-stats">
+      <section class="eg-stats card">
         <h2 class="gs-title">Your endgame weaknesses</h2>
         <p class="eg-sub">
           First-try accuracy by specific technique, pooled across the minigames.
@@ -463,6 +463,7 @@
         {/if}
       </section>
     {/if}
+    </div>
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">
@@ -586,8 +587,9 @@
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px;
+    align-items: start;
   }
 
   /* Identity card */
@@ -785,13 +787,10 @@
   .cal-dot.active { background: #FF8800; border-color: #FF8800; box-shadow: 0 0 12px rgba(255,136,0,0.4); }
   .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
 
-  .preferences { margin-top: 2px; padding-top: 15px; border-top: 1px solid #25241f; }
-  .preferences summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #b7b4ac; cursor: pointer; list-style: none; font-size: 0.8rem; font-weight: 800; }
-  .preferences summary::-webkit-details-marker { display: none; }
-  .preferences summary small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
-  .preferences summary::after { content: '+'; color: #62db84; font-size: 1.05rem; line-height: 1; }
-  .preferences[open] summary::after { content: '−'; }
-  .appearance-inline { margin-top: 18px; display: flex; flex-direction: column; gap: 20px; }
+  .preferences { margin-top: 2px; padding-top: 18px; border-top: 1px solid #25241f; }
+  .preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #d2cfc7; font-size: 0.8rem; font-weight: 800; }
+  .preferences-heading small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
+  .appearance-inline { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 
   /* ── GAME STATS (one card per minigame) ───────────────────────────────────── */
@@ -799,7 +798,7 @@
   .gs-title { font-size: 1.4rem; font-weight: 900; color: #fff; margin: 0 0 16px; letter-spacing: -0.4px; }
 
   /* Endgame accuracy by type */
-  .eg-stats { margin-bottom: 28px; }
+  .eg-stats { margin: 0; }
   .eg-stats .gs-title { margin-bottom: 6px; }
   .eg-sub { font-size: 0.85rem; color: #8a8a92; margin: 0 0 16px; line-height: 1.5; }
 
@@ -935,7 +934,7 @@
     transition: border-color 0.15s, color 0.15s;
   }
   .piece-btn:hover { border-color: #444; color: #ccc; }
-  .piece-btn.active { border-color: #4a9eff; color: #fff; }
+  .piece-btn.active { border-color: #44cc44; color: #fff; background: rgba(68,204,68,0.08); }
   .piece-preview {
     width: 32px;
     height: 32px;

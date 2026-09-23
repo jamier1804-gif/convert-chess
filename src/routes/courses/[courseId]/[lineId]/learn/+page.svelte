@@ -13,6 +13,7 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete } from '$lib/courses/progress';
+  import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
@@ -39,6 +40,7 @@
   const engine = createTrainerEngine();
   let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
   let wrongAttempts = 0;
+  let visualNote: string | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -80,7 +82,10 @@
     }
     hintLevel = 0;
     wrongAttempts = 0;
-    engine.setAutoArrowsAndSquares([], []);
+    const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
+    const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
+    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+    visualNote = visuals?.note ?? null;
     engine.enableUserMoves();
     phase = 'prompt';
   }
@@ -108,6 +113,7 @@
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
     engine.setAutoArrowsAndSquares([], []);
+    visualNote = null;
     userStepNumber++;
     stepIndex++;
     engine.disableUserMoves();
@@ -250,6 +256,9 @@
               {:else if coachText}
                 <p>{coachText}</p>
               {/if}
+              {#if visualNote && phase === 'prompt'}
+                <span class="visual-note">{visualNote}</span>
+              {/if}
               {#if hintLevel >= 2 && step}
                 <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
               {/if}
@@ -311,6 +320,7 @@
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
+  .visual-note { display: block; margin-top: 12px; color: #b7d9a8; font-size: 0.78rem; line-height: 1.4; }
 
   .hint-btn { align-self: flex-start; }
 

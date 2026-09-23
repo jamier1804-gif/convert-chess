@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--6",
-      "name": "Level 1 — Stop the Pawn: Ke7 Qg4 vs Ke1 Pe2",
+      "name": "Level 1 — The Straight Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen g4 (win for White)",
       "startFen": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/8/4K3/8/6Q1/8/4p3/4k3 b - - 1 1",
-          "coachText": "Play Ke6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Ke6."
         },
         {
           "ply": 2,
@@ -246,7 +246,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--8",
-      "name": "Level 2 — Stop the Pawn: Ke7 Qh5 vs Ke1 Pe2",
+      "name": "Level 2 — The Cross-Counter Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen h5 (win for White)",
       "startFen": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
@@ -260,7 +260,7 @@
           "moveUci": "h5h2",
           "fenBefore": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/8/8/4p2Q/4k3 b - - 1 1",
-          "coachText": "Play Qh2."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qh2."
         },
         {
           "ply": 2,
@@ -537,7 +537,7 @@
     },
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d8--10",
-      "name": "Level 3 — Stop the Pawn: Kd8 Qd5 vs Kd1 Pd2",
+      "name": "Level 3 — The Heavy Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d8, queen d5 (win for White)",
       "startFen": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
@@ -551,7 +551,7 @@
           "moveUci": "d5c4",
           "fenBefore": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "3K4/8/8/8/2Q5/8/3p4/3k4 b - - 1 1",
-          "coachText": "Play Qc4."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc4."
         },
         {
           "ply": 2,
@@ -821,7 +821,7 @@
     },
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d7--2",
-      "name": "Level 4 — Stop the Pawn: Kd7 Qd5 vs Kd1 Pd2",
+      "name": "Level 4 — The Quiet Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d7, queen d5 (win for White)",
       "startFen": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
@@ -835,7 +835,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "8/3K4/2Q5/8/8/8/3p4/3k4 b - - 1 1",
-          "coachText": "Play Qc6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc6."
         },
         {
           "ply": 2,
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--5",
-      "name": "Level 5 — Stop the Pawn: Kb7 Qg4 vs Kb1 Pb2",
+      "name": "Level 5 — The Patient Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen g4 (win for White)",
       "startFen": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
@@ -1153,7 +1153,7 @@
           "moveUci": "g4g5",
           "fenBefore": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/8/6Q1/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "Play Qg5."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qg5."
         },
         {
           "ply": 2,
@@ -1456,7 +1456,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--1",
-      "name": "Level 6 — Stop the Pawn: Kb7 Qd5 vs Kb1 Pb2",
+      "name": "Level 6 — The Distant Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen d5 (win for White)",
       "startFen": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
@@ -1470,7 +1470,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/2Q5/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "Play Qc6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc6."
         },
         {
           "ply": 2,
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--3",
-      "name": "Level 7 — Stop the Pawn: Ke7 Qd5 vs Ke1 Pe2",
+      "name": "Level 7 — The Narrow Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen d5 (win for White)",
       "startFen": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
@@ -1824,7 +1824,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/3Q4/8/8/8/4p3/4k3 b - - 1 1",
-          "coachText": "Play Qd6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qd6."
         },
         {
           "ply": 2,
@@ -2178,7 +2178,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--4",
-      "name": "Level 8 — Stop the Pawn: Ke7 Qe4 vs Ke1 Pe2",
+      "name": "Level 8 — The Wide Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen e4 (win for White)",
       "startFen": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
@@ -2192,7 +2192,7 @@
           "moveUci": "e4a4",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/Q7/8/4p3/4k3 b - - 1 1",
-          "coachText": "Play Qa4."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qa4."
         },
         {
           "ply": 2,
@@ -2539,7 +2539,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--7",
-      "name": "Level 9 — Stop the Pawn: Kb7 Qh5 vs Kb1 Pb2",
+      "name": "Level 9 — The Hidden Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen h5 (win for White)",
       "startFen": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
@@ -2553,7 +2553,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/6Q1/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "Play Qg6+."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qg6+."
         },
         {
           "ply": 2,
@@ -2865,7 +2865,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b8--9",
-      "name": "Level 10 — Stop the Pawn: Kb8 Qd5 vs Kb1 Pb2",
+      "name": "Level 10 — The Bold Promotion Stopper",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b8, queen d5 (win for White)",
       "startFen": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
@@ -2879,7 +2879,7 @@
           "moveUci": "d5c4",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "1K6/8/8/8/2Q5/8/1p6/1k6 b - - 1 1",
-          "coachText": "Play Qc4."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. You can win this one, but only by starting with the right plan.\n\nPlay Qc4."
         },
         {
           "ply": 2,
@@ -3219,7 +3219,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--3",
-      "name": "Level 11 — Build the Pawn Fortress: Ka7 Qg4 vs Ka1 Pa2",
+      "name": "Level 11 — The Steady Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen g4 (draw for White)",
       "startFen": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
@@ -3233,7 +3233,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/K7/8/6Q1/8/p7/k7 b - - 1 1",
-          "coachText": "Play Ka6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka6."
         },
         {
           "ply": 2,
@@ -3313,7 +3313,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--1",
-      "name": "Level 12 — Build the Pawn Fortress: Ka7 Qd5 vs Ka1 Pa2",
+      "name": "Level 12 — The Sharp Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen d5 (draw for White)",
       "startFen": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
@@ -3327,7 +3327,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "Play Ka8."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka8."
         },
         {
           "ply": 2,
@@ -3445,7 +3445,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--7",
-      "name": "Level 13 — Build the Pawn Fortress: Ka8 Qh5 vs Ka1 Pa2",
+      "name": "Level 13 — The Long Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen h5 (draw for White)",
       "startFen": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
@@ -3459,7 +3459,7 @@
           "moveUci": "h5d5",
           "fenBefore": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "Play Qd5."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qd5."
         },
         {
           "ply": 2,
@@ -3573,7 +3573,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-b7--8",
-      "name": "Level 14 — Build the Pawn Fortress: Kb7 Qd5 vs Ka1 Pa2",
+      "name": "Level 14 — The Short Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king b7, queen d5 (draw for White)",
       "startFen": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
@@ -3587,7 +3587,7 @@
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "Play Ka8."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka8."
         },
         {
           "ply": 2,
@@ -3722,7 +3722,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--2",
-      "name": "Level 15 — Build the Pawn Fortress: Ka7 Qe4 vs Ka1 Pa2",
+      "name": "Level 15 — The Central Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen e4 (draw for White)",
       "startFen": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
@@ -3736,7 +3736,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/1K6/8/4Q3/8/p7/k7 b - - 1 1",
-          "coachText": "Play Kb6."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3881,7 +3881,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--5",
-      "name": "Level 16 — Build the Pawn Fortress: Ka8 Qe4 vs Ka1 Pa2",
+      "name": "Level 16 — The Flanking Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen e4 (draw for White)",
       "startFen": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
@@ -3895,7 +3895,7 @@
           "moveUci": "e4g2",
           "fenBefore": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/8/8/8/p5Q1/k7 b - - 1 1",
-          "coachText": "Play Qg2."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qg2."
         },
         {
           "ply": 2,
@@ -4057,7 +4057,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--4",
-      "name": "Level 17 — Build the Pawn Fortress: Ka7 Qh5 vs Ka1 Pa2",
+      "name": "Level 17 — The Timely Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen h5 (draw for White)",
       "startFen": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
@@ -4071,7 +4071,7 @@
           "moveUci": "h5d5",
           "fenBefore": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "8/K7/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "Play Qd5."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qd5."
         },
         {
           "ply": 2,
@@ -4253,7 +4253,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--6",
-      "name": "Level 18 — Build the Pawn Fortress: Ka8 Qg4 vs Ka1 Pa2",
+      "name": "Level 18 — The Forcing Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen g4 (draw for White)",
       "startFen": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
@@ -4267,7 +4267,7 @@
           "moveUci": "g4g5",
           "fenBefore": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/6Q1/8/8/p7/k7 b - - 1 1",
-          "coachText": "Play Qg5."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qg5."
         },
         {
           "ply": 2,
@@ -4551,7 +4551,7 @@
     },
     {
       "id": "bishop-pawn-draw-1",
-      "name": "Level 19 — Build the Pawn Fortress: Ke8 Qa8 vs Ka2 Pb2",
+      "name": "Level 19 — The Deep Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "A b-file (bishop) pawn with the defending king on a1 — the drawing zone exists here too, not just for rook pawns, but needs this specific king square.",
       "startFen": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
@@ -4565,7 +4565,7 @@
           "moveUci": "a8b8",
           "fenBefore": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
           "fenAfter": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1",
-          "coachText": "Play Qb8."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qb8."
         },
         {
           "ply": 2,
@@ -4604,7 +4604,7 @@
     },
     {
       "id": "bishop-pawn-draw-2",
-      "name": "Level 20 — Build the Pawn Fortress: Ke5 Qh5 vs Ka1 Pb2",
+      "name": "Level 20 — The Clean Pawn Fortress",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "Same bishop-pawn drawing setup with the attacking king centralised instead of in the corner — confirms the draw doesn't depend on the attacking king's exact square once it's too far to help.",
       "startFen": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
@@ -4618,7 +4618,7 @@
           "moveUci": "h5h3",
           "fenBefore": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
           "fenAfter": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1",
-          "coachText": "Play Qh3."
+          "coachText": "The pawn is one step from promotion, but repeated checks can force its king onto the wrong square. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Qh3."
         },
         {
           "ply": 2,

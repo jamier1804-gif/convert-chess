@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a8-dark-squared--1",
-      "name": "Level 1 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Ka8",
+      "name": "Level 1 — The Straight Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bg5."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
         },
         {
           "ply": 2,
@@ -232,7 +232,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a7-dark-squared--2",
-      "name": "Level 2 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Ka7",
+      "name": "Level 2 — The Cross-Counter Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
@@ -246,7 +246,7 @@
           "moveUci": "c1g5",
           "fenBefore": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/k7/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bg5."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
         },
         {
           "ply": 2,
@@ -472,7 +472,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b8-dark-squared--3",
-      "name": "Level 3 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Kb8",
+      "name": "Level 3 — The Heavy Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — dark-squared bishop is draw",
       "startFen": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
@@ -486,7 +486,7 @@
           "moveUci": "a1b2",
           "fenBefore": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "1k6/8/8/8/8/P7/1K6/2B5 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -712,7 +712,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b7-dark-squared--4",
-      "name": "Level 4 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Kb7",
+      "name": "Level 4 — The Quiet Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — dark-squared bishop is draw",
       "startFen": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
@@ -726,7 +726,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -973,7 +973,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a6-dark-squared--5",
-      "name": "Level 5 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Ka6",
+      "name": "Level 5 — The Patient Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — dark-squared bishop is draw",
       "startFen": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
@@ -987,7 +987,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/K7/2B5 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka2."
         },
         {
           "ply": 2,
@@ -1220,7 +1220,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b6-dark-squared--6",
-      "name": "Level 6 — Hold the Wrong-Bishop Draw: Ka1 Bc1 Pa3 vs Kb6",
+      "name": "Level 6 — The Distant Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — dark-squared bishop is draw",
       "startFen": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
@@ -1234,7 +1234,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -1488,7 +1488,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a8-dark-squared--7",
-      "name": "Level 7 — Hold the Wrong-Bishop Draw: Ka2 Bc1 Pa3 vs Ka8",
+      "name": "Level 7 — The Narrow Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
@@ -1502,7 +1502,7 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/K7/8 b - - 1 1",
-          "coachText": "Keep the bishop active and make every diagonal do more than one job.\n\nPlay Bg5."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Bg5."
         },
         {
           "ply": 2,
@@ -1714,7 +1714,7 @@
     },
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a7-dark-squared--8",
-      "name": "Level 8 — Hold the Wrong-Bishop Draw: Ka2 Bc1 Pa3 vs Ka7",
+      "name": "Level 8 — The Wide Wrong-Bishop Fortress",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
@@ -1728,7 +1728,7 @@
           "moveUci": "a2a1",
           "fenBefore": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "8/k7/8/8/8/P7/8/K1B5 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka1."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ka1."
         },
         {
           "ply": 2,
@@ -1954,7 +1954,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a8-light-squared-1",
-      "name": "Level 9 — Control the Queening Square: Ka1 Bd1 Pa3 vs Ka8",
+      "name": "Level 9 — The Hidden Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
@@ -1968,7 +1968,7 @@
           "moveUci": "d1f3",
           "fenBefore": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P4B2/8/K7 b - - 1 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Bf3+."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bf3+."
         },
         {
           "ply": 2,
@@ -2271,7 +2271,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a7-light-squared-2",
-      "name": "Level 10 — Control the Queening Square: Ka1 Bd1 Pa3 vs Ka7",
+      "name": "Level 10 — The Bold Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
@@ -2285,7 +2285,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay a4."
         },
         {
           "ply": 2,
@@ -2616,7 +2616,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b8-light-squared-3",
-      "name": "Level 11 — Control the Queening Square: Ka1 Bd1 Pa3 vs Kb8",
+      "name": "Level 11 — The Steady Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — light-squared bishop is win",
       "startFen": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
@@ -2630,7 +2630,7 @@
           "moveUci": "a3a4",
           "fenBefore": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "1k6/8/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay a4."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay a4."
         },
         {
           "ply": 2,
@@ -2947,7 +2947,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b7-light-squared-4",
-      "name": "Level 12 — Control the Queening Square: Ka1 Bd1 Pa3 vs Kb7",
+      "name": "Level 12 — The Sharp Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — light-squared bishop is win",
       "startFen": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
@@ -2961,7 +2961,7 @@
           "moveUci": "d1b3",
           "fenBefore": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bb3."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bb3."
         },
         {
           "ply": 2,
@@ -3299,7 +3299,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a6-light-squared-5",
-      "name": "Level 13 — Control the Queening Square: Ka1 Bd1 Pa3 vs Ka6",
+      "name": "Level 13 — The Long Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — light-squared bishop is win",
       "startFen": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
@@ -3313,7 +3313,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/4B3/K7 b - - 1 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Be2+."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Be2+."
         },
         {
           "ply": 2,
@@ -3644,7 +3644,7 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b6-light-squared-6",
-      "name": "Level 14 — Control the Queening Square: Ka1 Bd1 Pa3 vs Kb6",
+      "name": "Level 14 — The Short Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — light-squared bishop is win",
       "startFen": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
@@ -3658,7 +3658,7 @@
           "moveUci": "d1b3",
           "fenBefore": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bb3."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Bb3."
         },
         {
           "ply": 2,
@@ -3996,7 +3996,7 @@
     },
     {
       "id": "win-a3-pawn-king-a2-vs-king-a8-light-squared-7",
-      "name": "Level 15 — Control the Queening Square: Ka2 Bd1 Pa3 vs Ka8",
+      "name": "Level 15 — The Central Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
@@ -4010,7 +4010,7 @@
           "moveUci": "a2b2",
           "fenBefore": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P7/1K6/3B4 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -4313,7 +4313,7 @@
     },
     {
       "id": "win-a3-pawn-king-a2-vs-king-a7-light-squared-8",
-      "name": "Level 16 — Control the Queening Square: Ka2 Bd1 Pa3 vs Ka7",
+      "name": "Level 16 — The Flanking Corner Conversion",
       "techniqueSummary": "Check whether the bishop controls the rook pawn’s promotion square; the wrong-coloured bishop cannot force the king out.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
@@ -4327,7 +4327,7 @@
           "moveUci": "d1a4",
           "fenBefore": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/B7/P7/K7/8 b - - 1 1",
-          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Ba4."
+          "coachText": "The rook pawn and bishop colour decide the result before calculation: the corner square is the whole story. You can win this one, but only by starting with the right plan.\n\nPlay Ba4."
         },
         {
           "ply": 2,

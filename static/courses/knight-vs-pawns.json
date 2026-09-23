@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7",
-      "name": "Level 1 — Catch the Passed Pawn: Kc2 Nb2 vs Ka3 Pa2",
+      "name": "Level 1 — The Straight Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b2 (draw for White)",
       "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b2c4",
           "fenBefore": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Nc4+."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc4+."
         },
         {
           "ply": 2,
@@ -145,7 +145,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
-      "name": "Level 2 — Catch the Passed Pawn: Kc2 Nb1 vs Ka3 Pa2",
+      "name": "Level 2 — The Cross-Counter Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
@@ -159,7 +159,7 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1",
-          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kc1+."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc1+."
         },
         {
           "ply": 2,
@@ -349,7 +349,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a1-draw-fo-1",
-      "name": "Level 3 — Catch the Passed Pawn: Kc2 Na1 vs Ka3 Pa2",
+      "name": "Level 3 — The Heavy Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
@@ -363,7 +363,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/N7 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -563,7 +563,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9",
-      "name": "Level 4 — Catch the Passed Pawn: Kc2 Nb3 vs Ka3 Pa2",
+      "name": "Level 4 — The Quiet Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
@@ -577,7 +577,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/kNK5/p7/8 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -793,7 +793,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-2",
-      "name": "Level 5 — Catch the Passed Pawn: Ka1 Na4 vs Ka3 Pa2",
+      "name": "Level 5 — The Patient Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
@@ -807,7 +807,7 @@
           "moveUci": "a4b6",
           "fenBefore": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/1N6/8/8/k7/p7/K7 b - - 1 1",
-          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nb6."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nb6."
         },
         {
           "ply": 2,
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-3",
-      "name": "Level 6 — Catch the Passed Pawn: Kc2 Na4 vs Ka1 Pa2",
+      "name": "Level 6 — The Distant Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
@@ -1096,7 +1096,7 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/8/p2K4/k7 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kd2."
         },
         {
           "ply": 2,
@@ -1329,7 +1329,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a5-draw-fo-4",
-      "name": "Level 7 — Catch the Passed Pawn: Kc2 Na5 vs Ka3 Pa2",
+      "name": "Level 7 — The Narrow Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a5 (draw for White)",
       "startFen": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
@@ -1343,7 +1343,7 @@
           "moveUci": "a5c4",
           "fenBefore": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc4+."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc4+."
         },
         {
           "ply": 2,
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a6-draw-fo-5",
-      "name": "Level 8 — Catch the Passed Pawn: Ka1 Na6 vs Ka3 Pa2",
+      "name": "Level 8 — The Wide Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a6 (draw for White)",
       "startFen": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
@@ -1611,7 +1611,7 @@
           "moveUci": "a6c5",
           "fenBefore": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/2N5/8/k7/p7/K7 b - - 1 1",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc5."
         },
         {
           "ply": 2,
@@ -1907,7 +1907,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-8",
-      "name": "Level 9 — Catch the Passed Pawn: Ka1 Nb3 vs Ka3 Pa2",
+      "name": "Level 9 — The Hidden Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
@@ -1921,7 +1921,7 @@
           "moveUci": "b3c1",
           "fenBefore": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K1N5 b - - 1 1",
-          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nc1."
         },
         {
           "ply": 2,
@@ -2203,7 +2203,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-10",
-      "name": "Level 10 — Catch the Passed Pawn: Ka1 Nb4 vs Ka3 Pa2",
+      "name": "Level 10 — The Bold Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
@@ -2217,7 +2217,7 @@
           "moveUci": "b4d3",
           "fenBefore": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k2N4/p7/K7 b - - 1 1",
-          "coachText": "Use the knight’s jump to cover several threats at once.\n\nPlay Nd3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nd3."
         },
         {
           "ply": 2,
@@ -2513,7 +2513,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-11",
-      "name": "Level 11 — Catch the Passed Pawn: Kc2 Nb4 vs Ka1 Pa2",
+      "name": "Level 11 — The Steady Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
@@ -2527,7 +2527,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/1N6/2K5/p7/k7 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -2774,7 +2774,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-12",
-      "name": "Level 12 — Catch the Passed Pawn: Kc2 Nb4 vs Ka3 Pa2",
+      "name": "Level 12 — The Sharp Knight Blockade",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
@@ -2788,7 +2788,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/N1K5/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxa2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Nxa2."
         },
         {
           "ply": 2,
@@ -3063,7 +3063,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4",
-      "name": "Level 13 — Catch the Passed Pawn: Kc3 Nd3 vs Ka2 Pa3",
+      "name": "Level 13 — The Long Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on d3 (win for White)",
       "startFen": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
@@ -3077,7 +3077,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3127,7 +3127,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-a4-win-for-1",
-      "name": "Level 14 — Catch the Passed Pawn: Kc3 Na4 vs Ka2 Pa3",
+      "name": "Level 14 — The Short Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on a4 (win for White)",
       "startFen": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
@@ -3141,7 +3141,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/p7/k1K5/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3225,7 +3225,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b1-win-for-2",
-      "name": "Level 15 — Catch the Passed Pawn: Kc3 Nb1 vs Ka2 Pa3",
+      "name": "Level 15 — The Central Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
@@ -3239,7 +3239,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p7/k1K5/1N6 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3357,7 +3357,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b3-win-for-3",
-      "name": "Level 16 — Catch the Passed Pawn: Kc3 Nb3 vs Ka2 Pa3",
+      "name": "Level 16 — The Flanking Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
@@ -3371,7 +3371,7 @@
           "moveUci": "b3d2",
           "fenBefore": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p1K5/k2N4/8 b - - 1 1",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -3489,7 +3489,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-3",
-      "name": "Level 17 — Catch the Passed Pawn: Kc5 Pa5 vs Ka4 Nb6",
+      "name": "Level 17 — The Timely Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
@@ -3503,7 +3503,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay axb6."
         },
         {
           "ply": 2,
@@ -3668,7 +3668,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "Level 18 — Catch the Passed Pawn: Ka5 Pc5 vs Kd4 Nb6",
+      "name": "Level 18 — The Forcing Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
@@ -3682,7 +3682,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay cxb6."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb6."
         },
         {
           "ply": 2,
@@ -3910,7 +3910,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-4",
-      "name": "Level 19 — Catch the Passed Pawn: Kc5 Pa5 vs Ka4 Nd8",
+      "name": "Level 19 — The Deep Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on d8 (win for White)",
       "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
@@ -3924,7 +3924,7 @@
           "moveUci": "a5a6",
           "fenBefore": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay a6."
         },
         {
           "ply": 2,
@@ -4043,7 +4043,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-7",
-      "name": "Level 20 — Catch the Passed Pawn: Kd2 Pc3 vs Kb2 Nb4",
+      "name": "Level 20 — The Clean Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
@@ -4057,7 +4057,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -4260,7 +4260,7 @@
     },
     {
       "id": "fails-white-a2-pawn-queens-despite-the-defendi-1",
-      "name": "Level 21 — Catch the Passed Pawn: Kc2 Pa2 vs Ka1 Nb3",
+      "name": "Level 21 — The Tactical Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
@@ -4274,7 +4274,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1K6/P7/k7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb3."
         },
         {
           "ply": 2,
@@ -4489,7 +4489,7 @@
     },
     {
       "id": "fails-white-a3-pawn-queens-despite-the-defendi-2",
-      "name": "Level 22 — Catch the Passed Pawn: Kc3 Pa3 vs Ka2 Nb4",
+      "name": "Level 22 — The Positional Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
@@ -4503,7 +4503,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/k7/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb4."
         },
         {
           "ply": 2,
@@ -4771,7 +4771,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-5",
-      "name": "Level 23 — Catch the Passed Pawn: Ka2 Pc2 vs Kd1 Nb1",
+      "name": "Level 23 — The Edge Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
@@ -4785,7 +4785,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/2P5/1K1k4 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxb1."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb1."
         },
         {
           "ply": 2,
@@ -5046,7 +5046,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-6",
-      "name": "Level 24 — Catch the Passed Pawn: Kd1 Pc2 vs Kb1 Nb3",
+      "name": "Level 24 — The Corner Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
@@ -5060,7 +5060,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb3."
         },
         {
           "ply": 2,
@@ -5321,7 +5321,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-8",
-      "name": "Level 25 — Catch the Passed Pawn: Ke3 Pc3 vs Kc2 Nb4",
+      "name": "Level 25 — The Last-Tempo Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
@@ -5335,7 +5335,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb4."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -5645,7 +5645,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-9",
-      "name": "Level 26 — Catch the Passed Pawn: Ka3 Pc3 vs Kd2 Nb4",
+      "name": "Level 26 — The Second-Wave Knight Hunt",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",
@@ -5659,7 +5659,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/2P5/3k4/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
+          "coachText": "The knight must catch the pawn by controlling its route rather than chasing directly behind it. You can win this one, but only by starting with the right plan.\n\nPlay Kxb4."
         },
         {
           "ply": 2,

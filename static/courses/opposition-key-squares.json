@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5",
-      "name": "Level 1 — Win the Opposition: Kd6 Pe5 vs Kd8",
+      "name": "Level 1 — The Straight Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d6 vs king d8, White to move (win)",
       "startFen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "e5e6",
           "fenBefore": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
           "fenAfter": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
-          "coachText": "No need to get fancy yet — keep it protected and move it up.\n\nPlay e6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay e6."
         },
         {
           "ply": 2,
@@ -241,7 +241,7 @@
     },
     {
       "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
-      "name": "Level 2 — Win the Opposition: Kd6 Pe5 vs Kf8",
+      "name": "Level 2 — The Cross-Counter Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d6 vs king f8, White to move (win)",
       "startFen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
@@ -255,7 +255,7 @@
           "moveUci": "e5e6",
           "fenBefore": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
           "fenAfter": "5k2/8/3KP3/8/8/8/8/8 b - - 0 1",
-          "coachText": "Push while your king controls the squares that matter.\n\nPlay e6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay e6."
         },
         {
           "ply": 2,
@@ -500,7 +500,7 @@
     },
     {
       "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11",
-      "name": "Level 3 — Win the Opposition: Kd6 Pc4 vs Kc8",
+      "name": "Level 3 — The Heavy Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c4 pawn, king d6 vs king c8, White to move (win)",
       "startFen": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
@@ -514,7 +514,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/3K4/2P5/8/8/8/8 b - - 0 1",
-          "coachText": "The king stays close enough to escort it all the way.\n\nPlay c5."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -738,7 +738,7 @@
     },
     {
       "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8",
-      "name": "Level 4 — Win the Opposition: Kf6 Pf5 vs Kf8",
+      "name": "Level 4 — The Quiet Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f5 pawn, king f6 vs king f8, White to move (win)",
       "startFen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
@@ -752,7 +752,7 @@
           "moveUci": "f6g6",
           "fenBefore": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
           "fenAfter": "5k2/8/6K1/5P2/8/8/8/8 b - - 1 1",
-          "coachText": "We're changing the angle, not giving up the plan.\n\nPlay Kg6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Kg6."
         },
         {
           "ply": 2,
@@ -968,7 +968,7 @@
     },
     {
       "id": "win-e3-pawn-king-e4-vs-king-e7-white-to-move-1",
-      "name": "Level 5 — Win the Opposition: Ke4 Pe3 vs Ke7",
+      "name": "Level 5 — The Patient Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1",
@@ -982,7 +982,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1",
           "fenAfter": "8/4k3/8/4K3/8/4P3/8/8 b - - 1 1",
-          "coachText": "This is how opposition turns one square of progress into the whole position.\n\nPlay Ke5."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Ke5."
         },
         {
           "ply": 2,
@@ -1320,7 +1320,7 @@
     },
     {
       "id": "win-e3-pawn-king-e4-vs-king-f6-white-to-move-2",
-      "name": "Level 6 — Win the Opposition: Ke4 Pe3 vs Kf6",
+      "name": "Level 6 — The Distant Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king f6, White to move (win)",
       "startFen": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
@@ -1334,7 +1334,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
           "fenAfter": "8/8/5k2/8/5K2/4P3/8/8 b - - 1 1",
-          "coachText": "This sidestep keeps the opposition fight alive and starts the outflank.\n\nPlay Kf4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Kf4."
         },
         {
           "ply": 2,
@@ -1672,7 +1672,7 @@
     },
     {
       "id": "win-e3-pawn-king-e5-vs-king-e7-white-to-move-3",
-      "name": "Level 7 — Win the Opposition: Ke5 Pe3 vs Ke7",
+      "name": "Level 7 — The Narrow Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e5 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/4K3/8/4P3/8/8 w - - 0 1",
@@ -1686,7 +1686,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/4k3/8/4K3/8/4P3/8/8 w - - 0 1",
           "fenAfter": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
-          "coachText": "The king stays close enough to escort it all the way.\n\nPlay e4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay e4."
         },
         {
           "ply": 2,
@@ -2024,7 +2024,7 @@
     },
     {
       "id": "win-e3-pawn-king-d4-vs-king-e7-white-to-move-4",
-      "name": "Level 8 — Win the Opposition: Kd4 Pe3 vs Ke7",
+      "name": "Level 8 — The Wide Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/3K4/4P3/8/8 w - - 0 1",
@@ -2038,7 +2038,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/4k3/8/8/3K4/4P3/8/8 w - - 0 1",
           "fenAfter": "8/4k3/8/4K3/8/4P3/8/8 b - - 1 1",
-          "coachText": "Play Ke5."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Ke5."
         },
         {
           "ply": 2,
@@ -2376,7 +2376,7 @@
     },
     {
       "id": "win-e5-pawn-king-d5-vs-king-d8-white-to-move-7",
-      "name": "Level 9 — Win the Opposition: Kd5 Pe5 vs Kd8",
+      "name": "Level 9 — The Hidden Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king d5 vs king d8, White to move (win)",
       "startFen": "3k4/8/8/3KP3/8/8/8/8 w - - 0 1",
@@ -2390,7 +2390,7 @@
           "moveUci": "d5d6",
           "fenBefore": "3k4/8/8/3KP3/8/8/8/8 w - - 0 1",
           "fenAfter": "3k4/8/3K4/4P3/8/8/8/8 b - - 1 1",
-          "coachText": "Once Black gives ground, the pawn can follow without being left on its own.\n\nPlay Kd6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -2728,7 +2728,7 @@
     },
     {
       "id": "win-f5-pawn-king-g6-vs-king-f8-white-to-move-9",
-      "name": "Level 10 — Win the Opposition: Kg6 Pf5 vs Kf8",
+      "name": "Level 10 — The Bold Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f5 pawn, king g6 vs king f8, White to move (win)",
       "startFen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
@@ -2742,7 +2742,7 @@
           "moveUci": "g6f6",
           "fenBefore": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
           "fenAfter": "5k2/8/5K2/5P2/8/8/8/8 b - - 1 1",
-          "coachText": "Pawn endings reward patience almost as much as they punish autopilot.\n\nPlay Kf6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -3059,7 +3059,7 @@
     },
     {
       "id": "win-c3-pawn-king-c5-vs-king-c7-white-to-move-10",
-      "name": "Level 11 — Win the Opposition: Kc5 Pc3 vs Kc7",
+      "name": "Level 11 — The Steady Breakthrough",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c3 pawn, king c5 vs king c7, White to move (win)",
       "startFen": "8/2k5/8/2K5/8/2P5/8/8 w - - 0 1",
@@ -3073,7 +3073,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/2k5/8/2K5/8/2P5/8/8 w - - 0 1",
           "fenAfter": "8/2k5/8/1K6/8/2P5/8/8 b - - 1 1",
-          "coachText": "This sidestep keeps the opposition fight alive and starts the outflank.\n\nPlay Kb5."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. You can win this one, but only by starting with the right plan.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -3390,7 +3390,7 @@
     },
     {
       "id": "draw-e3-pawn-king-e4-vs-king-e6-white-to-move-1",
-      "name": "Level 12 — Hold the Key Squares: Ke4 Pe3 vs Ke6",
+      "name": "Level 12 — The Sharp Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e4 vs king e6, White to move (draw)",
       "startFen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
@@ -3404,7 +3404,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/5K2/4P3/8/8 b - - 1 1",
-          "coachText": "A defender who forgets the opposition for one move can still get punished.\n\nPlay Kf4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kf4."
         },
         {
           "ply": 2,
@@ -3623,7 +3623,7 @@
     },
     {
       "id": "draw-e3-pawn-king-d4-vs-king-d6-white-to-move-2",
-      "name": "Level 13 — Hold the Key Squares: Kd4 Pe3 vs Kd6",
+      "name": "Level 13 — The Long Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d4 vs king d6, White to move (draw)",
       "startFen": "8/8/3k4/8/3K4/4P3/8/8 w - - 0 1",
@@ -3637,7 +3637,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/3k4/8/3K4/4P3/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/2K5/4P3/8/8 b - - 1 1",
-          "coachText": "Keep probing with the king, but notice the problem: Black can mirror the approach and stay connected to the key squares.\n\nPlay Kc4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -3898,7 +3898,7 @@
     },
     {
       "id": "draw-e3-pawn-king-e6-vs-king-e4-white-to-move-3",
-      "name": "Level 14 — Hold the Key Squares: Ke6 Pe3 vs Ke4",
+      "name": "Level 14 — The Short Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king e6 vs king e4, White to move (draw)",
       "startFen": "8/8/4K3/8/4k3/4P3/8/8 w - - 0 1",
@@ -3912,7 +3912,7 @@
           "moveUci": "e6f6",
           "fenBefore": "8/8/4K3/8/4k3/4P3/8/8 w - - 0 1",
           "fenAfter": "8/8/5K2/8/4k3/4P3/8/8 b - - 1 1",
-          "coachText": "The move keeps the pawn protected, yet the defending king still has enough room to hold the blockade.\n\nPlay Kf6."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -4215,7 +4215,7 @@
     },
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e5-black-to-move-4",
-      "name": "Level 15 — Hold the Key Squares: Kd3 Pe3 vs Ke5",
+      "name": "Level 15 — The Central Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/3KP3/8/8 b - - 0 1",
@@ -4237,7 +4237,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/3k4/8/3KP3/8/8 w - - 1 2",
           "fenAfter": "8/8/8/3k4/4P3/3K4/8/8 b - - 0 2",
-          "coachText": "The king has to move while our plan keeps rolling.\n\nPlay e4+."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay e4+."
         },
         {
           "ply": 3,
@@ -4532,7 +4532,7 @@
     },
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e7-black-to-move-5",
-      "name": "Level 16 — Hold the Key Squares: Kd3 Pe3 vs Ke7",
+      "name": "Level 16 — The Flanking Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king e7, Black to move (draw)",
       "startFen": "8/4k3/8/8/8/3KP3/8/8 b - - 0 1",
@@ -4554,7 +4554,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/3k4/8/8/8/3KP3/8/8 w - - 1 2",
           "fenAfter": "8/3k4/8/8/8/2K1P3/8/8 b - - 2 2",
-          "coachText": "There is pressure here, just not a way through with correct play.\n\nPlay Kc3."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kc3."
         },
         {
           "ply": 3,
@@ -4849,7 +4849,7 @@
     },
     {
       "id": "draw-e3-pawn-king-d3-vs-king-d6-black-to-move-6",
-      "name": "Level 17 — Hold the Key Squares: Kd3 Pe3 vs Kd6",
+      "name": "Level 17 — The Timely Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king d6, Black to move (draw)",
       "startFen": "8/8/3k4/8/8/3KP3/8/8 b - - 0 1",
@@ -4871,7 +4871,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/4k3/8/8/8/3KP3/8/8 w - - 1 2",
           "fenAfter": "8/4k3/8/8/4K3/4P3/8/8 b - - 2 2",
-          "coachText": "Probe first, push later.\n\nPlay Ke4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Ke4."
         },
         {
           "ply": 3,
@@ -5131,7 +5131,7 @@
     },
     {
       "id": "draw-e4-pawn-king-e5-vs-king-e7-white-to-move-7",
-      "name": "Level 18 — Hold the Key Squares: Ke5 Pe4 vs Ke7",
+      "name": "Level 18 — The Forcing Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e4 pawn, king e5 vs king e7, White to move (draw)",
       "startFen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
@@ -5145,7 +5145,7 @@
           "moveUci": "e5f5",
           "fenBefore": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
           "fenAfter": "8/4k3/8/5K2/4P3/8/8/8 b - - 1 1",
-          "coachText": "A defender who forgets the opposition for one move can still get punished.\n\nPlay Kf5."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -5364,7 +5364,7 @@
     },
     {
       "id": "draw-e5-pawn-king-f5-vs-king-e8-black-to-move-8",
-      "name": "Level 19 — Hold the Key Squares: Kf5 Pe5 vs Ke8",
+      "name": "Level 19 — The Deep Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "e5 pawn, king f5 vs king e8, Black to move (draw)",
       "startFen": "4k3/8/8/4PK2/8/8/8/8 b - - 0 1",
@@ -5386,7 +5386,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/5k2/8/4PK2/8/8/8/8 w - - 1 2",
           "fenAfter": "8/5k2/8/4P3/6K1/8/8/8 b - - 2 2",
-          "coachText": "Keep probing with the king, but notice the problem: Black can mirror the approach and stay connected to the key squares.\n\nPlay Kg4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg4."
         },
         {
           "ply": 3,
@@ -5597,7 +5597,7 @@
     },
     {
       "id": "draw-d3-pawn-king-c4-vs-king-c6-white-to-move-9",
-      "name": "Level 20 — Hold the Key Squares: Kc4 Pd3 vs Kc6",
+      "name": "Level 20 — The Clean Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "d3 pawn, king c4 vs king c6, White to move (draw)",
       "startFen": "8/8/2k5/8/2K5/3P4/8/8 w - - 0 1",
@@ -5611,7 +5611,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/2k5/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2KP4/8/8/8 b - - 0 1",
-          "coachText": "Black's king remains close enough to rebuild the blockade.\n\nPlay d4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay d4."
         },
         {
           "ply": 2,
@@ -5865,7 +5865,7 @@
     },
     {
       "id": "draw-f3-pawn-king-g3-vs-king-f7-white-to-move-10",
-      "name": "Level 21 — Hold the Key Squares: Kg3 Pf3 vs Kf7",
+      "name": "Level 21 — The Tactical Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "f3 pawn, king g3 vs king f7, White to move (draw)",
       "startFen": "8/5k2/8/8/8/5PK1/8/8 w - - 0 1",
@@ -5879,7 +5879,7 @@
           "moveUci": "g3g4",
           "fenBefore": "8/5k2/8/8/8/5PK1/8/8 w - - 0 1",
           "fenAfter": "8/5k2/8/8/6K1/5P2/8/8 b - - 1 1",
-          "coachText": "Black's answer will show why activity alone does not make the position winning.\n\nPlay Kg4."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg4."
         },
         {
           "ply": 2,
@@ -6154,7 +6154,7 @@
     },
     {
       "id": "draw-c5-pawn-king-c8-vs-king-c6-white-to-move-11",
-      "name": "Level 22 — Hold the Key Squares: Kc8 Pc5 vs Kc6",
+      "name": "Level 22 — The Positional Key-Square Hold",
       "techniqueSummary": "Use opposition and key squares to force promotion — or recognize when the defender can hold the draw.",
       "distinctnessNote": "c5 pawn, king c8 vs king c6, White to move (draw)",
       "startFen": "2K5/8/2k5/2P5/8/8/8/8 w - - 0 1",
@@ -6168,7 +6168,7 @@
           "moveUci": "c8b8",
           "fenBefore": "2K5/8/2k5/2P5/8/8/8/8 w - - 0 1",
           "fenAfter": "1K6/8/2k5/2P5/8/8/8/8 b - - 1 1",
-          "coachText": "There is pressure here, just not a way through with correct play.\n\nPlay Kb8."
+          "coachText": "This is a pure opposition test: the kings decide which key squares your pawn can reach safely. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kb8."
         },
         {
           "ply": 2,

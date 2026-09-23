@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "light-squared-bishop-king-h1",
-      "name": "Level 1 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kh1",
+      "name": "Level 1 — The Straight Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h1 — checkmate in 15 moves (29 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B5/8/2N5/7k b - - 1 1",
-          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -266,7 +266,7 @@
     },
     {
       "id": "light-squared-bishop-king-g3",
-      "name": "Level 2 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kg3",
+      "name": "Level 2 — The Cross-Counter Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g3 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
@@ -280,7 +280,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2BN4/6k1/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -543,7 +543,7 @@
     },
     {
       "id": "light-squared-bishop-king-h2",
-      "name": "Level 3 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kh2",
+      "name": "Level 3 — The Heavy Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h2 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
@@ -557,7 +557,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2BN4/8/7k/8 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -820,7 +820,7 @@
     },
     {
       "id": "light-squared-bishop-king-g1",
-      "name": "Level 4 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kg1",
+      "name": "Level 4 — The Quiet Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g1 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
@@ -834,7 +834,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B5/8/2N5/6k1 b - - 1 1",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1097,7 +1097,7 @@
     },
     {
       "id": "light-squared-bishop-king-f4",
-      "name": "Level 5 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kf4",
+      "name": "Level 5 — The Patient Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on f4 — checkmate in 24 moves (47 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
@@ -1111,7 +1111,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B2k2/8/2N5/8 b - - 1 1",
-          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "light-squared-bishop-king-e4",
-      "name": "Level 6 — Build the Mating Net: Ke6 Bc4 Nd4 vs Ke4",
+      "name": "Level 6 — The Distant Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on e4 — checkmate in 26 moves (51 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
@@ -1524,7 +1524,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B1k3/8/2N5/8 b - - 1 1",
-          "coachText": "Use the knight’s jump to cover several threats at once.\n\nPlay Nc2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1957,7 +1957,7 @@
     },
     {
       "id": "dark-squared-bishop-king-g8",
-      "name": "Level 7 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kg8",
+      "name": "Level 7 — The Narrow Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g8 — checkmate in 18 moves (35 plies), verified safely under the 50-move rule.",
       "startFen": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
@@ -1971,7 +1971,7 @@
           "moveUci": "c4d2",
           "fenBefore": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
           "fenAfter": "6k1/8/4K3/8/3B4/8/3N4/8 b - - 1 1",
-          "coachText": "Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -2268,7 +2268,7 @@
     },
     {
       "id": "dark-squared-bishop-king-g2",
-      "name": "Level 8 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kg2",
+      "name": "Level 8 — The Wide Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g2 — checkmate in 27 moves (53 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
@@ -2282,7 +2282,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/3B4/8/3N2k1/8 b - - 1 1",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -2732,7 +2732,7 @@
     },
     {
       "id": "dark-squared-bishop-king-e4",
-      "name": "Level 9 — Build the Mating Net: Ke6 Bd4 Nc4 vs Ke4",
+      "name": "Level 9 — The Hidden Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on e4 — checkmate in 29 moves (57 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
@@ -2746,7 +2746,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/4B3/2N1k3/8/8/8 b - - 1 1",
-          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Be5."
         },
         {
           "ply": 2,
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "dark-squared-bishop-king-f3",
-      "name": "Level 10 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kf3",
+      "name": "Level 10 — The Bold Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f3 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
@@ -3244,7 +3244,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2NB4/5k2/8/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -3796,7 +3796,7 @@
     },
     {
       "id": "dark-squared-bishop-king-h1",
-      "name": "Level 11 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kh1",
+      "name": "Level 11 — The Steady Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on h1 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
@@ -3810,7 +3810,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
           "fenAfter": "8/8/8/5K2/2NB4/8/8/7k b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -4362,7 +4362,7 @@
     },
     {
       "id": "dark-squared-bishop-king-f4",
-      "name": "Level 12 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kf4",
+      "name": "Level 12 — The Sharp Mating Net",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f4 — checkmate in 36 moves (71 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
@@ -4376,7 +4376,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/3B1k2/8/3N4/8 b - - 1 1",
-          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "You have the pieces to force mate, but they only work when your king, bishop, and knight build the net together. You can win this one, but only by starting with the right plan.\n\nPlay Nd2."
         },
         {
           "ply": 2,

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "d-file-defending-king-rook-confined-to-t-1",
-      "name": "Level 1 — Check from the Short Side: Kg8 Rg1 vs Kd6 Ra1 Pd5",
+      "name": "Level 1 — The Straight Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -254,7 +254,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-2",
-      "name": "Level 2 — Check from the Short Side: Kg8 Rg1 vs Kc6 Ra1 Pc5",
+      "name": "Level 2 — The Cross-Counter Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
@@ -268,7 +268,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -523,7 +523,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-3",
-      "name": "Level 3 — Check from the Short Side: Kg8 Rh1 vs Kc6 Ra1 Pc5",
+      "name": "Level 3 — The Heavy Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -537,7 +537,7 @@
           "moveUci": "h1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -757,7 +757,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-4",
-      "name": "Level 4 — Check from the Short Side: Kh8 Rg1 vs Ke6 Ra1 Pe5",
+      "name": "Level 4 — The Quiet Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
@@ -771,7 +771,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -977,7 +977,7 @@
     },
     {
       "id": "d-file-defending-king-rook-confined-to-t-5",
-      "name": "Level 5 — Check from the Short Side: Kh8 Rg1 vs Kd6 Ra1 Pd5",
+      "name": "Level 5 — The Patient Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -991,7 +991,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1211,7 +1211,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-6",
-      "name": "Level 6 — Check from the Short Side: Kh8 Rh1 vs Ke6 Ra1 Pe5",
+      "name": "Level 6 — The Distant Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
@@ -1225,7 +1225,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1431,7 +1431,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-7",
-      "name": "Level 7 — Check from the Short Side: Kh8 Rh1 vs Kc6 Ra1 Pc5",
+      "name": "Level 7 — The Narrow Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -1445,7 +1445,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1672,7 +1672,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-8",
-      "name": "Level 8 — Check from the Short Side: Kg8 Rg2 vs Kc6 Ra2 Pc5",
+      "name": "Level 8 — The Wide Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
       "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
@@ -1686,7 +1686,7 @@
           "moveUci": "g2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa2."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -1969,7 +1969,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-10",
-      "name": "Level 9 — Check from the Short Side: Kg8 Rh2 vs Kc6 Ra2 Pc5",
+      "name": "Level 9 — The Hidden Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
@@ -1983,7 +1983,7 @@
           "moveUci": "h2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa2."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -2224,7 +2224,7 @@
     },
     {
       "id": "f-file-defending-king-rook-confined-to-t-11",
-      "name": "Level 10 — Check from the Short Side: Kh8 Rh2 vs Kf6 Ra2 Pf5",
+      "name": "Level 10 — The Bold Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
@@ -2238,7 +2238,7 @@
           "moveUci": "h2a2",
           "fenBefore": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
           "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa2."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -2437,7 +2437,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-12",
-      "name": "Level 11 — Check from the Short Side: Kg8 Rh3 vs Ke6 Ra3 Pe5",
+      "name": "Level 11 — The Steady Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
       "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
@@ -2451,7 +2451,7 @@
           "moveUci": "h3a3",
           "fenBefore": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
           "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa3."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxa3."
         },
         {
           "ply": 2,
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-13",
-      "name": "Level 12 — Check from the Short Side: Ka8 Rb3 vs Ke6 Rh3 Pe5",
+      "name": "Level 12 — The Sharp Short-Side Check",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
       "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
@@ -2671,7 +2671,7 @@
           "moveUci": "b3h3",
           "fenBefore": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
           "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh3."
+          "coachText": "The defending rook needs checking distance on the short side before the attacking king can find shelter. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Rxh3."
         },
         {
           "ply": 2,

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-b5-pawn-defending-king-on-a4-white-to-mo-8",
-      "name": "Level 1 — Win the Pawn Race: Kh1 Pb5 vs Ka4",
+      "name": "Level 1 — The Straight Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a4, White to move (win)",
       "startFen": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
           "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1",
-          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -105,7 +105,7 @@
     },
     {
       "id": "win-b4-pawn-defending-king-on-b3-white-to-mo-7",
-      "name": "Level 2 — Win the Pawn Race: Kh1 Pb4 vs Kb3",
+      "name": "Level 2 — The Cross-Counter Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on b3, White to move (win)",
       "startFen": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
@@ -119,7 +119,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1",
-          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -263,7 +263,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-b1-white-to-mo-3",
-      "name": "Level 3 — Win the Pawn Race: Kh1 Pb2 vs Kb1",
+      "name": "Level 3 — The Heavy Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
@@ -277,7 +277,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -417,7 +417,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g7-white-to-mo-9",
-      "name": "Level 4 — Win the Pawn Race: Kh1 Pb5 vs Kg7",
+      "name": "Level 4 — The Quiet Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g7, White to move (win)",
       "startFen": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
@@ -431,7 +431,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -620,7 +620,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a2-white-to-mo-2",
-      "name": "Level 5 — Win the Pawn Race: Kh1 Pb2 vs Ka2",
+      "name": "Level 5 — The Patient Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a2, White to move (win)",
       "startFen": "8/8/8/8/8/8/kP6/7K w - - 0 1",
@@ -634,7 +634,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/kP6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1",
-          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -756,7 +756,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a1-white-to-mo-1",
-      "name": "Level 6 — Win the Pawn Race: Kh1 Pb2 vs Ka1",
+      "name": "Level 6 — The Distant Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
@@ -770,7 +770,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1",
-          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -909,7 +909,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d1-white-to-mo-4",
-      "name": "Level 7 — Win the Pawn Race: Kh1 Pb2 vs Kd1",
+      "name": "Level 7 — The Narrow Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
@@ -923,7 +923,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1",
-          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d2-white-to-mo-5",
-      "name": "Level 8 — Win the Pawn Race: Kh1 Pb2 vs Kd2",
+      "name": "Level 8 — The Wide Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
@@ -1164,7 +1164,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -1384,7 +1384,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-g8-white-to-mo-6",
-      "name": "Level 9 — Win the Pawn Race: Kh1 Pb2 vs Kg8",
+      "name": "Level 9 — The Hidden Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
@@ -1398,7 +1398,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g8-white-to-mo-10",
-      "name": "Level 10 — Win the Pawn Race: Kh1 Pb5 vs Kg8",
+      "name": "Level 10 — The Bold Pawn Sprint",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
@@ -1576,7 +1576,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. You can win this one, but only by starting with the right plan.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1796,7 +1796,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a1-black-to-mo-1",
-      "name": "Level 11 — Catch the Pawn: Kh1 Pb2 vs Ka1",
+      "name": "Level 11 — The Steady King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/1P6/k6K b - - 0 1",
@@ -1818,7 +1818,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/7K w - - 0 2",
           "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
-      "name": "Level 12 — Catch the Pawn: Kh1 Pb2 vs Ka3",
+      "name": "Level 12 — The Sharp King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
@@ -1967,7 +1967,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
-          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Kg2+."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2+."
         },
         {
           "ply": 2,
@@ -2145,7 +2145,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3",
-      "name": "Level 13 — Catch the Pawn: Kh1 Pb2 vs Ka4",
+      "name": "Level 13 — The Long King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
@@ -2159,7 +2159,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -2351,7 +2351,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-b5-white-to-mo-4",
-      "name": "Level 14 — Catch the Pawn: Kh1 Pb2 vs Kb5",
+      "name": "Level 14 — The Short King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b5, White to move (draw)",
       "startFen": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
@@ -2365,7 +2365,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -2620,7 +2620,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5",
-      "name": "Level 15 — Catch the Pawn: Kh1 Pb2 vs Kc5",
+      "name": "Level 15 — The Central King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c5, Black to move (draw)",
       "startFen": "8/8/8/2k5/8/8/1P6/7K b - - 0 1",
@@ -2642,7 +2642,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/2k5/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -2903,7 +2903,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c6-black-to-mo-6",
-      "name": "Level 16 — Catch the Pawn: Kh1 Pb2 vs Kc6",
+      "name": "Level 16 — The Flanking King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/8/8/1P6/7K b - - 0 1",
@@ -2925,7 +2925,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/3k4/8/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -3186,7 +3186,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e4-black-to-mo-7",
-      "name": "Level 17 — Catch the Pawn: Kh1 Pb2 vs Ke4",
+      "name": "Level 17 — The Timely King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/8/1P6/7K b - - 0 1",
@@ -3208,7 +3208,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/3k4/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -3462,7 +3462,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e6-white-to-mo-8",
-      "name": "Level 18 — Catch the Pawn: Kh1 Pb2 vs Ke6",
+      "name": "Level 18 — The Forcing King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e6, White to move (draw)",
       "startFen": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
@@ -3476,7 +3476,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -3745,7 +3745,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9",
-      "name": "Level 19 — Catch the Pawn: Kh1 Pb3 vs Ka4",
+      "name": "Level 19 — The Deep King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
@@ -3759,7 +3759,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -3944,7 +3944,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10",
-      "name": "Level 20 — Catch the Pawn: Kh1 Pb3 vs Kd4",
+      "name": "Level 20 — The Clean King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on d4, Black to move (draw)",
       "startFen": "8/8/8/8/3k4/1P6/8/7K b - - 0 1",
@@ -3966,7 +3966,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/1P1k4/8/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
         },
         {
           "ply": 3,
@@ -4220,7 +4220,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11",
-      "name": "Level 21 — Catch the Pawn: Kh1 Pb3 vs Ke4",
+      "name": "Level 21 — The Tactical King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/1P6/8/7K b - - 0 1",
@@ -4242,7 +4242,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/3k4/8/1P6/8/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -4496,7 +4496,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-f6-white-to-mo-12",
-      "name": "Level 22 — Catch the Pawn: Kh1 Pb3 vs Kf6",
+      "name": "Level 22 — The Positional King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on f6, White to move (draw)",
       "startFen": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
@@ -4510,7 +4510,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1",
-          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -4772,7 +4772,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-a3-black-to-mo-13",
-      "name": "Level 23 — Catch the Pawn: Kh1 Pb4 vs Ka3",
+      "name": "Level 23 — The Edge King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on a3, Black to move (draw)",
       "startFen": "8/8/8/8/1P6/k7/8/7K b - - 0 1",
@@ -4794,7 +4794,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
           "fenAfter": "8/8/8/8/1k6/8/6K1/8 b - - 1 2",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -4936,7 +4936,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14",
-      "name": "Level 24 — Catch the Pawn: Kh1 Pb4 vs Kd4",
+      "name": "Level 24 — The Corner King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on d4, White to move (draw)",
       "startFen": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
@@ -4950,7 +4950,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1",
-          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -5177,7 +5177,7 @@
     },
     {
       "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15",
-      "name": "Level 25 — Catch the Pawn: Kh1 Pb5 vs Ka5",
+      "name": "Level 25 — The Last-Tempo King Chase",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a5, White to move (draw)",
       "startFen": "8/8/8/kP6/8/8/8/7K w - - 0 1",
@@ -5191,7 +5191,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/kP6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1",
-          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Picture the pawn’s square first: if the king can enter it in time, the pawn can be caught. Your task is to hold the draw by setting up the right defence immediately.\n\nPlay Kh2."
         },
         {
           "ply": 2,

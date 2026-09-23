@@ -62,7 +62,8 @@ verdict of your own for a move not listed). Do not state any evaluation,
 result, or "only move" claim that isn't directly given to you in the fact
 object or its alternatives list.
 
-Write one short sentence, then the move prompt:
+Write one short sentence, then the move prompt. Exception: on ply 1, use two
+concise sentences so the player understands the situation and the plan before moving:
 - Name the plan step being served, if any, in plain language (e.g. "Now
   we cut the king off" rather than the internal id "cut-off-king").
 - Briefly say what the move does and why, in words a club player would use

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3",
-      "name": "Level 1 — Create the Passed Pawn: Kh1 Pb6 Pc6 vs Kh8 Pc7",
+      "name": "Level 1 — The Straight Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "b+c6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b6c7",
           "fenBefore": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay bxc7."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay bxc7."
         },
         {
           "ply": 2,
@@ -123,7 +123,7 @@
     },
     {
       "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7",
-      "name": "Level 2 — Create the Passed Pawn: Kh1 Pc6 Pd6 vs Kh8 Pc7",
+      "name": "Level 2 — The Cross-Counter Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
@@ -137,7 +137,7 @@
           "moveUci": "d6c7",
           "fenBefore": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay dxc7."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxc7."
         },
         {
           "ply": 2,
@@ -275,7 +275,7 @@
     },
     {
       "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8",
-      "name": "Level 3 — Create the Passed Pawn: Kh1 Pc6 Pd6 vs Kh8 Pd7",
+      "name": "Level 3 — The Heavy Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
@@ -289,7 +289,7 @@
           "moveUci": "c6d7",
           "fenBefore": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd7."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay cxd7."
         },
         {
           "ply": 2,
@@ -427,7 +427,7 @@
     },
     {
       "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12",
-      "name": "Level 4 — Create the Passed Pawn: Kh1 Pd6 Pe6 vs Kh8 Pd7",
+      "name": "Level 4 — The Quiet Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
@@ -441,7 +441,7 @@
           "moveUci": "e6d7",
           "fenBefore": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay exd7."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd7."
         },
         {
           "ply": 2,
@@ -593,7 +593,7 @@
     },
     {
       "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1",
-      "name": "Level 5 — Create the Passed Pawn: Kh1 Pa5 Pb5 vs Kh8 Pb6",
+      "name": "Level 5 — The Patient Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "a+b5 pawns vs b6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
@@ -607,7 +607,7 @@
           "moveUci": "a5b6",
           "fenBefore": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay axb6."
         },
         {
           "ply": 2,
@@ -692,7 +692,7 @@
     },
     {
       "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2",
-      "name": "Level 6 — Create the Passed Pawn: Kh1 Pb5 Pc5 vs Kh8 Pc6",
+      "name": "Level 6 — The Distant Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "b+c5 pawns vs c6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
@@ -706,7 +706,7 @@
           "moveUci": "b5c6",
           "fenBefore": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay bxc6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay bxc6."
         },
         {
           "ply": 2,
@@ -826,7 +826,7 @@
     },
     {
       "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6",
-      "name": "Level 7 — Create the Passed Pawn: Kh1 Pc5 Pd5 vs Kh8 Pd6",
+      "name": "Level 7 — The Narrow Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
@@ -840,7 +840,7 @@
           "moveUci": "c5d6",
           "fenBefore": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay cxd6."
         },
         {
           "ply": 2,
@@ -995,7 +995,7 @@
     },
     {
       "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11",
-      "name": "Level 8 — Create the Passed Pawn: Kh1 Pd5 Pe5 vs Kh8 Pd6",
+      "name": "Level 8 — The Wide Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
@@ -1009,7 +1009,7 @@
           "moveUci": "e5d6",
           "fenBefore": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay exd6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd6."
         },
         {
           "ply": 2,
@@ -1178,7 +1178,7 @@
     },
     {
       "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16",
-      "name": "Level 9 — Create the Passed Pawn: Ka1 Pf5 Pg5 vs Ka8 Pg6",
+      "name": "Level 9 — The Hidden Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "f+g5 pawns vs g6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
@@ -1192,7 +1192,7 @@
           "moveUci": "f5g6",
           "fenBefore": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay fxg6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay fxg6."
         },
         {
           "ply": 2,
@@ -1312,7 +1312,7 @@
     },
     {
       "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4",
-      "name": "Level 10 — Create the Passed Pawn: Kh1 Pc4 Pd4 vs Kh8 Pc5",
+      "name": "Level 10 — The Bold Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d4 pawns vs c5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
@@ -1326,7 +1326,7 @@
           "moveUci": "d4c5",
           "fenBefore": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay dxc5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxc5."
         },
         {
           "ply": 2,
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5",
-      "name": "Level 11 — Create the Passed Pawn: Kh1 Pc4 Pd4 vs Kh8 Pd5",
+      "name": "Level 11 — The Steady Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "c+d4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
@@ -1512,7 +1512,7 @@
           "moveUci": "c4c5",
           "fenBefore": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1",
-          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay c5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -1684,7 +1684,7 @@
     },
     {
       "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13",
-      "name": "Level 12 — Create the Passed Pawn: Kh1 Pd6 Pe6 vs Kh8 Pe7",
+      "name": "Level 12 — The Sharp Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e6 pawns vs e7 blocker — breakthrough sacrifice",
       "startFen": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
@@ -1698,7 +1698,7 @@
           "moveUci": "d6d7",
           "fenBefore": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
           "fenAfter": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1",
-          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay d7."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay d7."
         },
         {
           "ply": 2,
@@ -1884,7 +1884,7 @@
     },
     {
       "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14",
-      "name": "Level 13 — Create the Passed Pawn: Ka1 Pe5 Pf5 vs Ka8 Pf6",
+      "name": "Level 13 — The Long Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "e+f5 pawns vs f6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
@@ -1898,7 +1898,7 @@
           "moveUci": "e5f6",
           "fenBefore": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay exf6."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exf6."
         },
         {
           "ply": 2,
@@ -2070,7 +2070,7 @@
     },
     {
       "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9",
-      "name": "Level 14 — Create the Passed Pawn: Kh1 Pd4 Pe4 vs Kh8 Pd5",
+      "name": "Level 14 — The Short Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
@@ -2084,7 +2084,7 @@
           "moveUci": "e4d5",
           "fenBefore": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1",
-          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay exd5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay exd5."
         },
         {
           "ply": 2,
@@ -2287,7 +2287,7 @@
     },
     {
       "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
-      "name": "Level 15 — Create the Passed Pawn: Ka1 Pf4 Pg4 vs Ka8 Pf5",
+      "name": "Level 15 — The Central Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "f+g4 pawns vs f5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
@@ -2301,7 +2301,7 @@
           "moveUci": "g4f5",
           "fenBefore": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1",
-          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay gxf5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay gxf5."
         },
         {
           "ply": 2,
@@ -2455,7 +2455,7 @@
     },
     {
       "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
-      "name": "Level 16 — Create the Passed Pawn: Ka1 Pg4 Ph4 vs Ka8 Ph5",
+      "name": "Level 16 — The Flanking Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "g+h4 pawns vs h5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
@@ -2469,7 +2469,7 @@
           "moveUci": "g4h5",
           "fenBefore": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
           "fenAfter": "k7/8/8/7P/7P/8/8/K7 b - - 0 1",
-          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay gxh5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay gxh5."
         },
         {
           "ply": 2,
@@ -2622,7 +2622,7 @@
     },
     {
       "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10",
-      "name": "Level 17 — Create the Passed Pawn: Kh1 Pd4 Pe4 vs Kh8 Pe5",
+      "name": "Level 17 — The Timely Pawn Sacrifice",
       "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
       "distinctnessNote": "d+e4 pawns vs e5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
@@ -2636,7 +2636,7 @@
           "moveUci": "d4e5",
           "fenBefore": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
           "fenAfter": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1",
-          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay dxe5."
+          "coachText": "The pawns are locked, so progress comes from giving one pawn up to clear a route for the other. You can win this one, but only by starting with the right plan.\n\nPlay dxe5."
         },
         {
           "ply": 2,
