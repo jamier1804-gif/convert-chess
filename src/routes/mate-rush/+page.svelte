@@ -14,6 +14,7 @@
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { MATE_CONCEPT } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -414,6 +415,7 @@
         }),
       });
       reloadKey += 1;
+      void checkRankUpAndNotify('mate-rush');
     } catch {
       // fail silently — leaderboard submission should never break the game
     }

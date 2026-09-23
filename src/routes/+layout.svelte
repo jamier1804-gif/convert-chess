@@ -5,11 +5,14 @@
   import PaywallModal from '$lib/components/PaywallModal.svelte';
   import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
+  import ToastStack from '$lib/components/ToastStack.svelte';
   import { page } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
-  import { initProfile } from '$lib/stores/progress';
+  import { initProfile, loginDates } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
-  import { syncXpAndCelebrate } from '$lib/utils/xpSync';
+  import { syncXpAndCelebrate, computeLoginStreak } from '$lib/utils/xpSync';
+  import { pushToast } from '$lib/stores/toast';
+  import { get as getStore } from 'svelte/store';
   import { track, identify } from '$lib/analytics';
   import '$lib/styles/theme.css';
 
@@ -18,6 +21,17 @@
   let unsubscribeAuth = () => {};
 
   onMount(() => {
+    // Daily streak toast — once per calendar day, only once there's an
+    // actual streak (2+) worth calling out. loginDates already includes
+    // today by the time this runs (progress.ts records it at import time).
+    const todayKey = new Date().toDateString();
+    const streakToastShown = localStorage.getItem('streak-toast-shown');
+    if (streakToastShown !== todayKey) {
+      const streak = computeLoginStreak(getStore(loginDates));
+      if (streak >= 2) pushToast('🔥', `${streak}-day streak — keep it going!`);
+      localStorage.setItem('streak-toast-shown', todayKey);
+    }
+
     unsubscribeAuth = initAuth((uid) => {
       initProfile(uid);
       loadUserTier(uid);
@@ -119,5 +133,7 @@
 <CelebrationOverlay />
 
 <ScorePopups />
+
+<ToastStack />
 
 {@render children()}

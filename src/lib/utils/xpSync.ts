@@ -56,7 +56,7 @@ function writeBaseline(b: Baseline): void {
 }
 
 // Same consecutive-day streak the profile computes from the login-date set.
-function computeLoginStreak(dates: string[]): number {
+export function computeLoginStreak(dates: string[]): number {
   const set = new Set(dates);
   let count = 0;
   const d = new Date();

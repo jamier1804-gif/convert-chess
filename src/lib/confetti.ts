@@ -44,6 +44,23 @@ export function celebratePersonalBest() {
   })();
 }
 
+// --- LESSON COMPLETE: a quick, modest burst for finishing one course line. ---
+// Lighter than celebratePersonalBest/triggerWinConfetti on purpose — a
+// course has several of these per session, so a full fireworks show every
+// time would numb rather than delight. Reserve the big ones for the rarer
+// "finished the whole course" and "new personal best" moments.
+export function celebrateLessonComplete() {
+  confetti({
+    particleCount: 70,
+    spread: 75,
+    startVelocity: 45,
+    origin: { y: 0.7 },
+    zIndex: 9999,
+    colors: ['#44cc44', '#3b82f6', '#ffd700', '#ffffff'],
+    disableForReducedMotion: true,
+  });
+}
+
 export function triggerMoveSparkle(
   boardElement?: HTMLElement | null, 
   dest?: string, 

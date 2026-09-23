@@ -17,6 +17,7 @@
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { HOLD_CONCEPT } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -641,6 +642,7 @@
         }),
       });
       reloadKey += 1;
+      void checkRankUpAndNotify('hold-the-draw');
     } catch { /* never break the game on a leaderboard error */ }
   }
 

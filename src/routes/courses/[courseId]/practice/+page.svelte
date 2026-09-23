@@ -9,6 +9,7 @@
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
+  import { triggerWinConfetti } from '$lib/confetti';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
@@ -225,6 +226,7 @@
       markLearnComplete(course.id, COURSE_PRACTICE_LINE_ID);
       track('course_final_practice_completed', { courseId, levels: queue.length });
       phase = 'complete';
+      triggerWinConfetti();
       return;
     }
     queueIndex++;

@@ -10,6 +10,7 @@
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
+  import { celebrateLessonComplete } from '$lib/confetti';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
@@ -75,6 +76,7 @@
     const next = currentStep();
     if (!next) {
       phase = 'complete';
+      celebrateLessonComplete();
       if (line) {
         markLearnComplete(courseId, lineId);
         const completedIndex = course?.lines.findIndex((candidate) => candidate.id === lineId) ?? -1;

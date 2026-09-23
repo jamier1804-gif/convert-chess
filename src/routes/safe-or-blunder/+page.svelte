@@ -20,6 +20,7 @@
   import { track } from '$lib/analytics';
   import { get } from 'svelte/store';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import '$lib/styles/theme.css';
   import '$lib/chessground.base.css';
@@ -780,6 +781,7 @@
           sessionToken: sobSessionToken,
         }),
       });
+      void checkRankUpAndNotify('safe-or-blunder');
     } catch { /* leaderboard submission must never break the game */ }
   }
 
