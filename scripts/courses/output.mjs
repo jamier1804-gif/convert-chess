@@ -11,6 +11,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { CHECKPOINTS } from './lib/checkpoints.mjs';
+import { uniqueLevelNamesFor } from './copy.mjs';
 
 const LICHESS_ANALYSIS = (fen) => `https://lichess.org/analysis/standard/${encodeURIComponent(fen.replace(/\s/g, '_'))}`;
 
@@ -84,12 +85,13 @@ export function levelNameFor(courseId, line, index) {
 }
 
 export function buildCourseJson({ id, trackId, title, description, lines }) {
+  const names = uniqueLevelNamesFor(id, lines, levelNameFor);
   return {
     id,
     trackId,
     title,
     description,
-    lines: lines.map((line, index) => ({ ...line, name: levelNameFor(id, line, index) })),
+    lines: lines.map((line, index) => ({ ...line, name: names[index] })),
   };
 }
 

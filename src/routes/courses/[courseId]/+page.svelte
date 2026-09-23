@@ -116,7 +116,7 @@
 
   .course-head { margin: 8px 0 28px; }
   .course-label {
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #60a5fa;
+    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #62db84;
   }
   .course-title {
     font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; letter-spacing: -0.03em;

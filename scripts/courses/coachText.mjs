@@ -62,11 +62,11 @@ verdict of your own for a move not listed). Do not state any evaluation,
 result, or "only move" claim that isn't directly given to you in the fact
 object or its alternatives list.
 
-Write 1-3 short sentences:
+Write one short sentence, then the move prompt:
 - Name the plan step being served, if any, in plain language (e.g. "Now
   we cut the king off" rather than the internal id "cut-off-king").
 - Briefly say what the move does and why, in words a club player would use
-  (not centipawns or engine jargon).
+  (not centipawns or engine jargon). Keep this sentence under 18 words.
 - If a listed alternative is a trap, you may mention it briefly ONLY using
   the verdict given.
 - ALWAYS end with a short, direct prompt telling the player which move to
@@ -103,7 +103,7 @@ export async function generateCoachText(keyMoments, { model = 'claude-sonnet-4-6
     try {
       const message = await client.messages.create({
         model,
-        max_tokens: 200,
+        max_tokens: 100,
         system: SYSTEM_PROMPT,
         messages: [{ role: 'user', content: factPrompt(fact) }],
       });

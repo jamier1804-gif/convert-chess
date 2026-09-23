@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-1",
-      "name": "Level 1 — Find the Safe Corner",
+      "name": "Level 1 — Find the Safe Corner: Kc6 Ra1 vs Ka8 Ba7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook a1 (draw for White)",
       "startFen": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a1a6",
           "fenBefore": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "k7/b7/R1K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Ra6."
+          "coachText": "Play Ra6."
         },
         {
           "ply": 2,
@@ -207,7 +207,7 @@
           "moveUci": "d7c6",
           "fenBefore": "k7/3K4/8/8/3b4/6R1/8/8 w - - 22 12",
           "fenAfter": "k7/8/2K5/8/3b4/6R1/8/8 b - - 23 12",
-          "coachText": "Watch the corner colour; it decides whether the defender has a fortress or a trap. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 24,
@@ -224,7 +224,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-2",
-      "name": "Level 2 — Find the Safe Corner",
+      "name": "Level 2 — Find the Safe Corner: Kc6 Rh1 vs Ka8 Ba7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook h1 (draw for White)",
       "startFen": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
@@ -238,7 +238,7 @@
           "moveUci": "h1h8",
           "fenBefore": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
           "fenAfter": "k6R/b7/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh8+."
+          "coachText": "Play Rh8+."
         },
         {
           "ply": 2,
@@ -442,7 +442,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-3",
-      "name": "Level 3 — Find the Safe Corner",
+      "name": "Level 3 — Find the Safe Corner: Kc6 Rd4 vs Ka8 Ba7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook d4 (draw for White)",
       "startFen": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
@@ -456,7 +456,7 @@
           "moveUci": "d4d8",
           "fenBefore": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
           "fenAfter": "k2R4/b7/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rd8+."
+          "coachText": "Play Rd8+."
         },
         {
           "ply": 2,
@@ -609,7 +609,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/k7/8/2K5/8/6b1/8/8 w - - 4 10",
           "fenAfter": "8/k7/8/8/3K4/6b1/8/8 b - - 5 10",
-          "coachText": "Watch the corner colour; it decides whether the defender has a fortress or a trap. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 20,
@@ -660,7 +660,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-a-4",
-      "name": "Level 4 — Find the Safe Corner",
+      "name": "Level 4 — Find the Safe Corner: Kc6 Re4 vs Ka8 Ba7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a7, rook e4 (draw for White)",
       "startFen": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
@@ -674,7 +674,7 @@
           "moveUci": "c6d5",
           "fenBefore": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
           "fenAfter": "k7/b7/8/3K4/4R3/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kd5."
+          "coachText": "Play Kd5."
         },
         {
           "ply": 2,
@@ -878,7 +878,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-5",
-      "name": "Level 5 — Find the Safe Corner",
+      "name": "Level 5 — Find the Safe Corner: Kc6 Ra1 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
       "startFen": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
@@ -892,7 +892,7 @@
           "moveUci": "c6d7",
           "fenBefore": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "kb6/3K4/8/8/8/8/8/R7 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kd7+."
+          "coachText": "Play Kd7+."
         },
         {
           "ply": 2,
@@ -1011,7 +1011,7 @@
           "moveUci": "e8d8",
           "fenBefore": "4KR2/8/8/3k4/8/8/3b4/8 w - - 14 8",
           "fenAfter": "3K1R2/8/8/3k4/8/8/3b4/8 b - - 15 8",
-          "coachText": "Watch the corner colour; it decides whether the defender has a fortress or a trap. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd8."
         },
         {
           "ply": 16,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-6",
-      "name": "Level 6 — Find the Safe Corner",
+      "name": "Level 6 — Find the Safe Corner: Kb6 Ra1 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook a1 (draw for White)",
       "startFen": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
@@ -1110,7 +1110,7 @@
           "moveUci": "b6c6",
           "fenBefore": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/8/8/8/R7 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Kc6+."
+          "coachText": "Play Kc6+."
         },
         {
           "ply": 2,
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-7",
-      "name": "Level 7 — Find the Safe Corner",
+      "name": "Level 7 — Find the Safe Corner: Kc6 Rh1 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (draw for White)",
       "startFen": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
@@ -1328,7 +1328,7 @@
           "moveUci": "h1h4",
           "fenBefore": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/7R/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh4."
+          "coachText": "Play Rh4."
         },
         {
           "ply": 2,
@@ -1532,7 +1532,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-8",
-      "name": "Level 8 — Find the Safe Corner",
+      "name": "Level 8 — Find the Safe Corner: Kc6 Rd4 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook d4 (draw for White)",
       "startFen": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
@@ -1546,7 +1546,7 @@
           "moveUci": "d4d8",
           "fenBefore": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
           "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rd8."
+          "coachText": "Play Rd8."
         },
         {
           "ply": 2,
@@ -1750,7 +1750,7 @@
     },
     {
       "id": "draw-defending-king-in-the-a8-corner-bishop-b-9",
-      "name": "Level 9 — Find the Safe Corner",
+      "name": "Level 9 — Find the Safe Corner: Kc6 Re4 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook e4 (draw for White)",
       "startFen": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
@@ -1764,7 +1764,7 @@
           "moveUci": "e4e3",
           "fenBefore": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/8/4R3/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Re3."
+          "coachText": "Play Re3."
         },
         {
           "ply": 2,
@@ -1968,7 +1968,7 @@
     },
     {
       "id": "draw-defending-king-in-the-h8-corner-bishop-g-10",
-      "name": "Level 10 — Find the Safe Corner",
+      "name": "Level 10 — Find the Safe Corner: Kg6 Rh1 vs Kh8 Bg7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the h8 corner, bishop g7, rook h1 (draw for White)",
       "startFen": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
@@ -1982,7 +1982,7 @@
           "moveUci": "h1h6",
           "fenBefore": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
           "fenAfter": "7k/6b1/6KR/8/8/8/8/8 b - - 1 1",
-          "coachText": "Try as White might, there's no way to dislodge the bishop from covering both its own king and the key squares — the bishop's colour lets it control the right corner forever. Play Rh6+."
+          "coachText": "Play Rh6+."
         },
         {
           "ply": 2,
@@ -2016,7 +2016,7 @@
           "moveUci": "f5e4",
           "fenBefore": "7k/8/8/5K2/8/4b3/8/8 w - - 2 3",
           "fenAfter": "7k/8/8/8/4K3/4b3/8/8 b - - 3 3",
-          "coachText": "Watch the corner colour; it decides whether the defender has a fortress or a trap. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 6,
@@ -2186,7 +2186,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-b-1",
-      "name": "Level 11 — Exploit the Wrong Corner",
+      "name": "Level 11 — Exploit the Wrong Corner: Kb6 Rh1 vs Ka8 Bb7",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b7, rook h1 (win for White)",
       "startFen": "k7/1b6/1K6/8/8/8/8/7R w - - 0 1",
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-a-2",
-      "name": "Level 12 — Exploit the Wrong Corner",
+      "name": "Level 12 — Exploit the Wrong Corner: Kc6 Ra1 vs Ka8 Ba6",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a6, rook a1 (win for White)",
       "startFen": "k7/8/b1K5/8/8/8/8/R7 w - - 0 1",
@@ -2281,7 +2281,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-a-3",
-      "name": "Level 13 — Exploit the Wrong Corner",
+      "name": "Level 13 — Exploit the Wrong Corner: Kc6 Rh1 vs Ka8 Ba6",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop a6, rook h1 (win for White)",
       "startFen": "k7/8/b1K5/8/8/8/8/7R w - - 0 1",
@@ -2337,7 +2337,7 @@
     },
     {
       "id": "win-defending-king-in-the-a8-corner-bishop-b-4",
-      "name": "Level 14 — Exploit the Wrong Corner",
+      "name": "Level 14 — Exploit the Wrong Corner: Kb6 Rh1 vs Ka8 Bb8",
       "techniqueSummary": "Keep the defending king in the safe corner and the bishop close — or learn how the wrong corner loses.",
       "distinctnessNote": "defending king in the a8 corner, bishop b8, rook h1 (win for White)",
       "startFen": "kb6/8/1K6/8/8/8/8/7R w - - 0 1",

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-b5-pawn-defending-king-on-a4-white-to-mo-8",
-      "name": "Level 1 — Win the Pawn Race",
+      "name": "Level 1 — Win the Pawn Race: Kh1 Pb5 vs Ka4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a4, White to move (win)",
       "startFen": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
           "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
+          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -54,7 +54,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/1k6/8/8/7K w - - 1 3",
           "fenAfter": "1Q6/8/8/8/1k6/8/8/7K b - - 0 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -105,7 +105,7 @@
     },
     {
       "id": "win-b4-pawn-defending-king-on-b3-white-to-mo-7",
-      "name": "Level 2 — Win the Pawn Race",
+      "name": "Level 2 — Win the Pawn Race: Kh1 Pb4 vs Kb3",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on b3, White to move (win)",
       "startFen": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
@@ -119,7 +119,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -263,7 +263,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-b1-white-to-mo-3",
-      "name": "Level 3 — Win the Pawn Race",
+      "name": "Level 3 — Win the Pawn Race: Kh1 Pb2 vs Kb1",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
@@ -277,7 +277,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -417,7 +417,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g7-white-to-mo-9",
-      "name": "Level 4 — Win the Pawn Race",
+      "name": "Level 4 — Win the Pawn Race: Kh1 Pb5 vs Kg7",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g7, White to move (win)",
       "startFen": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
@@ -431,7 +431,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Advance the pawn while the pieces still support its route.\n\nPlay b6."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -620,7 +620,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a2-white-to-mo-2",
-      "name": "Level 5 — Win the Pawn Race",
+      "name": "Level 5 — Win the Pawn Race: Kh1 Pb2 vs Ka2",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a2, White to move (win)",
       "startFen": "8/8/8/8/8/8/kP6/7K w - - 0 1",
@@ -634,7 +634,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/kP6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
+          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -756,7 +756,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-a1-white-to-mo-1",
-      "name": "Level 6 — Win the Pawn Race",
+      "name": "Level 6 — Win the Pawn Race: Kh1 Pb2 vs Ka1",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
@@ -770,7 +770,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -872,7 +872,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/3k4/8/8/6K1/8/8 w - - 1 7",
           "fenAfter": "1Q6/8/3k4/8/8/6K1/8/8 b - - 0 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -909,7 +909,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d1-white-to-mo-4",
-      "name": "Level 7 — Win the Pawn Race",
+      "name": "Level 7 — Win the Pawn Race: Kh1 Pb2 vs Kd1",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
@@ -923,7 +923,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -1008,7 +1008,7 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/1P6/8/1k4K1/8/8 w - - 5 6",
           "fenAfter": "8/8/8/1P6/5K2/1k6/8/8 b - - 6 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-d2-white-to-mo-5",
-      "name": "Level 8 — Win the Pawn Race",
+      "name": "Level 8 — Win the Pawn Race: Kh1 Pb2 vs Kd2",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
@@ -1164,7 +1164,7 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Advance the pawn while the pieces still support its route.\n\nPlay b4."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -1232,7 +1232,7 @@
           "moveUci": "h2h1",
           "fenBefore": "8/8/1P6/8/5k2/8/7K/8 w - - 3 5",
           "fenAfter": "8/8/1P6/8/5k2/8/8/7K b - - 4 5",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh1."
         },
         {
           "ply": 10,
@@ -1384,7 +1384,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-on-g8-white-to-mo-6",
-      "name": "Level 9 — Win the Pawn Race",
+      "name": "Level 9 — Win the Pawn Race: Kh1 Pb2 vs Kg8",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
@@ -1398,7 +1398,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1449,7 +1449,7 @@
           "moveUci": "f4e5",
           "fenBefore": "8/4k3/8/8/5K2/8/1P6/8 w - - 6 4",
           "fenAfter": "8/4k3/8/4K3/8/8/1P6/8 b - - 7 4",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 8,
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "win-b5-pawn-defending-king-on-g8-white-to-mo-10",
-      "name": "Level 10 — Win the Pawn Race",
+      "name": "Level 10 — Win the Pawn Race: Kh1 Pb5 vs Kg8",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
@@ -1576,7 +1576,7 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -1610,7 +1610,7 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/1P3k2/8/8/8/6K1/8 w - - 1 3",
           "fenAfter": "8/8/1P3k2/8/8/7K/8/8 b - - 2 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 6,
@@ -1796,7 +1796,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a1-black-to-mo-1",
-      "name": "Level 11 — Catch the Pawn",
+      "name": "Level 11 — Catch the Pawn: Kh1 Pb2 vs Ka1",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a1, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/1P6/k6K b - - 0 1",
@@ -1818,7 +1818,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1k6/7K w - - 0 2",
           "fenAfter": "8/8/8/8/8/8/1k5K/8 b - - 1 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -1886,7 +1886,7 @@
           "moveUci": "g3f2",
           "fenBefore": "8/8/8/8/1k6/6K1/8/8 w - - 8 6",
           "fenAfter": "8/8/8/8/1k6/8/5K2/8 b - - 9 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 11,
@@ -1953,7 +1953,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
-      "name": "Level 12 — Catch the Pawn",
+      "name": "Level 12 — Catch the Pawn: Kh1 Pb2 vs Ka3",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
@@ -1967,7 +1967,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Give check and make the king move before it can organise any counterplay.\n\nPlay Kg2+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Kg2+."
         },
         {
           "ply": 2,
@@ -2145,7 +2145,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3",
-      "name": "Level 13 — Catch the Pawn",
+      "name": "Level 13 — Catch the Pawn: Kh1 Pb2 vs Ka4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
@@ -2159,7 +2159,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -2278,7 +2278,7 @@
           "moveUci": "d1d2",
           "fenBefore": "8/8/8/8/8/1k6/8/3K4 w - - 6 8",
           "fenAfter": "8/8/8/8/8/1k6/3K4/8 b - - 7 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 16,
@@ -2351,7 +2351,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-b5-white-to-mo-4",
-      "name": "Level 14 — Catch the Pawn",
+      "name": "Level 14 — Catch the Pawn: Kh1 Pb2 vs Kb5",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on b5, White to move (draw)",
       "startFen": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
@@ -2365,7 +2365,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -2467,7 +2467,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/8/8/kP2K3/8/8 w - - 7 7",
           "fenAfter": "8/8/8/8/4K3/kP6/8/8 b - - 8 7",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 14,
@@ -2620,7 +2620,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5",
-      "name": "Level 15 — Catch the Pawn",
+      "name": "Level 15 — Catch the Pawn: Kh1 Pb2 vs Kc5",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c5, Black to move (draw)",
       "startFen": "8/8/8/2k5/8/8/1P6/7K b - - 0 1",
@@ -2642,7 +2642,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/2k5/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -2903,7 +2903,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-c6-black-to-mo-6",
-      "name": "Level 16 — Catch the Pawn",
+      "name": "Level 16 — Catch the Pawn: Kh1 Pb2 vs Kc6",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/8/8/1P6/7K b - - 0 1",
@@ -2925,7 +2925,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/3k4/8/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -3044,7 +3044,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/8/8/k7/4K3/8 w - - 6 9",
           "fenAfter": "8/8/8/8/8/k7/8/5K2 b - - 7 9",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
         }
       ],
       "planCheckpoints": [],
@@ -3186,7 +3186,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e4-black-to-mo-7",
-      "name": "Level 17 — Catch the Pawn",
+      "name": "Level 17 — Catch the Pawn: Kh1 Pb2 vs Ke4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/8/1P6/7K b - - 0 1",
@@ -3208,7 +3208,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/3k4/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -3310,7 +3310,7 @@
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/8/8/8/8/2k5/8 w - - 6 8",
           "fenAfter": "8/8/4K3/8/8/8/2k5/8 b - - 7 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 15,
@@ -3462,7 +3462,7 @@
     },
     {
       "id": "draw-b2-pawn-defending-king-on-e6-white-to-mo-8",
-      "name": "Level 18 — Catch the Pawn",
+      "name": "Level 18 — Catch the Pawn: Kh1 Pb2 vs Ke6",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b2 pawn, defending king on e6, White to move (draw)",
       "startFen": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
@@ -3476,7 +3476,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -3510,7 +3510,7 @@
           "moveUci": "g3f3",
           "fenBefore": "8/8/8/8/2k5/6K1/1P6/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/5K2/1P6/8 b - - 5 3",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 6,
@@ -3578,7 +3578,7 @@
           "moveUci": "d2c1",
           "fenBefore": "8/8/8/8/8/1k6/3K4/8 w - - 2 7",
           "fenAfter": "8/8/8/8/8/1k6/8/2K5 b - - 3 7",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 14,
@@ -3745,7 +3745,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9",
-      "name": "Level 19 — Catch the Pawn",
+      "name": "Level 19 — Catch the Pawn: Kh1 Pb3 vs Ka4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
@@ -3759,7 +3759,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -3776,7 +3776,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
           "fenAfter": "8/8/8/8/1k6/8/7K/8 b - - 1 2",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh2."
         },
         {
           "ply": 4,
@@ -3844,7 +3844,7 @@
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/8/1k4K1/8/8 w - - 8 6",
           "fenAfter": "8/8/8/8/8/1k5K/8/8 b - - 9 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 12,
@@ -3944,7 +3944,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10",
-      "name": "Level 20 — Catch the Pawn",
+      "name": "Level 20 — Catch the Pawn: Kh1 Pb3 vs Kd4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on d4, Black to move (draw)",
       "startFen": "8/8/8/8/3k4/1P6/8/7K b - - 0 1",
@@ -3966,7 +3966,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/1P1k4/8/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg1."
         },
         {
           "ply": 3,
@@ -4085,7 +4085,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/1k6/8/8/8/2K5/8 w - - 2 9",
           "fenAfter": "8/8/1k6/8/8/8/1K6/8 b - - 3 9",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         }
       ],
       "planCheckpoints": [],
@@ -4220,7 +4220,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11",
-      "name": "Level 21 — Catch the Pawn",
+      "name": "Level 21 — Catch the Pawn: Kh1 Pb3 vs Ke4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/1P6/8/7K b - - 0 1",
@@ -4242,7 +4242,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/3k4/8/1P6/8/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 3,
@@ -4344,7 +4344,7 @@
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/1P1k4/6K1/8/8 w - - 7 8",
           "fenAfter": "8/8/8/8/1P1k4/7K/8/8 b - - 8 8",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 15,
@@ -4496,7 +4496,7 @@
     },
     {
       "id": "draw-b3-pawn-defending-king-on-f6-white-to-mo-12",
-      "name": "Level 22 — Catch the Pawn",
+      "name": "Level 22 — Catch the Pawn: Kh1 Pb3 vs Kf6",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b3 pawn, defending king on f6, White to move (draw)",
       "startFen": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
@@ -4510,7 +4510,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -4544,7 +4544,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/8/1P6/8/6K1 w - - 4 3",
           "fenAfter": "8/8/8/4k3/8/1P6/5K2/8 b - - 5 3",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -4772,7 +4772,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-a3-black-to-mo-13",
-      "name": "Level 23 — Catch the Pawn",
+      "name": "Level 23 — Catch the Pawn: Kh1 Pb4 vs Ka3",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on a3, Black to move (draw)",
       "startFen": "8/8/8/8/1P6/k7/8/7K b - - 0 1",
@@ -4794,7 +4794,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1k6/8/8/7K w - - 0 2",
           "fenAfter": "8/8/8/8/1k6/8/6K1/8 b - - 1 2",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
         },
         {
           "ply": 3,
@@ -4862,7 +4862,7 @@
           "moveUci": "e1e2",
           "fenBefore": "8/8/8/1k6/8/8/8/4K3 w - - 8 6",
           "fenAfter": "8/8/8/1k6/8/8/4K3/8 b - - 9 6",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 11,
@@ -4936,7 +4936,7 @@
     },
     {
       "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14",
-      "name": "Level 24 — Catch the Pawn",
+      "name": "Level 24 — Catch the Pawn: Kh1 Pb4 vs Kd4",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b4 pawn, defending king on d4, White to move (draw)",
       "startFen": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
@@ -4950,7 +4950,7 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -5177,7 +5177,7 @@
     },
     {
       "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15",
-      "name": "Level 25 — Catch the Pawn",
+      "name": "Level 25 — Catch the Pawn: Kh1 Pb5 vs Ka5",
       "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
       "distinctnessNote": "b5 pawn, defending king on a5, White to move (draw)",
       "startFen": "8/8/8/kP6/8/8/8/7K w - - 0 1",
@@ -5191,7 +5191,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/kP6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1",
-          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -5310,7 +5310,7 @@
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/2k5/5K2/8/8 w - - 12 8",
           "fenAfter": "8/8/8/8/2k5/6K1/8/8 b - - 13 8",
-          "coachText": "Keep checking whether the king can enter the pawn’s square in time. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 16,

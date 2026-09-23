@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "light-squared-bishop-king-h1",
-      "name": "Level 1 — Build the Mating Net",
+      "name": "Level 1 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kh1",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h1 — checkmate in 15 moves (29 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B5/8/2N5/7k b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
+          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/6B1/6k1/2N5/8 w - - 6 4",
           "fenAfter": "8/8/8/5K2/6B1/6k1/2N5/8 b - - 7 4",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
         },
         {
           "ply": 8,
@@ -207,7 +207,7 @@
           "moveUci": "f3g3",
           "fenBefore": "8/8/8/8/6B1/4NK2/8/6k1 w - - 22 12",
           "fenAfter": "8/8/8/8/6B1/4N1K1/8/6k1 b - - 23 12",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 24,
@@ -266,7 +266,7 @@
     },
     {
       "id": "light-squared-bishop-king-g3",
-      "name": "Level 2 — Build the Mating Net",
+      "name": "Level 2 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kg3",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g3 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
@@ -280,7 +280,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2BN4/6k1/8/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -543,7 +543,7 @@
     },
     {
       "id": "light-squared-bishop-king-h2",
-      "name": "Level 3 — Build the Mating Net",
+      "name": "Level 3 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kh2",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on h2 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
@@ -557,7 +557,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2BN4/8/7k/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -710,7 +710,7 @@
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/8/8/7K/2N5/3B1k2 w - - 18 10",
           "fenAfter": "8/8/8/8/8/6K1/2N5/3B1k2 b - - 19 10",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 20,
@@ -820,7 +820,7 @@
     },
     {
       "id": "light-squared-bishop-king-g1",
-      "name": "Level 4 — Build the Mating Net",
+      "name": "Level 4 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kg1",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on g1 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
@@ -834,7 +834,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B5/8/2N5/6k1 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -970,7 +970,7 @@
           "moveUci": "g4h3",
           "fenBefore": "8/8/8/7B/6K1/8/2N2k2/8 w - - 16 9",
           "fenAfter": "8/8/8/7B/8/7K/2N2k2/8 b - - 17 9",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh3."
         },
         {
           "ply": 18,
@@ -1097,7 +1097,7 @@
     },
     {
       "id": "light-squared-bishop-king-f4",
-      "name": "Level 5 — Build the Mating Net",
+      "name": "Level 5 — Build the Mating Net: Ke6 Bc4 Nd4 vs Kf4",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on f4 — checkmate in 24 moves (47 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
@@ -1111,7 +1111,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B2k2/8/2N5/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
+          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1298,7 +1298,7 @@
           "moveUci": "f5f4",
           "fenBefore": "8/8/8/5K2/4B1Nk/8/8/8 w - - 22 12",
           "fenAfter": "8/8/8/8/4BKNk/8/8/8 b - - 23 12",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 24,
@@ -1434,7 +1434,7 @@
           "moveUci": "f4f3",
           "fenBefore": "8/8/8/8/5KB1/4N3/7k/8 w - - 38 20",
           "fenAfter": "8/8/8/8/6B1/4NK2/7k/8 b - - 39 20",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 40,
@@ -1485,7 +1485,7 @@
           "moveUci": "e3f1",
           "fenBefore": "8/8/8/8/6B1/4N3/5K1k/8 w - - 44 23",
           "fenAfter": "8/8/8/8/6B1/8/5K1k/5N2 b - - 45 23",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nf1+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nf1+."
         },
         {
           "ply": 46,
@@ -1510,7 +1510,7 @@
     },
     {
       "id": "light-squared-bishop-king-e4",
-      "name": "Level 6 — Build the Mating Net",
+      "name": "Level 6 — Build the Mating Net: Ke6 Bc4 Nd4 vs Ke4",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "light-squared bishop, defending king starting on e4 — checkmate in 26 moves (51 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
@@ -1524,7 +1524,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/2B1k3/8/2N5/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Use the knight’s jump to cover several threats at once.\n\nPlay Nc2."
+          "coachText": "Use the knight’s jump to cover several threats at once.\n\nPlay Nc2."
         },
         {
           "ply": 2,
@@ -1626,7 +1626,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/6k1/8/3B4/8/3N4 w - - 12 7",
           "fenAfter": "8/8/8/4K1k1/8/3B4/8/3N4 b - - 13 7",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -1694,7 +1694,7 @@
           "moveUci": "g6g5",
           "fenBefore": "8/8/6K1/8/8/3BN1k1/8/8 w - - 20 11",
           "fenAfter": "8/8/8/6K1/8/3BN1k1/8/8 b - - 21 11",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
         },
         {
           "ply": 22,
@@ -1957,7 +1957,7 @@
     },
     {
       "id": "dark-squared-bishop-king-g8",
-      "name": "Level 7 — Build the Mating Net",
+      "name": "Level 7 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kg8",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g8 — checkmate in 18 moves (35 plies), verified safely under the 50-move rule.",
       "startFen": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
@@ -1971,7 +1971,7 @@
           "moveUci": "c4d2",
           "fenBefore": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
           "fenAfter": "6k1/8/4K3/8/3B4/8/3N4/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
+          "coachText": "Bring the knight closer to the action; rim tourism can wait.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -2268,7 +2268,7 @@
     },
     {
       "id": "dark-squared-bishop-king-g2",
-      "name": "Level 8 — Build the Mating Net",
+      "name": "Level 8 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kg2",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g2 — checkmate in 27 moves (53 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
@@ -2282,7 +2282,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/3B4/8/3N2k1/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -2350,7 +2350,7 @@
           "moveUci": "g5g4",
           "fenBefore": "8/8/8/6K1/3BN3/8/7k/8 w - - 8 5",
           "fenAfter": "8/8/8/8/3BN1K1/8/7k/8 b - - 9 5",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 10,
@@ -2554,7 +2554,7 @@
           "moveUci": "d4d3",
           "fenBefore": "8/8/8/8/3KN3/1kB5/8/8 w - - 32 17",
           "fenAfter": "8/8/8/8/4N3/1kBK4/8/8 b - - 33 17",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 34,
@@ -2622,7 +2622,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/8/8/2N5/8/2BK4/8/1k6 w - - 40 21",
           "fenAfter": "8/8/8/2N5/8/2B5/3K4/1k6 b - - 41 21",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 42,
@@ -2732,7 +2732,7 @@
     },
     {
       "id": "dark-squared-bishop-king-e4",
-      "name": "Level 9 — Build the Mating Net",
+      "name": "Level 9 — Build the Mating Net: Ke6 Bd4 Nc4 vs Ke4",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on e4 — checkmate in 29 moves (57 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
@@ -2746,7 +2746,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/4B3/2N1k3/8/8/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
+          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Be5."
         },
         {
           "ply": 2,
@@ -2797,7 +2797,7 @@
           "moveUci": "c4e3",
           "fenBefore": "8/8/8/4B3/2N2K2/8/5k2/8 w - - 6 4",
           "fenAfter": "8/8/8/4B3/5K2/4N3/5k2/8 b - - 7 4",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 8,
@@ -2865,7 +2865,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/8/8/8/5B2/3KN3/5k2/8 w - - 14 8",
           "fenAfter": "8/8/8/8/4KB2/4N3/5k2/8 b - - 15 8",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 16,
@@ -3001,7 +3001,7 @@
           "moveUci": "f1g3",
           "fenBefore": "8/8/8/8/8/3KB3/8/4kN2 w - - 30 16",
           "fenAfter": "8/8/8/8/8/3KB1N1/8/4k3 b - - 31 16",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng3."
         },
         {
           "ply": 32,
@@ -3230,7 +3230,7 @@
     },
     {
       "id": "dark-squared-bishop-king-f3",
-      "name": "Level 10 — Build the Mating Net",
+      "name": "Level 10 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kf3",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f3 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
@@ -3244,7 +3244,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
           "fenAfter": "8/8/8/5K2/2NB4/5k2/8/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Coordinate the king and minor pieces to shrink the defender’s box. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -3346,7 +3346,7 @@
           "moveUci": "f4f3",
           "fenBefore": "8/8/1B6/8/5K2/8/5N2/5k2 w - - 12 7",
           "fenAfter": "8/8/1B6/8/8/5K2/5N2/5k2 b - - 13 7",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -3686,7 +3686,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/2N5/2K5/8/k2B4/8 w - - 52 27",
           "fenAfter": "8/8/8/2N5/8/2K5/k2B4/8 b - - 53 27",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 54,
@@ -3796,7 +3796,7 @@
     },
     {
       "id": "dark-squared-bishop-king-h1",
-      "name": "Level 11 — Build the Mating Net",
+      "name": "Level 11 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kh1",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on h1 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
@@ -3810,7 +3810,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
           "fenAfter": "8/8/8/5K2/2NB4/8/8/7k b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Drive the king toward the corner controlled by the bishop. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 2,
@@ -3827,7 +3827,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/5K2/2NB4/8/7k/8 w - - 2 2",
           "fenAfter": "8/8/8/8/2NB2K1/8/7k/8 b - - 3 2",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 4,
@@ -3895,7 +3895,7 @@
           "moveUci": "g4f4",
           "fenBefore": "8/8/8/8/4N1K1/4B3/7k/8 w - - 10 6",
           "fenAfter": "8/8/8/8/4NK2/4B3/7k/8 b - - 11 6",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -4099,7 +4099,7 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/3B4/8/4N3/5K2/8/3k4 w - - 34 18",
           "fenAfter": "8/8/3B4/8/4N3/4K3/8/3k4 b - - 35 18",
-          "coachText": "Coordinate the king and minor pieces to shrink the defender’s box. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 36,
@@ -4235,7 +4235,7 @@
           "moveUci": "e4c5",
           "fenBefore": "8/8/8/8/2K1N3/k7/3B4/8 w - - 50 26",
           "fenAfter": "8/8/8/2N5/2K5/k7/3B4/8 b - - 51 26",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
         },
         {
           "ply": 52,
@@ -4362,7 +4362,7 @@
     },
     {
       "id": "dark-squared-bishop-king-f4",
-      "name": "Level 12 — Build the Mating Net",
+      "name": "Level 12 — Build the Mating Net: Ke6 Bd4 Nc4 vs Kf4",
       "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f4 — checkmate in 36 moves (71 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
@@ -4376,7 +4376,7 @@
           "moveUci": "c4d2",
           "fenBefore": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
           "fenAfter": "8/8/4K3/8/3B1k2/8/3N4/8 b - - 1 1",
-          "coachText": "Alright, Bishop and Knight Mate. Yes, bishop and knight can force mate. No, they will not make it look easy unless we give them very specific instructions. Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -4580,7 +4580,7 @@
           "moveUci": "f2e4",
           "fenBefore": "8/8/3B4/8/8/5K2/5N2/4k3 w - - 24 13",
           "fenAfter": "8/8/3B4/8/4N3/5K2/8/4k3 b - - 25 13",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 26,
@@ -4784,7 +4784,7 @@
           "moveUci": "d6e4",
           "fenBefore": "8/2B5/3N4/8/2K5/8/k7/8 w - - 48 25",
           "fenAfter": "8/2B5/8/8/2K1N3/8/k7/8 b - - 49 25",
-          "coachText": "Keep the knight close enough to cover the escape squares the bishop misses. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne4."
         },
         {
           "ply": 50,

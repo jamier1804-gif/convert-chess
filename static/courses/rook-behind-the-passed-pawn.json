@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "escort-to-promotion",
-      "name": "Level 1 — Drive the Passed Pawn Home",
+      "name": "Level 1 — Drive the Passed Pawn Home: Ka1 Rb6 Pb7 vs Kc5 Rh1",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "Pawn already on the 6th with the rook right behind it, against a defending ROOK (not a bare king) trying to check from the side — the search's accepted set turned out to be entirely bare-king positions, so this is the only line showing the technique against real resistance.",
       "startFen": "8/1P6/1R6/2k5/8/8/8/K6r w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b6b1",
           "fenBefore": "8/1P6/1R6/2k5/8/8/8/K6r w - - 0 1",
           "fenAfter": "8/1P6/8/2k5/8/8/8/KR5r b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb1."
+          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rb1."
         },
         {
           "ply": 2,
@@ -67,7 +67,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-6",
-      "name": "Level 2 — Drive the Passed Pawn Home",
+      "name": "Level 2 — Drive the Passed Pawn Home: Kb1 Rg2 Pg4 vs Kb5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
@@ -81,7 +81,7 @@
           "moveUci": "g2c2",
           "fenBefore": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
           "fenAfter": "8/8/8/1k6/6P1/8/2R5/1K6 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
+          "coachText": "Reposition the rook while preserving checks and distance.\n\nPlay Rc2."
         },
         {
           "ply": 2,
@@ -343,7 +343,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-3",
-      "name": "Level 3 — Drive the Passed Pawn Home",
+      "name": "Level 3 — Drive the Passed Pawn Home: Kb1 Rf2 Pf4 vs Kb4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k3P2/8/5R2/1K6 w - - 0 1",
@@ -357,7 +357,7 @@
           "moveUci": "f2h2",
           "fenBefore": "8/8/8/8/1k3P2/8/5R2/1K6 w - - 0 1",
           "fenAfter": "8/8/8/8/1k3P2/8/7R/1K6 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh2."
+          "coachText": "Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rh2."
         },
         {
           "ply": 2,
@@ -636,7 +636,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-7",
-      "name": "Level 4 — Drive the Passed Pawn Home",
+      "name": "Level 4 — Drive the Passed Pawn Home: Kb1 Rf2 Pf4 vs Kb6",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/1k6/8/5P2/8/5R2/1K6 w - - 0 1",
@@ -650,7 +650,7 @@
           "moveUci": "f2c2",
           "fenBefore": "8/8/1k6/8/5P2/8/5R2/1K6 w - - 0 1",
           "fenAfter": "8/8/1k6/8/5P2/8/2R5/1K6 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc2."
+          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rc2."
         },
         {
           "ply": 2,
@@ -718,7 +718,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/5P2/8/8/1k6/8/2R5/1K6 w - - 1 5",
           "fenAfter": "8/5P2/8/8/1k6/8/2R5/2K5 b - - 2 5",
-          "coachText": "Use checking distance and activity instead of tying the rook down in front. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 10,
@@ -929,7 +929,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-15",
-      "name": "Level 5 — Drive the Passed Pawn Home",
+      "name": "Level 5 — Drive the Passed Pawn Home: Kg2 Rd2 Pd4 vs Kg6",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/6k1/8/3P4/8/3R2K1/8 w - - 0 1",
@@ -943,7 +943,7 @@
           "moveUci": "d2f2",
           "fenBefore": "8/8/6k1/8/3P4/8/3R2K1/8 w - - 0 1",
           "fenAfter": "8/8/6k1/8/3P4/8/5RK1/8 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf2."
+          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rf2."
         },
         {
           "ply": 2,
@@ -1222,7 +1222,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-2",
-      "name": "Level 6 — Drive the Passed Pawn Home",
+      "name": "Level 6 — Drive the Passed Pawn Home: Kg1 Rd2 Pd4 vs Kg4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/3P2k1/8/3R4/6K1 w - - 0 1",
@@ -1236,7 +1236,7 @@
           "moveUci": "d2f2",
           "fenBefore": "8/8/8/8/3P2k1/8/3R4/6K1 w - - 0 1",
           "fenAfter": "8/8/8/8/3P2k1/8/5R2/6K1 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Reposition the rook while preserving checks and distance.\n\nPlay Rf2."
+          "coachText": "Reposition the rook while preserving checks and distance.\n\nPlay Rf2."
         },
         {
           "ply": 2,
@@ -1532,7 +1532,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-4",
-      "name": "Level 7 — Drive the Passed Pawn Home",
+      "name": "Level 7 — Drive the Passed Pawn Home: Kb1 Rh2 Ph4 vs Kb4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
@@ -1546,7 +1546,7 @@
           "moveUci": "h2c2",
           "fenBefore": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
           "fenAfter": "8/8/8/8/1k5P/8/2R5/1K6 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc2."
+          "coachText": "Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rc2."
         },
         {
           "ply": 2,
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-5",
-      "name": "Level 8 — Drive the Passed Pawn Home",
+      "name": "Level 8 — Drive the Passed Pawn Home: Kg1 Rd2 Pd4 vs Kg5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/3P4/8/3R4/6K1 w - - 0 1",
@@ -1842,7 +1842,7 @@
           "moveUci": "d2f2",
           "fenBefore": "8/8/8/6k1/3P4/8/3R4/6K1 w - - 0 1",
           "fenAfter": "8/8/8/6k1/3P4/8/5R2/6K1 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
+          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
         },
         {
           "ply": 2,
@@ -2138,7 +2138,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-1",
-      "name": "Level 9 — Drive the Passed Pawn Home",
+      "name": "Level 9 — Drive the Passed Pawn Home: Kg1 Rb2 Pb4 vs Kg4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P4k1/8/1R6/6K1 w - - 0 1",
@@ -2152,7 +2152,7 @@
           "moveUci": "g1h2",
           "fenBefore": "8/8/8/8/1P4k1/8/1R6/6K1 w - - 0 1",
           "fenAfter": "8/8/8/8/1P4k1/8/1R5K/8 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kh2."
         },
         {
           "ply": 2,
@@ -2456,7 +2456,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-8",
-      "name": "Level 10 — Drive the Passed Pawn Home",
+      "name": "Level 10 — Drive the Passed Pawn Home: Kg1 Rb2 Pb4 vs Kf4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P3k2/8/1R6/6K1 w - - 0 1",
@@ -2470,7 +2470,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P3k2/8/1R6/6K1 w - - 0 1",
           "fenAfter": "8/8/8/1P6/5k2/8/1R6/6K1 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -2572,7 +2572,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/1P6/1R6/6k1/8/4K3/8/8 w - - 7 7",
           "fenAfter": "8/1P6/1R6/6k1/8/5K2/8/8 b - - 8 7",
-          "coachText": "Stay behind the passer so every pawn move increases the rook’s power. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 14,
@@ -2774,7 +2774,7 @@
     },
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-9",
-      "name": "Level 11 — Drive the Passed Pawn Home",
+      "name": "Level 11 — Drive the Passed Pawn Home: Kb1 Rf2 Pf4 vs Kc4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k2P2/8/5R2/1K6 w - - 0 1",
@@ -2788,7 +2788,7 @@
           "moveUci": "b1a1",
           "fenBefore": "8/8/8/8/2k2P2/8/5R2/1K6 w - - 0 1",
           "fenAfter": "8/8/8/8/2k2P2/8/5R2/K7 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ka1."
         },
         {
           "ply": 2,
@@ -2873,7 +2873,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/5P2/4k3/8/8/8/5R2/1K6 w - - 1 6",
           "fenAfter": "8/5P2/4k3/8/8/8/1K3R2/8 b - - 2 6",
-          "coachText": "Stay behind the passer so every pawn move increases the rook’s power. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 12,
@@ -3092,7 +3092,7 @@
     },
     {
       "id": "a-file-pawn-on-the-4-rook-already-behind-10",
-      "name": "Level 12 — Drive the Passed Pawn Home",
+      "name": "Level 12 — Drive the Passed Pawn Home: Kg1 Ra2 Pa4 vs Kf4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "a-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/P4k2/8/R7/6K1 w - - 0 1",
@@ -3106,7 +3106,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P4k2/8/R7/6K1 w - - 0 1",
           "fenAfter": "8/8/8/P7/5k2/8/R7/6K1 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a5."
         },
         {
           "ply": 2,
@@ -3174,7 +3174,7 @@
           "moveUci": "g1f2",
           "fenBefore": "8/P7/8/R7/5k2/8/8/6K1 w - - 3 5",
           "fenAfter": "8/P7/8/R7/5k2/8/5K2/8 b - - 4 5",
-          "coachText": "Stay behind the passer so every pawn move increases the rook’s power. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 10,
@@ -3410,7 +3410,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-11",
-      "name": "Level 13 — Drive the Passed Pawn Home",
+      "name": "Level 13 — Drive the Passed Pawn Home: Kg1 Rd2 Pd4 vs Kf5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R4/6K1 w - - 0 1",
@@ -3424,7 +3424,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/5k2/3P4/8/3R4/6K1 w - - 0 1",
           "fenAfter": "8/8/8/3P1k2/8/8/3R4/6K1 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
+          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay d5."
         },
         {
           "ply": 2,
@@ -3728,7 +3728,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-12",
-      "name": "Level 14 — Drive the Passed Pawn Home",
+      "name": "Level 14 — Drive the Passed Pawn Home: Kb1 Rh2 Ph4 vs Kc5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/7R/1K6 w - - 0 1",
@@ -3742,7 +3742,7 @@
           "moveUci": "h2c2",
           "fenBefore": "8/8/8/2k5/7P/8/7R/1K6 w - - 0 1",
           "fenAfter": "8/8/8/2k5/7P/8/2R5/1K6 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc2+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc2+."
         },
         {
           "ply": 2,
@@ -4046,7 +4046,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-13",
-      "name": "Level 15 — Drive the Passed Pawn Home",
+      "name": "Level 15 — Drive the Passed Pawn Home: Kb1 Rg2 Pg4 vs Kc6",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/2k5/8/6P1/8/6R1/1K6 w - - 0 1",
@@ -4060,7 +4060,7 @@
           "moveUci": "g4g5",
           "fenBefore": "8/8/2k5/8/6P1/8/6R1/1K6 w - - 0 1",
           "fenAfter": "8/8/2k5/6P1/8/8/6R1/1K6 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Move the pawn while the defender is tied to stopping it.\n\nPlay g5."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay g5."
         },
         {
           "ply": 2,
@@ -4077,7 +4077,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/2k5/8/6P1/8/8/6R1/1K6 w - - 1 2",
           "fenAfter": "8/2k5/8/6P1/8/8/K5R1/8 b - - 2 2",
-          "coachText": "Stay behind the passer so every pawn move increases the rook’s power. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
         },
         {
           "ply": 4,
@@ -4364,7 +4364,7 @@
     },
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-14",
-      "name": "Level 16 — Drive the Passed Pawn Home",
+      "name": "Level 16 — Drive the Passed Pawn Home: Kg2 Rb2 Pb4 vs Kg5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/1P6/8/1R4K1/8 w - - 0 1",
@@ -4378,7 +4378,7 @@
           "moveUci": "b2f2",
           "fenBefore": "8/8/8/6k1/1P6/8/1R4K1/8 w - - 0 1",
           "fenAfter": "8/8/8/6k1/1P6/8/5RK1/8 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
+          "coachText": "Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rf2."
         },
         {
           "ply": 2,
@@ -4446,7 +4446,7 @@
           "moveUci": "g2f1",
           "fenBefore": "8/1P5k/8/8/8/8/5RK1/8 w - - 1 5",
           "fenAfter": "8/1P5k/8/8/8/8/5R2/5K2 b - - 2 5",
-          "coachText": "Use checking distance and activity instead of tying the rook down in front. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf1."
         },
         {
           "ply": 10,
@@ -4682,7 +4682,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-16",
-      "name": "Level 17 — Drive the Passed Pawn Home",
+      "name": "Level 17 — Drive the Passed Pawn Home: Kb2 Rh2 Ph4 vs Kc4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k4P/8/1K5R/8 w - - 0 1",
@@ -4696,7 +4696,7 @@
           "moveUci": "h2g2",
           "fenBefore": "8/8/8/8/2k4P/8/1K5R/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2k4P/8/1K4R1/8 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg2."
+          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg2."
         },
         {
           "ply": 2,
@@ -4979,7 +4979,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-17",
-      "name": "Level 18 — Drive the Passed Pawn Home",
+      "name": "Level 18 — Drive the Passed Pawn Home: Kg2 Rd2 Pd4 vs Kf5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R2K1/8 w - - 0 1",
@@ -4993,7 +4993,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/5k2/3P4/8/3R2K1/8 w - - 0 1",
           "fenAfter": "8/8/8/3P1k2/8/8/3R2K1/8 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay d5."
         },
         {
           "ply": 2,
@@ -5297,7 +5297,7 @@
     },
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-18",
-      "name": "Level 19 — Drive the Passed Pawn Home",
+      "name": "Level 19 — Drive the Passed Pawn Home: Kb2 Rh2 Ph4 vs Kc5",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/1K5R/8 w - - 0 1",
@@ -5311,7 +5311,7 @@
           "moveUci": "h4h5",
           "fenBefore": "8/8/8/2k5/7P/8/1K5R/8 w - - 0 1",
           "fenAfter": "8/8/8/2k4P/8/8/1K5R/8 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Move the pawn while the defender is tied to stopping it.\n\nPlay h5."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay h5."
         },
         {
           "ply": 2,
@@ -5615,7 +5615,7 @@
     },
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-19",
-      "name": "Level 20 — Drive the Passed Pawn Home",
+      "name": "Level 20 — Drive the Passed Pawn Home: Kg2 Rd2 Pd4 vs Kf6",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/5k2/8/3P4/8/3R2K1/8 w - - 0 1",
@@ -5629,7 +5629,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/5k2/8/3P4/8/3R2K1/8 w - - 0 1",
           "fenAfter": "8/8/5k2/3P4/8/8/3R2K1/8 b - - 0 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Use checking distance and activity instead of tying the rook down in front. Advance the pawn while the pieces still support its route.\n\nPlay d5."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay d5."
         },
         {
           "ply": 2,
@@ -5933,7 +5933,7 @@
     },
     {
       "id": "g-file-pawn-on-the-4-rook-not-yet-behind-20",
-      "name": "Level 21 — Drive the Passed Pawn Home",
+      "name": "Level 21 — Drive the Passed Pawn Home: Kb1 Ra1 Pg4 vs Kb4",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "g-file, pawn on the 4 — rook not yet behind — has to get there first, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k4P1/8/8/RK6 w - - 0 1",
@@ -5947,7 +5947,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/8/1k4P1/8/8/RK6 w - - 0 1",
           "fenAfter": "8/8/8/8/1k4P1/8/2K5/R7 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Keep the rook active while the king handles the close-range work. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -6195,7 +6195,7 @@
     },
     {
       "id": "outrunning-the-cutoff",
-      "name": "Level 22 — Drive the Passed Pawn Home",
+      "name": "Level 22 — Drive the Passed Pawn Home: Kg1 Rd2 Pd5 vs Ka1 Ra8",
       "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
       "distinctnessNote": "A less-advanced pawn (4th rank) with a defending ROOK cutting the king off along the a-file rather than blockading — the second (and only other) defending-rook demonstration in this course.",
       "startFen": "r7/8/8/3P4/8/8/3R4/k5K1 w - - 0 1",
@@ -6209,7 +6209,7 @@
           "moveUci": "g1f2",
           "fenBefore": "r7/8/8/3P4/8/8/3R4/k5K1 w - - 0 1",
           "fenAfter": "r7/8/8/3P4/8/8/3R1K2/k7 b - - 1 1",
-          "coachText": "Alright, Rook Behind the Passed Pawn. Rooks belong behind passed pawns. Yes, even when another square looks shinier. Especially then. Stay behind the passer so every pawn move increases the rook’s power. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf2."
         },
         {
           "ply": 2,
@@ -6311,7 +6311,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/8/3P4/8/8/3K4/3R4/k5r1 w - - 5 7",
           "fenAfter": "8/8/3P4/8/4K3/8/3R4/k5r1 b - - 6 7",
-          "coachText": "Stay behind the passer so every pawn move increases the rook’s power. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 14,

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-1",
-      "name": "Level 1 — Save the Queen Ending",
+      "name": "Level 1 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kc8 Qc7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -71,7 +71,7 @@
           "moveUci": "a3a4",
           "fenBefore": "2k5/8/8/2P5/8/K7/8/8 w - - 4 4",
           "fenAfter": "2k5/8/8/2P5/K7/8/8/8 b - - 5 4",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 8,
@@ -207,7 +207,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/4k3/8/2P5/3K4/8/8/8 w - - 20 12",
           "fenAfter": "8/4k3/8/2P5/4K3/8/8/8 b - - 21 12",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 24,
@@ -402,7 +402,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-2",
-      "name": "Level 2 — Save the Queen Ending",
+      "name": "Level 2 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kb8 Qc7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -450,7 +450,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/2P5/8/K7/8/8 w - - 2 3",
           "fenAfter": "8/1k6/8/2P5/K7/8/8/8 b - - 3 3",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 6,
@@ -586,7 +586,7 @@
           "moveUci": "c4b5",
           "fenBefore": "3k4/8/8/2P5/2K5/8/8/8 w - - 18 11",
           "fenAfter": "3k4/8/8/1KP5/8/8/8/8 b - - 19 11",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 22,
@@ -654,7 +654,7 @@
           "moveUci": "b5a4",
           "fenBefore": "2k5/8/2P5/1K6/8/8/8/8 w - - 1 15",
           "fenAfter": "2k5/8/2P5/8/K7/8/8/8 b - - 2 15",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 30,
@@ -798,7 +798,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-3",
-      "name": "Level 3 — Save the Queen Ending",
+      "name": "Level 3 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kd8 Qc7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -965,7 +965,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/3k4/8/2P5/8/3K4/8/8 w - - 12 10",
           "fenAfter": "8/3k4/8/2P5/2K5/8/8/8 b - - 13 10",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -1033,7 +1033,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/3k4/8/2P5/K7/8/8/8 w - - 20 14",
           "fenAfter": "8/3k4/8/1KP5/8/8/8/8 b - - 21 14",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 28,
@@ -1173,7 +1173,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-4",
-      "name": "Level 4 — Save the Queen Ending",
+      "name": "Level 4 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kc8 Qc7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -1323,7 +1323,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/1k6/8/2P5/K7/8/8/8 w - - 14 9",
           "fenAfter": "8/1k6/8/1KP5/8/8/8/8 b - - 15 9",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -1391,7 +1391,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/2k5/2P5/K7/8/8/8/8 w - - 5 13",
           "fenAfter": "8/2k5/2P5/8/1K6/8/8/8 b - - 6 13",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 26,
@@ -1569,7 +1569,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-5",
-      "name": "Level 5 — Save the Queen Ending",
+      "name": "Level 5 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kb8 Qc8",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -1702,7 +1702,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/2k5/2P5/3K4/8/8/8/8 w - - 7 8",
           "fenAfter": "8/2k5/2P5/8/3K4/8/8/8 b - - 8 8",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 16,
@@ -1770,7 +1770,7 @@
           "moveUci": "e5f6",
           "fenBefore": "8/8/8/2k1K3/8/8/8/8 w - - 6 12",
           "fenAfter": "8/8/5K2/2k5/8/8/8/8 b - - 7 12",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 24,
@@ -1930,7 +1930,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-6",
-      "name": "Level 6 — Save the Queen Ending",
+      "name": "Level 6 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kd8 Qc8",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -2046,7 +2046,7 @@
           "moveUci": "b3a4",
           "fenBefore": "2k5/8/8/2P5/2Q5/1K2q3/8/8 w - - 12 7",
           "fenAfter": "2k5/8/8/2P5/K1Q5/4q3/8/8 b - - 13 7",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 14,
@@ -2305,7 +2305,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-7",
-      "name": "Level 7 — Save the Queen Ending",
+      "name": "Level 7 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kb8 Qc8",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -2404,7 +2404,7 @@
           "moveUci": "b3c3",
           "fenBefore": "2k5/8/8/2P5/8/1K6/8/8 w - - 6 6",
           "fenAfter": "2k5/8/8/2P5/8/2K5/8/8 b - - 7 6",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 12,
@@ -2472,7 +2472,7 @@
           "moveUci": "d3c2",
           "fenBefore": "1k6/8/8/2P5/8/3K4/8/8 w - - 14 10",
           "fenAfter": "1k6/8/8/2P5/8/8/2K5/8 b - - 15 10",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 20,
@@ -2666,7 +2666,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-8",
-      "name": "Level 8 — Save the Queen Ending",
+      "name": "Level 8 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kd8 Qc8",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -2748,7 +2748,7 @@
           "moveUci": "c3b2",
           "fenBefore": "3k4/1Q6/8/2q5/8/2K5/8/8 w - - 0 5",
           "fenAfter": "3k4/1Q6/8/2q5/8/8/1K6/8 b - - 1 5",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 10,
@@ -2816,7 +2816,7 @@
           "moveUci": "a4b3",
           "fenBefore": "3k4/8/8/8/K2q4/5Q2/8/8 w - - 8 9",
           "fenAfter": "3k4/8/8/8/3q4/1K3Q2/8/8 b - - 9 9",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 18,
@@ -2850,7 +2850,7 @@
           "moveUci": "c6c2",
           "fenBefore": "8/4k3/2Q5/8/8/1K6/8/3q4 w - - 12 11",
           "fenAfter": "8/4k3/8/8/8/1K6/2Q5/3q4 b - - 13 11",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
         },
         {
           "ply": 22,
@@ -3041,7 +3041,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-a7-draw-9",
-      "name": "Level 9 — Save the Queen Ending",
+      "name": "Level 9 — Save the Queen Ending: Kd2 Qa5 Pc5 vs Kb8 Qa7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (draw)",
       "startFen": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
@@ -3106,7 +3106,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/k7/8/2P5/8/1K6/8/8 w - - 4 4",
           "fenAfter": "8/k7/8/2P5/2K5/8/8/8 b - - 5 4",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 8,
@@ -3174,7 +3174,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/2k5/8/2P5/8/1K6/8/8 w - - 12 8",
           "fenAfter": "8/2k5/8/2P5/8/2K5/8/8 b - - 13 8",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 16,
@@ -3409,7 +3409,7 @@
     },
     {
       "id": "draw-c5-pawn-queens-a5-e7-draw-10",
-      "name": "Level 10 — Save the Queen Ending",
+      "name": "Level 10 — Save the Queen Ending: Kb2 Qa5 Pc5 vs Kc8 Qe7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/e7 (draw)",
       "startFen": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -3508,7 +3508,7 @@
           "moveUci": "b8a7",
           "fenBefore": "1Q6/3kq3/8/2P5/8/8/1K6/8 w - - 10 6",
           "fenAfter": "8/Q2kq3/8/2P5/8/8/1K6/8 b - - 11 6",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa7+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa7+."
         },
         {
           "ply": 12,
@@ -3576,7 +3576,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/3kq3/Q7/2P5/8/8/1K6/8 w - - 18 10",
           "fenAfter": "8/3kq3/8/1QP5/8/8/1K6/8 b - - 19 10",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb5+."
         },
         {
           "ply": 20,
@@ -3791,7 +3791,7 @@
     },
     {
       "id": "win-c5-pawn-queens-a5-a7-win-1",
-      "name": "Level 11 — Convert the Extra Pawn",
+      "name": "Level 11 — Convert the Extra Pawn: Kb2 Qa5 Pc5 vs Kc8 Qa7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (win)",
       "startFen": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
@@ -3942,7 +3942,7 @@
     },
     {
       "id": "win-c5-pawn-queens-e5-e7-win-2",
-      "name": "Level 12 — Convert the Extra Pawn",
+      "name": "Level 12 — Convert the Extra Pawn: Kb2 Qe5 Pc5 vs Kc8 Qe7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "c5 pawn, queens e5/e7 (win)",
       "startFen": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
@@ -4107,7 +4107,7 @@
     },
     {
       "id": "win-d5-pawn-queens-d3-d2-win-5",
-      "name": "Level 13 — Convert the Extra Pawn",
+      "name": "Level 13 — Convert the Extra Pawn: Ka4 Qd3 Pd5 vs Kd8 Qd2",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
@@ -4335,7 +4335,7 @@
     },
     {
       "id": "win-e5-pawn-queens-g5-g7-win-8",
-      "name": "Level 14 — Convert the Extra Pawn",
+      "name": "Level 14 — Convert the Extra Pawn: Kb4 Qg5 Pe5 vs Ke8 Qg7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
@@ -4500,7 +4500,7 @@
     },
     {
       "id": "win-d5-pawn-queens-d3-d2-win-6",
-      "name": "Level 15 — Convert the Extra Pawn",
+      "name": "Level 15 — Convert the Extra Pawn: Ka4 Qd3 Pd5 vs Kc8 Qd2",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
@@ -4565,7 +4565,7 @@
           "moveUci": "d2g5",
           "fenBefore": "8/3P1k2/8/8/K7/8/3Q4/8 w - - 1 4",
           "fenAfter": "8/3P1k2/8/6Q1/K7/8/8/8 b - - 2 4",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg5."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg5."
         },
         {
           "ply": 8,
@@ -4738,7 +4738,7 @@
     },
     {
       "id": "win-e5-pawn-queens-e3-e2-win-10",
-      "name": "Level 16 — Convert the Extra Pawn",
+      "name": "Level 16 — Convert the Extra Pawn: Kb4 Qe3 Pe5 vs Ke8 Qe2",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens e3/e2 (win)",
       "startFen": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
@@ -5031,7 +5031,7 @@
     },
     {
       "id": "win-e5-pawn-queens-g5-g7-win-9",
-      "name": "Level 17 — Convert the Extra Pawn",
+      "name": "Level 17 — Convert the Extra Pawn: Kb4 Qg5 Pe5 vs Kf8 Qg7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
@@ -5164,7 +5164,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K2k1/4P3/8/8/8/8/8 w - - 5 8",
           "fenAfter": "8/6k1/3KP3/8/8/8/8/8 b - - 6 8",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 16,
@@ -5329,7 +5329,7 @@
     },
     {
       "id": "win-d5-pawn-queens-b5-f7-win-3",
-      "name": "Level 18 — Convert the Extra Pawn",
+      "name": "Level 18 — Convert the Extra Pawn: Ka4 Qb5 Pd5 vs Kd8 Qf7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens b5/f7 (win)",
       "startFen": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
@@ -5360,7 +5360,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1Q6/3k1q2/8/3P4/K7/8/8/8 w - - 2 2",
           "fenAfter": "8/1Q1k1q2/8/3P4/K7/8/8/8 b - - 3 2",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb7+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb7+."
         },
         {
           "ply": 4,
@@ -5445,7 +5445,7 @@
           "moveUci": "d6c6",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 6 7",
           "fenAfter": "4k3/8/2K5/3P4/8/8/8/8 b - - 7 7",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 14,
@@ -5629,7 +5629,7 @@
     },
     {
       "id": "win-d5-pawn-queens-f5-f7-win-4",
-      "name": "Level 19 — Convert the Extra Pawn",
+      "name": "Level 19 — Convert the Extra Pawn: Ka4 Qf5 Pd5 vs Ke8 Qf7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens f5/f7 (win)",
       "startFen": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
@@ -5728,7 +5728,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2KP4/8/8/8/8 w - - 4 6",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 5 6",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -5796,7 +5796,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 12 10",
           "fenAfter": "8/1k6/4K3/3P4/8/8/8/8 b - - 13 10",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 20,
@@ -6004,7 +6004,7 @@
     },
     {
       "id": "win-d5-pawn-queens-c4-f7-win-7",
-      "name": "Level 20 — Convert the Extra Pawn",
+      "name": "Level 20 — Convert the Extra Pawn: Ka4 Qc4 Pd5 vs Ke8 Qf7",
       "techniqueSummary": "Before trading queens, calculate the pawn ending to see whether the extra pawn really wins or only draws.",
       "distinctnessNote": "d5 pawn, queens c4/f7 (win)",
       "startFen": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
@@ -6086,7 +6086,7 @@
           "moveUci": "b5c6",
           "fenBefore": "4k3/8/8/1K1P4/8/8/8/8 w - - 2 5",
           "fenAfter": "4k3/8/2K5/3P4/8/8/8/8 b - - 3 5",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -6154,7 +6154,7 @@
           "moveUci": "d6c7",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 10 9",
           "fenAfter": "4k3/2K5/8/3P4/8/8/8/8 b - - 11 9",
-          "coachText": "Shield the king from checks while keeping the pawn’s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 18,

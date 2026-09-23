@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "e-file-pawn-on-the-6th-typical-attacking-1",
-      "name": "Level 1 — Attack from the Side",
+      "name": "Level 1 — Attack from the Side: Kh1 Rb6 vs Ke5 Re7 Pe6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
           "fenAfter": "8/4r3/1R2p3/4k3/8/8/6K1/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "e2f3",
           "fenBefore": "8/r7/1R2p3/4k3/8/8/4K3/8 w - - 6 4",
           "fenAfter": "8/r7/1R2p3/4k3/8/5K2/8/8 b - - 7 4",
-          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 8,
@@ -324,7 +324,7 @@
     },
     {
       "id": "e-file-pawn-on-the-7th-about-to-queen-at-2",
-      "name": "Level 2 — Attack from the Side",
+      "name": "Level 2 — Attack from the Side: Kh1 Rb7 vs Ke6 Re8 Pe7",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "4r3/1R2p3/4k3/8/8/8/8/7K w - - 0 1",
@@ -338,7 +338,7 @@
           "moveUci": "h1g1",
           "fenBefore": "4r3/1R2p3/4k3/8/8/8/8/7K w - - 0 1",
           "fenAfter": "4r3/1R2p3/4k3/8/8/8/8/6K1 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg1."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kg1."
         },
         {
           "ply": 2,
@@ -635,7 +635,7 @@
     },
     {
       "id": "d-file-pawn-on-the-6th-typical-attacking-3",
-      "name": "Level 3 — Attack from the Side",
+      "name": "Level 3 — Attack from the Side: Ka1 Rg4 vs Kd5 Rd7 Pd6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "d-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
@@ -649,7 +649,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/3r4/3p4/3k4/6R1/8/8/K7 w - - 0 1",
           "fenAfter": "8/3r4/3p4/3k4/6R1/8/8/1K6 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -666,7 +666,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/4r3/3p4/3k4/6R1/8/8/1K6 w - - 2 2",
           "fenAfter": "8/4r3/3p4/3k4/6R1/8/2K5/8 b - - 3 2",
-          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -953,7 +953,7 @@
     },
     {
       "id": "d-file-pawn-on-the-7th-about-to-queen-at-4",
-      "name": "Level 4 — Attack from the Side",
+      "name": "Level 4 — Attack from the Side: Ka1 Rg5 vs Kd6 Rd8 Pd7",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "d-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "3r4/3p4/3k4/6R1/8/8/8/K7 w - - 0 1",
@@ -967,7 +967,7 @@
           "moveUci": "a1b1",
           "fenBefore": "3r4/3p4/3k4/6R1/8/8/8/K7 w - - 0 1",
           "fenAfter": "3r4/3p4/3k4/6R1/8/8/8/1K6 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -1271,7 +1271,7 @@
     },
     {
       "id": "c-file-pawn-on-the-5th-earlier-attacking-6",
-      "name": "Level 5 — Attack from the Side",
+      "name": "Level 5 — Attack from the Side: Ka1 Rg3 vs Kc4 Rc6 Pc5",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 5th (earlier), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/8/2r5/2p5/2k5/6R1/8/K7 w - - 0 1",
@@ -1285,7 +1285,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/2r5/2p5/2k5/6R1/8/K7 w - - 0 1",
           "fenAfter": "8/8/2r5/2p5/2k5/6R1/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1387,7 +1387,7 @@
           "moveUci": "h6h4",
           "fenBefore": "8/6r1/7R/2p5/1k6/8/2K5/8 w - - 12 7",
           "fenAfter": "8/6r1/8/2p5/1k5R/8/2K5/8 b - - 13 7",
-          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh4+."
         },
         {
           "ply": 14,
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "c-file-pawn-on-the-6th-typical-attacking-5",
-      "name": "Level 6 — Attack from the Side",
+      "name": "Level 6 — Attack from the Side: Ka1 Rg6 vs Kc5 Rc7 Pc6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/2r5/2p3R1/2k5/8/8/8/K7 w - - 0 1",
@@ -1603,7 +1603,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/2r5/2p3R1/2k5/8/8/8/K7 w - - 0 1",
           "fenAfter": "8/2r5/2p3R1/2k5/8/8/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1705,7 +1705,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/8/2p5/8/2k5/6R1/1K3r2/8 w - - 12 7",
           "fenAfter": "8/8/2p5/8/2k5/K5R1/5r2/8 b - - 13 7",
-          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 14,
@@ -1907,7 +1907,7 @@
     },
     {
       "id": "c-file-pawn-on-the-7th-about-to-queen-at-7",
-      "name": "Level 7 — Attack from the Side",
+      "name": "Level 7 — Attack from the Side: Ka1 Rg7 vs Kc6 Rc8 Pc7",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "2r5/2p3R1/2k5/8/8/8/8/K7 w - - 0 1",
@@ -1921,7 +1921,7 @@
           "moveUci": "a1b2",
           "fenBefore": "2r5/2p3R1/2k5/8/8/8/8/K7 w - - 0 1",
           "fenAfter": "2r5/2p3R1/2k5/8/8/8/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1989,7 +1989,7 @@
           "moveUci": "h7h6",
           "fenBefore": "8/2p4R/2k5/4r3/1K6/8/8/8 w - - 8 5",
           "fenAfter": "8/2p5/2k4R/4r3/1K6/8/8/8 b - - 9 5",
-          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh6+."
         },
         {
           "ply": 10,
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "f-file-pawn-on-the-6th-typical-attacking-8",
-      "name": "Level 8 — Attack from the Side",
+      "name": "Level 8 — Attack from the Side: Kh1 Rb4 vs Kf5 Rf7 Pf6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "f-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
@@ -2239,7 +2239,7 @@
           "moveUci": "h1g2",
           "fenBefore": "8/5r2/5p2/5k2/1R6/8/8/7K w - - 0 1",
           "fenAfter": "8/5r2/5p2/5k2/1R6/8/6K1/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg2."
         },
         {
           "ply": 2,
@@ -2543,7 +2543,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-earlier-attacking-11",
-      "name": "Level 9 — Attack from the Side",
+      "name": "Level 9 — Attack from the Side: Ka1 Rg5 vs Kb4 Rb6 Pb5",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (earlier), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/8/1r6/1p4R1/1k6/8/8/K7 w - - 0 1",
@@ -2557,7 +2557,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/1r6/1p4R1/1k6/8/8/K7 w - - 0 1",
           "fenAfter": "8/8/1r6/1p4R1/1k6/8/K7/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Ka2."
         },
         {
           "ply": 2,
@@ -2608,7 +2608,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/1r6/1p6/7R/2k5/K7/8 w - - 6 4",
           "fenAfter": "8/8/1r6/1p6/7R/2k5/8/1K6 b - - 7 4",
-          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 8,
@@ -2861,7 +2861,7 @@
     },
     {
       "id": "b-file-pawn-on-the-6th-typical-attacking-9",
-      "name": "Level 10 — Attack from the Side",
+      "name": "Level 10 — Attack from the Side: Ka1 Rg6 vs Kb5 Rb7 Pb6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/1r6/1p4R1/1k6/8/8/8/K7 w - - 0 1",
@@ -2875,7 +2875,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1r6/1p4R1/1k6/8/8/8/K7 w - - 0 1",
           "fenAfter": "8/1r6/1p4R1/1k6/8/8/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -2892,7 +2892,7 @@
           "moveUci": "g6g5",
           "fenBefore": "8/5r2/1p4R1/1k6/8/8/1K6/8 w - - 2 2",
           "fenAfter": "8/5r2/1p6/1k4R1/8/8/1K6/8 b - - 3 2",
-          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 4,
@@ -3179,7 +3179,7 @@
     },
     {
       "id": "b-file-pawn-on-the-6th-typical-attacking-10",
-      "name": "Level 11 — Attack from the Side",
+      "name": "Level 11 — Attack from the Side: Ka1 Rg4 vs Kb5 Rb7 Pb6",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 6th (typical), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "8/1r6/1p6/1k6/6R1/8/8/K7 w - - 0 1",
@@ -3193,7 +3193,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1r6/1p6/1k6/6R1/8/8/K7 w - - 0 1",
           "fenAfter": "8/1r6/1p6/1k6/6R1/8/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Keep enough distance for repeated checks and watch the back-rank mating ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -3210,7 +3210,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/1r6/1p6/2k5/6R1/8/1K6/8 w - - 2 2",
           "fenAfter": "8/1r6/1p6/2k5/6R1/2K5/8/8 b - - 3 2",
-          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 4,
@@ -3278,7 +3278,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/1p1k4/6R1/7r/2K5/8/8 w - - 10 6",
           "fenAfter": "8/8/1p1k4/6R1/7r/1K6/8/8 b - - 11 6",
-          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 12,
@@ -3497,7 +3497,7 @@
     },
     {
       "id": "b-file-pawn-on-the-7th-about-to-queen-at-12",
-      "name": "Level 12 — Attack from the Side",
+      "name": "Level 12 — Attack from the Side: Ka1 Rg7 vs Kb6 Rb8 Pb7",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "1r6/1p4R1/1k6/8/8/8/8/K7 w - - 0 1",
@@ -3511,7 +3511,7 @@
           "moveUci": "a1b2",
           "fenBefore": "1r6/1p4R1/1k6/8/8/8/8/K7 w - - 0 1",
           "fenAfter": "1r6/1p4R1/1k6/8/8/8/1K6/8 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Attack the pawn from the side so the king cannot hide and make progress. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -3579,7 +3579,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/1pk5/8/8/8/3r4/1K5R/8 w - - 8 5",
           "fenAfter": "8/1pk5/8/8/8/3r4/2K4R/8 b - - 9 5",
-          "coachText": "Check from the side while preventing the attacking rook from providing shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -3794,7 +3794,7 @@
     },
     {
       "id": "b-file-pawn-on-the-7th-about-to-queen-at-13",
-      "name": "Level 13 — Attack from the Side",
+      "name": "Level 13 — Attack from the Side: Ka1 Rg5 vs Kb6 Rb8 Pb7",
       "techniqueSummary": "Attack the pawn from the side, then switch to distant checks when the rook shields it to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 7th (about to queen), attacking rook already forced in front to shield it, defending king in the near corner",
       "startFen": "1r6/1p6/1k6/6R1/8/8/8/K7 w - - 0 1",
@@ -3808,7 +3808,7 @@
           "moveUci": "g5g4",
           "fenBefore": "1r6/1p6/1k6/6R1/8/8/8/K7 w - - 0 1",
           "fenAfter": "1r6/1p6/1k6/8/6R1/8/8/K7 b - - 1 1",
-          "coachText": "Alright, The Vancura Defense. The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever. Check from the side while preventing the attacking rook from providing shelter. Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg4."
+          "coachText": "Use the rook’s range to cut off space and keep the opponent tied down.\n\nPlay Rg4."
         },
         {
           "ply": 2,
@@ -3842,7 +3842,7 @@
           "moveUci": "g4g5",
           "fenBefore": "4r3/1p6/8/1k6/6R1/8/1K6/8 w - - 4 3",
           "fenAfter": "4r3/1p6/8/1k4R1/8/8/1K6/8 b - - 5 3",
-          "coachText": "Attack the pawn from the side so the king cannot hide and make progress. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 6,
@@ -3927,7 +3927,7 @@
           "moveUci": "a3b4",
           "fenBefore": "1r6/6R1/8/1p6/3k4/K7/8/8 w - - 0 8",
           "fenAfter": "1r6/6R1/8/1p6/1K1k4/8/8/8 b - - 1 8",
-          "coachText": "Keep enough distance for repeated checks and watch the back-rank mating ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 16,

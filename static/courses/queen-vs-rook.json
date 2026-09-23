@@ -20,7 +20,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
           "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe8+."
+          "coachText": "Play Qe8+."
         },
         {
           "ply": 2,
@@ -59,7 +59,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
           "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Kd4."
+          "coachText": "Play Kd4."
         },
         {
           "ply": 2,
@@ -76,7 +76,7 @@
           "moveUci": "h1h6",
           "fenBefore": "8/8/4k3/6r1/3K4/8/8/7Q w - - 2 2",
           "fenAfter": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh6+."
         },
         {
           "ply": 4,
@@ -212,7 +212,7 @@
           "moveUci": "g6f6",
           "fenBefore": "r4k2/8/6Q1/6K1/8/8/8/8 w - - 18 10",
           "fenAfter": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf6+."
         },
         {
           "ply": 20,
@@ -268,7 +268,7 @@
           "moveUci": "a1g7",
           "fenBefore": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
           "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+."
+          "coachText": "Play Qg7+."
         },
         {
           "ply": 2,
@@ -353,7 +353,7 @@
           "moveUci": "f2g3",
           "fenBefore": "8/2Q5/8/5r1k/8/8/5K2/8 w - - 10 6",
           "fenAfter": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 12,
@@ -472,7 +472,7 @@
           "moveUci": "d4e3",
           "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 24 13",
           "fenAfter": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
         },
         {
           "ply": 26,
@@ -557,7 +557,7 @@
           "moveUci": "g5g6",
           "fenBefore": "5k2/8/8/6K1/3Q4/8/8/5r2 w - - 34 18",
           "fenAfter": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 36,
@@ -630,7 +630,7 @@
           "moveUci": "g2g7",
           "fenBefore": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
           "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qg7+."
+          "coachText": "Play Qg7+."
         },
         {
           "ply": 2,
@@ -749,7 +749,7 @@
           "moveUci": "f7f5",
           "fenBefore": "8/3krQ2/8/8/3K4/8/8/8 w - - 14 8",
           "fenAfter": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf5+."
         },
         {
           "ply": 16,
@@ -766,7 +766,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/2k1r3/8/5Q2/3K4/8/8/8 w - - 16 9",
           "fenAfter": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 18,
@@ -817,7 +817,7 @@
           "moveUci": "e4a8",
           "fenBefore": "2k5/3r4/8/2K5/4Q3/8/8/8 w - - 22 12",
           "fenAfter": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa8+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa8+."
         },
         {
           "ply": 24,
@@ -953,7 +953,7 @@
           "moveUci": "f4e3",
           "fenBefore": "8/4k3/2K5/8/5Q2/8/8/3r4 w - - 38 20",
           "fenAfter": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe3+."
         },
         {
           "ply": 40,
@@ -1009,7 +1009,7 @@
           "moveUci": "h6h7",
           "fenBefore": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
           "fenAfter": "8/1k5Q/1r6/8/8/8/4K3/8 b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qh7+."
+          "coachText": "Play Qh7+."
         },
         {
           "ply": 2,
@@ -1111,7 +1111,7 @@
           "moveUci": "e6c4",
           "fenBefore": "8/8/4Q3/1rk5/8/3K4/8/8 w - - 12 7",
           "fenAfter": "8/8/8/1rk5/2Q5/3K4/8/8 b - - 13 7",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
         },
         {
           "ply": 14,
@@ -1179,7 +1179,7 @@
           "moveUci": "e7c5",
           "fenBefore": "8/4Q3/1r6/k7/8/2K5/8/8 w - - 20 11",
           "fenAfter": "8/8/1r6/k1Q5/8/2K5/8/8 b - - 21 11",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc5+."
         },
         {
           "ply": 22,
@@ -1230,7 +1230,7 @@
           "moveUci": "c6e4",
           "fenBefore": "8/k7/2Q5/8/2K5/8/8/1r6 w - - 26 14",
           "fenAfter": "8/k7/8/8/2K1Q3/8/8/1r6 b - - 27 14",
-          "coachText": "Use forks and mating threats until the rook is forced to separate from its king. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
         },
         {
           "ply": 28,
@@ -1264,7 +1264,7 @@
           "moveUci": "c5b5",
           "fenBefore": "2r5/k7/8/2K5/4Q3/8/8/8 w - - 30 16",
           "fenAfter": "2r5/k7/8/1K6/4Q3/8/8/8 b - - 31 16",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 32,
@@ -1315,7 +1315,7 @@
           "moveUci": "d4d6",
           "fenBefore": "1k6/7r/8/1K6/3Q4/8/8/8 w - - 36 19",
           "fenAfter": "1k6/7r/3Q4/1K6/8/8/8/8 b - - 37 19",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd6+."
         },
         {
           "ply": 38,
@@ -1473,7 +1473,7 @@
           "moveUci": "g1e3",
           "fenBefore": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
           "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1",
-          "coachText": "The rule: keep checking to drive the enemy king away from its rook, and bring your own king up to help — the rook can't run forever without either getting forked or having to give itself up to stop a check. Play Qe3."
+          "coachText": "Play Qe3."
         },
         {
           "ply": 2,
@@ -1507,7 +1507,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/4k3/4r3/5Q2/2K5/8 w - - 4 3",
           "fenAfter": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 6,
@@ -1762,7 +1762,7 @@
           "moveUci": "f8e7",
           "fenBefore": "5Q2/2k5/r7/3K4/8/8/8/8 w - - 34 18",
           "fenAfter": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18",
-          "coachText": "Drive the defending king toward the edge without allowing a perpetual-check setup. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe7+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe7+."
         },
         {
           "ply": 36,

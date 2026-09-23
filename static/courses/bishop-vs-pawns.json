@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10",
-      "name": "Level 1 — Stop the Passed Pawn",
+      "name": "Level 1 — Stop the Passed Pawn: Kc2 Bb6 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b6 (draw for White)",
       "startFen": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b6d4",
           "fenBefore": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/3B4/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
+          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
         },
         {
           "ply": 2,
@@ -142,7 +142,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11",
-      "name": "Level 2 — Stop the Passed Pawn",
+      "name": "Level 2 — Stop the Passed Pawn: Kc2 Bc3 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c3 (draw for White)",
       "startFen": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
@@ -156,7 +156,7 @@
           "moveUci": "c3h8",
           "fenBefore": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
           "fenAfter": "7B/8/8/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh8."
+          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bh8."
         },
         {
           "ply": 2,
@@ -271,7 +271,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8",
-      "name": "Level 3 — Stop the Passed Pawn",
+      "name": "Level 3 — Stop the Passed Pawn: Kc2 Bb4 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b4 (draw for White)",
       "startFen": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
@@ -285,7 +285,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/2B5/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bc5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bc5+."
         },
         {
           "ply": 2,
@@ -302,7 +302,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/2B5/k7/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/2B5/k7/8/pK6/8 b - - 3 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 4,
@@ -417,7 +417,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12",
-      "name": "Level 4 — Stop the Passed Pawn",
+      "name": "Level 4 — Stop the Passed Pawn: Kc2 Bc5 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on c5 (draw for White)",
       "startFen": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
@@ -431,7 +431,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/3B4/8/8/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Give check and make the king move before it can organise any counterplay.\n\nPlay Bd6+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Bd6+."
         },
         {
           "ply": 2,
@@ -549,7 +549,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a5-draw-fo-3",
-      "name": "Level 5 — Stop the Passed Pawn",
+      "name": "Level 5 — Stop the Passed Pawn: Kc2 Ba5 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a5 (draw for White)",
       "startFen": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
@@ -563,7 +563,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1B6/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Use the check to gain a tempo and tighten the net.\n\nPlay Bb4+."
+          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Bb4+."
         },
         {
           "ply": 2,
@@ -705,7 +705,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-6",
-      "name": "Level 6 — Stop the Passed Pawn",
+      "name": "Level 6 — Stop the Passed Pawn: Kc2 Bb1 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
@@ -719,7 +719,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -753,7 +753,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/5B2/8/k7/8/8/2K5/8 w - - 3 3",
           "fenAfter": "8/5B2/8/k7/8/2K5/8/8 b - - 4 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -804,7 +804,7 @@
           "moveUci": "h5g4",
           "fenBefore": "8/3k4/8/7B/3K4/8/8/8 w - - 9 6",
           "fenAfter": "8/3k4/8/8/3K2B1/8/8/8 b - - 10 6",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bg4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bg4+."
         },
         {
           "ply": 12,
@@ -976,7 +976,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a1-draw-fo-1",
-      "name": "Level 7 — Stop the Passed Pawn",
+      "name": "Level 7 — Stop the Passed Pawn: Kc2 Ba1 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
@@ -990,7 +990,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/B7 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -1007,7 +1007,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/k7/2K5/p7/B7 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/p1K5/B7 b - - 3 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -1041,7 +1041,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/k7/8/3K4/p7/B7 w - - 6 4",
           "fenAfter": "8/8/8/k7/8/2K5/p7/B7 b - - 7 4",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc3."
         },
         {
           "ply": 8,
@@ -1143,7 +1143,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/8/1k6/8/2K5/8/1B6/8 w - - 7 10",
           "fenAfter": "8/8/1k6/3K4/8/8/1B6/8 b - - 8 10",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 20,
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a4-draw-fo-2",
-      "name": "Level 8 — Stop the Passed Pawn",
+      "name": "Level 8 — Stop the Passed Pawn: Ka1 Ba4 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on a4 (draw for White)",
       "startFen": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
@@ -1279,7 +1279,7 @@
           "moveUci": "a4c2",
           "fenBefore": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p1B5/K7 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc2."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc2."
         },
         {
           "ply": 2,
@@ -1415,7 +1415,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/2k5/8/8/8/5B2/p7/K7 w - - 16 9",
           "fenAfter": "8/2k5/8/8/8/5B2/pK6/8 b - - 17 9",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 18,
@@ -1554,7 +1554,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-4",
-      "name": "Level 9 — Stop the Passed Pawn",
+      "name": "Level 9 — Stop the Passed Pawn: Ka1 Bb1 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
@@ -1568,7 +1568,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B7/K7 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxa2."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -1687,7 +1687,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/5B2/8/8/k2K4/8/8/8 w - - 13 8",
           "fenAfter": "8/5B2/8/2K5/k7/8/8/8 b - - 14 8",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 16,
@@ -1871,7 +1871,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-5",
-      "name": "Level 10 — Stop the Passed Pawn",
+      "name": "Level 10 — Stop the Passed Pawn: Kc2 Bb1 vs Ka1 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
@@ -1885,7 +1885,7 @@
           "moveUci": "b1a2",
           "fenBefore": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/B1K5/k7 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -1987,7 +1987,7 @@
           "moveUci": "f4g4",
           "fenBefore": "8/8/4k3/8/5K2/8/8/8 w - - 10 7",
           "fenAfter": "8/8/4k3/8/6K1/8/8/8 b - - 11 7",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 14,
@@ -2132,7 +2132,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b3-draw-fo-7",
-      "name": "Level 11 — Stop the Passed Pawn",
+      "name": "Level 11 — Stop the Passed Pawn: Kc2 Bb3 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
@@ -2146,7 +2146,7 @@
           "moveUci": "b3a2",
           "fenBefore": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/B1K5/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Bxa2."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Bxa2."
         },
         {
           "ply": 2,
@@ -2231,7 +2231,7 @@
           "moveUci": "c6f3",
           "fenBefore": "8/8/2B5/4k3/8/3K4/8/8 w - - 9 6",
           "fenAfter": "8/8/8/4k3/8/3K1B2/8/8 b - - 10 6",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf3."
         },
         {
           "ply": 12,
@@ -2299,7 +2299,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2kB4/8/8/3K4/8/8/8 w - - 17 10",
           "fenAfter": "8/2kB4/8/3K4/8/8/8/8 b - - 18 10",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 20,
@@ -2428,7 +2428,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b5-draw-fo-9",
-      "name": "Level 12 — Stop the Passed Pawn",
+      "name": "Level 12 — Stop the Passed Pawn: Ka1 Bb5 vs Ka3 Pa2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "Black a2 pawn, White bishop on b5 (draw for White)",
       "startFen": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
@@ -2442,7 +2442,7 @@
           "moveUci": "b5f1",
           "fenBefore": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K4B2 b - - 1 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf1."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf1."
         },
         {
           "ply": 2,
@@ -2510,7 +2510,7 @@
           "moveUci": "d7h3",
           "fenBefore": "8/3B4/8/8/8/8/K1k5/8 w - - 3 5",
           "fenAfter": "8/8/8/8/8/7B/K1k5/8 b - - 4 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh3."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh3."
         },
         {
           "ply": 10,
@@ -2578,7 +2578,7 @@
           "moveUci": "a2b3",
           "fenBefore": "8/7B/8/8/8/4k3/K7/8 w - - 11 9",
           "fenAfter": "8/7B/8/8/8/1K2k3/8/8 b - - 12 9",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 18,
@@ -2745,7 +2745,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-7",
-      "name": "Level 13 — Break Through with the Pawn",
+      "name": "Level 13 — Break Through with the Pawn: Kd4 Pc5 vs Kb4 Ba3",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
@@ -2759,7 +2759,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/8/1k1K4/b7/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
+          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -2809,7 +2809,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-8",
-      "name": "Level 14 — Break Through with the Pawn",
+      "name": "Level 14 — Break Through with the Pawn: Ke5 Pc5 vs Kc4 Ba3",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
@@ -2823,7 +2823,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/2k5/b7/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -2857,7 +2857,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/2P5/8/4K3/1k6/b7/8/8 w - - 1 3",
           "fenAfter": "8/2P5/8/8/1k1K4/b7/8/8 b - - 2 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 6,
@@ -2932,7 +2932,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-9",
-      "name": "Level 15 — Break Through with the Pawn",
+      "name": "Level 15 — Break Through with the Pawn: Ke5 Pc5 vs Kb4 Ba3",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
@@ -2946,7 +2946,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
           "fenAfter": "8/8/2P5/4K3/1k6/b7/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay c6."
         },
         {
           "ply": 2,
@@ -2963,7 +2963,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/2P5/4K3/1k6/8/1b6/8 w - - 1 2",
           "fenAfter": "8/8/2P5/3K4/1k6/8/1b6/8 b - - 2 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 4,
@@ -3014,7 +3014,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/1b6/8/k3K3/8/8/8 w - - 1 5",
           "fenAfter": "2Q5/8/1b6/8/k3K3/8/8/8 b - - 0 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
+          "coachText": "The promotion square is ready, so turn the pawn into something much less subtle.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -3065,7 +3065,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-3",
-      "name": "Level 16 — Break Through with the Pawn",
+      "name": "Level 16 — Break Through with the Pawn: Kd1 Pc2 vs Kb1 Bb3",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b3 (win for White)",
       "startFen": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
@@ -3079,7 +3079,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
         },
         {
           "ply": 2,
@@ -3147,7 +3147,7 @@
           "moveUci": "d1c1",
           "fenBefore": "8/8/1P6/8/8/1k6/8/3K4 w - - 1 5",
           "fenAfter": "8/8/1P6/8/8/1k6/8/2K5 b - - 2 5",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 10,
@@ -3298,7 +3298,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-1",
-      "name": "Level 17 — Break Through with the Pawn",
+      "name": "Level 17 — Break Through with the Pawn: Kb1 Pc2 vs Kd1 Bb2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
@@ -3312,7 +3312,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb2."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb2."
         },
         {
           "ply": 2,
@@ -3363,7 +3363,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/2P1k3/2K5/8 w - - 3 4",
           "fenAfter": "8/8/8/8/8/1KP1k3/8/8 b - - 4 4",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 8,
@@ -3397,7 +3397,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/8/8/8/2K5/2P1k3/8/8 w - - 7 6",
           "fenAfter": "8/8/8/3K4/8/2P1k3/8/8 b - - 8 6",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 12,
@@ -3622,7 +3622,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-2",
-      "name": "Level 18 — Break Through with the Pawn",
+      "name": "Level 18 — Break Through with the Pawn: Ka2 Pc2 vs Kd1 Bb2",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
@@ -3636,7 +3636,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1KP5/3k4 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb2."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb2."
         },
         {
           "ply": 2,
@@ -3670,7 +3670,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/2P5/1K6/3k4 w - - 1 3",
           "fenAfter": "8/8/8/8/8/1KP5/8/3k4 b - - 2 3",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 6,
@@ -3704,7 +3704,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/8/8/1K6/2P5/2k5/8 w - - 5 5",
           "fenAfter": "8/8/8/8/2K5/2P5/2k5/8 b - - 6 5",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 10,
@@ -3918,7 +3918,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-4",
-      "name": "Level 19 — Break Through with the Pawn",
+      "name": "Level 19 — Break Through with the Pawn: Kd1 Pc2 vs Kb1 Bd3",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on d3 (win for White)",
       "startFen": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
@@ -3932,7 +3932,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/3P4/8/1k1K4 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd3."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay cxd3."
         },
         {
           "ply": 2,
@@ -3949,7 +3949,7 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/8/8/8/3P4/1k6/3K4 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3P4/1k2K3/8 b - - 2 2",
-          "coachText": "Keep the bishop on the diagonal that restrains the most dangerous passer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -3983,7 +3983,7 @@
           "moveUci": "f3e4",
           "fenBefore": "8/8/8/8/k7/3P1K2/8/8 w - - 5 4",
           "fenAfter": "8/8/8/8/k3K3/3P4/8/8 b - - 6 4",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
         },
         {
           "ply": 8,
@@ -4200,7 +4200,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-5",
-      "name": "Level 20 — Break Through with the Pawn",
+      "name": "Level 20 — Break Through with the Pawn: Ke3 Pc3 vs Kc2 Bb4",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c3 pawn queens despite the defending bishop on b4 (win for White)",
       "startFen": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
@@ -4214,7 +4214,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Keep the bishop on the diagonal that restrains the most dangerous passer. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -4248,7 +4248,7 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/1P6/8/4K3/2k5/8 w - - 1 3",
           "fenAfter": "8/8/8/1P6/8/5K2/2k5/8 b - - 2 3",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf3."
         },
         {
           "ply": 6,
@@ -4524,7 +4524,7 @@
     },
     {
       "id": "fails-white-c4-pawn-queens-despite-the-defendi-6",
-      "name": "Level 21 — Break Through with the Pawn",
+      "name": "Level 21 — Break Through with the Pawn: Ke4 Pc4 vs Kc3 Bb5",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c4 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
@@ -4538,7 +4538,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1P6/4K3/2k5/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Use the king for the squares the bishop’s colour can never cover. Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb5."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb5."
         },
         {
           "ply": 2,
@@ -4555,7 +4555,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/1P6/4K3/8/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/1P6/5K2/8/2k5/8 b - - 2 2",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kf4."
         },
         {
           "ply": 4,
@@ -4657,7 +4657,7 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/1P6/8/2k2K2/8/8 w - - 13 8",
           "fenAfter": "8/8/8/1P6/8/2k1K3/8/8 b - - 14 8",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 16,
@@ -4855,7 +4855,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "Level 22 — Break Through with the Pawn",
+      "name": "Level 22 — Break Through with the Pawn: Kb4 Pc5 vs Kd4 Bb5",
       "techniqueSummary": "Judge whether the bishop can reach the pawn’s path or promotion square before the pawn breaks through.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
@@ -4869,7 +4869,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/8/1KP5/3k4/8/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Pawns. One bishop, several pawns, and a strict colour preference. Let’s make that long diagonal earn its keep. Control the promotion route from a distance and force the pawns onto vulnerable squares. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb5."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb5."
         },
         {
           "ply": 2,
@@ -4971,7 +4971,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/4k3/1K6/2P5/8/8/8/8 w - - 11 7",
           "fenAfter": "8/4k3/8/1KP5/8/8/8/8 b - - 12 7",
-          "coachText": "Control the promotion route from a distance and force the pawns onto vulnerable squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 14,

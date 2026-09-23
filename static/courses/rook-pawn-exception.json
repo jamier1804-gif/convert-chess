@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1",
-      "name": "Level 1 — Reach the Safe Corner",
+      "name": "Level 1 — Reach the Safe Corner: Ka1 Pa2 vs Ka3",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb1."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/3k4/P7/2K5/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 8,
@@ -139,7 +139,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/3k4/8/P7/2K5/8 w - - 9 8",
           "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 16,
@@ -316,7 +316,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2",
-      "name": "Level 2 — Reach the Safe Corner",
+      "name": "Level 2 — Reach the Safe Corner: Ka1 Pa2 vs Ka4",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
@@ -330,7 +330,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -364,7 +364,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/2k5/8/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 6,
@@ -432,7 +432,7 @@
           "moveUci": "b6a6",
           "fenBefore": "k7/8/1K6/8/8/8/P7/8 w - - 12 7",
           "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 14,
@@ -654,7 +654,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a6-black-to-move-3",
-      "name": "Level 3 — Reach the Safe Corner",
+      "name": "Level 3 — Reach the Safe Corner: Ka1 Pa2 vs Ka6",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a6, Black to move (draw)",
       "startFen": "8/8/k7/8/8/8/P7/K7 b - - 0 1",
@@ -676,7 +676,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 3,
@@ -744,7 +744,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 11,
@@ -812,7 +812,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/P7/1K6/8/8/8 w - - 1 10",
           "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 19,
@@ -999,7 +999,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a7-black-to-move-4",
-      "name": "Level 4 — Reach the Safe Corner",
+      "name": "Level 4 — Reach the Safe Corner: Ka1 Pa2 vs Ka7",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a7, Black to move (draw)",
       "startFen": "8/k7/8/8/8/8/P7/K7 b - - 0 1",
@@ -1021,7 +1021,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
+          "coachText": "Push the passer and make the promotion threat a little less theoretical.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1072,7 +1072,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/2k5/8/P7/8/8/2K5 w - - 5 5",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 9,
@@ -1140,7 +1140,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/k7/8/8/P7/2K5/8/8 w - - 13 9",
           "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 17,
@@ -1323,7 +1323,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5",
-      "name": "Level 5 — Reach the Safe Corner",
+      "name": "Level 5 — Reach the Safe Corner: Ka1 Pa2 vs Ka8",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a8, Black to move (draw)",
       "startFen": "k7/8/8/8/8/8/P7/K7 b - - 0 1",
@@ -1345,7 +1345,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
+          "coachText": "Gain a rank with the pawn, but keep the escort close.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -1379,7 +1379,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/8/P7/8/1K6/8 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 7,
@@ -1447,7 +1447,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/k7/8/8/P7/8/1K6/8 w - - 11 8",
           "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 15,
@@ -1563,7 +1563,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
-      "name": "Level 6 — Reach the Safe Corner",
+      "name": "Level 6 — Reach the Safe Corner: Ka1 Pa2 vs Kb3",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b3, White to move (draw)",
       "startFen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
@@ -1577,7 +1577,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kb1+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kb1+."
         },
         {
           "ply": 2,
@@ -1679,7 +1679,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/8/8 w - - 2 7",
           "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 14,
@@ -1880,7 +1880,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b7-white-to-move-7",
-      "name": "Level 7 — Reach the Safe Corner",
+      "name": "Level 7 — Reach the Safe Corner: Ka1 Pa2 vs Kb7",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king b7, White to move (draw)",
       "startFen": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
@@ -1894,7 +1894,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -1911,7 +1911,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/k7/8/8/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 4,
@@ -1979,7 +1979,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/k7/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 12,
@@ -2047,7 +2047,7 @@
           "moveUci": "c1b1",
           "fenBefore": "8/8/8/k7/8/P7/8/2K5 w - - 13 10",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1."
         },
         {
           "ply": 20,
@@ -2218,7 +2218,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-d4-white-to-move-8",
-      "name": "Level 8 — Reach the Safe Corner",
+      "name": "Level 8 — Reach the Safe Corner: Ka1 Pa2 vs Kd4",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d4, White to move (draw)",
       "startFen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
@@ -2232,7 +2232,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -2300,7 +2300,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/k7/8/8/P7/8/2K5 w - - 7 5",
           "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 10,
@@ -2486,7 +2486,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
-      "name": "Level 9 — Reach the Safe Corner",
+      "name": "Level 9 — Reach the Safe Corner: Ka1 Pa2 vs Ke2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king e2, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/P3k3/K7 b - - 0 1",
@@ -2508,7 +2508,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2."
         },
         {
           "ply": 3,
@@ -2542,7 +2542,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/3k4/8/1K6/P7/8 w - - 5 4",
           "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 7,
@@ -2610,7 +2610,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K1k5/8/8/8/8/P7/8 w - - 13 8",
           "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 15,
@@ -2698,7 +2698,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
-      "name": "Level 10 — Reach the Safe Corner",
+      "name": "Level 10 — Reach the Safe Corner: Ka3 Pa2 vs Kb5",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king b5, Black to move (draw)",
       "startFen": "8/8/8/1k6/8/K7/P7/8 b - - 0 1",
@@ -2720,7 +2720,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb3."
         },
         {
           "ply": 3,
@@ -2805,7 +2805,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 7 7",
           "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 13,
@@ -2873,7 +2873,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 5 11",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         }
       ],
       "planCheckpoints": [],
@@ -2959,7 +2959,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
-      "name": "Level 11 — Reach the Safe Corner",
+      "name": "Level 11 — Reach the Safe Corner: Ka3 Pa2 vs Ke5",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/K7/P7/8 b - - 0 1",
@@ -2981,7 +2981,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 3,
@@ -3117,7 +3117,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/8/3k4/8/8 w - - 6 10",
           "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 19,
@@ -3199,7 +3199,7 @@
     },
     {
       "id": "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
-      "name": "Level 12 — Reach the Safe Corner",
+      "name": "Level 12 — Reach the Safe Corner: Ka4 Pa2 vs Kb2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, Black to move (draw)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
@@ -3221,7 +3221,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
           "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 3,
@@ -3272,7 +3272,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/8/3k4/8/8/8 w - - 6 5",
           "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 9,
@@ -3340,7 +3340,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/6k1/8/2K5/8/8/8 w - - 14 9",
           "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 17,
@@ -3382,7 +3382,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
-      "name": "Level 13 — Reach the Safe Corner",
+      "name": "Level 13 — Reach the Safe Corner: Kb2 Pa2 vs Kb4",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
@@ -3396,7 +3396,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3447,7 +3447,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/1k6/8/2K5/P7/8 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 8,
@@ -3515,7 +3515,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 5 8",
           "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 16,
@@ -3685,7 +3685,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
-      "name": "Level 14 — Reach the Safe Corner",
+      "name": "Level 14 — Reach the Safe Corner: Kb3 Pa2 vs Kc5",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
@@ -3699,7 +3699,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka3."
         },
         {
           "ply": 2,
@@ -3733,7 +3733,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/k7/8/K7/8/P7/8 w - - 4 3",
           "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 6,
@@ -3801,7 +3801,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 14,
@@ -3946,7 +3946,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
-      "name": "Level 15 — Reach the Safe Corner",
+      "name": "Level 15 — Reach the Safe Corner: Kb4 Pa2 vs Kc6",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
@@ -3968,7 +3968,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a4."
         },
         {
           "ply": 3,
@@ -4104,7 +4104,7 @@
           "moveUci": "b5a5",
           "fenBefore": "k7/8/P7/1K6/8/8/8/8 w - - 5 10",
           "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 19,
@@ -4193,7 +4193,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
-      "name": "Level 16 — Force the Pawn Through",
+      "name": "Level 16 — Force the Pawn Through: Ka1 Pa2 vs Kc2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
@@ -4207,7 +4207,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Advance the pawn while the pieces still support its route.\n\nPlay a4."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a4."
         },
         {
           "ply": 2,
@@ -4410,7 +4410,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
-      "name": "Level 17 — Force the Pawn Through",
+      "name": "Level 17 — Force the Pawn Through: Ka1 Pa2 vs Kd2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
@@ -4424,7 +4424,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -4543,7 +4543,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/P7/8/8/1K6/8/3k4 w - - 1 8",
           "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 16,
@@ -4748,7 +4748,7 @@
     },
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
-      "name": "Level 18 — Force the Pawn Through",
+      "name": "Level 18 — Force the Pawn Through: Ka3 Pa2 vs Ke3",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
@@ -4762,7 +4762,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb4."
         },
         {
           "ply": 2,
@@ -4796,7 +4796,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3k4/1K6/P7/8/8 w - - 1 3",
           "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 6,
@@ -4864,7 +4864,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/6k1/8/P7/8/8/8 w - - 3 7",
           "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka8."
         },
         {
           "ply": 14,
@@ -5100,7 +5100,7 @@
     },
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
-      "name": "Level 19 — Force the Pawn Through",
+      "name": "Level 19 — Force the Pawn Through: Ka4 Pa2 vs Kb2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
@@ -5114,7 +5114,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Watch the corner — the defending king’s access to it changes the whole result. Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -5131,7 +5131,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/K7/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 4,
@@ -5199,7 +5199,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/P7/5k2/8 w - - 9 6",
           "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6",
-          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 12,
@@ -5267,7 +5267,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/8/P7/8/5k2 w - - 17 10",
           "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 20,
@@ -5410,7 +5410,7 @@
     },
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
-      "name": "Level 20 — Force the Pawn Through",
+      "name": "Level 20 — Force the Pawn Through: Kb4 Pa2 vs Kb2",
       "techniqueSummary": "Use the defending king’s access to the corner to decide whether the rook pawn can promote or must draw.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
@@ -5424,7 +5424,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
-          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Keep enough room for the attacking king; the edge of the board steals half its routes. Advance the pawn while the pieces still support its route.\n\nPlay a3."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a3."
         },
         {
           "ply": 2,
@@ -5560,7 +5560,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/P7/1K6/8/3k4/8 w - - 7 9",
           "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9",
-          "coachText": "Watch the corner — the defending king’s access to it changes the whole result. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 18,

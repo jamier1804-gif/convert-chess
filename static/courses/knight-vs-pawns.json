@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "holds-black-a2-pawn-white-knight-on-b2-draw-fo-7",
-      "name": "Level 1 — Catch the Passed Pawn",
+      "name": "Level 1 — Catch the Passed Pawn: Kc2 Nb2 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b2 (draw for White)",
       "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b2c4",
           "fenBefore": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Use the check to gain a tempo and tighten the net.\n\nPlay Nc4+."
+          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Nc4+."
         },
         {
           "ply": 2,
@@ -145,7 +145,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
-      "name": "Level 2 — Catch the Passed Pawn",
+      "name": "Level 2 — Catch the Passed Pawn: Kc2 Nb1 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
@@ -159,7 +159,7 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/8/8/8/k7/p1K5/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/1NK5 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kc1+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Kc1+."
         },
         {
           "ply": 2,
@@ -176,7 +176,7 @@
           "moveUci": "b1d2",
           "fenBefore": "8/8/8/8/8/1k6/p7/1NK5 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd2+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd2+."
         },
         {
           "ply": 4,
@@ -349,7 +349,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a1-draw-fo-1",
-      "name": "Level 3 — Catch the Passed Pawn",
+      "name": "Level 3 — Catch the Passed Pawn: Kc2 Na1 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
@@ -363,7 +363,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/p1K5/N7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k1K5/p7/N7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -448,7 +448,7 @@
           "moveUci": "a1c2",
           "fenBefore": "8/8/8/1k1K4/8/8/p7/N7 w - - 10 6",
           "fenAfter": "8/8/8/1k1K4/8/8/p1N5/8 b - - 11 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 12,
@@ -563,7 +563,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-9",
-      "name": "Level 4 — Catch the Passed Pawn",
+      "name": "Level 4 — Catch the Passed Pawn: Kc2 Nb3 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
@@ -577,7 +577,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/kN6/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/kNK5/p7/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -645,7 +645,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3K4/p7/N1k5 w - - 8 5",
           "fenAfter": "8/8/8/8/8/8/p3K3/N1k5 b - - 9 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 10,
@@ -793,7 +793,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-2",
-      "name": "Level 5 — Catch the Passed Pawn",
+      "name": "Level 5 — Catch the Passed Pawn: Ka1 Na4 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
@@ -807,7 +807,7 @@
           "moveUci": "a4b6",
           "fenBefore": "8/8/8/8/N7/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/1N6/8/8/k7/p7/K7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nb6."
+          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nb6."
         },
         {
           "ply": 2,
@@ -858,7 +858,7 @@
           "moveUci": "d5e3",
           "fenBefore": "8/8/8/3N4/3k4/8/K7/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/4N3/K7/8 b - - 2 4",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 8,
@@ -926,7 +926,7 @@
           "moveUci": "d5e3",
           "fenBefore": "8/8/4k3/3N4/8/8/K7/8 w - - 9 8",
           "fenAfter": "8/8/4k3/8/8/4N3/K7/8 b - - 10 8",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne3."
         },
         {
           "ply": 16,
@@ -1082,7 +1082,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a4-draw-fo-3",
-      "name": "Level 6 — Catch the Passed Pawn",
+      "name": "Level 6 — Catch the Passed Pawn: Kc2 Na4 vs Ka1 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a4 (draw for White)",
       "startFen": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
@@ -1096,7 +1096,7 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/N7/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/8/p2K4/k7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd2."
         },
         {
           "ply": 2,
@@ -1329,7 +1329,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a5-draw-fo-4",
-      "name": "Level 7 — Catch the Passed Pawn",
+      "name": "Level 7 — Catch the Passed Pawn: Kc2 Na5 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a5 (draw for White)",
       "startFen": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
@@ -1343,7 +1343,7 @@
           "moveUci": "a5c4",
           "fenBefore": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc4+."
         },
         {
           "ply": 2,
@@ -1360,7 +1360,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 4,
@@ -1428,7 +1428,7 @@
           "moveUci": "d2b3",
           "fenBefore": "8/8/8/8/8/8/2kN4/K7 w - - 3 6",
           "fenAfter": "8/8/8/8/8/1N6/2k5/K7 b - - 4 6",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nb3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nb3."
         },
         {
           "ply": 12,
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-a6-draw-fo-5",
-      "name": "Level 8 — Catch the Passed Pawn",
+      "name": "Level 8 — Catch the Passed Pawn: Ka1 Na6 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on a6 (draw for White)",
       "startFen": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
@@ -1611,7 +1611,7 @@
           "moveUci": "a6c5",
           "fenBefore": "8/8/N7/8/8/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/2N5/8/k7/p7/K7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc5."
         },
         {
           "ply": 2,
@@ -1679,7 +1679,7 @@
           "moveUci": "f4g2",
           "fenBefore": "8/8/8/8/5N2/2k5/K7/8 w - - 3 5",
           "fenAfter": "8/8/8/8/8/2k5/K5N1/8 b - - 4 5",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng2."
         },
         {
           "ply": 10,
@@ -1907,7 +1907,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b3-draw-fo-8",
-      "name": "Level 9 — Catch the Passed Pawn",
+      "name": "Level 9 — Catch the Passed Pawn: Ka1 Nb3 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
@@ -1921,7 +1921,7 @@
           "moveUci": "b3c1",
           "fenBefore": "8/8/8/8/8/kN6/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/p7/K1N5 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
+          "coachText": "Improve the knight and take away the defender’s next comfortable square.\n\nPlay Nc1."
         },
         {
           "ply": 2,
@@ -1972,7 +1972,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/kN6/8/8/K7 w - - 3 4",
           "fenAfter": "8/8/8/8/kN6/8/1K6/8 b - - 4 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 8,
@@ -2203,7 +2203,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-10",
-      "name": "Level 10 — Catch the Passed Pawn",
+      "name": "Level 10 — Catch the Passed Pawn: Ka1 Nb4 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
@@ -2217,7 +2217,7 @@
           "moveUci": "b4d3",
           "fenBefore": "8/8/8/8/1N6/k7/p7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k2N4/p7/K7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Use the knight’s jump to cover several threats at once.\n\nPlay Nd3."
+          "coachText": "Use the knight’s jump to cover several threats at once.\n\nPlay Nd3."
         },
         {
           "ply": 2,
@@ -2234,7 +2234,7 @@
           "moveUci": "d3c5",
           "fenBefore": "8/8/8/8/8/1k1N4/p7/K7 w - - 2 2",
           "fenAfter": "8/8/8/2N5/8/1k6/p7/K7 b - - 3 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nc5+."
         },
         {
           "ply": 4,
@@ -2513,7 +2513,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-11",
-      "name": "Level 11 — Catch the Passed Pawn",
+      "name": "Level 11 — Catch the Passed Pawn: Kc2 Nb4 vs Ka1 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
@@ -2527,7 +2527,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/1N6/8/p1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/1N6/2K5/p7/k7 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -2680,7 +2680,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/8/8/2k1K3/8/8/8 w - - 14 10",
           "fenAfter": "8/8/8/4K3/2k5/8/8/8 b - - 15 10",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 20,
@@ -2774,7 +2774,7 @@
     },
     {
       "id": "holds-black-a2-pawn-white-knight-on-b4-draw-fo-12",
-      "name": "Level 12 — Catch the Passed Pawn",
+      "name": "Level 12 — Catch the Passed Pawn: Kc2 Nb4 vs Ka3 Pa2",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a2 pawn, White knight on b4 (draw for White)",
       "startFen": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
@@ -2788,7 +2788,7 @@
           "moveUci": "b4a2",
           "fenBefore": "8/8/8/8/1N6/k7/p1K5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/N1K5/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxa2."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxa2."
         },
         {
           "ply": 2,
@@ -2839,7 +2839,7 @@
           "moveUci": "a2b4",
           "fenBefore": "8/8/2k5/8/8/8/N1K5/8 w - - 5 4",
           "fenAfter": "8/8/2k5/8/1N6/8/2K5/8 b - - 6 4",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nb4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nb4+."
         },
         {
           "ply": 8,
@@ -2924,7 +2924,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/k7/8/8/8/2KN4/8/8 w - - 15 9",
           "fenAfter": "8/k7/8/8/3K4/3N4/8/8 b - - 16 9",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 18,
@@ -3063,7 +3063,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-d3-win-for-4",
-      "name": "Level 13 — Catch the Passed Pawn",
+      "name": "Level 13 — Catch the Passed Pawn: Kc3 Nd3 vs Ka2 Pa3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on d3 (win for White)",
       "startFen": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
@@ -3077,7 +3077,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1KN4/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3127,7 +3127,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-a4-win-for-1",
-      "name": "Level 14 — Catch the Passed Pawn",
+      "name": "Level 14 — Catch the Passed Pawn: Kc3 Na4 vs Ka2 Pa3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on a4 (win for White)",
       "startFen": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
@@ -3141,7 +3141,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/N7/p1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/N7/p7/k1K5/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3225,7 +3225,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b1-win-for-2",
-      "name": "Level 15 — Catch the Passed Pawn",
+      "name": "Level 15 — Catch the Passed Pawn: Kc3 Nb1 vs Ka2 Pa3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
@@ -3239,7 +3239,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p7/k1K5/1N6 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc2."
         },
         {
           "ply": 2,
@@ -3324,7 +3324,7 @@
           "moveUci": "d3c1",
           "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 10 6",
           "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 11 6",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc1."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc1."
         },
         {
           "ply": 12,
@@ -3357,7 +3357,7 @@
     },
     {
       "id": "wins-black-a3-pawn-white-knight-on-b3-win-for-3",
-      "name": "Level 16 — Catch the Passed Pawn",
+      "name": "Level 16 — Catch the Passed Pawn: Kc3 Nb3 vs Ka2 Pa3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "Black a3 pawn, White knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
@@ -3371,7 +3371,7 @@
           "moveUci": "b3d2",
           "fenBefore": "8/8/8/8/8/pNK5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/8/p1K5/k2N4/8 b - - 1 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd2."
         },
         {
           "ply": 2,
@@ -3439,7 +3439,7 @@
           "moveUci": "c5d3",
           "fenBefore": "8/8/8/2N5/8/p7/k1K5/8 w - - 8 5",
           "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 9 5",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 10,
@@ -3489,7 +3489,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-3",
-      "name": "Level 17 — Race to Promotion",
+      "name": "Level 17 — Catch the Passed Pawn: Kc5 Pa5 vs Ka4 Nb6",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
@@ -3503,7 +3503,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/1n6/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay axb6."
         },
         {
           "ply": 2,
@@ -3668,7 +3668,7 @@
     },
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
-      "name": "Level 18 — Race to Promotion",
+      "name": "Level 18 — Catch the Passed Pawn: Ka5 Pc5 vs Kd4 Nb6",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c5 pawn queens despite the defending knight on b6 (win for White)",
       "startFen": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
@@ -3682,7 +3682,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/1n6/K1P5/3k4/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1P6/K7/3k4/8/8/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay cxb6."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay cxb6."
         },
         {
           "ply": 2,
@@ -3910,7 +3910,7 @@
     },
     {
       "id": "fails-white-a5-pawn-queens-despite-the-defendi-4",
-      "name": "Level 19 — Race to Promotion",
+      "name": "Level 19 — Catch the Passed Pawn: Kc5 Pa5 vs Ka4 Nd8",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a5 pawn queens despite the defending knight on d8 (win for White)",
       "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
@@ -3924,7 +3924,7 @@
           "moveUci": "a5a6",
           "fenBefore": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
           "fenAfter": "3n4/8/P7/2K5/k7/8/8/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
+          "coachText": "Move the pawn while the defender is tied to stopping it.\n\nPlay a6."
         },
         {
           "ply": 2,
@@ -3941,7 +3941,7 @@
           "moveUci": "c5b6",
           "fenBefore": "8/8/P3n3/2K5/k7/8/8/8 w - - 1 2",
           "fenAfter": "8/8/PK2n3/8/k7/8/8/8 b - - 2 2",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -4043,7 +4043,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-7",
-      "name": "Level 20 — Race to Promotion",
+      "name": "Level 20 — Catch the Passed Pawn: Kd2 Pc3 vs Kb2 Nb4",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
@@ -4057,7 +4057,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P5/1k1K4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/1k1K4/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -4260,7 +4260,7 @@
     },
     {
       "id": "fails-white-a2-pawn-queens-despite-the-defendi-1",
-      "name": "Level 21 — Race to Promotion",
+      "name": "Level 21 — Catch the Passed Pawn: Kc2 Pa2 vs Ka1 Nb3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
@@ -4274,7 +4274,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/P1K5/k7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1K6/P7/k7 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb3."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxb3."
         },
         {
           "ply": 2,
@@ -4489,7 +4489,7 @@
     },
     {
       "id": "fails-white-a3-pawn-queens-despite-the-defendi-2",
-      "name": "Level 22 — Race to Promotion",
+      "name": "Level 22 — Catch the Passed Pawn: Kc3 Pa3 vs Ka2 Nb4",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White a3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
@@ -4503,7 +4503,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/P1K5/k7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/k7/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
         },
         {
           "ply": 2,
@@ -4537,7 +4537,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K7/8/P7/k7/8 w - - 3 3",
           "fenAfter": "8/8/8/8/K7/P7/k7/8 b - - 4 3",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 6,
@@ -4771,7 +4771,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-5",
-      "name": "Level 23 — Race to Promotion",
+      "name": "Level 23 — Catch the Passed Pawn: Ka2 Pc2 vs Kd1 Nb1",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b1 (win for White)",
       "startFen": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
@@ -4785,7 +4785,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/8/8/8/K1P5/1n1k4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/2P5/1K1k4 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxb1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxb1."
         },
         {
           "ply": 2,
@@ -4802,7 +4802,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/8/2P1k3/1K6 w - - 1 2",
           "fenAfter": "8/8/8/8/8/8/2P1k3/2K5 b - - 2 2",
-          "coachText": "Use forks and rerouting squares to make one knight cover several threats. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc1."
         },
         {
           "ply": 4,
@@ -4938,7 +4938,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/8/3k4/8/8/3K4/2P5/8 w - - 17 10",
           "fenAfter": "8/8/3k4/8/2K5/8/2P5/8 b - - 18 10",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -5046,7 +5046,7 @@
     },
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-6",
-      "name": "Level 24 — Race to Promotion",
+      "name": "Level 24 — Catch the Passed Pawn: Kd1 Pc2 vs Kb1 Nb3",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c2 pawn queens despite the defending knight on b3 (win for White)",
       "startFen": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
@@ -5060,7 +5060,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/8/8/1n6/2P5/1k1K4 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1P6/8/1k1K4 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Use forks and rerouting squares to make one knight cover several threats. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay cxb3."
         },
         {
           "ply": 2,
@@ -5321,7 +5321,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-8",
-      "name": "Level 25 — Race to Promotion",
+      "name": "Level 25 — Catch the Passed Pawn: Ke3 Pc3 vs Kc2 Nb4",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
@@ -5335,7 +5335,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/8/1n6/2P1K3/2k5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/4K3/2k5/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Blockade the most dangerous pawn before hunting the others. Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb4."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay cxb4."
         },
         {
           "ply": 2,
@@ -5454,7 +5454,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/1P6/8/1k6/8 w - - 13 8",
           "fenAfter": "8/8/2K5/8/1P6/8/1k6/8 b - - 14 8",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -5645,7 +5645,7 @@
     },
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-9",
-      "name": "Level 26 — Race to Promotion",
+      "name": "Level 26 — Catch the Passed Pawn: Ka3 Pc3 vs Kd2 Nb4",
       "techniqueSummary": "Calculate the knight’s route to catch the passed pawn — or recognize when the pawn is already unstoppable.",
       "distinctnessNote": "White c3 pawn queens despite the defending knight on b4 (win for White)",
       "startFen": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",
@@ -5659,7 +5659,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/1n6/K1P5/3k4/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/2P5/3k4/8 b - - 0 1",
-          "coachText": "Alright, Knight vs Pawns. The knight is about to fight several pawns at once, armed with excellent blockades and absolutely no ability to hurry. Keep the knight close to the promotion squares and watch every pawn tempo. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxb4."
         },
         {
           "ply": 2,
@@ -5761,7 +5761,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/8/2K5/2P5/3k4/8 w - - 11 7",
           "fenAfter": "8/8/8/8/8/1KP5/3k4/8 b - - 12 7",
-          "coachText": "Keep the knight close to the promotion squares and watch every pawn tempo. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 14,

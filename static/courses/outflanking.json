@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16",
-      "name": "Level 1 — Take the Long Way Around",
+      "name": "Level 1 — Take the Long Way Around: Kd4 Pd3 vs Ke6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king d4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -207,7 +207,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12",
           "fenAfter": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 24,
@@ -401,7 +401,7 @@
     },
     {
       "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
-      "name": "Level 2 — Take the Long Way Around",
+      "name": "Level 2 — Take the Long Way Around: Kb5 Pd3 vs Kc6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b5 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
@@ -415,7 +415,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -449,7 +449,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3",
           "fenAfter": "8/k7/8/K7/8/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 6,
@@ -517,7 +517,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7",
           "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 14,
@@ -585,7 +585,7 @@
           "moveUci": "d6e7",
           "fenBefore": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 22,
@@ -636,7 +636,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -701,7 +701,7 @@
     },
     {
       "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3",
-      "name": "Level 3 — Take the Long Way Around",
+      "name": "Level 3 — Take the Long Way Around: Kb3 Pd3 vs Ke6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
@@ -715,7 +715,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -732,7 +732,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 4,
@@ -936,7 +936,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14",
           "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 28,
@@ -1130,7 +1130,7 @@
     },
     {
       "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
-      "name": "Level 4 — Take the Long Way Around",
+      "name": "Level 4 — Take the Long Way Around: Kc5 Pd3 vs Kd6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king c5 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
@@ -1144,7 +1144,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -1212,7 +1212,7 @@
           "moveUci": "e4d4",
           "fenBefore": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5",
           "fenAfter": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 10,
@@ -1280,7 +1280,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9",
           "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 18,
@@ -1382,7 +1382,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15",
           "fenAfter": "3Q4/8/2K5/6k1/8/8/8/8 b - - 0 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q+."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay d8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1496,7 +1496,7 @@
     },
     {
       "id": "d3-pawn-king-b3-vs-king-e5-outflanking-r-1",
-      "name": "Level 5 — Take the Long Way Around",
+      "name": "Level 5 — Take the Long Way Around: Kb3 Pd3 vs Ke5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
@@ -1510,7 +1510,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -1561,7 +1561,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/3k4/8/8/2K5/3P4/8/8 w - - 6 4",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 8,
@@ -1629,7 +1629,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/2k5/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 15 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 16,
@@ -1680,7 +1680,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2k1K3/8/3P4/8/8 w - - 20 11",
           "fenAfter": "8/8/8/2k1K3/3P4/8/8/8 b - - 0 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay d4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay d4+."
         },
         {
           "ply": 22,
@@ -1697,7 +1697,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 1 12",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 2 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 24,
@@ -1933,7 +1933,7 @@
     },
     {
       "id": "d3-pawn-king-b3-vs-king-c6-outflanking-r-2",
-      "name": "Level 6 — Take the Long Way Around",
+      "name": "Level 6 — Take the Long Way Around: Kb3 Pd3 vs Kc6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
@@ -1947,7 +1947,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -1981,7 +1981,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 6,
@@ -2049,7 +2049,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/5k2/8/2K5/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/5k2/8/8/1K1P4/8/8 b - - 13 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 14,
@@ -2117,7 +2117,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/6k1/2K5/3P4/8/8/8 w - - 3 11",
           "fenAfter": "8/8/6k1/1K6/3P4/8/8/8 b - - 4 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 22,
@@ -2185,7 +2185,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K2k2/8/8/3P4/8/8/8 w - - 11 15",
           "fenAfter": "8/1K3k2/8/8/3P4/8/8/8 b - - 12 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 30,
@@ -2314,7 +2314,7 @@
     },
     {
       "id": "d3-pawn-king-b4-vs-king-e5-outflanking-r-4",
-      "name": "Level 7 — Take the Long Way Around",
+      "name": "Level 7 — Take the Long Way Around: Kb4 Pd3 vs Ke5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
@@ -2328,7 +2328,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -2345,7 +2345,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 4,
@@ -2413,7 +2413,7 @@
           "moveUci": "e5e6",
           "fenBefore": "6k1/8/8/4K3/3P4/8/8/8 w - - 5 6",
           "fenAfter": "6k1/8/4K3/8/3P4/8/8/8 b - - 6 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 12,
@@ -2481,7 +2481,7 @@
           "moveUci": "b5c4",
           "fenBefore": "5k2/8/8/1K6/3P4/8/8/8 w - - 13 10",
           "fenAfter": "5k2/8/8/8/2KP4/8/8/8 b - - 14 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 20,
@@ -2549,7 +2549,7 @@
           "moveUci": "c6b5",
           "fenBefore": "5k2/8/2K5/3P4/8/8/8/8 w - - 1 14",
           "fenAfter": "5k2/8/8/1K1P4/8/8/8/8 b - - 2 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 28,
@@ -2751,7 +2751,7 @@
     },
     {
       "id": "d3-pawn-king-b4-vs-king-c6-outflanking-r-5",
-      "name": "Level 8 — Take the Long Way Around",
+      "name": "Level 8 — Take the Long Way Around: Kb4 Pd3 vs Kc6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b4 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
@@ -2765,7 +2765,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -2833,7 +2833,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/2k5/8/2K5/8/3P4/8/8 b - - 9 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 10,
@@ -2901,7 +2901,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K4/5k2/8/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/2K5/5k2/8/3P4/8/8 b - - 17 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -3146,7 +3146,7 @@
     },
     {
       "id": "d3-pawn-king-b5-vs-king-e5-outflanking-r-6",
-      "name": "Level 9 — Take the Long Way Around",
+      "name": "Level 9 — Take the Long Way Around: Kb5 Pd3 vs Ke5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b5 vs king e5 — outflanking required",
       "startFen": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
@@ -3160,7 +3160,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -3211,7 +3211,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K3k1/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/6k1/3K4/3P4/8/8 b - - 7 4",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 8,
@@ -3279,7 +3279,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/8/2KP1k2/8/8/8 w - - 1 8",
           "fenAfter": "8/8/8/8/3P1k2/2K5/8/8 b - - 2 8",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 16,
@@ -3347,7 +3347,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2KP4/8/8/2k5/8 w - - 1 12",
           "fenAfter": "8/8/8/3P4/2K5/8/2k5/8 b - - 2 12",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 24,
@@ -3583,7 +3583,7 @@
     },
     {
       "id": "d3-pawn-king-b5-vs-king-e6-outflanking-r-8",
-      "name": "Level 10 — Take the Long Way Around",
+      "name": "Level 10 — Take the Long Way Around: Kb5 Pd3 vs Ke6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king b5 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
@@ -3597,7 +3597,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -3631,7 +3631,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 5 3",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 6,
@@ -3699,7 +3699,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K1k2/8/3P4/8/8/8 w - - 5 7",
           "fenAfter": "8/8/2K2k2/8/3P4/8/8/8 b - - 6 7",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 14,
@@ -3767,7 +3767,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2K5/8/3P4/8/8/8 w - - 13 11",
           "fenAfter": "4k3/2K5/8/8/3P4/8/8/8 b - - 14 11",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 22,
@@ -3835,7 +3835,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 21 15",
           "fenAfter": "8/8/8/2K2k2/3P4/8/8/8 b - - 22 15",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 30,
@@ -4020,7 +4020,7 @@
     },
     {
       "id": "d3-pawn-king-c3-vs-king-d6-outflanking-r-9",
-      "name": "Level 11 — Take the Long Way Around",
+      "name": "Level 11 — Take the Long Way Around: Kc3 Pd3 vs Kd6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king c3 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
@@ -4034,7 +4034,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -4051,7 +4051,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/2k5/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 4,
@@ -4119,7 +4119,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/8/8/2K5/3P4/8/8 w - - 10 6",
           "fenAfter": "2k5/8/8/2K5/8/3P4/8/8 b - - 11 6",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 12,
@@ -4187,7 +4187,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 5 10",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 6 10",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 20,
@@ -4457,7 +4457,7 @@
     },
     {
       "id": "d3-pawn-king-c3-vs-king-e5-outflanking-r-10",
-      "name": "Level 12 — Take the Long Way Around",
+      "name": "Level 12 — Take the Long Way Around: Kc3 Pd3 vs Ke5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king c3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
@@ -4471,7 +4471,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4607,7 +4607,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 8 9",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -4675,7 +4675,7 @@
           "moveUci": "e4e3",
           "fenBefore": "8/8/8/3P4/4K3/2k5/8/8 w - - 3 13",
           "fenAfter": "8/8/8/3P4/8/2k1K3/8/8 b - - 4 13",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 26,
@@ -4894,7 +4894,7 @@
     },
     {
       "id": "d3-pawn-king-c4-vs-king-d6-outflanking-r-11",
-      "name": "Level 13 — Take the Long Way Around",
+      "name": "Level 13 — Take the Long Way Around: Kc4 Pd3 vs Kd6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king c4 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
@@ -4908,7 +4908,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -4959,7 +4959,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 8,
@@ -5095,7 +5095,7 @@
           "moveUci": "e6d7",
           "fenBefore": "5k2/8/4K3/8/3P4/8/8/8 w - - 7 12",
           "fenAfter": "5k2/3K4/8/8/3P4/8/8/8 b - - 8 12",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 24,
@@ -5331,7 +5331,7 @@
     },
     {
       "id": "d3-pawn-king-c4-vs-king-e6-outflanking-r-12",
-      "name": "Level 14 — Take the Long Way Around",
+      "name": "Level 14 — Take the Long Way Around: Kc4 Pd3 vs Ke6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king c4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
@@ -5345,7 +5345,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -5379,7 +5379,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/4K3/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 6,
@@ -5447,7 +5447,7 @@
           "moveUci": "c6b6",
           "fenBefore": "k7/8/2K5/8/3P4/8/8/8 w - - 1 7",
           "fenAfter": "k7/8/1K6/8/3P4/8/8/8 b - - 2 7",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -5515,7 +5515,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 6 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 22,
@@ -5768,7 +5768,7 @@
     },
     {
       "id": "d3-pawn-king-d4-vs-king-c5-outflanking-r-14",
-      "name": "Level 15 — Take the Long Way Around",
+      "name": "Level 15 — Take the Long Way Around: Kd4 Pd3 vs Kc5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king d4 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
@@ -5782,7 +5782,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke5."
         },
         {
           "ply": 2,
@@ -5799,7 +5799,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/8/2k5/4K3/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k1K3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 4,
@@ -5867,7 +5867,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K3/1k6/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/1k2K3/3P4/8/8 b - - 11 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 12,
@@ -5935,7 +5935,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/1k1P4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/2K5/8/1k1P4/8/8 b - - 19 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 20,
@@ -6003,7 +6003,7 @@
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/8/5K2/k2P4/8/8 w - - 26 14",
           "fenAfter": "8/8/8/5K2/8/k2P4/8/8 b - - 27 14",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf5."
         },
         {
           "ply": 28,
@@ -6128,7 +6128,7 @@
     },
     {
       "id": "d3-pawn-king-d4-vs-king-e5-outflanking-r-15",
-      "name": "Level 16 — Take the Long Way Around",
+      "name": "Level 16 — Take the Long Way Around: Kd4 Pd3 vs Ke5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king d4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
@@ -6142,7 +6142,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -6210,7 +6210,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/5k2/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/5k2/3K4/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 10,
@@ -6278,7 +6278,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/3Pk3/8/8/8/8 w - - 1 9",
           "fenAfter": "8/8/2K5/3Pk3/8/8/8/8 b - - 2 9",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -6346,7 +6346,7 @@
           "moveUci": "b8c8",
           "fenBefore": "1K6/7k/8/3P4/8/8/8/8 w - - 9 13",
           "fenAfter": "2K5/7k/8/3P4/8/8/8/8 b - - 10 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 26,
@@ -6495,7 +6495,7 @@
     },
     {
       "id": "d3-pawn-king-d5-vs-king-c5-outflanking-r-17",
-      "name": "Level 17 — Take the Long Way Around",
+      "name": "Level 17 — Take the Long Way Around: Kd5 Pd3 vs Kc5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king d5 vs king c5 — outflanking required",
       "startFen": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
@@ -6509,7 +6509,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Ke5."
         },
         {
           "ply": 2,
@@ -6560,7 +6560,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/4k3/8/3K4/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -6628,7 +6628,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 3 8",
           "fenAfter": "4k3/8/4K3/3P4/8/8/8/8 b - - 4 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 16,
@@ -6696,7 +6696,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K1P1k2/8/8/8/8 w - - 11 12",
           "fenAfter": "8/8/8/2KP1k2/8/8/8/8 b - - 12 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 24,
@@ -6827,7 +6827,7 @@
     },
     {
       "id": "d3-pawn-king-e3-vs-king-c5-outflanking-r-18",
-      "name": "Level 18 — Take the Long Way Around",
+      "name": "Level 18 — Take the Long Way Around: Ke3 Pd3 vs Kc5",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king e3 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
@@ -6841,7 +6841,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Use the extra space to slip around the defending king instead of meeting it head-on. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ke4."
         },
         {
           "ply": 2,
@@ -6943,7 +6943,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/3PK3/8/8/8 w - - 7 7",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 8 7",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -7011,7 +7011,7 @@
           "moveUci": "c6d6",
           "fenBefore": "2k5/8/2K5/3P4/8/8/8/8 w - - 1 11",
           "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 2 11",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 22,
@@ -7079,7 +7079,7 @@
           "moveUci": "f6g5",
           "fenBefore": "8/k7/5K2/3P4/8/8/8/8 w - - 9 15",
           "fenAfter": "8/k7/8/3P2K1/8/8/8/8 b - - 10 15",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
         },
         {
           "ply": 30,
@@ -7264,7 +7264,7 @@
     },
     {
       "id": "d3-pawn-king-e3-vs-king-c6-outflanking-r-19",
-      "name": "Level 19 — Take the Long Way Around",
+      "name": "Level 19 — Take the Long Way Around: Ke3 Pd3 vs Kc6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king e3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
@@ -7278,7 +7278,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Approach from an angle and force the defending king away from one key square. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Ke4."
         },
         {
           "ply": 2,
@@ -7295,7 +7295,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/2k5/8/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 4,
@@ -7363,7 +7363,7 @@
           "moveUci": "e5f6",
           "fenBefore": "8/8/8/k3K3/3P4/8/8/8 w - - 1 6",
           "fenAfter": "8/8/5K2/k7/3P4/8/8/8 b - - 2 6",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -7431,7 +7431,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/3P1K2/8/8/2k5/8 w - - 3 10",
           "fenAfter": "8/8/8/3P4/6K1/8/2k5/8 b - - 4 10",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 20,
@@ -7499,7 +7499,7 @@
           "moveUci": "h4g3",
           "fenBefore": "8/8/8/3P4/7K/8/8/4k3 w - - 11 14",
           "fenAfter": "8/8/8/3P4/8/6K1/8/4k3 b - - 12 14",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg3."
         },
         {
           "ply": 28,
@@ -7701,7 +7701,7 @@
     },
     {
       "id": "d3-pawn-king-e3-vs-king-e6-outflanking-r-20",
-      "name": "Level 20 — Take the Long Way Around",
+      "name": "Level 20 — Take the Long Way Around: Ke3 Pd3 vs Ke6",
       "techniqueSummary": "When the direct route is blocked, take your king around the side to seize a key square and clear the pawn’s path.",
       "distinctnessNote": "d3 pawn, king e3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
@@ -7715,7 +7715,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We’re going around the side. Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 2,
@@ -7783,7 +7783,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 9 5",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 10,
@@ -7851,7 +7851,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/3K4/3P4/3k4/8 w - - 16 9",
           "fenAfter": "8/8/8/8/2K5/3P4/3k4/8 b - - 17 9",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 18,
@@ -7919,7 +7919,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K4/3P4/8/4k3/8 w - - 3 13",
           "fenAfter": "8/8/8/2K5/3P4/8/4k3/8 b - - 4 13",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 26,

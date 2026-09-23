@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "c4-pawn-king-b7-vs-king-c8-triangulation-11",
-      "name": "Level 1 — Lose a Tempo to Win",
+      "name": "Level 1 — Lose a Tempo to Win: Kb7 Pc4 vs Kc8",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king c8 — triangulation required",
       "startFen": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b7c6",
           "fenBefore": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -173,7 +173,7 @@
     },
     {
       "id": "c4-pawn-king-d5-vs-king-b7-triangulation-20",
-      "name": "Level 2 — Lose a Tempo to Win",
+      "name": "Level 2 — Lose a Tempo to Win: Kd5 Pc4 vs Kb7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king d5 vs king b7 — triangulation required",
       "startFen": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
@@ -187,7 +187,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -466,7 +466,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-d6-triangulation-19",
-      "name": "Level 3 — Lose a Tempo to Win",
+      "name": "Level 3 — Lose a Tempo to Win: Kc7 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king d6 — triangulation required",
       "startFen": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
@@ -480,7 +480,7 @@
           "moveUci": "c7b6",
           "fenBefore": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -497,7 +497,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/4k3/1K6/8/2P5/8/8/8 w - - 2 2",
           "fenAfter": "8/4k3/K7/8/2P5/8/8/8 b - - 3 2",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 4,
@@ -565,7 +565,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/2P5/8/8/8/8 w - - 1 6",
           "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 2 6",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -633,7 +633,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/2Pk4/1K6/8/8/8/8/8 w - - 1 10",
           "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 10",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 20,
@@ -708,7 +708,7 @@
     },
     {
       "id": "c4-pawn-king-a5-vs-king-d6-triangulation-2",
-      "name": "Level 4 — Lose a Tempo to Win",
+      "name": "Level 4 — Lose a Tempo to Win: Ka5 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
@@ -722,7 +722,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -790,7 +790,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K1k3/8/2P5/8/8/8/8 w - - 3 5",
           "fenAfter": "8/1K2k3/8/2P5/8/8/8/8 b - - 4 5",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -858,7 +858,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/8/1KP5/7k/8/8/8/8 w - - 3 9",
           "fenAfter": "8/8/2P5/1K5k/8/8/8/8 b - - 4 9",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 18,
@@ -909,7 +909,7 @@
           "moveUci": "c7c8q",
           "fenBefore": "8/2P5/8/K7/6k1/8/8/8 w - - 3 12",
           "fenAfter": "2Q5/8/8/K7/6k1/8/8/8 b - - 0 12",
-          "coachText": "The destination matters less than arriving there with the correct side to move. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q+."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay c8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1072,7 +1072,7 @@
     },
     {
       "id": "c4-pawn-king-a6-vs-king-d6-triangulation-3",
-      "name": "Level 5 — Lose a Tempo to Win",
+      "name": "Level 5 — Lose a Tempo to Win: Ka6 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a6 vs king d6 — triangulation required",
       "startFen": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
@@ -1086,7 +1086,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1137,7 +1137,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 6 4",
           "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 7 4",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 8,
@@ -1205,7 +1205,7 @@
           "moveUci": "c5b6",
           "fenBefore": "3k4/8/8/2K5/2P5/8/8/8 w - - 14 8",
           "fenAfter": "3k4/8/1K6/8/2P5/8/8/8 b - - 15 8",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -1273,7 +1273,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/2Pk4/1K6/8/8/8/8/8 w - - 1 12",
           "fenAfter": "8/1KPk4/8/8/8/8/8/8 b - - 2 12",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 24,
@@ -1453,7 +1453,7 @@
     },
     {
       "id": "c4-pawn-king-b7-vs-king-d6-triangulation-12",
-      "name": "Level 6 — Lose a Tempo to Win",
+      "name": "Level 6 — Lose a Tempo to Win: Kb7 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b7 vs king d6 — triangulation required",
       "startFen": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
@@ -1467,7 +1467,7 @@
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -1501,7 +1501,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K2k3/2P5/8/8/8/8 w - - 1 3",
           "fenAfter": "8/8/2K1k3/2P5/8/8/8/8 b - - 2 3",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -1569,7 +1569,7 @@
           "moveUci": "c7b6",
           "fenBefore": "8/2K5/2P5/8/3k4/8/8/8 w - - 1 7",
           "fenAfter": "8/8/1KP5/8/3k4/8/8/8 b - - 2 7",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -1851,7 +1851,7 @@
     },
     {
       "id": "c4-pawn-king-b4-vs-king-d6-triangulation-4",
-      "name": "Level 7 — Lose a Tempo to Win",
+      "name": "Level 7 — Lose a Tempo to Win: Kb4 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b4 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
@@ -1865,7 +1865,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -1882,7 +1882,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 2 2",
           "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -1950,7 +1950,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/4k3/2P5/8/8/8 w - - 10 6",
           "fenAfter": "8/8/K7/4k3/2P5/8/8/8 b - - 11 6",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 12,
@@ -2018,7 +2018,7 @@
           "moveUci": "b5b4",
           "fenBefore": "8/8/8/1KP1k3/8/8/8/8 w - - 3 10",
           "fenAfter": "8/8/8/2P1k3/1K6/8/8/8 b - - 4 10",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 20,
@@ -2280,7 +2280,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-c8-triangulation-16",
-      "name": "Level 8 — Lose a Tempo to Win",
+      "name": "Level 8 — Lose a Tempo to Win: Kc6 Pc4 vs Kc8",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c8 — triangulation required",
       "startFen": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -2294,7 +2294,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Advance the pawn while the pieces still support its route.\n\nPlay c5."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay c5."
         },
         {
           "ply": 2,
@@ -2362,7 +2362,7 @@
           "moveUci": "a8b7",
           "fenBefore": "K7/8/2P1k3/8/8/8/8/8 w - - 3 5",
           "fenAfter": "8/1K6/2P1k3/8/8/8/8/8 b - - 4 5",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -2430,7 +2430,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/2P5/4k3/K7/8/8/8/8 w - - 5 9",
           "fenAfter": "8/2P5/K3k3/8/8/8/8/8 b - - 6 9",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 18,
@@ -2498,7 +2498,7 @@
           "moveUci": "b8c8",
           "fenBefore": "1K6/2P5/5k2/8/8/8/8/8 w - - 13 13",
           "fenAfter": "2K5/2P5/5k2/8/8/8/8/8 b - - 14 13",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 26,
@@ -2646,7 +2646,7 @@
     },
     {
       "id": "c4-pawn-king-a5-vs-king-d7-triangulation-1",
-      "name": "Level 9 — Lose a Tempo to Win",
+      "name": "Level 9 — Lose a Tempo to Win: Ka5 Pc4 vs Kd7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king a5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
@@ -2660,7 +2660,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/3k4/8/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -2711,7 +2711,7 @@
           "moveUci": "b6b7",
           "fenBefore": "3k4/8/1K6/8/2P5/8/8/8 w - - 6 4",
           "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 7 4",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 8,
@@ -2779,7 +2779,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/2P2k2/8/8/8/8 w - - 5 8",
           "fenAfter": "8/8/8/2PK1k2/8/8/8/8 b - - 6 8",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 16,
@@ -2847,7 +2847,7 @@
           "moveUci": "d7e7",
           "fenBefore": "8/3K4/2P5/8/5k2/8/8/8 w - - 5 12",
           "fenAfter": "8/4K3/2P5/8/5k2/8/8/8 b - - 6 12",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 24,
@@ -3076,7 +3076,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-c7-triangulation-5",
-      "name": "Level 10 — Lose a Tempo to Win",
+      "name": "Level 10 — Lose a Tempo to Win: Kb5 Pc4 vs Kc7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king c7 — triangulation required",
       "startFen": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
@@ -3090,7 +3090,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -3124,7 +3124,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/1k6/3K4/2P5/8/8/8 w - - 4 3",
           "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 5 3",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -3175,7 +3175,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/1k1K4/8/2P5/8/8/8 w - - 10 6",
           "fenAfter": "8/8/1k1K4/2P5/8/8/8/8 b - - 0 6",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
         },
         {
           "ply": 12,
@@ -3192,7 +3192,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/3K4/1kP5/8/8/8/8 w - - 1 7",
           "fenAfter": "8/8/8/1kPK4/8/8/8/8 b - - 2 7",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -3260,7 +3260,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K4/2P5/3k4/8/8/8 w - - 9 11",
           "fenAfter": "8/8/2K5/2P5/3k4/8/8/8 b - - 10 11",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 22,
@@ -3328,7 +3328,7 @@
           "moveUci": "a4a3",
           "fenBefore": "8/8/2P5/8/K7/3k4/8/8 w - - 1 15",
           "fenAfter": "8/8/2P5/8/8/K2k4/8/8 b - - 2 15",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka3."
         },
         {
           "ply": 30,
@@ -3506,7 +3506,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-d7-triangulation-6",
-      "name": "Level 11 — Lose a Tempo to Win",
+      "name": "Level 11 — Lose a Tempo to Win: Kb5 Pc4 vs Kd7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
@@ -3520,7 +3520,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -3537,7 +3537,7 @@
           "moveUci": "b6c5",
           "fenBefore": "4k3/8/1K6/8/2P5/8/8/8 w - - 2 2",
           "fenAfter": "4k3/8/8/2K5/2P5/8/8/8 b - - 3 2",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 4,
@@ -3605,7 +3605,7 @@
           "moveUci": "c6b5",
           "fenBefore": "4k3/8/2K5/8/2P5/8/8/8 w - - 10 6",
           "fenAfter": "4k3/8/8/1K6/2P5/8/8/8 b - - 11 6",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -3673,7 +3673,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/2P4k/3K4/8/8/8 w - - 1 10",
           "fenAfter": "8/8/8/2P1K2k/8/8/8/8 b - - 2 10",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 20,
@@ -3741,7 +3741,7 @@
           "moveUci": "c3b2",
           "fenBefore": "8/8/8/2P5/8/2K1k3/8/8 w - - 9 14",
           "fenAfter": "8/8/8/2P5/8/4k3/1K6/8 b - - 10 14",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb2."
         },
         {
           "ply": 28,
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "c4-pawn-king-b5-vs-king-d6-triangulation-7",
-      "name": "Level 12 — Lose a Tempo to Win",
+      "name": "Level 12 — Lose a Tempo to Win: Kb5 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
@@ -3957,7 +3957,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 2,
@@ -4025,7 +4025,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/2P5/8/4k3/8/8 w - - 5 5",
           "fenAfter": "8/8/8/1KP5/8/4k3/8/8 b - - 6 5",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 10,
@@ -4093,7 +4093,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/2P5/2K5/5k2/8/8 w - - 13 9",
           "fenAfter": "8/8/8/2P5/8/2K2k2/8/8 b - - 14 9",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 18,
@@ -4161,7 +4161,7 @@
           "moveUci": "b3a2",
           "fenBefore": "8/8/8/2P5/8/1K6/4k3/8 w - - 21 13",
           "fenAfter": "8/8/8/2P5/8/8/K3k3/8 b - - 22 13",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka2."
         },
         {
           "ply": 26,
@@ -4380,7 +4380,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-d7-triangulation-8",
-      "name": "Level 13 — Lose a Tempo to Win",
+      "name": "Level 13 — Lose a Tempo to Win: Kb6 Pc4 vs Kd7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d7 — triangulation required",
       "startFen": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
@@ -4394,7 +4394,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1K1k4/8/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 2,
@@ -4445,7 +4445,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/8/K7/8/2Pk4/8/8/8 w - - 6 4",
           "fenAfter": "8/8/8/1K6/2Pk4/8/8/8 b - - 7 4",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 8,
@@ -4817,7 +4817,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-c8-triangulation-9",
-      "name": "Level 14 — Lose a Tempo to Win",
+      "name": "Level 14 — Lose a Tempo to Win: Kb6 Pc4 vs Kc8",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king c8 — triangulation required",
       "startFen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
@@ -4831,7 +4831,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/2K5/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -4865,7 +4865,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/1k6/8/3K4/2P5/8/8/8 w - - 4 3",
           "fenAfter": "8/1k6/3K4/8/2P5/8/8/8 b - - 5 3",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -4933,7 +4933,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/1k6/3K4/8/2P5/8/8/8 w - - 12 7",
           "fenAfter": "8/1k6/8/3K4/2P5/8/8/8 b - - 13 7",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -5001,7 +5001,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/8/2K5/2P5/8/8/8 w - - 20 11",
           "fenAfter": "8/1k6/8/1K6/2P5/8/8/8 b - - 21 11",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 22,
@@ -5069,7 +5069,7 @@
           "moveUci": "d7e6",
           "fenBefore": "8/k2K4/8/2P5/8/8/8/8 w - - 3 15",
           "fenAfter": "8/k7/4K3/2P5/8/8/8/8 b - - 4 15",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 30,
@@ -5233,7 +5233,7 @@
     },
     {
       "id": "c4-pawn-king-b6-vs-king-d6-triangulation-10",
-      "name": "Level 15 — Lose a Tempo to Win",
+      "name": "Level 15 — Lose a Tempo to Win: Kb6 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king b6 vs king d6 — triangulation required",
       "startFen": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
@@ -5247,7 +5247,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1K1k4/2P5/8/8/8/8 b - - 0 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c5+."
         },
         {
           "ply": 2,
@@ -5264,7 +5264,7 @@
           "moveUci": "b6b5",
           "fenBefore": "8/8/1K6/2Pk4/8/8/8/8 w - - 1 2",
           "fenAfter": "8/8/8/1KPk4/8/8/8/8 b - - 2 2",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 4,
@@ -5332,7 +5332,7 @@
           "moveUci": "b6a5",
           "fenBefore": "8/8/1K6/2P5/4k3/8/8/8 w - - 9 6",
           "fenAfter": "8/8/8/K1P5/4k3/8/8/8 b - - 10 6",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 12,
@@ -5400,7 +5400,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/8/2P5/1K6/4k3/8/8/8 w - - 5 10",
           "fenAfter": "8/8/2P5/K7/4k3/8/8/8 b - - 6 10",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 20,
@@ -5670,7 +5670,7 @@
     },
     {
       "id": "c4-pawn-king-c5-vs-king-d6-triangulation-13",
-      "name": "Level 16 — Lose a Tempo to Win",
+      "name": "Level 16 — Lose a Tempo to Win: Kc5 Pc4 vs Kd6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
@@ -5684,7 +5684,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/1K6/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 2,
@@ -5752,7 +5752,7 @@
           "moveUci": "c6b7",
           "fenBefore": "3k4/8/2K5/8/2P5/8/8/8 w - - 8 5",
           "fenAfter": "3k4/1K6/8/8/2P5/8/8/8 b - - 9 5",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 10,
@@ -5820,7 +5820,7 @@
           "moveUci": "a8b8",
           "fenBefore": "K7/8/5k2/2P5/8/8/8/8 w - - 3 9",
           "fenAfter": "1K6/8/5k2/2P5/8/8/8/8 b - - 4 9",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb8."
         },
         {
           "ply": 18,
@@ -5888,7 +5888,7 @@
           "moveUci": "d7c8",
           "fenBefore": "8/3K4/2P2k2/8/8/8/8/8 w - - 3 13",
           "fenAfter": "2K5/8/2P2k2/8/8/8/8/8 b - - 4 13",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 26,
@@ -6023,7 +6023,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-c7-triangulation-14",
-      "name": "Level 17 — Lose a Tempo to Win",
+      "name": "Level 17 — Lose a Tempo to Win: Kc6 Pc4 vs Kc7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king c7 — triangulation required",
       "startFen": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -6037,7 +6037,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/8/2K5/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -6088,7 +6088,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/k1K5/8/8/2P5/8/8/8 w - - 6 4",
           "fenAfter": "8/k7/2K5/8/2P5/8/8/8 b - - 7 4",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -6156,7 +6156,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/k7/2P5/8/8/8 w - - 14 8",
           "fenAfter": "8/8/4K3/k7/2P5/8/8/8 b - - 15 8",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 16,
@@ -6348,7 +6348,7 @@
     },
     {
       "id": "c4-pawn-king-c6-vs-king-b7-triangulation-15",
-      "name": "Level 18 — Lose a Tempo to Win",
+      "name": "Level 18 — Lose a Tempo to Win: Kc6 Pc4 vs Kb7",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c6 vs king b7 — triangulation required",
       "startFen": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
@@ -6362,7 +6362,7 @@
           "moveUci": "c6d7",
           "fenBefore": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/1k1K4/8/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. The destination matters less than arriving there with the correct side to move. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd7."
         },
         {
           "ply": 2,
@@ -6464,7 +6464,7 @@
           "moveUci": "c6b6",
           "fenBefore": "8/4k3/2K5/2P5/8/8/8/8 w - - 7 7",
           "fenAfter": "8/4k3/1K6/2P5/8/8/8/8 b - - 8 7",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -6532,7 +6532,7 @@
           "moveUci": "b6b7",
           "fenBefore": "3k4/8/1KP5/8/8/8/8/8 w - - 1 11",
           "fenAfter": "3k4/1K6/2P5/8/8/8/8/8 b - - 2 11",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 22,
@@ -6600,7 +6600,7 @@
           "moveUci": "b7b6",
           "fenBefore": "8/1K6/2Pk4/8/8/8/8/8 w - - 9 15",
           "fenAfter": "8/8/1KPk4/8/8/8/8/8 b - - 10 15",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 30,
@@ -6687,7 +6687,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-c8-triangulation-17",
-      "name": "Level 19 — Lose a Tempo to Win",
+      "name": "Level 19 — Lose a Tempo to Win: Kc7 Pc4 vs Kc8",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king c8 — triangulation required",
       "startFen": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
@@ -6701,7 +6701,7 @@
           "moveUci": "c7d6",
           "fenBefore": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/3K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Use the triangle to lose a tempo and return with the move handed to the opponent. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -6769,7 +6769,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/1K1k4/8/2P5/8/8/8/8 w - - 5 5",
           "fenAfter": "8/1K1k4/2P5/8/8/8/8/8 b - - 0 5",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay c6+."
         },
         {
           "ply": 10,
@@ -6786,7 +6786,7 @@
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/2P1k3/8/8/8/8/8 w - - 1 6",
           "fenAfter": "8/K7/2P1k3/8/8/8/8/8 b - - 2 6",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 12,
@@ -6854,7 +6854,7 @@
           "moveUci": "b6c7",
           "fenBefore": "8/8/1KP5/4k3/8/8/8/8 w - - 9 10",
           "fenAfter": "8/2K5/2P5/4k3/8/8/8/8 b - - 10 10",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 20,
@@ -6922,7 +6922,7 @@
           "moveUci": "b8c8",
           "fenBefore": "1K6/8/2P5/8/8/8/3k4/8 w - - 17 14",
           "fenAfter": "2K5/8/2P5/8/8/8/3k4/8 b - - 18 14",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc8."
         },
         {
           "ply": 28,
@@ -6970,7 +6970,7 @@
     },
     {
       "id": "c4-pawn-king-c7-vs-king-b6-triangulation-18",
-      "name": "Level 20 — Lose a Tempo to Win",
+      "name": "Level 20 — Lose a Tempo to Win: Kc7 Pc4 vs Kb6",
       "techniqueSummary": "Use a three-move king manoeuvre to lose a tempo, force the defender aside and reach the winning square.",
       "distinctnessNote": "c4 pawn, king c7 vs king b6 — triangulation required",
       "startFen": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
@@ -6984,7 +6984,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
           "fenAfter": "8/8/1k1K4/8/2P5/8/8/8 b - - 1 1",
-          "coachText": "Alright, Triangulation. The goal is wonderfully strange: take three moves to reach a square you could reach in one. Efficiency has left the building. Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -7052,7 +7052,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/1kP5/8/8/8 w - - 8 5",
           "fenAfter": "8/8/8/3K4/1kP5/8/8/8 b - - 9 5",
-          "coachText": "The destination matters less than arriving there with the correct side to move. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 10,
@@ -7120,7 +7120,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/2K5/8/2P5/1k6/8/8/8 w - - 3 9",
           "fenAfter": "8/8/2K5/2P5/1k6/8/8/8 b - - 4 9",
-          "coachText": "Use the triangle to lose a tempo and return with the move handed to the opponent. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 18,
@@ -7188,7 +7188,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/2P5/8/8/1k6/8/8 w - - 3 13",
           "fenAfter": "8/8/1KP5/8/8/1k6/8/8 b - - 4 13",
-          "coachText": "Preserve the pawn structure while forcing the opposing king to commit first. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 26,

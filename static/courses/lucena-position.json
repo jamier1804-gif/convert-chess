@@ -210,7 +210,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12",
           "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
-          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 24,
@@ -544,7 +544,7 @@
           "fenBefore": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5",
           "fenAfter": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
           "checkpointId": "build-bridge",
-          "coachText": "The defending rook is checking along a rank this time instead of the pawn's file, but it's coming from the same side your king walked out on — the bridge on the 4th rank blocks it exactly the same way. Play Rf4."
+          "coachText": "Play Rf4."
         },
         {
           "ply": 10,
@@ -578,7 +578,7 @@
           "moveUci": "e7d6",
           "fenBefore": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7",
           "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
-          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 14,
@@ -1371,7 +1371,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5",
           "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
-          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 10,
@@ -1507,7 +1507,7 @@
           "moveUci": "b6b5",
           "fenBefore": "4R3/P7/1K6/8/8/8/2k5/8 w - - 11 13",
           "fenAfter": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13",
-          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 26,
@@ -1769,7 +1769,7 @@
           "moveUci": "h1c1",
           "fenBefore": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
           "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
-          "coachText": "With a rook pawn and the king cut off only two files away, there just isn't room to force a win here — this check is the best try, slowing the king down while it's still possible. Play Rc1+."
+          "coachText": "Play Rc1+."
         },
         {
           "ply": 2,
@@ -1950,7 +1950,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3",
           "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
-          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -2088,7 +2088,7 @@
           "moveUci": "b6b7",
           "fenBefore": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11",
           "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
-          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb7."
         },
         {
           "ply": 22,
@@ -2339,7 +2339,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2",
           "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
-          "coachText": "Use the rook as a shield so side checks cannot chase the king forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 4,
@@ -2478,7 +2478,7 @@
           "moveUci": "f8e8",
           "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10",
           "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
-          "coachText": "Cut off the king, bring your own king out, then build the rook bridge. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke8."
         },
         {
           "ply": 20,
@@ -2741,7 +2741,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6",
           "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
-          "coachText": "Keep the pawn protected while creating cover for the king’s escape. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 10,

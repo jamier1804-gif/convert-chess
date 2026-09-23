@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "knight-win-b5-pawn-knights-on-d5-c7-win-4",
-      "name": "Level 1 — Break the Blockade",
+      "name": "Level 1 — Break the Blockade: Kb3 Nd5 Pb5 vs Ka8 Nc7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b5 pawn, knights on d5/c7 (win)",
       "startFen": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "d5c7",
           "fenBefore": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
           "fenAfter": "k7/2N5/8/1P6/8/1K6/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc7+."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc7+."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "e8g7",
           "fenBefore": "4N3/3k4/8/1P6/2K5/8/8/8 w - - 5 4",
           "fenAfter": "8/3k2N1/8/1P6/2K5/8/8/8 b - - 6 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng7."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng7."
         },
         {
           "ply": 8,
@@ -273,7 +273,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-1",
-      "name": "Level 2 — Break the Blockade",
+      "name": "Level 2 — Break the Blockade: Kd3 Nd4 Pb4 vs Ka7 Nc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -287,7 +287,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -321,7 +321,7 @@
           "moveUci": "d4c2",
           "fenBefore": "8/2k5/8/8/1P1N4/3K4/8/8 w - - 3 3",
           "fenAfter": "8/2k5/8/8/1P6/3K4/2N5/8 b - - 4 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nc2."
         },
         {
           "ply": 6,
@@ -457,7 +457,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/1P6/8/4k3/2K5/1N6 w - - 9 11",
           "fenAfter": "8/8/8/1P6/8/1K2k3/8/1N6 b - - 10 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb3."
         },
         {
           "ply": 22,
@@ -610,7 +610,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-2",
-      "name": "Level 3 — Break the Blockade",
+      "name": "Level 3 — Break the Blockade: Kd3 Nd4 Pb4 vs Kb8 Nc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
@@ -624,7 +624,7 @@
           "moveUci": "d4c6",
           "fenBefore": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/2N5/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxc6+."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -641,7 +641,7 @@
           "moveUci": "c6e7",
           "fenBefore": "8/1k6/2N5/8/1P6/3K4/8/8 w - - 1 2",
           "fenAfter": "8/1k2N3/8/8/1P6/3K4/8/8 b - - 2 2",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne7."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ne7."
         },
         {
           "ply": 4,
@@ -777,7 +777,7 @@
           "moveUci": "f1e2",
           "fenBefore": "8/4k3/8/1P6/8/8/2N5/5K2 w - - 3 10",
           "fenAfter": "8/4k3/8/1P6/8/8/2N1K3/8 b - - 4 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 20,
@@ -961,7 +961,7 @@
     },
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-3",
-      "name": "Level 4 — Break the Blockade",
+      "name": "Level 4 — Break the Blockade: Kb2 Nd4 Pb4 vs Ka7 Nc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
@@ -975,7 +975,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
           "fenAfter": "8/k7/2N5/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxc6+."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -1111,7 +1111,7 @@
           "moveUci": "f5h4",
           "fenBefore": "1k6/8/8/5N2/1P6/2K5/8/8 w - - 15 9",
           "fenAfter": "1k6/8/8/8/1P5N/2K5/8/8 b - - 16 9",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nh4."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nh4."
         },
         {
           "ply": 18,
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-5",
-      "name": "Level 5 — Break the Blockade",
+      "name": "Level 5 — Break the Blockade: Kb3 Nb4 Pd4 vs Kd8 Nc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
@@ -1312,7 +1312,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/1K6/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6+."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -1431,7 +1431,7 @@
           "moveUci": "e5d3",
           "fenBefore": "1k6/8/8/4N3/3P4/2K5/8/8 w - - 13 8",
           "fenAfter": "1k6/8/8/8/3P4/2KN4/8/8 b - - 14 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 16,
@@ -1499,7 +1499,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/8/2k5/2N5/3P4/3K4/8/8 w - - 21 12",
           "fenAfter": "8/8/2k5/2N5/3P4/8/3K4/8 b - - 22 12",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 24,
@@ -1663,7 +1663,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-6",
-      "name": "Level 6 — Break the Blockade",
+      "name": "Level 6 — Break the Blockade: Kd2 Nb4 Pd4 vs Kd8 Nc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
@@ -1677,7 +1677,7 @@
           "moveUci": "b4c6",
           "fenBefore": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/2N5/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Nxc6+."
         },
         {
           "ply": 2,
@@ -1847,7 +1847,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/2k5/8/3P4/8/2NK4/8/8 w - - 7 11",
           "fenAfter": "8/2k5/8/3P4/8/2N5/4K3/8 b - - 8 11",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 22,
@@ -2028,7 +2028,7 @@
     },
     {
       "id": "knight-win-d4-pawn-knights-on-f4-e6-win-7",
-      "name": "Level 7 — Break the Blockade",
+      "name": "Level 7 — Break the Blockade: Kd2 Nf4 Pd4 vs Kd8 Ne6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "d4 pawn, knights on f4/e6 (win)",
       "startFen": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
@@ -2042,7 +2042,7 @@
           "moveUci": "f4e6",
           "fenBefore": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
           "fenAfter": "3k4/8/4N3/8/3P4/8/3K4/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxe6+."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Nxe6+."
         },
         {
           "ply": 2,
@@ -2127,7 +2127,7 @@
           "moveUci": "f1f2",
           "fenBefore": "8/8/8/3k4/3P4/8/4N3/5K2 w - - 9 6",
           "fenAfter": "8/8/8/3k4/3P4/8/4NK2/8 b - - 10 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 12,
@@ -2195,7 +2195,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/8/6k1/8/3P4/8/4NK2/8 w - - 17 10",
           "fenAfter": "8/8/6k1/8/3P4/5K2/4N3/8 b - - 18 10",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 20,
@@ -2414,7 +2414,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-1",
-      "name": "Level 8 — Hold the Blockade",
+      "name": "Level 8 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb7 Nb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -2428,7 +2428,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/1n6/1P6/8/3K4/1N6/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Advance the pawn while the pieces still support its route.\n\nPlay b5."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -2564,7 +2564,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/k7/8/1K6/8/8 w - - 2 9",
           "fenAfter": "8/8/8/k7/8/2K5/8/8 b - - 3 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 18,
@@ -2800,7 +2800,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-2",
-      "name": "Level 9 — Hold the Blockade",
+      "name": "Level 9 — Hold the Blockade: Kd3 Nb2 Pb4 vs Ka7 Nb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -2814,7 +2814,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -2865,7 +2865,7 @@
           "moveUci": "b2d1",
           "fenBefore": "8/1k6/1n6/1P2K3/8/8/1N6/8 w - - 1 4",
           "fenAfter": "8/1k6/1n6/1P2K3/8/8/8/3N4 b - - 2 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd1."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd1."
         },
         {
           "ply": 8,
@@ -3172,7 +3172,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-3",
-      "name": "Level 10 — Hold the Blockade",
+      "name": "Level 10 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kc7 Nb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3186,7 +3186,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/2k5/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -3220,7 +3220,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/1n6/1k6/1PNK4/8/8/8 w - - 4 3",
           "fenAfter": "8/8/1n6/1k2K3/1PN5/8/8/8 b - - 5 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 6,
@@ -3288,7 +3288,7 @@
           "moveUci": "b2d3",
           "fenBefore": "8/2n5/8/1k2K3/8/8/1N6/8 w - - 4 7",
           "fenAfter": "8/2n5/8/1k2K3/8/3N4/8/8 b - - 5 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 14,
@@ -3558,7 +3558,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-4",
-      "name": "Level 11 — Hold the Blockade",
+      "name": "Level 11 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb8 Nb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3572,7 +3572,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/8/1n6/8/1P1K4/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kd4."
         },
         {
           "ply": 2,
@@ -3589,7 +3589,7 @@
           "moveUci": "d4c4",
           "fenBefore": "1k6/3n4/8/8/1P1K4/8/1N6/8 w - - 2 2",
           "fenAfter": "1k6/3n4/8/8/1PK5/8/1N6/8 b - - 3 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 4,
@@ -3657,7 +3657,7 @@
           "moveUci": "b2a4",
           "fenBefore": "8/1k6/2n5/1K6/1P6/8/1N6/8 w - - 10 6",
           "fenAfter": "8/1k6/2n5/1K6/NP6/8/8/8 b - - 11 6",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Na4."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Na4."
         },
         {
           "ply": 12,
@@ -3944,7 +3944,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-5",
-      "name": "Level 12 — Hold the Blockade",
+      "name": "Level 12 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kc7 Nb7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -3958,7 +3958,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1nk5/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4026,7 +4026,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/2nk4/1K6/1P6/2N5/8/8 w - - 8 5",
           "fenAfter": "8/8/2nk4/8/1PK5/2N5/8/8 b - - 9 5",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 10,
@@ -4330,7 +4330,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-6",
-      "name": "Level 13 — Hold the Blockade",
+      "name": "Level 13 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb8 Nb7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4344,7 +4344,7 @@
           "moveUci": "d3c4",
           "fenBefore": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "1k6/1n6/8/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4395,7 +4395,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/1k6/2n5/1K6/1PN5/8/8/8 w - - 6 4",
           "fenAfter": "8/1k6/2n5/2K5/1PN5/8/8/8 b - - 7 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 8,
@@ -4531,7 +4531,7 @@
           "moveUci": "h4g6",
           "fenBefore": "1k6/8/8/K2n4/1P5N/8/8/8 w - - 22 12",
           "fenAfter": "1k6/8/6N1/K2n4/1P6/8/8/8 b - - 23 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng6."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Ng6."
         },
         {
           "ply": 24,
@@ -4695,7 +4695,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-7",
-      "name": "Level 14 — Hold the Blockade",
+      "name": "Level 14 — Hold the Blockade: Kd3 Nb2 Pb4 vs Kb7 Na6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -4709,7 +4709,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/1k6/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -4743,7 +4743,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/1k6/4n3/2K5/1P6/8/1N6/8 w - - 4 3",
           "fenAfter": "8/1k6/3Kn3/8/1P6/8/1N6/8 b - - 5 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 6,
@@ -4879,7 +4879,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/2kn4/8/KP6/8/1N6/8 w - - 20 11",
           "fenAfter": "8/8/2kn4/K7/1P6/8/1N6/8 b - - 21 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 22,
@@ -5081,7 +5081,7 @@
     },
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-8",
-      "name": "Level 15 — Hold the Blockade",
+      "name": "Level 15 — Hold the Blockade: Kd3 Nb2 Pb4 vs Ka7 Na6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
@@ -5095,7 +5095,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
           "fenAfter": "8/k7/n7/8/1PK5/8/1N6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -5248,7 +5248,7 @@
           "moveUci": "d6c5",
           "fenBefore": "4n3/1k1N4/3K4/8/1P6/8/8/8 w - - 18 10",
           "fenAfter": "4n3/1k1N4/8/2K5/1P6/8/8/8 b - - 19 10",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 20,
@@ -5439,7 +5439,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-2",
-      "name": "Level 16 — Break the Blockade",
+      "name": "Level 16 — Break the Blockade: Kb2 Bd4 Pb4 vs Kb8 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
@@ -5453,7 +5453,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/8/1K6/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Bxb6."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Bxb6."
         },
         {
           "ply": 2,
@@ -5741,7 +5741,7 @@
     },
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-1",
-      "name": "Level 17 — Break the Blockade",
+      "name": "Level 17 — Break the Blockade: Kd3 Bd4 Pb4 vs Kb8 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
@@ -5755,7 +5755,7 @@
           "moveUci": "d4b6",
           "fenBefore": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
           "fenAfter": "1k6/8/1B6/8/1P6/3K4/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxb6."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Bxb6."
         },
         {
           "ply": 2,
@@ -5874,7 +5874,7 @@
           "moveUci": "c1g5",
           "fenBefore": "8/8/6k1/1P6/3K4/8/8/2B5 w - - 7 8",
           "fenAfter": "8/8/6k1/1P4B1/3K4/8/8/8 b - - 8 8",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg5."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bg5."
         },
         {
           "ply": 16,
@@ -6085,7 +6085,7 @@
     },
     {
       "id": "bishop-win-e4-pawn-bishops-on-g4-e6-win-3",
-      "name": "Level 18 — Break the Blockade",
+      "name": "Level 18 — Break the Blockade: Kc3 Bg4 Pe4 vs Ke8 Be6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "e4 pawn, bishops on g4/e6 (win)",
       "startFen": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
@@ -6099,7 +6099,7 @@
           "moveUci": "g4e6",
           "fenBefore": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
           "fenAfter": "4k3/8/4B3/8/4P3/2K5/8/8 b - - 0 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxe6."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Bxe6."
         },
         {
           "ply": 2,
@@ -6201,7 +6201,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/2K3k1/8/2B1P3/8/8/8 w - - 11 7",
           "fenAfter": "8/8/2K3k1/8/4P3/3B4/8/8 b - - 12 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd3."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bd3."
         },
         {
           "ply": 14,
@@ -6422,7 +6422,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1",
-      "name": "Level 19 — Hold the Blockade",
+      "name": "Level 19 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb7 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6436,7 +6436,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/1b6/8/1P6/2K5/1B6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 2,
@@ -6521,7 +6521,7 @@
           "moveUci": "a3f8",
           "fenBefore": "k7/2b5/8/1P6/8/B2K4/8/8 w - - 5 6",
           "fenAfter": "k4B2/2b5/8/1P6/8/3K4/8/8 b - - 6 6",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf8."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf8."
         },
         {
           "ply": 12,
@@ -6808,7 +6808,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-2",
-      "name": "Level 20 — Hold the Blockade",
+      "name": "Level 20 — Hold the Blockade: Kd3 Bb2 Pb4 vs Ka7 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -6822,7 +6822,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/k7/1b6/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -6890,7 +6890,7 @@
           "moveUci": "c2d1",
           "fenBefore": "8/8/k7/8/1P6/2B1b3/2K5/8 w - - 8 5",
           "fenAfter": "8/8/k7/8/1P6/2B1b3/8/3K4 b - - 9 5",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd1."
         },
         {
           "ply": 10,
@@ -6958,7 +6958,7 @@
           "moveUci": "f2f3",
           "fenBefore": "8/2b5/8/1k6/1P6/8/3B1K2/8 w - - 16 9",
           "fenAfter": "8/2b5/8/1k6/1P6/5K2/3B4/8 b - - 17 9",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf3."
         },
         {
           "ply": 18,
@@ -7173,7 +7173,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-3",
-      "name": "Level 21 — Hold the Blockade",
+      "name": "Level 21 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kc7 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7187,7 +7187,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/2k5/1b6/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
+          "coachText": "Improve the bishop without abandoning the colour complex we need to control.\n\nPlay Bd4."
         },
         {
           "ply": 2,
@@ -7238,7 +7238,7 @@
           "moveUci": "c3d2",
           "fenBefore": "8/k7/8/8/1P6/2K5/8/8 w - - 2 4",
           "fenAfter": "8/k7/8/8/1P6/8/3K4/8 b - - 3 4",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd2."
         },
         {
           "ply": 8,
@@ -7289,7 +7289,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/2k5/8/1PK5/8/8/8 w - - 8 7",
           "fenAfter": "8/8/2k5/1P6/2K5/8/8/8 b - - 0 7",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay b5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay b5+."
         },
         {
           "ply": 14,
@@ -7306,7 +7306,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/1k6/1P6/2K5/8/8/8 w - - 1 8",
           "fenAfter": "8/8/1k6/1P6/1K6/8/8/8 b - - 2 8",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb4."
         },
         {
           "ply": 16,
@@ -7559,7 +7559,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-4",
-      "name": "Level 22 — Hold the Blockade",
+      "name": "Level 22 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb8 Bb6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7573,7 +7573,7 @@
           "moveUci": "b2f6",
           "fenBefore": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/8/1b3B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
+          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
         },
         {
           "ply": 2,
@@ -7607,7 +7607,7 @@
           "moveUci": "d4c3",
           "fenBefore": "1k6/8/8/8/1P1B4/3K4/8/4b3 w - - 4 3",
           "fenAfter": "1k6/8/8/8/1P6/2BK4/8/4b3 b - - 5 3",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bc3."
         },
         {
           "ply": 6,
@@ -7675,7 +7675,7 @@
           "moveUci": "f5e5",
           "fenBefore": "2k5/8/8/5K2/8/8/8/4b3 w - - 4 7",
           "fenAfter": "2k5/8/8/4K3/8/8/8/4b3 b - - 5 7",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 14,
@@ -7945,7 +7945,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-5",
-      "name": "Level 23 — Hold the Blockade",
+      "name": "Level 23 — Hold the Blockade: Kd3 Bb2 Pb4 vs Ka7 Bb7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -7959,7 +7959,7 @@
           "moveUci": "b2d4",
           "fenBefore": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/kb6/8/8/1P1B4/3K4/8/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bd4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Bd4+."
         },
         {
           "ply": 2,
@@ -7976,7 +7976,7 @@
           "moveUci": "d3c2",
           "fenBefore": "8/1b6/k7/8/1P1B4/3K4/8/8 w - - 2 2",
           "fenAfter": "8/1b6/k7/8/1P1B4/8/2K5/8 b - - 3 2",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -8303,7 +8303,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-6",
-      "name": "Level 24 — Hold the Blockade",
+      "name": "Level 24 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kc7 Bb7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8317,7 +8317,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1bk5/8/8/1PK5/8/1B6/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Advance only when the pawn remains supported and the promotion route stays controlled. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 2,
@@ -8689,7 +8689,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-7",
-      "name": "Level 25 — Hold the Blockade",
+      "name": "Level 25 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb8 Bb7",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -8703,7 +8703,7 @@
           "moveUci": "d3e2",
           "fenBefore": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "1k6/1b6/8/8/1P6/8/1B2K3/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Coordinate king, pawn, and minor piece before trying to force promotion. Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -8754,7 +8754,7 @@
           "moveUci": "e3f2",
           "fenBefore": "8/2k5/8/3b4/1P6/4K3/1B6/8 w - - 6 4",
           "fenAfter": "8/2k5/8/3b4/1P6/8/1B3K2/8 b - - 7 4",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf2."
         },
         {
           "ply": 8,
@@ -8890,7 +8890,7 @@
           "moveUci": "e1h4",
           "fenBefore": "8/7b/2k5/8/1P6/4K3/8/4B3 w - - 22 12",
           "fenAfter": "8/7b/2k5/8/1P5B/4K3/8/8 b - - 23 12",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bh4."
         },
         {
           "ply": 24,
@@ -9054,7 +9054,7 @@
     },
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-c6-draw-8",
-      "name": "Level 26 — Hold the Blockade",
+      "name": "Level 26 — Hold the Blockade: Kd3 Bb2 Pb4 vs Kb7 Bc6",
       "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
       "distinctnessNote": "b4 pawn, bishops on b2/c6 (draw)",
       "startFen": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
@@ -9068,7 +9068,7 @@
           "moveUci": "b2f6",
           "fenBefore": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
           "fenAfter": "8/1k6/2b2B2/8/1P6/3K4/8/8 b - - 1 1",
-          "coachText": "Alright, Minor Piece and Pawn vs Minor Piece. One extra pawn sounds simple until both minor pieces start causing problems from completely different directions. Restrict the defender’s sacrifice and blockade ideas. Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
+          "coachText": "Use the bishop’s range to cover the key route from a safe distance.\n\nPlay Bf6."
         },
         {
           "ply": 2,
@@ -9102,7 +9102,7 @@
           "moveUci": "d3c4",
           "fenBefore": "8/2k5/2b5/6B1/1P6/3K4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/2b5/6B1/1PK5/8/8/8 b - - 5 3",
-          "coachText": "Coordinate king, pawn, and minor piece before trying to force promotion. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4."
         },
         {
           "ply": 6,
@@ -9238,7 +9238,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/1k1K4/8/8/8/3B2b1/8 w - - 8 11",
           "fenAfter": "8/8/1k1K4/8/5B2/8/6b1/8 b - - 9 11",
-          "coachText": "Advance only when the pawn remains supported and the promotion route stays controlled. Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf4."
+          "coachText": "Reset the bishop on a diagonal that matters and keep its long-range control intact.\n\nPlay Bf4."
         },
         {
           "ply": 22,

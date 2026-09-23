@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
-      "name": "Level 1 — Test the Minor Piece",
+      "name": "Level 1 — Test the Minor Piece: Kb5 Nc3 Pa4 vs Ka8 Ba6",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Shape the pawn structure to favour the minor piece you own. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa6."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -105,7 +105,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6",
           "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6",
-          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. The pawn survived the journey. Promote it and collect the world’s most deserved upgrade.\n\nPlay a8=Q+."
+          "coachText": "Promote it and collect the world’s most deserved upgrade.\n\nPlay a8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -113,7 +113,7 @@
     },
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-1",
-      "name": "Level 2 — Test the Minor Piece",
+      "name": "Level 2 — Test the Minor Piece: Kb5 Nd4 Pa4 vs Ka8 Ba6",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
@@ -127,7 +127,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P2N4/8/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Improve the king while restricting the opposing minor piece’s best squares. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa6."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -195,7 +195,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/1N6/P7/8/8/8 w - - 7 5",
           "fenAfter": "2k5/8/2K5/1N6/P7/8/8/8 b - - 8 5",
-          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -229,7 +229,7 @@
           "moveUci": "c6b6",
           "fenBefore": "2k5/8/2K5/PN6/8/8/8/8 w - - 1 7",
           "fenAfter": "2k5/8/1K6/PN6/8/8/8/8 b - - 2 7",
-          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 14,
@@ -280,7 +280,7 @@
           "moveUci": "b5d4",
           "fenBefore": "8/P7/1K6/1N3k2/8/8/8/8 w - - 1 10",
           "fenAfter": "8/P7/1K6/5k2/3N4/8/8/8 b - - 2 10",
-          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Nd4+."
         },
         {
           "ply": 20,
@@ -296,7 +296,7 @@
     },
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
-      "name": "Level 3 — Test the Minor Piece",
+      "name": "Level 3 — Test the Minor Piece: Kb5 Ne3 Pa4 vs Ka8 Ba6",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
@@ -310,7 +310,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Use the bishop’s range or the knight’s blockade according to the position in front of you. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa6."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Kxa6."
         },
         {
           "ply": 2,
@@ -361,7 +361,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4",
           "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4",
-          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -395,7 +395,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6",
           "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6",
-          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc5."
         },
         {
           "ply": 12,
@@ -479,7 +479,7 @@
     },
     {
       "id": "a4-pawn-with-a-bishop-this-wins-with-a-k-2",
-      "name": "Level 4 — Test the Minor Piece",
+      "name": "Level 4 — Test the Minor Piece: Kb5 Bd4 Pa4 vs Ka7 Nb6",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "a4 pawn — with a bishop this wins, with a knight in the same spot it only draws",
       "startFen": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
@@ -493,7 +493,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/PK6/3B4/8/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Shape the pawn structure to favour the minor piece you own. Advance the pawn while the pieces still support its route.\n\nPlay a5."
+          "coachText": "Advance the pawn while the pieces still support its route.\n\nPlay a5."
         },
         {
           "ply": 2,
@@ -702,7 +702,7 @@
     },
     {
       "id": "c4-pawn-with-a-knight-this-wins-with-a-b-5",
-      "name": "Level 5 — Test the Minor Piece",
+      "name": "Level 5 — Test the Minor Piece: Kb5 Nd4 Pc4 vs Kc7 Bc6",
       "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
       "distinctnessNote": "c4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
@@ -716,7 +716,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/2N5/1K6/2P5/8/8/8 b - - 0 1",
-          "coachText": "Alright, Bishop vs Knight. Long-range bishop versus short-range knight: one wants an open motorway, the other wants a cosy outpost and no surprises. Improve the king while restricting the opposing minor piece’s best squares. Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Nxc6."
         },
         {
           "ply": 2,
@@ -767,7 +767,7 @@
           "moveUci": "e5d3",
           "fenBefore": "1k6/8/2K5/4N3/2P5/8/8/8 w - - 5 4",
           "fenAfter": "1k6/8/2K5/8/2P5/3N4/8/8 b - - 6 4",
-          "coachText": "Improve the king while restricting the opposing minor piece’s best squares. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nd3."
         },
         {
           "ply": 8,
@@ -835,7 +835,7 @@
           "moveUci": "e1f3",
           "fenBefore": "8/1k6/8/1KP5/8/8/8/4N3 w - - 3 8",
           "fenAfter": "8/1k6/8/1KP5/8/5N2/8/8 b - - 4 8",
-          "coachText": "Use the bishop’s range or the knight’s blockade according to the position in front of you. Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nf3."
+          "coachText": "Reroute the knight toward a useful blockade or fork — preferably before the pawns become too fast.\n\nPlay Nf3."
         },
         {
           "ply": 16,

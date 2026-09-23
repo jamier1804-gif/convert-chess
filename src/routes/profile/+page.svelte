@@ -467,15 +467,16 @@
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">
       <h2 class="gs-title">Game Stats</h2>
+      <p class="gs-intro">Select a game to see detailed trends and performance.</p>
       <div class="gs-grid">
         {#each gameCards as g (g.key)}
-          <a class="gs-card" href="/profile/stats/{g.key}" style="--accent: {g.accent}">
+          <a class="gs-card" href={g.played ? `/profile/stats/${g.key}` : g.route} style="--accent: {g.accent}">
             <div class="gs-head">
               <div class="gs-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
               </div>
               <span class="gs-name">{g.name}</span>
-              <span class="gs-play">Details →</span>
+              {#if g.played}<span class="gs-play">View details →</span>{/if}
             </div>
             {#if g.played}
               <div class="gs-tiles">
@@ -853,18 +854,19 @@
     .eg-row { grid-template-columns: 110px 1fr auto; gap: 10px; }
     .eg-label { font-size: 0.82rem; }
   }
+  .gs-intro { margin: -10px 0 18px; color: #8f8c85; font-size: 0.86rem; }
   .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   .gs-card {
     display: flex; flex-direction: column; gap: 14px;
     min-height: 148px;               /* uniform footprint across played/unplayed */
     background: linear-gradient(145deg, #171613, #121110);
-    border: 1px solid #2a2926;       /* neutral grey edge — icon + value carry colour */
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, #2a2926);
     border-radius: 14px; padding: 18px 18px 16px; text-decoration: none;
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .gs-card:hover {
     transform: translateY(-3px);
-    border-color: #3d3b37;
+    border-color: color-mix(in srgb, var(--accent) 65%, #3d3b37);
     box-shadow: 0 12px 30px rgba(0,0,0,0.5);
   }
   .gs-head { display: flex; align-items: center; gap: 12px; }
@@ -876,8 +878,7 @@
   }
   .gs-icon svg { width: 22px; height: 22px; }
   .gs-name { font-size: 1rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
-  .gs-play { margin-left: auto; font-size: 0.74rem; font-weight: 800; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
-  .gs-card:hover .gs-play { opacity: 0.9; }
+  .gs-play { margin-left: auto; font-size: 0.74rem; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }
 
   .gs-tiles { display: flex; gap: 10px; margin-top: auto; }  /* anchor stats to the bottom */
   .gs-tile {

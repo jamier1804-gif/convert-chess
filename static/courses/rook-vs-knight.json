@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "draw-king-d5-knight-e5-white-king-g5-rook-f1--1",
-      "name": "Level 1 — Keep the Knight Close",
+      "name": "Level 1 — Keep the Knight Close: Kg5 Rf1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king g5, rook f1 (draw for White)",
       "startFen": "8/8/8/3kn1K1/8/8/8/5R2 w - - 0 1",
@@ -207,7 +207,7 @@
           "moveUci": "f5g5",
           "fenBefore": "8/1n6/8/5K2/8/5k2/8/8 w - - 4 12",
           "fenAfter": "8/1n6/8/6K1/8/5k2/8/8 b - - 5 12",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5."
         },
         {
           "ply": 24,
@@ -224,7 +224,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-g5-rook-b1--2",
-      "name": "Level 2 — Keep the Knight Close",
+      "name": "Level 2 — Keep the Knight Close: Kg5 Rb1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king g5, rook b1 (draw for White)",
       "startFen": "8/8/8/3kn1K1/8/8/8/1R6 w - - 0 1",
@@ -255,7 +255,7 @@
           "moveUci": "b5d5",
           "fenBefore": "8/8/8/1R2n1K1/3k4/8/8/8 w - - 2 2",
           "fenAfter": "8/8/8/3Rn1K1/3k4/8/8/8 b - - 3 2",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd5+."
         },
         {
           "ply": 4,
@@ -340,7 +340,7 @@
           "moveUci": "g7f8",
           "fenBefore": "6n1/6K1/8/8/4k3/8/8/8 w - - 8 7",
           "fenAfter": "5Kn1/8/8/8/4k3/8/8/8 b - - 9 7",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 14,
@@ -408,7 +408,7 @@
           "moveUci": "g8f7",
           "fenBefore": "6K1/4n3/8/5k2/8/8/8/8 w - - 16 11",
           "fenAfter": "8/4nK2/8/5k2/8/8/8/8 b - - 17 11",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
         },
         {
           "ply": 22,
@@ -442,7 +442,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-a5-rook-f1--3",
-      "name": "Level 3 — Keep the Knight Close",
+      "name": "Level 3 — Keep the Knight Close: Ka5 Rf1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king a5, rook f1 (draw for White)",
       "startFen": "8/8/8/K2kn3/8/8/8/5R2 w - - 0 1",
@@ -609,7 +609,7 @@
           "moveUci": "b5a6",
           "fenBefore": "5R2/8/8/1K6/4k3/3n4/8/8 w - - 18 10",
           "fenAfter": "5R2/8/K7/8/4k3/3n4/8/8 b - - 19 10",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 20,
@@ -660,7 +660,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-a5-rook-b1--4",
-      "name": "Level 4 — Keep the Knight Close",
+      "name": "Level 4 — Keep the Knight Close: Ka5 Rb1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king a5, rook b1 (draw for White)",
       "startFen": "8/8/8/K2kn3/8/8/8/1R6 w - - 0 1",
@@ -742,7 +742,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/2n5/8/1K1k4/1R6/8/8 w - - 8 5",
           "fenAfter": "8/8/2n5/8/K2k4/1R6/8/8 b - - 9 5",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 10,
@@ -878,7 +878,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-d8-rook-f1--5",
-      "name": "Level 5 — Keep the Knight Close",
+      "name": "Level 5 — Keep the Knight Close: Kd8 Rf1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king d8, rook f1 (draw for White)",
       "startFen": "3K4/8/8/3kn3/8/8/8/5R2 w - - 0 1",
@@ -1011,7 +1011,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K5/8/5k2/8/5n2/8/2R5 w - - 14 8",
           "fenAfter": "8/8/3K4/5k2/8/5n2/8/2R5 b - - 15 8",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd6."
         },
         {
           "ply": 16,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-d8-rook-b1--6",
-      "name": "Level 6 — Keep the Knight Close",
+      "name": "Level 6 — Keep the Knight Close: Kd8 Rb1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king d8, rook b1 (draw for White)",
       "startFen": "3K4/8/8/3kn3/8/8/8/1R6 w - - 0 1",
@@ -1314,7 +1314,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-d2-rook-f1--7",
-      "name": "Level 7 — Keep the Knight Close",
+      "name": "Level 7 — Keep the Knight Close: Kd2 Rf1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king d2, rook f1 (draw for White)",
       "startFen": "8/8/8/3kn3/8/8/3K4/5R2 w - - 0 1",
@@ -1413,7 +1413,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/8/3k4/4n3/8/1R2K3/8/8 w - - 10 6",
           "fenAfter": "8/8/3k4/4n3/5K2/1R6/8/8 b - - 11 6",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -1532,7 +1532,7 @@
     },
     {
       "id": "draw-king-d5-knight-e5-white-king-d2-rook-b1--8",
-      "name": "Level 8 — Keep the Knight Close",
+      "name": "Level 8 — Keep the Knight Close: Kd2 Rb1 vs Kd5 Ne5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight e5, White king d2, rook b1 (draw for White)",
       "startFen": "8/8/8/3kn3/8/8/3K4/1R6 w - - 0 1",
@@ -1750,7 +1750,7 @@
     },
     {
       "id": "draw-king-d5-knight-c5-white-king-g5-rook-f1--9",
-      "name": "Level 9 — Keep the Knight Close",
+      "name": "Level 9 — Keep the Knight Close: Kg5 Rf1 vs Kd5 Nc5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight c5, White king g5, rook f1 (draw for White)",
       "startFen": "8/8/8/2nk2K1/8/8/8/5R2 w - - 0 1",
@@ -1815,7 +1815,7 @@
           "moveUci": "f4e4",
           "fenBefore": "8/8/8/8/2kn1K2/8/8/3R4 w - - 6 4",
           "fenAfter": "8/8/8/8/2knK3/8/8/3R4 b - - 7 4",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4."
         },
         {
           "ply": 8,
@@ -1951,7 +1951,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/8/4K3/1k6/1n6/2R5/8 w - - 22 12",
           "fenAfter": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 24,
@@ -1968,7 +1968,7 @@
     },
     {
       "id": "draw-king-d5-knight-c5-white-king-g5-rook-b1--10",
-      "name": "Level 10 — Keep the Knight Close",
+      "name": "Level 10 — Keep the Knight Close: Kg5 Rb1 vs Kd5 Nc5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight c5, White king g5, rook b1 (draw for White)",
       "startFen": "8/8/8/2nk2K1/8/8/8/1R6 w - - 0 1",
@@ -2152,7 +2152,7 @@
           "moveUci": "d4c3",
           "fenBefore": "8/8/2k5/8/3K4/5n2/8/8 w - - 14 11",
           "fenAfter": "8/8/2k5/8/8/2K2n2/8/8 b - - 15 11",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 22,
@@ -2186,7 +2186,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-d8-rook-b1--8",
-      "name": "Level 11 — Cut Off the Knight",
+      "name": "Level 11 — Cut Off the Knight: Kd8 Rb1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king d8, rook b1 (win for White)",
       "startFen": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
@@ -2327,7 +2327,7 @@
     },
     {
       "id": "win-king-d5-knight-a8-white-king-d8-rook-b1--1",
-      "name": "Level 12 — Cut Off the Knight",
+      "name": "Level 12 — Cut Off the Knight: Kd8 Rb1 vs Kd5 Na8",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight a8, White king d8, rook b1 (win for White)",
       "startFen": "n2K4/8/8/3k4/8/8/8/1R6 w - - 0 1",
@@ -2477,7 +2477,7 @@
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/8/6R1/8/4k3/8/8 w - - 13 9",
           "fenAfter": "8/3K4/8/6R1/8/4k3/8/8 b - - 14 9",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 18,
@@ -2545,7 +2545,7 @@
     },
     {
       "id": "win-king-d5-knight-a2-white-king-d2-rook-b1--2",
-      "name": "Level 13 — Cut Off the Knight",
+      "name": "Level 13 — Cut Off the Knight: Kd2 Rb1 vs Kd5 Na2",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight a2, White king d2, rook b1 (win for White)",
       "startFen": "8/8/8/3k4/8/8/n2K4/1R6 w - - 0 1",
@@ -2678,7 +2678,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/6R1/2k5/8/8/2K5/8 w - - 11 8",
           "fenAfter": "8/8/6R1/2k5/8/2K5/8/8 b - - 12 8",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3."
         },
         {
           "ply": 16,
@@ -2746,7 +2746,7 @@
           "moveUci": "c3d3",
           "fenBefore": "8/7R/4k3/8/8/2K5/8/8 w - - 19 12",
           "fenAfter": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd3."
         },
         {
           "ply": 24,
@@ -2763,7 +2763,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-g5-rook-f1--3",
-      "name": "Level 14 — Cut Off the Knight",
+      "name": "Level 14 — Cut Off the Knight: Kg5 Rf1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king g5, rook f1 (win for White)",
       "startFen": "8/8/8/3k2Kn/8/8/8/5R2 w - - 0 1",
@@ -2879,7 +2879,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/3k3K/8/1R6/8/8 w - - 9 7",
           "fenAfter": "8/8/6K1/3k4/8/1R6/8/8 b - - 10 7",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 14,
@@ -2930,7 +2930,7 @@
           "moveUci": "g2g5",
           "fenBefore": "8/8/6K1/4k3/8/8/6R1/8 w - - 15 10",
           "fenAfter": "8/8/6K1/4k1R1/8/8/8/8 b - - 16 10",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg5+."
         },
         {
           "ply": 20,
@@ -2947,7 +2947,7 @@
           "moveUci": "g6g7",
           "fenBefore": "8/8/6K1/6R1/3k4/8/8/8 w - - 17 11",
           "fenAfter": "8/6K1/8/6R1/3k4/8/8/8 b - - 18 11",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 22,
@@ -2981,7 +2981,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-g5-rook-b1--4",
-      "name": "Level 15 — Cut Off the Knight",
+      "name": "Level 15 — Cut Off the Knight: Kg5 Rb1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king g5, rook b1 (win for White)",
       "startFen": "8/8/8/3k2Kn/8/8/8/1R6 w - - 0 1",
@@ -3080,7 +3080,7 @@
           "moveUci": "h5g4",
           "fenBefore": "3R4/8/4k3/7K/8/8/8/8 w - - 9 6",
           "fenAfter": "3R4/8/4k3/8/6K1/8/8/8 b - - 10 6",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg4."
         },
         {
           "ply": 12,
@@ -3199,7 +3199,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-a5-rook-f1--5",
-      "name": "Level 16 — Cut Off the Knight",
+      "name": "Level 16 — Cut Off the Knight: Ka5 Rf1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king a5, rook f1 (win for White)",
       "startFen": "8/8/8/K2k3n/8/8/8/5R2 w - - 0 1",
@@ -3281,7 +3281,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/6k1/K7/8/8/7R w - - 5 5",
           "fenAfter": "8/8/8/K5k1/8/8/8/7R b - - 6 5",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka5."
         },
         {
           "ply": 10,
@@ -3417,7 +3417,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-a5-rook-b1--6",
-      "name": "Level 17 — Cut Off the Knight",
+      "name": "Level 17 — Cut Off the Knight: Ka5 Rb1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king a5, rook b1 (win for White)",
       "startFen": "8/8/8/K2k3n/8/8/8/1R6 w - - 0 1",
@@ -3482,7 +3482,7 @@
           "moveUci": "a5a4",
           "fenBefore": "8/8/8/K4R2/2k5/8/8/8 w - - 3 4",
           "fenAfter": "8/8/8/5R2/K1k5/8/8/8 b - - 4 4",
-          "coachText": "Use rook checks to improve the king without letting the knight fork everything. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4."
         },
         {
           "ply": 8,
@@ -3635,7 +3635,7 @@
     },
     {
       "id": "win-king-d5-knight-h5-white-king-d8-rook-f1--7",
-      "name": "Level 18 — Cut Off the Knight",
+      "name": "Level 18 — Cut Off the Knight: Kd8 Rf1 vs Kd5 Nh5",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king d5, knight h5, White king d8, rook f1 (win for White)",
       "startFen": "3K4/8/8/3k3n/8/8/8/5R2 w - - 0 1",
@@ -3751,7 +3751,7 @@
           "moveUci": "e8e7",
           "fenBefore": "2R1K3/8/1k6/8/8/8/8/8 w - - 9 7",
           "fenAfter": "2R5/4K3/1k6/8/8/8/8/8 b - - 10 7",
-          "coachText": "Keep the rook active until the knight is pinned, trapped, or forced loose. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke7."
         },
         {
           "ply": 14,
@@ -3853,7 +3853,7 @@
     },
     {
       "id": "win-king-e4-knight-h7-white-king-h4-rook-f8--9",
-      "name": "Level 19 — Cut Off the Knight",
+      "name": "Level 19 — Cut Off the Knight: Kh4 Rf8 vs Ke4 Nh7",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king e4, knight h7, White king h4, rook f8 (win for White)",
       "startFen": "5R2/7n/8/8/4k2K/8/8/8 w - - 0 1",
@@ -4071,7 +4071,7 @@
     },
     {
       "id": "win-king-e4-knight-b7-white-king-b4-rook-d8--10",
-      "name": "Level 20 — Cut Off the Knight",
+      "name": "Level 20 — Cut Off the Knight: Kb4 Rd8 vs Ke4 Nb7",
       "techniqueSummary": "Keep the knight beside its king to resist the rook, and spot when separation turns the draw into a loss.",
       "distinctnessNote": "king e4, knight b7, White king b4, rook d8 (win for White)",
       "startFen": "3R4/1n6/8/8/1K2k3/8/8/8 w - - 0 1",

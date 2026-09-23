@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--6",
-      "name": "Level 1 — Stop the Pawn",
+      "name": "Level 1 — Stop the Pawn: Ke7 Qg4 vs Ke1 Pe2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen g4 (win for White)",
       "startFen": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/8/4K3/8/6Q1/8/4p3/4k3 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Ke6."
+          "coachText": "Play Ke6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/6Q1/8/4p3/3k4 w - - 2 2",
           "fenAfter": "8/8/8/3K4/6Q1/8/4p3/3k4 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kd5."
         },
         {
           "ply": 4,
@@ -246,7 +246,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--8",
-      "name": "Level 2 — Stop the Pawn",
+      "name": "Level 2 — Stop the Pawn: Ke7 Qh5 vs Ke1 Pe2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen h5 (win for White)",
       "startFen": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
@@ -260,7 +260,7 @@
           "moveUci": "h5h2",
           "fenBefore": "8/4K3/8/7Q/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/8/8/4p2Q/4k3 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qh2."
+          "coachText": "Play Qh2."
         },
         {
           "ply": 2,
@@ -362,7 +362,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/8/3kpQ2/8 w - - 12 7",
           "fenAfter": "8/8/8/8/3K4/8/3kpQ2/8 b - - 13 7",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 14,
@@ -413,7 +413,7 @@
           "moveUci": "d4c3",
           "fenBefore": "8/8/8/8/3K4/8/2n2Q2/3k4 w - - 2 10",
           "fenAfter": "8/8/8/8/8/2K5/2n2Q2/3k4 b - - 3 10",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc3."
         },
         {
           "ply": 20,
@@ -537,7 +537,7 @@
     },
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d8--10",
-      "name": "Level 3 — Stop the Pawn",
+      "name": "Level 3 — Stop the Pawn: Kd8 Qd5 vs Kd1 Pd2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d8, queen d5 (win for White)",
       "startFen": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
@@ -551,7 +551,7 @@
           "moveUci": "d5c4",
           "fenBefore": "3K4/8/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "3K4/8/8/8/2Q5/8/3p4/3k4 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4."
+          "coachText": "Play Qc4."
         },
         {
           "ply": 2,
@@ -619,7 +619,7 @@
           "moveUci": "d1e1",
           "fenBefore": "3K4/8/8/8/8/4k3/8/3Q4 w - - 1 5",
           "fenAfter": "3K4/8/8/8/8/4k3/8/4Q3 b - - 2 5",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe1+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe1+."
         },
         {
           "ply": 10,
@@ -636,7 +636,7 @@
           "moveUci": "d8d7",
           "fenBefore": "3K4/8/8/8/8/5k2/8/4Q3 w - - 3 6",
           "fenAfter": "8/3K4/8/8/8/5k2/8/4Q3 b - - 4 6",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 12,
@@ -687,7 +687,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/7k/8/4Q3/8/8 w - - 9 9",
           "fenAfter": "8/8/8/5K1k/8/4Q3/8/8 b - - 10 9",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kf5."
         },
         {
           "ply": 18,
@@ -821,7 +821,7 @@
     },
     {
       "id": "win-d2-pawn-defending-king-d1-white-king-d7--2",
-      "name": "Level 4 — Stop the Pawn",
+      "name": "Level 4 — Stop the Pawn: Kd7 Qd5 vs Kd1 Pd2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "d2 pawn, defending king d1, White king d7, queen d5 (win for White)",
       "startFen": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
@@ -835,7 +835,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/3K4/8/3Q4/8/8/3p4/3k4 w - - 0 1",
           "fenAfter": "8/3K4/2Q5/8/8/8/3p4/3k4 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6."
+          "coachText": "Play Qc6."
         },
         {
           "ply": 2,
@@ -886,7 +886,7 @@
           "moveUci": "c4h4",
           "fenBefore": "8/3K4/8/8/2Q5/8/3p4/4k3 w - - 6 4",
           "fenAfter": "8/3K4/8/8/7Q/8/3p4/4k3 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh4+."
         },
         {
           "ply": 8,
@@ -903,7 +903,7 @@
           "moveUci": "h4e4",
           "fenBefore": "8/3K4/8/8/7Q/8/3pk3/8 w - - 8 5",
           "fenAfter": "8/3K4/8/8/4Q3/8/3pk3/8 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qe4+."
         },
         {
           "ply": 10,
@@ -954,7 +954,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/8/8/6k1/3Q4/8 w - - 1 8",
           "fenAfter": "8/8/2K5/8/8/6k1/3Q4/8 b - - 2 8",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kc6."
         },
         {
           "ply": 16,
@@ -971,7 +971,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/6k1/8/3Q4/8 w - - 3 9",
           "fenAfter": "8/8/8/3K4/6k1/8/3Q4/8 b - - 4 9",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 18,
@@ -1005,7 +1005,7 @@
           "moveUci": "d2g2",
           "fenBefore": "8/8/8/8/4K2k/8/3Q4/8 w - - 7 11",
           "fenAfter": "8/8/8/8/4K2k/8/6Q1/8 b - - 8 11",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg2."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qg2."
         },
         {
           "ply": 22,
@@ -1139,7 +1139,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--5",
-      "name": "Level 5 — Stop the Pawn",
+      "name": "Level 5 — Stop the Pawn: Kb7 Qg4 vs Kb1 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen g4 (win for White)",
       "startFen": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
@@ -1153,7 +1153,7 @@
           "moveUci": "g4g5",
           "fenBefore": "8/1K6/8/8/6Q1/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/8/6Q1/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg5."
+          "coachText": "Play Qg5."
         },
         {
           "ply": 2,
@@ -1204,7 +1204,7 @@
           "moveUci": "e2e3",
           "fenBefore": "8/1K6/8/8/8/k7/1p2Q3/8 w - - 6 4",
           "fenAfter": "8/1K6/8/8/8/k3Q3/1p6/8 b - - 7 4",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qe3+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qe3+."
         },
         {
           "ply": 8,
@@ -1255,7 +1255,7 @@
           "moveUci": "d4b6",
           "fenBefore": "8/1K6/8/1k6/3Q4/8/8/1q6 w - - 0 7",
           "fenAfter": "8/1K6/1Q6/1k6/8/8/8/1q6 b - - 1 7",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qb6+."
         },
         {
           "ply": 14,
@@ -1306,7 +1306,7 @@
           "moveUci": "e1e3",
           "fenBefore": "8/1K6/8/3k4/8/8/8/4Q3 w - - 3 10",
           "fenAfter": "8/1K6/8/3k4/8/4Q3/8/8 b - - 4 10",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe3."
         },
         {
           "ply": 20,
@@ -1340,7 +1340,7 @@
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/4k3/6Q1/8/8/8/8 w - - 7 12",
           "fenAfter": "8/2K5/4k3/6Q1/8/8/8/8 b - - 8 12",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 24,
@@ -1456,7 +1456,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--1",
-      "name": "Level 6 — Stop the Pawn",
+      "name": "Level 6 — Stop the Pawn: Kb7 Qd5 vs Kb1 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen d5 (win for White)",
       "startFen": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
@@ -1470,7 +1470,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/1K6/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/2Q5/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc6."
+          "coachText": "Play Qc6."
         },
         {
           "ply": 2,
@@ -1504,7 +1504,7 @@
           "moveUci": "f6a6",
           "fenBefore": "8/1K6/5Q2/8/8/8/kp6/8 w - - 4 3",
           "fenAfter": "8/1K6/Q7/8/8/8/kp6/8 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qa6+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qa6+."
         },
         {
           "ply": 6,
@@ -1555,7 +1555,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/1K6/8/8/2Q5/8/1p6/3k4 w - - 10 6",
           "fenAfter": "8/1K6/8/8/8/3Q4/1p6/3k4 b - - 11 6",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd3+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd3+."
         },
         {
           "ply": 12,
@@ -1606,7 +1606,7 @@
           "moveUci": "f5e4",
           "fenBefore": "8/1K6/8/5Q2/8/2k5/1p6/8 w - - 16 9",
           "fenAfter": "8/1K6/8/8/4Q3/2k5/1p6/8 b - - 17 9",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qe4."
         },
         {
           "ply": 18,
@@ -1640,7 +1640,7 @@
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/8/1p2k3/1Q6 w - - 20 11",
           "fenAfter": "8/K7/8/8/8/8/1p2k3/1Q6 b - - 21 11",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 22,
@@ -1708,7 +1708,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/8/K7/8/8/8/1Q6/6k1 w - - 1 15",
           "fenAfter": "8/8/8/1K6/8/8/1Q6/6k1 b - - 2 15",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb5."
         },
         {
           "ply": 30,
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--3",
-      "name": "Level 7 — Stop the Pawn",
+      "name": "Level 7 — Stop the Pawn: Ke7 Qd5 vs Ke1 Pe2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen d5 (win for White)",
       "startFen": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
@@ -1824,7 +1824,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3Q4/8/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/3Q4/8/8/8/4p3/4k3 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qd6."
+          "coachText": "Play Qd6."
         },
         {
           "ply": 2,
@@ -1841,7 +1841,7 @@
           "moveUci": "d6d3",
           "fenBefore": "8/4K3/3Q4/8/8/8/4p3/5k2 w - - 2 2",
           "fenAfter": "8/4K3/8/8/8/3Q4/4p3/5k2 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd3."
+          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd3."
         },
         {
           "ply": 4,
@@ -1909,7 +1909,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/8/5k2/3Qp3/8 w - - 10 6",
           "fenAfter": "8/8/4K3/8/8/5k2/3Qp3/8 b - - 11 6",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 12,
@@ -1943,7 +1943,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 14 8",
           "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 15 8",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf4+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qf4+."
         },
         {
           "ply": 16,
@@ -2045,7 +2045,7 @@
           "moveUci": "d3e2",
           "fenBefore": "8/8/8/8/8/3QK3/4p3/5k2 w - - 26 14",
           "fenAfter": "8/8/8/8/8/4K3/4Q3/5k2 b - - 0 14",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxe2+."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Qxe2+."
         },
         {
           "ply": 28,
@@ -2178,7 +2178,7 @@
     },
     {
       "id": "win-e2-pawn-defending-king-e1-white-king-e7--4",
-      "name": "Level 8 — Stop the Pawn",
+      "name": "Level 8 — Stop the Pawn: Ke7 Qe4 vs Ke1 Pe2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "e2 pawn, defending king e1, White king e7, queen e4 (win for White)",
       "startFen": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
@@ -2192,7 +2192,7 @@
           "moveUci": "e4a4",
           "fenBefore": "8/4K3/8/8/4Q3/8/4p3/4k3 w - - 0 1",
           "fenAfter": "8/4K3/8/8/Q7/8/4p3/4k3 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qa4."
+          "coachText": "Play Qa4."
         },
         {
           "ply": 2,
@@ -2243,7 +2243,7 @@
           "moveUci": "d4f4",
           "fenBefore": "8/4K3/8/8/3Q4/8/4p3/5k2 w - - 6 4",
           "fenAfter": "8/4K3/8/8/5Q2/8/4p3/5k2 b - - 7 4",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
         },
         {
           "ply": 8,
@@ -2294,7 +2294,7 @@
           "moveUci": "f5c2",
           "fenBefore": "8/4K3/8/5Q2/8/8/4p3/4k3 w - - 12 7",
           "fenAfter": "8/4K3/8/8/8/8/2Q1p3/4k3 b - - 13 7",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc2."
         },
         {
           "ply": 14,
@@ -2379,7 +2379,7 @@
           "moveUci": "d2f4",
           "fenBefore": "8/8/8/4K3/8/8/3Qp3/5k2 w - - 22 12",
           "fenAfter": "8/8/8/4K3/5Q2/8/4p3/5k2 b - - 23 12",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qf4+."
         },
         {
           "ply": 24,
@@ -2396,7 +2396,7 @@
           "moveUci": "f4e3",
           "fenBefore": "8/8/8/4K3/5Q2/8/4p1k1/8 w - - 24 13",
           "fenAfter": "8/8/8/4K3/8/4Q3/4p1k1/8 b - - 25 13",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qe3."
+          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qe3."
         },
         {
           "ply": 26,
@@ -2539,7 +2539,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b7--7",
-      "name": "Level 9 — Stop the Pawn",
+      "name": "Level 9 — Stop the Pawn: Kb7 Qh5 vs Kb1 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b7, queen h5 (win for White)",
       "startFen": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
@@ -2553,7 +2553,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/1K6/8/7Q/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "8/1K6/6Q1/8/8/8/1p6/1k6 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qg6+."
+          "coachText": "Play Qg6+."
         },
         {
           "ply": 2,
@@ -2587,7 +2587,7 @@
           "moveUci": "e6e4",
           "fenBefore": "8/1K6/4Q3/8/8/8/1p6/1k6 w - - 4 3",
           "fenAfter": "8/1K6/8/8/4Q3/8/1p6/1k6 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qe4+."
         },
         {
           "ply": 6,
@@ -2638,7 +2638,7 @@
           "moveUci": "f2c5",
           "fenBefore": "8/1K6/8/8/8/2k5/1p3Q2/8 w - - 10 6",
           "fenAfter": "8/1K6/8/2Q5/8/2k5/1p6/8 b - - 11 6",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc5+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qc5+."
         },
         {
           "ply": 12,
@@ -2740,7 +2740,7 @@
           "moveUci": "d2d1",
           "fenBefore": "8/1K6/8/8/8/k7/1p1Q4/8 w - - 22 12",
           "fenAfter": "8/1K6/8/8/8/k7/1p6/3Q4 b - - 23 12",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd1."
+          "coachText": "Reposition the queen so the next check or restriction comes with better coordination.\n\nPlay Qd1."
         },
         {
           "ply": 24,
@@ -2865,7 +2865,7 @@
     },
     {
       "id": "win-b2-pawn-defending-king-b1-white-king-b8--9",
-      "name": "Level 10 — Stop the Pawn",
+      "name": "Level 10 — Stop the Pawn: Kb8 Qd5 vs Kb1 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "b2 pawn, defending king b1, White king b8, queen d5 (win for White)",
       "startFen": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
@@ -2879,7 +2879,7 @@
           "moveUci": "d5c4",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/1k6 w - - 0 1",
           "fenAfter": "1K6/8/8/8/2Q5/8/1p6/1k6 b - - 1 1",
-          "coachText": "The rule here: circle the queen in with checks, always leaving the king a square to run to (never stalemate it), until it's forced in front of its own pawn — from there the pawn falls. Play Qc4."
+          "coachText": "Play Qc4."
         },
         {
           "ply": 2,
@@ -2947,7 +2947,7 @@
           "moveUci": "a4c6",
           "fenBefore": "1K6/8/8/8/Q7/8/1p6/1k6 w - - 8 5",
           "fenAfter": "1K6/8/2Q5/8/8/8/1p6/1k6 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc6."
+          "coachText": "Keep the queen active and make the defender answer threats instead of creating their own.\n\nPlay Qc6."
         },
         {
           "ply": 10,
@@ -2964,7 +2964,7 @@
           "moveUci": "c6a6",
           "fenBefore": "1K6/8/2Q5/8/8/8/kp6/8 w - - 10 6",
           "fenAfter": "1K6/8/Q7/8/8/8/kp6/8 b - - 11 6",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qa6+."
         },
         {
           "ply": 12,
@@ -3049,7 +3049,7 @@
           "moveUci": "d5c6",
           "fenBefore": "1K6/8/8/3Q4/8/8/1p6/2k5 w - - 20 11",
           "fenAfter": "1K6/8/2Q5/8/8/8/1p6/2k5 b - - 21 11",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qc6+."
         },
         {
           "ply": 22,
@@ -3100,7 +3100,7 @@
           "moveUci": "e4b1",
           "fenBefore": "1K6/8/8/8/4Q3/8/3k4/1r6 w - - 0 14",
           "fenAfter": "1K6/8/8/8/8/8/3k4/1Q6 b - - 0 14",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Qxb1."
         },
         {
           "ply": 28,
@@ -3219,7 +3219,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--3",
-      "name": "Level 11 — Build the Pawn Fortress",
+      "name": "Level 11 — Build the Pawn Fortress: Ka7 Qg4 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen g4 (draw for White)",
       "startFen": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
@@ -3233,7 +3233,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K7/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/K7/8/6Q1/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka6."
+          "coachText": "Play Ka6."
         },
         {
           "ply": 2,
@@ -3250,7 +3250,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/6Q1/8/pk6/8 w - - 2 2",
           "fenAfter": "8/8/1K6/8/6Q1/8/pk6/8 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 4,
@@ -3313,7 +3313,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--1",
-      "name": "Level 12 — Build the Pawn Fortress",
+      "name": "Level 12 — Build the Pawn Fortress: Ka7 Qd5 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen d5 (draw for White)",
       "startFen": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
@@ -3327,7 +3327,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8."
+          "coachText": "Play Ka8."
         },
         {
           "ply": 2,
@@ -3361,7 +3361,7 @@
           "moveUci": "b7g7",
           "fenBefore": "K7/1Q6/8/8/8/8/p7/k7 w - - 4 3",
           "fenAfter": "K7/6Q1/8/8/8/8/p7/k7 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg7+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qg7+."
         },
         {
           "ply": 6,
@@ -3445,7 +3445,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--7",
-      "name": "Level 13 — Build the Pawn Fortress",
+      "name": "Level 13 — Build the Pawn Fortress: Ka8 Qh5 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen h5 (draw for White)",
       "startFen": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
@@ -3459,7 +3459,7 @@
           "moveUci": "h5d5",
           "fenBefore": "K7/8/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5."
+          "coachText": "Play Qd5."
         },
         {
           "ply": 2,
@@ -3476,7 +3476,7 @@
           "moveUci": "d5b5",
           "fenBefore": "K7/8/8/3Q4/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "K7/8/8/1Q6/8/8/p7/1k6 b - - 3 2",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Qb5+."
         },
         {
           "ply": 4,
@@ -3573,7 +3573,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-b7--8",
-      "name": "Level 14 — Build the Pawn Fortress",
+      "name": "Level 14 — Build the Pawn Fortress: Kb7 Qd5 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king b7, queen d5 (draw for White)",
       "startFen": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
@@ -3587,7 +3587,7 @@
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Ka8."
+          "coachText": "Play Ka8."
         },
         {
           "ply": 2,
@@ -3604,7 +3604,7 @@
           "moveUci": "d5d2",
           "fenBefore": "K7/8/8/3Q4/8/8/pk6/8 w - - 2 2",
           "fenAfter": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
         },
         {
           "ply": 4,
@@ -3722,7 +3722,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--2",
-      "name": "Level 15 — Build the Pawn Fortress",
+      "name": "Level 15 — Build the Pawn Fortress: Ka7 Qe4 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen e4 (draw for White)",
       "startFen": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
@@ -3736,7 +3736,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "8/8/1K6/8/4Q3/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Kb6."
+          "coachText": "Play Kb6."
         },
         {
           "ply": 2,
@@ -3804,7 +3804,7 @@
           "moveUci": "f4d2",
           "fenBefore": "8/8/1K6/8/5Q2/8/pk6/8 w - - 8 5",
           "fenAfter": "8/8/1K6/8/8/8/pk1Q4/8 b - - 9 5",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qd2+."
         },
         {
           "ply": 10,
@@ -3821,7 +3821,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/p2Q4/1k6 w - - 10 6",
           "fenAfter": "8/8/2K5/8/8/8/p2Q4/1k6 b - - 11 6",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -3881,7 +3881,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--5",
-      "name": "Level 16 — Build the Pawn Fortress",
+      "name": "Level 16 — Build the Pawn Fortress: Ka8 Qe4 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen e4 (draw for White)",
       "startFen": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
@@ -3895,7 +3895,7 @@
           "moveUci": "e4g2",
           "fenBefore": "K7/8/8/8/4Q3/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/8/8/8/p5Q1/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg2."
+          "coachText": "Play Qg2."
         },
         {
           "ply": 2,
@@ -3946,7 +3946,7 @@
           "moveUci": "h6h2",
           "fenBefore": "K7/8/7Q/8/8/8/p1k5/8 w - - 6 4",
           "fenAfter": "K7/8/8/8/8/8/p1k4Q/8 b - - 7 4",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh2+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qh2+."
         },
         {
           "ply": 8,
@@ -3963,7 +3963,7 @@
           "moveUci": "h2b8",
           "fenBefore": "K7/8/8/8/8/8/p6Q/1k6 w - - 8 5",
           "fenAfter": "KQ6/8/8/8/8/8/p7/1k6 b - - 9 5",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qb8+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qb8+."
         },
         {
           "ply": 10,
@@ -4057,7 +4057,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a7--4",
-      "name": "Level 17 — Build the Pawn Fortress",
+      "name": "Level 17 — Build the Pawn Fortress: Ka7 Qh5 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a7, queen h5 (draw for White)",
       "startFen": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
@@ -4071,7 +4071,7 @@
           "moveUci": "h5d5",
           "fenBefore": "8/K7/8/7Q/8/8/p7/k7 w - - 0 1",
           "fenAfter": "8/K7/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qd5."
+          "coachText": "Play Qd5."
         },
         {
           "ply": 2,
@@ -4122,7 +4122,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/K7/2Q5/8/8/8/pk6/8 w - - 6 4",
           "fenAfter": "8/KQ6/8/8/8/8/pk6/8 b - - 7 4",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qb7+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qb7+."
         },
         {
           "ply": 8,
@@ -4173,7 +4173,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/K7/8/1Q6/8/8/p7/2k5 w - - 12 7",
           "fenAfter": "8/K7/8/8/2Q5/8/p7/2k5 b - - 13 7",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qc4+."
         },
         {
           "ply": 14,
@@ -4190,7 +4190,7 @@
           "moveUci": "a7b6",
           "fenBefore": "8/K7/8/8/2Q5/8/pk6/8 w - - 14 8",
           "fenAfter": "8/8/1K6/8/2Q5/8/pk6/8 b - - 15 8",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 16,
@@ -4253,7 +4253,7 @@
     },
     {
       "id": "draw-a2-pawn-defending-king-a1-white-king-a8--6",
-      "name": "Level 18 — Build the Pawn Fortress",
+      "name": "Level 18 — Build the Pawn Fortress: Ka8 Qg4 vs Ka1 Pa2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "a2 pawn, defending king a1, White king a8, queen g4 (draw for White)",
       "startFen": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
@@ -4267,7 +4267,7 @@
           "moveUci": "g4g5",
           "fenBefore": "K7/8/8/8/6Q1/8/p7/k7 w - - 0 1",
           "fenAfter": "K7/8/8/6Q1/8/8/p7/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qg5."
+          "coachText": "Play Qg5."
         },
         {
           "ply": 2,
@@ -4284,7 +4284,7 @@
           "moveUci": "g5g1",
           "fenBefore": "K7/8/8/6Q1/8/8/p7/1k6 w - - 2 2",
           "fenAfter": "K7/8/8/8/8/8/p7/1k4Q1 b - - 3 2",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qg1+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Qg1+."
         },
         {
           "ply": 4,
@@ -4301,7 +4301,7 @@
           "moveUci": "g1f2",
           "fenBefore": "K7/8/8/8/8/8/pk6/6Q1 w - - 4 3",
           "fenAfter": "K7/8/8/8/8/8/pk3Q2/8 b - - 5 3",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Give check and make the king move before it can organise any counterplay.\n\nPlay Qf2+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Qf2+."
         },
         {
           "ply": 6,
@@ -4352,7 +4352,7 @@
           "moveUci": "b8b7",
           "fenBefore": "1K6/8/8/8/8/8/1k6/8 w - - 2 6",
           "fenAfter": "8/1K6/8/8/8/8/1k6/8 b - - 3 6",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
+          "coachText": "Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb7."
         },
         {
           "ply": 12,
@@ -4369,7 +4369,7 @@
           "moveUci": "b7a7",
           "fenBefore": "8/1K6/8/8/8/1k6/8/8 w - - 4 7",
           "fenAfter": "8/K7/8/8/8/1k6/8/8 b - - 5 7",
-          "coachText": "Keep checking from the right distance until the pawn can be collected safely. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 14,
@@ -4403,7 +4403,7 @@
           "moveUci": "b6c7",
           "fenBefore": "8/8/1K6/8/k7/8/8/8 w - - 8 9",
           "fenAfter": "8/2K5/8/8/k7/8/8/8 b - - 9 9",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kc7."
         },
         {
           "ply": 18,
@@ -4437,7 +4437,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/2k5/8/8/8 w - - 12 11",
           "fenAfter": "8/8/K7/8/2k5/8/8/8 b - - 13 11",
-          "coachText": "Use checks to force the king in front of its pawn, then bring your king closer. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka6."
         },
         {
           "ply": 22,
@@ -4505,7 +4505,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1K2k3/8/8 w - - 20 15",
           "fenAfter": "8/8/8/8/8/4k3/2K5/8 b - - 21 15",
-          "coachText": "Leave the defending king a legal move; accidental stalemate is not the glamorous finish we want. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc2."
         },
         {
           "ply": 30,
@@ -4551,7 +4551,7 @@
     },
     {
       "id": "bishop-pawn-draw-1",
-      "name": "Level 19 — Build the Pawn Fortress",
+      "name": "Level 19 — Build the Pawn Fortress: Ke8 Qa8 vs Ka2 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "A b-file (bishop) pawn with the defending king on a1 — the drawing zone exists here too, not just for rook pawns, but needs this specific king square.",
       "startFen": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
@@ -4565,7 +4565,7 @@
           "moveUci": "a8b8",
           "fenBefore": "Q3K3/8/8/8/8/8/kp6/8 w - - 0 1",
           "fenAfter": "1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qb8."
+          "coachText": "Play Qb8."
         },
         {
           "ply": 2,
@@ -4604,7 +4604,7 @@
     },
     {
       "id": "bishop-pawn-draw-2",
-      "name": "Level 20 — Build the Pawn Fortress",
+      "name": "Level 20 — Build the Pawn Fortress: Ke5 Qh5 vs Ka1 Pb2",
       "techniqueSummary": "Use checks to bring your king closer and stop the pawn, while spotting the rook- and bishop-pawn drawing traps.",
       "distinctnessNote": "Same bishop-pawn drawing setup with the attacking king centralised instead of in the corner — confirms the draw doesn't depend on the attacking king's exact square once it's too far to help.",
       "startFen": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
@@ -4618,7 +4618,7 @@
           "moveUci": "h5h3",
           "fenBefore": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
           "fenAfter": "8/8/8/4K3/8/7Q/1p6/k7 b - - 1 1",
-          "coachText": "With a rook or bishop pawn and the defending king tucked right in front of it, the queen simply can't get close enough to help its own king without stalemating the defender — this is the drawn zone. Play Qh3."
+          "coachText": "Play Qh3."
         },
         {
           "ply": 2,

@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "third-rank-defense",
-      "name": "Level 1 — Hold the Philidor Draw",
+      "name": "Level 1 — Hold the Philidor Draw: Ke1 Ra3 vs Ke6 Rh8 Pe5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "The baseline Philidor setup: a central pawn on the 5th, defending king already on the queening square, defending rook already free on the 3rd rank from the start (not scrambling there, and not yet at the rank-6 critical moment) — a configuration the file-limited search space didn't produce.",
       "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "e1f1",
           "fenBefore": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
           "fenAfter": "7r/8/4k3/4p3/8/R7/8/5K2 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kf1."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "f2e3",
           "fenBefore": "8/R7/8/4pk2/1r6/8/5K2/8 w - - 6 4",
           "fenAfter": "8/R7/8/4pk2/1r6/4K3/8/8 b - - 7 4",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke3."
         },
         {
           "ply": 8,
@@ -317,7 +317,7 @@
     },
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-3",
-      "name": "Level 2 — Hold the Philidor Draw",
+      "name": "Level 2 — Hold the Philidor Draw: Ke8 Ra1 vs Ke3 Rh1 Pe4",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
@@ -331,7 +331,7 @@
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
           "fenAfter": "4K3/8/8/8/4p3/4k3/8/7R b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh1."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -433,7 +433,7 @@
           "moveUci": "f7f8",
           "fenBefore": "8/5K2/8/4k3/8/4p3/8/5R2 w - - 0 7",
           "fenAfter": "5K2/8/8/4k3/8/4p3/8/5R2 b - - 1 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 14,
@@ -579,7 +579,7 @@
     },
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-4",
-      "name": "Level 3 — Hold the Philidor Draw",
+      "name": "Level 3 — Hold the Philidor Draw: Ke7 Ra1 vs Ke3 Rh1 Pe4",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
@@ -593,7 +593,7 @@
           "moveUci": "a1h1",
           "fenBefore": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
           "fenAfter": "8/4K3/8/8/4p3/4k3/8/7R b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -610,7 +610,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4K3/8/8/4p3/5k2/8/7R w - - 1 2",
           "fenAfter": "8/8/4K3/8/4p3/5k2/8/7R b - - 2 2",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 4,
@@ -678,7 +678,7 @@
           "moveUci": "e4f4",
           "fenBefore": "8/8/8/8/4K3/8/4pk2/1R6 w - - 2 6",
           "fenAfter": "8/8/8/8/5K2/8/4pk2/1R6 b - - 3 6",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf4."
         },
         {
           "ply": 12,
@@ -807,7 +807,7 @@
     },
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-1",
-      "name": "Level 4 — Hold the Philidor Draw",
+      "name": "Level 4 — Hold the Philidor Draw: Ke8 Ra1 vs Ke4 Rh1 Pe5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
@@ -821,7 +821,7 @@
           "moveUci": "a1h1",
           "fenBefore": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
           "fenAfter": "4K3/8/8/4p3/4k3/8/8/7R b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -889,7 +889,7 @@
           "moveUci": "d7e6",
           "fenBefore": "8/3K4/8/5R2/8/4p3/4k3/8 w - - 0 5",
           "fenAfter": "8/8/4K3/5R2/8/4p3/4k3/8 b - - 1 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6."
         },
         {
           "ply": 10,
@@ -1062,7 +1062,7 @@
     },
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-2",
-      "name": "Level 5 — Hold the Philidor Draw",
+      "name": "Level 5 — Hold the Philidor Draw: Ke7 Ra1 vs Ke4 Rh8 Pe5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
@@ -1076,7 +1076,7 @@
           "moveUci": "e7f6",
           "fenBefore": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
           "fenAfter": "7r/8/5K2/4p3/4k3/8/8/R7 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -1303,7 +1303,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--5",
-      "name": "Level 6 — Hold the Philidor Draw",
+      "name": "Level 6 — Hold the Philidor Draw: Ke7 Rb3 vs Ke5 Rh8 Pe6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
@@ -1317,7 +1317,7 @@
           "moveUci": "b3e3",
           "fenBefore": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
           "fenAfter": "7r/4K3/4p3/4k3/8/4R3/8/8 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re3+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re3+."
         },
         {
           "ply": 2,
@@ -1621,7 +1621,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--6",
-      "name": "Level 7 — Hold the Philidor Draw",
+      "name": "Level 7 — Hold the Philidor Draw: Ke7 Rb3 vs Ke5 Rh1 Pe6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
@@ -1635,7 +1635,7 @@
           "moveUci": "b3b5",
           "fenBefore": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
           "fenAfter": "8/4K3/4p3/1R2k3/8/8/8/7r b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb5+."
         },
         {
           "ply": 2,
@@ -1939,7 +1939,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--7",
-      "name": "Level 8 — Hold the Philidor Draw",
+      "name": "Level 8 — Hold the Philidor Draw: Ke7 Ra3 vs Ke5 Rh8 Pe6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
@@ -1953,7 +1953,7 @@
           "moveUci": "a3a5",
           "fenBefore": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
           "fenAfter": "7r/4K3/4p3/R3k3/8/8/8/8 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Give check and make the king move before it can organise any counterplay.\n\nPlay Ra5+."
+          "coachText": "Give check and make the king move before it can organise any counterplay.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -2208,7 +2208,7 @@
     },
     {
       "id": "e-file-pawn-already-on-the-6th-critical--8",
-      "name": "Level 9 — Hold the Philidor Draw",
+      "name": "Level 9 — Hold the Philidor Draw: Ke7 Ra3 vs Ke5 Rh1 Pe6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
@@ -2222,7 +2222,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
           "fenAfter": "8/4K3/4p3/R3k3/8/8/8/7r b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Use the check to gain a tempo and tighten the net.\n\nPlay Ra5+."
+          "coachText": "Use the check to gain a tempo and tighten the net.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -2324,7 +2324,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/3K4/8/3k4/8/R7/8/5r2 w - - 9 7",
           "fenAfter": "8/3K4/8/R2k4/8/8/8/5r2 b - - 10 7",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra5+."
         },
         {
           "ply": 14,
@@ -2341,7 +2341,7 @@
           "moveUci": "d7c7",
           "fenBefore": "8/3K4/8/R7/2k5/8/8/5r2 w - - 11 8",
           "fenAfter": "8/2K5/8/R7/2k5/8/8/5r2 b - - 12 8",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 16,
@@ -2477,7 +2477,7 @@
     },
     {
       "id": "d-file-pawn-already-on-the-6th-critical--9",
-      "name": "Level 10 — Hold the Philidor Draw",
+      "name": "Level 10 — Hold the Philidor Draw: Kd7 Rh1 vs Kd5 Ra8 Pd6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "d-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
@@ -2491,7 +2491,7 @@
           "moveUci": "h1d1",
           "fenBefore": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
           "fenAfter": "r7/3K4/3p4/3k4/8/8/8/3R4 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -2525,7 +2525,7 @@
           "moveUci": "e6f6",
           "fenBefore": "4r3/8/3pK3/8/4k3/8/8/3R4 w - - 4 3",
           "fenAfter": "4r3/8/3p1K2/8/4k3/8/8/3R4 b - - 5 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 6,
@@ -2593,7 +2593,7 @@
           "moveUci": "e6d7",
           "fenBefore": "8/8/4K2r/8/4k3/8/8/3R4 w - - 5 7",
           "fenAfter": "8/3K4/7r/8/4k3/8/8/3R4 b - - 6 7",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd7."
         },
         {
           "ply": 14,
@@ -2739,7 +2739,7 @@
     },
     {
       "id": "c-file-pawn-still-on-the-4th-early-defen-11",
-      "name": "Level 11 — Hold the Philidor Draw",
+      "name": "Level 11 — Hold the Philidor Draw: Kc8 Rh1 vs Kc3 Ra1 Pc4",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
@@ -2753,7 +2753,7 @@
           "moveUci": "h1a1",
           "fenBefore": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
           "fenAfter": "2K5/8/8/8/2p5/2k5/8/R7 b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -2770,7 +2770,7 @@
           "moveUci": "c8c7",
           "fenBefore": "2K5/8/8/8/2p5/8/2k5/R7 w - - 1 2",
           "fenAfter": "8/2K5/8/8/2p5/8/2k5/R7 b - - 2 2",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7."
         },
         {
           "ply": 4,
@@ -2838,7 +2838,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/8/1K6/8/8/8/1kp5/5R2 w - - 0 6",
           "fenAfter": "8/8/2K5/8/8/8/1kp5/5R2 b - - 1 6",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -2987,7 +2987,7 @@
     },
     {
       "id": "c-file-pawn-on-the-5th-typical-defending-10",
-      "name": "Level 12 — Hold the Philidor Draw",
+      "name": "Level 12 — Hold the Philidor Draw: Kc7 Rh1 vs Kc4 Ra1 Pc5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
@@ -3001,7 +3001,7 @@
           "moveUci": "h1a1",
           "fenBefore": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
           "fenAfter": "8/2K5/8/2p5/2k5/8/8/R7 b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -3069,7 +3069,7 @@
           "moveUci": "d5d4",
           "fenBefore": "8/8/8/3K4/8/1k6/2p5/2R5 w - - 0 5",
           "fenAfter": "8/8/8/8/3K4/1k6/2p5/2R5 b - - 1 5",
-          "coachText": "Hold the third rank until the pawn advances, then switch to checks from behind. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4."
         },
         {
           "ply": 10,
@@ -3187,7 +3187,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--12",
-      "name": "Level 13 — Hold the Philidor Draw",
+      "name": "Level 13 — Hold the Philidor Draw: Kc7 Rg3 vs Kc5 Ra8 Pc6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
@@ -3201,7 +3201,7 @@
           "moveUci": "c7b7",
           "fenBefore": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
           "fenAfter": "r7/1K6/2p5/2k5/8/6R1/8/8 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
+          "coachText": "Improve the king and tighten the position one square at a time.\n\nPlay Kb7."
         },
         {
           "ply": 2,
@@ -3235,7 +3235,7 @@
           "moveUci": "g5g6",
           "fenBefore": "8/1K6/2pk4/6R1/8/8/r7/8 w - - 4 3",
           "fenAfter": "8/1K6/2pk2R1/8/8/8/r7/8 b - - 5 3",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg6+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rg6+."
         },
         {
           "ply": 6,
@@ -3498,7 +3498,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--13",
-      "name": "Level 14 — Hold the Philidor Draw",
+      "name": "Level 14 — Hold the Philidor Draw: Kc7 Rg3 vs Kc5 Ra1 Pc6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
@@ -3512,7 +3512,7 @@
           "moveUci": "g3g5",
           "fenBefore": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
           "fenAfter": "8/2K5/2p5/2k3R1/8/8/8/r7 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg5+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg5+."
         },
         {
           "ply": 2,
@@ -3614,7 +3614,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/8/1k6/8/6R1/2r5 w - - 9 7",
           "fenAfter": "8/8/8/3K4/1k6/8/6R1/2r5 b - - 10 7",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5."
         },
         {
           "ply": 14,
@@ -3816,7 +3816,7 @@
     },
     {
       "id": "c-file-pawn-already-on-the-6th-critical--14",
-      "name": "Level 15 — Hold the Philidor Draw",
+      "name": "Level 15 — Hold the Philidor Draw: Kc7 Rh3 vs Kc5 Ra8 Pc6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
@@ -3830,7 +3830,7 @@
           "moveUci": "h3h5",
           "fenBefore": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
           "fenAfter": "r7/2K5/2p5/2k4R/8/8/8/8 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh5+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rh5+."
         },
         {
           "ply": 2,
@@ -4071,7 +4071,7 @@
     },
     {
       "id": "f-file-pawn-still-on-the-4th-early-defen-16",
-      "name": "Level 16 — Hold the Philidor Draw",
+      "name": "Level 16 — Hold the Philidor Draw: Kf7 Ra1 vs Kf3 Rh1 Pf4",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
@@ -4085,7 +4085,7 @@
           "moveUci": "a1h1",
           "fenBefore": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
           "fenAfter": "8/5K2/8/8/5p2/5k2/8/7R b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -4153,7 +4153,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/5R2/8/8/5p2/5k2 w - - 2 5",
           "fenAfter": "8/8/8/4KR2/8/8/5p2/5k2 b - - 3 5",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5."
         },
         {
           "ply": 10,
@@ -4319,7 +4319,7 @@
     },
     {
       "id": "f-file-pawn-on-the-5th-typical-defending-15",
-      "name": "Level 17 — Hold the Philidor Draw",
+      "name": "Level 17 — Hold the Philidor Draw: Kf8 Ra1 vs Kf4 Rh1 Pf5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
@@ -4333,7 +4333,7 @@
           "moveUci": "a1h1",
           "fenBefore": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
           "fenAfter": "5K2/8/8/5p2/5k2/8/8/7R b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh1."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxh1."
         },
         {
           "ply": 2,
@@ -4384,7 +4384,7 @@
           "moveUci": "f7g6",
           "fenBefore": "8/5K2/8/8/5p2/8/5k2/7R w - - 2 4",
           "fenAfter": "8/8/6K1/8/5p2/8/5k2/7R b - - 3 4",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 8,
@@ -4452,7 +4452,7 @@
           "moveUci": "h5g6",
           "fenBefore": "8/8/8/7K/8/8/5pk1/R7 w - - 0 8",
           "fenAfter": "8/8/6K1/8/8/8/5pk1/R7 b - - 1 8",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 16,
@@ -4567,7 +4567,7 @@
     },
     {
       "id": "f-file-pawn-already-on-the-6th-critical--17",
-      "name": "Level 18 — Hold the Philidor Draw",
+      "name": "Level 18 — Hold the Philidor Draw: Kf7 Ra3 vs Kf5 Rh1 Pf6",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "f-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
@@ -4581,7 +4581,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
           "fenAfter": "8/5K2/5p2/R4k2/8/8/8/7r b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ra5+."
+          "coachText": "Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -4683,7 +4683,7 @@
           "moveUci": "g7f6",
           "fenBefore": "1r6/6K1/8/8/2k5/8/8/R7 w - - 9 7",
           "fenAfter": "1r6/8/5K2/8/2k5/8/8/R7 b - - 10 7",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 14,
@@ -4836,7 +4836,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-18",
-      "name": "Level 19 — Hold the Philidor Draw",
+      "name": "Level 19 — Hold the Philidor Draw: Kb8 Rh1 vs Kb4 Ra1 Pb5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
@@ -4850,7 +4850,7 @@
           "moveUci": "h1a1",
           "fenBefore": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
           "fenAfter": "1K6/8/8/1p6/1k6/8/8/R7 b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -4867,7 +4867,7 @@
           "moveUci": "b8a7",
           "fenBefore": "1K6/8/8/1p6/8/2k5/8/R7 w - - 1 2",
           "fenAfter": "8/K7/8/1p6/8/2k5/8/R7 b - - 2 2",
-          "coachText": "Keep the attacking king from finding shelter in front of its pawn. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka7."
         },
         {
           "ply": 4,
@@ -5039,7 +5039,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-19",
-      "name": "Level 20 — Hold the Philidor Draw",
+      "name": "Level 20 — Hold the Philidor Draw: Kb7 Rg3 vs Kb4 Ra8 Pb5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
@@ -5053,7 +5053,7 @@
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
           "fenAfter": "K7/8/8/1p6/1k6/6R1/8/8 b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Keep the attacking king from finding shelter in front of its pawn. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxa8."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Kxa8."
         },
         {
           "ply": 2,
@@ -5322,7 +5322,7 @@
     },
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-20",
-      "name": "Level 21 — Hold the Philidor Draw",
+      "name": "Level 21 — Hold the Philidor Draw: Kb7 Rh3 vs Kb4 Ra8 Pb5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
@@ -5336,7 +5336,7 @@
           "moveUci": "b7a8",
           "fenBefore": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
           "fenAfter": "K7/8/8/1p6/1k6/7R/8/8 b - - 0 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Do not become passive too early; checking distance is the whole defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa8."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Kxa8."
         },
         {
           "ply": 2,
@@ -5387,7 +5387,7 @@
           "moveUci": "a7b6",
           "fenBefore": "7R/K7/8/8/1p6/k7/8/8 w - - 2 4",
           "fenAfter": "7R/8/1K6/8/1p6/k7/8/8 b - - 3 4",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -5529,7 +5529,7 @@
     },
     {
       "id": "rook-pawn-corner",
-      "name": "Level 22 — Hold the Philidor Draw",
+      "name": "Level 22 — Hold the Philidor Draw: Ka1 Rb3 vs Ka6 Rh8 Pa5",
       "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
       "distinctnessNote": "A rook-pawn (a-file) version of the Philidor defense — the search space excluded a/h files by design, so this is the only line confirming the technique still holds right in the corner.",
       "startFen": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
@@ -5543,7 +5543,7 @@
           "moveUci": "a1a2",
           "fenBefore": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
           "fenAfter": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1",
-          "coachText": "Alright, The Philidor Position. You’re down a pawn, but this defence is so reliable it has survived several centuries of people trying to ruin it. Hold the third rank until the pawn advances, then switch to checks from behind. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
+          "coachText": "Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Ka2."
         },
         {
           "ply": 2,
@@ -5628,7 +5628,7 @@
           "moveUci": "h3b3",
           "fenBefore": "8/8/8/p1r5/1k6/7R/K7/8 w - - 10 6",
           "fenAfter": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6",
-          "coachText": "Do not become passive too early; checking distance is the whole defence. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb3+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb3+."
         },
         {
           "ply": 12,

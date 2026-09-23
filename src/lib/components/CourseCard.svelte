@@ -48,10 +48,12 @@
     transition: border-color 0.18s ease, transform 0.18s ease;
   }
   .course-card:hover {
-    border-color: color-mix(in srgb, #60a5fa 40%, #2b2925);
+    border-color: color-mix(in srgb, #44cc44 55%, #2b2925);
     transform: translateY(-2px);
   }
-  .course-card.locked { opacity: 0.78; }
+  .course-card.locked .cc-board,
+  .course-card.locked .cc-desc,
+  .course-card.locked .cc-lines { opacity: 0.72; }
   .cc-board {
     flex-shrink: 0;
     border-radius: 10px;
@@ -83,7 +85,10 @@
     padding: 3px 8px;
     border-radius: 999px;
   }
-  .cc-badge.premium { background: #dcebb8; }
+  .cc-badge.premium {
+    background: #44cc44;
+    box-shadow: 0 0 14px rgba(68, 204, 68, 0.22);
+  }
   .cc-complete {
     width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
     border-radius: 50%; background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 1000;
@@ -116,7 +121,7 @@
   .cc-bar-fill {
     display: block;
     height: 100%;
-    background: #60a5fa;
+    background: #44cc44;
     border-radius: 999px;
     transition: width 0.3s ease;
   }
@@ -124,7 +129,7 @@
   .cc-cta {
     font-size: 0.92rem;
     font-weight: 800;
-    color: #93c5fd;
+    color: #62db84;
   }
 
   @media (max-width: 560px) {

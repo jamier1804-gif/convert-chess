@@ -6,8 +6,6 @@
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
-  import { INTRO_TEST } from '$lib/data/introTest';
-  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -29,18 +27,6 @@
   let trackSections: TrackSection[] = [];
   let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
   let expandedTracks = new Set<string>();
-  const introPosition = INTRO_TEST[0];
-  let introAnswer: 'safe' | 'blunder' | null = null;
-
-  function answerIntro(answer: 'safe' | 'blunder') {
-    introAnswer = answer;
-    track('homepage_sample_answered', {
-      drill_id: introPosition.id,
-      answer,
-      correct: (answer === 'safe') === introPosition.isSafe,
-    });
-  }
-
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -161,30 +147,12 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Learn the exact techniques that decide games, then prove them against an engine that fights back.</p>
+      <p>Learn the techniques that decide games, then prove them against an engine that fights back.</p>
       <div class="hero-actions">
-        <a class="hero-cta" href="#quick-test">Test your instincts</a>
+        <a class="hero-cta" href="#practice">Start training</a>
         <a class="hero-secondary" href="#courses">Browse courses</a>
       </div>
       <span class="hero-proof">26 guided courses · 5 specialized modes · Stockfish and tablebase verified</span>
-    </div>
-    <div class="quick-test" id="quick-test">
-      <div class="quick-board"><MiniBoard fen={introPosition.fen} size={190} /></div>
-      <div class="quick-copy">
-        <span class="quick-label">30-second skill check</span>
-        <h2>Is <strong>{introPosition.proposedSan}</strong> safe or a blunder?</h2>
-        {#if !introAnswer}
-          <div class="quick-actions">
-            <button on:click={() => answerIntro('safe')}>Safe</button>
-            <button on:click={() => answerIntro('blunder')}>Blunder</button>
-          </div>
-        {:else}
-          <p class:correct={(introAnswer === 'safe') === introPosition.isSafe} class="quick-verdict">
-            {(introAnswer === 'safe') === introPosition.isSafe ? 'Correct.' : 'Not quite.'} {introPosition.verdict}
-          </p>
-          <a class="quick-continue" href="/safe-or-blunder">Train this skill →</a>
-        {/if}
-      </div>
     </div>
   </section>
 
@@ -297,29 +265,18 @@
       radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
   }
 
-  .hero { padding: clamp(28px, 5vw, 64px) 0 34px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 0.9fr); align-items: center; gap: 56px; }
+  .hero { padding: clamp(26px, 4vw, 44px) 0 24px; }
 
   /* ── Hero ──────────────────────────────────────────────────────────────── */
-  .hero-copy { min-width: 0; }
-  .connect-eyebrow { display: block; margin-bottom: 12px; color: #62db84; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero-copy h1 { margin: 0; max-width: 12ch; color: #f5f3ee; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 0.98; letter-spacing: -0.055em; font-weight: 950; }
-  .hero-copy > p { max-width: 52ch; margin: 20px 0 0; color: #b5b1a8; font-size: 1.08rem; line-height: 1.6; }
-  .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .hero-copy { min-width: 0; max-width: 780px; }
+  .connect-eyebrow { display: block; margin-bottom: 9px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero-copy h1 { margin: 0; max-width: 15ch; color: #f5f3ee; font-size: clamp(2.35rem, 4.6vw, 3.85rem); line-height: 1; letter-spacing: -0.05em; font-weight: 950; }
+  .hero-copy > p { max-width: 58ch; margin: 14px 0 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
+  .hero-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
   .hero-cta, .hero-secondary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
   .hero-cta { color: #071009; background: #44cc44; }
   .hero-secondary { color: #cbc8c0; border: 1px solid #34322e; background: #151412; }
-  .hero-proof { display: block; margin-top: 18px; color: #747169; font-size: 0.76rem; line-height: 1.5; }
-  .quick-test { min-width: 0; display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 20px; border: 1px solid #2c3028; border-radius: 20px; background: radial-gradient(100% 120% at 0 0, rgba(67,199,106,.1), transparent 55%), #151412; box-shadow: 0 24px 70px rgba(0,0,0,.3); scroll-margin-top: 20px; }
-  .quick-board { border-radius: 12px; overflow: hidden; align-self: center; }
-  .quick-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; }
-  .quick-label { color: #62db84; font-size: 0.68rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
-  .quick-copy h2 { margin: 10px 0 18px; color: #f0eee8; font-size: 1.14rem; line-height: 1.35; }
-  .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-  .quick-actions button { border: 1px solid #3c3a35; border-radius: 9px; padding: 11px; color: #e5e2da; background: #211f1c; font: inherit; font-weight: 800; cursor: pointer; }
-  .quick-actions button:hover { border-color: #44cc44; }
-  .quick-verdict { margin: 0; color: #e5a87e; font-size: .86rem; line-height: 1.5; }
-  .quick-verdict.correct { color: #8dda9c; }
-  .quick-continue { margin-top: 12px; color: #62db84; font-size: .85rem; font-weight: 800; text-decoration: none; }
+  .hero-proof { display: block; margin-top: 14px; color: #747169; font-size: 0.74rem; line-height: 1.5; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
@@ -348,9 +305,9 @@
   }
   .course-card-badge {
     align-self: flex-start; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #a8b4c2; padding: 5px 12px; border-radius: 999px;
-    background: color-mix(in srgb, #60a5fa 13%, transparent);
-    border: 1px solid color-mix(in srgb, #60a5fa 30%, transparent);
+    color: #62db84; padding: 5px 12px; border-radius: 999px;
+    background: color-mix(in srgb, #44cc44 13%, transparent);
+    border: 1px solid color-mix(in srgb, #44cc44 30%, transparent);
   }
   .course-card-title { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.95rem; line-height: 1.5; }
@@ -411,17 +368,10 @@
   .footer-links a { color: inherit; text-decoration: none; }
   .footer-links a:hover { color: #8f8c85; }
 
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 34px; }
-    .hero-copy h1 { max-width: 15ch; }
-  }
-
   @media (max-width: 640px) {
     .page-root { padding: 0 16px; }
-    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 30px; }
+    .hero { padding-top: 28px; }
     .hero-copy h1 { font-size: clamp(2.35rem, 13vw, 3.5rem); }
-    .quick-test { grid-template-columns: 1fr; }
-    .quick-board { justify-self: center; }
     .arcade-grid { gap: 14px; }
     .app-footer { flex-direction: column; gap: 18px; text-align: center; }
     .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }

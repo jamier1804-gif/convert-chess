@@ -287,15 +287,15 @@
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
 
-  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; }
+  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+  .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
-  .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
 
   .bubble {
     display: flex; gap: 14px; padding: 17px 18px; border-radius: 14px;
-    background: rgba(96,165,250,0.07); border: 1px solid rgba(96,165,250,0.22);
+    background: rgba(68,204,68,0.07); border: 1px solid rgba(68,204,68,0.24);
     transition: background 0.2s, border-color 0.2s;
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
@@ -304,8 +304,8 @@
   .bubble-text { min-width: 0; }
   .bubble-checkpoint {
     display: inline-block; margin-bottom: 4px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #93c5fd; background: rgba(96,165,250,0.14);
-    border: 1px solid rgba(96,165,250,0.32); border-radius: 999px; padding: 2px 8px;
+    text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
+    border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
   .bubble-text strong { font-size: 1.08rem; }

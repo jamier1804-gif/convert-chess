@@ -6,7 +6,7 @@
   "lines": [
     {
       "id": "d-file-defending-king-rook-confined-to-t-1",
-      "name": "Level 1 — Check from the Short Side",
+      "name": "Level 1 — Check from the Short Side: Kg8 Rg1 vs Kd6 Ra1 Pd5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -20,7 +20,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -71,7 +71,7 @@
           "moveUci": "g7f7",
           "fenBefore": "8/6K1/8/3p4/5k2/8/8/4R3 w - - 5 4",
           "fenAfter": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4",
-          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf7."
         },
         {
           "ply": 8,
@@ -254,7 +254,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-2",
-      "name": "Level 2 — Check from the Short Side",
+      "name": "Level 2 — Check from the Short Side: Kg8 Rg1 vs Kc6 Ra1 Pc5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
@@ -268,7 +268,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -523,7 +523,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-3",
-      "name": "Level 3 — Check from the Short Side",
+      "name": "Level 3 — Check from the Short Side: Kg8 Rh1 vs Kc6 Ra1 Pc5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -537,7 +537,7 @@
           "moveUci": "h1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -554,7 +554,7 @@
           "moveUci": "g8f8",
           "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
           "fenAfter": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf8."
         },
         {
           "ply": 4,
@@ -757,7 +757,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-4",
-      "name": "Level 4 — Check from the Short Side",
+      "name": "Level 4 — Check from the Short Side: Kh8 Rg1 vs Ke6 Ra1 Pe5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
@@ -771,7 +771,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -839,7 +839,7 @@
           "moveUci": "g7g6",
           "fenBefore": "8/4R1K1/8/8/4pk2/8/8/8 w - - 4 5",
           "fenAfter": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5",
-          "coachText": "Preserve checking distance instead of drifting into passive defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg6."
         },
         {
           "ply": 10,
@@ -977,7 +977,7 @@
     },
     {
       "id": "d-file-defending-king-rook-confined-to-t-5",
-      "name": "Level 5 — Check from the Short Side",
+      "name": "Level 5 — Check from the Short Side: Kh8 Rg1 vs Kd6 Ra1 Pd5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
@@ -991,7 +991,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1211,7 +1211,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-6",
-      "name": "Level 6 — Check from the Short Side",
+      "name": "Level 6 — Check from the Short Side: Kh8 Rh1 vs Ke6 Ra1 Pe5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
@@ -1225,7 +1225,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1242,7 +1242,7 @@
           "moveUci": "a1f1",
           "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
           "fenAfter": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2",
-          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf1+."
+          "coachText": "When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf1+."
         },
         {
           "ply": 4,
@@ -1327,7 +1327,7 @@
           "moveUci": "f6g7",
           "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 0 7",
           "fenAfter": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7",
-          "coachText": "Keep the rook active and force the attacking king to search for shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 14,
@@ -1431,7 +1431,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-7",
-      "name": "Level 7 — Check from the Short Side",
+      "name": "Level 7 — Check from the Short Side: Kh8 Rh1 vs Kc6 Ra1 Pc5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
@@ -1445,7 +1445,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa1."
         },
         {
           "ply": 2,
@@ -1462,7 +1462,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/2pk4/8/8/8/R7 w - - 1 2",
           "fenAfter": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Preserve checking distance instead of drifting into passive defence. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 4,
@@ -1672,7 +1672,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-8",
-      "name": "Level 8 — Check from the Short Side",
+      "name": "Level 8 — Check from the Short Side: Kg8 Rg2 vs Kc6 Ra2 Pc5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
       "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
@@ -1686,7 +1686,7 @@
           "moveUci": "g2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa2."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -1969,7 +1969,7 @@
     },
     {
       "id": "c-file-defending-king-rook-confined-to-t-10",
-      "name": "Level 9 — Check from the Short Side",
+      "name": "Level 9 — Check from the Short Side: Kg8 Rh2 vs Kc6 Ra2 Pc5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
@@ -1983,7 +1983,7 @@
           "moveUci": "h2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa2."
+          "coachText": "Make the capture and remove one of the defender’s useful resources.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -2224,7 +2224,7 @@
     },
     {
       "id": "f-file-defending-king-rook-confined-to-t-11",
-      "name": "Level 10 — Check from the Short Side",
+      "name": "Level 10 — Check from the Short Side: Kh8 Rh2 vs Kf6 Ra2 Pf5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
@@ -2238,7 +2238,7 @@
           "moveUci": "h2a2",
           "fenBefore": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
           "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa2."
+          "coachText": "Cash in the tactical opportunity before returning to the main endgame plan.\n\nPlay Rxa2."
         },
         {
           "ply": 2,
@@ -2272,7 +2272,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/5p2/7k/8/6R1/8 w - - 3 3",
           "fenAfter": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3",
-          "coachText": "Keep the rook active and force the attacking king to search for shelter. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg7."
         },
         {
           "ply": 6,
@@ -2340,7 +2340,7 @@
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/8/6R1/8/5p2/7k/8 w - - 4 7",
           "fenAfter": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7",
-          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
+          "coachText": "Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6."
         },
         {
           "ply": 14,
@@ -2437,7 +2437,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-12",
-      "name": "Level 11 — Check from the Short Side",
+      "name": "Level 11 — Check from the Short Side: Kg8 Rh3 vs Ke6 Ra3 Pe5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
       "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
@@ -2451,7 +2451,7 @@
           "moveUci": "h3a3",
           "fenBefore": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
           "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Preserve checking distance instead of drifting into passive defence. Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa3."
+          "coachText": "Remove the blocker; the position becomes much easier once that piece is gone.\n\nPlay Rxa3."
         },
         {
           "ply": 2,
@@ -2657,7 +2657,7 @@
     },
     {
       "id": "e-file-defending-king-rook-confined-to-t-13",
-      "name": "Level 12 — Check from the Short Side",
+      "name": "Level 12 — Check from the Short Side: Ka8 Rb3 vs Ke6 Rh3 Pe5",
       "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
       "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
       "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
@@ -2671,7 +2671,7 @@
           "moveUci": "b3h3",
           "fenBefore": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
           "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
-          "coachText": "Alright, Short-Side Defense. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Keep the rook active and force the attacking king to search for shelter. Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh3."
+          "coachText": "Take the loose material and simplify the job — free pieces rarely improve with age.\n\nPlay Rxh3."
         },
         {
           "ply": 2,
