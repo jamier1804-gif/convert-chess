@@ -197,7 +197,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Four complete starter courses, their final practice tests, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
+      <dd>Five complete starter courses, their final practice tests, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
