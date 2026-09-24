@@ -1322,29 +1322,42 @@
   /* ── Mobile responsive ───────────────────────────────────────────── */
   @media (max-width: 900px) {
     .countdown-container {
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
       min-height: calc(100vh - 58px);
       min-height: calc(100dvh - 58px);
       align-items: flex-start;
-      padding: 12px 0;
+      padding: 12px 0 var(--mobile-bottom-space);
+      overflow-anchor: none;
     }
     /* Collapse to a single column with controls first and the board below. */
     .playing-layout {
       grid-template-columns: 1fr;
-      width: 100%;
+      width: min(100%, var(--mobile-arena-size));
       max-width: 480px;
       height: auto;
       min-height: 0;
+      overflow-anchor: none;
     }
 
-    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; order: 2; }
+    .arena-board-container {
+      width: 100%; height: auto; aspect-ratio: 1; order: 2;
+      min-width: 0; touch-action: none; overflow-anchor: none;
+    }
     .board-wrapper { padding: 8px; }
     .arena-panel {
       order: 1;
       border-left: none;
       border-top: none;
       border-bottom: 1px solid #1e1e1c;
-      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      height: var(--mobile-panel-height);
+      max-height: var(--mobile-panel-height);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      overflow-anchor: none;
     }
 
     .give-up-btn { padding: 12px; font-size: 0.85rem; }
@@ -1355,11 +1368,12 @@
 
   @media (max-width: 640px) {
     .countdown-container {
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
-    }
-    .arena-panel {
-      max-height: max(200px, calc(100svh - 56px - min(100vw, 480px) - 24px));
     }
   }
 </style>

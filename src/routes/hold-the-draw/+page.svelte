@@ -1006,20 +1006,39 @@
   .ci-rr-score { color: #60a5fa; font-weight: 800; }
 
   @media (max-width: 900px) {
-    .page-container { align-items: flex-start; padding: 12px 0; }
+    .page-container {
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
+      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      align-items: flex-start;
+      padding: 12px 0 var(--mobile-bottom-space);
+      overflow-anchor: none;
+    }
     /* margin: 0 auto, not the base rule's auto-on-all-sides — see the
        identical comment in convert-it/+page.svelte. Without this, the
        panel resizing between moves visibly shifts the board vertically
        to stay centered around the new total height. */
-    .arena-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; width: 100%; max-width: 480px; margin: 0 auto; }
+    .arena-grid {
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+      width: min(100%, var(--mobile-arena-size)); max-width: 480px;
+      margin: 0 auto; overflow-anchor: none;
+    }
     /* Was a bare 85vh — on a narrow, tall phone that renders far wider
        than the actual viewport ("zoomed in"). Fill the real width instead. */
-    .arena-board-container { width: 100%; height: auto; padding: 12px; order: 2; }
+    .arena-board-container {
+      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
+      order: 2; min-width: 0; touch-action: none; overflow-anchor: none;
+    }
     .ci-board-row { height: auto; }
+    .ci-eval-bar-wrap { display: none; }
     .arena-panel {
-      height: auto;
-      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      height: var(--mobile-panel-height);
+      max-height: var(--mobile-panel-height);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      overflow-anchor: none;
       order: 1;
     }
   }
