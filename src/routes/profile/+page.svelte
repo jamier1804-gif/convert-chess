@@ -399,7 +399,7 @@
         {#if due.length}
           <div class="eg-callout">
             <div class="eg-callout-copy">
-              <span class="eg-callout-k">{due.length === 1 ? 'Review due' : `${due.length} reviews due`}</span>
+              <span class="eg-callout-k">Practice these again</span>
               <span class="eg-callout-v">{due.map((c) => CONCEPT_INFO[c].label).join(', ')}</span>
             </div>
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start review →</a>

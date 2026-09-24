@@ -135,7 +135,7 @@ export function isGraduated(schedule: ConceptSchedule): boolean {
   return schedule.box >= GRADUATION_BOX;
 }
 
-/** Concepts past their dueAt, for the "N reviews due" widget. */
+/** Concepts past their dueAt, for the "Practice these again" widget. */
 export function dueConcepts(map: ScheduleMap, now = new Date()): EndgameConcept[] {
   return (Object.keys(map) as EndgameConcept[]).filter((c) => {
     const s = map[c];
