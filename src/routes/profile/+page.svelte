@@ -43,6 +43,12 @@
   $: endgameWeakestStat = endgameStats.find((c) => c.concept === endgameWeakest) ?? null;
   $: due = dueConcepts($reviewSchedule);
 
+  function joinWithAnd(labels: string[]): string {
+    if (labels.length <= 1) return labels[0] ?? '';
+    if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
+    return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
+  }
+
   function loadLocalEndgameStats() {
     const d = readLocalDiagnostics();
     endgameStats = d.concepts;
@@ -397,15 +403,30 @@
 
         {#if due.length}
           <div class="eg-callout">
-            <span class="eg-callout-v">You've been missing <strong>{due.map((c) => CONCEPT_INFO[c].label).join(', ')}</strong>.</span>
+            <span class="eg-callout-v">
+              Your biggest endgame {due.length === 1 ? 'weakness is' : 'weaknesses are'}
+              <strong>{joinWithAnd(due.map((c) => CONCEPT_INFO[c].label))}</strong>.
+              Play this personalised training pack to improve {due.length === 1 ? 'it' : 'them'}.
+            </span>
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
+            <div class="eg-course-links">
+              {#each due as c (c)}
+                <a href="/courses/{CONCEPT_INFO[c].courseId}">{CONCEPT_INFO[c].courseTitle} course →</a>
+              {/each}
+            </div>
           </div>
         {:else if !endgameWeakestStat}
           <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
         {:else if $isPremium}
           <div class="eg-callout">
-            <span class="eg-callout-v">Your weakest skill is <strong>{endgameWeakestStat.label}</strong> ({endgameWeakestStat.accuracy}%).</span>
+            <span class="eg-callout-v">
+              Your biggest endgame weakness is <strong>{endgameWeakestStat.label}</strong> ({endgameWeakestStat.accuracy}%).
+              Play this personalised training pack to improve it.
+            </span>
             <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
+            <div class="eg-course-links">
+              <a href="/courses/{endgameWeakestStat.courseId}">{endgameWeakestStat.courseTitle} course →</a>
+            </div>
           </div>
         {:else}
           <div class="eg-locked">
@@ -754,17 +775,22 @@
   .eg-stats .gs-title { margin-bottom: 14px; }
 
   .eg-callout {
-    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 12px;
     padding: 14px 16px; border-radius: 12px;
     background: rgba(255, 180, 84, 0.10); border: 1px solid rgba(255, 180, 84, 0.3);
   }
-  .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
+  .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; line-height: 1.55; }
   .eg-callout-v strong { color: #ffb454; }
   .eg-course-cta {
-    flex-shrink: 0; padding: 9px 13px; border-radius: 9px; text-decoration: none;
-    background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
+    text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
+    background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 900;
   }
   .eg-course-cta:hover { background: #56d67d; }
+  .eg-course-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .eg-course-links a {
+    font-size: 0.78rem; font-weight: 700; color: #ffb454; text-decoration: none;
+  }
+  .eg-course-links a:hover { text-decoration: underline; }
 
   .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
   .eg-summary-muted { color: #8a8a92; }
@@ -782,11 +808,6 @@
   @media (max-width: 560px) {
     .eg-locked { align-items: stretch; flex-direction: column; }
     .eg-locked-cta { text-align: center; }
-  }
-
-  @media (max-width: 560px) {
-    .eg-callout { align-items: stretch; flex-direction: column; }
-    .eg-course-cta { text-align: center; }
   }
   .gs-intro { margin: -10px 0 18px; color: #8f8c85; font-size: 0.86rem; }
   .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
