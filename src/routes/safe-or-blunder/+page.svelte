@@ -1702,10 +1702,12 @@
     .page-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 250px)));
-      --mobile-panel-height: max(225px, min(250px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 250px)));
-      --mobile-panel-height: max(225px, min(250px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      min-height: calc(100vh - 58px);
+      min-height: calc(100dvh - 58px);
       align-items: flex-start;
       padding: 12px 0 var(--mobile-bottom-space);
       overflow-anchor: none;
@@ -1803,5 +1805,16 @@
     .reviewing-phase .rv-steps,
     .reviewing-phase .rv-nav { margin-top: 0; }
     .seq-nav { justify-content: center; }
+  }
+
+  @media (max-width: 640px) {
+    .page-container {
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      min-height: calc(100vh - 56px);
+      min-height: calc(100dvh - 56px);
+    }
   }
 </style>
