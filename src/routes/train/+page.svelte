@@ -877,12 +877,24 @@
     font-size: 0.76rem; font-weight: 700; color: #5c5a55;
   }
 
-  @media (max-width: 1000px) {
+  /* Board size/position on mobile matches every other mode exactly (same
+     constants as TimeTrial.svelte's Endgame Puzzle Rush, the reference) —
+     same breakpoint, same viewport-height math — so the board doesn't jump
+     around between modes, and (via the fixed panel height) doesn't move
+     within a mode when a round/drill ends either. */
+  @media (max-width: 900px) {
     .page {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 230px)));
-      --mobile-panel-height: max(200px, min(230px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      min-height: calc(100vh - 58px);
+      min-height: calc(100dvh - 58px);
+      align-items: flex-start;
+      padding: 12px 0 var(--mobile-bottom-space);
+      overflow-anchor: none;
     }
     /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
        panel changing height between drills visibly shifts the board
@@ -891,16 +903,29 @@
     .arena-grid {
       grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
       width: min(100%, var(--mobile-arena-size)); max-width: 480px; margin: 0 auto;
+      overflow-anchor: none;
     }
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 16px; order: 2; min-width: 0;
+      width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 16px; order: 2;
+      min-width: 0; touch-action: none; overflow-anchor: none;
     }
     /* Fixed height + internal scroll — NOT auto — so a taller verdict
        (e.g. a judge explanation) can't grow the panel and shove the board
        down beneath it. This was the reported "board jitters" bug. */
     .arena-panel {
       height: var(--mobile-panel-height); max-height: var(--mobile-panel-height);
-      overflow-y: auto; overscroll-behavior: contain; order: 1;
+      overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; order: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page {
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      min-height: calc(100vh - 56px);
+      min-height: calc(100dvh - 56px);
     }
   }
 </style>
