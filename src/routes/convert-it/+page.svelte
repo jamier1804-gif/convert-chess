@@ -812,10 +812,6 @@
   // instance (or a fresh fetch, for the pool), which only a reload gives us.
   function retryLoad() { location.reload(); }
 
-  function reportUnfair() {
-    if (!currentType) return;
-    window.open(`mailto:support@convertchess.com?subject=${encodeURIComponent('Convert It — unfair round')}&body=${encodeURIComponent(`Type: ${currentType}\nWhat felt unfair:\n`)}`, '_blank');
-  }
 </script>
 
 <svelte:head>
@@ -957,7 +953,7 @@
                 </span>
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
-              <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
+              <p class="ci-analysis-hint">Move either side to test another line.</p>
             </div>
           {/if}
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
@@ -965,7 +961,6 @@
           <button class="ci-primary" on:click={nextRound}>
             {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
           </button>
-          <button class="ci-report" on:click={reportUnfair}>Report this one as unfair</button>
         {/if}
 
       {/if}
@@ -1081,8 +1076,6 @@
   .ci-spacer { flex: 1; min-height: 8px; }
 
   .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #fb923c; color: #1a0f00; font-weight: 800; font-size: 0.95rem; }
-  .ci-report { padding: 4px; border: none; background: transparent; color: #666; font-size: 0.72rem; text-decoration: underline; cursor: pointer; align-self: center; }
-
   .ci-result-table { display: flex; flex-direction: column; gap: 6px; }
   .ci-result-row { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #17160f; font-size: 0.8rem; }
   .ci-rr-idx { color: #666; }
@@ -1094,10 +1087,11 @@
   @media (max-width: 900px) {
     .page-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-board-lift: 8px;
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
       align-items: flex-start;
       padding: 12px 0 var(--mobile-bottom-space);
       overflow-anchor: none;

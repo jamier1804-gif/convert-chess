@@ -143,14 +143,6 @@ export function createTrainerEngine() {
           red:    { key: 'r', color: '#cc2222', opacity: 0.8, lineWidth: 10 },
           blue:   { key: 'b', color: '#3b82f6', opacity: 0.8, lineWidth: 10 },
           yellow: { key: 'y', color: '#f97316', opacity: 0.85, lineWidth: 10 },
-          // Move-quality square tints (setMoveAnnotation) — solid-looking
-          // full-square fill like chess.com's move review, on both the
-          // origin and destination square of the graded move.
-          annBlunder:    { key: 'ab', color: '#cc2222', opacity: 0.75, lineWidth: 10 },
-          annMistake:    { key: 'am', color: '#e2882e', opacity: 0.7,  lineWidth: 10 },
-          annInaccuracy: { key: 'ai', color: '#c9a52a', opacity: 0.65, lineWidth: 10 },
-          annGood:       { key: 'ag', color: '#3f9142', opacity: 0.6,  lineWidth: 10 },
-          annBest:       { key: 'ax', color: '#2fae4e', opacity: 0.65, lineWidth: 10 },
         }
       }
     });
@@ -207,29 +199,34 @@ export function createTrainerEngine() {
     if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
   }
 
-  // Chess.com-style move-quality marking: both the origin and destination
-  // squares get a full, solid tint (brush shapes — same layer as pieces, so
-  // the piece itself still shows clearly on top), plus a small corner glyph
-  // on the destination square only (customSvg — chessground renders that
-  // layer above pieces).
+  // Chess.com-style move-quality marking: `highlight.custom` creates real
+  // full-square overlays beneath the pieces. A drawable shape without a
+  // destination is a ring in chessground, which was why the old version
+  // showed circles instead of filling the squares. The small corner glyph
+  // stays in the custom SVG layer above the pieces.
   let moveAnnotationShapes: any[] = [];
-  const QUALITY_STYLE: Record<string, { brush: string; badge: string; glyph: string }> = {
-    blunder:     { brush: 'annBlunder',    badge: '#cc2222', glyph: '??' },
-    mistake:     { brush: 'annMistake',    badge: '#e2882e', glyph: '?' },
-    inaccuracy:  { brush: 'annInaccuracy', badge: '#c9a52a', glyph: '?!' },
-    good:        { brush: 'annGood',       badge: '#3f9142', glyph: '✓' },
-    best:        { brush: 'annBest',       badge: '#e0a600', glyph: '★' },
+  let moveAnnotationHighlights = new Map<Key, string>();
+  const QUALITY_STYLE: Record<string, { badge: string; glyph: string }> = {
+    blunder:     { badge: '#cc2222', glyph: '??' },
+    mistake:     { badge: '#e2882e', glyph: '?' },
+    inaccuracy:  { badge: '#c9a52a', glyph: '?!' },
+    good:        { badge: '#3f9142', glyph: '✓' },
+    best:        { badge: '#e0a600', glyph: '★' },
   };
 
   function setMoveAnnotation(origin: string | null, dest: string | null, quality: string | null) {
     const style = origin && dest && quality ? QUALITY_STYLE[quality] : null;
     if (!style) {
       moveAnnotationShapes = [];
+      moveAnnotationHighlights = new Map();
     } else {
       const fontSize = style.glyph.length > 1 ? 14 : 19;
+      const squareClass = `annotation-${quality}`;
+      moveAnnotationHighlights = new Map([
+        [origin as Key, squareClass],
+        [dest as Key, squareClass],
+      ]);
       moveAnnotationShapes = [
-        { orig: origin as Key, brush: style.brush },
-        { orig: dest as Key, brush: style.brush },
         {
           orig: dest as Key,
           customSvg: {
@@ -240,7 +237,10 @@ export function createTrainerEngine() {
         },
       ];
     }
-    if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
+    if (cg) cg.set({
+      highlight: { custom: moveAnnotationHighlights },
+      drawable: { autoShapes: toAutoShapes() },
+    });
   }
 
   function syncBoard(lastMove?: [Key, Key]) {

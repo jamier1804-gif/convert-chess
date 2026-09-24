@@ -93,6 +93,26 @@ cg-board square.check {
   ) !important;
 }
 
+/* Post-round move review. These are true square elements beneath the
+   pieces, not chessground's destination-less drawable rings. Kept after
+   the normal last-move/check rules so the annotation colour is the clear
+   review signal while stepping through a game. */
+cg-board square.annotation-blunder {
+  background: rgba(204, 34, 34, 0.68) !important;
+}
+cg-board square.annotation-mistake {
+  background: rgba(226, 136, 46, 0.64) !important;
+}
+cg-board square.annotation-inaccuracy {
+  background: rgba(201, 165, 42, 0.60) !important;
+}
+cg-board square.annotation-good {
+  background: rgba(63, 145, 66, 0.56) !important;
+}
+cg-board square.annotation-best {
+  background: rgba(47, 174, 78, 0.62) !important;
+}
+
 /* This handles the pulse on the King piece */
 /* We target the piece directly using the 'check' class Chessground provides */
 cg-board piece.king.check {
