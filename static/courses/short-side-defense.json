@@ -7,7 +7,7 @@
     {
       "id": "d-file-defending-king-rook-confined-to-t-1",
       "name": "Level 1 — The Straight Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White has a rook on g1 and a king on g8; Black has a rook on a1, a pawn on d5, and a king on d6 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -255,7 +255,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-2",
       "name": "Level 2 — The Cross-Counter Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White has a rook on g1 and a king on g8; Black has a rook on a1, a pawn on c5, and a king on c6 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -524,7 +524,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-3",
       "name": "Level 3 — The Heavy Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "Starting material: White has a rook on h1 and a king on g8, Black has a rook on a1, a pawn on c5, and a king on c6. The position holds, but only with the right idea.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -758,7 +758,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-4",
       "name": "Level 4 — The Quiet Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White has a rook on g1 and a king on h8; Black has a rook on a1, a pawn on e5, and a king on e6 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -978,7 +978,7 @@
     {
       "id": "d-file-defending-king-rook-confined-to-t-5",
       "name": "Level 5 — The Patient Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "This level: White has a rook on g1 and a king on h8, Black has a rook on a1, a pawn on d5, and a king on d6 — a fortress that must be held accurately.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -1212,7 +1212,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-6",
       "name": "Level 6 — The Distant Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White (a rook on h1 and a king on h8) faces Black (a rook on a1, a pawn on e5, and a king on e6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -1432,7 +1432,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-7",
       "name": "Level 7 — The Narrow Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White has a rook on h1 and a king on h8; Black has a rook on a1, a pawn on c5, and a king on c6 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -1673,7 +1673,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-8",
       "name": "Level 8 — The Wide Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "Starting material: White has a rook on g2 and a king on g8, Black has a rook on a2, a pawn on c5, and a king on c6. The position holds, but only with the right idea.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
       "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
       "sideToMove": "white",
@@ -1970,7 +1970,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-10",
       "name": "Level 9 — The Hidden Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White (a rook on h2 and a king on g8) faces Black (a rook on a2, a pawn on c5, and a king on c6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
       "sideToMove": "white",
@@ -2225,7 +2225,7 @@
     {
       "id": "f-file-defending-king-rook-confined-to-t-11",
       "name": "Level 10 — The Bold Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "Starting material: White has a rook on h2 and a king on h8, Black has a rook on a2, a pawn on f5, and a king on f6. The position holds, but only with the right idea.",
       "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
       "sideToMove": "white",
@@ -2438,7 +2438,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-12",
       "name": "Level 11 — The Steady Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "Starting material: White has a rook on h3 and a king on g8, Black has a rook on a3, a pawn on e5, and a king on e6. The position holds, but only with the right idea.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
       "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2658,7 +2658,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-13",
       "name": "Level 12 — The Sharp Short-Side Check",
-      "techniqueSummary": "Check from the short side, where the attacking king has no shelter, to force a drawn rook ending.",
+      "techniqueSummary": "White (a rook on b3 and a king on a8) faces Black (a rook on h3, a pawn on e5, and a king on e6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
       "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
       "sideToMove": "white",

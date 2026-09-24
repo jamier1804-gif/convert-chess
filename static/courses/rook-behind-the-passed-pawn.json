@@ -7,7 +7,7 @@
     {
       "id": "escort-to-promotion",
       "name": "Level 1 — The Straight Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White (a rook on b6, a pawn on b7, and a king on a1) faces Black (a rook on h1 and a king on c5) in this one — a forced win if you find the plan.",
       "distinctnessNote": "Pawn already on the 6th with the rook right behind it, against a defending ROOK (not a bare king) trying to check from the side — the search's accepted set turned out to be entirely bare-king positions, so this is the only line showing the technique against real resistance.",
       "startFen": "8/1P6/1R6/2k5/8/8/8/K6r w - - 0 1",
       "sideToMove": "white",
@@ -68,7 +68,7 @@
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-6",
       "name": "Level 2 — The Cross-Counter Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on g2, a pawn on g4, and a king on b1, Black has a king on b5. White forces the win from here.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -344,7 +344,7 @@
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-3",
       "name": "Level 3 — The Heavy Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on f2, a pawn on f4, and a king on b1, Black has a king on b4. White forces the win from here.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k3P2/8/5R2/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -637,7 +637,7 @@
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-7",
       "name": "Level 4 — The Quiet Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White has a rook on f2, a pawn on f4, and a king on b1; Black has a king on b6 — winning here, but only with the right technique.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/1k6/8/5P2/8/5R2/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -930,7 +930,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-15",
       "name": "Level 5 — The Patient Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on d2, a pawn on d4, and a king on g2, Black has a king on g6. White forces the win from here.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/6k1/8/3P4/8/3R2K1/8 w - - 0 1",
       "sideToMove": "white",
@@ -1223,7 +1223,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-2",
       "name": "Level 6 — The Distant Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on d2, a pawn on d4, and a king on g1, Black has a king on g4. White forces the win from here.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/3P2k1/8/3R4/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -1533,7 +1533,7 @@
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-4",
       "name": "Level 7 — The Narrow Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on h2, a pawn on h4, and a king on b1, Black has a king on b4. White forces the win from here.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -1829,7 +1829,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-5",
       "name": "Level 8 — The Wide Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "This level: White has a rook on d2, a pawn on d4, and a king on g1, Black has a king on g5 — a conversion that only works with accurate play.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/3P4/8/3R4/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -2139,7 +2139,7 @@
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-1",
       "name": "Level 9 — The Hidden Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on b2, a pawn on b4, and a king on g1, Black has a king on g4. White forces the win from here.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P4k1/8/1R6/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -2457,7 +2457,7 @@
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-8",
       "name": "Level 10 — The Bold Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on b2, a pawn on b4, and a king on g1 against a king on f4, the position is winning, not just better.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1P3k2/8/1R6/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -2775,7 +2775,7 @@
     {
       "id": "f-file-pawn-on-the-4-rook-already-behind-9",
       "name": "Level 11 — The Steady Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White (a rook on f2, a pawn on f4, and a king on b1) faces Black (a king on c4) in this one — a forced win if you find the plan.",
       "distinctnessNote": "f-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k2P2/8/5R2/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -3093,7 +3093,7 @@
     {
       "id": "a-file-pawn-on-the-4-rook-already-behind-10",
       "name": "Level 12 — The Sharp Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on a2, a pawn on a4, and a king on g1 against a king on f4, the position is winning, not just better.",
       "distinctnessNote": "a-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/P4k2/8/R7/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -3411,7 +3411,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-11",
       "name": "Level 13 — The Long Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White (a rook on d2, a pawn on d4, and a king on g1) faces Black (a king on f5) in this one — a forced win if you find the plan.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R4/6K1 w - - 0 1",
       "sideToMove": "white",
@@ -3729,7 +3729,7 @@
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-12",
       "name": "Level 14 — The Short Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on h2, a pawn on h4, and a king on b1 against a king on c5, the position is winning, not just better.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/7R/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -4047,7 +4047,7 @@
     {
       "id": "g-file-pawn-on-the-4-rook-already-behind-13",
       "name": "Level 15 — The Central Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on g2, a pawn on g4, and a king on b1 against a king on c6, the position is winning, not just better.",
       "distinctnessNote": "g-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/2k5/8/6P1/8/6R1/1K6 w - - 0 1",
       "sideToMove": "white",
@@ -4365,7 +4365,7 @@
     {
       "id": "b-file-pawn-on-the-4-rook-already-behind-14",
       "name": "Level 16 — The Flanking Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on b2, a pawn on b4, and a king on g2 against a king on g5, the position is winning, not just better.",
       "distinctnessNote": "b-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/6k1/1P6/8/1R4K1/8 w - - 0 1",
       "sideToMove": "white",
@@ -4683,7 +4683,7 @@
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-16",
       "name": "Level 17 — The Timely Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White (a rook on h2, a pawn on h4, and a king on b2) faces Black (a king on c4) in this one — a forced win if you find the plan.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/2k4P/8/1K5R/8 w - - 0 1",
       "sideToMove": "white",
@@ -4980,7 +4980,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-17",
       "name": "Level 18 — The Forcing Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on d2, a pawn on d4, and a king on g2 against a king on f5, the position is winning, not just better.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/5k2/3P4/8/3R2K1/8 w - - 0 1",
       "sideToMove": "white",
@@ -5298,7 +5298,7 @@
     {
       "id": "h-file-pawn-on-the-4-rook-already-behind-18",
       "name": "Level 19 — The Deep Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "This level: White has a rook on h2, a pawn on h4, and a king on b2, Black has a king on c5 — a conversion that only works with accurate play.",
       "distinctnessNote": "h-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/2k5/7P/8/1K5R/8 w - - 0 1",
       "sideToMove": "white",
@@ -5616,7 +5616,7 @@
     {
       "id": "d-file-pawn-on-the-4-rook-already-behind-19",
       "name": "Level 20 — The Clean Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "White has a rook on d2, a pawn on d4, and a king on g2; Black has a king on f6 — winning here, but only with the right technique.",
       "distinctnessNote": "d-file, pawn on the 4 — rook already behind the pawn, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/5k2/8/3P4/8/3R2K1/8 w - - 0 1",
       "sideToMove": "white",
@@ -5934,7 +5934,7 @@
     {
       "id": "g-file-pawn-on-the-4-rook-not-yet-behind-20",
       "name": "Level 21 — The Tactical Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "With a rook on a1, a pawn on g4, and a king on b1 against a king on b4, the position is winning, not just better.",
       "distinctnessNote": "g-file, pawn on the 4 — rook not yet behind — has to get there first, against a bare defending king with nothing to fight back with",
       "startFen": "8/8/8/8/1k4P1/8/8/RK6 w - - 0 1",
       "sideToMove": "white",
@@ -6196,7 +6196,7 @@
     {
       "id": "outrunning-the-cutoff",
       "name": "Level 22 — The Positional Rook Escort",
-      "techniqueSummary": "Place your rook behind the passed pawn so every advance gains space while the rook stays active.",
+      "techniqueSummary": "Starting material: White has a rook on d2, a pawn on d5, and a king on g1, Black has a rook on a8 and a king on a1. White forces the win from here.",
       "distinctnessNote": "A less-advanced pawn (4th rank) with a defending ROOK cutting the king off along the a-file rather than blockading — the second (and only other) defending-rook demonstration in this course.",
       "startFen": "r7/8/8/3P4/8/8/3R4/k5K1 w - - 0 1",
       "sideToMove": "white",

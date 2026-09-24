@@ -7,7 +7,7 @@
     {
       "id": "light-squared-bishop-king-h1",
       "name": "Level 1 — The Straight Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "White has a bishop on c4, a knight on d4, and a king on e6; Black has a king on h1 — winning here, but only with the right technique.",
       "distinctnessNote": "light-squared bishop, defending king starting on h1 — checkmate in 15 moves (29 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
       "sideToMove": "white",
@@ -267,7 +267,7 @@
     {
       "id": "light-squared-bishop-king-g3",
       "name": "Level 2 — The Cross-Counter Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "Starting material: White has a bishop on c4, a knight on d4, and a king on e6, Black has a king on g3. White forces the win from here.",
       "distinctnessNote": "light-squared bishop, defending king starting on g3 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/6k1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -544,7 +544,7 @@
     {
       "id": "light-squared-bishop-king-h2",
       "name": "Level 3 — The Heavy Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "Starting material: White has a bishop on c4, a knight on d4, and a king on e6, Black has a king on h2. White forces the win from here.",
       "distinctnessNote": "light-squared bishop, defending king starting on h2 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/7k/8 w - - 0 1",
       "sideToMove": "white",
@@ -821,7 +821,7 @@
     {
       "id": "light-squared-bishop-king-g1",
       "name": "Level 4 — The Quiet Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "This level: White has a bishop on c4, a knight on d4, and a king on e6, Black has a king on g1 — a conversion that only works with accurate play.",
       "distinctnessNote": "light-squared bishop, defending king starting on g1 — checkmate in 16 moves (31 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN4/8/8/6k1 w - - 0 1",
       "sideToMove": "white",
@@ -1098,7 +1098,7 @@
     {
       "id": "light-squared-bishop-king-f4",
       "name": "Level 5 — The Patient Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "Starting material: White has a bishop on c4, a knight on d4, and a king on e6, Black has a king on f4. White forces the win from here.",
       "distinctnessNote": "light-squared bishop, defending king starting on f4 — checkmate in 24 moves (47 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BN1k2/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1511,7 +1511,7 @@
     {
       "id": "light-squared-bishop-king-e4",
       "name": "Level 6 — The Distant Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "White has a bishop on c4, a knight on d4, and a king on e6; Black has a king on e4 — winning here, but only with the right technique.",
       "distinctnessNote": "light-squared bishop, defending king starting on e4 — checkmate in 26 moves (51 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2BNk3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1958,7 +1958,7 @@
     {
       "id": "dark-squared-bishop-king-g8",
       "name": "Level 7 — The Narrow Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "White has a bishop on d4, a knight on c4, and a king on e6; Black has a king on g8 — winning here, but only with the right technique.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g8 — checkmate in 18 moves (35 plies), verified safely under the 50-move rule.",
       "startFen": "6k1/8/4K3/8/2NB4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2269,7 +2269,7 @@
     {
       "id": "dark-squared-bishop-king-g2",
       "name": "Level 8 — The Wide Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "This level: White has a bishop on d4, a knight on c4, and a king on e6, Black has a king on g2 — a conversion that only works with accurate play.",
       "distinctnessNote": "dark-squared bishop, defending king starting on g2 — checkmate in 27 moves (53 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/6k1/8 w - - 0 1",
       "sideToMove": "white",
@@ -2733,7 +2733,7 @@
     {
       "id": "dark-squared-bishop-king-e4",
       "name": "Level 9 — The Hidden Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "This level: White has a bishop on d4, a knight on c4, and a king on e6, Black has a king on e4 — a conversion that only works with accurate play.",
       "distinctnessNote": "dark-squared bishop, defending king starting on e4 — checkmate in 29 moves (57 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NBk3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3231,7 +3231,7 @@
     {
       "id": "dark-squared-bishop-king-f3",
       "name": "Level 10 — The Bold Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "This level: White has a bishop on d4, a knight on c4, and a king on e6, Black has a king on f3 — a conversion that only works with accurate play.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f3 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/5k2/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3797,7 +3797,7 @@
     {
       "id": "dark-squared-bishop-king-h1",
       "name": "Level 11 — The Steady Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "This level: White has a bishop on d4, a knight on c4, and a king on e6, Black has a king on h1 — a conversion that only works with accurate play.",
       "distinctnessNote": "dark-squared bishop, defending king starting on h1 — checkmate in 33 moves (65 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB4/8/8/7k w - - 0 1",
       "sideToMove": "white",
@@ -4363,7 +4363,7 @@
     {
       "id": "dark-squared-bishop-king-f4",
       "name": "Level 12 — The Sharp Mating Net",
-      "techniqueSummary": "Drive the lone king toward the corner your bishop controls, then coordinate all three pieces to deliver mate.",
+      "techniqueSummary": "White has a bishop on d4, a knight on c4, and a king on e6; Black has a king on f4 — winning here, but only with the right technique.",
       "distinctnessNote": "dark-squared bishop, defending king starting on f4 — checkmate in 36 moves (71 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4K3/8/2NB1k2/8/8/8 w - - 0 1",
       "sideToMove": "white",

@@ -7,7 +7,7 @@
     {
       "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3",
       "name": "Level 1 — The Straight Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on b6 and c6 and a king on h1 against a pawn on c7 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "b+c6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -124,7 +124,7 @@
     {
       "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7",
       "name": "Level 2 — The Cross-Counter Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on c6 and d6 and a king on h1 against a pawn on c7 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "c+d6 pawns vs c7 blocker — breakthrough sacrifice",
       "startFen": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -276,7 +276,7 @@
     {
       "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8",
       "name": "Level 3 — The Heavy Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "This level: White has pawns on c6 and d6 and a king on h1, Black has a pawn on d7 and a king on h8 — a conversion that only works with accurate play.",
       "distinctnessNote": "c+d6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -428,7 +428,7 @@
     {
       "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12",
       "name": "Level 4 — The Quiet Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "Starting material: White has pawns on d6 and e6 and a king on h1, Black has a pawn on d7 and a king on h8. White forces the win from here.",
       "distinctnessNote": "d+e6 pawns vs d7 blocker — breakthrough sacrifice",
       "startFen": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -594,7 +594,7 @@
     {
       "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1",
       "name": "Level 5 — The Patient Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "Starting material: White has pawns on a5 and b5 and a king on h1, Black has a pawn on b6 and a king on h8. White forces the win from here.",
       "distinctnessNote": "a+b5 pawns vs b6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -693,7 +693,7 @@
     {
       "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2",
       "name": "Level 6 — The Distant Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on b5 and c5 and a king on h1 against a pawn on c6 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "b+c5 pawns vs c6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -827,7 +827,7 @@
     {
       "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6",
       "name": "Level 7 — The Narrow Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on c5 and d5 and a king on h1 against a pawn on d6 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "c+d5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -996,7 +996,7 @@
     {
       "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11",
       "name": "Level 8 — The Wide Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "Starting material: White has pawns on d5 and e5 and a king on h1, Black has a pawn on d6 and a king on h8. White forces the win from here.",
       "distinctnessNote": "d+e5 pawns vs d6 blocker — breakthrough sacrifice",
       "startFen": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1179,7 +1179,7 @@
     {
       "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16",
       "name": "Level 9 — The Hidden Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "Starting material: White has pawns on f5 and g5 and a king on a1, Black has a pawn on g6 and a king on a8. White forces the win from here.",
       "distinctnessNote": "f+g5 pawns vs g6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1313,7 +1313,7 @@
     {
       "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4",
       "name": "Level 10 — The Bold Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "White (pawns on c4 and d4 and a king on h1) faces Black (a pawn on c5 and a king on h8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "c+d4 pawns vs c5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1499,7 +1499,7 @@
     {
       "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5",
       "name": "Level 11 — The Steady Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on c4 and d4 and a king on h1 against a pawn on d5 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "c+d4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1685,7 +1685,7 @@
     {
       "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13",
       "name": "Level 12 — The Sharp Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on d6 and e6 and a king on h1 against a pawn on e7 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "d+e6 pawns vs e7 blocker — breakthrough sacrifice",
       "startFen": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1885,7 +1885,7 @@
     {
       "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14",
       "name": "Level 13 — The Long Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "White (pawns on e5 and f5 and a king on a1) faces Black (a pawn on f6 and a king on a8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "e+f5 pawns vs f6 blocker — breakthrough sacrifice",
       "startFen": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2071,7 +2071,7 @@
     {
       "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9",
       "name": "Level 14 — The Short Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "White (pawns on d4 and e4 and a king on h1) faces Black (a pawn on d5 and a king on h8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "d+e4 pawns vs d5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -2288,7 +2288,7 @@
     {
       "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
       "name": "Level 15 — The Central Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "This level: White has pawns on f4 and g4 and a king on a1, Black has a pawn on f5 and a king on a8 — a conversion that only works with accurate play.",
       "distinctnessNote": "f+g4 pawns vs f5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2456,7 +2456,7 @@
     {
       "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
       "name": "Level 16 — The Flanking Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "This level: White has pawns on g4 and h4 and a king on a1, Black has a pawn on h5 and a king on a8 — a conversion that only works with accurate play.",
       "distinctnessNote": "g+h4 pawns vs h5 blocker — breakthrough sacrifice",
       "startFen": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2623,7 +2623,7 @@
     {
       "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10",
       "name": "Level 17 — The Timely Pawn Sacrifice",
-      "techniqueSummary": "Open a path through the blockade by sacrificing one pawn so the other can run to promotion.",
+      "techniqueSummary": "With pawns on d4 and e4 and a king on h1 against a pawn on e5 and a king on h8, the position is winning, not just better.",
       "distinctnessNote": "d+e4 pawns vs e5 blocker — breakthrough sacrifice",
       "startFen": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
       "sideToMove": "white",

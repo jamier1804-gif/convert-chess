@@ -7,7 +7,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-4",
       "name": "Level 1 — The Straight Minor-Piece Test",
-      "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
+      "techniqueSummary": "With a knight on c3, a pawn on a4, and a king on b5 against a bishop on a6 and a king on a8, the position is winning, not just better.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -114,7 +114,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-1",
       "name": "Level 2 — The Cross-Counter Minor-Piece Test",
-      "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
+      "techniqueSummary": "White has a knight on d4, a pawn on a4, and a king on b5; Black has a bishop on a6 and a king on a8 — winning here, but only with the right technique.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -297,7 +297,7 @@
     {
       "id": "a4-pawn-with-a-knight-this-wins-with-a-b-3",
       "name": "Level 3 — The Heavy Minor-Piece Test",
-      "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
+      "techniqueSummary": "White (a knight on e3, a pawn on a4, and a king on b5) faces Black (a bishop on a6 and a king on a8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "a4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -480,7 +480,7 @@
     {
       "id": "a4-pawn-with-a-bishop-this-wins-with-a-k-2",
       "name": "Level 4 — The Quiet Minor-Piece Test",
-      "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
+      "techniqueSummary": "White has a bishop on d4, a pawn on a4, and a king on b5; Black has a knight on b6 and a king on a7 — winning here, but only with the right technique.",
       "distinctnessNote": "a4 pawn — with a bishop this wins, with a knight in the same spot it only draws",
       "startFen": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -703,7 +703,7 @@
     {
       "id": "c4-pawn-with-a-knight-this-wins-with-a-b-5",
       "name": "Level 5 — The Patient Minor-Piece Test",
-      "techniqueSummary": "Compare the same pawn structure with a bishop or knight to see when the minor piece alone changes the result.",
+      "techniqueSummary": "With a knight on d4, a pawn on c4, and a king on b5 against a bishop on c6 and a king on c7, the position is winning, not just better.",
       "distinctnessNote": "c4 pawn — with a knight this wins, with a bishop in the same spot it only draws",
       "startFen": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
       "sideToMove": "white",

@@ -7,7 +7,7 @@
     {
       "id": "rook-cut-off-from-its-king",
       "name": "Level 1 — Rook Cut Off From Its King",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "This level: White has a queen on h8 and a king on d5, Black has a rook on a4 and a king on g6 — a conversion that only works with accurate play.",
       "distinctnessNote": "Rook Cut Off From Its King — the rook is won in 2 moves (3 plies), verified safely under the 50-move rule.",
       "startFen": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -46,7 +46,7 @@
     {
       "id": "rook-shielding-on-a-central-file",
       "name": "Level 2 — Rook Shielding on a Central File",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "Starting material: White has a queen on h1 and a king on c3, Black has a rook on e5 and a king on e6. White forces the win from here.",
       "distinctnessNote": "Rook Shielding on a Central File — the rook is won in 12 moves (23 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
       "sideToMove": "white",
@@ -255,7 +255,7 @@
     {
       "id": "rook-far-from-both-kings",
       "name": "Level 3 — Rook Far From Both Kings",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "Starting material: White has a queen on a1 and a king on f2, Black has a rook on b5 and a king on g5. White forces the win from here.",
       "distinctnessNote": "Rook Far From Both Kings — the rook is won in 21 moves (41 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
       "sideToMove": "white",
@@ -617,7 +617,7 @@
     {
       "id": "rook-defended-by-king-near-an-edge",
       "name": "Level 4 — Rook Defended by King, Near an Edge",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "With a queen on g2 and a king on c3 against a rook on e6 and a king on e7, the position is winning, not just better.",
       "distinctnessNote": "Rook Defended by King, Near an Edge — the rook is won in 22 moves (43 plies), verified safely under the 50-move rule.",
       "startFen": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
       "sideToMove": "white",
@@ -996,7 +996,7 @@
     {
       "id": "rook-defended-by-king-corner-defence",
       "name": "Level 5 — Rook Defended by King, Corner Defence",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "White has a queen on h6 and a king on e2; Black has a rook on b6 and a king on b7 — winning here, but only with the right technique.",
       "distinctnessNote": "Rook Defended by King, Corner Defence — the rook is won in 27 moves (53 plies), verified safely under the 50-move rule.",
       "startFen": "8/1k6/1r5Q/8/8/8/4K3/8 w - - 0 1",
       "sideToMove": "white",
@@ -1460,7 +1460,7 @@
     {
       "id": "rook-defended-by-king-centre-board",
       "name": "Level 6 — Rook Defended by King, Centre Board",
-      "techniqueSummary": "Drive the king and rook into a fork with forcing checks, then win the exposed rook.",
+      "techniqueSummary": "White has a queen on g1 and a king on c2; Black has a rook on d4 and a king on d5 — winning here, but only with the right technique.",
       "distinctnessNote": "Rook Defended by King, Centre Board — the rook is won in 28 moves (55 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
       "sideToMove": "white",

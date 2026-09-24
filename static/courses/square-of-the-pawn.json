@@ -7,7 +7,7 @@
     {
       "id": "win-b5-pawn-defending-king-on-a4-white-to-mo-8",
       "name": "Level 1 — The Straight Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White has a pawn on b5 and a king on h1; Black has a king on a4 — winning here, but only with the right technique.",
       "distinctnessNote": "b5 pawn, defending king on a4, White to move (win)",
       "startFen": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -106,7 +106,7 @@
     {
       "id": "win-b4-pawn-defending-king-on-b3-white-to-mo-7",
       "name": "Level 2 — The Cross-Counter Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White has a pawn on b4 and a king on h1; Black has a king on b3 — winning here, but only with the right technique.",
       "distinctnessNote": "b4 pawn, defending king on b3, White to move (win)",
       "startFen": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -264,7 +264,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-b1-white-to-mo-3",
       "name": "Level 3 — The Heavy Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b2 and a king on h1, Black has a king on b1. White forces the win from here.",
       "distinctnessNote": "b2 pawn, defending king on b1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
       "sideToMove": "white",
@@ -418,7 +418,7 @@
     {
       "id": "win-b5-pawn-defending-king-on-g7-white-to-mo-9",
       "name": "Level 4 — The Quiet Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White has a pawn on b5 and a king on h1; Black has a king on g7 — winning here, but only with the right technique.",
       "distinctnessNote": "b5 pawn, defending king on g7, White to move (win)",
       "startFen": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -621,7 +621,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-a2-white-to-mo-2",
       "name": "Level 5 — The Patient Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b2 and a king on h1, Black has a king on a2. White forces the win from here.",
       "distinctnessNote": "b2 pawn, defending king on a2, White to move (win)",
       "startFen": "8/8/8/8/8/8/kP6/7K w - - 0 1",
       "sideToMove": "white",
@@ -757,7 +757,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-a1-white-to-mo-1",
       "name": "Level 6 — The Distant Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b2 and a king on h1, Black has a king on a1. White forces the win from here.",
       "distinctnessNote": "b2 pawn, defending king on a1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
       "sideToMove": "white",
@@ -910,7 +910,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-d1-white-to-mo-4",
       "name": "Level 7 — The Narrow Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "This level: White has a pawn on b2 and a king on h1, Black has a king on d1 — a conversion that only works with accurate play.",
       "distinctnessNote": "b2 pawn, defending king on d1, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
       "sideToMove": "white",
@@ -1151,7 +1151,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-d2-white-to-mo-5",
       "name": "Level 8 — The Wide Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "With a pawn on b2 and a king on h1 against a king on d2, the position is winning, not just better.",
       "distinctnessNote": "b2 pawn, defending king on d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
       "sideToMove": "white",
@@ -1385,7 +1385,7 @@
     {
       "id": "win-b2-pawn-defending-king-on-g8-white-to-mo-6",
       "name": "Level 9 — The Hidden Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b2 and a king on h1, Black has a king on g8. White forces the win from here.",
       "distinctnessNote": "b2 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
       "sideToMove": "white",
@@ -1563,7 +1563,7 @@
     {
       "id": "win-b5-pawn-defending-king-on-g8-white-to-mo-10",
       "name": "Level 10 — The Bold Pawn Sprint",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "With a pawn on b5 and a king on h1 against a king on g8, the position is winning, not just better.",
       "distinctnessNote": "b5 pawn, defending king on g8, White to move (win)",
       "startFen": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -1797,7 +1797,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-a1-black-to-mo-1",
       "name": "Level 11 — The Steady King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "With a pawn on b2 and a king on h1 against a king on a1, White's task is to survive, not to win.",
       "distinctnessNote": "b2 pawn, defending king on a1, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/1P6/k6K b - - 0 1",
       "sideToMove": "white",
@@ -1954,7 +1954,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
       "name": "Level 12 — The Sharp King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b2 and a king on h1) faces Black (a king on a3) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b2 pawn, defending king on a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
       "sideToMove": "white",
@@ -2146,7 +2146,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3",
       "name": "Level 13 — The Long King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b2 and a king on h1) faces Black (a king on a4) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b2 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
       "sideToMove": "white",
@@ -2352,7 +2352,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-b5-white-to-mo-4",
       "name": "Level 14 — The Short King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "This level: White has a pawn on b2 and a king on h1, Black has a king on b5 — a fortress that must be held accurately.",
       "distinctnessNote": "b2 pawn, defending king on b5, White to move (draw)",
       "startFen": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
       "sideToMove": "white",
@@ -2621,7 +2621,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5",
       "name": "Level 15 — The Central King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b2 and a king on h1) faces Black (a king on c5) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b2 pawn, defending king on c5, Black to move (draw)",
       "startFen": "8/8/8/2k5/8/8/1P6/7K b - - 0 1",
       "sideToMove": "white",
@@ -2904,7 +2904,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-c6-black-to-mo-6",
       "name": "Level 16 — The Flanking King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b2 and a king on h1) faces Black (a king on c6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b2 pawn, defending king on c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/8/8/1P6/7K b - - 0 1",
       "sideToMove": "white",
@@ -3187,7 +3187,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-e4-black-to-mo-7",
       "name": "Level 17 — The Timely King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b2 and a king on h1) faces Black (a king on e4) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b2 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/8/1P6/7K b - - 0 1",
       "sideToMove": "white",
@@ -3463,7 +3463,7 @@
     {
       "id": "draw-b2-pawn-defending-king-on-e6-white-to-mo-8",
       "name": "Level 18 — The Forcing King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b2 and a king on h1, Black has a king on e6. The position holds, but only with the right idea.",
       "distinctnessNote": "b2 pawn, defending king on e6, White to move (draw)",
       "startFen": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
       "sideToMove": "white",
@@ -3746,7 +3746,7 @@
     {
       "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9",
       "name": "Level 19 — The Deep King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "Starting material: White has a pawn on b3 and a king on h1, Black has a king on a4. The position holds, but only with the right idea.",
       "distinctnessNote": "b3 pawn, defending king on a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -3945,7 +3945,7 @@
     {
       "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10",
       "name": "Level 20 — The Clean King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White has a pawn on b3 and a king on h1; Black has a king on d4 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b3 pawn, defending king on d4, Black to move (draw)",
       "startFen": "8/8/8/8/3k4/1P6/8/7K b - - 0 1",
       "sideToMove": "white",
@@ -4221,7 +4221,7 @@
     {
       "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11",
       "name": "Level 21 — The Tactical King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b3 and a king on h1) faces Black (a king on e4) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b3 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/1P6/8/7K b - - 0 1",
       "sideToMove": "white",
@@ -4497,7 +4497,7 @@
     {
       "id": "draw-b3-pawn-defending-king-on-f6-white-to-mo-12",
       "name": "Level 22 — The Positional King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b3 and a king on h1) faces Black (a king on f6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b3 pawn, defending king on f6, White to move (draw)",
       "startFen": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -4773,7 +4773,7 @@
     {
       "id": "draw-b4-pawn-defending-king-on-a3-black-to-mo-13",
       "name": "Level 23 — The Edge King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b4 and a king on h1) faces Black (a king on a3) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b4 pawn, defending king on a3, Black to move (draw)",
       "startFen": "8/8/8/8/1P6/k7/8/7K b - - 0 1",
       "sideToMove": "white",
@@ -4937,7 +4937,7 @@
     {
       "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14",
       "name": "Level 24 — The Corner King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "White (a pawn on b4 and a king on h1) faces Black (a king on d4) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b4 pawn, defending king on d4, White to move (draw)",
       "startFen": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
       "sideToMove": "white",
@@ -5178,7 +5178,7 @@
     {
       "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15",
       "name": "Level 25 — The Last-Tempo King Chase",
-      "techniqueSummary": "Visualize the pawn’s square to decide instantly whether the defending king can catch it before promotion.",
+      "techniqueSummary": "With a pawn on b5 and a king on h1 against a king on a5, White's task is to survive, not to win.",
       "distinctnessNote": "b5 pawn, defending king on a5, White to move (draw)",
       "startFen": "8/8/8/kP6/8/8/8/7K w - - 0 1",
       "sideToMove": "white",

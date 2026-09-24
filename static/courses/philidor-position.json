@@ -7,7 +7,7 @@
     {
       "id": "third-rank-defense",
       "name": "Level 1 — The Straight Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White (a rook on a3 and a king on e1) faces Black (a rook on h8, a pawn on e5, and a king on e6) here — drawn with correct play, lost without it.",
       "distinctnessNote": "The baseline Philidor setup: a central pawn on the 5th, defending king already on the queening square, defending rook already free on the 3rd rank from the start (not scrambling there, and not yet at the rank-6 critical moment) — a configuration the file-limited search space didn't produce.",
       "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
       "sideToMove": "white",
@@ -318,7 +318,7 @@
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-3",
       "name": "Level 2 — The Cross-Counter Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White (a rook on a1 and a king on e8) faces Black (a rook on h1, a pawn on e4, and a king on e3) here — drawn with correct play, lost without it.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/8/4p3/4k3/8/R6r w - - 0 1",
       "sideToMove": "white",
@@ -580,7 +580,7 @@
     {
       "id": "e-file-pawn-still-on-the-4th-early-defen-4",
       "name": "Level 3 — The Heavy Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "With a rook on a1 and a king on e7 against a rook on h1, a pawn on e4, and a king on e3, White's task is to survive, not to win.",
       "distinctnessNote": "e-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/4K3/8/8/4p3/4k3/8/R6r w - - 0 1",
       "sideToMove": "white",
@@ -808,7 +808,7 @@
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-1",
       "name": "Level 4 — The Quiet Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "This level: White has a rook on a1 and a king on e8, Black has a rook on h1, a pawn on e5, and a king on e4 — a fortress that must be held accurately.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "4K3/8/8/4p3/4k3/8/8/R6r w - - 0 1",
       "sideToMove": "white",
@@ -1063,7 +1063,7 @@
     {
       "id": "e-file-pawn-on-the-5th-typical-defending-2",
       "name": "Level 5 — The Patient Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White has a rook on a1 and a king on e7; Black has a rook on h8, a pawn on e5, and a king on e4 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "e-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "7r/4K3/8/4p3/4k3/8/8/R7 w - - 0 1",
       "sideToMove": "white",
@@ -1304,7 +1304,7 @@
     {
       "id": "e-file-pawn-already-on-the-6th-critical--5",
       "name": "Level 6 — The Distant Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "This level: White has a rook on b3 and a king on e7, Black has a rook on h8, a pawn on e6, and a king on e5 — a fortress that must be held accurately.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/1R6/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1622,7 +1622,7 @@
     {
       "id": "e-file-pawn-already-on-the-6th-critical--6",
       "name": "Level 7 — The Narrow Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White has a rook on b3 and a king on e7; Black has a rook on h1, a pawn on e6, and a king on e5 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/1R6/8/7r w - - 0 1",
       "sideToMove": "white",
@@ -1940,7 +1940,7 @@
     {
       "id": "e-file-pawn-already-on-the-6th-critical--7",
       "name": "Level 8 — The Wide Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "Starting material: White has a rook on a3 and a king on e7, Black has a rook on h8, a pawn on e6, and a king on e5. The position holds, but only with the right idea.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "7r/4K3/4p3/4k3/8/R7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2209,7 +2209,7 @@
     {
       "id": "e-file-pawn-already-on-the-6th-critical--8",
       "name": "Level 9 — The Hidden Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White (a rook on a3 and a king on e7) faces Black (a rook on h1, a pawn on e6, and a king on e5) here — drawn with correct play, lost without it.",
       "distinctnessNote": "e-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/4K3/4p3/4k3/8/R7/8/7r w - - 0 1",
       "sideToMove": "white",
@@ -2478,7 +2478,7 @@
     {
       "id": "d-file-pawn-already-on-the-6th-critical--9",
       "name": "Level 10 — The Bold Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "Starting material: White has a rook on h1 and a king on d7, Black has a rook on a8, a pawn on d6, and a king on d5. The position holds, but only with the right idea.",
       "distinctnessNote": "d-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "r7/3K4/3p4/3k4/8/8/8/7R w - - 0 1",
       "sideToMove": "white",
@@ -2740,7 +2740,7 @@
     {
       "id": "c-file-pawn-still-on-the-4th-early-defen-11",
       "name": "Level 11 — The Steady Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White has a rook on h1 and a king on c8; Black has a rook on a1, a pawn on c4, and a king on c3 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "c-file — pawn still on the 4th (early), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "2K5/8/8/8/2p5/2k5/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -2988,7 +2988,7 @@
     {
       "id": "c-file-pawn-on-the-5th-typical-defending-10",
       "name": "Level 12 — The Sharp Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White has a rook on h1 and a king on c7; Black has a rook on a1, a pawn on c5, and a king on c4 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "c-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/2K5/8/2p5/2k5/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -3188,7 +3188,7 @@
     {
       "id": "c-file-pawn-already-on-the-6th-critical--12",
       "name": "Level 13 — The Long Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "Starting material: White has a rook on g3 and a king on c7, Black has a rook on a8, a pawn on c6, and a king on c5. The position holds, but only with the right idea.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/6R1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3499,7 +3499,7 @@
     {
       "id": "c-file-pawn-already-on-the-6th-critical--13",
       "name": "Level 14 — The Short Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White (a rook on g3 and a king on c7) faces Black (a rook on a1, a pawn on c6, and a king on c5) here — drawn with correct play, lost without it.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/2K5/2p5/2k5/8/6R1/8/r7 w - - 0 1",
       "sideToMove": "white",
@@ -3817,7 +3817,7 @@
     {
       "id": "c-file-pawn-already-on-the-6th-critical--14",
       "name": "Level 15 — The Central Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "With a rook on h3 and a king on c7 against a rook on a8, a pawn on c6, and a king on c5, White's task is to survive, not to win.",
       "distinctnessNote": "c-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/2K5/2p5/2k5/8/7R/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4072,7 +4072,7 @@
     {
       "id": "f-file-pawn-still-on-the-4th-early-defen-16",
       "name": "Level 16 — The Flanking Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "This level: White has a rook on a1 and a king on f7, Black has a rook on h1, a pawn on f4, and a king on f3 — a fortress that must be held accurately.",
       "distinctnessNote": "f-file — pawn still on the 4th (early), defending king one step from the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "8/5K2/8/8/5p2/5k2/8/R6r w - - 0 1",
       "sideToMove": "white",
@@ -4320,7 +4320,7 @@
     {
       "id": "f-file-pawn-on-the-5th-typical-defending-15",
       "name": "Level 17 — The Timely Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "With a rook on a1 and a king on f8 against a rook on h1, a pawn on f5, and a king on f4, White's task is to survive, not to win.",
       "distinctnessNote": "f-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "5K2/8/8/5p2/5k2/8/8/R6r w - - 0 1",
       "sideToMove": "white",
@@ -4568,7 +4568,7 @@
     {
       "id": "f-file-pawn-already-on-the-6th-critical--17",
       "name": "Level 18 — The Forcing Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "This level: White has a rook on a3 and a king on f7, Black has a rook on h1, a pawn on f6, and a king on f5 — a fortress that must be held accurately.",
       "distinctnessNote": "f-file — pawn already on the 6th (critical moment), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "8/5K2/5p2/5k2/8/R7/8/7r w - - 0 1",
       "sideToMove": "white",
@@ -4837,7 +4837,7 @@
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-18",
       "name": "Level 19 — The Deep Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "Starting material: White has a rook on h1 and a king on b8, Black has a rook on a1, a pawn on b5, and a king on b4. The position holds, but only with the right idea.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king already on the queening square, defending rook starts on the back rank (has to scramble to the 3rd)",
       "startFen": "1K6/8/8/1p6/1k6/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -5040,7 +5040,7 @@
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-19",
       "name": "Level 20 — The Clean Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "White (a rook on g3 and a king on b7) faces Black (a rook on a8, a pawn on b5, and a king on b4) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/6R1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5323,7 +5323,7 @@
     {
       "id": "b-file-pawn-on-the-5th-typical-defending-20",
       "name": "Level 21 — The Tactical Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "This level: White has a rook on h3 and a king on b7, Black has a rook on a8, a pawn on b5, and a king on b4 — a fortress that must be held accurately.",
       "distinctnessNote": "b-file — pawn on the 5th (typical), defending king one step from the queening square, defending rook already on the 3rd rank",
       "startFen": "r7/1K6/8/1p6/1k6/7R/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5530,7 +5530,7 @@
     {
       "id": "rook-pawn-corner",
       "name": "Level 22 — The Positional Philidor Stand",
-      "techniqueSummary": "Hold the third rank until the pawn advances, then switch to checks from behind to secure the draw.",
+      "techniqueSummary": "With a rook on b3 and a king on a1 against a rook on h8, a pawn on a5, and a king on a6, White's task is to survive, not to win.",
       "distinctnessNote": "A rook-pawn (a-file) version of the Philidor defense — the search space excluded a/h files by design, so this is the only line confirming the technique still holds right in the corner.",
       "startFen": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
       "sideToMove": "white",

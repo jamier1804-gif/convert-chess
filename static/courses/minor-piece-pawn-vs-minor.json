@@ -7,7 +7,7 @@
     {
       "id": "knight-win-b5-pawn-knights-on-d5-c7-win-4",
       "name": "Level 1 — The Straight Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a knight on d5, a pawn on b5, and a king on b3, Black has a knight on c7 and a king on a8. White forces the win from here.",
       "distinctnessNote": "b5 pawn, knights on d5/c7 (win)",
       "startFen": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -274,7 +274,7 @@
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-1",
       "name": "Level 2 — The Cross-Counter Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a knight on d4, a pawn on b4, and a king on d3; Black has a knight on c6 and a king on a7 — winning here, but only with the right technique.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -611,7 +611,7 @@
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-2",
       "name": "Level 3 — The Heavy Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a knight on d4, a pawn on b4, and a king on d3, Black has a knight on c6 and a king on b8. White forces the win from here.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "1k6/8/2n5/8/1P1N4/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -962,7 +962,7 @@
     {
       "id": "knight-win-b4-pawn-knights-on-d4-c6-win-3",
       "name": "Level 4 — The Quiet Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a knight on d4, a pawn on b4, and a king on b2) faces Black (a knight on c6 and a king on a7) in this one — a forced win if you find the plan.",
       "distinctnessNote": "b4 pawn, knights on d4/c6 (win)",
       "startFen": "8/k7/2n5/8/1P1N4/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -1299,7 +1299,7 @@
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-5",
       "name": "Level 5 — The Patient Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a knight on b4, a pawn on d4, and a king on b3; Black has a knight on c6 and a king on d8 — winning here, but only with the right technique.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/1K6/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1664,7 +1664,7 @@
     {
       "id": "knight-win-d4-pawn-knights-on-b4-c6-win-6",
       "name": "Level 6 — The Distant Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a knight on b4, a pawn on d4, and a king on d2, Black has a knight on c6 and a king on d8. White forces the win from here.",
       "distinctnessNote": "d4 pawn, knights on b4/c6 (win)",
       "startFen": "3k4/8/2n5/8/1N1P4/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -2029,7 +2029,7 @@
     {
       "id": "knight-win-d4-pawn-knights-on-f4-e6-win-7",
       "name": "Level 7 — The Narrow Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a knight on f4, a pawn on d4, and a king on d2) faces Black (a knight on e6 and a king on d8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "d4 pawn, knights on f4/e6 (win)",
       "startFen": "3k4/8/4n3/8/3P1N2/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -2415,7 +2415,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-1",
       "name": "Level 8 — The Wide Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a knight on b2, a pawn on b4, and a king on d3; Black has a knight on b6 and a king on b7 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/1k6/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -2801,7 +2801,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-2",
       "name": "Level 9 — The Hidden Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a knight on b2, a pawn on b4, and a king on d3, Black has a knight on b6 and a king on a7. The position holds, but only with the right idea.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/k7/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3173,7 +3173,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-3",
       "name": "Level 10 — The Bold Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a knight on b2, a pawn on b4, and a king on d3) faces Black (a knight on b6 and a king on c7) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "8/2k5/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3559,7 +3559,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b6-draw-4",
       "name": "Level 11 — The Steady Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "With a knight on b2, a pawn on b4, and a king on d3 against a knight on b6 and a king on b8, White's task is to survive, not to win.",
       "distinctnessNote": "b4 pawn, knights on b2/b6 (draw)",
       "startFen": "1k6/8/1n6/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3945,7 +3945,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-5",
       "name": "Level 12 — The Sharp Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "This level: White has a knight on b2, a pawn on b4, and a king on d3, Black has a knight on b7 and a king on c7 — a fortress that must be held accurately.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "8/1nk5/8/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -4331,7 +4331,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-b7-draw-6",
       "name": "Level 13 — The Long Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a knight on b2, a pawn on b4, and a king on d3; Black has a knight on b7 and a king on b8 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b4 pawn, knights on b2/b7 (draw)",
       "startFen": "1k6/1n6/8/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -4696,7 +4696,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-7",
       "name": "Level 14 — The Short Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "This level: White has a knight on b2, a pawn on b4, and a king on d3, Black has a knight on a6 and a king on b7 — a fortress that must be held accurately.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/1k6/n7/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -5082,7 +5082,7 @@
     {
       "id": "knight-draw-b4-pawn-knights-on-b2-a6-draw-8",
       "name": "Level 15 — The Central Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a knight on b2, a pawn on b4, and a king on d3; Black has a knight on a6 and a king on a7 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b4 pawn, knights on b2/a6 (draw)",
       "startFen": "8/k7/n7/8/1P6/3K4/1N6/8 w - - 0 1",
       "sideToMove": "white",
@@ -5440,7 +5440,7 @@
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-2",
       "name": "Level 16 — The Flanking Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a bishop on d4, a pawn on b4, and a king on b2) faces Black (a bishop on b6 and a king on b8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -5742,7 +5742,7 @@
     {
       "id": "bishop-win-b4-pawn-bishops-on-d4-b6-win-1",
       "name": "Level 17 — The Timely Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a bishop on d4, a pawn on b4, and a king on d3, Black has a bishop on b6 and a king on b8. White forces the win from here.",
       "distinctnessNote": "b4 pawn, bishops on d4/b6 (win)",
       "startFen": "1k6/8/1b6/8/1P1B4/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6086,7 +6086,7 @@
     {
       "id": "bishop-win-e4-pawn-bishops-on-g4-e6-win-3",
       "name": "Level 18 — The Forcing Blockade Break",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a bishop on g4, a pawn on e4, and a king on c3) faces Black (a bishop on e6 and a king on e8) in this one — a forced win if you find the plan.",
       "distinctnessNote": "e4 pawn, bishops on g4/e6 (win)",
       "startFen": "4k3/8/4b3/8/4P1B1/2K5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6423,7 +6423,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1",
       "name": "Level 19 — The Deep Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a bishop on b2, a pawn on b4, and a king on d3, Black has a bishop on b6 and a king on b7. The position holds, but only with the right idea.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/1k6/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -6809,7 +6809,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-2",
       "name": "Level 20 — The Clean Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White (a bishop on b2, a pawn on b4, and a king on d3) faces Black (a bishop on b6 and a king on a7) here — drawn with correct play, lost without it.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/k7/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -7174,7 +7174,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-3",
       "name": "Level 21 — The Tactical Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "With a bishop on b2, a pawn on b4, and a king on d3 against a bishop on b6 and a king on c7, White's task is to survive, not to win.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "8/2k5/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -7560,7 +7560,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-4",
       "name": "Level 22 — The Positional Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "This level: White has a bishop on b2, a pawn on b4, and a king on d3, Black has a bishop on b6 and a king on b8 — a fortress that must be held accurately.",
       "distinctnessNote": "b4 pawn, bishops on b2/b6 (draw)",
       "startFen": "1k6/8/1b6/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -7946,7 +7946,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-5",
       "name": "Level 23 — The Edge Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "This level: White has a bishop on b2, a pawn on b4, and a king on d3, Black has a bishop on b7 and a king on a7 — a fortress that must be held accurately.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/kb6/8/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -8304,7 +8304,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-6",
       "name": "Level 24 — The Corner Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a bishop on b2, a pawn on b4, and a king on d3; Black has a bishop on b7 and a king on c7 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "8/1bk5/8/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -8690,7 +8690,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-7",
       "name": "Level 25 — The Last-Tempo Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "Starting material: White has a bishop on b2, a pawn on b4, and a king on d3, Black has a bishop on b7 and a king on b8. The position holds, but only with the right idea.",
       "distinctnessNote": "b4 pawn, bishops on b2/b7 (draw)",
       "startFen": "1k6/1b6/8/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
@@ -9055,7 +9055,7 @@
     {
       "id": "bishop-draw-b4-pawn-bishops-on-b2-c6-draw-8",
       "name": "Level 26 — The Second-Wave Blockade",
-      "techniqueSummary": "Find whether the extra pawn can break the blockade, or whether the matching minor pieces hold the draw.",
+      "techniqueSummary": "White has a bishop on b2, a pawn on b4, and a king on d3; Black has a bishop on c6 and a king on b7 — a theoretical draw that has to be defended precisely.",
       "distinctnessNote": "b4 pawn, bishops on b2/c6 (draw)",
       "startFen": "8/1k6/2b5/8/1P6/3K4/1B6/8 w - - 0 1",
       "sideToMove": "white",
