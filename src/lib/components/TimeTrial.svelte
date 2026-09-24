@@ -577,7 +577,12 @@
     </div>
 
     <!-- Side panel — single 380px column, like Safe or Blunder -->
-    <div bind:this={panelEl} class="arena-panel" class:review-panel={phase === 'review'}>
+    <div
+      bind:this={panelEl}
+      class="arena-panel"
+      class:review-panel={phase === 'review'}
+      class:hint-visible={phase === 'playing' && hasWrongedCurrentPuzzle}
+    >
       {#if phase === 'review'}
         {@const record = drillHistory[reviewDrillIndex]}
         <div class="panel-top"><span class="header-label">Drill review</span></div>
@@ -1326,10 +1331,10 @@
     .countdown-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 58px);
       min-height: calc(100dvh - 58px);
       align-items: flex-start;
@@ -1376,6 +1381,13 @@
     .arena-panel:not(.review-panel) .hint-btn-panel,
     .arena-panel:not(.review-panel) .skip-btn,
     .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
+    .arena-panel.hint-visible .panel-action-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .arena-panel.hint-visible .hint-btn-panel,
+    .arena-panel.hint-visible .skip-btn { width: 100%; min-width: 0; }
+    .arena-panel.hint-visible .give-up-btn { grid-column: 1 / -1; }
     .arena-panel.review-panel {
       padding: 8px 10px;
       gap: 5px;
@@ -1400,10 +1412,10 @@
 
   @media (max-width: 640px) {
     .countdown-container {
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
+      --mobile-panel-height: max(230px, min(270px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
     }

@@ -1702,10 +1702,10 @@
     .page-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, min(310px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 250px)));
+      --mobile-panel-height: max(225px, min(250px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 250px)));
+      --mobile-panel-height: max(225px, min(250px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       align-items: flex-start;
       padding: 12px 0 var(--mobile-bottom-space);
       overflow-anchor: none;
@@ -1774,8 +1774,7 @@
     .result-phase > .panel-top,
     .reviewing-phase > .panel-top,
     .result-phase .stats-footer,
-    .result-phase .btn-lichess,
-    .result-phase .btn-play-through { display: none; }
+    .result-phase .btn-lichess { display: none; }
     .result-phase .run-hud { padding: 2px 0; gap: 5px; }
     .result-phase .hud-val { font-size: 1.12rem; }
     .result-phase .hud-lives { height: 18px; }
@@ -1789,6 +1788,7 @@
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .result-phase .seq-btn { width: 25px; height: 25px; }
     .result-phase .seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
+    .result-phase .btn-play-through { width: 100%; padding: 6px 10px; font-size: 0.74rem; }
     .result-phase .btn-next { padding: 8px 12px; font-size: 0.82rem; }
 
     .reviewing-phase .review-view { gap: 4px; }
