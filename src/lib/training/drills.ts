@@ -9,9 +9,15 @@
 // interleaved, category-locked, and graded pass/fail against one shared
 // mastery bar (see mastery.ts) instead of each mode's own scoring.
 
-import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+import { classifyEndgame, ENDGAME_CATEGORIES, type EndgameCategory } from '$lib/endgame/categories';
 import { CONVERT_TYPES_BY_CATEGORY, type ConvertType } from '$lib/endgame/convertIt';
 import { HOLD_TYPES_BY_CATEGORY, type HoldType } from '$lib/endgame/holdTheDraw';
+import {
+  CONVERT_CONCEPT,
+  HOLD_CONCEPT,
+  conceptFromPuzzle,
+  type EndgameConcept,
+} from '$lib/endgame/concepts';
 
 export type DrillKind = 'judge' | 'solve' | 'convert' | 'hold';
 
@@ -37,6 +43,7 @@ export interface SolveDrill {
   /** Alternating scripted moves; `auto` ones are played for you. */
   steps: { move: string; auto?: boolean }[];
   orientation: 'white' | 'black';
+  concept?: EndgameConcept | null;
 }
 
 /** Convert — you're winning, beat the engine (Finish It). */
@@ -48,6 +55,7 @@ export interface ConvertDrill {
    *  entry, so the drill opens with them having just moved (same as the mode). */
   preFen: string | null;
   moveCap: number;
+  concept?: EndgameConcept | null;
 }
 
 /** Hold — the position is a draw, defend it (Hold the Draw). */
@@ -58,6 +66,7 @@ export interface HoldDrill {
   /** As ConvertDrill.preFen — the winning side moves first. */
   preFen: string | null;
   moveCap: number;
+  concept?: EndgameConcept | null;
 }
 
 export type Drill = JudgeDrill | SolveDrill | ConvertDrill | HoldDrill;
@@ -143,6 +152,7 @@ async function loadSolve(category: EndgameCategory): Promise<SolveDrill[]> {
         fen: d.fen,
         steps: d.steps ?? [],
         orientation: d.orientation === 'black' ? 'black' : 'white',
+        concept: conceptFromPuzzle(d.themes ?? []),
       }))
       .filter((d) => d.steps.length > 0);
   } catch {
@@ -169,6 +179,7 @@ const toConvertDrill = (e: any): ConvertDrill => ({
   fen: e.fen,
   preFen: e.preFen ?? null,
   moveCap: Math.min(SESSION_MOVE_CAP, e.moveCap ?? SESSION_MOVE_CAP),
+  concept: CONVERT_CONCEPT[e.type as ConvertType] ?? null,
 });
 
 async function loadJson(url: string): Promise<any[]> {
@@ -223,6 +234,7 @@ async function loadHold(category: EndgameCategory): Promise<HoldDrill[]> {
         fen: e.fen,
         preFen: e.preFen ?? null,
         moveCap: Math.min(SESSION_MOVE_CAP, e.moveCap ?? SESSION_MOVE_CAP),
+        concept: HOLD_CONCEPT[e.archetype as HoldType] ?? null,
       }));
   } catch {
     return [];
@@ -238,6 +250,48 @@ export async function loadPools(category: EndgameCategory): Promise<DrillPools> 
     loadHold(category),
   ]);
   return { judge, solve, convert, hold };
+}
+
+/**
+ * Pools for a spaced-repetition review session: every drill whose concept
+ * is in the target set, regardless of endgame category. Judge drills
+ * (Safe-or-Blunder) aren't concept-tagged in the DB today, so they're
+ * excluded here rather than included un-filtered.
+ *
+ * Mirror-safe concepts (see MIRROR_SAFE_CONCEPTS) get colour-swapped on
+ * about half their reps, so a resurfaced position looks different from the
+ * one you missed rather than being pixel-identical.
+ */
+export async function loadPoolsForConcepts(concepts: EndgameConcept[]): Promise<DrillPools> {
+  const { MIRROR_SAFE_CONCEPTS } = await import('$lib/endgame/concepts');
+  const { mirrorFen } = await import('$lib/chess/mirrorFen');
+  const target = new Set(concepts);
+  const perCategory = await Promise.all(ENDGAME_CATEGORIES.map((c) => loadPools(c)));
+
+  const maybeMirror = <T extends { fen: string; preFen?: string | null; concept?: EndgameConcept | null }>(
+    d: T,
+  ): T => {
+    if (!d.concept || !MIRROR_SAFE_CONCEPTS.has(d.concept)) return d;
+    if (Math.random() >= 0.5) return d;
+    return { ...d, fen: mirrorFen(d.fen), preFen: d.preFen ? mirrorFen(d.preFen) : d.preFen };
+  };
+
+  // Solve drills replay a scripted move list against the ORIGINAL fen — a
+  // mirrored board would make those moves illegal — so they're filtered by
+  // concept but never mirrored.
+  const solve = perCategory
+    .flatMap((p) => p.solve)
+    .filter((d) => d.concept && target.has(d.concept));
+  const convert = perCategory
+    .flatMap((p) => p.convert)
+    .filter((d) => d.concept && target.has(d.concept))
+    .map((d) => maybeMirror(d));
+  const hold = perCategory
+    .flatMap((p) => p.hold)
+    .filter((d) => d.concept && target.has(d.concept))
+    .map((d) => maybeMirror(d));
+
+  return { judge: [], solve, convert, hold };
 }
 
 // ── The endless stream ──────────────────────────────────────────────────────

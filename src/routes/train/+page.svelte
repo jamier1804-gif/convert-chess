@@ -23,11 +23,12 @@
   import { playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { CATEGORY_LABEL, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
+  import { CATEGORY_LABEL, asEndgameCategory, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+  import { CONCEPT_INFO, asEndgameConcept } from '$lib/endgame/concepts';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
-  import { loadPools, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
+  import { loadPools, loadPoolsForConcepts, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
   import { celebratePersonalBest } from '$lib/confetti';
   import '$lib/chessground.base.css';
@@ -44,6 +45,16 @@
 
   const category: EndgameCategory =
     asEndgameCategory(get(page).url.searchParams.get('category')) ?? 'rook';
+
+  // ?concepts=philidor,opposition — a spaced-repetition review session:
+  // locked to specific weak concepts across every category, instead of one
+  // category's full mix. See ReviewDue.svelte for where this link comes from.
+  const reviewConcepts = (get(page).url.searchParams.get('concepts') ?? '')
+    .split(',')
+    .map((v) => asEndgameConcept(v.trim()))
+    .filter((v): v is NonNullable<typeof v> => v != null);
+  const isReview = reviewConcepts.length > 0;
+  const reviewLabel = reviewConcepts.map((c) => CONCEPT_INFO[c].label).join(', ');
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -198,9 +209,13 @@
 
     playSound(correct ? 'success' : 'fail');
 
-    const wasMastered = isMastered(bar);
-    const next = recordDrill(category, since, correct);
-    track('train_drill_graded', { category, kind: drill?.kind, correct, score: next.score });
+    // Review sessions span every category and aren't scored against any
+    // single category's mastery bar.
+    const wasMastered = !isReview && isMastered(bar);
+    const next = isReview ? bar : recordDrill(category, since, correct);
+    track(isReview ? 'train_review_drill_graded' : 'train_drill_graded', {
+      category, kind: drill?.kind, correct, score: next.score,
+    });
 
     // Judge drills are the only kind with server-side ground truth to grade
     // against, so they're the only ones that write an authoritative attempt.
@@ -215,9 +230,22 @@
           category,
         });
       }
+    } else if (drill && drill.concept) {
+      // Convert/hold/solve drills have no DB ground-truth row (client-graded,
+      // same as their standalone modes) but DO carry a concept — this is what
+      // feeds the spaced-repetition scheduler (see recordSkillAttempt).
+      const gameKeyForKind = { convert: 'convert-it', hold: 'hold-the-draw', solve: 'countdown' } as const;
+      recordSkillAttempt({
+        gameKey: gameKeyForKind[drill.kind],
+        contentId: drill.id,
+        answer: correct,
+        correct,
+        category: classifyEndgame(drill.fen),
+        concept: drill.concept,
+      });
     }
 
-    if (!wasMastered && isMastered(next)) {
+    if (!isReview && !wasMastered && isMastered(next)) {
       celebratePersonalBest();
       track('train_category_mastered', { category, attempts: next.attempts });
       phase = 'mastered';
@@ -492,7 +520,7 @@
   /* ───────────────────────────── mount ──────────────────────────────────── */
 
   onMount(async () => {
-    track('train_session_opened', { category });
+    track(isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
@@ -501,7 +529,7 @@
     await tick();
     if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
 
-    const pools = await loadPools(category);
+    const pools = isReview ? await loadPoolsForConcepts(reviewConcepts) : await loadPools(category);
     stream = createStream(pools);
     poolSize = stream.size;
     if (!poolSize) { phase = 'empty'; return; }
@@ -516,8 +544,13 @@
 </script>
 
 <svelte:head>
-  <title>{CATEGORY_LABEL[category]} training — ConvertChess</title>
-  <meta name="description" content="An endless themed drill session mixing judge, solve, convert, and hold rounds until you master {CATEGORY_LABEL[category].toLowerCase()}." />
+  {#if isReview}
+    <title>Review: {reviewLabel} — ConvertChess</title>
+    <meta name="description" content="A short review session for concepts you've been missing: {reviewLabel}." />
+  {:else}
+    <title>{CATEGORY_LABEL[category]} training — ConvertChess</title>
+    <meta name="description" content="An endless themed drill session mixing judge, solve, convert, and hold rounds until you master {CATEGORY_LABEL[category].toLowerCase()}." />
+  {/if}
 </svelte:head>
 <svelte:window on:keydown={keydown} />
 
@@ -529,8 +562,12 @@
       <div class="empty">
         <h1>Nothing to drill here yet</h1>
         <p>
-          We don&rsquo;t have {CATEGORY_LABEL[category].toLowerCase()} content in the pools yet.
-          Try the training area instead.
+          {#if isReview}
+            We don&rsquo;t have enough drills for {reviewLabel} yet. Try the training area instead.
+          {:else}
+            We don&rsquo;t have {CATEGORY_LABEL[category].toLowerCase()} content in the pools yet.
+            Try the training area instead.
+          {/if}
         </p>
         <a class="empty-cta" href="/">Back to training →</a>
       </div>
@@ -550,22 +587,32 @@
       </div>
 
       <div class="arena-panel">
-        <div class="mastery">
-          <div class="m-top">
-            <span class="m-label">{CATEGORY_LABEL[category]} mastery</span>
-            <span class="m-count" class:m-done={isMastered(bar)}>
-              {bar.score} / {MASTERY_TARGET}
-            </span>
+        {#if isReview}
+          <div class="mastery">
+            <div class="m-top">
+              <span class="m-label">Review: {reviewLabel}</span>
+              <span class="m-count">{sessionCorrect} / {sessionAttempts}</span>
+            </div>
+            <p class="m-hint">Positions you've been missing — get them right to push the next review further out.</p>
           </div>
-          <div class="m-track"><span class="m-fill" style="width: {pct}%"></span></div>
-          <p class="m-hint">
-            {#if isMastered(bar)}
-              Mastered. Keep going to stay sharp, or switch categories for a new focus.
-            {:else}
-              Correct drill +1 · missed drill −1. Reach {MASTERY_TARGET} to master it.
-            {/if}
-          </p>
-        </div>
+        {:else}
+          <div class="mastery">
+            <div class="m-top">
+              <span class="m-label">{CATEGORY_LABEL[category]} mastery</span>
+              <span class="m-count" class:m-done={isMastered(bar)}>
+                {bar.score} / {MASTERY_TARGET}
+              </span>
+            </div>
+            <div class="m-track"><span class="m-fill" style="width: {pct}%"></span></div>
+            <p class="m-hint">
+              {#if isMastered(bar)}
+                Mastered. Keep going to stay sharp, or switch categories for a new focus.
+              {:else}
+                Correct drill +1 · missed drill −1. Reach {MASTERY_TARGET} to master it.
+              {/if}
+            </p>
+          </div>
+        {/if}
 
         {#if drill}
           <div class="kind-row">
@@ -575,7 +622,9 @@
         {/if}
 
         {#if phase === 'loading'}
-          <p class="prompt">Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…</p>
+          <p class="prompt">
+            {#if isReview}Loading your review session…{:else}Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…{/if}
+          </p>
 
         {:else if phase === 'verdict' || phase === 'mastered'}
           <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>

@@ -104,6 +104,33 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
 
 const CONCEPT_SET = new Set<string>(ENDGAME_CONCEPTS);
 
+/**
+ * Concepts whose skill is colour-independent — a mirrored/colour-swapped
+ * version (see mirrorFen.ts) is still a valid, meaningful rep. Deliberately
+ * excludes colour-dependent archetypes like wrong-coloured-bishop and
+ * opposite-coloured-bishops, where flipping the board breaks the point of
+ * the position.
+ */
+export const MIRROR_SAFE_CONCEPTS = new Set<EndgameConcept>([
+  'opposition',
+  'triangulation',
+  'lucena',
+  'philidor',
+  'cutting-off-the-king',
+  'short-side-defense',
+]);
+
+/**
+ * Concepts with no reachable position source inside /train's pools today —
+ * only Mate Rush's procedural generator produces them, and Mate Rush isn't
+ * one of /train's drill kinds. Excluded from spaced-repetition auto-enroll
+ * until /train grows a mate kind (or these get a pool of their own).
+ */
+export const REVIEW_UNREACHABLE_CONCEPTS = new Set<EndgameConcept>([
+  'cutting-off-the-king',
+  'queen-coordination',
+]);
+
 export function asEndgameConcept(value: unknown): EndgameConcept | null {
   return typeof value === 'string' && CONCEPT_SET.has(value) ? value as EndgameConcept : null;
 }

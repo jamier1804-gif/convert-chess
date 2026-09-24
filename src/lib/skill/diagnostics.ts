@@ -5,12 +5,23 @@ import {
   type EndgameCategory,
 } from '$lib/endgame/categories';
 import type { GameKey } from '$lib/data/skills';
-import { CONCEPT_INFO, ENDGAME_CONCEPTS, type EndgameConcept } from '$lib/endgame/concepts';
+import {
+  CONCEPT_INFO,
+  ENDGAME_CONCEPTS,
+  REVIEW_UNREACHABLE_CONCEPTS,
+  type EndgameConcept,
+} from '$lib/endgame/concepts';
+import { enrollConcept, unenrollConcept, isGraduated, reviewSchedule } from '$lib/training/spacedRepetition';
+import { get } from 'svelte/store';
 
 const KEY = 'cc-endgame-evidence';
 const MAX_EVIDENCE = 1000;
 export const DIAGNOSTIC_MIN_ATTEMPTS = 8;
 export const CONCEPT_MIN_ATTEMPTS = 5;
+/** Accuracy below this, with enough attempts, auto-enrolls a concept into
+ *  the spaced-repetition queue; above it, a concept already in the queue
+ *  that's reached a late enough box graduates back out. */
+const WEAK_ACCURACY_THRESHOLD = 0.7;
 
 interface LocalEvidence {
   key: string;
@@ -110,6 +121,26 @@ export function recordLocalDiagnosticAttempt(input: {
     occurredAt: new Date().toISOString(),
   });
   try { localStorage.setItem(KEY, JSON.stringify(evidence.slice(-MAX_EVIDENCE))); } catch { /* quota */ }
+
+  const concept = input.concept;
+  if (concept && !REVIEW_UNREACHABLE_CONCEPTS.has(concept)) {
+    updateReviewEnrollment(concept, evidence);
+  }
+}
+
+/** After each attempt, enroll a newly-weak concept into the review queue,
+ *  or graduate one out once it's both accurate again and far enough along
+ *  its box progression to have demonstrated the recovery, not just guessed. */
+function updateReviewEnrollment(concept: EndgameConcept, evidence: LocalEvidence[]): void {
+  const rows = evidence.filter((item) => item.concept === concept);
+  if (rows.length < CONCEPT_MIN_ATTEMPTS) return;
+  const accuracy = rows.filter((item) => item.correct).length / rows.length;
+  const schedule = get(reviewSchedule)[concept];
+  if (accuracy < WEAK_ACCURACY_THRESHOLD) {
+    if (!schedule) enrollConcept(concept);
+    return;
+  }
+  if (schedule && isGraduated(schedule)) unenrollConcept(concept);
 }
 
 function trendFor(sequence: boolean[], minimum = DIAGNOSTIC_MIN_ATTEMPTS): 'up' | 'down' | 'flat' | null {

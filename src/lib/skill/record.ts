@@ -14,6 +14,7 @@ import type { GameKey } from '$lib/data/skills';
 import type { EndgameCategory } from '$lib/endgame/categories';
 import type { EndgameConcept } from '$lib/endgame/concepts';
 import { recordLocalDiagnosticAttempt } from './diagnostics';
+import { recordReviewOutcome } from '$lib/training/spacedRepetition';
 
 export interface SkillAttemptInput {
   gameKey: GameKey;
@@ -38,13 +39,17 @@ export interface SkillAttemptInput {
 
 export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void> {
   if (!browser) return;
+  const correct = input.correct ?? (typeof input.answer === 'boolean' ? input.answer : undefined);
   recordLocalDiagnosticAttempt({
     gameKey: input.gameKey,
     contentId: input.contentId,
     category: input.category,
     concept: input.concept,
-    correct: input.correct ?? (typeof input.answer === 'boolean' ? input.answer : undefined),
+    correct,
   });
+  if (input.concept && typeof correct === 'boolean') {
+    recordReviewOutcome(input.concept, correct);
+  }
   try {
     const { supabase } = await import('$lib/supabase');
     const { data } = await supabase.auth.getSession();

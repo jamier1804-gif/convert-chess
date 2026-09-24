@@ -2,6 +2,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
+  import ReviewDue from '$lib/components/ReviewDue.svelte';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium } from '$lib/stores/tier';
@@ -386,6 +387,8 @@
           </div>
         </section>
       </div>
+
+    <ReviewDue />
 
     <!-- ── ENDGAME ACCURACY BY TECHNIQUE ──────────────────────────────────── -->
     {#if endgameLoaded}
