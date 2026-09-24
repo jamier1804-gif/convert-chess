@@ -269,12 +269,7 @@
           <div class="bubble bubble-complete">
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
-              <strong>Lesson complete.</strong>
-              {#if nextLine}
-                <p>You’ve completed “{line?.name}”. Next up: “{nextLine.name}”.</p>
-              {:else}
-                <p>You’ve completed every lesson in this course. Now test the full technique without move-by-move coaching.</p>
-              {/if}
+              <strong>Level {currentLineIndex + 1} Complete!</strong>
             </div>
           </div>
           {#if !$currentUser}
@@ -285,7 +280,6 @@
                fresh mount so its captured line id and chess engine reset. -->
             <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
           {/if}
-          <a class="btn btn-ghost" href="/courses/{courseId}">Course overview</a>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
             <img class="bubble-avatar" src="/logo1.png" alt="" />
