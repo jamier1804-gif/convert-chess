@@ -28,7 +28,7 @@
     const streakToastShown = localStorage.getItem('streak-toast-shown');
     if (streakToastShown !== todayKey) {
       const streak = computeLoginStreak(getStore(loginDates));
-      if (streak >= 2) pushToast('🔥', `${streak}-day streak — keep it going!`);
+      if (streak >= 2) pushToast('streak', `${streak}-day streak — keep it going!`);
       localStorage.setItem('streak-toast-shown', todayKey);
     }
 

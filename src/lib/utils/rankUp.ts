@@ -38,7 +38,7 @@ export async function checkRankUpAndNotify(mode: string): Promise<void> {
       : passed === 1
         ? `You climbed to #${userRank} this week!`
         : `You passed ${passed} players — now #${userRank} this week!`;
-    pushToast('📈', text);
+    pushToast('rank-up', text);
   }
   localStorage.setItem(key, String(userRank));
 }
