@@ -80,6 +80,7 @@
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
+  let panelEl: HTMLDivElement | null = null;
   let stockfish: StockfishClient | null = null;
   let engineReady = false;
   let engineFailed = false;
@@ -185,6 +186,13 @@
   // during normal defender replies, so the UI can say "Black moves first"
   // instead of "Stockfish is defending" (which would be a lie here).
   let awaitingOpeningMove = false;
+
+  async function resetPanelScroll() {
+    await tick();
+    if (panelEl) panelEl.scrollTop = 0;
+  }
+
+  $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? CONVERT_CONFIGS[currentType] : null;
   $: timeRemainingSecs = currentConfig ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
@@ -863,7 +871,7 @@
       </div>
     </div>
 
-    <div class="arena-panel">
+    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <span class="header-label">Convert It</span>
         {#if phase === 'playing' || phase === 'round-end'}
@@ -1125,5 +1133,23 @@
       overflow-anchor: none;
       order: 1;
     }
+    .arena-panel.round-end-panel {
+      padding: 9px 12px;
+      gap: 5px;
+      overflow-y: hidden;
+    }
+    .round-end-panel .panel-top { display: none; }
+    .round-end-panel .ci-type-tag { padding: 2px 7px; font-size: 0.66rem; }
+    .round-end-panel .ci-move-count { font-size: 0.68rem; }
+    .round-end-panel .ci-outcome { font-size: 1.08rem; line-height: 1.1; }
+    .round-end-panel .ci-slip { font-size: 0.72rem; line-height: 1.25; margin: 1px 0; }
+    .round-end-panel .ci-seq-controls { gap: 3px; margin-top: 1px; }
+    .round-end-panel .ci-seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
+    .round-end-panel .ci-seq-btn { width: 25px; height: 25px; }
+    .round-end-panel .ci-seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
+    .round-end-panel .ci-analysis-hint { display: none; }
+    .round-end-panel .ci-round-score { font-size: 1.3rem; line-height: 1; margin-top: 1px; }
+    .round-end-panel .ci-spacer { min-height: 0; }
+    .round-end-panel .ci-primary { padding: 8px 12px; font-size: 0.82rem; }
   }
 </style>

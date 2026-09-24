@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -201,6 +201,7 @@
 
   // Board state
   let boardEl: HTMLDivElement | null = null;
+  let panelEl: HTMLDivElement | null = null;
   let isSuccess = false;
   let isFailed = false;
   let currentOrientation: 'white' | 'black' = 'white';
@@ -604,6 +605,13 @@
   // the proposed move and its punishing line, jump between drills.
   let reviewing = false;
   let reviewIdx = 0;
+
+  async function resetPanelScroll() {
+    await tick();
+    if (panelEl) panelEl.scrollTop = 0;
+  }
+
+  $: if (phase === 'result' || reviewing) void resetPanelScroll();
   let revMoves: SequenceMove[] = [];
   let revFens: string[] = [];
   let revStep = 0;
@@ -897,7 +905,13 @@
     </div>
 
     <!-- Panel column -->
-    <div class="arena-panel" class:question-phase={phase === 'question' && !!drill && !reviewing}>
+    <div
+      bind:this={panelEl}
+      class="arena-panel"
+      class:question-phase={phase === 'question' && !!drill && !reviewing}
+      class:result-phase={phase === 'result' && !reviewing}
+      class:reviewing-phase={reviewing}
+    >
       <div class="panel-top">
         <span class="header-label">Safe or Blunder?</span>
         {#if started && !runOver && !loading && !loadError}
@@ -1723,6 +1737,44 @@
       overflow-anchor: none;
       order: 1;
     }
+    .arena-panel.result-phase,
+    .arena-panel.reviewing-phase {
+      padding: 8px 10px;
+      gap: 5px;
+      overflow-y: hidden;
+    }
+    .arena-panel.reviewing-phase { overflow-y: auto; }
+    .result-phase > .panel-top,
+    .reviewing-phase > .panel-top,
+    .result-phase .stats-footer,
+    .result-phase .btn-lichess,
+    .result-phase .btn-play-through { display: none; }
+    .result-phase .run-hud { padding: 2px 0; gap: 5px; }
+    .result-phase .hud-val { font-size: 1.12rem; }
+    .result-phase .hud-lives { height: 18px; }
+    .result-phase .heart { width: 16px; height: 16px; }
+    .result-phase .result-card { padding: 6px 9px; gap: 3px; }
+    .result-phase .result-title { font-size: 0.82rem; }
+    .result-phase .result-refutation { font-size: 0.72rem; }
+    .result-phase .result-pattern-header,
+    .result-phase .result-explanation { display: none; }
+    .result-phase .seq-controls { gap: 3px; }
+    .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
+    .result-phase .seq-btn { width: 25px; height: 25px; }
+    .result-phase .seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
+    .result-phase .btn-next { padding: 8px 12px; font-size: 0.82rem; }
+
+    .reviewing-phase .review-view { gap: 4px; }
+    .reviewing-phase .rv-info { padding: 6px 9px; gap: 3px; }
+    .reviewing-phase .rv-explain {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+    .reviewing-phase .rv-steps,
+    .reviewing-phase .rv-nav { margin-top: 0; }
     .seq-nav { justify-content: center; }
   }
 </style>

@@ -56,8 +56,16 @@
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
+  let panelEl: HTMLDivElement | null = null;
   let stockfish: StockfishClient | null = null;
   let engineReady = false;
+
+  async function resetPanelScroll() {
+    await tick();
+    if (panelEl) panelEl.scrollTop = 0;
+  }
+
+  $: if (phase === 'round-end') void resetPanelScroll();
 
   let roundIdx = 0;
   let roundPlan: { type: EndgameType; defenderPiece: DefenderPiece | null }[] = [];
@@ -508,7 +516,7 @@
       </div>
     </div>
 
-    <div class="arena-panel">
+    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <span class="header-label">Mate Rush</span>
         {#if phase === 'playing' || phase === 'round-end'}
@@ -703,5 +711,23 @@
       overflow-anchor: none;
       order: 1;
     }
+    .arena-panel.round-end-panel {
+      padding: 9px 12px;
+      gap: 5px;
+      overflow-y: hidden;
+    }
+    .round-end-panel .panel-top { padding-bottom: 5px; }
+    .round-end-panel .mr-outcome { font-size: 1.05rem; line-height: 1.1; }
+    .round-end-panel .mr-reveal-detail {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px 10px;
+      padding: 4px 8px;
+    }
+    .round-end-panel .mr-rd-row { padding: 2px 0; border: none; font-size: 0.72rem; gap: 5px; }
+    .round-end-panel .mr-rd-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .round-end-panel .mr-round-score { font-size: 1.3rem; line-height: 1; }
+    .round-end-panel .mr-spacer { min-height: 0; }
+    .round-end-panel .mr-primary { padding: 8px 12px; font-size: 0.82rem; }
   }
 </style>

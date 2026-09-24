@@ -33,6 +33,7 @@
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
+  let panelEl: HTMLDivElement | null = null;
 
   type Phase = 'lobby' | 'playing' | 'results' | 'review';
   let phase: Phase = 'lobby';
@@ -416,6 +417,7 @@
     reviewStepIndex = -1;
     phase = 'review';
     await tick();
+    if (panelEl) panelEl.scrollTop = 0;
     loadReviewDrill(0);
   }
 
@@ -575,7 +577,7 @@
     </div>
 
     <!-- Side panel — single 380px column, like Safe or Blunder -->
-    <div class="arena-panel">
+    <div bind:this={panelEl} class="arena-panel" class:review-panel={phase === 'review'}>
       {#if phase === 'review'}
         {@const record = drillHistory[reviewDrillIndex]}
         <div class="panel-top"><span class="header-label">Drill review</span></div>
@@ -1360,6 +1362,21 @@
       overscroll-behavior: contain;
       overflow-anchor: none;
     }
+    .arena-panel.review-panel {
+      padding: 8px 10px;
+      gap: 5px;
+      overflow-y: auto;
+    }
+    .review-panel > .panel-top,
+    .review-panel .review-drill-list,
+    .review-panel .rdi-orientation,
+    .review-panel .rdi-stats-row { display: none; }
+    .review-panel .review-drill-info { padding: 7px 9px; gap: 3px; }
+    .review-panel .solution-step-nav { padding: 5px 8px; }
+    .review-panel .step-arrow-btn { width: 28px; height: 28px; }
+    .review-panel .review-nav { margin-top: 0; }
+    .review-panel .rev-nav-btn { padding: 5px 9px; }
+    .review-panel .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
 
     .give-up-btn { padding: 12px; font-size: 0.85rem; }
     .skip-btn { padding: 12px; font-size: 0.85rem; }
