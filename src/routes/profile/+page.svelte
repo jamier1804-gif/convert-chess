@@ -404,65 +404,17 @@
             </div>
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start review →</a>
           </div>
-        {:else if endgameWeakestStat}
-          <div class="eg-callout">
-            <div class="eg-callout-copy">
-              <span class="eg-callout-k">Recommended next course</span>
-              <span class="eg-callout-v">{endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try</span>
-            </div>
-            <a class="eg-course-cta" href="/courses/{endgameWeakestStat.courseId}">
-              Try {endgameWeakestStat.courseTitle} →
-            </a>
-          </div>
-        {:else}
-          <div class="eg-callout eg-callout-muted">
-            <span class="eg-callout-k">Recommended next course</span>
-            <span class="eg-callout-v">Not enough data yet</span>
-          </div>
         {/if}
 
-        {#if $isPremium}
-          <div class="eg-rows">
-            {#each endgameStats as c (c.concept)}
-              <div class="eg-row" class:eg-weak={c.enoughData && c.concept === endgameWeakest} class:eg-thin={!c.enoughData}>
-              <span class="eg-label">
-                {c.label}
-                {#if c.enoughData && c.concept === endgameWeakest}<span class="eg-flag">weakest</span>{/if}
-              </span>
-              <div class="eg-bar-bg">
-                {#if c.accuracy != null}
-                  <div class="eg-bar" style="width: {c.accuracy}%"></div>
-                {/if}
-              </div>
-              {#if c.enoughData}
-                <span class="eg-val">
-                  {#if c.trend === 'up'}<span class="eg-trend up" title="improving">▲</span>
-                  {:else if c.trend === 'down'}<span class="eg-trend down" title="slipping">▼</span>
-                  {:else}<span class="eg-trend flat" title="steady">–</span>{/if}
-                  {c.accuracy}%
-                  <span class="eg-n">{c.correct}/{c.attempts}</span>
-                </span>
-              {:else}
-                <span class="eg-val eg-val-thin">
-                  {#if c.attempts === 0}
-                    no attempts yet
-                  {:else}
-                    {endgameMinAttempts - c.attempts} more to go
-                  {/if}
-                  <span class="eg-n">{c.attempts}/{endgameMinAttempts}</span>
-                </span>
-              {/if}
-              </div>
-            {/each}
-          </div>
+        {#if endgameWeakestStat}
+          <p class="eg-summary">
+            Across your training, your weakest endgame skill is <strong>{endgameWeakestStat.label}</strong>
+            ({endgameWeakestStat.accuracy}% first try).
+            <a href="/courses/{endgameWeakestStat.courseId}">Try {endgameWeakestStat.courseTitle} →</a>
+            or <a href="/train?concepts={endgameWeakestStat.concept}">play a personalised training pack →</a>
+          </p>
         {:else}
-          <div class="eg-premium-lock">
-            <div>
-              <strong>See every technique, trend, and accuracy breakdown</strong>
-              <span>Your weakest-course recommendation stays free. Premium unlocks the complete diagnosis.</span>
-            </div>
-            <a href="/pricing">Unlock full diagnosis →</a>
-          </div>
+          <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
         {/if}
       </section>
     {/if}
@@ -816,44 +768,21 @@
     color: #ffb454;
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
-  .eg-premium-lock { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; padding: 18px; border: 1px solid #303b22; border-radius: 14px; background: #10150d; }
-  .eg-premium-lock div { display: flex; flex-direction: column; gap: 5px; }
-  .eg-premium-lock strong { color: #dcebb8; font-size: .9rem; }
-  .eg-premium-lock span { color: #8d8a82; font-size: .8rem; }
-  .eg-premium-lock a { color: #44cc44; font-size: .82rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
   .eg-course-cta {
     flex-shrink: 0; padding: 9px 13px; border-radius: 9px; text-decoration: none;
     background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
   }
   .eg-course-cta:hover { background: #56d67d; }
-  .eg-callout-muted { background: rgba(255, 255, 255, 0.03); border-color: #2e2e33; }
-  .eg-callout-muted .eg-callout-k { color: #8a8a92; }
-  .eg-callout-muted .eg-callout-v { color: #9a9aa2; font-weight: 600; }
 
-  .eg-rows { display: flex; flex-direction: column; gap: 10px; }
-  .eg-row { display: grid; grid-template-columns: 180px 1fr auto; align-items: center; gap: 14px; }
-  .eg-label { font-size: 0.9rem; font-weight: 700; color: #cfcfd4; display: flex; align-items: center; gap: 8px; }
-  .eg-flag {
-    font-size: 0.6rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
-    color: #ffb454; background: rgba(255, 180, 84, 0.14); border: 1px solid rgba(255, 180, 84, 0.35);
-    border-radius: 10px; padding: 2px 6px;
-  }
-  .eg-bar-bg { height: 8px; background: #26252280; border-radius: 8px; overflow: hidden; }
-  .eg-bar { height: 100%; background: #44cc44; border-radius: 8px; transition: width 0.3s; }
-  .eg-row.eg-weak .eg-bar { background: #ffb454; }
-  .eg-row.eg-thin { opacity: 0.62; }
-  .eg-val { font-size: 0.85rem; font-weight: 800; color: #fff; white-space: nowrap; }
-  .eg-val-thin { font-size: 0.78rem; font-weight: 700; color: #8a8a92; }
-  .eg-n { font-size: 0.72rem; font-weight: 700; color: #7d7d84; margin-left: 6px; }
-  .eg-trend { font-size: 0.7rem; margin-right: 4px; vertical-align: 1px; }
-  .eg-trend.up { color: #44cc44; }
-  .eg-trend.down { color: #ff6b6b; }
-  .eg-trend.flat { color: #7d7d84; }
+  .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
+  .eg-summary strong { color: #ffb454; }
+  .eg-summary a { color: #43c76a; font-weight: 700; text-decoration: none; }
+  .eg-summary a:hover { text-decoration: underline; }
+  .eg-summary-muted { color: #8a8a92; }
+
   @media (max-width: 560px) {
     .eg-callout { align-items: stretch; flex-direction: column; }
     .eg-course-cta { text-align: center; }
-    .eg-row { grid-template-columns: 110px 1fr auto; gap: 10px; }
-    .eg-label { font-size: 0.82rem; }
   }
   .gs-intro { margin: -10px 0 18px; color: #8f8c85; font-size: 0.86rem; }
   .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
