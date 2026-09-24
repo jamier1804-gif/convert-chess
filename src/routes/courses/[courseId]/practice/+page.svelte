@@ -353,7 +353,7 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  .page { min-height: 100vh; min-height: 100dvh; background: #0a0a09; display: flex; flex-direction: column; }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
@@ -375,8 +375,8 @@
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
 
-  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; }
-  .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #a78bfa; }
+  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; min-width: 0; }
+  .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #a78bfa; min-width: 0; overflow-wrap: anywhere; }
   .lesson-count { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
 
   .status-line { color: #8f8c85; font-size: 0.9rem; }
@@ -405,14 +405,22 @@
   .hint-btn { margin-top: auto; }
 
   @media (max-width: 1000px) {
-    /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
-       coach-text box changing height between moves visibly shifts the
-       board vertically to stay centered around the new total height. */
-    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
-    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; order: 2; }
-    /* Coach text above the board on mobile — see the identical comment in
-       courses/[courseId]/[lineId]/learn/+page.svelte. */
-    .arena-panel { order: 1; }
+    /* See the identical, more fully-commented block in
+       courses/[courseId]/[lineId]/learn/+page.svelte for why each of these
+       is here — width/margin pinning (horizontal drift from content-sized
+       grid items), svh + safe-area (iOS toolbar), min-height (vertical
+       jitter from the hint toggle within the default phase). */
+    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; width: 100%; max-width: 480px; }
+    .arena-board-container {
+      width: min(92vw, 58svh);
+      height: min(92vw, 58svh);
+      padding: 16px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      order: 2;
+      min-width: 0;
+    }
+    .arena-panel { order: 1; min-width: 0; min-height: 220px; }
     .bubble { min-height: 80px; }
+    .bubble-text { overflow-wrap: anywhere; }
   }
 </style>

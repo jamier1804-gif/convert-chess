@@ -310,7 +310,12 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  /* dvh after vh (not instead of) — iOS Safari's vh is the LARGEST possible
+     viewport (toolbar hidden), so 100vh reserves more height than is
+     actually visible whenever the toolbar is showing. dvh tracks the real,
+     current visual viewport; browsers that don't understand it just ignore
+     this second declaration and keep the vh one. */
+  .page { min-height: 100vh; min-height: 100dvh; background: #0a0a09; display: flex; flex-direction: column; }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
@@ -329,8 +334,16 @@
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
 
-  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
-  .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; }
+  .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-width: 0; }
+  /* min-width: 0 + overflow-wrap: a flex child's default min-width is its
+     content's own natural width, not 0 — a long lesson name (levels range
+     from "Level 1" to "Level 12 — The Sharp Key-Square Hold") could refuse
+     to shrink and force this row, then the grid around it, wider than the
+     viewport. That's the actual mechanism behind the reported horizontal
+     shift: body has overflow-x: hidden (see app.html), which crops that
+     overflow on the right rather than preventing it, so the whole board
+     reads as shifted left on longer-named levels. */
+  .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
@@ -370,15 +383,38 @@
   @media (max-width: 1000px) {
     /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
        coach-text box changing height between moves visibly shifts the
-       board vertically to stay centered around the new total height. */
-    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
-    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; order: 2; }
+       board vertically to stay centered around the new total height.
+       width/max-width: pinned instead of content-sized — without this the
+       grid's own box could grow with whatever its widest child needed that
+       render (see the .lesson-name comment above), which is what let the
+       whole board drift horizontally between states. */
+    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; width: 100%; max-width: 480px; }
+    .arena-board-container {
+      /* svh, not vh: vh is iOS Safari's LARGEST possible viewport (toolbar
+         hidden), so a board sized off it can be taller than what's actually
+         on screen once the toolbar is showing — the reported "off the
+         bottom, especially Level 3" bug. svh is the smallest/guaranteed
+         visible height, a safe bound to size against. */
+      width: min(92vw, 58svh);
+      height: min(92vw, 58svh);
+      padding: 16px;
+      /* Keeps the bottom rank from sitting under Safari's floating toolbar
+         — inert on anything else, and a no-op without viewport-fit=cover
+         in app.html's <meta viewport>, which is now set. */
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      order: 2;
+      min-width: 0;
+    }
     /* Coach text above the board on mobile, read before you look at the
-       board rather than after — matches how chessreps lays this out. A
-       min-height on the bubble itself (not here) keeps this from
-       reintroducing the same board-jitter the margin fix above solved,
-       since the board now sits BELOW whatever height this panel takes. */
-    .arena-panel { order: 1; }
-    .bubble { min-height: 92px; }
+       board rather than after — matches how chessreps lays this out.
+       min-height reserves the footprint of the normal play loop (lesson
+       head + a bubble with a checkpoint tag, hint line, and visual note,
+       plus the hint button) so cycling through prompt → wrong → hint states
+       doesn't change the panel's total height and push the board (below
+       it) up and down. The "Lesson complete" screen is a genuinely
+       different, one-off state — deliberately not capped to this. */
+    .arena-panel { order: 1; min-width: 0; min-height: 300px; }
+    .bubble { min-height: 96px; }
+    .bubble-text { overflow-wrap: anywhere; }
   }
 </style>
