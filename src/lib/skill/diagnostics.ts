@@ -15,7 +15,7 @@ import { enrollConcept, unenrollConcept, isGraduated, reviewSchedule } from '$li
 import { get } from 'svelte/store';
 
 const KEY = 'cc-endgame-evidence';
-const MAX_EVIDENCE = 1000;
+export const MAX_EVIDENCE = 1000;
 export const DIAGNOSTIC_MIN_ATTEMPTS = 8;
 export const CONCEPT_MIN_ATTEMPTS = 5;
 /** Accuracy below this, with enough attempts, auto-enrolls a concept into
@@ -23,7 +23,7 @@ export const CONCEPT_MIN_ATTEMPTS = 5;
  *  that's reached a late enough box graduates back out. */
 const WEAK_ACCURACY_THRESHOLD = 0.7;
 
-interface LocalEvidence {
+export interface LocalEvidence {
   key: string;
   gameKey: GameKey;
   category: EndgameCategory;
@@ -91,7 +91,7 @@ export const COURSE_RECOMMENDATION: Record<EndgameCategory, CourseRecommendation
   },
 };
 
-function readEvidence(): LocalEvidence[] {
+export function readEvidence(): LocalEvidence[] {
   if (!browser) return [];
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? '[]');
@@ -121,11 +121,19 @@ export function recordLocalDiagnosticAttempt(input: {
     occurredAt: new Date().toISOString(),
   });
   try { localStorage.setItem(KEY, JSON.stringify(evidence.slice(-MAX_EVIDENCE))); } catch { /* quota */ }
+  import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
 
   const concept = input.concept;
   if (concept && !REVIEW_UNREACHABLE_CONCEPTS.has(concept)) {
     updateReviewEnrollment(concept, evidence);
   }
+}
+
+/** Overwrite the evidence log wholesale — used only by cross-device sync to
+ *  apply a merged server blob, never by normal attempt recording. */
+export function replaceEvidence(evidence: LocalEvidence[]): void {
+  if (!browser) return;
+  try { localStorage.setItem(KEY, JSON.stringify(evidence.slice(-MAX_EVIDENCE))); } catch { /* quota */ }
 }
 
 /** After each attempt, enroll a newly-weak concept into the review queue,

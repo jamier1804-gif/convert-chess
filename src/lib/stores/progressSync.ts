@@ -11,6 +11,8 @@
 import { get } from 'svelte/store';
 import { browser } from '$app/environment';
 import { loginDates } from './progress';
+import { reviewSchedule, replaceSchedule, type StoredSchedule } from '$lib/training/spacedRepetition';
+import { readEvidence, replaceEvidence, MAX_EVIDENCE, type LocalEvidence } from '$lib/skill/diagnostics';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -61,6 +63,8 @@ interface ProgressBlob {
   modeHistory?: ModeHistory;
   courses?: Record<string, unknown>;
   courseResume?: CourseResume | null;
+  reviewSchedule?: StoredSchedule;
+  evidence?: LocalEvidence[];
 }
 
 interface CourseResume { href: string; at: string; }
@@ -79,6 +83,40 @@ export function mergeCourseResume(local: CourseResume | null, server: CourseResu
   if (!local) return server;
   if (!server) return local;
   return Date.parse(local.at) >= Date.parse(server.at) ? local : server;
+}
+
+// Evidence is a flat array of {key, ...} attempt records — dedupe by key
+// (same dedupe the local writer already does) rather than a Set-based union,
+// which would treat two objects with identical content as distinct, and
+// re-cap to MAX_EVIDENCE so the merge can't grow the blob unbounded.
+export function mergeEvidence(local: LocalEvidence[], server: LocalEvidence[]): LocalEvidence[] {
+  const byKey = new Map<string, LocalEvidence>();
+  for (const e of local ?? []) if (e && typeof e.key === 'string') byKey.set(e.key, e);
+  for (const e of server ?? []) if (e && typeof e.key === 'string') byKey.set(e.key, e);
+  return Array.from(byKey.values())
+    .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt))
+    .slice(-MAX_EVIDENCE);
+}
+
+// Per-concept schedule state isn't safely mergeable field-by-field (e.g.
+// Math.max-ing `box` while keeping a stale `dueAt` from the other side would
+// desync the two) — for each concept, keep whichever side reviewed it most
+// recently, since that device holds the truer state.
+export function mergeReviewSchedule(local?: StoredSchedule, server?: StoredSchedule): StoredSchedule {
+  const l = local?.concepts ?? {};
+  const s = server?.concepts ?? {};
+  const out: StoredSchedule['concepts'] = {};
+  const keys = new Set([...Object.keys(l), ...Object.keys(s)]) as Set<keyof typeof l>;
+  for (const k of keys) {
+    const a = l[k];
+    const b = s[k];
+    if (!a) { out[k] = b; continue; }
+    if (!b) { out[k] = a; continue; }
+    const aTime = Date.parse(a.lastReviewedAt ?? a.enrolledAt);
+    const bTime = Date.parse(b.lastReviewedAt ?? b.enrolledAt);
+    out[k] = bTime > aTime ? b : a;
+  }
+  return { version: 1, concepts: out };
 }
 
 // Arrays of {t, v} points need dedupe-by-timestamp + re-cap to the most
@@ -109,6 +147,8 @@ export function buildProgressBlob(): ProgressBlob {
     modeHistory:    readModeHistory(),
     courses:        (readJson(COURSE_PROGRESS_KEY) as Record<string, unknown> | null) ?? {},
     courseResume:   readCourseResume(),
+    reviewSchedule: { version: 1, concepts: get(reviewSchedule) },
+    evidence:       readEvidence(),
   };
 }
 
@@ -153,6 +193,12 @@ function applyBlob(blob: ProgressBlob): void {
   if (blob.courseResume && typeof blob.courseResume.href === 'string' && typeof blob.courseResume.at === 'string') {
     try { localStorage.setItem(COURSE_RESUME_KEY, JSON.stringify(blob.courseResume)); } catch { /* quota */ }
   }
+  if (blob.reviewSchedule?.concepts && typeof blob.reviewSchedule.concepts === 'object') {
+    replaceSchedule(blob.reviewSchedule.concepts);
+  }
+  if (Array.isArray(blob.evidence)) {
+    replaceEvidence(blob.evidence);
+  }
   window.dispatchEvent(new CustomEvent('cc-progress-synced'));
 }
 
@@ -173,6 +219,8 @@ export async function pullProgress(): Promise<void> {
         // whatever it produced for this field with the dedicated merge.
         merged.modeHistory = mergeModeHistory(local.modeHistory ?? {}, server.modeHistory ?? {});
         merged.courseResume = mergeCourseResume(local.courseResume ?? null, server.courseResume ?? null);
+        merged.reviewSchedule = mergeReviewSchedule(local.reviewSchedule, server.reviewSchedule);
+        merged.evidence = mergeEvidence(local.evidence ?? [], server.evidence ?? []);
         applyBlob(merged);
       }
     }

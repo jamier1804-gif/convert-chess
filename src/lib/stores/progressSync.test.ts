@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mergeProgress, mergeModeHistory, mergeCourseResume } from './progressSync';
+import { mergeProgress, mergeModeHistory, mergeCourseResume, mergeEvidence, mergeReviewSchedule } from './progressSync';
 
 // mergeProgress is the correctness-critical piece: when a user signs in on a
 // device that already has local progress, it must UNION local with the server
@@ -103,5 +103,58 @@ describe('mergeModeHistory — per-mode trend history union', () => {
   it('handles missing/empty sides', () => {
     expect(mergeModeHistory({}, {})).toEqual({});
     expect(mergeModeHistory({ x: [{ t: '2026-01-01T00:00:00.000Z', v: 1 }] }, {})).toEqual({ x: [{ t: '2026-01-01T00:00:00.000Z', v: 1 }] });
+  });
+});
+
+// mergeEvidence dedupes by `key` (the same dedupe recordLocalDiagnosticAttempt
+// applies locally) rather than a Set-based union, since two attempt records
+// with identical content are still logically the same attempt.
+describe('mergeEvidence — spaced-repetition evidence union', () => {
+  const mk = (key: string, occurredAt: string, correct = true) => ({
+    key, gameKey: 'hold-the-draw' as const, category: 'rook' as const, concept: 'philidor' as const, correct, occurredAt,
+  });
+
+  it('unions both sides, deduped by key, sorted ascending by time', () => {
+    const local = [mk('a', '2026-09-01T00:00:00.000Z'), mk('b', '2026-09-03T00:00:00.000Z')];
+    const server = [mk('b', '2026-09-03T00:00:00.000Z'), mk('c', '2026-09-02T00:00:00.000Z')];
+    const m = mergeEvidence(local, server);
+    expect(m.map((e) => e.key)).toEqual(['a', 'c', 'b']);
+  });
+
+  it('re-caps to MAX_EVIDENCE after merging', () => {
+    const local = Array.from({ length: 800 }, (_, i) => mk(`local-${i}`, `2026-01-${String((i % 28) + 1).padStart(2, '0')}T00:00:00.000Z`));
+    const server = Array.from({ length: 800 }, (_, i) => mk(`server-${i}`, `2026-02-${String((i % 28) + 1).padStart(2, '0')}T00:00:00.000Z`));
+    const m = mergeEvidence(local, server);
+    expect(m.length).toBe(1000);
+  });
+
+  it('handles missing/empty sides', () => {
+    expect(mergeEvidence([], [])).toEqual([]);
+    expect(mergeEvidence([mk('a', '2026-09-01T00:00:00.000Z')], [])).toHaveLength(1);
+  });
+});
+
+// mergeReviewSchedule keeps whichever side reviewed a concept most recently,
+// rather than merging box/dueAt independently — mixing fields from two
+// devices could desync a concept's box from its dueAt.
+describe('mergeReviewSchedule — per-concept "most recently reviewed wins"', () => {
+  it('keeps the more recently reviewed side for a shared concept', () => {
+    const local = { version: 1, concepts: { philidor: { box: 1, dueAt: '2026-09-05', lastReviewedAt: '2026-09-01T00:00:00.000Z', enrolledAt: '2026-08-01T00:00:00.000Z' } } };
+    const server = { version: 1, concepts: { philidor: { box: 3, dueAt: '2026-09-20', lastReviewedAt: '2026-09-04T00:00:00.000Z', enrolledAt: '2026-08-01T00:00:00.000Z' } } };
+    const m = mergeReviewSchedule(local, server);
+    expect(m.concepts.philidor).toEqual(server.concepts.philidor);
+  });
+
+  it('keeps concepts that only exist on one side', () => {
+    const local = { version: 1, concepts: { opposition: { box: 0, dueAt: '2026-09-05', lastReviewedAt: null, enrolledAt: '2026-09-01T00:00:00.000Z' } } };
+    const server = { version: 1, concepts: { lucena: { box: 2, dueAt: '2026-09-10', lastReviewedAt: null, enrolledAt: '2026-09-01T00:00:00.000Z' } } };
+    const m = mergeReviewSchedule(local, server);
+    expect(Object.keys(m.concepts).sort()).toEqual(['lucena', 'opposition']);
+  });
+
+  it('handles missing/undefined sides', () => {
+    expect(mergeReviewSchedule(undefined, undefined)).toEqual({ version: 1, concepts: {} });
+    const server = { version: 1, concepts: { lucena: { box: 2, dueAt: '2026-09-10', lastReviewedAt: null, enrolledAt: '2026-09-01T00:00:00.000Z' } } };
+    expect(mergeReviewSchedule(undefined, server)).toEqual(server);
   });
 });

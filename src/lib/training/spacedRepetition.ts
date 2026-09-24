@@ -38,7 +38,7 @@ export interface ConceptSchedule {
 
 type ScheduleMap = Partial<Record<EndgameConcept, ConceptSchedule>>;
 
-interface StoredSchedule {
+export interface StoredSchedule {
   version: number;
   concepts: ScheduleMap;
 }
@@ -63,6 +63,7 @@ function load(): ScheduleMap {
 }
 
 const store = writable<ScheduleMap>(load());
+let hydrated = false;
 store.subscribe((v) => {
   if (!browser) return;
   try {
@@ -71,7 +72,19 @@ store.subscribe((v) => {
   } catch {
     /* quota / disabled — in-memory only */
   }
+  // Skip the write this subscribe fires on module load (the initial value
+  // read straight back out) — only real changes should trigger a sync push.
+  if (hydrated) {
+    import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
+  }
+  hydrated = true;
 });
+
+/** Overwrite the schedule wholesale — used only by cross-device sync to
+ *  apply a merged server blob, never by normal enroll/review calls. */
+export function replaceSchedule(map: ScheduleMap): void {
+  store.set(map);
+}
 
 export const reviewSchedule = { subscribe: store.subscribe };
 
