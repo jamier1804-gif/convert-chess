@@ -39,12 +39,18 @@
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
 
   let boardEl: HTMLDivElement | null = null;
+  let panelEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
   let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
   let wrongAttempts = 0;
   let visualNote: string | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  async function resetPanelScroll() {
+    await tick();
+    panelEl?.scrollTo({ top: 0 });
+  }
 
   function waitForAuth(): Promise<void> {
     if (!get(authLoading)) return Promise.resolve();
@@ -76,6 +82,7 @@
     const next = currentStep();
     if (!next) {
       phase = 'complete';
+      void resetPanelScroll();
       celebrateLessonComplete();
       if (line) {
         markLearnComplete(courseId, lineId);
@@ -97,6 +104,7 @@
     visualNote = visuals?.note ?? null;
     engine.enableUserMoves();
     phase = 'prompt';
+    void resetPanelScroll();
   }
 
   async function onUserMove(orig: string, dest: string) {
@@ -110,6 +118,7 @@
       engine.disableUserMoves();
       wrongAttempts++;
       phase = 'wrong';
+      void resetPanelScroll();
       playSound('fail');
       await delay(700);
       if (currentStep() === step) {
@@ -249,7 +258,7 @@
         </div>
       </div>
 
-      <div class="arena-panel">
+      <div class="arena-panel" bind:this={panelEl}>
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">{userStepNumber} / {userSteps.length}</span>
@@ -315,7 +324,10 @@
      actually visible whenever the toolbar is showing. dvh tracks the real,
      current visual viewport; browsers that don't understand it just ignore
      this second declaration and keep the vh one. */
-  .page { min-height: 100vh; min-height: 100dvh; background: #0a0a09; display: flex; flex-direction: column; }
+  .page {
+    min-height: 100vh; min-height: 100dvh; background: #0a0a09;
+    display: flex; flex-direction: column; overflow-anchor: none;
+  }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
@@ -381,40 +393,38 @@
   .btn-ghost:hover { color: #d8d4cb; }
 
   @media (max-width: 1000px) {
-    /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
-       coach-text box changing height between moves visibly shifts the
-       board vertically to stay centered around the new total height.
-       width/max-width: pinned instead of content-sized — without this the
-       grid's own box could grow with whatever its widest child needed that
-       render (see the .lesson-name comment above), which is what let the
-       whole board drift horizontally between states. */
-    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; width: 100%; max-width: 480px; }
-    .arena-board-container {
-      /* svh, not vh: vh is iOS Safari's LARGEST possible viewport (toolbar
-         hidden), so a board sized off it can be taller than what's actually
-         on screen once the toolbar is showing — the reported "off the
-         bottom, especially Level 3" bug. svh is the smallest/guaranteed
-         visible height, a safe bound to size against. */
-      width: min(92vw, 58svh);
-      height: min(92vw, 58svh);
-      padding: 16px;
-      /* Keeps the bottom rank from sitting under Safari's floating toolbar
-         — inert on anything else, and a no-op without viewport-fit=cover
-         in app.html's <meta viewport>, which is now set. */
-      padding-bottom: max(16px, env(safe-area-inset-bottom));
-      order: 2;
-      min-width: 0;
+    .page {
+      --mobile-nav-height: 58px;
+      --mobile-panel-height: clamp(200px, 30vh, 260px);
+      --mobile-panel-height: clamp(200px, 30svh, 260px);
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-arena-size: min(100vw, calc(100vh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      --mobile-arena-size: min(100vw, calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      padding-bottom: var(--mobile-bottom-space);
     }
-    /* Coach text above the board on mobile, read before you look at the
-       board rather than after — matches how chessreps lays this out.
-       min-height reserves the footprint of the normal play loop (lesson
-       head + a bubble with a checkpoint tag, hint line, and visual note,
-       plus the hint button) so cycling through prompt → wrong → hint states
-       doesn't change the panel's total height and push the board (below
-       it) up and down. The "Lesson complete" screen is a genuinely
-       different, one-off state — deliberately not capped to this. */
-    .arena-panel { order: 1; min-width: 0; min-height: 300px; }
-    .bubble { min-height: 96px; }
+    /* Neither axis depends on the current message. The panel owns a stable
+       viewport-derived slot and scrolls internally only when copy is long. */
+    .arena-grid {
+      grid-template-columns: minmax(0, 1fr); margin: 0 auto;
+      width: max(280px, var(--mobile-arena-size)); max-width: min(100%, 480px);
+    }
+    .arena-board-container {
+      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
+      order: 2; min-width: 0;
+    }
+    .arena-panel {
+      order: 1; min-width: 0; height: var(--mobile-panel-height);
+      padding: 12px 16px; gap: 8px; overflow-y: auto;
+      overscroll-behavior: contain; overflow-anchor: none;
+    }
+    .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
+    .bubble-text p { font-size: 0.95rem; line-height: 1.42; }
+    .visual-note { margin-top: 6px; }
+    .btn { padding: 10px 12px; }
+  }
+
+  @media (max-width: 640px) {
+    .page { --mobile-nav-height: 56px; }
   }
 </style>

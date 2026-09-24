@@ -42,8 +42,14 @@
   let moveCount = 0;
 
   let failInfo: { correctSan: string | null } | null = null;
+  let panelEl: HTMLDivElement | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+  async function resetPanelScroll() {
+    await tick();
+    panelEl?.scrollTo({ top: 0 });
+  }
 
   function waitForAuth(): Promise<void> {
     if (!get(authLoading)) return Promise.resolve();
@@ -130,6 +136,7 @@
       }
       failInfo = { correctSan };
       phase = 'failed';
+      void resetPanelScroll();
       track('course_final_practice_failed', { courseId, line_id: line.id });
       return;
     }
@@ -140,6 +147,7 @@
     const drawHeldLongEnough = line.expectedResult === 'draw' && (engine.isDraw() || moveCount >= 30);
     if (engine.isCheckmate() || drawHeldLongEnough) {
       phase = 'round-complete';
+      void resetPanelScroll();
       return;
     }
 
@@ -180,6 +188,7 @@
       // ending. For a win line this shouldn't happen from a genuinely
       // losing position, but handle it rather than getting stuck.
       phase = 'round-complete';
+      void resetPanelScroll();
       return;
     }
 
@@ -226,11 +235,13 @@
       markLearnComplete(course.id, COURSE_PRACTICE_LINE_ID);
       track('course_final_practice_completed', { courseId, levels: queue.length });
       phase = 'complete';
+      void resetPanelScroll();
       triggerWinConfetti();
       return;
     }
     queueIndex++;
     line = queue[queueIndex];
+    void resetPanelScroll();
     await startAttempt();
   }
 </script>
@@ -293,7 +304,7 @@
         </div>
       </div>
 
-      <div class="arena-panel">
+      <div class="arena-panel" bind:this={panelEl}>
         <div class="lesson-head">
           <span class="lesson-name">Level {queue.length + 1} — Course Practice</span>
           <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
@@ -353,7 +364,10 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; min-height: 100dvh; background: #0a0a09; display: flex; flex-direction: column; }
+  .page {
+    min-height: 100vh; min-height: 100dvh; background: #0a0a09;
+    display: flex; flex-direction: column; overflow-anchor: none;
+  }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
@@ -405,22 +419,34 @@
   .hint-btn { margin-top: auto; }
 
   @media (max-width: 1000px) {
-    /* See the identical, more fully-commented block in
-       courses/[courseId]/[lineId]/learn/+page.svelte for why each of these
-       is here — width/margin pinning (horizontal drift from content-sized
-       grid items), svh + safe-area (iOS toolbar), min-height (vertical
-       jitter from the hint toggle within the default phase). */
-    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; width: 100%; max-width: 480px; }
-    .arena-board-container {
-      width: min(92vw, 58svh);
-      height: min(92vw, 58svh);
-      padding: 16px;
-      padding-bottom: max(16px, env(safe-area-inset-bottom));
-      order: 2;
-      min-width: 0;
+    .page {
+      --mobile-nav-height: 58px;
+      --mobile-panel-height: clamp(200px, 30vh, 260px);
+      --mobile-panel-height: clamp(200px, 30svh, 260px);
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-arena-size: min(100vw, calc(100vh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      --mobile-arena-size: min(100vw, calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      padding-bottom: var(--mobile-bottom-space);
     }
-    .arena-panel { order: 1; min-width: 0; min-height: 220px; }
-    .bubble { min-height: 80px; }
+    .arena-grid {
+      grid-template-columns: minmax(0, 1fr); margin: 0 auto;
+      width: max(280px, var(--mobile-arena-size)); max-width: min(100%, 480px);
+    }
+    .arena-board-container {
+      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
+      order: 2; min-width: 0;
+    }
+    .arena-panel {
+      order: 1; min-width: 0; height: var(--mobile-panel-height);
+      padding: 12px 16px; gap: 8px; overflow-y: auto;
+      overscroll-behavior: contain; overflow-anchor: none;
+    }
+    .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
+    .btn { padding: 10px 12px; }
+  }
+
+  @media (max-width: 640px) {
+    .page { --mobile-nav-height: 56px; }
   }
 </style>
