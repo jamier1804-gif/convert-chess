@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { get } from 'svelte/store';
   import { userId } from '$lib/stores/progress';
 
   // Compact, self-contained leaderboard for one arcade mode. Fetches the
@@ -29,7 +28,13 @@
   let error = false;
   let loadSeq = 0;
 
-  $: uid = get(userId);
+  // $userId (auto-subscribed), not get(userId) — the latter only runs once
+  // at mount inside a $: statement (Svelte's dependency tracking sees the
+  // bare `userId` binding, which never itself changes; it's the store's
+  // VALUE that changes on sign-in, which get() doesn't subscribe to). That
+  // left this panel stuck showing "Sign in to appear" for a guest who
+  // signed in mid-session, until a full page reload.
+  $: uid = $userId;
 
   async function load() {
     const seq = ++loadSeq;

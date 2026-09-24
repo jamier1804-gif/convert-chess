@@ -19,7 +19,7 @@
   }
 
   // Every live arcade mode posts scores.
-  const LIVE = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it']);
+  const LIVE = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
 
   // Per-mode presentation: the score's unit and a one-line subtitle.
   const META: Record<string, { unit: string; sub: string }> = {
@@ -27,6 +27,7 @@
     'countdown': { unit: 'solved', sub: 'Most puzzles cleared before the clock' },
     'mate-rush': { unit: 'pts', sub: 'Fastest checkmates' },
     'convert-it': { unit: 'pts', sub: 'Cleanest conversions' },
+    'hold-the-draw': { unit: 'pts', sub: 'Best held draws' },
   };
 
   // Drive the selector off the shared GAMES taxonomy.

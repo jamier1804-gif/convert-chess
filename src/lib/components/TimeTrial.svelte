@@ -10,6 +10,7 @@
   import { classifyEndgame } from '$lib/endgame/categories';
   import { conceptFromPuzzle } from '$lib/endgame/concepts';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -403,6 +404,7 @@
           sessionToken,
         }),
       });
+      void checkRankUpAndNotify('countdown');
     } catch {
       // fail silently — leaderboard submission should never break the game
     }
