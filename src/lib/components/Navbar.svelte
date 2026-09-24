@@ -117,6 +117,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    width: 100%;
     padding: 0 32px;
     height: 58px;
     background: #161512;

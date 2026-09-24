@@ -755,7 +755,8 @@
 
 <style>
   .countdown-container {
-    min-height: 100vh;
+    min-height: calc(100vh - 58px);
+    min-height: calc(100dvh - 58px);
     background: #0a0a09;
     color: white;
     font-family: 'Inter', sans-serif;
@@ -1320,23 +1321,45 @@
 
   /* ── Mobile responsive ───────────────────────────────────────────── */
   @media (max-width: 900px) {
-    .countdown-container { align-items: flex-start; padding: 12px 0; }
-    /* Collapse to a single column: board on top, panel below */
+    .countdown-container {
+      min-height: calc(100vh - 58px);
+      min-height: calc(100dvh - 58px);
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+    /* Collapse to a single column with controls first and the board below. */
     .playing-layout {
       grid-template-columns: 1fr;
       width: 100%;
       max-width: 480px;
       height: auto;
-      min-height: 100dvh;
+      min-height: 0;
     }
 
-    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; order: 2; }
     .board-wrapper { padding: 8px; }
-    .arena-panel { border-left: none; border-top: 1px solid #1e1e1c; }
+    .arena-panel {
+      order: 1;
+      border-left: none;
+      border-top: none;
+      border-bottom: 1px solid #1e1e1c;
+      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      overflow-y: auto;
+    }
 
     .give-up-btn { padding: 12px; font-size: 0.85rem; }
     .skip-btn { padding: 12px; font-size: 0.85rem; }
     .hint-btn-panel { padding: 12px; font-size: 0.85rem; justify-content: center; }
 
+  }
+
+  @media (max-width: 640px) {
+    .countdown-container {
+      min-height: calc(100vh - 56px);
+      min-height: calc(100dvh - 56px);
+    }
+    .arena-panel {
+      max-height: max(200px, calc(100svh - 56px - min(100vw, 480px) - 24px));
+    }
   }
 </style>

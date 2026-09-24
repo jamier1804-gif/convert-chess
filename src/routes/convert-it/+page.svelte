@@ -1210,8 +1210,13 @@
        screen is wide, so the board rendered far wider than the viewport
        ("zoomed in"). width:100%/aspect-ratio lets it fill the actual
        available width instead. */
-    .arena-board-container { width: 100%; height: auto; padding: 12px; }
+    .arena-board-container { width: 100%; height: auto; padding: 12px; order: 2; }
     .ci-board-row { height: auto; }
-    .arena-panel { height: auto; max-height: none; }
+    .arena-panel {
+      height: auto;
+      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      overflow-y: auto;
+      order: 1;
+    }
   }
 </style>

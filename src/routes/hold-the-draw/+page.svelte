@@ -1014,8 +1014,13 @@
     .arena-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; width: 100%; max-width: 480px; margin: 0 auto; }
     /* Was a bare 85vh — on a narrow, tall phone that renders far wider
        than the actual viewport ("zoomed in"). Fill the real width instead. */
-    .arena-board-container { width: 100%; height: auto; padding: 12px; }
+    .arena-board-container { width: 100%; height: auto; padding: 12px; order: 2; }
     .ci-board-row { height: auto; }
-    .arena-panel { height: auto; max-height: none; }
+    .arena-panel {
+      height: auto;
+      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      overflow-y: auto;
+      order: 1;
+    }
   }
 </style>

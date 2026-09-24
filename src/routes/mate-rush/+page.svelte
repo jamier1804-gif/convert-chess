@@ -677,7 +677,12 @@
        panel height change between moves visibly shifts the board
        vertically to stay centered around the new total height. */
     .arena-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; width: 100%; max-width: 480px; margin: 0 auto; }
-    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; }
-    .arena-panel { height: auto; max-height: none; }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; order: 2; }
+    .arena-panel {
+      height: auto;
+      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      overflow-y: auto;
+      order: 1;
+    }
   }
 </style>

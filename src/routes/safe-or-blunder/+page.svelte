@@ -897,7 +897,7 @@
     </div>
 
     <!-- Panel column -->
-    <div class="arena-panel">
+    <div class="arena-panel" class:question-phase={phase === 'question' && !!drill && !reviewing}>
       <div class="panel-top">
         <span class="header-label">Safe or Blunder?</span>
         {#if started && !runOver && !loading && !loadError}
@@ -1163,6 +1163,12 @@
   .hud-lives { display: flex; gap: 4px; height: 24px; align-items: center; }
   .heart { width: 20px; height: 20px; fill: #ef4444; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); transition: fill 0.2s, opacity 0.2s; }
   .heart.lost { fill: #333; filter: none; opacity: 0.6; }
+
+  /* Put the decision before the run summary while a question is active. */
+  .question-phase .panel-top { order: 0; }
+  .question-phase .question-section { order: 1; }
+  .question-phase .run-hud { order: 2; }
+  .question-phase .stats-footer { order: 3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
@@ -1676,7 +1682,7 @@
   .stats-pct { color: #444; }
   .stats-progress { margin-left: auto; color: #3a3a3a; }
 
-  /* ── Responsive: stack panel under board ──────────────────────── */
+  /* ── Responsive: stack panel above board ─────────────────────── */
   @media (max-width: 900px) {
     .page-container { align-items: flex-start; padding: 12px 0; }
     .arena-grid {
@@ -1693,10 +1699,13 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1 / 1;
+      order: 2;
     }
     .arena-panel {
       height: auto;
-      max-height: none;
+      max-height: max(200px, calc(100svh - 58px - min(100vw, 480px) - 24px));
+      overflow-y: auto;
+      order: 1;
     }
     .seq-nav { justify-content: center; }
   }
