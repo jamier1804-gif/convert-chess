@@ -13,9 +13,17 @@
   export let centerBrand: boolean = false;
   // sticky: sticky + backdrop blur nav
   export let sticky: boolean = false;
+  // mobileTitle/mobileBackHref: when both are set, a compact "‹ Back  Title"
+  // header (chessreps-style) replaces the full nav under 640px, reclaiming
+  // vertical space for content that matters more on a phone than the full
+  // site nav does — the normal nav is untouched above that breakpoint, and
+  // on every other page that doesn't pass these, nothing changes.
+  export let mobileTitle: string | null = null;
+  export let mobileBackHref: string | null = null;
+  $: showCompactMobile = !!(mobileTitle && mobileBackHref);
 </script>
 
-<nav class="navbar" class:navbar-sticky={sticky}>
+<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile}>
   <!-- Left -->
   <div class="nav-left">
     {#if centerBrand}
@@ -86,6 +94,18 @@
     {/if}
   </div>
 </nav>
+
+{#if showCompactMobile}
+  <nav class="navbar navbar-compact-mobile">
+    <a href={mobileBackHref} class="back-btn" aria-label={backLabel}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </a>
+    <span class="compact-title">{mobileTitle}</span>
+    <div class="nav-spacer"></div>
+  </nav>
+{/if}
 
 <style>
   .navbar {
@@ -245,6 +265,24 @@
   /* Spacer */
   .nav-spacer { width: 80px; }
 
+  /* Compact mobile header (mobileTitle/mobileBackHref) — hidden above the
+     640px breakpoint; below it, swaps places with the full nav via the
+     `.navbar-has-compact` hook on that nav's own root so pages that don't
+     pass these props are completely unaffected. */
+  .navbar-compact-mobile { display: none; }
+  .compact-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #f0ede6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: center;
+    flex: 1;
+    min-width: 0;
+  }
+  .navbar-compact-mobile .back-btn { padding: 8px 10px; }
+
   @media (max-width: 640px) {
     .navbar { padding: 0 16px; height: 56px; }
     .nav-right { gap: 10px; }
@@ -257,6 +295,8 @@
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
     .lb-btn { display: none; }
+    .navbar.navbar-has-compact { display: none; }
+    .navbar-compact-mobile { display: flex; }
   }
   @media (max-width: 380px) {
     .lb-btn { display: none; }

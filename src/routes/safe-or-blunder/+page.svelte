@@ -1756,6 +1756,10 @@
       grid-template-rows: auto auto;
       width: 100%;
       max-width: 480px;
+      /* Not the base rule's auto-on-all-sides — otherwise a panel height
+         change between moves visibly shifts the board vertically to stay
+         centered around the new total height. */
+      margin: 0 auto;
     }
     .arena-board-container {
       width: 100%;

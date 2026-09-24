@@ -1196,4 +1196,22 @@
   .ci-rr-outcome.good { color: #44cc44; }
   .ci-rr-outcome.bad { color: #ef4444; }
   .ci-rr-score { color: #fb923c; font-weight: 800; }
+
+  @media (max-width: 900px) {
+    .page-container { align-items: flex-start; padding: 12px 0; }
+    /* margin: 0 auto (not the base rule's `auto` on all sides) so panel
+       height changes between moves never shift the board vertically —
+       that was the page-wide "jitter" report: a taller/shorter coach
+       message resized the panel, and since the whole grid was centered
+       with auto top/bottom margins, the board visibly hopped to stay
+       centered around the new total height. */
+    .arena-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; width: 100%; max-width: 480px; margin: 0 auto; }
+    /* Was a bare 85vh — on a narrow, tall phone that's taller than the
+       screen is wide, so the board rendered far wider than the viewport
+       ("zoomed in"). width:100%/aspect-ratio lets it fill the actual
+       available width instead. */
+    .arena-board-container { width: 100%; height: auto; padding: 12px; }
+    .ci-board-row { height: auto; }
+    .arena-panel { height: auto; max-height: none; }
+  }
 </style>

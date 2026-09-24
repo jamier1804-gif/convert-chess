@@ -1002,4 +1002,18 @@
   .ci-rr-outcome.good { color: #44cc44; }
   .ci-rr-outcome.bad { color: #ef4444; }
   .ci-rr-score { color: #60a5fa; font-weight: 800; }
+
+  @media (max-width: 900px) {
+    .page-container { align-items: flex-start; padding: 12px 0; }
+    /* margin: 0 auto, not the base rule's auto-on-all-sides — see the
+       identical comment in convert-it/+page.svelte. Without this, the
+       panel resizing between moves visibly shifts the board vertically
+       to stay centered around the new total height. */
+    .arena-grid { grid-template-columns: 1fr; grid-template-rows: auto auto; width: 100%; max-width: 480px; margin: 0 auto; }
+    /* Was a bare 85vh — on a narrow, tall phone that renders far wider
+       than the actual viewport ("zoomed in"). Fill the real width instead. */
+    .arena-board-container { width: 100%; height: auto; padding: 12px; }
+    .ci-board-row { height: auto; }
+    .arena-panel { height: auto; max-height: none; }
+  }
 </style>

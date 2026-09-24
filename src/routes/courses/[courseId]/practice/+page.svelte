@@ -240,7 +240,11 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar showStreakAndProfile={true} />
+  <Navbar
+    showStreakAndProfile={true}
+    mobileTitle={course ? `${course.title} — Final practice` : null}
+    mobileBackHref="/courses/{courseId}"
+  />
 
   {#if phase === 'loading'}
     <div class="wrap"><p class="loading-text">Loading…</p></div>
@@ -401,7 +405,10 @@
   .hint-btn { margin-top: auto; }
 
   @media (max-width: 1000px) {
-    .arena-grid { grid-template-columns: 1fr; }
+    /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
+       coach-text box changing height between moves visibly shifts the
+       board vertically to stay centered around the new total height. */
+    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
     .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; }
   }
 </style>

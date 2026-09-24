@@ -24,6 +24,12 @@ cg-board {
   user-select: none;
   line-height: 0;
   background-size: cover;
+  /* Without this, mobile browsers treat a tap-then-tap (or a short drag) on
+     the board as the start of a scroll/zoom gesture and can swallow the
+     touchend before chessground's own handler sees it — the "half the time
+     nothing happens" symptom on touch devices. none = this element handles
+     all of its own touch input, no browser gesture recognition on top of it. */
+  touch-action: none;
 }
 
 .cg-wrap.manipulable cg-board {
