@@ -86,6 +86,7 @@
   let currentType: HoldType | null = null;
   let currentTimeLimitSecs = 0;
   let currentMoveCap = 0;
+  let roundDifficulty = 0.5;
   // Cross-mode endgame-category stats (see /api/skill-attempts): pool entry id
   // (dedupe key) + endgame type, captured at round start.
   let roundContentId: string | null = null;
@@ -252,6 +253,7 @@
     liveSavingMoves = savingMoves;
     currentTimeLimitSecs = picked.timeLimitSecs;
     currentMoveCap = picked.moveCap;
+    roundDifficulty = picked.difficulty;
 
     engine.cancelPremove();
     exitAnalysisMode();
@@ -631,7 +633,7 @@
 
   function finishRound(outcome: HoldOutcome) {
     clearLiveTimer();
-    const score = computeHoldRoundScore(outcome, inaccuracies);
+    const score = computeHoldRoundScore(outcome, inaccuracies, roundDifficulty);
     roundOutcome = outcome;
     lastRoundScore = score;
     roundResults = [...roundResults, { type: currentType!, outcome, score, inaccuracies }];

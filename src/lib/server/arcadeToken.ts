@@ -18,7 +18,7 @@ export const MODE_MAX_SCORE: Record<string, number> = {
   'countdown': 2000, // puzzles solved in one run
   'mate-rush': 700, // 5 rounds x 100 base points + margin
   'convert-it': 750, // 5 rounds x 150 max points, no margin — a perfect run hits this exactly
-  'hold-the-draw': 550, // 5 rounds x 100 base points + margin for the floor/discount arithmetic
+  'hold-the-draw': 700, // 5 rounds x 130 max (difficulty-scaled base) + margin
 };
 
 // A run has no fixed clock, so allow up to 60 min between session start and

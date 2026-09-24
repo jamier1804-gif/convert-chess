@@ -182,6 +182,7 @@ export interface ValidatedHoldPosition {
   minAccurateMoves: number;
   timeLimitSecs: number;
   moveCap: number;
+  difficulty: number;
 }
 
 const EASY_ENTRY_WEIGHT_FLOOR = 0.15;
@@ -215,6 +216,7 @@ export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHo
     minAccurateMoves: entry.min_accurate_moves,
     timeLimitSecs: entry.timeLimitSecs,
     moveCap: entry.moveCap,
+    difficulty: entry.difficulty,
   };
 }
 
@@ -227,24 +229,30 @@ export function availableTypes(pool: HoldPoolEntry[]): HoldType[] {
 
 export type HoldOutcome = 'held' | 'cracked' | 'timeout' | 'moveCap';
 
-// Held rounds score on cleanliness: a full-marks hold is HELD_BASE, each
-// inaccuracy (a move that shoved the eval toward the losing bound without
-// quite crossing it) costs INACCURACY_PENALTY, floored so a scrappy hold
-// still clearly beats a cracked one. A cracked round — the eval left the
-// drawing bounds after one of the player's moves — is a flat zero, same
-// "no grinding a position you've already lost" rule Convert It uses.
-// timeout / moveCap with the draw still intact score as a (slightly
-// discounted) hold: surviving the budget IS the win condition.
-export const HELD_BASE = 100;
+// Held rounds score on cleanliness: a full-marks hold is the difficulty-
+// scaled base (HELD_BASE_MIN at the easiest accepted entry, HELD_BASE_MAX
+// at the hardest — same idea as Convert It scaling its time/move bonus by
+// each position's own calibrated difficulty, so a lucky easy draw doesn't
+// cap out the leaderboard the same as a genuinely hard one held cleanly).
+// Each inaccuracy (a move that shoved the eval toward the losing bound
+// without quite crossing it) costs INACCURACY_PENALTY, floored so a
+// scrappy hold still clearly beats a cracked one. A cracked round — the
+// eval left the drawing bounds after one of the player's moves — is a
+// flat zero, same "no grinding a position you've already lost" rule
+// Convert It uses. timeout / moveCap with the draw still intact score as
+// a (slightly discounted) hold: surviving the budget IS the win condition.
+export const HELD_BASE_MIN = 70;
+export const HELD_BASE_MAX = 130;
 export const INACCURACY_PENALTY = 18;
 export const HELD_FLOOR = 40;
 const BUDGET_EXPIRY_DISCOUNT = 15;
 
-export function computeHoldRoundScore(outcome: HoldOutcome, inaccuracies: number): number {
+export function computeHoldRoundScore(outcome: HoldOutcome, inaccuracies: number, difficulty: number): number {
   if (outcome === 'cracked') return 0;
+  const base = HELD_BASE_MIN + Math.max(0, Math.min(1, difficulty)) * (HELD_BASE_MAX - HELD_BASE_MIN);
   const penalty = Math.max(0, inaccuracies) * INACCURACY_PENALTY;
   const discount = outcome === 'held' ? 0 : BUDGET_EXPIRY_DISCOUNT;
-  return Math.max(HELD_FLOOR, HELD_BASE - penalty - discount);
+  return Math.max(HELD_FLOOR, Math.round(base - penalty - discount));
 }
 
 // Signed rating delta for a completed 5-round run. Must be able to go

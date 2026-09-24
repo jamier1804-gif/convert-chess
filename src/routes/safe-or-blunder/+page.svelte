@@ -106,6 +106,21 @@
   const BASE_POINTS = 2;         // per correct call
   const SPEED_MAX = 3;           // bonus for an instant answer
   const REFUTATION_BASE = 15;    // nailing the refutation first try, before streak mult
+  // The drill's own difficulty rating (same field the pool is filtered/
+  // ramped by, see DIFFICULTY_FLOOR above) used to scale the whole round's
+  // points — otherwise an easy 1200-rated drill and a brutal 2200-rated one
+  // paid identically, so two equally-skilled players could land on very
+  // different leaderboard scores purely off which drills they happened to
+  // draw. Modest range (0.8x-1.25x) on purpose: it rewards difficulty
+  // without swamping the streak/speed mechanics that already carry the game.
+  const DIFFICULTY_RATING_MIN = DIFFICULTY_FLOOR;
+  const DIFFICULTY_RATING_MAX = 2200; // observed pool ceiling, see the note above
+  const DIFFICULTY_SCORE_MIN = 0.8;
+  const DIFFICULTY_SCORE_MAX = 1.25;
+  function difficultyFactor(rating: number): number {
+    const norm = Math.max(0, Math.min(1, (rating - DIFFICULTY_RATING_MIN) / (DIFFICULTY_RATING_MAX - DIFFICULTY_RATING_MIN)));
+    return DIFFICULTY_SCORE_MIN + norm * (DIFFICULTY_SCORE_MAX - DIFFICULTY_SCORE_MIN);
+  }
   // Centipawn eval-delta threshold baked into the drill pool at generation
   // time (scripts/generate_safe_or_blunder.py SAFE_THRESHOLD_CP) — shown to
   // the player so "safe" is calibrated against a number, not a vibe.
@@ -411,7 +426,7 @@
     longestCombo = Math.max(longestCombo, streak);
     const mult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
     const speedBonus = Math.round((timeLeft / QUESTION_TIME) * SPEED_MAX);
-    const gained = (BASE_POINTS + speedBonus) * mult;
+    const gained = Math.round((BASE_POINTS + speedBonus) * mult * difficultyFactor(drill.difficulty));
     runScore += gained;
     popScore(`+${gained}`, { color: '#44cc44', big: mult >= 2 });
     if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
@@ -627,7 +642,7 @@
       // Same streak multiplier as the call itself — the refutation is the
       // part that's actually supposed to carry the score.
       const refMult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
-      const refBonus = REFUTATION_BASE * refMult;
+      const refBonus = Math.round(REFUTATION_BASE * refMult * difficultyFactor(drill?.difficulty ?? DIFFICULTY_RATING_MIN));
       runScore += refBonus;
       popScore(`+${refBonus} refutation!`, { big: true, color: '#f5c542' });
       logRun('correct');

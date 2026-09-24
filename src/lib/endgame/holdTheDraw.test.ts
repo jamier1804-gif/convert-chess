@@ -15,7 +15,8 @@ import {
   availableTypes,
   computeHoldRoundScore,
   computeRatingDelta,
-  HELD_BASE,
+  HELD_BASE_MIN,
+  HELD_BASE_MAX,
   HELD_FLOOR,
   type HoldType,
   type HoldPoolEntry,
@@ -104,20 +105,25 @@ describe('pickFromPool / availableTypes', () => {
 });
 
 describe('computeHoldRoundScore', () => {
-  it('a clean hold is full marks; a cracked round is zero', () => {
-    expect(computeHoldRoundScore('held', 0)).toBe(HELD_BASE);
-    expect(computeHoldRoundScore('cracked', 0)).toBe(0);
-    expect(computeHoldRoundScore('cracked', 5)).toBe(0);
+  it('a clean hold is full marks (difficulty-scaled); a cracked round is zero', () => {
+    expect(computeHoldRoundScore('held', 0, 0)).toBe(HELD_BASE_MIN);
+    expect(computeHoldRoundScore('held', 0, 1)).toBe(HELD_BASE_MAX);
+    expect(computeHoldRoundScore('cracked', 0, 0.5)).toBe(0);
+    expect(computeHoldRoundScore('cracked', 5, 0.5)).toBe(0);
+  });
+
+  it('a harder position scores more than an easier one held equally cleanly', () => {
+    expect(computeHoldRoundScore('held', 0, 0.9)).toBeGreaterThan(computeHoldRoundScore('held', 0, 0.1));
   });
 
   it('inaccuracies cost points but never below the floor', () => {
-    expect(computeHoldRoundScore('held', 1)).toBeLessThan(HELD_BASE);
-    expect(computeHoldRoundScore('held', 10)).toBe(HELD_FLOOR);
+    expect(computeHoldRoundScore('held', 1, 0.5)).toBeLessThan(computeHoldRoundScore('held', 0, 0.5));
+    expect(computeHoldRoundScore('held', 10, 0.5)).toBe(HELD_FLOOR);
   });
 
   it('timeout / moveCap holds score below a clean hold but above the floor gap', () => {
-    expect(computeHoldRoundScore('timeout', 0)).toBeLessThan(computeHoldRoundScore('held', 0));
-    expect(computeHoldRoundScore('moveCap', 0)).toBeGreaterThanOrEqual(HELD_FLOOR);
+    expect(computeHoldRoundScore('timeout', 0, 0.5)).toBeLessThan(computeHoldRoundScore('held', 0, 0.5));
+    expect(computeHoldRoundScore('moveCap', 0, 0.5)).toBeGreaterThanOrEqual(HELD_FLOOR);
   });
 });
 
