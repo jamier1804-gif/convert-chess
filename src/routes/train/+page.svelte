@@ -664,7 +664,6 @@
               <span class="m-label">Review: {reviewLabel}</span>
               <span class="m-count">{sessionCorrect} / {sessionAttempts}</span>
             </div>
-            <p class="m-hint">Positions you've been missing — get them right to push the next review further out.</p>
           </div>
         {:else}
           <div class="mastery">
@@ -883,6 +882,7 @@
        panel changing height between drills visibly shifts the board
        vertically to stay centered around the new total height. */
     .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
-    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; }
+    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; order: 2; }
+    .arena-panel { order: 1; }
   }
 </style>
