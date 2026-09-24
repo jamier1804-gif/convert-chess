@@ -406,7 +406,9 @@
           </div>
         {/if}
 
-        {#if endgameWeakestStat}
+        {#if !endgameWeakestStat}
+          <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
+        {:else if $isPremium}
           <p class="eg-summary">
             Across your training, your weakest endgame skill is <strong>{endgameWeakestStat.label}</strong>
             ({endgameWeakestStat.accuracy}% first try).
@@ -414,7 +416,10 @@
             or <a href="/train?concepts={endgameWeakestStat.concept}">play a personalised training pack →</a>
           </p>
         {:else}
-          <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
+          <div class="eg-locked">
+            <span class="eg-locked-text">Your weakest endgame skill has been diagnosed — see it, plus the recommended course and a personalised training pack, with Premium.</span>
+            <a class="eg-locked-cta" href="/pricing">Unlock with Premium →</a>
+          </div>
         {/if}
       </section>
     {/if}
@@ -779,6 +784,21 @@
   .eg-summary a { color: #43c76a; font-weight: 700; text-decoration: none; }
   .eg-summary a:hover { text-decoration: underline; }
   .eg-summary-muted { color: #8a8a92; }
+
+  .eg-locked {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 16px 18px; border: 1px solid #303b22; border-radius: 14px; background: #10150d;
+  }
+  .eg-locked-text { color: #8d8a82; font-size: 0.85rem; line-height: 1.5; }
+  .eg-locked-cta {
+    flex-shrink: 0; color: #06140a; background: #43c76a; font-size: 0.8rem; font-weight: 900;
+    text-decoration: none; padding: 9px 13px; border-radius: 9px; white-space: nowrap;
+  }
+  .eg-locked-cta:hover { background: #56d67d; }
+  @media (max-width: 560px) {
+    .eg-locked { align-items: stretch; flex-direction: column; }
+    .eg-locked-cta { text-align: center; }
+  }
 
   @media (max-width: 560px) {
     .eg-callout { align-items: stretch; flex-direction: column; }
