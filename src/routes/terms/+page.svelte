@@ -14,13 +14,22 @@
   <main class="content">
     <header class="page-head">
       <h1>Terms of Service</h1>
-      <p class="page-sub">Last updated 17 September 2026</p>
+      <p class="page-sub">Last updated 24 September 2026</p>
     </header>
 
     <section class="card">
       <p>
         These terms cover your use of ConvertChess. By creating an account or using the site,
         you agree to them. If you don't agree, please don't use ConvertChess.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Who operates this service</h2>
+      <p>
+        ConvertChess is operated by Jamie Rutherford, trading as ConvertChess, a sole trader
+        based at 7 Woodlands Grove, Bathgate, West Lothian, EH48 2UH, United Kingdom. Contact:
+        <a href="mailto:support@convertchess.com">support@convertchess.com</a>.
       </p>
     </section>
 
@@ -89,6 +98,14 @@
         To the extent permitted by law, ConvertChess isn't liable for indirect or consequential
         losses arising from your use of the service. Nothing here limits liability that can't
         legally be limited.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Governing law</h2>
+      <p>
+        These terms are governed by the law of Scotland, and any dispute arising from them is
+        subject to the exclusive jurisdiction of the Scottish courts.
       </p>
     </section>
 

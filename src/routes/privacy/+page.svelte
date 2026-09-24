@@ -14,7 +14,7 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 17 September 2026</p>
+      <p class="page-sub">Last updated 24 September 2026</p>
     </header>
 
     <section class="card">
@@ -22,6 +22,15 @@
         ConvertChess ("we", "us") is an endgame chess training app. This page explains what
         data we collect, why, and how you can control it. If anything here is unclear, email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a> and ask.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Who operates this service</h2>
+      <p>
+        ConvertChess is operated by Jamie Rutherford, trading as ConvertChess, a sole trader
+        based at 7 Woodlands Grove, Bathgate, West Lothian, EH48 2UH, United Kingdom. Contact:
+        <a href="mailto:support@convertchess.com">support@convertchess.com</a>.
       </p>
     </section>
 
