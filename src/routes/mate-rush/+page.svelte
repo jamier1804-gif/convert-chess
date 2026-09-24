@@ -684,9 +684,9 @@
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       align-items: flex-start;
       padding: 12px 0 var(--mobile-bottom-space);
       overflow-anchor: none;
@@ -727,7 +727,7 @@
     .round-end-panel .mr-rd-row { padding: 2px 0; border: none; font-size: 0.72rem; gap: 5px; }
     .round-end-panel .mr-rd-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .round-end-panel .mr-round-score { font-size: 1.3rem; line-height: 1; }
-    .round-end-panel .mr-spacer { min-height: 0; }
+    .round-end-panel .mr-spacer { display: none; }
     .round-end-panel .mr-primary { padding: 8px 12px; font-size: 0.82rem; }
   }
 </style>

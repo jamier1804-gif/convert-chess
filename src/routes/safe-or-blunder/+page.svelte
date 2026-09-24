@@ -909,6 +909,7 @@
       bind:this={panelEl}
       class="arena-panel"
       class:question-phase={phase === 'question' && !!drill && !reviewing}
+      class:refutation-phase={phase === 'refutation' && !reviewing}
       class:result-phase={phase === 'result' && !reviewing}
       class:reviewing-phase={reviewing}
     >
@@ -1702,9 +1703,9 @@
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       align-items: flex-start;
       padding: 12px 0 var(--mobile-bottom-space);
       overflow-anchor: none;
@@ -1737,6 +1738,32 @@
       overflow-anchor: none;
       order: 1;
     }
+    .arena-panel.question-phase,
+    .arena-panel.refutation-phase { padding: 9px 10px; gap: 5px; overflow-y: hidden; }
+    .question-phase .panel-top,
+    .refutation-phase .panel-top { padding-bottom: 5px; }
+    .question-phase .question-section { flex: 0; gap: 5px; }
+    .question-phase .timer-bar { margin-bottom: 4px; }
+    .question-phase .question-heading { font-size: 1.05rem; }
+    .question-phase .answer-buttons { gap: 6px; margin-top: 0; }
+    .question-phase .btn-safe,
+    .question-phase .btn-blunder { padding: 9px 12px; font-size: 0.86rem; }
+    .question-phase .run-hud,
+    .refutation-phase .run-hud { padding: 2px 0; gap: 5px; }
+    .question-phase .hud-val,
+    .refutation-phase .hud-val { font-size: 1.12rem; }
+    .question-phase .hud-lives,
+    .refutation-phase .hud-lives { height: 18px; }
+    .question-phase .heart,
+    .refutation-phase .heart { width: 16px; height: 16px; }
+    .question-phase .stats-footer,
+    .refutation-phase .stats-footer { display: none; }
+    .refutation-phase .refutation-section { flex: 0; gap: 5px; }
+    .refutation-phase .refutation-correct-badge { padding: 4px 8px; font-size: 0.7rem; }
+    .refutation-phase .refutation-heading { font-size: 1.05rem; }
+    .refutation-phase .refutation-sub { font-size: 0.74rem; line-height: 1.25; }
+    .refutation-phase .refutation-progress,
+    .refutation-phase .refutation-warn { margin-top: 2px; }
     .arena-panel.result-phase,
     .arena-panel.reviewing-phase {
       padding: 8px 10px;

@@ -1327,9 +1327,9 @@
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
       --mobile-board-lift: 8px;
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 58px);
       min-height: calc(100dvh - 58px);
       align-items: flex-start;
@@ -1362,6 +1362,20 @@
       overscroll-behavior: contain;
       overflow-anchor: none;
     }
+    .arena-panel:not(.review-panel) { padding: 9px 10px; gap: 6px; overflow-y: hidden; }
+    .arena-panel:not(.review-panel) .time-block { padding: 8px 12px; }
+    .arena-panel:not(.review-panel) .time-label { margin-bottom: 3px; }
+    .arena-panel:not(.review-panel) .time-val { font-size: 2.25rem; }
+    .arena-panel:not(.review-panel) .timer-bar-wrap { height: 6px; }
+    .arena-panel:not(.review-panel) .hud-grid { gap: 6px; }
+    .arena-panel:not(.review-panel) .stat-block { padding: 7px 10px; }
+    .arena-panel:not(.review-panel) .stat-value { font-size: 1.2rem; }
+    .arena-panel:not(.review-panel) .stat-label { font-size: 0.56rem; margin-bottom: 2px; }
+    .arena-panel:not(.review-panel) .recent-results { display: none; }
+    .arena-panel:not(.review-panel) .panel-action-row { gap: 5px; }
+    .arena-panel:not(.review-panel) .hint-btn-panel,
+    .arena-panel:not(.review-panel) .skip-btn,
+    .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
     .arena-panel.review-panel {
       padding: 8px 10px;
       gap: 5px;
@@ -1387,9 +1401,9 @@
   @media (max-width: 640px) {
     .countdown-container {
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 200px)));
-      --mobile-panel-height: max(200px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size)));
+      --mobile-panel-height: max(200px, min(310px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
     }
