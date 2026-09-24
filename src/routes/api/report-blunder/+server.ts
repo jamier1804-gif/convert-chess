@@ -1,10 +1,14 @@
-import { json } from '@sveltejs/kit';
+import { json, error } from '@sveltejs/kit';
 import { writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { Chess } from 'chess.js';
+import { dev } from '$app/environment';
 
-// Only usable in dev — writing fixture files to disk.
-// In production this would need a different storage backend.
+// Dev-only: writes fixture files to disk, which only makes sense against a
+// local checkout. The comment here used to be the ONLY thing enforcing
+// that — nothing actually blocked this route in production, making it a
+// live, unauthenticated, unbounded file-write endpoint on the public
+// internet. Fail closed instead.
 
 interface ReportBody {
   fen:            string;
@@ -28,6 +32,8 @@ function slugify(san: string, fen: string): string {
 }
 
 export async function POST({ request }: { request: Request }) {
+  if (!dev) throw error(404, 'Not found');
+
   let body: ReportBody;
   try {
     body = await request.json();
