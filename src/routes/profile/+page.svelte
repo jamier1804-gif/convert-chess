@@ -394,30 +394,22 @@
     {#if endgameLoaded}
       <section class="eg-stats card">
         <h2 class="gs-title">Your endgame weaknesses</h2>
-        <p class="eg-sub">First-try accuracy by technique, pooled across modes. Needs {endgameMinAttempts}+ attempts to show.</p>
 
         {#if due.length}
           <div class="eg-callout">
-            <div class="eg-callout-copy">
-              <span class="eg-callout-k">Practice these again</span>
-              <span class="eg-callout-v">{due.map((c) => CONCEPT_INFO[c].label).join(', ')}</span>
-            </div>
-            <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start review →</a>
+            <span class="eg-callout-v">You've been missing <strong>{due.map((c) => CONCEPT_INFO[c].label).join(', ')}</strong>.</span>
+            <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
           </div>
-        {/if}
-
-        {#if !endgameWeakestStat}
+        {:else if !endgameWeakestStat}
           <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
         {:else if $isPremium}
-          <p class="eg-summary">
-            Across your training, your weakest endgame skill is <strong>{endgameWeakestStat.label}</strong>
-            ({endgameWeakestStat.accuracy}% first try).
-            <a href="/courses/{endgameWeakestStat.courseId}">Try {endgameWeakestStat.courseTitle} →</a>
-            or <a href="/train?concepts={endgameWeakestStat.concept}">play a personalised training pack →</a>
-          </p>
+          <div class="eg-callout">
+            <span class="eg-callout-v">Your weakest skill is <strong>{endgameWeakestStat.label}</strong> ({endgameWeakestStat.accuracy}%).</span>
+            <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
+          </div>
         {:else}
           <div class="eg-locked">
-            <span class="eg-locked-text">Your weakest endgame skill has been diagnosed — see it, plus the recommended course and a personalised training pack, with Premium.</span>
+            <span class="eg-locked-text">Your weakest endgame skill has been diagnosed.</span>
             <a class="eg-locked-cta" href="/pricing">Unlock with Premium →</a>
           </div>
         {/if}
@@ -759,20 +751,15 @@
 
   /* Endgame accuracy by type */
   .eg-stats { margin: 0; }
-  .eg-stats .gs-title { margin-bottom: 6px; }
-  .eg-sub { font-size: 0.85rem; color: #8a8a92; margin: 0 0 16px; line-height: 1.5; }
+  .eg-stats .gs-title { margin-bottom: 14px; }
 
   .eg-callout {
     display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    margin-bottom: 16px; padding: 14px 16px; border-radius: 12px;
+    padding: 14px 16px; border-radius: 12px;
     background: rgba(255, 180, 84, 0.10); border: 1px solid rgba(255, 180, 84, 0.3);
   }
-  .eg-callout-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .eg-callout-k {
-    font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
-    color: #ffb454;
-  }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
+  .eg-callout-v strong { color: #ffb454; }
   .eg-course-cta {
     flex-shrink: 0; padding: 9px 13px; border-radius: 9px; text-decoration: none;
     background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
@@ -780,9 +767,6 @@
   .eg-course-cta:hover { background: #56d67d; }
 
   .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
-  .eg-summary strong { color: #ffb454; }
-  .eg-summary a { color: #43c76a; font-weight: 700; text-decoration: none; }
-  .eg-summary a:hover { text-decoration: underline; }
   .eg-summary-muted { color: #8a8a92; }
 
   .eg-locked {
