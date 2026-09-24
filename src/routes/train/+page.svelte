@@ -24,12 +24,14 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL, asEndgameCategory, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
-  import { CONCEPT_INFO, asEndgameConcept } from '$lib/endgame/concepts';
+  import { CONCEPT_INFO, asEndgameConcept, type EndgameConcept } from '$lib/endgame/concepts';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
+  import { readLocalDiagnostics } from '$lib/skill/diagnostics';
   import { loadPools, loadPoolsForConcepts, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
+  import { reviewSchedule, BOX_INTERVALS_DAYS } from '$lib/training/spacedRepetition';
   import { celebratePersonalBest } from '$lib/confetti';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -40,8 +42,7 @@
   const STILL_WINNING_CP = 150;
   const ACCENT = '#43c76a';
 
-  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
-  let phase: Phase = 'loading';
+  type Phase = 'lobby' | 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
 
   const category: EndgameCategory =
     asEndgameCategory(get(page).url.searchParams.get('category')) ?? 'rook';
@@ -55,6 +56,36 @@
     .filter((v): v is NonNullable<typeof v> => v != null);
   const isReview = reviewConcepts.length > 0;
   const reviewLabel = reviewConcepts.map((c) => CONCEPT_INFO[c].label).join(', ');
+
+  let phase: Phase = isReview ? 'lobby' : 'loading';
+
+  interface LobbyConceptInfo {
+    concept: EndgameConcept;
+    label: string;
+    accuracy: number | null;
+    attempts: number;
+    intervalDays: number;
+    nextIntervalDays: number;
+  }
+
+  function buildLobbyInfo(): LobbyConceptInfo[] {
+    const diagnostics = readLocalDiagnostics();
+    const schedule = get(reviewSchedule);
+    return reviewConcepts.map((concept) => {
+      const stat = diagnostics.concepts.find((c) => c.concept === concept);
+      const box = schedule[concept]?.box ?? 0;
+      return {
+        concept,
+        label: CONCEPT_INFO[concept].label,
+        accuracy: stat?.accuracy ?? null,
+        attempts: stat?.attempts ?? 0,
+        intervalDays: BOX_INTERVALS_DAYS[box],
+        nextIntervalDays: BOX_INTERVALS_DAYS[Math.min(BOX_INTERVALS_DAYS.length - 1, box + 1)],
+      };
+    });
+  }
+
+  const lobbyInfo = isReview ? buildLobbyInfo() : [];
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -519,13 +550,11 @@
 
   /* ───────────────────────────── mount ──────────────────────────────────── */
 
-  onMount(async () => {
-    track(isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
-
-    const shared = getSharedStockfish();
-    stockfish = shared.client;
-    shared.ready.then(() => { engineReady = true; }).catch(() => { engineReady = false; });
-
+  // Mounts the board (which only renders once we're past the lobby) and
+  // loads the drill pool. Called straight from onMount for a normal
+  // category session; for a review session it waits for "Start review".
+  async function beginSession() {
+    phase = 'loading';
     await tick();
     if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
 
@@ -534,6 +563,18 @@
     poolSize = stream.size;
     if (!poolSize) { phase = 'empty'; return; }
     nextDrill();
+  }
+
+  onMount(async () => {
+    track(isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
+
+    const shared = getSharedStockfish();
+    stockfish = shared.client;
+    shared.ready.then(() => { engineReady = true; }).catch(() => { engineReady = false; });
+
+    if (!isReview) await beginSession();
+    // Review sessions stay on the 'lobby' phase until the player clicks
+    // through — see the lobby markup below.
   });
 
   onDestroy(() => { seq++; engine.destroy(); });
@@ -570,6 +611,41 @@
           {/if}
         </p>
         <a class="empty-cta" href="/">Back to training →</a>
+      </div>
+    </div>
+  {:else if phase === 'lobby'}
+    <div class="wrap">
+      <div class="lobby">
+        <span class="lobby-eyebrow">Review session</span>
+        <h1>Time to revisit {reviewLabel}</h1>
+        <p class="lobby-intro">
+          ConvertChess tracks your first-try accuracy across 17 specific endgame techniques —
+          not just broad categories. Once one of them drops below 70% over at least 5 attempts,
+          it gets flagged and queued for review like this. This isn't a full training run — it's
+          a short, focused set of reps on exactly what you've been missing.
+        </p>
+
+        <div class="lobby-concepts">
+          {#each lobbyInfo as c (c.concept)}
+            <div class="lobby-concept">
+              <div class="lobby-concept-head">
+                <span class="lobby-concept-label">{c.label}</span>
+                {#if c.accuracy != null}
+                  <span class="lobby-concept-stat">{c.accuracy}% first try ({c.attempts} attempts)</span>
+                {/if}
+              </div>
+              <p class="lobby-concept-cadence">
+                Right now this comes back every <strong>{c.intervalDays === 1 ? 'day' : `${c.intervalDays} days`}</strong>.
+                Get it right here and the next review stretches to <strong>{c.nextIntervalDays} days</strong> —
+                miss it and it resets to daily. Once you've held it consistently over a few reviews,
+                it drops out of rotation on its own until it needs attention again.
+              </p>
+            </div>
+          {/each}
+        </div>
+
+        <button class="btn btn-primary lobby-start" on:click={beginSession}>Start review →</button>
+        <a class="lobby-skip" href="/">Not now — back to training</a>
       </div>
     </div>
   {:else}
@@ -693,6 +769,34 @@
     display: inline-block; background: #43c76a; color: #06140a; font-weight: 800;
     text-decoration: none; padding: 11px 20px; border-radius: 12px;
   }
+
+  .lobby {
+    max-width: 56ch; margin: 8vh auto 0; display: flex; flex-direction: column; gap: 18px;
+  }
+  .lobby-eyebrow {
+    font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+    color: #43c76a;
+  }
+  .lobby h1 { font-size: 1.7rem; font-weight: 900; color: #f2f0ec; margin: 0; }
+  .lobby-intro { color: #9a978f; line-height: 1.6; margin: 0; font-size: 0.92rem; }
+
+  .lobby-concepts { display: flex; flex-direction: column; gap: 12px; }
+  .lobby-concept {
+    padding: 14px 16px; border-radius: 12px; background: #161512; border: 1px solid #262421;
+  }
+  .lobby-concept-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .lobby-concept-label { font-size: 0.95rem; font-weight: 800; color: #f2f0ec; }
+  .lobby-concept-stat { font-size: 0.78rem; font-weight: 700; color: #ff8f7b; white-space: nowrap; }
+  .lobby-concept-cadence { margin: 8px 0 0; font-size: 0.82rem; color: #9a978f; line-height: 1.55; }
+  .lobby-concept-cadence strong { color: #d8d4cb; }
+
+  .lobby-start { margin-top: 4px; }
+  .lobby-skip {
+    display: block; text-align: center; color: #6f6c66; font-size: 0.85rem; text-decoration: none;
+  }
+  .lobby-skip:hover { color: #9a978f; }
 
   /* Same arena shell as every other mode. */
   .arena-grid {

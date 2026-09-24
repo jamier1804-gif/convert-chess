@@ -3,7 +3,6 @@
   import GameCard from '$lib/components/GameCard.svelte';
   import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import ReviewDue from '$lib/components/ReviewDue.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
@@ -178,8 +177,6 @@
       </div>
     </div>
   </section>
-
-  <ReviewDue />
 
   <!-- ── Courses ───────────────────────────────────────────────────────── -->
   <section class="courses" id="courses">
