@@ -258,7 +258,7 @@
         </div>
       </div>
 
-      <div class="arena-panel" bind:this={panelEl}>
+      <div class="arena-panel" class:arena-panel-active={phase !== 'complete'} bind:this={panelEl}>
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">{userStepNumber} / {userSteps.length}</span>
@@ -413,9 +413,27 @@
       order: 2; min-width: 0;
     }
     .arena-panel {
-      order: 1; min-width: 0; height: var(--mobile-panel-height);
+      position: relative; order: 1; min-width: 0; height: var(--mobile-panel-height);
       padding: 12px 16px; gap: 8px; overflow-y: auto;
       overscroll-behavior: contain; overflow-anchor: none;
+    }
+    /* The compact navbar already names the lesson. During play, reuse that
+       duplicated title row for Hint + progress so the coach bubble gets the
+       space instead, without changing the panel or board position. */
+    .arena-panel-active { overflow-y: hidden; }
+    .arena-panel-active .lesson-head {
+      min-height: 28px; flex-shrink: 0; justify-content: flex-end;
+      padding-left: 82px;
+    }
+    .arena-panel-active .lesson-name { display: none; }
+    .arena-panel-active .lesson-track { flex-shrink: 0; }
+    .arena-panel-active .bubble {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    }
+    .arena-panel-active .hint-btn {
+      position: absolute; z-index: 1; top: 8px; left: 16px;
+      width: auto; padding: 7px 12px;
     }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }

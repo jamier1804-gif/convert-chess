@@ -522,7 +522,7 @@
 <svelte:window on:keydown={keydown} />
 
 <div class="page">
-  <Navbar showStreakAndProfile={true} />
+  <Navbar showStreakAndProfile={true} inGame={true} />
 
   {#if phase === 'empty'}
     <div class="wrap">

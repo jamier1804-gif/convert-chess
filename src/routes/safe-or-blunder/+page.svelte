@@ -9,8 +9,6 @@
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
-  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain, userName, avatarPiece } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -121,10 +119,6 @@
     const norm = Math.max(0, Math.min(1, (rating - DIFFICULTY_RATING_MIN) / (DIFFICULTY_RATING_MAX - DIFFICULTY_RATING_MIN)));
     return DIFFICULTY_SCORE_MIN + norm * (DIFFICULTY_SCORE_MAX - DIFFICULTY_SCORE_MIN);
   }
-  // Centipawn eval-delta threshold baked into the drill pool at generation
-  // time (scripts/generate_safe_or_blunder.py SAFE_THRESHOLD_CP) — shown to
-  // the player so "safe" is calibrated against a number, not a vibe.
-  const SAFE_THRESHOLD_CP = 40;
   // Cap how much of a forcing line the player must play. Hard puzzles can have
   // very long continuations (up to ~9 of the player's moves); the punishment is
   // established in the first few, and grinding out a 9-move mop-up (one slip =
@@ -142,15 +136,6 @@
   let bestRunScore = 0;
   let timeLeft = QUESTION_TIME;
   let timerId: ReturnType<typeof setInterval> | null = null;
-
-  // Live eval-delta shown on reveal, so "safe" is calibrated against a
-  // number instead of a vibe. Computed client-side (not stored on the
-  // drill) via the shared Stockfish worker — mover's-POV cp before the
-  // proposed move minus mover's-POV cp after it.
-  let stockfish: StockfishClient | null = null;
-  let evalDeltaCp: number | null = null;
-  let evalLoading = false;
-  let evalRequestId = 0;
 
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
   $: comboMult = streak >= 1 ? Math.min(5, 1 + Math.floor((streak - 1) / 3)) : 1;
@@ -309,10 +294,6 @@
     sequenceMoves = [];
     sequenceFens = [];
     sequenceStep = 0;
-    evalDeltaCp = null;
-    evalLoading = false;
-    evalRequestId++;
-
     const chess = new Chess(d.fen);
     blunderSide = chess.turn() === 'w' ? 'white' : 'black';
     currentOrientation = blunderSide;
@@ -432,55 +413,6 @@
     if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
     saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
   }
-
-  // Runs the proposed move through the shared engine twice (before/after,
-  // both re-expressed from the mover's POV) so the reveal screen can show a
-  // real number instead of asserting "safe"/"blunder" on vibes. Guarded by
-  // evalRequestId so a drill change mid-search discards the stale result.
-  async function computeRevealEval() {
-    if (!drill || !stockfish) return;
-    const requestId = ++evalRequestId;
-    evalLoading = true;
-    evalDeltaCp = null;
-
-    const moverSign = drill.fen.split(' ')[1] === 'b' ? -1 : 1;
-    let fenAfter: string;
-    try {
-      const chess = new Chess(drill.fen);
-      const args: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
-      if (drill.proposed_move_uci.length > 4) args.promotion = drill.proposed_move_uci[4];
-      const applied = chess.move(args);
-      if (!applied) { evalLoading = false; return; }
-      fenAfter = chess.fen();
-    } catch {
-      evalLoading = false;
-      return;
-    }
-
-    const cpWhitePov = (r: { cp: number | null; mate: number | null }) =>
-      r.mate != null ? (r.mate > 0 ? 100000 : -100000) : (r.cp ?? 0);
-
-    try {
-      // These are often complex middlegame positions (not the sparse
-      // endgames the other games' engine calls deal with) — 500ms was
-      // producing multi-pawn search noise even on genuinely safe moves.
-      // Sequential (not parallel) so both searches get the single-threaded
-      // WASM engine's full attention.
-      const before = await stockfish.getBestMove(drill.fen, { movetimeMs: 1200 });
-      if (requestId !== evalRequestId) return;
-      const after = await stockfish.getBestMove(fenAfter, { movetimeMs: 1200 });
-      if (requestId !== evalRequestId) return; // a new drill loaded while this was in flight
-      const beforeMoverCp = cpWhitePov(before) * moverSign;
-      const afterMoverCp = cpWhitePov(after) * moverSign;
-      evalDeltaCp = afterMoverCp - beforeMoverCp;
-    } catch {
-      evalDeltaCp = null;
-    } finally {
-      if (requestId === evalRequestId) evalLoading = false;
-    }
-  }
-
-  $: if (phase === 'result' && drill) computeRevealEval();
 
   function onAnswer(guessedSafe: boolean | null) {
     if (!drill || phase !== 'question') return;
@@ -855,8 +787,6 @@
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
     // Wait on the intro screen — the run starts from begin().
 
-    const shared = getSharedStockfish();
-    stockfish = shared.client;
   });
 
   onDestroy(() => {
@@ -939,7 +869,7 @@
     </GameResult>
   {/if}
 
-  <Navbar showStreakAndProfile={true} />
+  <Navbar showStreakAndProfile={true} inGame={true} />
   <div class="arena-grid">
     <!-- Board column -->
     <div class="arena-board-container">
@@ -1139,14 +1069,6 @@
                 {/if}
               {/if}
             </div>
-          {/if}
-          {#if evalLoading}
-            <p class="result-eval">Checking the eval…</p>
-          {:else if evalDeltaCp !== null}
-            <p class="result-eval">
-              Eval swing: <strong>{evalDeltaCp <= 0 ? '−' : '+'}{(Math.abs(evalDeltaCp) / 100).toFixed(1)}</strong>
-              <span class="result-eval-cutoff">(blunder cutoff: {(SAFE_THRESHOLD_CP / 100).toFixed(2)})</span>
-            </p>
           {/if}
           <!-- Sequence navigation + play-through (blunder drills only) -->
           {#if drill && !drill.is_safe && sequenceMoves.length > 0}
@@ -1681,15 +1603,6 @@
     color: #ccc;
     margin: 0;
   }
-
-  .result-eval {
-    font-size: 0.8rem;
-    color: #999;
-    margin: 6px 0 0;
-    text-align: center;
-  }
-  .result-eval strong { color: #ddd; }
-  .result-eval-cutoff { color: #666; }
 
   .result-pattern-header {
     font-size: 0.85rem;

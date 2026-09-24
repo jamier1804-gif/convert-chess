@@ -756,7 +756,7 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <Navbar showStreakAndProfile={true} />
+  <Navbar showStreakAndProfile={true} inGame={true} />
 
   <div class="arena-grid">
     <div class="arena-board-container">

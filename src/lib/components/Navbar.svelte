@@ -9,6 +9,9 @@
   export let backLabel: string = 'Back';
   // showStreakAndProfile: show streak pill + profile button on the right
   export let showStreakAndProfile: boolean = false;
+  // inGame: keep gameplay chrome focused and spacious — brand on the left,
+  // profile on the right, with site navigation available after the run.
+  export let inGame: boolean = false;
   // centerBrand: put brand text in the center, back button on the left (profile page style)
   export let centerBrand: boolean = false;
   // sticky: sticky + backdrop blur nav
@@ -64,25 +67,27 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
-      <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
-      {#if $currentUser}
-        <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Progress</a>
-      {:else}
-        <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
-      {/if}
-      {#if $currentUser && $tierState.loaded && !$isPremium}
-        <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
-            <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
+      {#if !inGame}
+        <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
+        {#if $currentUser}
+          <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Progress</a>
+        {:else}
+          <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
+        {/if}
+        {#if $currentUser && $tierState.loaded && !$isPremium}
+          <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+              <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
+            </svg>
+            Upgrade
+          </a>
+        {/if}
+        <a href="/leaderboard" class="lb-btn" aria-label="Leaderboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <path d="M8 21h8M12 17v4M7 4h10c0 5-1 7-5 7S7 9 7 4zM6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
           </svg>
-          Upgrade
         </a>
       {/if}
-      <a href="/leaderboard" class="lb-btn" aria-label="Leaderboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-          <path d="M8 21h8M12 17v4M7 4h10c0 5-1 7-5 7S7 9 7 4zM6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
-        </svg>
-      </a>
       <button class="profile-btn" on:click={() => goto('/profile')} aria-label="Open profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
