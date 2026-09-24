@@ -2,7 +2,8 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
-  import ReviewDue from '$lib/components/ReviewDue.svelte';
+  import { reviewSchedule, dueConcepts } from '$lib/training/spacedRepetition';
+  import { CONCEPT_INFO } from '$lib/endgame/concepts';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium } from '$lib/stores/tier';
@@ -40,6 +41,7 @@
   let endgameLoaded = false;
 
   $: endgameWeakestStat = endgameStats.find((c) => c.concept === endgameWeakest) ?? null;
+  $: due = dueConcepts($reviewSchedule);
 
   function loadLocalEndgameStats() {
     const d = readLocalDiagnostics();
@@ -388,25 +390,25 @@
         </section>
       </div>
 
-    <ReviewDue />
-
     <!-- ── ENDGAME ACCURACY BY TECHNIQUE ──────────────────────────────────── -->
     {#if endgameLoaded}
       <section class="eg-stats card">
         <h2 class="gs-title">Your endgame weaknesses</h2>
-        <p class="eg-sub">
-          First-try accuracy by specific technique, pooled across the minigames.
-          A technique needs {endgameMinAttempts} first-time attempts before it can be diagnosed.
-        </p>
+        <p class="eg-sub">First-try accuracy by technique, pooled across modes. Needs {endgameMinAttempts}+ attempts to show.</p>
 
-        {#if endgameWeakestStat}
+        {#if due.length}
+          <div class="eg-callout">
+            <div class="eg-callout-copy">
+              <span class="eg-callout-k">{due.length === 1 ? 'Review due' : `${due.length} reviews due`}</span>
+              <span class="eg-callout-v">{due.map((c) => CONCEPT_INFO[c].label).join(', ')}</span>
+            </div>
+            <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start review →</a>
+          </div>
+        {:else if endgameWeakestStat}
           <div class="eg-callout">
             <div class="eg-callout-copy">
               <span class="eg-callout-k">Recommended next course</span>
-              <span class="eg-callout-v">
-                You struggle with {endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try.
-              </span>
-              <span class="eg-recommend-reason">{endgameWeakestStat.reason}</span>
+              <span class="eg-callout-v">{endgameWeakestStat.label} — {endgameWeakestStat.accuracy}% first try</span>
             </div>
             <a class="eg-course-cta" href="/courses/{endgameWeakestStat.courseId}">
               Try {endgameWeakestStat.courseTitle} →
@@ -415,9 +417,7 @@
         {:else}
           <div class="eg-callout eg-callout-muted">
             <span class="eg-callout-k">Recommended next course</span>
-            <span class="eg-callout-v">
-              Not enough data yet — play {endgameMinAttempts} positions from the same technique.
-            </span>
+            <span class="eg-callout-v">Not enough data yet</span>
           </div>
         {/if}
 
@@ -816,7 +816,6 @@
     color: #ffb454;
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; }
-  .eg-recommend-reason { max-width: 62ch; font-size: 0.78rem; line-height: 1.4; color: #aaa7a0; }
   .eg-premium-lock { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; padding: 18px; border: 1px solid #303b22; border-radius: 14px; background: #10150d; }
   .eg-premium-lock div { display: flex; flex-direction: column; gap: 5px; }
   .eg-premium-lock strong { color: #dcebb8; font-size: .9rem; }

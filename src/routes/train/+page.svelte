@@ -619,10 +619,7 @@
         <span class="lobby-eyebrow">Review session</span>
         <h1>Time to revisit {reviewLabel}</h1>
         <p class="lobby-intro">
-          ConvertChess tracks your first-try accuracy across 17 specific endgame techniques —
-          not just broad categories. Once one of them drops below 70% over at least 5 attempts,
-          it gets flagged and queued for review like this. This isn't a full training run — it's
-          a short, focused set of reps on exactly what you've been missing.
+          You've been missing these — a short set of reps, not a full session.
         </p>
 
         <div class="lobby-concepts">
@@ -631,14 +628,12 @@
               <div class="lobby-concept-head">
                 <span class="lobby-concept-label">{c.label}</span>
                 {#if c.accuracy != null}
-                  <span class="lobby-concept-stat">{c.accuracy}% first try ({c.attempts} attempts)</span>
+                  <span class="lobby-concept-stat">{c.accuracy}% ({c.attempts} attempts)</span>
                 {/if}
               </div>
               <p class="lobby-concept-cadence">
-                Right now this comes back every <strong>{c.intervalDays === 1 ? 'day' : `${c.intervalDays} days`}</strong>.
-                Get it right here and the next review stretches to <strong>{c.nextIntervalDays} days</strong> —
-                miss it and it resets to daily. Once you've held it consistently over a few reviews,
-                it drops out of rotation on its own until it needs attention again.
+                Due every {c.intervalDays === 1 ? 'day' : `${c.intervalDays}d`} right now — get it right and that
+                stretches to {c.nextIntervalDays}d, miss it and it resets to daily. Tapers off once mastered.
               </p>
             </div>
           {/each}
@@ -790,7 +785,6 @@
   .lobby-concept-label { font-size: 0.95rem; font-weight: 800; color: #f2f0ec; }
   .lobby-concept-stat { font-size: 0.78rem; font-weight: 700; color: #ff8f7b; white-space: nowrap; }
   .lobby-concept-cadence { margin: 8px 0 0; font-size: 0.82rem; color: #9a978f; line-height: 1.55; }
-  .lobby-concept-cadence strong { color: #d8d4cb; }
 
   .lobby-start { margin-top: 4px; }
   .lobby-skip {
