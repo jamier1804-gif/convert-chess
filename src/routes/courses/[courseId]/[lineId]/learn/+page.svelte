@@ -372,6 +372,13 @@
        coach-text box changing height between moves visibly shifts the
        board vertically to stay centered around the new total height. */
     .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
-    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; }
+    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; order: 2; }
+    /* Coach text above the board on mobile, read before you look at the
+       board rather than after — matches how chessreps lays this out. A
+       min-height on the bubble itself (not here) keeps this from
+       reintroducing the same board-jitter the margin fix above solved,
+       since the board now sits BELOW whatever height this panel takes. */
+    .arena-panel { order: 1; }
+    .bubble { min-height: 92px; }
   }
 </style>
