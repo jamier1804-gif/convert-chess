@@ -777,10 +777,10 @@
   .eg-callout {
     display: flex; flex-direction: column; align-items: stretch; gap: 12px;
     padding: 14px 16px; border-radius: 12px;
-    background: rgba(255, 180, 84, 0.10); border: 1px solid rgba(255, 180, 84, 0.3);
+    background: #161512; border: 1px solid #2a2926;
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; line-height: 1.55; }
-  .eg-callout-v strong { color: #ffb454; }
+  .eg-callout-v strong { color: #fff; }
   .eg-course-cta {
     text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
     background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 900;
@@ -788,9 +788,9 @@
   .eg-course-cta:hover { background: #56d67d; }
   .eg-course-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .eg-course-links a {
-    font-size: 0.78rem; font-weight: 700; color: #ffb454; text-decoration: none;
+    font-size: 0.78rem; font-weight: 700; color: #9a978f; text-decoration: none;
   }
-  .eg-course-links a:hover { text-decoration: underline; }
+  .eg-course-links a:hover { color: #d8d4cb; text-decoration: underline; }
 
   .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
   .eg-summary-muted { color: #8a8a92; }
