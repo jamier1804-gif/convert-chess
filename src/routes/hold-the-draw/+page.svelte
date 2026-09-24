@@ -372,13 +372,24 @@
     }
     if (token !== annotationToken) return;
 
+    const crackPly = roundOutcome === 'cracked' ? roundHistory.length - 1 : -1;
+
     moveAnnotations = roundHistory.map((move, i) => {
       if (i % 2 !== 0) return null; // odd plies are the attacker's automated replies
+      const origin = move.uci.slice(0, 2);
+      const dest = move.uci.slice(2, 4);
+      // The move that actually dropped the draw is tablebase-confirmed a
+      // blunder regardless of what shallow eval thinks of it — these
+      // positions exist precisely because shallow eval gets them wrong, so
+      // grading the crack move against shallow "best" would contradict the
+      // "Draw slipped" verdict already shown for this round.
+      if (i === crackPly) {
+        const bestUci = liveSavingMoves[0] ?? bestUcis[i] ?? null;
+        return { origin, dest, quality: 'blunder' as const, bestUci };
+      }
       const before = cps[i];
       const after = cps[i + 1];
       if (before === null || after === null) return null;
-      const origin = move.uci.slice(0, 2);
-      const dest = move.uci.slice(2, 4);
       if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
       const swing = after - before;
       if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
