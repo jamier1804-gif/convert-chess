@@ -163,7 +163,7 @@ export const GAMES: GameDef[] = [
     format: '5 rounds · defensive',
     rules: [
       'Every position is objectively drawn — verified against the endgame tablebase — but a shallow engine eval reads it as clearly losing for you.',
-      "You defend against full-strength Stockfish, playing the side an engine would call winning — it steers toward the line where you're most likely to go wrong.",
+      "You defend against full-strength Stockfish playing the attacking side — it steers toward the line where you're most likely to go wrong.",
       'Only 1–3 moves hold each turn; every other legal move loses. Play a losing move and the round ends there, with the saving move shown.',
       'Survive the move and time budget with the draw intact to bank the round. Five endgame archetypes, scored on rounds held and inaccuracies leaked.',
     ],
