@@ -878,11 +878,29 @@
   }
 
   @media (max-width: 1000px) {
+    .page {
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-board-lift: 8px;
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 230px)));
+      --mobile-panel-height: max(200px, min(230px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+    }
     /* margin: 0 auto, not the base rule's auto-on-all-sides — otherwise the
        panel changing height between drills visibly shifts the board
-       vertically to stay centered around the new total height. */
-    .arena-grid { grid-template-columns: 1fr; margin: 0 auto; }
-    .arena-board-container { width: min(92vw, 70vh); height: min(92vw, 70vh); padding: 16px; order: 2; }
-    .arena-panel { order: 1; }
+       vertically to stay centered around the new total height. Same fix
+       as every other mode's mobile layout (see convert-it/+page.svelte). */
+    .arena-grid {
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto;
+      width: min(100%, var(--mobile-arena-size)); max-width: 480px; margin: 0 auto;
+    }
+    .arena-board-container {
+      width: 100%; height: auto; aspect-ratio: 1 / 1; padding: 16px; order: 2; min-width: 0;
+    }
+    /* Fixed height + internal scroll — NOT auto — so a taller verdict
+       (e.g. a judge explanation) can't grow the panel and shove the board
+       down beneath it. This was the reported "board jitters" bug. */
+    .arena-panel {
+      height: var(--mobile-panel-height); max-height: var(--mobile-panel-height);
+      overflow-y: auto; overscroll-behavior: contain; order: 1;
+    }
   }
 </style>
