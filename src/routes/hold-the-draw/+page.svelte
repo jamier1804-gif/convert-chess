@@ -122,16 +122,12 @@
   let analysisMateInN: number | null = null;
   let analysisEvalPending = false;
   let analysisEvalToken = 0;
-  interface AnalysisLine { cp: number | null; mateInN: number | null; label: string; uciMoves: string[]; }
-  let analysisLines: AnalysisLine[] = [];
-  const ANALYSIS_MULTIPV = 3;
-
   // Move-quality badges (chess.com-style ?? / ?! / ★) for the player's own
   // moves — see convert-it/+page.svelte's classifyRoundMoves for the full
   // rationale. The player is always White here (engine.setOrientation is
   // hardcoded 'white' below), so no per-round color to track.
   type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
-  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality }
+  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality; bestUci: string | null }
   let moveAnnotations: (MoveAnnotation | null)[] = [];
   let annotationsReady = false;
   let annotationToken = 0;
@@ -339,11 +335,11 @@
     analysisEvalToken += 1;
     annotationToken += 1;
     analysisEvalPending = false;
-    analysisLines = [];
     moveAnnotations = [];
     annotationsReady = false;
     engine.setAnalysisMode(false);
     engine.setMoveAnnotation(null, null, null);
+    engine.setAutoArrows([]);
   }
 
   // See convert-it/+page.svelte's classifyRoundMoves — identical approach,
@@ -375,12 +371,12 @@
       if (before === null || after === null) return null;
       const origin = move.uci.slice(0, 2);
       const dest = move.uci.slice(2, 4);
-      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const };
+      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
       const swing = after - before;
-      if (swing <= -200) return { origin, dest, quality: 'blunder' as const };
-      if (swing <= -100) return { origin, dest, quality: 'mistake' as const };
-      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const };
-      return { origin, dest, quality: 'good' as const };
+      if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
+      if (swing <= -100) return { origin, dest, quality: 'mistake' as const, bestUci: bestUcis[i] };
+      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const, bestUci: bestUcis[i] };
+      return { origin, dest, quality: 'good' as const, bestUci: bestUcis[i] };
     });
     annotationsReady = true;
     applyMoveAnnotationForIndex(analysisIndex);
@@ -391,6 +387,11 @@
     const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
     const annotation = onOriginalLine ? moveAnnotations[ply] : null;
     engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
+    const showRecommendation = annotation && ['blunder', 'mistake', 'inaccuracy'].includes(annotation.quality);
+    const bestUci = showRecommendation ? annotation.bestUci : null;
+    engine.setAutoArrows(bestUci && bestUci.length >= 4
+      ? [{ orig: bestUci.slice(0, 2), dest: bestUci.slice(2, 4), brush: 'g' }]
+      : []);
   }
 
   $: if (analysisMode) applyMoveAnnotationForIndex(analysisIndex);
@@ -401,36 +402,11 @@
     engine.syncBoard();
     refreshAnalysis(fen);
   }
-  function pvToSans(fen: string, uciMoves: string[], maxPlies = 6): string[] {
-    const scratch = new Chess(fen);
-    const sans: string[] = [];
-    for (const uci of uciMoves.slice(0, maxPlies)) {
-      let mv;
-      try {
-        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
-      } catch { break; }
-      if (!mv) break;
-      sans.push(mv.san);
-    }
-    return sans;
-  }
-  function formatPvLabel(fen: string, sans: string[]): string {
-    const parts = fen.split(' ');
-    let moveNum = parseInt(parts[5] || '1', 10);
-    let whiteToMove = parts[1] === 'w';
-    const tokens: string[] = [];
-    sans.forEach((san, i) => {
-      if (whiteToMove) tokens.push(`${moveNum}. ${san}`);
-      else { tokens.push(i === 0 ? `${moveNum}...${san}` : san); moveNum += 1; }
-      whiteToMove = !whiteToMove;
-    });
-    return tokens.join(' ');
-  }
   async function refreshAnalysis(fen: string) {
     const token = ++analysisEvalToken;
     analysisEvalPending = true;
     if (!stockfish) {
-      analysisEvalCp = null; analysisMateInN = null; analysisLines = []; analysisEvalPending = false; return;
+      analysisEvalCp = null; analysisMateInN = null; analysisEvalPending = false; return;
     }
     stockfish.stop();
     try {
@@ -442,42 +418,10 @@
       if (token !== analysisEvalToken) return;
       analysisEvalCp = null; analysisMateInN = null;
     }
-    if (token !== analysisEvalToken) return;
-    try {
-      const lines = await stockfish.analyze(fen, { movetimeMs: 700, multipv: ANALYSIS_MULTIPV });
-      if (token !== analysisEvalToken) return;
-      analysisLines = lines.map((line) => {
-        const pv = line.pv ?? [line.uci];
-        return { cp: line.cp, mateInN: line.mate, label: formatPvLabel(fen, pvToSans(fen, pv)), uciMoves: pv };
-      });
-    } catch {
-      if (token === analysisEvalToken) analysisLines = [];
-    }
     if (token === analysisEvalToken) analysisEvalPending = false;
   }
   function analysisStepBackward() { if (analysisIndex > 0) loadAnalysisPosition(analysisIndex - 1); }
   function analysisStepForward() { if (analysisIndex < analysisFens.length - 1) loadAnalysisPosition(analysisIndex + 1); }
-  function playAnalysisLine(uciMoves: string[]) {
-    const scratch = new Chess(analysisFens[analysisIndex]);
-    const newFens: string[] = [];
-    const newSans: string[] = [];
-    for (const uci of uciMoves) {
-      let mv;
-      try {
-        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
-      } catch { break; }
-      if (!mv) break;
-      newSans.push(mv.san);
-      newFens.push(scratch.fen());
-    }
-    if (newFens.length === 0) return;
-    analysisFens = [...analysisFens.slice(0, analysisIndex + 1), ...newFens];
-    analysisSans = [...analysisSans.slice(0, analysisIndex), ...newSans];
-    analysisIndex += newFens.length;
-    engine.loadFen(analysisFens[analysisIndex]);
-    engine.syncBoard();
-    refreshAnalysis(analysisFens[analysisIndex]);
-  }
   function onAnalysisMove(orig: string, dest: string) {
     const fenBefore = engine.getFen();
     let mv;
@@ -861,20 +805,7 @@
                 </span>
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
-              <p class="ci-analysis-hint">Move pieces for either side to try a different line.</p>
-            </div>
-            <div class="ci-lines-panel">
-              {#if analysisLines.length === 0}
-                <p class="ci-lines-status">{analysisEvalPending ? 'Thinking…' : 'No lines available.'}</p>
-              {:else}
-                {#each analysisLines as line, i (i)}
-                  <button type="button" class="ci-line-row" class:ci-line-best={i === 0} on:click={() => playAnalysisLine(line.uciMoves)}>
-                    <span class="ci-line-eval">{formatEval(line.cp, line.mateInN)}</span>
-                    <span class="ci-line-pv">{line.label}</span>
-                  </button>
-                {/each}
-                {#if analysisEvalPending}<p class="ci-lines-status">Updating…</p>{/if}
-              {/if}
+              <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
             </div>
           {/if}
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
@@ -979,16 +910,6 @@
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
   .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
-
-  .ci-lines-panel { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .ci-line-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #161614; border: 1px solid #232320; width: 100%; text-align: left; font-family: inherit; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-  .ci-line-row:hover { background: #1e1e1a; border-color: #333; }
-  .ci-line-row.ci-line-best { background: rgba(96,165,250,0.08); border-color: rgba(96,165,250,0.3); }
-  .ci-line-row.ci-line-best:hover { background: rgba(96,165,250,0.14); }
-  .ci-line-eval { flex-shrink: 0; width: 48px; font-size: 0.78rem; font-weight: 800; color: #9a978f; font-variant-numeric: tabular-nums; }
-  .ci-line-row.ci-line-best .ci-line-eval { color: #60a5fa; }
-  .ci-line-pv { font-size: 0.78rem; color: #c8c6bf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ci-lines-status { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 4px 0; font-style: italic; }
 
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #60a5fa; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }

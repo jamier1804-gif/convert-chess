@@ -124,6 +124,10 @@
   // — every entry was verified offline before shipping). Shown in the
   // type-tag pill during play.
   let roundStartCp: number | null = null;
+  // Filled when post-round analysis evaluates the opening position. The
+  // static pool only stores its cp/sentinel value, so this gives mate
+  // positions a useful "Mate in 7" label instead of the vague "+M".
+  let roundStartMateInN: number | null = null;
 
   // For the cross-mode endgame-category stats (see /api/skill-attempts): the
   // pool entry id (dedupe key) + its endgame type, captured at round start.
@@ -160,14 +164,6 @@
   let analysisMateInN: number | null = null;
   let analysisEvalPending = false;
   let analysisEvalToken = 0;
-  // Top engine-suggested lines for the current analysis position — same
-  // idea as chess.com's analysis panel (a handful of ranked candidate
-  // moves with their own eval and a short continuation), not just a
-  // single eval number.
-  interface AnalysisLine { cp: number | null; mateInN: number | null; label: string; uciMoves: string[]; }
-  let analysisLines: AnalysisLine[] = [];
-  const ANALYSIS_MULTIPV = 3;
-
   // Move-quality badges (chess.com-style ?? / ?! / ★) for the moves the
   // player actually made. Computed once per round, lazily, when analysis
   // mode opens — indexed to match roundHistory 1:1 (odd indices are the
@@ -175,7 +171,7 @@
   // player's own moves). Requires an eval at every ply, which is exactly
   // what an engine search at each roundHistoryFens position gives us.
   type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
-  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality }
+  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality; bestUci: string | null }
   let roundPlayerColor: 'white' | 'black' = 'white';
   let moveAnnotations: (MoveAnnotation | null)[] = [];
   let annotationsReady = false;
@@ -220,6 +216,14 @@
   function formatEval(cp: number | null, mateInN: number | null): string {
     if (mateInN !== null) return mateInN > 0 ? `M${mateInN}` : `-M${Math.abs(mateInN)}`;
     if (cp === null) return '—';
+    return formatEvalBarCp(cp);
+  }
+
+  function formatStartedEval(cp: number, mateInN: number | null): string {
+    if (mateInN !== null) {
+      return mateInN > 0 ? `Mate in ${mateInN}` : `Getting mated in ${Math.abs(mateInN)}`;
+    }
+    if (Math.abs(cp) >= SENTINEL_CP_FLOOR) return cp > 0 ? 'Winning' : 'Losing';
     return formatEvalBarCp(cp);
   }
 
@@ -307,6 +311,7 @@
     const { fen, playerColor, preFen } = generated;
     roundPlayerColor = playerColor;
     roundStartCp = generated.startCp;
+    roundStartMateInN = null;
     currentTimeLimitSecs = generated.timeLimitSecs;
     currentMoveCap = generated.moveCap;
     roundContentId = generated.id;
@@ -407,14 +412,14 @@
 
   function exitAnalysisMode() {
     analysisMode = false;
-    analysisEvalToken += 1; // invalidate any eval/lines request still in flight
+    analysisEvalToken += 1; // invalidate any eval request still in flight
     annotationToken += 1;   // invalidate any classification pass still running
     analysisEvalPending = false;
-    analysisLines = [];
     moveAnnotations = [];
     annotationsReady = false;
     engine.setAnalysisMode(false);
     engine.setMoveAnnotation(null, null, null);
+    engine.setAutoArrows([]);
   }
 
   // Evaluate every position the player actually reached (roundHistoryFens)
@@ -429,12 +434,17 @@
 
     const cps: (number | null)[] = [];
     const bestUcis: (string | null)[] = [];
-    for (const posFen of roundHistoryFens) {
+    for (const [positionIndex, posFen] of roundHistoryFens.entries()) {
       if (token !== annotationToken) return;
       try {
         const ev = await evalPosition(posFen, stockfish, { movetimeMs: 350 });
+        if (token !== annotationToken) return;
         cps.push(ev.whiteCp);
         bestUcis.push(ev.uci);
+        if (positionIndex === 0) {
+          roundStartMateInN = ev.mateInN;
+          if (analysisIndex === 0) analysisMateInN = ev.mateInN;
+        }
       } catch {
         cps.push(null);
         bestUcis.push(null);
@@ -450,12 +460,12 @@
       if (before === null || after === null) return null;
       const origin = move.uci.slice(0, 2);
       const dest = move.uci.slice(2, 4);
-      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const };
+      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
       const swing = (after - before) * sign;
-      if (swing <= -200) return { origin, dest, quality: 'blunder' as const };
-      if (swing <= -100) return { origin, dest, quality: 'mistake' as const };
-      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const };
-      return { origin, dest, quality: 'good' as const };
+      if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
+      if (swing <= -100) return { origin, dest, quality: 'mistake' as const, bestUci: bestUcis[i] };
+      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const, bestUci: bestUcis[i] };
+      return { origin, dest, quality: 'good' as const, bestUci: bestUcis[i] };
     });
     annotationsReady = true;
     applyMoveAnnotationForIndex(analysisIndex);
@@ -464,7 +474,7 @@
   // The move that reaches analysisIndex is roundHistory[analysisIndex - 1]
   // (analysisFens[0] is the pre-move position). Only show the badge while
   // we're still on the original recorded line — the moment the player
-  // branches off (onAnalysisMove/playAnalysisLine), analysisSans stops
+  // branches off in onAnalysisMove, analysisSans stops
   // matching roundHistory's SANs at that ply and the badge no longer means
   // anything for the position now on the board.
   function applyMoveAnnotationForIndex(index: number) {
@@ -472,6 +482,11 @@
     const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
     const annotation = onOriginalLine ? moveAnnotations[ply] : null;
     engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
+    const showRecommendation = annotation && ['blunder', 'mistake', 'inaccuracy'].includes(annotation.quality);
+    const bestUci = showRecommendation ? annotation.bestUci : null;
+    engine.setAutoArrows(bestUci && bestUci.length >= 4
+      ? [{ orig: bestUci.slice(0, 2), dest: bestUci.slice(2, 4), brush: 'g' }]
+      : []);
   }
 
   $: if (analysisMode) applyMoveAnnotationForIndex(analysisIndex);
@@ -484,70 +499,24 @@
     refreshAnalysis(fen);
   }
 
-  // Walks a scratch board forward through a UCI move list, returning
-  // however many SANs it actually manages before running out of moves or
-  // hitting something illegal (defensive — a well-formed engine pv should
-  // never do that, but a scratch board that silently stops early beats
-  // one that throws mid-panel-render).
-  function pvToSans(fen: string, uciMoves: string[], maxPlies = 6): string[] {
-    const scratch = new Chess(fen);
-    const sans: string[] = [];
-    for (const uci of uciMoves.slice(0, maxPlies)) {
-      let mv;
-      try {
-        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
-      } catch { break; }
-      if (!mv) break;
-      sans.push(mv.san);
-    }
-    return sans;
-  }
-
-  // "7. exf5 a6 8. Bh3" — move-numbered SAN, same convention as any PGN
-  // viewer. Starts from whatever move number/side `fen` is actually at,
-  // not always move 1, since this labels a continuation from wherever the
-  // player has navigated to.
-  function formatPvLabel(fen: string, sans: string[]): string {
-    const parts = fen.split(' ');
-    let moveNum = parseInt(parts[5] || '1', 10);
-    let whiteToMove = parts[1] === 'w';
-    const tokens: string[] = [];
-    sans.forEach((san, i) => {
-      if (whiteToMove) {
-        tokens.push(`${moveNum}. ${san}`);
-      } else {
-        tokens.push(i === 0 ? `${moveNum}...${san}` : san);
-        moveNum += 1;
-      }
-      whiteToMove = !whiteToMove;
-    });
-    return tokens.join(' ');
-  }
-
   // Debounced via a monotonic token, not a timer — the position can change
   // faster than a single eval call resolves (rapid stepping, or a quick
   // follow-up move), and a stale result landing after a newer request has
-  // already started would flash a wrong number/set of lines. Drives both
-  // the eval bar (via evalPosition — tablebase-first, same source of truth
-  // the live round itself uses) and the candidate-lines panel (via a
-  // separate multipv search — "3 ranked alternatives" is an engine-search
-  // concept, there's no tablebase equivalent of "second-best move").
+  // already started would flash a wrong number. Drives the eval bar via
+  // evalPosition — tablebase-first, the same source of truth the live
+  // round itself uses.
   //
   // stockfish.stop() first: getBestMove/analyze calls are strictly
   // serialized through one worker (see stockfishClient.ts), so without
   // this a still-running search for the position the player just moved
-  // away from — up to ~900ms of multipv work — sits in front of this
-  // request in the queue, adding its own remaining time on top of this
-  // call's own movetime before anything here even starts. Interrupting it
-  // is what actually fixes "the bar takes ~2s to update after a move,"
-  // not just trimming the movetimes further.
+  // away from can sit in front of this request in the queue. Interrupting
+  // it keeps the displayed evaluation tied to the visible position.
   async function refreshAnalysis(fen: string) {
     const token = ++analysisEvalToken;
     analysisEvalPending = true;
     if (!stockfish) {
       analysisEvalCp = null;
       analysisMateInN = null;
-      analysisLines = [];
       analysisEvalPending = false;
       return;
     }
@@ -566,7 +535,7 @@
     // those.
     if (analysisIndex === 0 && roundStartCp !== null) {
       analysisEvalCp = roundStartCp;
-      analysisMateInN = null;
+      analysisMateInN = roundStartMateInN;
     } else {
       try {
         const ev = await evalPosition(fen, stockfish, { movetimeMs: 500 });
@@ -579,23 +548,6 @@
         analysisMateInN = null;
       }
     }
-    if (token !== analysisEvalToken) return;
-
-    try {
-      const lines = await stockfish.analyze(fen, { movetimeMs: 700, multipv: ANALYSIS_MULTIPV });
-      if (token !== analysisEvalToken) return;
-      analysisLines = lines.map((line) => {
-        const pv = line.pv ?? [line.uci];
-        return {
-          cp: line.cp,
-          mateInN: line.mate,
-          label: formatPvLabel(fen, pvToSans(fen, pv)),
-          uciMoves: pv,
-        };
-      });
-    } catch {
-      if (token === analysisEvalToken) analysisLines = [];
-    }
     if (token === analysisEvalToken) analysisEvalPending = false;
   }
 
@@ -606,32 +558,6 @@
   function analysisStepForward() {
     if (analysisIndex >= analysisFens.length - 1) return;
     loadAnalysisPosition(analysisIndex + 1);
-  }
-
-  // Clicking a candidate line plays it out on the board from the current
-  // position, exactly as if the player had made those moves themselves —
-  // same branch-and-truncate behavior as onAnalysisMove, just applying a
-  // whole line at once instead of one drag at a time.
-  function playAnalysisLine(uciMoves: string[]) {
-    const scratch = new Chess(analysisFens[analysisIndex]);
-    const newFens: string[] = [];
-    const newSans: string[] = [];
-    for (const uci of uciMoves) {
-      let mv;
-      try {
-        mv = scratch.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
-      } catch { break; }
-      if (!mv) break;
-      newSans.push(mv.san);
-      newFens.push(scratch.fen());
-    }
-    if (newFens.length === 0) return;
-    analysisFens = [...analysisFens.slice(0, analysisIndex + 1), ...newFens];
-    analysisSans = [...analysisSans.slice(0, analysisIndex), ...newSans];
-    analysisIndex += newFens.length;
-    engine.loadFen(analysisFens[analysisIndex]);
-    engine.syncBoard();
-    refreshAnalysis(analysisFens[analysisIndex]);
   }
 
   // Player moved a piece while exploring — for either side, whichever is
@@ -971,7 +897,7 @@
                        reads as a bug (an inconsistent eval) rather than
                        what it is: the round's starting advantage vs the
                        current line's eval. -->
-                  Started {formatEvalBarCp(roundStartCp)}
+                  Started {formatStartedEval(roundStartCp, roundStartMateInN)}
                 {:else}
                   {formatEvalBarCp(roundStartCp)}
                 {/if}
@@ -1031,25 +957,7 @@
                 </span>
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
-              <p class="ci-analysis-hint">Move pieces for either side to try a different line.</p>
-            </div>
-            <div class="ci-lines-panel">
-              {#if analysisLines.length === 0}
-                <p class="ci-lines-status">{analysisEvalPending ? 'Thinking…' : 'No lines available.'}</p>
-              {:else}
-                {#each analysisLines as line, i (i)}
-                  <button
-                    type="button"
-                    class="ci-line-row"
-                    class:ci-line-best={i === 0}
-                    on:click={() => playAnalysisLine(line.uciMoves)}
-                  >
-                    <span class="ci-line-eval">{formatEval(line.cp, line.mateInN)}</span>
-                    <span class="ci-line-pv">{line.label}</span>
-                  </button>
-                {/each}
-                {#if analysisEvalPending}<p class="ci-lines-status">Updating…</p>{/if}
-              {/if}
+              <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
             </div>
           {/if}
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
@@ -1167,20 +1075,6 @@
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
   .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
-
-  /* chess.com-style candidate-line list — ranked engine alternatives for
-     whatever position is currently loaded, not just a single eval number.
-     Best line gets a subtle highlight, same "which one is actually top"
-     signal chess.com uses. */
-  .ci-lines-panel { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-  .ci-line-row { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #161614; border: 1px solid #232320; width: 100%; text-align: left; font-family: inherit; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
-  .ci-line-row:hover { background: #1e1e1a; border-color: #333; }
-  .ci-line-row.ci-line-best { background: rgba(251,146,60,0.08); border-color: rgba(251,146,60,0.3); }
-  .ci-line-row.ci-line-best:hover { background: rgba(251,146,60,0.14); }
-  .ci-line-eval { flex-shrink: 0; width: 48px; font-size: 0.78rem; font-weight: 800; color: #9a978f; font-variant-numeric: tabular-nums; }
-  .ci-line-row.ci-line-best .ci-line-eval { color: #fb923c; }
-  .ci-line-pv { font-size: 0.78rem; color: #c8c6bf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ci-lines-status { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 4px 0; font-style: italic; }
 
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #fb923c; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
