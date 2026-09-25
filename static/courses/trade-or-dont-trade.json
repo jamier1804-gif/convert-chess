@@ -20,7 +20,7 @@
           "moveUci": "a2a6",
           "fenBefore": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Welcome to Trade or Don't Trade. Sometimes taking the enemy's rook is a complete no-brainer that wins no matter how you play it afterward — that's this first stretch of levels. Black's rook is undefended on the open file, so just take it. Play Rxa6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "a6a3",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/3k4/8/8/8/RP6/8/K7 b - - 2 2",
-          "coachText": "Ra3 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Ra3."
+          "coachText": "Repositioning the rook to keep restricting the enemy king's escape squares. Play Ra3."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a3a5",
           "fenBefore": "8/8/3k4/8/8/RP6/8/K7 w - - 3 3",
           "fenAfter": "8/8/3k4/R7/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Ra5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Ra5."
+          "coachText": "Shifting further along the same file, tightening the box. Play Ra5."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "a5a7",
           "fenBefore": "8/2k5/8/R7/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/R1k5/8/8/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Ra7+ checks and shoves the king one more square toward the edge, tightening the net. Play Ra7+."
+          "coachText": "Check, using the rook actively to push the king toward the edge. Play Ra7+."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "a7d7",
           "fenBefore": "1k6/R7/8/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "1k6/3R4/8/8/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Rd7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rd7."
+          "coachText": "Switching the rook to a different file — with no counterplay possible, you can take your time finding the cleanest route. Play Rd7."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "d7h7",
           "fenBefore": "2k5/3R4/8/8/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "2k5/7R/8/8/8/1P6/8/K7 b - - 10 6",
-          "coachText": "Rh7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh7."
+          "coachText": "Repositioning once more, still herding the king into a small corner. Play Rh7."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "a1a2",
           "fenBefore": "1k6/7R/8/8/8/1P6/8/K7 w - - 11 7",
           "fenAfter": "1k6/7R/8/8/8/1P6/K7/8 b - - 12 7",
-          "coachText": "Ka2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Ka2."
+          "coachText": "Now bring the king up — the rook alone can box Black in, but you still need the king's help to actually deliver mate or escort the pawn. Play Ka2."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "h7f7",
           "fenBefore": "2k5/7R/8/8/8/1P6/K7/8 w - - 13 8",
           "fenAfter": "2k5/5R2/8/8/8/1P6/K7/8 b - - 14 8",
-          "coachText": "Rf7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rf7."
+          "coachText": "Shifting the rook to keep the box tight while the king marches up. Play Rf7."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "a2b1",
           "fenBefore": "1k6/5R2/8/8/8/1P6/K7/8 w - - 15 9",
           "fenAfter": "1k6/5R2/8/8/8/1P6/8/1K6 b - - 16 9",
-          "coachText": "Kb1 advances the king a step, adding support before the decisive checks. Play Kb1."
+          "coachText": "Continuing to walk the king toward the action. Play Kb1."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "f7h7",
           "fenBefore": "k7/5R2/8/8/8/1P6/8/1K6 w - - 17 10",
           "fenAfter": "k7/7R/8/8/8/1P6/8/1K6 b - - 18 10",
-          "coachText": "Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh7."
+          "coachText": "One more repositioning, still in full control. Play Rh7."
         },
         {
           "ply": 20,
@@ -372,7 +372,7 @@
           "moveUci": "a2a6",
           "fenBefore": "2k5/8/r7/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Same idea, different starting squares — the rook's hanging, so take it and start the simple win. Play Rxa6."
         },
         {
           "ply": 2,
@@ -389,7 +389,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/R2k4/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Ra7+ comes with check, herding Black's king further toward the corner it can't escape. Play Ra7+."
+          "coachText": "Check, pushing the king back immediately. Play Ra7+."
         },
         {
           "ply": 4,
@@ -406,7 +406,7 @@
           "moveUci": "a7f7",
           "fenBefore": "8/R7/3k4/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/5R2/3k4/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rf7."
+          "coachText": "Repositioning to keep the box tight. Play Rf7."
         },
         {
           "ply": 6,
@@ -423,7 +423,7 @@
           "moveUci": "f7d7",
           "fenBefore": "8/5R2/8/2k5/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/3R4/8/2k5/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Rd7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd7."
+          "coachText": "Shifting the rook to a fresh cutting line. Play Rd7."
         },
         {
           "ply": 8,
@@ -440,7 +440,7 @@
           "moveUci": "d7d5",
           "fenBefore": "8/3R4/1k6/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "8/8/1k6/3R4/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Rd5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rd5."
+          "coachText": "One more shift, still herding the king. Play Rd5."
         },
         {
           "ply": 10,
@@ -457,7 +457,7 @@
           "moveUci": "d5d1",
           "fenBefore": "8/k7/8/3R4/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "8/k7/8/8/8/1P6/8/K2R4 b - - 10 6",
-          "coachText": "Rd1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd1."
+          "coachText": "Switching files again — there's no rush, since Black has nothing to fight back with. Play Rd1."
         },
         {
           "ply": 12,
@@ -474,7 +474,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/8/8/1P6/8/K2R4 w - - 11 7",
           "fenAfter": "8/1k6/8/8/8/1P6/8/1K1R4 b - - 12 7",
-          "coachText": "Kb1 advances the king a step, adding support before the decisive checks. Play Kb1."
+          "coachText": "Bringing the king up to help finish the job. Play Kb1."
         },
         {
           "ply": 14,
@@ -491,7 +491,7 @@
           "moveUci": "d1d3",
           "fenBefore": "8/8/1k6/8/8/1P6/8/1K1R4 w - - 13 8",
           "fenAfter": "8/8/1k6/8/8/1P1R4/8/1K6 b - - 14 8",
-          "coachText": "Rd3 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rd3."
+          "coachText": "Repositioning the rook once more. Play Rd3."
         },
         {
           "ply": 16,
@@ -508,7 +508,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/k7/8/8/1P1R4/8/1K6 w - - 15 9",
           "fenAfter": "8/8/k7/8/8/1P1R4/1K6/8 b - - 16 9",
-          "coachText": "Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kb2."
+          "coachText": "One more step for the king. Play Kb2."
         },
         {
           "ply": 18,
@@ -525,7 +525,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/8/8/1k6/8/1P1R4/1K6/8 w - - 17 10",
           "fenAfter": "8/8/8/1k6/8/KP1R4/8/8 b - - 18 10",
-          "coachText": "Ka3 advances the king a step, adding support before the decisive checks. Play Ka3."
+          "coachText": "Continuing to close the net. Play Ka3."
         },
         {
           "ply": 20,
@@ -724,7 +724,7 @@
           "moveUci": "a2a7",
           "fenBefore": "8/r1k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "8/R1k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa7+."
+          "coachText": "Take the free rook — check included, since Black's king happened to be standing right next to it. Play Rxa7+."
         },
         {
           "ply": 2,
@@ -741,7 +741,7 @@
           "moveUci": "a7f7",
           "fenBefore": "8/R7/1k6/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/5R2/1k6/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Rf7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rf7."
+          "coachText": "Repositioning the rook to a useful rank. Play Rf7."
         },
         {
           "ply": 4,
@@ -758,7 +758,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/5R2/2k5/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/5R2/2k5/8/8/1P6/K7/8 b - - 4 3",
-          "coachText": "Ka2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Ka2."
+          "coachText": "Bringing the king into play. Play Ka2."
         },
         {
           "ply": 6,
@@ -775,7 +775,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/5R2/8/3k4/8/1P6/K7/8 w - - 5 4",
           "fenAfter": "8/5R2/8/3k4/1P6/8/K7/8 b - - 0 4",
-          "coachText": "b4 advances the pawn — with no black pieces left to challenge it, every push is safe. Play b4."
+          "coachText": "With the position fully under control, you can even push the pawn forward now. Play b4."
         },
         {
           "ply": 8,
@@ -792,7 +792,7 @@
           "moveUci": "f7c7",
           "fenBefore": "8/5R2/8/8/1P1k4/8/K7/8 w - - 1 5",
           "fenAfter": "8/2R5/8/8/1P1k4/8/K7/8 b - - 2 5",
-          "coachText": "Rc7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rc7."
+          "coachText": "Shifting the rook to cut the king off on a new file. Play Rc7."
         },
         {
           "ply": 10,
@@ -809,7 +809,7 @@
           "moveUci": "c7c2",
           "fenBefore": "8/2R5/8/8/1P6/4k3/K7/8 w - - 3 6",
           "fenAfter": "8/8/8/8/1P6/4k3/K1R5/8 b - - 4 6",
-          "coachText": "Rc2 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rc2."
+          "coachText": "One more repositioning. Play Rc2."
         },
         {
           "ply": 12,
@@ -826,7 +826,7 @@
           "moveUci": "c2c5",
           "fenBefore": "8/8/8/8/1P6/5k2/K1R5/8 w - - 5 7",
           "fenAfter": "8/8/8/2R5/1P6/5k2/K7/8 b - - 6 7",
-          "coachText": "Rc5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rc5."
+          "coachText": "Sliding the rook to press from a different angle. Play Rc5."
         },
         {
           "ply": 14,
@@ -843,7 +843,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/2R5/1P2k3/8/K7/8 w - - 7 8",
           "fenAfter": "8/8/8/2R5/1P2k3/K7/8/8 b - - 8 8",
-          "coachText": "Ka3 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Ka3."
+          "coachText": "Continuing to bring the king across. Play Ka3."
         },
         {
           "ply": 16,
@@ -860,7 +860,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2R5/1P3k2/K7/8/8 w - - 9 9",
           "fenAfter": "8/8/8/3R4/1P3k2/K7/8/8 b - - 10 9",
-          "coachText": "Rd5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd5."
+          "coachText": "Repositioning once more, still herding the king toward the edge. Play Rd5."
         },
         {
           "ply": 18,
@@ -877,7 +877,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/3R4/1P6/K5k1/8/8 w - - 11 10",
           "fenAfter": "8/8/8/4R3/1P6/K5k1/8/8 b - - 12 10",
-          "coachText": "Re5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Re5."
+          "coachText": "One more shift, closing in for the finish. Play Re5."
         },
         {
           "ply": 20,
@@ -1076,7 +1076,7 @@
           "moveUci": "a2a7",
           "fenBefore": "2k5/r7/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "2k5/R7/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa7."
+          "coachText": "Take the hanging rook — there's nothing left for Black to threaten with afterward. Play Rxa7."
         },
         {
           "ply": 2,
@@ -1093,7 +1093,7 @@
           "moveUci": "a7g7",
           "fenBefore": "1k6/R7/8/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "1k6/6R1/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rg7."
+          "coachText": "Repositioning to a fresh cutting file. Play Rg7."
         },
         {
           "ply": 4,
@@ -1110,7 +1110,7 @@
           "moveUci": "b3b4",
           "fenBefore": "k7/6R1/8/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "k7/6R1/8/8/1P6/8/8/K7 b - - 0 3",
-          "coachText": "b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b4."
+          "coachText": "With Black's king boxed in, the pawn can start marching too. Play b4."
         },
         {
           "ply": 6,
@@ -1127,7 +1127,7 @@
           "moveUci": "a1b2",
           "fenBefore": "1k6/6R1/8/8/1P6/8/8/K7 w - - 1 4",
           "fenAfter": "1k6/6R1/8/8/1P6/8/1K6/8 b - - 2 4",
-          "coachText": "Kb2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kb2."
+          "coachText": "Bringing the king up to help escort it. Play Kb2."
         },
         {
           "ply": 8,
@@ -1144,7 +1144,7 @@
           "moveUci": "b4b5",
           "fenBefore": "2k5/6R1/8/8/1P6/8/1K6/8 w - - 3 5",
           "fenAfter": "2k5/6R1/8/1P6/8/8/1K6/8 b - - 0 5",
-          "coachText": "b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b5."
+          "coachText": "Another step for the pawn. Play b5."
         },
         {
           "ply": 10,
@@ -1161,7 +1161,7 @@
           "moveUci": "g7h7",
           "fenBefore": "1k6/6R1/8/1P6/8/8/1K6/8 w - - 1 6",
           "fenAfter": "1k6/7R/8/1P6/8/8/1K6/8 b - - 2 6",
-          "coachText": "Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh7."
+          "coachText": "Shifting the rook to keep the king confined. Play Rh7."
         },
         {
           "ply": 12,
@@ -1178,7 +1178,7 @@
           "moveUci": "b5b6",
           "fenBefore": "k7/7R/8/1P6/8/8/1K6/8 w - - 3 7",
           "fenAfter": "k7/7R/1P6/8/8/8/1K6/8 b - - 0 7",
-          "coachText": "b6 advances the pawn — with no black pieces left to challenge it, every push is safe. Play b6."
+          "coachText": "The pawn keeps rolling forward. Play b6."
         },
         {
           "ply": 14,
@@ -1195,7 +1195,7 @@
           "moveUci": "b2b3",
           "fenBefore": "1k6/7R/1P6/8/8/8/1K6/8 w - - 1 8",
           "fenAfter": "1k6/7R/1P6/8/8/1K6/8/8 b - - 2 8",
-          "coachText": "Kb3 advances the king a step, adding support before the decisive checks. Play Kb3."
+          "coachText": "Continuing to walk the king in. Play Kb3."
         },
         {
           "ply": 16,
@@ -1212,7 +1212,7 @@
           "moveUci": "h7c7",
           "fenBefore": "2k5/7R/1P6/8/8/1K6/8/8 w - - 3 9",
           "fenAfter": "2k5/2R5/1P6/8/8/1K6/8/8 b - - 4 9",
-          "coachText": "Rc7+ checks and shoves the king one more square toward the edge, tightening the net. Play Rc7+."
+          "coachText": "Check, using the rook actively to keep Black's king exactly where you want it. Play Rc7+."
         },
         {
           "ply": 18,
@@ -1229,7 +1229,7 @@
           "moveUci": "b3a4",
           "fenBefore": "1k6/2R5/1P6/8/8/1K6/8/8 w - - 5 10",
           "fenAfter": "1k6/2R5/1P6/8/K7/8/8/8 b - - 6 10",
-          "coachText": "Ka4 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ka4."
+          "coachText": "One more step for the king, closing in on the finish. Play Ka4."
         },
         {
           "ply": 20,
@@ -1414,7 +1414,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r7/2k5/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R7/2k5/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa8."
+          "coachText": "The rook's hanging on the back rank — take it and the rest is just technique. Play Rxa8."
         },
         {
           "ply": 2,
@@ -1431,7 +1431,7 @@
           "moveUci": "b3b4",
           "fenBefore": "R7/8/3k4/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "R7/8/3k4/8/1P6/8/8/K7 b - - 0 2",
-          "coachText": "b4 advances the pawn — with no black pieces left to challenge it, every push is safe. Play b4."
+          "coachText": "With nothing to stop it, the pawn can already start advancing. Play b4."
         },
         {
           "ply": 4,
@@ -1448,7 +1448,7 @@
           "moveUci": "a1a2",
           "fenBefore": "R7/8/8/3k4/1P6/8/8/K7 w - - 1 3",
           "fenAfter": "R7/8/8/3k4/1P6/8/K7/8 b - - 2 3",
-          "coachText": "Ka2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ka2."
+          "coachText": "Bringing the king into the game. Play Ka2."
         },
         {
           "ply": 6,
@@ -1465,7 +1465,7 @@
           "moveUci": "a8a7",
           "fenBefore": "R7/8/2k5/8/1P6/8/K7/8 w - - 3 4",
           "fenAfter": "8/R7/2k5/8/1P6/8/K7/8 b - - 4 4",
-          "coachText": "Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Ra7."
+          "coachText": "Repositioning the rook to keep herding the king. Play Ra7."
         },
         {
           "ply": 8,
@@ -1482,7 +1482,7 @@
           "moveUci": "a7e7",
           "fenBefore": "8/R7/1k6/8/1P6/8/K7/8 w - - 5 5",
           "fenAfter": "8/4R3/1k6/8/1P6/8/K7/8 b - - 6 5",
-          "coachText": "Re7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Re7."
+          "coachText": "Shifting to a fresh cutting line. Play Re7."
         },
         {
           "ply": 10,
@@ -1499,7 +1499,7 @@
           "moveUci": "e7b7",
           "fenBefore": "8/4R3/8/1k6/1P6/8/K7/8 w - - 7 6",
           "fenAfter": "8/1R6/8/1k6/1P6/8/K7/8 b - - 8 6",
-          "coachText": "Rb7+ comes with check, herding Black's king further toward the corner it can't escape. Play Rb7+."
+          "coachText": "Check, pushing the king toward the corner. Play Rb7+."
         },
         {
           "ply": 12,
@@ -1516,7 +1516,7 @@
           "moveUci": "b7b8",
           "fenBefore": "8/1R6/8/8/1Pk5/8/K7/8 w - - 9 7",
           "fenAfter": "1R6/8/8/8/1Pk5/8/K7/8 b - - 10 7",
-          "coachText": "Rb8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rb8."
+          "coachText": "Continuing to restrict the king's options. Play Rb8."
         },
         {
           "ply": 14,
@@ -1533,7 +1533,7 @@
           "moveUci": "a2a1",
           "fenBefore": "1R6/8/8/8/1P6/3k4/K7/8 w - - 11 8",
           "fenAfter": "1R6/8/8/8/1P6/3k4/8/K7 b - - 12 8",
-          "coachText": "Ka1 advances the king a step, adding support before the decisive checks. Play Ka1."
+          "coachText": "One more step for your own king. Play Ka1."
         },
         {
           "ply": 16,
@@ -1550,7 +1550,7 @@
           "moveUci": "a1b1",
           "fenBefore": "1R6/8/8/8/1Pk5/8/8/K7 w - - 13 9",
           "fenAfter": "1R6/8/8/8/1Pk5/8/8/1K6 b - - 14 9",
-          "coachText": "Kb1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kb1."
+          "coachText": "Repositioning the king to stay useful. Play Kb1."
         },
         {
           "ply": 18,
@@ -1567,7 +1567,7 @@
           "moveUci": "b8b5",
           "fenBefore": "1R6/8/8/8/1P6/1k6/8/1K6 w - - 15 10",
           "fenAfter": "8/8/8/1R6/1P6/1k6/8/1K6 b - - 16 10",
-          "coachText": "Rb5 lines the rook up on the same file b as Black's king, cutting it off and shrinking its box for the next check. Play Rb5."
+          "coachText": "Shifting the rook once more, tightening the net for the finish. Play Rb5."
         },
         {
           "ply": 20,
@@ -1766,7 +1766,7 @@
           "moveUci": "a2a8",
           "fenBefore": "r1k5/8/8/8/8/1P6/R7/K7 w - - 0 1",
           "fenAfter": "R1k5/8/8/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa8+."
+          "coachText": "Take the rook with check — a free bonus on top of an already winning position. Play Rxa8+."
         },
         {
           "ply": 2,
@@ -1783,7 +1783,7 @@
           "moveUci": "a8f8",
           "fenBefore": "R7/2k5/8/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "5R2/2k5/8/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Rf8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rf8."
+          "coachText": "Repositioning to a fresh file. Play Rf8."
         },
         {
           "ply": 4,
@@ -1800,7 +1800,7 @@
           "moveUci": "f8f4",
           "fenBefore": "5R2/3k4/8/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "8/3k4/8/8/5R2/1P6/8/K7 b - - 4 3",
-          "coachText": "Rf4 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rf4."
+          "coachText": "Shifting down the file to press from a better rank. Play Rf4."
         },
         {
           "ply": 6,
@@ -1817,7 +1817,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/4k3/8/5R2/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/8/4k3/8/5R2/1P6/K7/8 b - - 6 4",
-          "coachText": "Ka2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ka2."
+          "coachText": "Bringing the king into play — the pieces started unusually far apart here, so getting everyone connected matters. Play Ka2."
         },
         {
           "ply": 8,
@@ -1834,7 +1834,7 @@
           "moveUci": "f4f2",
           "fenBefore": "8/8/8/3k4/5R2/1P6/K7/8 w - - 7 5",
           "fenAfter": "8/8/8/3k4/8/1P6/K4R2/8 b - - 8 5",
-          "coachText": "Rf2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rf2."
+          "coachText": "Repositioning once more. Play Rf2."
         },
         {
           "ply": 10,
@@ -1851,7 +1851,7 @@
           "moveUci": "f2h2",
           "fenBefore": "8/8/8/8/3k4/1P6/K4R2/8 w - - 9 6",
           "fenAfter": "8/8/8/8/3k4/1P6/K6R/8 b - - 10 6",
-          "coachText": "Rh2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh2."
+          "coachText": "Switching to a different cutting file. Play Rh2."
         },
         {
           "ply": 12,
@@ -1868,7 +1868,7 @@
           "moveUci": "h2h8",
           "fenBefore": "8/8/8/8/8/1P1k4/K6R/8 w - - 11 7",
           "fenAfter": "7R/8/8/8/8/1P1k4/K7/8 b - - 12 7",
-          "coachText": "Rh8 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh8."
+          "coachText": "Sliding all the way along it. Play Rh8."
         },
         {
           "ply": 14,
@@ -1885,7 +1885,7 @@
           "moveUci": "a2b2",
           "fenBefore": "7R/8/8/8/8/1P6/K2k4/8 w - - 13 8",
           "fenAfter": "7R/8/8/8/8/1P6/1K1k4/8 b - - 14 8",
-          "coachText": "Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kb2."
+          "coachText": "Continuing to bring the king closer to the action. Play Kb2."
         },
         {
           "ply": 16,
@@ -1902,7 +1902,7 @@
           "moveUci": "b2b1",
           "fenBefore": "7R/8/8/8/8/1P6/1K6/4k3 w - - 15 9",
           "fenAfter": "7R/8/8/8/8/1P6/8/1K2k3 b - - 16 9",
-          "coachText": "Kb1 advances the king a step, adding support before the decisive checks. Play Kb1."
+          "coachText": "One more step. Play Kb1."
         },
         {
           "ply": 18,
@@ -1919,7 +1919,7 @@
           "moveUci": "h8h3",
           "fenBefore": "7R/8/8/8/8/1P6/8/1K3k2 w - - 17 10",
           "fenAfter": "8/8/8/8/8/1P5R/8/1K3k2 b - - 18 10",
-          "coachText": "Rh3 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh3."
+          "coachText": "Shifting the rook to keep the king boxed in for the finish. Play Rh3."
         },
         {
           "ply": 20,
@@ -2097,7 +2097,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Take the free rook — this time your own pawn already has some support in place. Play Rxa6."
         },
         {
           "ply": 2,
@@ -2114,7 +2114,7 @@
           "moveUci": "a6g6",
           "fenBefore": "8/3k4/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "8/3k4/6R1/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Rg6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rg6."
+          "coachText": "Repositioning to a fresh file. Play Rg6."
         },
         {
           "ply": 4,
@@ -2131,7 +2131,7 @@
           "moveUci": "g6c6",
           "fenBefore": "2k5/8/6R1/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "2k5/8/2R5/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Rc6+ checks and shoves the king one more square toward the edge, tightening the net. Play Rc6+."
+          "coachText": "Check, using the rook actively. Play Rc6+."
         },
         {
           "ply": 6,
@@ -2148,7 +2148,7 @@
           "moveUci": "c6f6",
           "fenBefore": "8/3k4/2R5/8/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "8/3k4/5R2/8/8/1P6/8/K7 b - - 6 4",
-          "coachText": "Rf6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rf6."
+          "coachText": "Shifting to press from another angle. Play Rf6."
         },
         {
           "ply": 8,
@@ -2165,7 +2165,7 @@
           "moveUci": "f6a6",
           "fenBefore": "8/4k3/5R2/8/8/1P6/8/K7 w - - 7 5",
           "fenAfter": "8/4k3/R7/8/8/1P6/8/K7 b - - 8 5",
-          "coachText": "Ra6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Ra6."
+          "coachText": "Back to the pawn's own file to help it forward safely. Play Ra6."
         },
         {
           "ply": 10,
@@ -2182,7 +2182,7 @@
           "moveUci": "b3b4",
           "fenBefore": "4k3/8/R7/8/8/1P6/8/K7 w - - 9 6",
           "fenAfter": "4k3/8/R7/8/1P6/8/8/K7 b - - 0 6",
-          "coachText": "b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b4."
+          "coachText": "With the king still boxed in, the pawn can advance. Play b4."
         },
         {
           "ply": 12,
@@ -2199,7 +2199,7 @@
           "moveUci": "a6f6",
           "fenBefore": "8/3k4/R7/8/1P6/8/8/K7 w - - 1 7",
           "fenAfter": "8/3k4/5R2/8/1P6/8/8/K7 b - - 2 7",
-          "coachText": "Rf6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rf6."
+          "coachText": "Repositioning the rook once more. Play Rf6."
         },
         {
           "ply": 14,
@@ -2216,7 +2216,7 @@
           "moveUci": "f6f7",
           "fenBefore": "2k5/8/5R2/8/1P6/8/8/K7 w - - 3 8",
           "fenAfter": "2k5/5R2/8/8/1P6/8/8/K7 b - - 4 8",
-          "coachText": "Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rf7."
+          "coachText": "Shifting to keep the king confined while the pawn runs. Play Rf7."
         },
         {
           "ply": 16,
@@ -2233,7 +2233,7 @@
           "moveUci": "b4b5",
           "fenBefore": "1k6/5R2/8/8/1P6/8/8/K7 w - - 5 9",
           "fenAfter": "1k6/5R2/8/1P6/8/8/8/K7 b - - 0 9",
-          "coachText": "b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b5."
+          "coachText": "The pawn keeps rolling. Play b5."
         },
         {
           "ply": 18,
@@ -2250,7 +2250,7 @@
           "moveUci": "b5b6",
           "fenBefore": "k7/5R2/8/1P6/8/8/8/K7 w - - 1 10",
           "fenAfter": "k7/5R2/1P6/8/8/8/8/K7 b - - 0 10",
-          "coachText": "b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b6."
+          "coachText": "One more step for it. Play b6."
         },
         {
           "ply": 20,
@@ -2449,7 +2449,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/8/K7 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/8/K7 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Take the rook — with the pawn already defended by your own rook, there's no counterplay to worry about. Play Rxa6."
         },
         {
           "ply": 2,
@@ -2466,7 +2466,7 @@
           "moveUci": "a6c6",
           "fenBefore": "3k4/8/R7/8/8/1P6/8/K7 w - - 1 2",
           "fenAfter": "3k4/8/2R5/8/8/1P6/8/K7 b - - 2 2",
-          "coachText": "Rc6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rc6."
+          "coachText": "Repositioning to a fresh file. Play Rc6."
         },
         {
           "ply": 4,
@@ -2483,7 +2483,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2R5/8/8/1P6/8/K7 w - - 3 3",
           "fenAfter": "4k3/2R5/8/8/8/1P6/8/K7 b - - 4 3",
-          "coachText": "Rc7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rc7."
+          "coachText": "Check, pressing the king back. Play Rc7."
         },
         {
           "ply": 6,
@@ -2500,7 +2500,7 @@
           "moveUci": "c7c3",
           "fenBefore": "3k4/2R5/8/8/8/1P6/8/K7 w - - 5 4",
           "fenAfter": "3k4/8/8/8/8/1PR5/8/K7 b - - 6 4",
-          "coachText": "Rc3 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rc3."
+          "coachText": "Switching files again, in no hurry. Play Rc3."
         },
         {
           "ply": 8,
@@ -2517,7 +2517,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/4k3/8/8/8/1PR5/8/K7 w - - 7 5",
           "fenAfter": "8/4k3/8/8/8/1PR5/1K6/8 b - - 8 5",
-          "coachText": "Kb2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kb2."
+          "coachText": "Bringing the king into the game. Play Kb2."
         },
         {
           "ply": 10,
@@ -2534,7 +2534,7 @@
           "moveUci": "c3e3",
           "fenBefore": "8/8/3k4/8/8/1PR5/1K6/8 w - - 9 6",
           "fenAfter": "8/8/3k4/8/8/1P2R3/1K6/8 b - - 10 6",
-          "coachText": "Re3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Re3."
+          "coachText": "Repositioning once more. Play Re3."
         },
         {
           "ply": 12,
@@ -2551,7 +2551,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/8/8/1P2R3/1K6/8 w - - 11 7",
           "fenAfter": "8/8/2k5/8/4R3/1P6/1K6/8 b - - 12 7",
-          "coachText": "Re4 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Re4."
+          "coachText": "Shifting to press from a new rank. Play Re4."
         },
         {
           "ply": 14,
@@ -2568,7 +2568,7 @@
           "moveUci": "e4e2",
           "fenBefore": "8/3k4/8/8/4R3/1P6/1K6/8 w - - 13 8",
           "fenAfter": "8/3k4/8/8/8/1P6/1K2R3/8 b - - 14 8",
-          "coachText": "Re2 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Re2."
+          "coachText": "One more repositioning. Play Re2."
         },
         {
           "ply": 16,
@@ -2585,7 +2585,7 @@
           "moveUci": "e2c2",
           "fenBefore": "8/8/2k5/8/8/1P6/1K2R3/8 w - - 15 9",
           "fenAfter": "8/8/2k5/8/8/1P6/1KR5/8 b - - 16 9",
-          "coachText": "Rc2+ checks and shoves the king one more square toward the edge, tightening the net. Play Rc2+."
+          "coachText": "Check, tightening the net. Play Rc2+."
         },
         {
           "ply": 18,
@@ -2602,7 +2602,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/8/1P6/1KR5/8 w - - 17 10",
           "fenAfter": "8/8/1k6/8/1P6/8/1KR5/8 b - - 0 10",
-          "coachText": "b4 advances the pawn — with no black pieces left to challenge it, every push is safe. Play b4."
+          "coachText": "With everything in place, the pawn can finally advance. Play b4."
         },
         {
           "ply": 20,
@@ -2801,7 +2801,7 @@
           "moveUci": "a3a6",
           "fenBefore": "8/2k5/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "8/2k5/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Take the free rook — same idea as before, just a slightly different starting picture. Play Rxa6."
         },
         {
           "ply": 2,
@@ -2818,7 +2818,7 @@
           "moveUci": "a6e6",
           "fenBefore": "8/1k6/R7/8/8/1P6/K7/8 w - - 1 2",
           "fenAfter": "8/1k6/4R3/8/8/1P6/K7/8 b - - 2 2",
-          "coachText": "Re6 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Re6."
+          "coachText": "Repositioning to a fresh cutting file. Play Re6."
         },
         {
           "ply": 4,
@@ -2835,7 +2835,7 @@
           "moveUci": "e6e7",
           "fenBefore": "1k6/8/4R3/8/8/1P6/K7/8 w - - 3 3",
           "fenAfter": "1k6/4R3/8/8/8/1P6/K7/8 b - - 4 3",
-          "coachText": "Re7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Re7."
+          "coachText": "Shifting to press from another angle. Play Re7."
         },
         {
           "ply": 6,
@@ -2852,7 +2852,7 @@
           "moveUci": "e7a7",
           "fenBefore": "2k5/4R3/8/8/8/1P6/K7/8 w - - 5 4",
           "fenAfter": "2k5/R7/8/8/8/1P6/K7/8 b - - 6 4",
-          "coachText": "Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Ra7."
+          "coachText": "Switching files again. Play Ra7."
         },
         {
           "ply": 8,
@@ -2869,7 +2869,7 @@
           "moveUci": "a7h7",
           "fenBefore": "1k6/R7/8/8/8/1P6/K7/8 w - - 7 5",
           "fenAfter": "1k6/7R/8/8/8/1P6/K7/8 b - - 8 5",
-          "coachText": "Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh7."
+          "coachText": "One more repositioning, still herding the king. Play Rh7."
         },
         {
           "ply": 10,
@@ -2886,7 +2886,7 @@
           "moveUci": "b3b4",
           "fenBefore": "k7/7R/8/8/8/1P6/K7/8 w - - 9 6",
           "fenAfter": "k7/7R/8/8/1P6/8/K7/8 b - - 0 6",
-          "coachText": "b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b4."
+          "coachText": "With the king boxed in, the pawn can start moving. Play b4."
         },
         {
           "ply": 12,
@@ -2903,7 +2903,7 @@
           "moveUci": "h7g7",
           "fenBefore": "1k6/7R/8/8/1P6/8/K7/8 w - - 1 7",
           "fenAfter": "1k6/6R1/8/8/1P6/8/K7/8 b - - 2 7",
-          "coachText": "Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rg7."
+          "coachText": "Shifting the rook once more. Play Rg7."
         },
         {
           "ply": 14,
@@ -2920,7 +2920,7 @@
           "moveUci": "a2b3",
           "fenBefore": "2k5/6R1/8/8/1P6/8/K7/8 w - - 3 8",
           "fenAfter": "2k5/6R1/8/8/1P6/1K6/8/8 b - - 4 8",
-          "coachText": "Kb3 advances the king a step, adding support before the decisive checks. Play Kb3."
+          "coachText": "Bringing your own king up to help finish. Play Kb3."
         },
         {
           "ply": 16,
@@ -2937,7 +2937,7 @@
           "moveUci": "b4b5",
           "fenBefore": "3k4/6R1/8/8/1P6/1K6/8/8 w - - 5 9",
           "fenAfter": "3k4/6R1/8/1P6/8/1K6/8/8 b - - 0 9",
-          "coachText": "b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b5."
+          "coachText": "The pawn advances again. Play b5."
         },
         {
           "ply": 18,
@@ -2954,7 +2954,7 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/6R1/8/1P6/8/1K6/8/8 w - - 1 10",
           "fenAfter": "2k5/6R1/1P6/8/8/1K6/8/8 b - - 0 10",
-          "coachText": "b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b6."
+          "coachText": "One more step for it. Play b6."
         },
         {
           "ply": 20,
@@ -3153,7 +3153,7 @@
           "moveUci": "a3a6",
           "fenBefore": "2k5/8/r7/8/8/RP6/K7/8 w - - 0 1",
           "fenAfter": "2k5/8/R7/8/8/1P6/K7/8 b - - 0 1",
-          "coachText": "That's the whole decision here: this isn't a case where you need to calculate the resulting pawn ending carefully, because grabbing the rook outright leaves White with a full extra rook plus the b-pawn against a bare king — a completely winning position by any method. Play Rxa6."
+          "coachText": "Take the hanging rook to start things off. Play Rxa6."
         },
         {
           "ply": 2,
@@ -3170,7 +3170,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/3k4/R7/8/8/1P6/K7/8 w - - 1 2",
           "fenAfter": "8/3k4/R7/8/8/KP6/8/8 b - - 2 2",
-          "coachText": "Ka3 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ka3."
+          "coachText": "Bringing the king into the game early this time. Play Ka3."
         },
         {
           "ply": 4,
@@ -3187,7 +3187,7 @@
           "moveUci": "a6a7",
           "fenBefore": "2k5/8/R7/8/8/KP6/8/8 w - - 3 3",
           "fenAfter": "2k5/R7/8/8/8/KP6/8/8 b - - 4 3",
-          "coachText": "Ra7 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Ra7."
+          "coachText": "Repositioning the rook to a fresh file. Play Ra7."
         },
         {
           "ply": 6,
@@ -3204,7 +3204,7 @@
           "moveUci": "a7h7",
           "fenBefore": "1k6/R7/8/8/8/KP6/8/8 w - - 5 4",
           "fenAfter": "1k6/7R/8/8/8/KP6/8/8 b - - 6 4",
-          "coachText": "Rh7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh7."
+          "coachText": "Shifting to keep the king confined. Play Rh7."
         },
         {
           "ply": 8,
@@ -3221,7 +3221,7 @@
           "moveUci": "h7g7",
           "fenBefore": "k7/7R/8/8/8/KP6/8/8 w - - 7 5",
           "fenAfter": "k7/6R1/8/8/8/KP6/8/8 b - - 8 5",
-          "coachText": "Rg7 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rg7."
+          "coachText": "One more repositioning. Play Rg7."
         },
         {
           "ply": 10,
@@ -3238,7 +3238,7 @@
           "moveUci": "b3b4",
           "fenBefore": "1k6/6R1/8/8/8/KP6/8/8 w - - 9 6",
           "fenAfter": "1k6/6R1/8/8/1P6/K7/8/8 b - - 0 6",
-          "coachText": "b4 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b4."
+          "coachText": "With the king boxed in, the pawn starts its march. Play b4."
         },
         {
           "ply": 12,
@@ -3255,7 +3255,7 @@
           "moveUci": "b4b5",
           "fenBefore": "2k5/6R1/8/8/1P6/K7/8/8 w - - 1 7",
           "fenAfter": "2k5/6R1/8/1P6/8/K7/8/8 b - - 0 7",
-          "coachText": "b5 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b5."
+          "coachText": "Another step for it. Play b5."
         },
         {
           "ply": 14,
@@ -3272,7 +3272,7 @@
           "moveUci": "a3a4",
           "fenBefore": "3k4/6R1/8/1P6/8/K7/8/8 w - - 1 8",
           "fenAfter": "3k4/6R1/8/1P6/K7/8/8/8 b - - 2 8",
-          "coachText": "Ka4 advances the king a step, adding support before the decisive checks. Play Ka4."
+          "coachText": "Continuing to bring the king across to help. Play Ka4."
         },
         {
           "ply": 16,
@@ -3289,7 +3289,7 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/6R1/8/1P6/K7/8/8/8 w - - 3 9",
           "fenAfter": "2k5/6R1/1P6/8/K7/8/8/8 b - - 0 9",
-          "coachText": "b6 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play b6."
+          "coachText": "The pawn keeps advancing. Play b6."
         },
         {
           "ply": 18,
@@ -3306,7 +3306,7 @@
           "moveUci": "a4a5",
           "fenBefore": "1k6/6R1/1P6/8/K7/8/8/8 w - - 1 10",
           "fenAfter": "1k6/6R1/1P6/K7/8/8/8/8 b - - 2 10",
-          "coachText": "Ka5 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ka5."
+          "coachText": "One more step for the king, closing in on the finish. Play Ka5."
         },
         {
           "ply": 20,
@@ -3505,7 +3505,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now. Play f7+."
+          "coachText": "This is the key idea for the rest of the course: don't trade rooks just because they're facing each other — push the pawn with check first. Trade immediately instead here and it's only a draw, since a bare king can catch an unsupported pawn on its own. Play f7+."
         },
         {
           "ply": 2,
@@ -3522,7 +3522,7 @@
           "moveUci": "h2h8",
           "fenBefore": "7r/5Pk1/8/8/8/8/4K2R/8 w - - 1 2",
           "fenAfter": "7R/5Pk1/8/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win. Play Rxh8."
+          "coachText": "Now that the king's been shoved out of the way, take the rook — the recapture's forced, but by now it no longer matters. Play Rxh8."
         },
         {
           "ply": 4,
@@ -3539,7 +3539,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "7k/5P2/8/8/8/8/4K3/8 w - - 0 3",
           "fenAfter": "5Q1k/8/8/8/8/8/4K3/8 b - - 0 3",
-          "coachText": "f8=Q+ promotes — the pawn's run was never in danger once the rook was off the board, and now White finishes with a brand new queen. Play f8=Q+."
+          "coachText": "Queens with check. The whole point of playing f7+ first was making sure the trade came after the pawn was already guaranteed to promote, not before. Play f8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -3695,7 +3695,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/4K3/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/4K3/8 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Same key idea: push the pawn with check first, so it decides the game rather than a bare trade. Play f6+."
         },
         {
           "ply": 2,
@@ -3712,7 +3712,7 @@
           "moveUci": "h3h8",
           "fenBefore": "5k1r/8/5P2/8/8/7R/4K3/8 w - - 1 2",
           "fenAfter": "5k1R/8/5P2/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king. Play Rxh8+."
+          "coachText": "Check — and this time the king can't even reach the rook to recapture, so you keep the extra piece outright with no trade at all. Play Rxh8+."
         },
         {
           "ply": 4,
@@ -3729,7 +3729,7 @@
           "moveUci": "e2f3",
           "fenBefore": "7R/5k2/5P2/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "7R/5k2/5P2/8/8/5K2/8/8 b - - 2 3",
-          "coachText": "Kf3 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kf3."
+          "coachText": "With a full rook banked on top of the pawn, bring the king in to help finish things off. Play Kf3."
         },
         {
           "ply": 6,
@@ -3746,7 +3746,7 @@
           "moveUci": "h8a8",
           "fenBefore": "7R/8/5Pk1/8/8/5K2/8/8 w - - 3 4",
           "fenAfter": "R7/8/5Pk1/8/8/5K2/8/8 b - - 4 4",
-          "coachText": "Ra8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Ra8."
+          "coachText": "Repositioning the rook, no rush now that the material's safely won. Play Ra8."
         },
         {
           "ply": 8,
@@ -3763,7 +3763,7 @@
           "moveUci": "f3f2",
           "fenBefore": "R7/5k2/5P2/8/8/5K2/8/8 w - - 5 5",
           "fenAfter": "R7/5k2/5P2/8/8/8/5K2/8 b - - 6 5",
-          "coachText": "Kf2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kf2."
+          "coachText": "Continuing to walk the king up toward the action. Play Kf2."
         },
         {
           "ply": 10,
@@ -3780,7 +3780,7 @@
           "moveUci": "f2f1",
           "fenBefore": "R7/8/5Pk1/8/8/8/5K2/8 w - - 7 6",
           "fenAfter": "R7/8/5Pk1/8/8/8/8/5K2 b - - 8 6",
-          "coachText": "Kf1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kf1."
+          "coachText": "One more step. Play Kf1."
         },
         {
           "ply": 12,
@@ -3797,7 +3797,7 @@
           "moveUci": "f6f7",
           "fenBefore": "R7/7k/5P2/8/8/8/8/5K2 w - - 9 7",
           "fenAfter": "R7/5P1k/8/8/8/8/8/5K2 b - - 0 7",
-          "coachText": "f7 pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play f7."
+          "coachText": "Time to push the pawn home. Play f7."
         },
         {
           "ply": 14,
@@ -3814,7 +3814,7 @@
           "moveUci": "f7f8q",
           "fenBefore": "R7/5Pk1/8/8/8/8/8/5K2 w - - 1 8",
           "fenAfter": "R4Q2/6k1/8/8/8/8/8/5K2 b - - 0 8",
-          "coachText": "f8=Q+ promotes — the pawn's run was never in danger once the rook was off the board, and now White finishes with a brand new queen. Play f8=Q+."
+          "coachText": "Queens. Play f8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -3970,7 +3970,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/8/4K2R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Push the pawn with check to start deflecting the king away from its own rook. Play f6+."
         },
         {
           "ply": 2,
@@ -3987,7 +3987,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/8/4K2R w - - 1 2",
           "fenAfter": "6kr/5P2/8/8/8/8/8/4K2R b - - 0 2",
-          "coachText": "f7+ pushes the pawn another step closer to queening while Black's bare king has no way to intervene. Play f7+."
+          "coachText": "Another check, pressing the king further from home. Play f7+."
         },
         {
           "ply": 4,
@@ -4004,7 +4004,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5Pk1/8/8/8/8/8/4K2R w - - 1 3",
           "fenAfter": "7R/5Pk1/8/8/8/8/8/4K3 b - - 0 3",
-          "coachText": "Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king. Play Rxh8."
+          "coachText": "Now grab the rook — the king's too far away to recapture, so this is a clean win, not a trade. Play Rxh8."
         },
         {
           "ply": 6,
@@ -4021,7 +4021,7 @@
           "moveUci": "e1f2",
           "fenBefore": "7R/5k2/8/8/8/8/8/4K3 w - - 0 4",
           "fenAfter": "7R/5k2/8/8/8/8/5K2/8 b - - 1 4",
-          "coachText": "Kf2 advances the king a step, adding support before the decisive checks. Play Kf2."
+          "coachText": "Bringing the king into the game. Play Kf2."
         },
         {
           "ply": 8,
@@ -4038,7 +4038,7 @@
           "moveUci": "h8a8",
           "fenBefore": "7R/4k3/8/8/8/8/5K2/8 w - - 2 5",
           "fenAfter": "R7/4k3/8/8/8/8/5K2/8 b - - 3 5",
-          "coachText": "Ra8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Ra8."
+          "coachText": "Repositioning the rook, in no hurry with the material safely banked. Play Ra8."
         },
         {
           "ply": 10,
@@ -4055,7 +4055,7 @@
           "moveUci": "a8d8",
           "fenBefore": "R7/8/4k3/8/8/8/5K2/8 w - - 4 6",
           "fenAfter": "3R4/8/4k3/8/8/8/5K2/8 b - - 5 6",
-          "coachText": "Rd8 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rd8."
+          "coachText": "Shifting again. Play Rd8."
         },
         {
           "ply": 12,
@@ -4072,7 +4072,7 @@
           "moveUci": "d8d1",
           "fenBefore": "3R4/5k2/8/8/8/8/5K2/8 w - - 6 7",
           "fenAfter": "8/5k2/8/8/8/8/5K2/3R4 b - - 7 7",
-          "coachText": "Rd1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd1."
+          "coachText": "One more repositioning, closing the net. Play Rd1."
         },
         {
           "ply": 14,
@@ -4089,7 +4089,7 @@
           "moveUci": "d1h1",
           "fenBefore": "8/8/4k3/8/8/8/5K2/3R4 w - - 8 8",
           "fenAfter": "8/8/4k3/8/8/8/5K2/7R b - - 9 8",
-          "coachText": "Rh1 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh1."
+          "coachText": "Switching to a fresh file. Play Rh1."
         },
         {
           "ply": 16,
@@ -4106,7 +4106,7 @@
           "moveUci": "h1e1",
           "fenBefore": "8/5k2/8/8/8/8/5K2/7R w - - 10 9",
           "fenAfter": "8/5k2/8/8/8/8/5K2/4R3 b - - 11 9",
-          "coachText": "Re1 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Re1."
+          "coachText": "Continuing to herd the king toward the edge. Play Re1."
         },
         {
           "ply": 18,
@@ -4123,7 +4123,7 @@
           "moveUci": "f2f1",
           "fenBefore": "8/8/5k2/8/8/8/5K2/4R3 w - - 12 10",
           "fenAfter": "8/8/5k2/8/8/8/8/4RK2 b - - 13 10",
-          "coachText": "Kf1 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kf1."
+          "coachText": "Bringing the king further up to help finish. Play Kf1."
         },
         {
           "ply": 20,
@@ -4273,7 +4273,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K3/7R w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Push the pawn with check, deflecting the king away from defending its own rook. Play f6+."
         },
         {
           "ply": 2,
@@ -4290,7 +4290,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/5P2/8/8/8/4K3/7R w - - 1 2",
           "fenAfter": "7R/5k2/5P2/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win. Play Rxh8."
+          "coachText": "Grab the rook outright — no recapture available, so you simply keep the extra piece for free. Play Rxh8."
         },
         {
           "ply": 4,
@@ -4307,7 +4307,7 @@
           "moveUci": "h8c8",
           "fenBefore": "7R/8/4kP2/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "2R5/8/4kP2/8/8/8/4K3/8 b - - 2 3",
-          "coachText": "Rc8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rc8."
+          "coachText": "Repositioning the rook. Play Rc8."
         },
         {
           "ply": 6,
@@ -4324,7 +4324,7 @@
           "moveUci": "e2e1",
           "fenBefore": "2R5/8/5P2/3k4/8/8/4K3/8 w - - 3 4",
           "fenAfter": "2R5/8/5P2/3k4/8/8/8/4K3 b - - 4 4",
-          "coachText": "Ke1 advances the king a step, adding support before the decisive checks. Play Ke1."
+          "coachText": "Bringing the king into play. Play Ke1."
         },
         {
           "ply": 8,
@@ -4341,7 +4341,7 @@
           "moveUci": "c8a8",
           "fenBefore": "2R5/8/4kP2/8/8/8/8/4K3 w - - 5 5",
           "fenAfter": "R7/8/4kP2/8/8/8/8/4K3 b - - 6 5",
-          "coachText": "Ra8 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Ra8."
+          "coachText": "Shifting the rook again. Play Ra8."
         },
         {
           "ply": 10,
@@ -4358,7 +4358,7 @@
           "moveUci": "a8h8",
           "fenBefore": "R7/8/5k2/8/8/8/8/4K3 w - - 0 6",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 6",
-          "coachText": "Rh8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh8."
+          "coachText": "The pawn's gone now, but a whole extra rook against a bare king is still a completely standard win. Play Rh8."
         },
         {
           "ply": 12,
@@ -4375,7 +4375,7 @@
           "moveUci": "e1d2",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 2 7",
           "fenAfter": "7R/4k3/8/8/8/8/3K4/8 b - - 3 7",
-          "coachText": "Kd2 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kd2."
+          "coachText": "Continuing to bring the king up. Play Kd2."
         },
         {
           "ply": 14,
@@ -4392,7 +4392,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7R/8/5k2/8/8/8/3K4/8 w - - 4 8",
           "fenAfter": "4R3/8/5k2/8/8/8/3K4/8 b - - 5 8",
-          "coachText": "Re8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Re8."
+          "coachText": "Repositioning once more. Play Re8."
         },
         {
           "ply": 16,
@@ -4409,7 +4409,7 @@
           "moveUci": "e8e6",
           "fenBefore": "4R3/6k1/8/8/8/8/3K4/8 w - - 6 9",
           "fenAfter": "8/6k1/4R3/8/8/8/3K4/8 b - - 7 9",
-          "coachText": "Re6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Re6."
+          "coachText": "Shifting to press from a new angle. Play Re6."
         },
         {
           "ply": 18,
@@ -4426,7 +4426,7 @@
           "moveUci": "e6e5",
           "fenBefore": "5k2/8/4R3/8/8/8/3K4/8 w - - 8 10",
           "fenAfter": "5k2/8/8/4R3/8/8/3K4/8 b - - 9 10",
-          "coachText": "Re5 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Re5."
+          "coachText": "One more repositioning, closing in on the finish. Play Re5."
         },
         {
           "ply": 20,
@@ -4576,7 +4576,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Push the pawn with check first, same idea as always. Play f6+."
         },
         {
           "ply": 2,
@@ -4593,7 +4593,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/8/5P2/8/8/8/7R/4K3 w - - 1 2",
           "fenAfter": "5k1R/8/5P2/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Rxh8+ scoops up Black's last rook with check — the king has to move, and there's no piece left to fight back with. Play Rxh8+."
+          "coachText": "Check again — and the rook's simply won for free, since the king can't get back in time to defend it. Play Rxh8+."
         },
         {
           "ply": 4,
@@ -4610,7 +4610,7 @@
           "moveUci": "e1d1",
           "fenBefore": "7R/5k2/5P2/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "7R/5k2/5P2/8/8/8/8/3K4 b - - 2 3",
-          "coachText": "Kd1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kd1."
+          "coachText": "Bringing the king into the game. Play Kd1."
         },
         {
           "ply": 6,
@@ -4627,7 +4627,7 @@
           "moveUci": "d1e1",
           "fenBefore": "7R/8/5k2/8/8/8/8/3K4 w - - 0 4",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 4",
-          "coachText": "Ke1 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ke1."
+          "coachText": "One more step. Play Ke1."
         },
         {
           "ply": 8,
@@ -4644,7 +4644,7 @@
           "moveUci": "e1d1",
           "fenBefore": "7R/8/8/4k3/8/8/8/4K3 w - - 2 5",
           "fenAfter": "7R/8/8/4k3/8/8/8/3K4 b - - 3 5",
-          "coachText": "Kd1 advances the king a step, adding support before the decisive checks. Play Kd1."
+          "coachText": "Repositioning. Play Kd1."
         },
         {
           "ply": 10,
@@ -4661,7 +4661,7 @@
           "moveUci": "d1d2",
           "fenBefore": "7R/8/8/5k2/8/8/8/3K4 w - - 4 6",
           "fenAfter": "7R/8/8/5k2/8/8/3K4/8 b - - 5 6",
-          "coachText": "Kd2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kd2."
+          "coachText": "Continuing across the board. Play Kd2."
         },
         {
           "ply": 12,
@@ -4678,7 +4678,7 @@
           "moveUci": "h8f8",
           "fenBefore": "7R/8/8/6k1/8/8/3K4/8 w - - 6 7",
           "fenAfter": "5R2/8/8/6k1/8/8/3K4/8 b - - 7 7",
-          "coachText": "Rf8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rf8."
+          "coachText": "With the extra rook safely banked, start herding the king toward the edge. Play Rf8."
         },
         {
           "ply": 14,
@@ -4695,7 +4695,7 @@
           "moveUci": "f8g8",
           "fenBefore": "5R2/8/7k/8/8/8/3K4/8 w - - 8 8",
           "fenAfter": "6R1/8/7k/8/8/8/3K4/8 b - - 9 8",
-          "coachText": "Rg8 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rg8."
+          "coachText": "Repositioning. Play Rg8."
         },
         {
           "ply": 16,
@@ -4712,7 +4712,7 @@
           "moveUci": "g8g2",
           "fenBefore": "6R1/7k/8/8/8/8/3K4/8 w - - 10 9",
           "fenAfter": "8/7k/8/8/8/8/3K2R1/8 b - - 11 9",
-          "coachText": "Rg2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rg2."
+          "coachText": "Shifting to a fresh square. Play Rg2."
         },
         {
           "ply": 18,
@@ -4729,7 +4729,7 @@
           "moveUci": "g2g4",
           "fenBefore": "8/8/7k/8/8/8/3K2R1/8 w - - 12 10",
           "fenAfter": "8/8/7k/8/6R1/8/3K4/8 b - - 13 10",
-          "coachText": "Rg4 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rg4."
+          "coachText": "One more shift, tightening the net for the finish. Play Rg4."
         },
         {
           "ply": 20,
@@ -4886,7 +4886,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/8/4K2R/8 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/8/4K2R/8 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Push the pawn with check to begin deflecting the king. Play f6+."
         },
         {
           "ply": 2,
@@ -4903,7 +4903,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K2R/8 w - - 1 2",
           "fenAfter": "6kr/5P2/8/8/8/8/4K2R/8 b - - 0 2",
-          "coachText": "f7+ advances the pawn — with no black pieces left to challenge it, every push is safe. Play f7+."
+          "coachText": "Another check, pushing it further from the rook. Play f7+."
         },
         {
           "ply": 4,
@@ -4920,7 +4920,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/5P2/8/8/8/8/4K2R/8 w - - 1 3",
           "fenAfter": "5k1R/5P2/8/8/8/8/4K3/8 b - - 0 3",
-          "coachText": "Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king. Play Rxh8+."
+          "coachText": "Now the rook's simply won for free — no recapture available. Play Rxh8+."
         },
         {
           "ply": 6,
@@ -4937,7 +4937,7 @@
           "moveUci": "h8h1",
           "fenBefore": "7R/5k2/8/8/8/8/4K3/8 w - - 0 4",
           "fenAfter": "8/5k2/8/8/8/8/4K3/7R b - - 1 4",
-          "coachText": "Rh1 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh1."
+          "coachText": "Repositioning, in no rush with the material safely banked. Play Rh1."
         },
         {
           "ply": 8,
@@ -4954,7 +4954,7 @@
           "moveUci": "e2f2",
           "fenBefore": "8/8/6k1/8/8/8/4K3/7R w - - 2 5",
           "fenAfter": "8/8/6k1/8/8/8/5K2/7R b - - 3 5",
-          "coachText": "Kf2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kf2."
+          "coachText": "Bringing the king into the game. Play Kf2."
         },
         {
           "ply": 10,
@@ -4971,7 +4971,7 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/5k2/8/8/5K2/7R w - - 4 6",
           "fenAfter": "8/8/8/5k2/8/8/4K3/7R b - - 5 6",
-          "coachText": "Ke2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Ke2."
+          "coachText": "One more step. Play Ke2."
         },
         {
           "ply": 12,
@@ -4988,7 +4988,7 @@
           "moveUci": "h1c1",
           "fenBefore": "8/8/5k2/8/8/8/4K3/7R w - - 6 7",
           "fenAfter": "8/8/5k2/8/8/8/4K3/2R5 b - - 7 7",
-          "coachText": "Rc1 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rc1."
+          "coachText": "Repositioning the rook. Play Rc1."
         },
         {
           "ply": 14,
@@ -5005,7 +5005,7 @@
           "moveUci": "c1g1",
           "fenBefore": "8/8/4k3/8/8/8/4K3/2R5 w - - 8 8",
           "fenAfter": "8/8/4k3/8/8/8/4K3/6R1 b - - 9 8",
-          "coachText": "Rg1 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rg1."
+          "coachText": "Shifting again. Play Rg1."
         },
         {
           "ply": 16,
@@ -5022,7 +5022,7 @@
           "moveUci": "e2f1",
           "fenBefore": "8/8/8/4k3/8/8/4K3/6R1 w - - 10 9",
           "fenAfter": "8/8/8/4k3/8/8/8/5KR1 b - - 11 9",
-          "coachText": "Kf1 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kf1."
+          "coachText": "Continuing to bring the king up to help finish. Play Kf1."
         },
         {
           "ply": 18,
@@ -5039,7 +5039,7 @@
           "moveUci": "g1g6",
           "fenBefore": "8/8/8/3k4/8/8/8/5KR1 w - - 12 10",
           "fenAfter": "8/8/6R1/3k4/8/8/8/5K2 b - - 13 10",
-          "coachText": "Rg6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rg6."
+          "coachText": "One more repositioning, tightening the box around the king. Play Rg6."
         },
         {
           "ply": 20,
@@ -5196,7 +5196,7 @@
           "moveUci": "f5f6",
           "fenBefore": "7r/6k1/8/5P2/8/7R/8/4K3 w - - 0 1",
           "fenAfter": "7r/6k1/5P2/8/8/7R/8/4K3 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f6+ sets that plan in motion right now. Play f6+."
+          "coachText": "Push the pawn with check first, as always. Play f6+."
         },
         {
           "ply": 2,
@@ -5213,7 +5213,7 @@
           "moveUci": "h3h8",
           "fenBefore": "7r/5k2/5P2/8/8/7R/8/4K3 w - - 1 2",
           "fenAfter": "7R/5k2/5P2/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king. Play Rxh8."
+          "coachText": "Grab the rook — the king simply can't get back to recapture it. Play Rxh8."
         },
         {
           "ply": 4,
@@ -5230,7 +5230,7 @@
           "moveUci": "h8e8",
           "fenBefore": "7R/8/4kP2/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "4R3/8/4kP2/8/8/8/8/4K3 b - - 2 3",
-          "coachText": "Re8+ comes with check, herding Black's king further toward the corner it can't escape. Play Re8+."
+          "coachText": "Check, using the rook actively while the king's still cut off from the action. Play Re8+."
         },
         {
           "ply": 6,
@@ -5247,7 +5247,7 @@
           "moveUci": "e8h8",
           "fenBefore": "4R3/8/5k2/8/8/8/8/4K3 w - - 0 4",
           "fenAfter": "7R/8/5k2/8/8/8/8/4K3 b - - 1 4",
-          "coachText": "Rh8 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh8."
+          "coachText": "Repositioning. Play Rh8."
         },
         {
           "ply": 8,
@@ -5264,7 +5264,7 @@
           "moveUci": "h8h4",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 2 5",
           "fenAfter": "8/4k3/8/8/7R/8/8/4K3 b - - 3 5",
-          "coachText": "Rh4 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh4."
+          "coachText": "Shifting again, still herding the king. Play Rh4."
         },
         {
           "ply": 10,
@@ -5281,7 +5281,7 @@
           "moveUci": "h4d4",
           "fenBefore": "8/3k4/8/8/7R/8/8/4K3 w - - 4 6",
           "fenAfter": "8/3k4/8/8/3R4/8/8/4K3 b - - 5 6",
-          "coachText": "Rd4+ checks and shoves the king one more square toward the edge, tightening the net. Play Rd4+."
+          "coachText": "Check, tightening the net further. Play Rd4+."
         },
         {
           "ply": 12,
@@ -5298,7 +5298,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/8/8/3R4/8/8/4K3 w - - 6 7",
           "fenAfter": "8/4k3/8/3R4/8/8/8/4K3 b - - 7 7",
-          "coachText": "Rd5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd5."
+          "coachText": "Repositioning once more. Play Rd5."
         },
         {
           "ply": 14,
@@ -5315,7 +5315,7 @@
           "moveUci": "d5b5",
           "fenBefore": "8/8/4k3/3R4/8/8/8/4K3 w - - 8 8",
           "fenAfter": "8/8/4k3/1R6/8/8/8/4K3 b - - 9 8",
-          "coachText": "Rb5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rb5."
+          "coachText": "Shifting to press from a fresh angle. Play Rb5."
         },
         {
           "ply": 16,
@@ -5332,7 +5332,7 @@
           "moveUci": "b5d5",
           "fenBefore": "8/3k4/8/1R6/8/8/8/4K3 w - - 10 9",
           "fenAfter": "8/3k4/8/3R4/8/8/8/4K3 b - - 11 9",
-          "coachText": "Rd5+ checks and shoves the king one more square toward the edge, tightening the net. Play Rd5+."
+          "coachText": "Another check. Play Rd5+."
         },
         {
           "ply": 18,
@@ -5349,7 +5349,7 @@
           "moveUci": "d5d3",
           "fenBefore": "4k3/8/8/3R4/8/8/8/4K3 w - - 12 10",
           "fenAfter": "4k3/8/8/8/8/3R4/8/4K3 b - - 13 10",
-          "coachText": "Rd3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rd3."
+          "coachText": "One more repositioning, closing in for the finish. Play Rd3."
         },
         {
           "ply": 20,
@@ -5513,7 +5513,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/8/4K2R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/8/4K2R b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now. Play f7+."
+          "coachText": "This time the pawn's check gets met by the king simply capturing it — that's fine, since the real target was always the rook, not the pawn. Play f7+."
         },
         {
           "ply": 2,
@@ -5530,7 +5530,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/8/8/8/8/8/4K2R w - - 0 2",
           "fenAfter": "7R/5k2/8/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Rxh8 takes the rook, and there's nothing to recapture with — the game is now a simple technical win. Play Rxh8."
+          "coachText": "With the king now on the wrong side of the board entirely, the rook's simply lost for free. Play Rxh8."
         },
         {
           "ply": 4,
@@ -5547,7 +5547,7 @@
           "moveUci": "h8h3",
           "fenBefore": "7R/4k3/8/8/8/8/8/4K3 w - - 1 3",
           "fenAfter": "8/4k3/8/8/8/7R/8/4K3 b - - 2 3",
-          "coachText": "Rh3 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rh3."
+          "coachText": "Repositioning the rook. Play Rh3."
         },
         {
           "ply": 6,
@@ -5564,7 +5564,7 @@
           "moveUci": "h3h1",
           "fenBefore": "8/5k2/8/8/8/7R/8/4K3 w - - 3 4",
           "fenAfter": "8/5k2/8/8/8/8/8/4K2R b - - 4 4",
-          "coachText": "Rh1 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rh1."
+          "coachText": "Shifting to a fresh square. Play Rh1."
         },
         {
           "ply": 8,
@@ -5581,7 +5581,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/8/5k2/8/8/8/8/4K2R w - - 5 5",
           "fenAfter": "8/8/5k2/8/8/8/8/5K1R b - - 6 5",
-          "coachText": "Kf1 advances the king a step, adding support before the decisive checks. Play Kf1."
+          "coachText": "Bringing the king into play. Play Kf1."
         },
         {
           "ply": 10,
@@ -5598,7 +5598,7 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/4k3/8/8/8/8/5K1R w - - 7 6",
           "fenAfter": "8/8/4k3/8/8/8/6K1/7R b - - 8 6",
-          "coachText": "Kg2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kg2."
+          "coachText": "One more step. Play Kg2."
         },
         {
           "ply": 12,
@@ -5615,7 +5615,7 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/8/6K1/7R w - - 9 7",
           "fenAfter": "8/8/5k2/8/8/8/6KR/8 b - - 10 7",
-          "coachText": "Rh2 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh2."
+          "coachText": "Repositioning the rook once more. Play Rh2."
         },
         {
           "ply": 14,
@@ -5632,7 +5632,7 @@
           "moveUci": "h2h6",
           "fenBefore": "8/8/4k3/8/8/8/6KR/8 w - - 11 8",
           "fenAfter": "8/8/4k2R/8/8/8/6K1/8 b - - 12 8",
-          "coachText": "Rh6+ comes with check, herding Black's king further toward the corner it can't escape. Play Rh6+."
+          "coachText": "Check, tightening the box. Play Rh6+."
         },
         {
           "ply": 16,
@@ -5649,7 +5649,7 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/7R/4k3/8/8/6K1/8 w - - 13 9",
           "fenAfter": "8/8/7R/4k3/8/7K/8/8 b - - 14 9",
-          "coachText": "Kh3 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kh3."
+          "coachText": "Continuing to bring the king across. Play Kh3."
         },
         {
           "ply": 18,
@@ -5666,7 +5666,7 @@
           "moveUci": "h6e6",
           "fenBefore": "8/8/7R/8/5k2/7K/8/8 w - - 15 10",
           "fenAfter": "8/8/4R3/8/5k2/7K/8/8 b - - 16 10",
-          "coachText": "Re6 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Re6."
+          "coachText": "One more repositioning, closing in for the finish. Play Re6."
         },
         {
           "ply": 20,
@@ -5823,7 +5823,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/4K3/7R w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/4K3/7R b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now. Play f7+."
+          "coachText": "The pawn check gets met by the king just taking it — again, that's fine, since winning the rook was always the actual goal. Play f7+."
         },
         {
           "ply": 2,
@@ -5840,7 +5840,7 @@
           "moveUci": "h1h8",
           "fenBefore": "7r/5k2/8/8/8/8/4K3/7R w - - 0 2",
           "fenAfter": "7R/5k2/8/8/8/8/4K3/8 b - - 0 2",
-          "coachText": "Rxh8 captures Black's rook for free — with no other black piece on the board, White now has an overwhelming rook and pawn against a lone king. Play Rxh8."
+          "coachText": "With the king now too far away, the rook's won for free. Play Rxh8."
         },
         {
           "ply": 4,
@@ -5857,7 +5857,7 @@
           "moveUci": "h8h4",
           "fenBefore": "7R/8/4k3/8/8/8/4K3/8 w - - 1 3",
           "fenAfter": "8/8/4k3/8/7R/8/4K3/8 b - - 2 3",
-          "coachText": "Rh4 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rh4."
+          "coachText": "Repositioning the rook. Play Rh4."
         },
         {
           "ply": 6,
@@ -5874,7 +5874,7 @@
           "moveUci": "e2e1",
           "fenBefore": "8/8/8/3k4/7R/8/4K3/8 w - - 3 4",
           "fenAfter": "8/8/8/3k4/7R/8/8/4K3 b - - 4 4",
-          "coachText": "Ke1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Ke1."
+          "coachText": "Bringing the king into the game. Play Ke1."
         },
         {
           "ply": 8,
@@ -5891,7 +5891,7 @@
           "moveUci": "h4h3",
           "fenBefore": "8/8/8/2k5/7R/8/8/4K3 w - - 5 5",
           "fenAfter": "8/8/8/2k5/8/7R/8/4K3 b - - 6 5",
-          "coachText": "Rh3 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rh3."
+          "coachText": "Shifting the rook again. Play Rh3."
         },
         {
           "ply": 10,
@@ -5908,7 +5908,7 @@
           "moveUci": "h3h6",
           "fenBefore": "8/8/8/3k4/8/7R/8/4K3 w - - 7 6",
           "fenAfter": "8/8/7R/3k4/8/8/8/4K3 b - - 8 6",
-          "coachText": "Rh6 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rh6."
+          "coachText": "One more repositioning, still herding the king. Play Rh6."
         },
         {
           "ply": 12,
@@ -5925,7 +5925,7 @@
           "moveUci": "h6c6",
           "fenBefore": "8/8/7R/8/2k5/8/8/4K3 w - - 9 7",
           "fenAfter": "8/8/2R5/8/2k5/8/8/4K3 b - - 10 7",
-          "coachText": "Rc6+ checks and shoves the king one more square toward the edge, tightening the net. Play Rc6+."
+          "coachText": "Check, using the rook actively. Play Rc6+."
         },
         {
           "ply": 14,
@@ -5942,7 +5942,7 @@
           "moveUci": "e1f1",
           "fenBefore": "8/8/2R5/8/3k4/8/8/4K3 w - - 11 8",
           "fenAfter": "8/8/2R5/8/3k4/8/8/5K2 b - - 12 8",
-          "coachText": "Kf1 walks the king closer to the action — with the rook already restricting Black, there's no reason not to bring the second attacker in. Play Kf1."
+          "coachText": "Continuing to bring the king up to help finish. Play Kf1."
         },
         {
           "ply": 16,
@@ -5959,7 +5959,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2R5/8/4k3/8/8/5K2 w - - 13 9",
           "fenAfter": "8/8/8/2R5/4k3/8/8/5K2 b - - 14 9",
-          "coachText": "Rc5 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rc5."
+          "coachText": "Repositioning once more. Play Rc5."
         },
         {
           "ply": 18,
@@ -5976,7 +5976,7 @@
           "moveUci": "c5g5",
           "fenBefore": "8/8/8/2R5/3k4/8/8/5K2 w - - 15 10",
           "fenAfter": "8/8/8/6R1/3k4/8/8/5K2 b - - 16 10",
-          "coachText": "Rg5 repositions the rook to a more useful line, keeping Black's king fenced in while White's own king comes up to help. Play Rg5."
+          "coachText": "One more shift, closing in for the finish. Play Rg5."
         },
         {
           "ply": 20,
@@ -6133,7 +6133,7 @@
           "moveUci": "f6f7",
           "fenBefore": "6kr/8/5P2/8/8/8/7R/4K3 w - - 0 1",
           "fenAfter": "6kr/5P2/8/8/8/8/7R/4K3 b - - 0 1",
-          "coachText": "So there's nothing to calculate twice about: force the king to move with the pawn's advance, then take the rook whenever it's undefended or comes with check, and finish the game with whatever material is left. f7+ sets that plan in motion right now. Play f7+."
+          "coachText": "Same idea: push with check, and the king ends up too far away to defend its own rook. Play f7+."
         },
         {
           "ply": 2,
@@ -6150,7 +6150,7 @@
           "moveUci": "h2h8",
           "fenBefore": "5k1r/5P2/8/8/8/8/7R/4K3 w - - 1 2",
           "fenAfter": "5k1R/5P2/8/8/8/8/8/4K3 b - - 0 2",
-          "coachText": "Rxh8+ wins the rook outright and checks at the same time; Black is left with a bare king. Play Rxh8+."
+          "coachText": "Check, and the rook's simply won outright — no trade needed. Play Rxh8+."
         },
         {
           "ply": 4,
@@ -6167,7 +6167,7 @@
           "moveUci": "h8h7",
           "fenBefore": "7R/5k2/8/8/8/8/8/4K3 w - - 0 3",
           "fenAfter": "8/5k1R/8/8/8/8/8/4K3 b - - 1 3",
-          "coachText": "Rh7+ checks and shoves the king one more square toward the edge, tightening the net. Play Rh7+."
+          "coachText": "Another check, pressing the king back even further. Play Rh7+."
         },
         {
           "ply": 6,
@@ -6184,7 +6184,7 @@
           "moveUci": "h7a7",
           "fenBefore": "5k2/7R/8/8/8/8/8/4K3 w - - 2 4",
           "fenAfter": "5k2/R7/8/8/8/8/8/4K3 b - - 3 4",
-          "coachText": "Ra7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Ra7."
+          "coachText": "Repositioning. Play Ra7."
         },
         {
           "ply": 8,
@@ -6201,7 +6201,7 @@
           "moveUci": "e1f2",
           "fenBefore": "4k3/R7/8/8/8/8/8/4K3 w - - 4 5",
           "fenAfter": "4k3/R7/8/8/8/8/5K2/8 b - - 5 5",
-          "coachText": "Kf2 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kf2."
+          "coachText": "Bringing the king into the game. Play Kf2."
         },
         {
           "ply": 10,
@@ -6218,7 +6218,7 @@
           "moveUci": "a7f7",
           "fenBefore": "3k4/R7/8/8/8/8/5K2/8 w - - 6 6",
           "fenAfter": "3k4/5R2/8/8/8/8/5K2/8 b - - 7 6",
-          "coachText": "Rf7 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rf7."
+          "coachText": "Shifting the rook to a fresh square. Play Rf7."
         },
         {
           "ply": 12,
@@ -6235,7 +6235,7 @@
           "moveUci": "f2g3",
           "fenBefore": "2k5/5R2/8/8/8/8/5K2/8 w - - 8 7",
           "fenAfter": "2k5/5R2/8/8/8/6K1/8/8 b - - 9 7",
-          "coachText": "Kg3 brings White's king up to support the mating net, since the rook can't finish the job alone. Play Kg3."
+          "coachText": "Continuing to bring the king across. Play Kg3."
         },
         {
           "ply": 14,
@@ -6252,7 +6252,7 @@
           "moveUci": "g3g2",
           "fenBefore": "3k4/5R2/8/8/8/6K1/8/8 w - - 10 8",
           "fenAfter": "3k4/5R2/8/8/8/8/6K1/8 b - - 11 8",
-          "coachText": "Kg2 advances the king a step, adding support before the decisive checks. Play Kg2."
+          "coachText": "One more step. Play Kg2."
         },
         {
           "ply": 16,
@@ -6269,7 +6269,7 @@
           "moveUci": "f7f2",
           "fenBefore": "2k5/5R2/8/8/8/8/6K1/8 w - - 12 9",
           "fenAfter": "2k5/8/8/8/8/8/5RK1/8 b - - 13 9",
-          "coachText": "Rf2 shifts the rook to prepare the next cut-off, patiently tightening the position. Play Rf2."
+          "coachText": "Repositioning once more. Play Rf2."
         },
         {
           "ply": 18,
@@ -6286,7 +6286,7 @@
           "moveUci": "f2f4",
           "fenBefore": "1k6/8/8/8/8/8/5RK1/8 w - - 14 10",
           "fenAfter": "1k6/8/8/8/5R2/8/6K1/8 b - - 15 10",
-          "coachText": "Rf4 improves the rook's post rather than rushing — there's no hurry when Black has no counterplay at all. Play Rf4."
+          "coachText": "One more shift, closing in for the finish. Play Rf4."
         },
         {
           "ply": 20,
