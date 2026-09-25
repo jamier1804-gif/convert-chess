@@ -7,7 +7,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1",
       "name": "Level 1 — The Straight Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on a3. The position holds, but only with the right idea.",
+      "techniqueSummary": "The direct route through this corner hold — execute cleanly and hold the draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -317,7 +317,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2",
       "name": "Level 2 — The Cross-Counter Corner Hold",
-      "techniqueSummary": "With a pawn on a2 and a king on a1 against a king on a4, White's task is to survive, not to win.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -655,7 +655,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a6-black-to-move-3",
       "name": "Level 3 — The Heavy Corner Hold",
-      "techniqueSummary": "With a pawn on a2 and a king on a1 against a king on a6, White's task is to survive, not to win.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this corner hold.",
       "distinctnessNote": "a2 pawn, king a1 vs king a6, Black to move (draw)",
       "startFen": "8/8/k7/8/8/8/P7/K7 b - - 0 1",
       "sideToMove": "white",
@@ -1000,7 +1000,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a7-black-to-move-4",
       "name": "Level 4 — The Quiet Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on a7. The position holds, but only with the right idea.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a7, Black to move (draw)",
       "startFen": "8/k7/8/8/8/8/P7/K7 b - - 0 1",
       "sideToMove": "white",
@@ -1324,7 +1324,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5",
       "name": "Level 5 — The Patient Corner Hold",
-      "techniqueSummary": "This level: White has a pawn on a2 and a king on a1, Black has a king on a8 — a fortress that must be held accurately.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
       "distinctnessNote": "a2 pawn, king a1 vs king a8, Black to move (draw)",
       "startFen": "k7/8/8/8/8/8/P7/K7 b - - 0 1",
       "sideToMove": "white",
@@ -1564,7 +1564,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
       "name": "Level 6 — The Distant Corner Hold",
-      "techniqueSummary": "With a pawn on a2 and a king on a1 against a king on b3, White's task is to survive, not to win.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "a2 pawn, king a1 vs king b3, White to move (draw)",
       "startFen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1881,7 +1881,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b7-white-to-move-7",
       "name": "Level 7 — The Narrow Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on b7. The position holds, but only with the right idea.",
+      "techniqueSummary": "Only one plan actually works in this corner hold — everything else misses.",
       "distinctnessNote": "a2 pawn, king a1 vs king b7, White to move (draw)",
       "startFen": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2219,7 +2219,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-d4-white-to-move-8",
       "name": "Level 8 — The Wide Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on d4. The position holds, but only with the right idea.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "a2 pawn, king a1 vs king d4, White to move (draw)",
       "startFen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2487,7 +2487,7 @@
     {
       "id": "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
       "name": "Level 9 — The Hidden Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on e2. The position holds, but only with the right idea.",
+      "techniqueSummary": "The idea behind this corner hold isn't obvious at first glance.",
       "distinctnessNote": "a2 pawn, king a1 vs king e2, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/P3k3/K7 b - - 0 1",
       "sideToMove": "white",
@@ -2699,7 +2699,7 @@
     {
       "id": "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
       "name": "Level 10 — The Bold Corner Hold",
-      "techniqueSummary": "White has a pawn on a2 and a king on a3; Black has a king on b5 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "a2 pawn, king a3 vs king b5, Black to move (draw)",
       "startFen": "8/8/8/1k6/8/K7/P7/8 b - - 0 1",
       "sideToMove": "white",
@@ -2960,7 +2960,7 @@
     {
       "id": "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
       "name": "Level 11 — The Steady Corner Hold",
-      "techniqueSummary": "This level: White has a pawn on a2 and a king on a3, Black has a king on e5 — a fortress that must be held accurately.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "a2 pawn, king a3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/K7/P7/8 b - - 0 1",
       "sideToMove": "white",
@@ -3200,7 +3200,7 @@
     {
       "id": "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
       "name": "Level 12 — The Sharp Corner Hold",
-      "techniqueSummary": "White (a pawn on a2 and a king on a4) faces Black (a king on b2) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, Black to move (draw)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
       "sideToMove": "white",
@@ -3383,7 +3383,7 @@
     {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
       "name": "Level 13 — The Long Corner Hold",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on b2, Black has a king on b4. The position holds, but only with the right idea.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3686,7 +3686,7 @@
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
       "name": "Level 14 — The Short Corner Hold",
-      "techniqueSummary": "White has a pawn on a2 and a king on b3; Black has a king on c5 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
       "sideToMove": "white",
@@ -3947,7 +3947,7 @@
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
       "name": "Level 15 — The Central Corner Hold",
-      "techniqueSummary": "White has a pawn on a2 and a king on b4; Black has a king on c6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
       "sideToMove": "white",
@@ -4194,7 +4194,7 @@
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
       "name": "Level 16 — The Flanking Rook-Pawn Break",
-      "techniqueSummary": "Starting material: White has a pawn on a2 and a king on a1, Black has a king on c2. White forces the win from here.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
       "sideToMove": "white",
@@ -4411,7 +4411,7 @@
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
       "name": "Level 17 — The Timely Rook-Pawn Break",
-      "techniqueSummary": "White has a pawn on a2 and a king on a1; Black has a king on d2 — winning here, but only with the right technique.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -4749,7 +4749,7 @@
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
       "name": "Level 18 — The Forcing Rook-Pawn Break",
-      "techniqueSummary": "White has a pawn on a2 and a king on a3; Black has a king on e3 — winning here, but only with the right technique.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
       "sideToMove": "white",
@@ -5101,7 +5101,7 @@
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
       "name": "Level 19 — The Deep Rook-Pawn Break",
-      "techniqueSummary": "White (a pawn on a2 and a king on a4) faces Black (a king on b2) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
       "sideToMove": "white",
@@ -5411,7 +5411,7 @@
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
       "name": "Level 20 — The Clean Rook-Pawn Break",
-      "techniqueSummary": "White has a pawn on a2 and a king on b4; Black has a king on b2 — winning here, but only with the right technique.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
       "sideToMove": "white",

@@ -7,7 +7,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-e6-outflanking-r-16",
       "name": "Level 1 — The Straight King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on d4, Black has a king on e6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The direct route through this king manoeuvre — execute cleanly and force the win.",
       "distinctnessNote": "d3 pawn, king d4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -402,7 +402,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
       "name": "Level 2 — The Cross-Counter King Manoeuvre",
-      "techniqueSummary": "With a pawn on d3 and a king on b5 against a king on c6, the position is winning, not just better.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and force the win.",
       "distinctnessNote": "d3 pawn, king b5 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -702,7 +702,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-e6-outflanking-r-3",
       "name": "Level 3 — The Heavy King Manoeuvre",
-      "techniqueSummary": "With a pawn on d3 and a king on b3 against a king on e6, the position is winning, not just better.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this king manoeuvre.",
       "distinctnessNote": "d3 pawn, king b3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1131,7 +1131,7 @@
     {
       "id": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
       "name": "Level 4 — The Quiet King Manoeuvre",
-      "techniqueSummary": "White (a pawn on d3 and a king on c5) faces Black (a king on d6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to force the win.",
       "distinctnessNote": "d3 pawn, king c5 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1497,7 +1497,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-e5-outflanking-r-1",
       "name": "Level 5 — The Patient King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on b3, Black has a king on e5 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to force the win.",
       "distinctnessNote": "d3 pawn, king b3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1934,7 +1934,7 @@
     {
       "id": "d3-pawn-king-b3-vs-king-c6-outflanking-r-2",
       "name": "Level 6 — The Distant King Manoeuvre",
-      "techniqueSummary": "White (a pawn on d3 and a king on b3) faces Black (a king on c6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "d3 pawn, king b3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2315,7 +2315,7 @@
     {
       "id": "d3-pawn-king-b4-vs-king-e5-outflanking-r-4",
       "name": "Level 7 — The Narrow King Manoeuvre",
-      "techniqueSummary": "White (a pawn on d3 and a king on b4) faces Black (a king on e5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Only one plan actually works in this king manoeuvre — everything else misses.",
       "distinctnessNote": "d3 pawn, king b4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2752,7 +2752,7 @@
     {
       "id": "d3-pawn-king-b4-vs-king-c6-outflanking-r-5",
       "name": "Level 8 — The Wide King Manoeuvre",
-      "techniqueSummary": "Starting material: White has a pawn on d3 and a king on b4, Black has a king on c6. White forces the win from here.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "d3 pawn, king b4 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3147,7 +3147,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-e5-outflanking-r-6",
       "name": "Level 9 — The Hidden King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on b5, Black has a king on e5 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The idea behind this king manoeuvre isn't obvious at first glance.",
       "distinctnessNote": "d3 pawn, king b5 vs king e5 — outflanking required",
       "startFen": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3584,7 +3584,7 @@
     {
       "id": "d3-pawn-king-b5-vs-king-e6-outflanking-r-8",
       "name": "Level 10 — The Bold King Manoeuvre",
-      "techniqueSummary": "With a pawn on d3 and a king on b5 against a king on e6, the position is winning, not just better.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "d3 pawn, king b5 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4021,7 +4021,7 @@
     {
       "id": "d3-pawn-king-c3-vs-king-d6-outflanking-r-9",
       "name": "Level 11 — The Steady King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on c3, Black has a king on d6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "d3 pawn, king c3 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4458,7 +4458,7 @@
     {
       "id": "d3-pawn-king-c3-vs-king-e5-outflanking-r-10",
       "name": "Level 12 — The Sharp King Manoeuvre",
-      "techniqueSummary": "White (a pawn on d3 and a king on c3) faces Black (a king on e5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "d3 pawn, king c3 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4895,7 +4895,7 @@
     {
       "id": "d3-pawn-king-c4-vs-king-d6-outflanking-r-11",
       "name": "Level 13 — The Long King Manoeuvre",
-      "techniqueSummary": "With a pawn on d3 and a king on c4 against a king on d6, the position is winning, not just better.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "d3 pawn, king c4 vs king d6 — outflanking required",
       "startFen": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5332,7 +5332,7 @@
     {
       "id": "d3-pawn-king-c4-vs-king-e6-outflanking-r-12",
       "name": "Level 14 — The Short King Manoeuvre",
-      "techniqueSummary": "With a pawn on d3 and a king on c4 against a king on e6, the position is winning, not just better.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "d3 pawn, king c4 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5769,7 +5769,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-c5-outflanking-r-14",
       "name": "Level 15 — The Central King Manoeuvre",
-      "techniqueSummary": "White (a pawn on d3 and a king on d4) faces Black (a king on c5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "d3 pawn, king d4 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6129,7 +6129,7 @@
     {
       "id": "d3-pawn-king-d4-vs-king-e5-outflanking-r-15",
       "name": "Level 16 — The Flanking King Manoeuvre",
-      "techniqueSummary": "Starting material: White has a pawn on d3 and a king on d4, Black has a king on e5. White forces the win from here.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "d3 pawn, king d4 vs king e5 — outflanking required",
       "startFen": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6496,7 +6496,7 @@
     {
       "id": "d3-pawn-king-d5-vs-king-c5-outflanking-r-17",
       "name": "Level 17 — The Timely King Manoeuvre",
-      "techniqueSummary": "Starting material: White has a pawn on d3 and a king on d5, Black has a king on c5. White forces the win from here.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "d3 pawn, king d5 vs king c5 — outflanking required",
       "startFen": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6828,7 +6828,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-c5-outflanking-r-18",
       "name": "Level 18 — The Forcing King Manoeuvre",
-      "techniqueSummary": "Starting material: White has a pawn on d3 and a king on e3, Black has a king on c5. White forces the win from here.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "d3 pawn, king e3 vs king c5 — outflanking required",
       "startFen": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -7265,7 +7265,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-c6-outflanking-r-19",
       "name": "Level 19 — The Deep King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on e3, Black has a king on c6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "d3 pawn, king e3 vs king c6 — outflanking required",
       "startFen": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -7702,7 +7702,7 @@
     {
       "id": "d3-pawn-king-e3-vs-king-e6-outflanking-r-20",
       "name": "Level 20 — The Clean King Manoeuvre",
-      "techniqueSummary": "This level: White has a pawn on d3 and a king on e3, Black has a king on e6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "d3 pawn, king e3 vs king e6 — outflanking required",
       "startFen": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
       "sideToMove": "white",

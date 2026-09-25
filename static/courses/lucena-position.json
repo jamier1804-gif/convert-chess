@@ -7,7 +7,7 @@
     {
       "id": "checks-from-behind",
       "name": "Level 1 — Checks From Behind",
-      "techniqueSummary": "With a rook on a1, a pawn on d7, and a king on d8 against a rook on d2 and a king on f7, the position is winning, not just better.",
+      "techniqueSummary": "The defending rook checks from behind — build the bridge to shelter your king.",
       "distinctnessNote": "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the defending rook checking from directly behind the pawn along its file. Every other line in this course changes at least one of: the direction the defender checks from, which side the defending king is cut off toward, the pawn's file (including the rook-pawn exception), or the winning idea required at the key decision point.",
       "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
       "sideToMove": "white",
@@ -460,7 +460,7 @@
     {
       "id": "checks-from-the-side-same-side",
       "name": "Level 2 — Checks From the Side",
-      "techniqueSummary": "Starting material: White has a rook on a1, a pawn on d7, and a king on d8, Black has a rook on g3 and a king on f7. White forces the win from here.",
+      "techniqueSummary": "Checks come from the side this time — the bridge still holds if you know where to put it.",
       "distinctnessNote": "Rook checks from the side (a rank, not the pawn's file), on the SAME side as the king's cutoff — a genuinely different first phase than \"Checks From Behind\" since the checks come from a different direction.",
       "startFen": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
       "sideToMove": "white",
@@ -913,7 +913,7 @@
     {
       "id": "checks-from-the-side-opposite-side",
       "name": "Level 3 — Checks From the Opposite Side",
-      "techniqueSummary": "With a rook on a1, a pawn on f7, and a king on f8 against a rook on h3 and a king on d7, the position is winning, not just better.",
+      "techniqueSummary": "Mirror the bridge to the other side of the board — same idea, opposite wing.",
       "distinctnessNote": "Rook checks from the side, OPPOSITE the king's cutoff direction — a third check-direction pattern distinct from both \"Checks From Behind\" and \"Checks From the Side\".",
       "startFen": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
       "sideToMove": "white",
@@ -1287,7 +1287,7 @@
     {
       "id": "beside-own-king",
       "name": "Level 4 — Checks From Beside Its Own King",
-      "techniqueSummary": "With a rook on h1, a pawn on a7, and a king on a8 against a rook on e7 and a king on d7, the position is winning, not just better.",
+      "techniqueSummary": "The rook checks from right beside its own king — spot why that changes nothing.",
       "distinctnessNote": "Defending rook checks from directly beside its own king — a pattern that only produced real (non-trivial) content at the board edge; every central-file attempt at this placement was too easy to be worth teaching.",
       "startFen": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
       "sideToMove": "white",
@@ -1756,7 +1756,7 @@
     {
       "id": "rook-pawn-draw",
       "name": "Level 5 — The Rook-Pawn Exception",
-      "techniqueSummary": "White (a rook on h1, a pawn on a7, and a king on a8) faces Black (a rook on a2 and a king on c7) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "A rook pawn breaks the normal winning method — this one's a draw, not a win.",
       "distinctnessNote": "A rook-pawn (a-file) with the king cut off only 2 files does NOT win — the only line in this course with a different expected result. Taught immediately before the next line as a direct contrast: same pawn, one more file of cutoff distance, opposite result.",
       "startFen": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
       "sideToMove": "white",
@@ -1902,7 +1902,7 @@
     {
       "id": "rook-pawn-win",
       "name": "Level 6 — The Rook-Pawn Exception — Just Enough Room",
-      "techniqueSummary": "White (a rook on h1, a pawn on a7, and a king on a8) faces Black (a rook on a2 and a king on d7) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The rare rook-pawn case that IS winning — just enough room for the king to hide.",
       "distinctnessNote": "Same pawn file and same rook style as \"The Rook-Pawn Exception\", only the cutoff distance differs (3 files instead of 2) — this is the exact boundary case where the result flips from draw to win.",
       "startFen": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
       "sideToMove": "white",
@@ -2309,7 +2309,7 @@
     {
       "id": "approach",
       "name": "Level 7 — Reaching the Position",
-      "techniqueSummary": "White has a rook on a1, a pawn on d7, and a king on c5; Black has a rook on d2 and a king on f7 — winning here, but only with the right technique.",
+      "techniqueSummary": "Before the bridge, you have to reach the position at all — the setup moves that get you there.",
       "distinctnessNote": "The attacking king starts away from the queening square entirely (not yet in the standard setup) — every other line in this course begins with the king already in position. Verified: the tablebase's own best play spends its first several moves walking the king in and dodging checks before the familiar technique (cut off, king out, build the bridge) begins.",
       "startFen": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
       "sideToMove": "white",
@@ -2658,7 +2658,7 @@
     {
       "id": "spot-the-check",
       "name": "Level 8 — Spot the Check",
-      "techniqueSummary": "Starting material: White has a rook on e1, a pawn on d7, and a king on d8, Black has a rook on c2 and a king on f7. White forces the win from here.",
+      "techniqueSummary": "Recognise the exact moment the bridge is available before the defender gets there first.",
       "distinctnessNote": "A short \"spot the mistake\" line starting 2 plies into the position (after 1.Re1 Rc2) — the tablebase confirms the tempting Re2 throws the win away, where the correct Rf1+ keeps it. A genuinely different start position from line 1's own opening move, not a relabeling of it.",
       "startFen": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
       "sideToMove": "white",

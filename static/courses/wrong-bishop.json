@@ -7,7 +7,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a8-dark-squared--1",
       "name": "Level 1 — The Straight Wrong-Bishop Fortress",
-      "techniqueSummary": "This level: White has a bishop on c1, a pawn on a3, and a king on a1, Black has a king on a8 — a fortress that must be held accurately.",
+      "techniqueSummary": "The direct route through this wrong-bishop fortress — execute cleanly and hold the draw.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -233,7 +233,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a7-dark-squared--2",
       "name": "Level 2 — The Cross-Counter Wrong-Bishop Fortress",
-      "techniqueSummary": "With a bishop on c1, a pawn on a3, and a king on a1 against a king on a7, White's task is to survive, not to win.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -473,7 +473,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b8-dark-squared--3",
       "name": "Level 3 — The Heavy Wrong-Bishop Fortress",
-      "techniqueSummary": "With a bishop on c1, a pawn on a3, and a king on a1 against a king on b8, White's task is to survive, not to win.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this wrong-bishop fortress.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — dark-squared bishop is draw",
       "startFen": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -713,7 +713,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b7-dark-squared--4",
       "name": "Level 4 — The Quiet Wrong-Bishop Fortress",
-      "techniqueSummary": "With a bishop on c1, a pawn on a3, and a king on a1 against a king on b7, White's task is to survive, not to win.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — dark-squared bishop is draw",
       "startFen": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -974,7 +974,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a6-dark-squared--5",
       "name": "Level 5 — The Patient Wrong-Bishop Fortress",
-      "techniqueSummary": "White has a bishop on c1, a pawn on a3, and a king on a1; Black has a king on a6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — dark-squared bishop is draw",
       "startFen": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -1221,7 +1221,7 @@
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b6-dark-squared--6",
       "name": "Level 6 — The Distant Wrong-Bishop Fortress",
-      "techniqueSummary": "With a bishop on c1, a pawn on a3, and a king on a1 against a king on b6, White's task is to survive, not to win.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — dark-squared bishop is draw",
       "startFen": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
@@ -1489,7 +1489,7 @@
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a8-dark-squared--7",
       "name": "Level 7 — The Narrow Wrong-Bishop Fortress",
-      "techniqueSummary": "White has a bishop on c1, a pawn on a3, and a king on a2; Black has a king on a8 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "Only one plan actually works in this wrong-bishop fortress — everything else misses.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
@@ -1715,7 +1715,7 @@
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a7-dark-squared--8",
       "name": "Level 8 — The Wide Wrong-Bishop Fortress",
-      "techniqueSummary": "This level: White has a bishop on c1, a pawn on a3, and a king on a2, Black has a king on a7 — a fortress that must be held accurately.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
@@ -1955,7 +1955,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a8-light-squared-1",
       "name": "Level 9 — The Hidden Corner Conversion",
-      "techniqueSummary": "With a bishop on d1, a pawn on a3, and a king on a1 against a king on a8, the position is winning, not just better.",
+      "techniqueSummary": "The idea behind this corner conversion isn't obvious at first glance.",
       "distinctnessNote": "a3 pawn, king a1 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2272,7 +2272,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a7-light-squared-2",
       "name": "Level 10 — The Bold Corner Conversion",
-      "techniqueSummary": "With a bishop on d1, a pawn on a3, and a king on a1 against a king on a7, the position is winning, not just better.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "a3 pawn, king a1 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2617,7 +2617,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b8-light-squared-3",
       "name": "Level 11 — The Steady Corner Conversion",
-      "techniqueSummary": "With a bishop on d1, a pawn on a3, and a king on a1 against a king on b8, the position is winning, not just better.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "a3 pawn, king a1 vs king b8 — light-squared bishop is win",
       "startFen": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -2948,7 +2948,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b7-light-squared-4",
       "name": "Level 12 — The Sharp Corner Conversion",
-      "techniqueSummary": "White (a bishop on d1, a pawn on a3, and a king on a1) faces Black (a king on b7) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "a3 pawn, king a1 vs king b7 — light-squared bishop is win",
       "startFen": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3300,7 +3300,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-a6-light-squared-5",
       "name": "Level 13 — The Long Corner Conversion",
-      "techniqueSummary": "This level: White has a bishop on d1, a pawn on a3, and a king on a1, Black has a king on a6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "a3 pawn, king a1 vs king a6 — light-squared bishop is win",
       "startFen": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3645,7 +3645,7 @@
     {
       "id": "win-a3-pawn-king-a1-vs-king-b6-light-squared-6",
       "name": "Level 14 — The Short Corner Conversion",
-      "techniqueSummary": "White (a bishop on d1, a pawn on a3, and a king on a1) faces Black (a king on b6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "a3 pawn, king a1 vs king b6 — light-squared bishop is win",
       "startFen": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
@@ -3997,7 +3997,7 @@
     {
       "id": "win-a3-pawn-king-a2-vs-king-a8-light-squared-7",
       "name": "Level 15 — The Central Corner Conversion",
-      "techniqueSummary": "White has a bishop on d1, a pawn on a3, and a king on a2; Black has a king on a8 — winning here, but only with the right technique.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "a3 pawn, king a2 vs king a8 — light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",
@@ -4314,7 +4314,7 @@
     {
       "id": "win-a3-pawn-king-a2-vs-king-a7-light-squared-8",
       "name": "Level 16 — The Flanking Corner Conversion",
-      "techniqueSummary": "This level: White has a bishop on d1, a pawn on a3, and a king on a2, Black has a king on a7 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "a3 pawn, king a2 vs king a7 — light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",

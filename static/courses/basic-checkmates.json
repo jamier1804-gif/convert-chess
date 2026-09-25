@@ -7,7 +7,7 @@
     {
       "id": "queen-supported-finish",
       "name": "Level 1 — Queen Mate — The Supported Finish",
-      "techniqueSummary": "With a queen on g4 and a king on f6 against a king on h8, the position is winning, not just better.",
+      "techniqueSummary": "Walk the king up alongside your queen — no room for stalemate tricks.",
       "distinctnessNote": "A near-edge queen ending focused on the final supported mating pattern and stalemate awareness.",
       "startFen": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -37,7 +37,7 @@
     {
       "id": "rook-opposition-finish",
       "name": "Level 2 — Rook Mate — The Opposition Finish",
-      "techniqueSummary": "This level: White has a rook on g4 and a king on f6, Black has a king on h8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Take the opposition, then push the rook up the last rank.",
       "distinctnessNote": "The final rook-mate pattern with the attacking king already close enough to protect the rook.",
       "startFen": "7k/8/5K2/8/6R1/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -84,7 +84,7 @@
     {
       "id": "two-rook-ladder",
       "name": "Level 3 — Two Rooks — The Ladder Mate",
-      "techniqueSummary": "White (rooks on b2 and a1 and a king on h1) faces Black (a king on e5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "March the rooks up the board one rank at a time — the king can't escape the ladder.",
       "distinctnessNote": "The classic two-rook ladder used by Mate Rush, including when a rook must move out of attack.",
       "startFen": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
       "sideToMove": "white",
@@ -199,7 +199,7 @@
     {
       "id": "queen-rook-ladder",
       "name": "Level 4 — Queen and Rook — The Fast Ladder",
-      "techniqueSummary": "White (a queen on a1, a rook on b2, and a king on h1) faces Black (a king on e5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Queen and rook together finish it in a fraction of the moves.",
       "distinctnessNote": "The fastest Mate Rush material set: queen-and-rook coordination without giving either piece away.",
       "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
       "sideToMove": "white",
@@ -314,7 +314,7 @@
     {
       "id": "queen-shrink-the-box",
       "name": "Level 5 — Queen Mate — Shrink the Box",
-      "techniqueSummary": "White has a queen on d2 and a king on e2; Black has a king on e5 — winning here, but only with the right technique.",
+      "techniqueSummary": "Squeeze the king's box smaller each move without giving stalemate.",
       "distinctnessNote": "The full queen-mate method from an open board: restrict, approach, and mate without stalemating.",
       "startFen": "8/8/8/4k3/8/8/3QK3/8 w - - 0 1",
       "sideToMove": "white",
@@ -446,7 +446,7 @@
     {
       "id": "rook-build-the-barrier",
       "name": "Level 6 — Rook Mate — Build the Barrier",
-      "techniqueSummary": "White has a rook on d2 and a king on e2; Black has a king on e5 — winning here, but only with the right technique.",
+      "techniqueSummary": "Cut the king onto one rank, then bring your own king up to finish.",
       "distinctnessNote": "The complete rook-mate method from the centre, where king opposition is essential.",
       "startFen": "8/8/8/4k3/8/8/3RK3/8 w - - 0 1",
       "sideToMove": "white",

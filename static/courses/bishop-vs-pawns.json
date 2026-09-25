@@ -7,7 +7,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10",
       "name": "Level 1 — The Straight Diagonal Blockade",
-      "techniqueSummary": "This level: White has a bishop on b6 and a king on c2, Black has a pawn on a2 and a king on a3 — a fortress that must be held accurately.",
+      "techniqueSummary": "The direct route through this diagonal blockade — execute cleanly and hold the draw.",
       "distinctnessNote": "Black a2 pawn, White bishop on b6 (draw for White)",
       "startFen": "8/8/1B6/8/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -143,7 +143,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11",
       "name": "Level 2 — The Cross-Counter Diagonal Blockade",
-      "techniqueSummary": "Starting material: White has a bishop on c3 and a king on c2, Black has a pawn on a2 and a king on a3. The position holds, but only with the right idea.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
       "distinctnessNote": "Black a2 pawn, White bishop on c3 (draw for White)",
       "startFen": "8/8/8/8/8/k1B5/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -272,7 +272,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8",
       "name": "Level 3 — The Heavy Diagonal Blockade",
-      "techniqueSummary": "White has a bishop on b4 and a king on c2; Black has a pawn on a2 and a king on a3 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this diagonal blockade.",
       "distinctnessNote": "Black a2 pawn, White bishop on b4 (draw for White)",
       "startFen": "8/8/8/8/1B6/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -418,7 +418,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12",
       "name": "Level 4 — The Quiet Diagonal Blockade",
-      "techniqueSummary": "White has a bishop on c5 and a king on c2; Black has a pawn on a2 and a king on a3 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
       "distinctnessNote": "Black a2 pawn, White bishop on c5 (draw for White)",
       "startFen": "8/8/8/2B5/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -550,7 +550,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a5-draw-fo-3",
       "name": "Level 5 — The Patient Diagonal Blockade",
-      "techniqueSummary": "White (a bishop on a5 and a king on c2) faces Black (a pawn on a2 and a king on a3) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
       "distinctnessNote": "Black a2 pawn, White bishop on a5 (draw for White)",
       "startFen": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -706,7 +706,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-6",
       "name": "Level 6 — The Distant Diagonal Blockade",
-      "techniqueSummary": "With a bishop on b1 and a king on c2 against a pawn on a2 and a king on a3, White's task is to survive, not to win.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/1B6 w - - 0 1",
       "sideToMove": "white",
@@ -977,7 +977,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a1-draw-fo-1",
       "name": "Level 7 — The Narrow Diagonal Blockade",
-      "techniqueSummary": "This level: White has a bishop on a1 and a king on c2, Black has a pawn on a2 and a king on a3 — a fortress that must be held accurately.",
+      "techniqueSummary": "Only one plan actually works in this diagonal blockade — everything else misses.",
       "distinctnessNote": "Black a2 pawn, White bishop on a1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
       "sideToMove": "white",
@@ -1266,7 +1266,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-a4-draw-fo-2",
       "name": "Level 8 — The Wide Diagonal Blockade",
-      "techniqueSummary": "White has a bishop on a4 and a king on a1; Black has a pawn on a2 and a king on a3 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "Black a2 pawn, White bishop on a4 (draw for White)",
       "startFen": "8/8/8/8/B7/k7/p7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1555,7 +1555,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-4",
       "name": "Level 9 — The Hidden Diagonal Blockade",
-      "techniqueSummary": "Starting material: White has a bishop on b1 and a king on a1, Black has a pawn on a2 and a king on a3. The position holds, but only with the right idea.",
+      "techniqueSummary": "The idea behind this diagonal blockade isn't obvious at first glance.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/k7/p7/KB6 w - - 0 1",
       "sideToMove": "white",
@@ -1872,7 +1872,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b1-draw-fo-5",
       "name": "Level 10 — The Bold Diagonal Blockade",
-      "techniqueSummary": "White (a bishop on b1 and a king on c2) faces Black (a pawn on a2 and a king on a1) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "Black a2 pawn, White bishop on b1 (draw for White)",
       "startFen": "8/8/8/8/8/8/p1K5/kB6 w - - 0 1",
       "sideToMove": "white",
@@ -2133,7 +2133,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b3-draw-fo-7",
       "name": "Level 11 — The Steady Diagonal Blockade",
-      "techniqueSummary": "White (a bishop on b3 and a king on c2) faces Black (a pawn on a2 and a king on a3) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "Black a2 pawn, White bishop on b3 (draw for White)",
       "startFen": "8/8/8/8/8/kB6/p1K5/8 w - - 0 1",
       "sideToMove": "white",
@@ -2429,7 +2429,7 @@
     {
       "id": "holds-black-a2-pawn-white-bishop-on-b5-draw-fo-9",
       "name": "Level 12 — The Sharp Diagonal Blockade",
-      "techniqueSummary": "White (a bishop on b5 and a king on a1) faces Black (a pawn on a2 and a king on a3) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "Black a2 pawn, White bishop on b5 (draw for White)",
       "startFen": "8/8/8/1B6/8/k7/p7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2746,7 +2746,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-7",
       "name": "Level 13 — The Long Pawn Break",
-      "techniqueSummary": "This level: White has a pawn on c5 and a king on d4, Black has a bishop on a3 and a king on b4 — a conversion that only works with accurate play.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P5/1k1K4/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2810,7 +2810,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-8",
       "name": "Level 14 — The Short Pawn Break",
-      "techniqueSummary": "White has a pawn on c5 and a king on e5; Black has a bishop on a3 and a king on c4 — winning here, but only with the right technique.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2933,7 +2933,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-9",
       "name": "Level 15 — The Central Pawn Break",
-      "techniqueSummary": "Starting material: White has a pawn on c5 and a king on e5, Black has a bishop on a3 and a king on b4. White forces the win from here.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on a3 (win for White)",
       "startFen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3066,7 +3066,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-3",
       "name": "Level 16 — The Flanking Pawn Break",
-      "techniqueSummary": "White has a pawn on c2 and a king on d1; Black has a bishop on b3 and a king on b1 — winning here, but only with the right technique.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b3 (win for White)",
       "startFen": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
       "sideToMove": "white",
@@ -3299,7 +3299,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-1",
       "name": "Level 17 — The Timely Pawn Break",
-      "techniqueSummary": "With a pawn on c2 and a king on b1 against a bishop on b2 and a king on d1, the position is winning, not just better.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/1bP5/1K1k4 w - - 0 1",
       "sideToMove": "white",
@@ -3623,7 +3623,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-2",
       "name": "Level 18 — The Forcing Pawn Break",
-      "techniqueSummary": "This level: White has a pawn on c2 and a king on a2, Black has a bishop on b2 and a king on d1 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on b2 (win for White)",
       "startFen": "8/8/8/8/8/8/KbP5/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -3919,7 +3919,7 @@
     {
       "id": "fails-white-c2-pawn-queens-despite-the-defendi-4",
       "name": "Level 19 — The Deep Pawn Break",
-      "techniqueSummary": "Starting material: White has a pawn on c2 and a king on d1, Black has a bishop on d3 and a king on b1. White forces the win from here.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "White c2 pawn queens despite the defending bishop on d3 (win for White)",
       "startFen": "8/8/8/8/8/3b4/2P5/1k1K4 w - - 0 1",
       "sideToMove": "white",
@@ -4201,7 +4201,7 @@
     {
       "id": "fails-white-c3-pawn-queens-despite-the-defendi-5",
       "name": "Level 20 — The Clean Pawn Break",
-      "techniqueSummary": "This level: White has a pawn on c3 and a king on e3, Black has a bishop on b4 and a king on c2 — a conversion that only works with accurate play.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "White c3 pawn queens despite the defending bishop on b4 (win for White)",
       "startFen": "8/8/8/8/1b6/2P1K3/2k5/8 w - - 0 1",
       "sideToMove": "white",
@@ -4525,7 +4525,7 @@
     {
       "id": "fails-white-c4-pawn-queens-despite-the-defendi-6",
       "name": "Level 21 — The Tactical Pawn Break",
-      "techniqueSummary": "White (a pawn on c4 and a king on e4) faces Black (a bishop on b5 and a king on c3) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "A concrete calculation here, not a general plan.",
       "distinctnessNote": "White c4 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1b6/2P1K3/2k5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4856,7 +4856,7 @@
     {
       "id": "fails-white-c5-pawn-queens-despite-the-defendi-10",
       "name": "Level 22 — The Positional Pawn Break",
-      "techniqueSummary": "White has a pawn on c5 and a king on b4; Black has a bishop on b5 and a king on d4 — winning here, but only with the right technique.",
+      "techniqueSummary": "Improve the position first — the win follows on its own.",
       "distinctnessNote": "White c5 pawn queens despite the defending bishop on b5 (win for White)",
       "startFen": "8/8/8/1bP5/1K1k4/8/8/8 w - - 0 1",
       "sideToMove": "white",

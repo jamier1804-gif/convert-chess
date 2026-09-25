@@ -7,7 +7,7 @@
     {
       "id": "d-file-defending-king-rook-confined-to-t-1",
       "name": "Level 1 — The Straight Short-Side Check",
-      "techniqueSummary": "White has a rook on g1 and a king on g8; Black has a rook on a1, a pawn on d5, and a king on d6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "The direct route through this short-side check — execute cleanly and hold the draw.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -255,7 +255,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-2",
       "name": "Level 2 — The Cross-Counter Short-Side Check",
-      "techniqueSummary": "White has a rook on g1 and a king on g8; Black has a rook on a1, a pawn on c5, and a king on c6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -524,7 +524,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-3",
       "name": "Level 3 — The Heavy Short-Side Check",
-      "techniqueSummary": "Starting material: White has a rook on h1 and a king on g8, Black has a rook on a1, a pawn on c5, and a king on c6. The position holds, but only with the right idea.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this short-side check.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -758,7 +758,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-4",
       "name": "Level 4 — The Quiet Short-Side Check",
-      "techniqueSummary": "White has a rook on g1 and a king on h8; Black has a rook on a1, a pawn on e5, and a king on e6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -978,7 +978,7 @@
     {
       "id": "d-file-defending-king-rook-confined-to-t-5",
       "name": "Level 5 — The Patient Short-Side Check",
-      "techniqueSummary": "This level: White has a rook on g1 and a king on h8, Black has a rook on a1, a pawn on d5, and a king on d6 — a fortress that must be held accurately.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
       "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
       "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
       "sideToMove": "white",
@@ -1212,7 +1212,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-6",
       "name": "Level 6 — The Distant Short-Side Check",
-      "techniqueSummary": "White (a rook on h1 and a king on h8) faces Black (a rook on a1, a pawn on e5, and a king on e6) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -1432,7 +1432,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-7",
       "name": "Level 7 — The Narrow Short-Side Check",
-      "techniqueSummary": "White has a rook on h1 and a king on h8; Black has a rook on a1, a pawn on c5, and a king on c6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "Only one plan actually works in this short-side check — everything else misses.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
       "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
       "sideToMove": "white",
@@ -1673,7 +1673,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-8",
       "name": "Level 8 — The Wide Short-Side Check",
-      "techniqueSummary": "Starting material: White has a rook on g2 and a king on g8, Black has a rook on a2, a pawn on c5, and a king on c6. The position holds, but only with the right idea.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
       "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
       "sideToMove": "white",
@@ -1970,7 +1970,7 @@
     {
       "id": "c-file-defending-king-rook-confined-to-t-10",
       "name": "Level 9 — The Hidden Short-Side Check",
-      "techniqueSummary": "White (a rook on h2 and a king on g8) faces Black (a rook on a2, a pawn on c5, and a king on c6) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "The idea behind this short-side check isn't obvious at first glance.",
       "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
       "sideToMove": "white",
@@ -2225,7 +2225,7 @@
     {
       "id": "f-file-defending-king-rook-confined-to-t-11",
       "name": "Level 10 — The Bold Short-Side Check",
-      "techniqueSummary": "Starting material: White has a rook on h2 and a king on h8, Black has a rook on a2, a pawn on f5, and a king on f6. The position holds, but only with the right idea.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
       "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
       "sideToMove": "white",
@@ -2438,7 +2438,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-12",
       "name": "Level 11 — The Steady Short-Side Check",
-      "techniqueSummary": "Starting material: White has a rook on h3 and a king on g8, Black has a rook on a3, a pawn on e5, and a king on e6. The position holds, but only with the right idea.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
       "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2658,7 +2658,7 @@
     {
       "id": "e-file-defending-king-rook-confined-to-t-13",
       "name": "Level 12 — The Sharp Short-Side Check",
-      "techniqueSummary": "White (a rook on b3 and a king on a8) faces Black (a rook on h3, a pawn on e5, and a king on e6) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
       "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
       "sideToMove": "white",

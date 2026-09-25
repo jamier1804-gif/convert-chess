@@ -7,7 +7,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-1",
       "name": "Level 1 — The Straight Queen Save",
-      "techniqueSummary": "This level: White has a queen on a5, a pawn on c5, and a king on b2, Black has a queen on c7 and a king on c8 — a fortress that must be held accurately.",
+      "techniqueSummary": "The direct route through this queen save — execute cleanly and hold the draw.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -403,7 +403,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-2",
       "name": "Level 2 — The Cross-Counter Queen Save",
-      "techniqueSummary": "White has a queen on a5, a pawn on c5, and a king on b2; Black has a queen on c7 and a king on b8 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "1k6/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -799,7 +799,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-3",
       "name": "Level 3 — The Heavy Queen Save",
-      "techniqueSummary": "Starting material: White has a queen on a5, a pawn on c5, and a king on b2, Black has a queen on c7 and a king on d8. The position holds, but only with the right idea.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this queen save.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "3k4/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -1174,7 +1174,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c7-draw-4",
       "name": "Level 4 — The Quiet Queen Save",
-      "techniqueSummary": "White (a queen on a5, a pawn on c5, and a king on d2) faces Black (a queen on c7 and a king on c8) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
       "distinctnessNote": "c5 pawn, queens a5/c7 (draw)",
       "startFen": "2k5/2q5/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -1570,7 +1570,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-5",
       "name": "Level 5 — The Patient Queen Save",
-      "techniqueSummary": "White (a queen on a5, a pawn on c5, and a king on b2) faces Black (a queen on c8 and a king on b8) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -1931,7 +1931,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-6",
       "name": "Level 6 — The Distant Queen Save",
-      "techniqueSummary": "With a queen on a5, a pawn on c5, and a king on b2 against a queen on c8 and a king on d8, White's task is to survive, not to win.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -2306,7 +2306,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-7",
       "name": "Level 7 — The Narrow Queen Save",
-      "techniqueSummary": "This level: White has a queen on a5, a pawn on c5, and a king on d2, Black has a queen on c8 and a king on b8 — a fortress that must be held accurately.",
+      "techniqueSummary": "Only one plan actually works in this queen save — everything else misses.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "1kq5/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -2667,7 +2667,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-c8-draw-8",
       "name": "Level 8 — The Wide Queen Save",
-      "techniqueSummary": "White has a queen on a5, a pawn on c5, and a king on d2; Black has a queen on c8 and a king on d8 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "c5 pawn, queens a5/c8 (draw)",
       "startFen": "2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -3042,7 +3042,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-a7-draw-9",
       "name": "Level 9 — The Hidden Queen Save",
-      "techniqueSummary": "White (a queen on a5, a pawn on c5, and a king on d2) faces Black (a queen on a7 and a king on b8) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "The idea behind this queen save isn't obvious at first glance.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (draw)",
       "startFen": "1k6/q7/8/Q1P5/8/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
@@ -3410,7 +3410,7 @@
     {
       "id": "draw-c5-pawn-queens-a5-e7-draw-10",
       "name": "Level 10 — The Bold Queen Save",
-      "techniqueSummary": "White (a queen on a5, a pawn on c5, and a king on b2) faces Black (a queen on e7 and a king on c8) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "c5 pawn, queens a5/e7 (draw)",
       "startFen": "2k5/4q3/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3792,7 +3792,7 @@
     {
       "id": "win-c5-pawn-queens-a5-a7-win-1",
       "name": "Level 11 — The Steady Queen Conversion",
-      "techniqueSummary": "Starting material: White has a queen on a5, a pawn on c5, and a king on b2, Black has a queen on a7 and a king on c8. White forces the win from here.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "c5 pawn, queens a5/a7 (win)",
       "startFen": "2k5/q7/8/Q1P5/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3943,7 +3943,7 @@
     {
       "id": "win-c5-pawn-queens-e5-e7-win-2",
       "name": "Level 12 — The Sharp Queen Conversion",
-      "techniqueSummary": "Starting material: White has a queen on e5, a pawn on c5, and a king on b2, Black has a queen on e7 and a king on c8. White forces the win from here.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "c5 pawn, queens e5/e7 (win)",
       "startFen": "2k5/4q3/8/2P1Q3/8/8/1K6/8 w - - 0 1",
       "sideToMove": "white",
@@ -4108,7 +4108,7 @@
     {
       "id": "win-d5-pawn-queens-d3-d2-win-5",
       "name": "Level 13 — The Long Queen Conversion",
-      "techniqueSummary": "Starting material: White has a queen on d3, a pawn on d5, and a king on a4, Black has a queen on d2 and a king on d8. White forces the win from here.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "3k4/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
       "sideToMove": "white",
@@ -4336,7 +4336,7 @@
     {
       "id": "win-e5-pawn-queens-g5-g7-win-8",
       "name": "Level 14 — The Short Queen Conversion",
-      "techniqueSummary": "With a queen on g5, a pawn on e5, and a king on b4 against a queen on g7 and a king on e8, the position is winning, not just better.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "4k3/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4501,7 +4501,7 @@
     {
       "id": "win-d5-pawn-queens-d3-d2-win-6",
       "name": "Level 15 — The Central Queen Conversion",
-      "techniqueSummary": "White (a queen on d3, a pawn on d5, and a king on a4) faces Black (a queen on d2 and a king on c8) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "d5 pawn, queens d3/d2 (win)",
       "startFen": "2k5/8/8/3P4/K7/3Q4/3q4/8 w - - 0 1",
       "sideToMove": "white",
@@ -4739,7 +4739,7 @@
     {
       "id": "win-e5-pawn-queens-e3-e2-win-10",
       "name": "Level 16 — The Flanking Queen Conversion",
-      "techniqueSummary": "With a queen on e3, a pawn on e5, and a king on b4 against a queen on e2 and a king on e8, the position is winning, not just better.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "e5 pawn, queens e3/e2 (win)",
       "startFen": "4k3/8/8/4P3/1K6/4Q3/4q3/8 w - - 0 1",
       "sideToMove": "white",
@@ -5032,7 +5032,7 @@
     {
       "id": "win-e5-pawn-queens-g5-g7-win-9",
       "name": "Level 17 — The Timely Queen Conversion",
-      "techniqueSummary": "This level: White has a queen on g5, a pawn on e5, and a king on b4, Black has a queen on g7 and a king on f8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "e5 pawn, queens g5/g7 (win)",
       "startFen": "5k2/6q1/8/4P1Q1/1K6/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5330,7 +5330,7 @@
     {
       "id": "win-d5-pawn-queens-b5-f7-win-3",
       "name": "Level 18 — The Forcing Queen Conversion",
-      "techniqueSummary": "This level: White has a queen on b5, a pawn on d5, and a king on a4, Black has a queen on f7 and a king on d8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "d5 pawn, queens b5/f7 (win)",
       "startFen": "3k4/5q2/8/1Q1P4/K7/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5630,7 +5630,7 @@
     {
       "id": "win-d5-pawn-queens-f5-f7-win-4",
       "name": "Level 19 — The Deep Queen Conversion",
-      "techniqueSummary": "Starting material: White has a queen on f5, a pawn on d5, and a king on a4, Black has a queen on f7 and a king on e8. White forces the win from here.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "d5 pawn, queens f5/f7 (win)",
       "startFen": "4k3/5q2/8/3P1Q2/K7/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6005,7 +6005,7 @@
     {
       "id": "win-d5-pawn-queens-c4-f7-win-7",
       "name": "Level 20 — The Clean Queen Conversion",
-      "techniqueSummary": "This level: White has a queen on c4, a pawn on d5, and a king on a4, Black has a queen on f7 and a king on e8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "d5 pawn, queens c4/f7 (win)",
       "startFen": "4k3/5q2/8/3P4/K1Q5/8/8/8 w - - 0 1",
       "sideToMove": "white",

@@ -7,7 +7,7 @@
     {
       "id": "win-e5-pawn-king-d6-vs-king-d8-white-to-move-5",
       "name": "Level 1 — The Straight Breakthrough",
-      "techniqueSummary": "Starting material: White has a pawn on e5 and a king on d6, Black has a king on d8. White forces the win from here.",
+      "techniqueSummary": "The direct route through this breakthrough — execute cleanly and force the win.",
       "distinctnessNote": "e5 pawn, king d6 vs king d8, White to move (win)",
       "startFen": "3k4/8/3K4/4P3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -242,7 +242,7 @@
     {
       "id": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
       "name": "Level 2 — The Cross-Counter Breakthrough",
-      "techniqueSummary": "White (a pawn on e5 and a king on d6) faces Black (a king on f8) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and force the win.",
       "distinctnessNote": "e5 pawn, king d6 vs king f8, White to move (win)",
       "startFen": "5k2/8/3K4/4P3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -501,7 +501,7 @@
     {
       "id": "win-c4-pawn-king-d6-vs-king-c8-white-to-move-11",
       "name": "Level 3 — The Heavy Breakthrough",
-      "techniqueSummary": "This level: White has a pawn on c4 and a king on d6, Black has a king on c8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this breakthrough.",
       "distinctnessNote": "c4 pawn, king d6 vs king c8, White to move (win)",
       "startFen": "2k5/8/3K4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -739,7 +739,7 @@
     {
       "id": "win-f5-pawn-king-f6-vs-king-f8-white-to-move-8",
       "name": "Level 4 — The Quiet Breakthrough",
-      "techniqueSummary": "This level: White has a pawn on f5 and a king on f6, Black has a king on f8 — a conversion that only works with accurate play.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to force the win.",
       "distinctnessNote": "f5 pawn, king f6 vs king f8, White to move (win)",
       "startFen": "5k2/8/5K2/5P2/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -969,7 +969,7 @@
     {
       "id": "win-e3-pawn-king-e4-vs-king-e7-white-to-move-1",
       "name": "Level 5 — The Patient Breakthrough",
-      "techniqueSummary": "With a pawn on e3 and a king on e4 against a king on e7, the position is winning, not just better.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to force the win.",
       "distinctnessNote": "e3 pawn, king e4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1321,7 +1321,7 @@
     {
       "id": "win-e3-pawn-king-e4-vs-king-f6-white-to-move-2",
       "name": "Level 6 — The Distant Breakthrough",
-      "techniqueSummary": "This level: White has a pawn on e3 and a king on e4, Black has a king on f6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "e3 pawn, king e4 vs king f6, White to move (win)",
       "startFen": "8/8/5k2/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1673,7 +1673,7 @@
     {
       "id": "win-e3-pawn-king-e5-vs-king-e7-white-to-move-3",
       "name": "Level 7 — The Narrow Breakthrough",
-      "techniqueSummary": "White has a pawn on e3 and a king on e5; Black has a king on e7 — winning here, but only with the right technique.",
+      "techniqueSummary": "Only one plan actually works in this breakthrough — everything else misses.",
       "distinctnessNote": "e3 pawn, king e5 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/4K3/8/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2025,7 +2025,7 @@
     {
       "id": "win-e3-pawn-king-d4-vs-king-e7-white-to-move-4",
       "name": "Level 8 — The Wide Breakthrough",
-      "techniqueSummary": "This level: White has a pawn on e3 and a king on d4, Black has a king on e7 — a conversion that only works with accurate play.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "e3 pawn, king d4 vs king e7, White to move (win)",
       "startFen": "8/4k3/8/8/3K4/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2377,7 +2377,7 @@
     {
       "id": "win-e5-pawn-king-d5-vs-king-d8-white-to-move-7",
       "name": "Level 9 — The Hidden Breakthrough",
-      "techniqueSummary": "With a pawn on e5 and a king on d5 against a king on d8, the position is winning, not just better.",
+      "techniqueSummary": "The idea behind this breakthrough isn't obvious at first glance.",
       "distinctnessNote": "e5 pawn, king d5 vs king d8, White to move (win)",
       "startFen": "3k4/8/8/3KP3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2729,7 +2729,7 @@
     {
       "id": "win-f5-pawn-king-g6-vs-king-f8-white-to-move-9",
       "name": "Level 10 — The Bold Breakthrough",
-      "techniqueSummary": "White (a pawn on f5 and a king on g6) faces Black (a king on f8) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "f5 pawn, king g6 vs king f8, White to move (win)",
       "startFen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3060,7 +3060,7 @@
     {
       "id": "win-c3-pawn-king-c5-vs-king-c7-white-to-move-10",
       "name": "Level 11 — The Steady Breakthrough",
-      "techniqueSummary": "White has a pawn on c3 and a king on c5; Black has a king on c7 — winning here, but only with the right technique.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "c3 pawn, king c5 vs king c7, White to move (win)",
       "startFen": "8/2k5/8/2K5/8/2P5/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3391,7 +3391,7 @@
     {
       "id": "draw-e3-pawn-king-e4-vs-king-e6-white-to-move-1",
       "name": "Level 12 — The Sharp Key-Square Hold",
-      "techniqueSummary": "White has a pawn on e3 and a king on e4; Black has a king on e6 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "e3 pawn, king e4 vs king e6, White to move (draw)",
       "startFen": "8/8/4k3/8/4K3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3624,7 +3624,7 @@
     {
       "id": "draw-e3-pawn-king-d4-vs-king-d6-white-to-move-2",
       "name": "Level 13 — The Long Key-Square Hold",
-      "techniqueSummary": "White (a pawn on e3 and a king on d4) faces Black (a king on d6) here — drawn with correct play, lost without it.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "e3 pawn, king d4 vs king d6, White to move (draw)",
       "startFen": "8/8/3k4/8/3K4/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3899,7 +3899,7 @@
     {
       "id": "draw-e3-pawn-king-e6-vs-king-e4-white-to-move-3",
       "name": "Level 14 — The Short Key-Square Hold",
-      "techniqueSummary": "With a pawn on e3 and a king on e6 against a king on e4, White's task is to survive, not to win.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "e3 pawn, king e6 vs king e4, White to move (draw)",
       "startFen": "8/8/4K3/8/4k3/4P3/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4216,7 +4216,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e5-black-to-move-4",
       "name": "Level 15 — The Central Key-Square Hold",
-      "techniqueSummary": "This level: White has a pawn on e3 and a king on d3, Black has a king on e5 — a fortress that must be held accurately.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "e3 pawn, king d3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -4533,7 +4533,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-e7-black-to-move-5",
       "name": "Level 16 — The Flanking Key-Square Hold",
-      "techniqueSummary": "This level: White has a pawn on e3 and a king on d3, Black has a king on e7 — a fortress that must be held accurately.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "e3 pawn, king d3 vs king e7, Black to move (draw)",
       "startFen": "8/4k3/8/8/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -4850,7 +4850,7 @@
     {
       "id": "draw-e3-pawn-king-d3-vs-king-d6-black-to-move-6",
       "name": "Level 17 — The Timely Key-Square Hold",
-      "techniqueSummary": "Starting material: White has a pawn on e3 and a king on d3, Black has a king on d6. The position holds, but only with the right idea.",
+      "techniqueSummary": "The very last move decides whether you hold the draw.",
       "distinctnessNote": "e3 pawn, king d3 vs king d6, Black to move (draw)",
       "startFen": "8/8/3k4/8/8/3KP3/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -5132,7 +5132,7 @@
     {
       "id": "draw-e4-pawn-king-e5-vs-king-e7-white-to-move-7",
       "name": "Level 18 — The Forcing Key-Square Hold",
-      "techniqueSummary": "Starting material: White has a pawn on e4 and a king on e5, Black has a king on e7. The position holds, but only with the right idea.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "e4 pawn, king e5 vs king e7, White to move (draw)",
       "startFen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5365,7 +5365,7 @@
     {
       "id": "draw-e5-pawn-king-f5-vs-king-e8-black-to-move-8",
       "name": "Level 19 — The Deep Key-Square Hold",
-      "techniqueSummary": "This level: White has a pawn on e5 and a king on f5, Black has a king on e8 — a fortress that must be held accurately.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "e5 pawn, king f5 vs king e8, Black to move (draw)",
       "startFen": "4k3/8/8/4PK2/8/8/8/8 b - - 0 1",
       "sideToMove": "white",
@@ -5598,7 +5598,7 @@
     {
       "id": "draw-d3-pawn-king-c4-vs-king-c6-white-to-move-9",
       "name": "Level 20 — The Clean Key-Square Hold",
-      "techniqueSummary": "With a pawn on d3 and a king on c4 against a king on c6, White's task is to survive, not to win.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "d3 pawn, king c4 vs king c6, White to move (draw)",
       "startFen": "8/8/2k5/8/2K5/3P4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5866,7 +5866,7 @@
     {
       "id": "draw-f3-pawn-king-g3-vs-king-f7-white-to-move-10",
       "name": "Level 21 — The Tactical Key-Square Hold",
-      "techniqueSummary": "White has a pawn on f3 and a king on g3; Black has a king on f7 — a theoretical draw that has to be defended precisely.",
+      "techniqueSummary": "A concrete calculation here, not a general plan.",
       "distinctnessNote": "f3 pawn, king g3 vs king f7, White to move (draw)",
       "startFen": "8/5k2/8/8/8/5PK1/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6155,7 +6155,7 @@
     {
       "id": "draw-c5-pawn-king-c8-vs-king-c6-white-to-move-11",
       "name": "Level 22 — The Positional Key-Square Hold",
-      "techniqueSummary": "With a pawn on c5 and a king on c8 against a king on c6, White's task is to survive, not to win.",
+      "techniqueSummary": "Improve the position first — the draw follows on its own.",
       "distinctnessNote": "c5 pawn, king c8 vs king c6, White to move (draw)",
       "startFen": "2K5/8/2k5/2P5/8/8/8/8 w - - 0 1",
       "sideToMove": "white",

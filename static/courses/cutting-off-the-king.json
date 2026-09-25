@@ -7,7 +7,7 @@
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--9",
       "name": "Level 1 — The Straight Rook Barrier",
-      "techniqueSummary": "This level: White has a rook on f1, a pawn on f3, and a king on f2, Black has a king on h5 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The direct route through this rook barrier — execute cleanly and force the win.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
       "sideToMove": "white",
@@ -283,7 +283,7 @@
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-3--20",
       "name": "Level 2 — The Cross-Counter Rook Barrier",
-      "techniqueSummary": "This level: White has a rook on e1, a pawn on e3, and a king on e2, Black has a king on h4 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and force the win.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
       "sideToMove": "white",
@@ -576,7 +576,7 @@
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--12",
       "name": "Level 3 — The Heavy Rook Barrier",
-      "techniqueSummary": "This level: White has a rook on e1, a pawn on e3, and a king on e2, Black has a rook on g8 and a king on g4 — a conversion that only works with accurate play.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this rook barrier.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
       "sideToMove": "white",
@@ -886,7 +886,7 @@
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--1",
       "name": "Level 4 — The Quiet Rook Barrier",
-      "techniqueSummary": "White (a rook on d1, a pawn on d3, and a king on d2) faces Black (a king on f4) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to force the win.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
       "sideToMove": "white",
@@ -1204,7 +1204,7 @@
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--2",
       "name": "Level 5 — The Patient Rook Barrier",
-      "techniqueSummary": "White has a rook on e1, a pawn on e3, and a king on e2; Black has a king on g4 — winning here, but only with the right technique.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to force the win.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
       "sideToMove": "white",
@@ -1522,7 +1522,7 @@
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--3",
       "name": "Level 6 — The Distant Rook Barrier",
-      "techniqueSummary": "White (a rook on c1, a pawn on c3, and a king on c2) faces Black (a king on e4) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
       "sideToMove": "white",
@@ -1840,7 +1840,7 @@
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--4",
       "name": "Level 7 — The Narrow Rook Barrier",
-      "techniqueSummary": "This level: White has a rook on f1, a pawn on f3, and a king on f2, Black has a king on h4 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Only one plan actually works in this rook barrier — everything else misses.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/8/7k/5P2/5K2/5R2 w - - 0 1",
       "sideToMove": "white",
@@ -2158,7 +2158,7 @@
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--7",
       "name": "Level 8 — The Wide Rook Barrier",
-      "techniqueSummary": "With a rook on d1, a pawn on d3, and a king on d2 against a king on f5, the position is winning, not just better.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
       "sideToMove": "white",
@@ -2476,7 +2476,7 @@
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--8",
       "name": "Level 9 — The Hidden Rook Barrier",
-      "techniqueSummary": "White (a rook on c1, a pawn on c3, and a king on c2) faces Black (a king on e5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The idea behind this rook barrier isn't obvious at first glance.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a bare king",
       "startFen": "8/8/8/4k3/8/2P5/2K5/2R5 w - - 0 1",
       "sideToMove": "white",
@@ -2794,7 +2794,7 @@
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--11",
       "name": "Level 10 — The Bold Rook Barrier",
-      "techniqueSummary": "Starting material: White has a rook on d1, a pawn on d3, and a king on d2, Black has a rook on f8 and a king on f4. White forces the win from here.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
       "sideToMove": "white",
@@ -3112,7 +3112,7 @@
     {
       "id": "file-cutoff-c-file-pawn-on-rank-3-gap-2--13",
       "name": "Level 11 — The Steady Rook Barrier",
-      "techniqueSummary": "Starting material: White has a rook on c1, a pawn on c3, and a king on c2, Black has a rook on e8 and a king on e4. White forces the win from here.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "file-cutoff, c-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
       "sideToMove": "white",
@@ -3430,7 +3430,7 @@
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-2--15",
       "name": "Level 12 — The Sharp Rook Barrier",
-      "techniqueSummary": "White has a rook on d1, a pawn on d3, and a king on d2; Black has a rook on f8 and a king on f5 — winning here, but only with the right technique.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "5r2/8/8/5k2/8/3P4/3K4/3R4 w - - 0 1",
       "sideToMove": "white",
@@ -3748,7 +3748,7 @@
     {
       "id": "file-cutoff-e-file-pawn-on-rank-3-gap-2--16",
       "name": "Level 13 — The Long Rook Barrier",
-      "techniqueSummary": "With a rook on e1, a pawn on e3, and a king on e2 against a rook on g8 and a king on g5, the position is winning, not just better.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "file-cutoff, e-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "6r1/8/8/6k1/8/4P3/4K3/4R3 w - - 0 1",
       "sideToMove": "white",
@@ -4066,7 +4066,7 @@
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--17",
       "name": "Level 14 — The Short Rook Barrier",
-      "techniqueSummary": "Starting material: White has a rook on f1, a pawn on f3, and a king on f2, Black has a rook on h8 and a king on h5. White forces the win from here.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "7r/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
       "sideToMove": "white",
@@ -4377,7 +4377,7 @@
     {
       "id": "file-cutoff-f-file-pawn-on-rank-3-gap-2--18",
       "name": "Level 15 — The Central Rook Barrier",
-      "techniqueSummary": "White (a rook on f1, a pawn on f3, and a king on f2) faces Black (a rook on d8 and a king on d5) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "file-cutoff, f-file pawn on rank 3, gap 2 — against a defending rook",
       "startFen": "3r4/8/8/3k4/8/5P2/5K2/5R2 w - - 0 1",
       "sideToMove": "white",
@@ -4695,7 +4695,7 @@
     {
       "id": "file-cutoff-d-file-pawn-on-rank-3-gap-3--19",
       "name": "Level 16 — The Flanking Rook Barrier",
-      "techniqueSummary": "White has a rook on d1, a pawn on d3, and a king on d2; Black has a king on g4 — winning here, but only with the right technique.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "file-cutoff, d-file pawn on rank 3, gap 3 — against a bare king",
       "startFen": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
       "sideToMove": "white",
@@ -5013,7 +5013,7 @@
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-2--5",
       "name": "Level 17 — The Timely Rook Barrier",
-      "techniqueSummary": "White (a rook on b4, a pawn on d2, and a king on d1) faces Black (a king on c6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
       "sideToMove": "white",
@@ -5331,7 +5331,7 @@
     {
       "id": "rank-cutoff-e-file-pawn-on-rank-2-gap-2--6",
       "name": "Level 18 — The Forcing Rook Barrier",
-      "techniqueSummary": "White has a rook on g4, a pawn on e2, and a king on e1; Black has a king on d6 — winning here, but only with the right technique.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "rank-cutoff, e-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/6R1/8/4P3/4K3 w - - 0 1",
       "sideToMove": "white",
@@ -5649,7 +5649,7 @@
     {
       "id": "rank-cutoff-c-file-pawn-on-rank-2-gap-2--10",
       "name": "Level 19 — The Deep Rook Barrier",
-      "techniqueSummary": "With a rook on b4, a pawn on c2, and a king on c1 against a king on d6, the position is winning, not just better.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "rank-cutoff, c-file pawn on rank 2, gap 2 — against a bare king",
       "startFen": "8/8/3k4/8/1R6/8/2P5/2K5 w - - 0 1",
       "sideToMove": "white",
@@ -5967,7 +5967,7 @@
     {
       "id": "rank-cutoff-d-file-pawn-on-rank-2-gap-3--14",
       "name": "Level 20 — The Clean Rook Barrier",
-      "techniqueSummary": "White has a rook on b5, a pawn on d2, and a king on d1; Black has a king on c7 — winning here, but only with the right technique.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "rank-cutoff, d-file pawn on rank 2, gap 3 — against a bare king",
       "startFen": "8/2k5/8/1R6/8/8/3P4/3K4 w - - 0 1",
       "sideToMove": "white",

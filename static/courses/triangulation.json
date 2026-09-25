@@ -7,7 +7,7 @@
     {
       "id": "c4-pawn-king-b7-vs-king-c8-triangulation-11",
       "name": "Level 1 — The Straight Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on b7) faces Black (a king on c8) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The direct route through this tempo switch — execute cleanly and force the win.",
       "distinctnessNote": "c4 pawn, king b7 vs king c8 — triangulation required",
       "startFen": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -174,7 +174,7 @@
     {
       "id": "c4-pawn-king-d5-vs-king-b7-triangulation-20",
       "name": "Level 2 — The Cross-Counter Tempo Switch",
-      "techniqueSummary": "Starting material: White has a pawn on c4 and a king on d5, Black has a king on b7. White forces the win from here.",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and force the win.",
       "distinctnessNote": "c4 pawn, king d5 vs king b7 — triangulation required",
       "startFen": "8/1k6/8/3K4/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -467,7 +467,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-d6-triangulation-19",
       "name": "Level 3 — The Heavy Tempo Switch",
-      "techniqueSummary": "Starting material: White has a pawn on c4 and a king on c7, Black has a king on d6. White forces the win from here.",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this tempo switch.",
       "distinctnessNote": "c4 pawn, king c7 vs king d6 — triangulation required",
       "startFen": "8/2K5/3k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -709,7 +709,7 @@
     {
       "id": "c4-pawn-king-a5-vs-king-d6-triangulation-2",
       "name": "Level 4 — The Quiet Tempo Switch",
-      "techniqueSummary": "White has a pawn on c4 and a king on a5; Black has a king on d6 — winning here, but only with the right technique.",
+      "techniqueSummary": "No fireworks — just patient, exact moves to force the win.",
       "distinctnessNote": "c4 pawn, king a5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/K7/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1073,7 +1073,7 @@
     {
       "id": "c4-pawn-king-a6-vs-king-d6-triangulation-3",
       "name": "Level 5 — The Patient Tempo Switch",
-      "techniqueSummary": "Starting material: White has a pawn on c4 and a king on a6, Black has a king on d6. White forces the win from here.",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to force the win.",
       "distinctnessNote": "c4 pawn, king a6 vs king d6 — triangulation required",
       "startFen": "8/8/K2k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1454,7 +1454,7 @@
     {
       "id": "c4-pawn-king-b7-vs-king-d6-triangulation-12",
       "name": "Level 6 — The Distant Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on b7) faces Black (a king on d6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
       "distinctnessNote": "c4 pawn, king b7 vs king d6 — triangulation required",
       "startFen": "8/1K6/3k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1852,7 +1852,7 @@
     {
       "id": "c4-pawn-king-b4-vs-king-d6-triangulation-4",
       "name": "Level 7 — The Narrow Tempo Switch",
-      "techniqueSummary": "This level: White has a pawn on c4 and a king on b4, Black has a king on d6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Only one plan actually works in this tempo switch — everything else misses.",
       "distinctnessNote": "c4 pawn, king b4 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/8/1KP5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2281,7 +2281,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-c8-triangulation-16",
       "name": "Level 8 — The Wide Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on c6) faces Black (a king on c8) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
       "distinctnessNote": "c4 pawn, king c6 vs king c8 — triangulation required",
       "startFen": "2k5/8/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -2647,7 +2647,7 @@
     {
       "id": "c4-pawn-king-a5-vs-king-d7-triangulation-1",
       "name": "Level 9 — The Hidden Tempo Switch",
-      "techniqueSummary": "Starting material: White has a pawn on c4 and a king on a5, Black has a king on d7. White forces the win from here.",
+      "techniqueSummary": "The idea behind this tempo switch isn't obvious at first glance.",
       "distinctnessNote": "c4 pawn, king a5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/K7/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3077,7 +3077,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-c7-triangulation-5",
       "name": "Level 10 — The Bold Tempo Switch",
-      "techniqueSummary": "This level: White has a pawn on c4 and a king on b5, Black has a king on c7 — a conversion that only works with accurate play.",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
       "distinctnessNote": "c4 pawn, king b5 vs king c7 — triangulation required",
       "startFen": "8/2k5/8/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3507,7 +3507,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-d7-triangulation-6",
       "name": "Level 11 — The Steady Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on b5) faces Black (a king on d7) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
       "distinctnessNote": "c4 pawn, king b5 vs king d7 — triangulation required",
       "startFen": "8/3k4/8/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -3944,7 +3944,7 @@
     {
       "id": "c4-pawn-king-b5-vs-king-d6-triangulation-7",
       "name": "Level 12 — The Sharp Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on b5) faces Black (a king on d6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "c4 pawn, king b5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/1K6/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4381,7 +4381,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-d7-triangulation-8",
       "name": "Level 13 — The Long Tempo Switch",
-      "techniqueSummary": "White has a pawn on c4 and a king on b6; Black has a king on d7 — winning here, but only with the right technique.",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "c4 pawn, king b6 vs king d7 — triangulation required",
       "startFen": "8/3k4/1K6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -4818,7 +4818,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-c8-triangulation-9",
       "name": "Level 14 — The Short Tempo Switch",
-      "techniqueSummary": "White has a pawn on c4 and a king on b6; Black has a king on c8 — winning here, but only with the right technique.",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "c4 pawn, king b6 vs king c8 — triangulation required",
       "startFen": "2k5/8/1K6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5234,7 +5234,7 @@
     {
       "id": "c4-pawn-king-b6-vs-king-d6-triangulation-10",
       "name": "Level 15 — The Central Tempo Switch",
-      "techniqueSummary": "This level: White has a pawn on c4 and a king on b6, Black has a king on d6 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "c4 pawn, king b6 vs king d6 — triangulation required",
       "startFen": "8/8/1K1k4/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -5671,7 +5671,7 @@
     {
       "id": "c4-pawn-king-c5-vs-king-d6-triangulation-13",
       "name": "Level 16 — The Flanking Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on c5) faces Black (a king on d6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "c4 pawn, king c5 vs king d6 — triangulation required",
       "startFen": "8/8/3k4/2K5/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6024,7 +6024,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-c7-triangulation-14",
       "name": "Level 17 — The Timely Tempo Switch",
-      "techniqueSummary": "With a pawn on c4 and a king on c6 against a king on c7, the position is winning, not just better.",
+      "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "c4 pawn, king c6 vs king c7 — triangulation required",
       "startFen": "8/2k5/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6349,7 +6349,7 @@
     {
       "id": "c4-pawn-king-c6-vs-king-b7-triangulation-15",
       "name": "Level 18 — The Forcing Tempo Switch",
-      "techniqueSummary": "This level: White has a pawn on c4 and a king on c6, Black has a king on b7 — a conversion that only works with accurate play.",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "c4 pawn, king c6 vs king b7 — triangulation required",
       "startFen": "8/1k6/2K5/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6688,7 +6688,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-c8-triangulation-17",
       "name": "Level 19 — The Deep Tempo Switch",
-      "techniqueSummary": "White has a pawn on c4 and a king on c7; Black has a king on c8 — winning here, but only with the right technique.",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "c4 pawn, king c7 vs king c8 — triangulation required",
       "startFen": "2k5/2K5/8/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -6971,7 +6971,7 @@
     {
       "id": "c4-pawn-king-c7-vs-king-b6-triangulation-18",
       "name": "Level 20 — The Clean Tempo Switch",
-      "techniqueSummary": "White (a pawn on c4 and a king on c7) faces Black (a king on b6) in this one — a forced win if you find the plan.",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "c4 pawn, king c7 vs king b6 — triangulation required",
       "startFen": "8/2K5/1k6/8/2P5/8/8/8 w - - 0 1",
       "sideToMove": "white",
