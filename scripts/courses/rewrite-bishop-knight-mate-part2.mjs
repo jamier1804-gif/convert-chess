@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+/**
+ * Hand-written coachText rewrite for static/courses/bishop-knight-mate.json,
+ * PART 2: Levels 7-12, the dark-squared bishop.
+ *
+ * Same core theory as Part 1, mirrored: a dark-squared bishop can only
+ * ever mate in a dark corner. Level 7 drives to h8 (final combination
+ * Nf7+ Kg8 Nh6+ Kh8 Bf6#); Levels 8-12 all drive to a1 (final combination
+ * Nc1+/Nb4+ Ka1 Bc3#/Bb2#). Same recurring technique as the light-bishop
+ * levels: shift the bishop along its diagonal to cover the approach to
+ * the target corner, walk the king in, use the knight to guard escape
+ * squares the bishop can't reach, and finish with a knight check that
+ * forces the king onto the square the bishop's diagonal covers.
+ *
+ * Same contract as prior rewrites: raw text ends with literal "Play <SAN>.",
+ * opening move <=70 words, later moves <=55, no banned filler. Verified
+ * every entry against the real moveSan at each ply before running the
+ * actual test.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const PATH = 'static/courses/bishop-knight-mate.json';
+
+const REWRITES = {
+  'dark-squared-bishop-king-g8': {
+    1: "This bishop is dark-squared, so it can only ever help mate the king on a dark corner square — here, that's h8. Play Nd2.",
+    3: "Repositioning the knight to guard a key square on the way to the corner. Play Ne4.",
+    5: "Now start restricting the king's escape routes with the bishop. Play Be5.",
+    7: "Bringing your own king in to help herd the enemy king the rest of the way. Play Kf5.",
+    9: "Repositioning the knight again. Play Nd2.",
+    11: "Shifting the bishop to a fresh diagonal. Play Bd4.",
+    13: "Repositioning the knight once more. Play Ne4.",
+    15: "Shifting the bishop onto the diagonal that covers the approach to h8. Play Bf6.",
+    17: "Continuing to bring the king closer. Play Ke6.",
+    19: "Repositioning the knight to guard a fresh square. Play Nd6.",
+    21: "Bringing the king in for the final phase. Play Kf5.",
+    23: "One more step. Play Kg5.",
+    25: "Continuing to close in on the corner. Play Kg6.",
+    27: "Shifting the bishop to keep the net tight. Play Bh4.",
+    29: "Repositioning it onto the finishing diagonal. Play Be7.",
+    31: "Check — the first of two knight checks that force the king onto the mating square. Play Nf7+.",
+    33: "Another check, driving the king into the exact corner the bishop covers. Play Nh6+.",
+    35: "Checkmate — the bishop delivers along the diagonal it's been aiming at the whole time. Play Bf6#.",
+  },
+  'dark-squared-bishop-king-g2': {
+    1: "Repositioning the knight toward the squares near the corner. Play Nd2.",
+    3: "Bringing the king in to help. Play Kf5.",
+    5: "One more step. Play Kg5.",
+    7: "Repositioning the knight to guard a key escape square. Play Ne4.",
+    9: "Continuing to close in with the king. Play Kg4.",
+    11: "Now start restricting the king's escape routes with the bishop. Play Be5.",
+    13: "Bringing the king closer still. Play Kf3.",
+    15: "Shifting the bishop to a fresh diagonal. Play Bd4.",
+    17: "Repositioning it again, still tightening the net. Play Ba7.",
+    19: "Shifting once more, covering the approach toward the target corner. Play Be3.",
+    21: "Check, using the knight to force the king back. Play Ng3+.",
+    23: "Repositioning the knight. Play Ne4.",
+    25: "Shifting the bishop to keep the escape squares sealed. Play Bd2.",
+    27: "Bringing the king across the board toward the action. Play Ke3.",
+    29: "One more step. Play Kd4.",
+    31: "Repositioning the bishop for the finishing phase. Play Bc3.",
+    33: "Continuing to march the king across. Play Kd3.",
+    35: "One more step. Play Kc4.",
+    37: "Repositioning the knight toward the corner. Play Nc5.",
+    39: "Bringing the king in for the final approach. Play Kd3.",
+    41: "One more step. Play Kd2.",
+    43: "Continuing to close in. Play Kc2.",
+    45: "Shifting the bishop back to keep the net tight. Play Bd2.",
+    47: "Shifting it onto the finishing diagonal. Play Bb4.",
+    49: "Repositioning the knight to guard the corner square directly. Play Nd3.",
+    51: "The winning idea: a knight check that forces the king onto the exact square the bishop already covers. Play Nc1+.",
+    53: "Checkmate. Play Bc3#.",
+  },
+  'dark-squared-bishop-king-e4': {
+    1: "Getting the bishop onto a useful diagonal straight away. Play Be5.",
+    3: "Bringing the king in to help. Play Kf5.",
+    5: "One more step. Play Kf4.",
+    7: "Repositioning the knight to guard a key square. Play Ne3.",
+    9: "Continuing to close in with the king. Play Ke4.",
+    11: "Shifting the bishop to a fresh diagonal. Play Bf4.",
+    13: "Bringing the king across. Play Kd3.",
+    15: "Back to the previous square, still tightening the net. Play Ke4.",
+    17: "Repositioning the knight to a fresh guarding square. Play Ng4.",
+    19: "Continuing to close in. Play Kf3.",
+    21: "Shifting the bishop once more. Play Be3.",
+    23: "One more step for the king. Play Ke4.",
+    25: "Repositioning the knight again. Play Nh2.",
+    27: "Continuing to march the king across. Play Kd3.",
+    29: "Repositioning the knight toward the corner. Play Nf1.",
+    31: "One more shift. Play Ng3.",
+    33: "Shifting the bishop to a fresh diagonal. Play Bb6.",
+    35: "Repositioning it again, closing in on the target corner. Play Bd4.",
+    37: "Shifting onto the finishing diagonal. Play Bc3.",
+    39: "Repositioning the knight to guard the approach. Play Ne4.",
+    41: "Shifting the bishop back. Play Bb4.",
+    43: "Check, pushing the king toward the corner. Play Bd2+.",
+    45: "Repositioning the knight toward the corner square. Play Nc5.",
+    47: "Shifting the bishop to seal the last escape route. Play Bc1.",
+    49: "Bringing the king in for the final approach. Play Kd2.",
+    51: "One more step. Play Kc2.",
+    53: "Repositioning the knight to guard the mating square directly. Play Nd3.",
+    55: "Check, forcing the king onto the exact corner square the bishop covers. Play Bb2+.",
+    57: "Checkmate — the knight delivers this time, with the bishop's diagonal sealing every other square. Play Nc1#.",
+  },
+  'dark-squared-bishop-king-f3': {
+    1: "Bringing the king in early. Play Kf5.",
+    3: "Repositioning the knight toward the corner. Play Nd2.",
+    5: "Shifting the bishop onto a useful diagonal. Play Bb6.",
+    7: "Continuing to close in with the king. Play Kf4.",
+    9: "Repositioning the knight to guard a key square. Play Ne4.",
+    11: "Shifting it again. Play Nf2.",
+    13: "Bringing the king closer still. Play Kf3.",
+    15: "Shifting the bishop to a fresh diagonal. Play Bd4.",
+    17: "Repositioning it once more. Play Be3.",
+    19: "Back to the previous diagonal — this shuffling is normal, it just holds the barrier while the king tries different squares. Play Bd4.",
+    21: "Shifting once more. Play Bb6.",
+    23: "Repositioning to a fresh diagonal. Play Bc5.",
+    25: "Check, pushing the king back. Play Bd6+.",
+    27: "Repositioning again. Play Bc7.",
+    29: "Shifting onto the diagonal that covers the corner. Play Bg3.",
+    31: "Check, using the knight to force the king back further. Play Ne4+.",
+    33: "Shifting the bishop back. Play Bc7.",
+    35: "Bringing the king across the board. Play Ke2.",
+    37: "Repositioning the bishop. Play Ba5.",
+    39: "Repositioning the knight toward the corner. Play Nd6.",
+    41: "Shifting the bishop onto the finishing diagonal. Play Be1.",
+    43: "Repositioning it once more. Play Bd2.",
+    45: "Bringing the king in for the final approach. Play Kd3.",
+    47: "Repositioning the knight to guard a fresh square. Play Ne4.",
+    49: "One more step for the king. Play Kc4.",
+    51: "Repositioning the knight toward the corner square. Play Nc5.",
+    53: "Continuing to close in. Play Kc3.",
+    55: "Shifting the bishop to seal the last escape route. Play Be3.",
+    57: "Bringing the king to the final square. Play Kc2.",
+    59: "Shifting the bishop onto the mating diagonal. Play Bc1.",
+    61: "Repositioning the knight one more time. Play Ne4.",
+    63: "The winning idea: a knight check that forces the king onto the exact square the bishop already covers. Play Nc3+.",
+    65: "Checkmate. Play Bb2#.",
+  },
+  'dark-squared-bishop-king-h1': {
+    1: "Bringing the king in early, since the enemy king's already tucked near the corner. Play Kf5.",
+    3: "One more step. Play Kg4.",
+    5: "Now start restricting the king's escape routes with the bishop. Play Be3.",
+    7: "Repositioning the knight toward the corner. Play Nd6.",
+    9: "Shifting it to a fresh guarding square. Play Ne4.",
+    11: "Continuing to close in with the king. Play Kf4.",
+    13: "One more step. Play Kf3.",
+    15: "Check, pushing the king back toward the corner. Play Bf4+.",
+    17: "Shifting the bishop to a fresh diagonal. Play Bd6.",
+    19: "Repositioning again. Play Bb8.",
+    21: "Shifting onto the diagonal that covers the corner's approach. Play Bg3.",
+    23: "Repositioning the knight to a fresh square. Play Nf2.",
+    25: "Check, forcing the king back further. Play Ne4+.",
+    27: "Shifting the bishop back. Play Bc7.",
+    29: "Repositioning it once more. Play Be5.",
+    31: "Shifting again. Play Bb8.",
+    33: "One more shift, keeping the net tight. Play Bd6.",
+    35: "Bringing the king across the board. Play Ke3.",
+    37: "Repositioning the knight toward the corner. Play Nd2.",
+    39: "Shifting the bishop to a fresh diagonal. Play Be7.",
+    41: "Continuing to march the king across. Play Kd3.",
+    43: "Shifting the bishop onto the finishing diagonal. Play Bb4.",
+    45: "Repositioning the knight to guard a fresh square. Play Ne4.",
+    47: "Shifting the bishop back. Play Bd2.",
+    49: "Bringing the king in for the final approach. Play Kc4.",
+    51: "Repositioning the knight toward the corner square. Play Nc5.",
+    53: "One more step. Play Kc3.",
+    55: "Continuing to close in. Play Kb3.",
+    57: "Repositioning the knight once more. Play Nd3.",
+    59: "Shifting the bishop to seal the last escape route. Play Bb4.",
+    61: "Bringing the king to the final square. Play Kc2.",
+    63: "The winning idea: a knight check that forces the king onto the exact square the bishop already covers. Play Nc1+.",
+    65: "Checkmate. Play Bc3#.",
+  },
+  'dark-squared-bishop-king-f4': {
+    1: "Repositioning the knight toward the corner. Play Nd2.",
+    3: "Check, pushing the king back right away. Play Be3+.",
+    5: "Repositioning the knight to guard a key square. Play Ne4.",
+    7: "Bringing the king in to help. Play Kf5.",
+    9: "Shifting the bishop to a fresh diagonal. Play Bd4.",
+    11: "One more step for the king. Play Kg5.",
+    13: "Continuing to close in. Play Kg4.",
+    15: "Repositioning the knight to a fresh guarding square. Play Nf2.",
+    17: "Shifting the bishop back. Play Be3.",
+    19: "Bringing the king closer still. Play Kf3.",
+    21: "Shifting onto a fresh diagonal. Play Bf4.",
+    23: "Repositioning the bishop again. Play Bd6.",
+    25: "Repositioning the knight once more. Play Ne4.",
+    27: "Shifting the bishop back. Play Bf4.",
+    29: "Repositioning the knight to a fresh square. Play Nf2.",
+    31: "Shifting the bishop onto the diagonal covering the corner's approach. Play Bc7.",
+    33: "Repositioning it once more. Play Bg3.",
+    35: "Shifting again, still tightening the net. Play Bh2.",
+    37: "Repositioning the knight toward the corner. Play Ne4.",
+    39: "Bringing the king across the board. Play Ke3.",
+    41: "Shifting the bishop back. Play Bc7.",
+    43: "One more step for the king. Play Kd4.",
+    45: "Repositioning the knight to guard a fresh square. Play Nd6.",
+    47: "Continuing to march the king across. Play Kc4.",
+    49: "Repositioning the knight again. Play Ne4.",
+    51: "One more shift. Play Nf2.",
+    53: "Shifting the bishop onto the finishing diagonal. Play Ba5.",
+    55: "Repositioning it once more. Play Bd2.",
+    57: "Shifting again to seal the escape squares. Play Bc3.",
+    59: "Bringing the king in for the final approach. Play Kb3.",
+    61: "Shifting the bishop back. Play Bd2.",
+    63: "One more step for the king. Play Kc2.",
+    65: "Shifting the bishop onto the mating diagonal. Play Bc1.",
+    67: "Repositioning the knight one more time. Play Nd3.",
+    69: "The winning idea: a knight check that forces the king onto the exact square the bishop already covers. Play Nb4+.",
+    71: "Checkmate. Play Bb2#.",
+  },
+};
+
+const course = JSON.parse(readFileSync(PATH, 'utf8'));
+let applied = 0;
+for (const line of course.lines) {
+  const patch = REWRITES[line.id];
+  if (!patch) { console.warn('NO PATCH FOR', line.id); continue; }
+  for (const step of line.mainLine) {
+    if (patch[step.ply] !== undefined) {
+      step.coachText = patch[step.ply];
+      applied++;
+    }
+  }
+}
+writeFileSync(PATH, JSON.stringify(course, null, 2) + '\n');
+process.stdout.write(`Applied ${applied} rewritten coachText entries across ${Object.keys(REWRITES).length} levels.\n`);
