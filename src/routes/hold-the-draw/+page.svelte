@@ -760,7 +760,6 @@
           <div class="ci-tag-row">
             <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
           </div>
-          <p class="htd-blurb">{currentConfig.blurb}</p>
         {/if}
 
         {#if phase === 'playing'}
@@ -882,7 +881,6 @@
 
   .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .ci-move-count { font-size: 0.8rem; color: #9a978f; }
-  .htd-blurb { font-size: 0.82rem; color: #9a978f; margin: 0; line-height: 1.45; }
   .htd-inacc { font-size: 0.78rem; color: #f5c542; font-weight: 700; }
 
   .ci-clock-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
@@ -965,7 +963,6 @@
     }
     .arena-panel:not(.round-end-panel) { padding: 10px 12px; gap: 6px; overflow-y: hidden; }
     .arena-panel:not(.round-end-panel) .panel-top { padding-bottom: 6px; }
-    .arena-panel:not(.round-end-panel) .htd-blurb { font-size: 0.72rem; line-height: 1.25; }
     .arena-panel:not(.round-end-panel) .ci-clock-hero { gap: 8px; }
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 32px; height: 32px; }
     .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 3.2rem; }
@@ -975,8 +972,7 @@
       gap: 5px;
       overflow-y: hidden;
     }
-    .round-end-panel .panel-top,
-    .round-end-panel .htd-blurb { display: none; }
+    .round-end-panel .panel-top { display: none; }
     .round-end-panel .ci-move-count { font-size: 0.68rem; }
     .round-end-panel .ci-outcome { font-size: 1.08rem; line-height: 1.1; }
     .round-end-panel .ci-slip { font-size: 0.72rem; line-height: 1.25; margin: 1px 0; }
