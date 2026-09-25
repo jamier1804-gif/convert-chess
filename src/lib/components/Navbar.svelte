@@ -69,9 +69,7 @@
     {:else if showStreakAndProfile}
       {#if !inGame}
         <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
-        {#if $currentUser}
-          <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Progress</a>
-        {:else}
+        {#if !$currentUser}
           <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
         {/if}
         {#if $currentUser && $tierState.loaded && !$isPremium}
@@ -300,11 +298,7 @@
     .logo-frame { width: 32px; height: 32px; }
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
-    .lb-btn { display: none; }
     .navbar.navbar-has-compact { display: none; }
     .navbar-compact-mobile { display: flex; }
-  }
-  @media (max-width: 380px) {
-    .lb-btn { display: none; }
   }
 </style>
