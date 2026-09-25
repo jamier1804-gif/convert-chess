@@ -20,7 +20,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb1 does exactly that, making useful progress without giving anything away. Play Kb1."
+          "coachText": "Welcome to The Rook Pawn Exception — everything you've learned about key squares and opposition breaks down here, because a rook pawn queens in the corner, and the corner is a stalemate trap. If the defending king reaches it in time, there's no far side to outflank to and no way to force it out. Play Kb1."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/8/1k6/8/P7/1K6 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc2."
+          "coachText": "Testing whether Black's king can really hold the corner from out here. Play Kc2."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/P7/2K5/8 b - - 0 3",
-          "coachText": "a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a3."
+          "coachText": "Pushing the pawn on regardless — it costs nothing to try. Play a3."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/3k4/P7/2K5/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4",
-          "coachText": "Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb2."
+          "coachText": "Repositioning; Black's king is comfortably shadowing everything. Play Kb2."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/2k5/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/2k5/8/P7/K7/8 b - - 4 5",
-          "coachText": "Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka2."
+          "coachText": "Guarding the pawn directly, though there's nowhere further to actually go. Play Ka2."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/3k4/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/3k4/8/P7/8/1K6 b - - 6 6",
-          "coachText": "Kb1 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb1."
+          "coachText": "Trying a different route in, more out of thoroughness than real hope. Play Kb1."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/8/8/P7/8/1K6 w - - 7 7",
           "fenAfter": "8/8/4k3/8/8/P7/2K5/8 b - - 8 7",
-          "coachText": "Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc2."
+          "coachText": "Black's stopped shadowing at close range, confident the draw's already secure. Play Kc2."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/3k4/8/P7/2K5/8 w - - 9 8",
           "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8",
-          "coachText": "Kd3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kd3."
+          "coachText": "Wandering further afield changes nothing about the result. Play Kd3."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/2k5/8/P2K4/8/8 w - - 11 9",
           "fenAfter": "8/8/8/2k5/8/P1K5/8/8 b - - 12 9",
-          "coachText": "Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc3."
+          "coachText": "Still nothing to be gained from any particular square. Play Kc3."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/3k4/8/P1K5/8/8 w - - 13 10",
           "fenAfter": "8/8/8/3k4/8/PK6/8/8 b - - 14 10",
-          "coachText": "Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb3."
+          "coachText": "Last few moves of a position that settled itself a long time ago. Play Kb3."
         },
         {
           "ply": 20,
@@ -330,7 +330,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb2 does exactly that, making useful progress without giving anything away. Play Kb2."
+          "coachText": "Same story, different starting square — Black's king just needs to reach the corner zone once, and it's a draw no matter how the position looks along the way. Play Kb2."
         },
         {
           "ply": 2,
@@ -347,7 +347,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc2."
+          "coachText": "Testing the approach. Play Kc2."
         },
         {
           "ply": 4,
@@ -364,7 +364,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/2k5/8/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3",
-          "coachText": "Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb3."
+          "coachText": "Following Black's king toward the corner. Play Kb3."
         },
         {
           "ply": 6,
@@ -381,7 +381,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/3k4/8/8/1K6/P7/8 w - - 6 4",
           "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 7 4",
-          "coachText": "Kb4 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb4."
+          "coachText": "Black's taking a longer route in, but there's no rush needed either way. Play Kb4."
         },
         {
           "ply": 8,
@@ -398,7 +398,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1K6/8/P7/8 w - - 8 5",
           "fenAfter": "8/2k5/8/1K6/8/8/P7/8 b - - 9 5",
-          "coachText": "Kb5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb5."
+          "coachText": "Closing in, mostly to see if Black slips. Play Kb5."
         },
         {
           "ply": 10,
@@ -415,7 +415,7 @@
           "moveUci": "b5b6",
           "fenBefore": "1k6/8/8/1K6/8/8/P7/8 w - - 10 6",
           "fenAfter": "1k6/8/1K6/8/8/8/P7/8 b - - 11 6",
-          "coachText": "Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb6."
+          "coachText": "Right up against the defence now. Play Kb6."
         },
         {
           "ply": 12,
@@ -432,7 +432,7 @@
           "moveUci": "b6a6",
           "fenBefore": "k7/8/1K6/8/8/8/P7/8 w - - 12 7",
           "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7",
-          "coachText": "Ka6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka6."
+          "coachText": "Trying the corner square itself, but Black has the tempo to hold it. Play Ka6."
         },
         {
           "ply": 14,
@@ -449,7 +449,7 @@
           "moveUci": "a2a4",
           "fenBefore": "1k6/8/K7/8/8/8/P7/8 w - - 14 8",
           "fenAfter": "1k6/8/K7/8/P7/8/8/8 b - - 0 8",
-          "coachText": "a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a4."
+          "coachText": "Pushing the pawn on anyway. Play a4."
         },
         {
           "ply": 16,
@@ -466,7 +466,7 @@
           "moveUci": "a6b5",
           "fenBefore": "k7/8/K7/8/P7/8/8/8 w - - 1 9",
           "fenAfter": "k7/8/8/1K6/P7/8/8/8 b - - 2 9",
-          "coachText": "Kb5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb5."
+          "coachText": "One more approach. Play Kb5."
         },
         {
           "ply": 18,
@@ -483,7 +483,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 3 10",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 4 10",
-          "coachText": "Ka5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka5."
+          "coachText": "Last try before settling for the draw the position always was. Play Ka5."
         },
         {
           "ply": 20,
@@ -676,7 +676,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. a3 does exactly that, making useful progress without giving anything away. Play a3."
+          "coachText": "Black's already heading for the corner before you've even moved — the pawn advances anyway, since there's nothing to lose by trying. Play a3."
         },
         {
           "ply": 3,
@@ -693,7 +693,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 3",
           "fenAfter": "8/8/8/1k6/8/P7/8/1K6 b - - 2 3",
-          "coachText": "Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb1."
+          "coachText": "Bringing the king into the game. Play Kb1."
         },
         {
           "ply": 5,
@@ -710,7 +710,7 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/2k5/8/P7/8/1K6 w - - 3 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 4 4",
-          "coachText": "Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb2."
+          "coachText": "Testing the defence up close. Play Kb2."
         },
         {
           "ply": 7,
@@ -727,7 +727,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/8/PK6/8/8 b - - 6 5",
-          "coachText": "Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb3."
+          "coachText": "Black shuffles between the safe squares without much difficulty. Play Kb3."
         },
         {
           "ply": 9,
@@ -744,7 +744,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6",
-          "coachText": "Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc3."
+          "coachText": "Trying a different angle. Play Kc3."
         },
         {
           "ply": 11,
@@ -761,7 +761,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/8/P1K5/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/1K6/P7/8/8 b - - 10 7",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "Right up against the corner zone now. Play Kb4."
         },
         {
           "ply": 13,
@@ -778,7 +778,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/1K6/P7/8/8 w - - 11 8",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 8",
-          "coachText": "a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a4."
+          "coachText": "Pushing the pawn on regardless. Play a4."
         },
         {
           "ply": 15,
@@ -795,7 +795,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/PK6/8/8/8 w - - 1 9",
           "fenAfter": "8/2k5/8/P7/1K6/8/8/8 b - - 0 9",
-          "coachText": "a5 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a5."
+          "coachText": "One more square, for what it's worth. Play a5."
         },
         {
           "ply": 17,
@@ -812,7 +812,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/P7/1K6/8/8/8 w - - 1 10",
           "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10",
-          "coachText": "Kc4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc4."
+          "coachText": "Still nothing forcing a way through. Play Kc4."
         },
         {
           "ply": 19,
@@ -829,7 +829,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/3k4/P7/2K5/8/8/8 w - - 3 11",
           "fenAfter": "8/8/3k4/PK6/8/8/8/8 b - - 4 11",
-          "coachText": "Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb5."
+          "coachText": "Last move of a position that was a draw from the outset. Play Kb5."
         }
       ],
       "planCheckpoints": [],
@@ -1021,7 +1021,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. a4 does exactly that, making useful progress without giving anything away. Play a4."
+          "coachText": "Black's king starts right in the corner zone already — about as safe a defensive setup as this ending has. Play a4."
         },
         {
           "ply": 3,
@@ -1038,7 +1038,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/2k5/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "8/2k5/8/8/P7/8/8/1K6 b - - 2 3",
-          "coachText": "Kb1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb1."
+          "coachText": "Testing anyway, since it costs nothing. Play Kb1."
         },
         {
           "ply": 5,
@@ -1055,7 +1055,7 @@
           "moveUci": "b1c1",
           "fenBefore": "8/3k4/8/8/P7/8/8/1K6 w - - 3 4",
           "fenAfter": "8/3k4/8/8/P7/8/8/2K5 b - - 4 4",
-          "coachText": "Kc1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc1."
+          "coachText": "Bringing the king across. Play Kc1."
         },
         {
           "ply": 7,
@@ -1072,7 +1072,7 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/2k5/8/P7/8/8/2K5 w - - 5 5",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5",
-          "coachText": "Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc2."
+          "coachText": "Circling to see if Black's attention wavers. Play Kc2."
         },
         {
           "ply": 9,
@@ -1089,7 +1089,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/3k4/8/8/P7/8/2K5/8 w - - 7 6",
           "fenAfter": "8/3k4/8/8/P7/2K5/8/8 b - - 8 6",
-          "coachText": "Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc3."
+          "coachText": "It doesn't. Play Kc3."
         },
         {
           "ply": 11,
@@ -1106,7 +1106,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/2k5/8/8/P7/2K5/8/8 w - - 9 7",
           "fenAfter": "8/2k5/8/8/P7/8/2K5/8 b - - 10 7",
-          "coachText": "Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc2."
+          "coachText": "Back the other way. Play Kc2."
         },
         {
           "ply": 13,
@@ -1123,7 +1123,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 11 8",
           "fenAfter": "8/1k6/8/8/P7/2K5/8/8 b - - 12 8",
-          "coachText": "Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc3."
+          "coachText": "One more probe. Play Kc3."
         },
         {
           "ply": 15,
@@ -1140,7 +1140,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/k7/8/8/P7/2K5/8/8 w - - 13 9",
           "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "Trying the direct approach. Play Kb4."
         },
         {
           "ply": 17,
@@ -1157,7 +1157,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 16 10",
-          "coachText": "Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc4."
+          "coachText": "Still nothing. Play Kc4."
         },
         {
           "ply": 19,
@@ -1174,7 +1174,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 17 11",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 18 11",
-          "coachText": "Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc3."
+          "coachText": "Last few moves of an already-settled draw. Play Kc3."
         }
       ],
       "planCheckpoints": [],
@@ -1345,7 +1345,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. a4 does exactly that, making useful progress without giving anything away. Play a4."
+          "coachText": "Black's king starts on the corner square itself — the single safest square on the whole board for this ending. Play a4."
         },
         {
           "ply": 3,
@@ -1362,7 +1362,7 @@
           "moveUci": "a1b2",
           "fenBefore": "k7/8/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "k7/8/8/8/P7/8/1K6/8 b - - 2 3",
-          "coachText": "Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb2."
+          "coachText": "Testing regardless. Play Kb2."
         },
         {
           "ply": 5,
@@ -1379,7 +1379,7 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/8/P7/8/1K6/8 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4",
-          "coachText": "Ka3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka3."
+          "coachText": "Approaching from a different angle. Play Ka3."
         },
         {
           "ply": 7,
@@ -1396,7 +1396,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/1k6/8/P7/K7/8/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 6 5",
-          "coachText": "Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb3."
+          "coachText": "Circling closer. Play Kb3."
         },
         {
           "ply": 9,
@@ -1413,7 +1413,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/k7/P7/1K6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/k7/P7/K7/8/8 b - - 8 6",
-          "coachText": "Ka3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka3."
+          "coachText": "Black's king can shuffle between just two or three squares and never be caught out. Play Ka3."
         },
         {
           "ply": 11,
@@ -1430,7 +1430,7 @@
           "moveUci": "a3b2",
           "fenBefore": "8/8/k7/8/P7/K7/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/P7/8/1K6/8 b - - 10 7",
-          "coachText": "Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb2."
+          "coachText": "One more probe. Play Kb2."
         },
         {
           "ply": 13,
@@ -1447,7 +1447,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/k7/8/8/P7/8/1K6/8 w - - 11 8",
           "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8",
-          "coachText": "Kb1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb1."
+          "coachText": "Trying yet another route. Play Kb1."
         },
         {
           "ply": 15,
@@ -1464,7 +1464,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/1k6/8/P7/8/8/1K6 w - - 13 9",
           "fenAfter": "8/8/1k6/8/P7/8/2K5/8 b - - 14 9",
-          "coachText": "Kc2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc2."
+          "coachText": "Still nothing to show for it. Play Kc2."
         },
         {
           "ply": 17,
@@ -1481,7 +1481,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P7/1K6/8/8 b - - 16 10",
-          "coachText": "Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb3."
+          "coachText": "Last real attempt. Play Kb3."
         },
         {
           "ply": 19,
@@ -1498,7 +1498,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 17 11",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 18 11",
-          "coachText": "Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc2."
+          "coachText": "The draw was locked in from the very first move. Play Kc2."
         }
       ],
       "planCheckpoints": [],
@@ -1577,7 +1577,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb1+ does exactly that, making useful progress without giving anything away. Play Kb1+."
+          "coachText": "Black's king starts close enough to grab the pawn outright if it wants to — worth remembering that a rook pawn ending can be a draw two different ways: reaching the corner, or just eating the pawn. Play Kb1+."
         },
         {
           "ply": 2,
@@ -1594,7 +1594,7 @@
           "moveUci": "b1a1",
           "fenBefore": "8/8/8/8/k7/8/P7/1K6 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/P7/K7 b - - 3 2",
-          "coachText": "Ka1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Ka1."
+          "coachText": "Repositioning after the check. Play Ka1."
         },
         {
           "ply": 4,
@@ -1611,7 +1611,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 3",
-          "coachText": "a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a3."
+          "coachText": "Pushing the pawn on. Play a3."
         },
         {
           "ply": 6,
@@ -1628,7 +1628,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 4",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb2."
+          "coachText": "Guarding it, for now. Play Kb2."
         },
         {
           "ply": 8,
@@ -1645,7 +1645,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
-          "coachText": "Kc2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc2."
+          "coachText": "Trying to protect the pawn's advance. Play Kc2."
         },
         {
           "ply": 10,
@@ -1662,7 +1662,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 0 6",
           "fenAfter": "8/8/8/8/8/k1K5/8/8 b - - 1 6",
-          "coachText": "Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc3."
+          "coachText": "And there it is — Black simply takes the pawn, which is its own kind of draw: no pawns left, no way for either side to win. Play Kc3."
         },
         {
           "ply": 12,
@@ -1679,7 +1679,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/8/k7/2K5/8/8 w - - 2 7",
           "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
-          "coachText": "Kc4 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc4."
+          "coachText": "Bare kings from here; nothing left to decide. Play Kc4."
         },
         {
           "ply": 14,
@@ -1696,7 +1696,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/k7/2K5/8/8/8 w - - 4 8",
           "fenAfter": "8/8/8/k1K5/8/8/8/8 b - - 5 8",
-          "coachText": "Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc5."
+          "coachText": "Still nothing at stake. Play Kc5."
         },
         {
           "ply": 16,
@@ -1713,7 +1713,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/k7/2K5/8/8/8/8 w - - 6 9",
           "fenAfter": "8/8/k1K5/8/8/8/8/8 b - - 7 9",
-          "coachText": "Kc6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc6."
+          "coachText": "Wandering harmlessly. Play Kc6."
         },
         {
           "ply": 18,
@@ -1730,7 +1730,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K5/k7/8/8/8/8 w - - 8 10",
           "fenAfter": "8/8/8/k2K4/8/8/8/8 b - - 9 10",
-          "coachText": "Kd5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kd5."
+          "coachText": "Last few moves of a position settled by the capture several moves back. Play Kd5."
         },
         {
           "ply": 20,
@@ -1894,7 +1894,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb2 does exactly that, making useful progress without giving anything away. Play Kb2."
+          "coachText": "Black's king is already tucked into the corner zone here — about as comfortable a defensive setup as this course shows. Play Kb2."
         },
         {
           "ply": 2,
@@ -1911,7 +1911,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/k7/8/8/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2",
-          "coachText": "Kb3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb3."
+          "coachText": "Testing the approach regardless. Play Kb3."
         },
         {
           "ply": 4,
@@ -1928,7 +1928,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/1K6/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/PK6/8/8 b - - 0 3",
-          "coachText": "a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a3."
+          "coachText": "Pushing the pawn on. Play a3."
         },
         {
           "ply": 6,
@@ -1945,7 +1945,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb2."
+          "coachText": "Black shuffles between the safe squares without difficulty. Play Kb2."
         },
         {
           "ply": 8,
@@ -1962,7 +1962,7 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k7/P7/K7/8 b - - 4 5",
-          "coachText": "Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka2."
+          "coachText": "Trying a different route. Play Ka2."
         },
         {
           "ply": 10,
@@ -1979,7 +1979,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/k7/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6",
-          "coachText": "Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb2."
+          "coachText": "Still nothing forcing a way through. Play Kb2."
         },
         {
           "ply": 12,
@@ -1996,7 +1996,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 7 7",
           "fenAfter": "8/8/1k6/8/8/P1K5/8/8 b - - 8 7",
-          "coachText": "Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc3."
+          "coachText": "One more probe. Play Kc3."
         },
         {
           "ply": 14,
@@ -2013,7 +2013,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/k7/8/P1K5/8/8 w - - 9 8",
           "fenAfter": "8/8/8/k7/8/P7/2K5/8 b - - 10 8",
-          "coachText": "Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc2."
+          "coachText": "Circling back. Play Kc2."
         },
         {
           "ply": 16,
@@ -2030,7 +2030,7 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/1k6/8/8/P7/2K5/8 w - - 11 9",
           "fenAfter": "8/8/1k6/8/8/P7/8/2K5 b - - 12 9",
-          "coachText": "Kc1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc1."
+          "coachText": "Last real attempt at a way in. Play Kc1."
         },
         {
           "ply": 18,
@@ -2047,7 +2047,7 @@
           "moveUci": "c1b1",
           "fenBefore": "8/8/8/k7/8/P7/8/2K5 w - - 13 10",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10",
-          "coachText": "Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb1."
+          "coachText": "Nothing left to try that hasn't already failed. Play Kb1."
         },
         {
           "ply": 20,
@@ -2232,7 +2232,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. a3 does exactly that, making useful progress without giving anything away. Play a3."
+          "coachText": "Black's king starts a long way out this time — worth seeing whether that extra distance actually matters for a rook pawn (it doesn't, as long as the corner's reachable in time). Play a3."
         },
         {
           "ply": 2,
@@ -2249,7 +2249,7 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/8/8/P1k5/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/P1k5/K7/8 b - - 2 2",
-          "coachText": "Ka2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka2."
+          "coachText": "Bringing the king up to support. Play Ka2."
         },
         {
           "ply": 4,
@@ -2266,7 +2266,7 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/2k5/P7/K7/8 w - - 3 3",
           "fenAfter": "8/8/8/8/2k5/P7/1K6/8 b - - 4 3",
-          "coachText": "Kb2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb2."
+          "coachText": "Testing Black's route toward the corner. Play Kb2."
         },
         {
           "ply": 6,
@@ -2283,7 +2283,7 @@
           "moveUci": "b2c1",
           "fenBefore": "8/8/8/1k6/8/P7/1K6/8 w - - 5 4",
           "fenAfter": "8/8/8/1k6/8/P7/8/2K5 b - - 6 4",
-          "coachText": "Kc1 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc1."
+          "coachText": "Circling round. Play Kc1."
         },
         {
           "ply": 8,
@@ -2300,7 +2300,7 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/k7/8/8/P7/8/2K5 w - - 7 5",
           "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5",
-          "coachText": "Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb2."
+          "coachText": "Black's making good time regardless of the head start White had. Play Kb2."
         },
         {
           "ply": 10,
@@ -2317,7 +2317,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/k7/8/P7/1K6/8 w - - 9 6",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 10 6",
-          "coachText": "Kb1 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb1."
+          "coachText": "One more approach. Play Kb1."
         },
         {
           "ply": 12,
@@ -2334,7 +2334,7 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/1k6/8/P7/8/1K6 w - - 11 7",
           "fenAfter": "8/8/8/1k6/8/P7/2K5/8 b - - 12 7",
-          "coachText": "Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc2."
+          "coachText": "Trying a different angle. Play Kc2."
         },
         {
           "ply": 14,
@@ -2351,7 +2351,7 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/k7/8/8/P7/2K5/8 w - - 13 8",
           "fenAfter": "8/8/k7/8/8/PK6/8/8 b - - 14 8",
-          "coachText": "Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb3."
+          "coachText": "Still nothing giving way. Play Kb3."
         },
         {
           "ply": 16,
@@ -2368,7 +2368,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 15 9",
           "fenAfter": "8/8/8/1k6/P7/1K6/8/8 b - - 0 9",
-          "coachText": "a4+ pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a4+."
+          "coachText": "Pushing the pawn on with check, more out of thoroughness. Play a4+."
         },
         {
           "ply": 18,
@@ -2385,7 +2385,7 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/P7/1K6/8/8 w - - 1 10",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 2 10",
-          "coachText": "Kb4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb4."
+          "coachText": "Last real try before the draw's confirmed. Play Kb4."
         },
         {
           "ply": 20,
@@ -2508,7 +2508,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb2 does exactly that, making useful progress without giving anything away. Play Kb2."
+          "coachText": "Black's king starts about as far away as this course gets — a genuine test of whether the corner is reachable from anywhere on the board (it is). Play Kb2."
         },
         {
           "ply": 3,
@@ -2525,7 +2525,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/4k3/8/PK6/8 w - - 3 3",
           "fenAfter": "8/8/8/8/4k3/1K6/P7/8 b - - 4 3",
-          "coachText": "Kb3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb3."
+          "coachText": "Cutting off the direct route. Play Kb3."
         },
         {
           "ply": 5,
@@ -2542,7 +2542,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/3k4/8/1K6/P7/8 w - - 5 4",
           "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4",
-          "coachText": "Ka4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka4."
+          "coachText": "Black finds a way around regardless. Play Ka4."
         },
         {
           "ply": 7,
@@ -2559,7 +2559,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/4k3/8/K7/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/4k3/K7/8/8/P7/8 b - - 8 5",
-          "coachText": "Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Ka5."
+          "coachText": "Continuing to shadow the journey. Play Ka5."
         },
         {
           "ply": 9,
@@ -2576,7 +2576,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/3k4/8/K7/8/8/P7/8 w - - 9 6",
           "fenAfter": "8/3k4/1K6/8/8/8/P7/8 b - - 10 6",
-          "coachText": "Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb6."
+          "coachText": "Nearly there for Black, whatever White tries. Play Kb6."
         },
         {
           "ply": 11,
@@ -2593,7 +2593,7 @@
           "moveUci": "b6a7",
           "fenBefore": "2k5/8/1K6/8/8/8/P7/8 w - - 11 7",
           "fenAfter": "2k5/K7/8/8/8/8/P7/8 b - - 12 7",
-          "coachText": "Ka7 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka7."
+          "coachText": "One more attempt to interfere. Play Ka7."
         },
         {
           "ply": 13,
@@ -2610,7 +2610,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K1k5/8/8/8/8/P7/8 w - - 13 8",
           "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8",
-          "coachText": "Ka6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka6."
+          "coachText": "Still no way to cut the path off completely. Play Ka6."
         },
         {
           "ply": 15,
@@ -2627,7 +2627,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K1k5/8/8/8/P7/8 w - - 15 9",
           "fenAfter": "8/8/K1k5/8/8/P7/8/8 b - - 0 9",
-          "coachText": "a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a3."
+          "coachText": "Pushing the pawn on regardless. Play a3."
         },
         {
           "ply": 17,
@@ -2644,7 +2644,7 @@
           "moveUci": "a6b5",
           "fenBefore": "8/2k5/K7/8/8/P7/8/8 w - - 1 10",
           "fenAfter": "8/2k5/8/1K6/8/P7/8/8 b - - 2 10",
-          "coachText": "Kb5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb5."
+          "coachText": "Last real approach. Play Kb5."
         },
         {
           "ply": 19,
@@ -2661,7 +2661,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/8/P7/8/8 w - - 3 11",
           "fenAfter": "8/1k6/8/K7/8/P7/8/8 b - - 4 11",
-          "coachText": "Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka5."
+          "coachText": "The long journey pays off for Black; the draw was always the ceiling here. Play Ka5."
         }
       ],
       "planCheckpoints": [],
@@ -2720,7 +2720,7 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb3 does exactly that, making useful progress without giving anything away. Play Kb3."
+          "coachText": "Testing the direct approach. Play Kb3."
         },
         {
           "ply": 3,
@@ -2737,7 +2737,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/1k6/8/1K6/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/1k6/8/PK6/8/8 b - - 0 3",
-          "coachText": "a3 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a3."
+          "coachText": "Pushing the pawn on. Play a3."
         },
         {
           "ply": 5,
@@ -2754,7 +2754,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/2k5/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb2."
+          "coachText": "Circling toward the corner zone. Play Kb2."
         },
         {
           "ply": 7,
@@ -2771,7 +2771,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/2k5/8/8/P1K5/8/8 b - - 4 5",
-          "coachText": "Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc3."
+          "coachText": "Black's already comfortably shadowing the position. Play Kc3."
         },
         {
           "ply": 9,
@@ -2788,7 +2788,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/1k6/8/8/P1K5/8/8 w - - 5 6",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 6 6",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "One more approach. Play Kb4."
         },
         {
           "ply": 11,
@@ -2805,7 +2805,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 7 7",
           "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7",
-          "coachText": "Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc4."
+          "coachText": "Trying a different angle. Play Kc4."
         },
         {
           "ply": 13,
@@ -2822,7 +2822,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/8/2K5/P7/8/8 w - - 9 8",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 0 8",
-          "coachText": "a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a4."
+          "coachText": "Pushing on regardless. Play a4."
         },
         {
           "ply": 15,
@@ -2839,7 +2839,7 @@
           "moveUci": "c4b4",
           "fenBefore": "1k6/8/8/8/P1K5/8/8/8 w - - 1 9",
           "fenAfter": "1k6/8/8/8/PK6/8/8/8 b - - 2 9",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "Still nothing giving way. Play Kb4."
         },
         {
           "ply": 17,
@@ -2856,7 +2856,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 3 10",
           "fenAfter": "8/k7/8/1K6/P7/8/8/8 b - - 4 10",
-          "coachText": "Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb5."
+          "coachText": "Last real attempt. Play Kb5."
         },
         {
           "ply": 19,
@@ -2873,7 +2873,7 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 5 11",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11",
-          "coachText": "Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Ka5."
+          "coachText": "The draw was never really in doubt from here. Play Ka5."
         }
       ],
       "planCheckpoints": [],
@@ -2981,7 +2981,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Ka4 does exactly that, making useful progress without giving anything away. Play Ka4."
+          "coachText": "A long way out for Black again, but the corner's still reachable in time — that's really the whole lesson of this course. Play Ka4."
         },
         {
           "ply": 3,
@@ -2998,7 +2998,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/2k5/K7/8/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/K1k5/8/8/P7/8 b - - 4 3",
-          "coachText": "Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka5."
+          "coachText": "Testing the route. Play Ka5."
         },
         {
           "ply": 5,
@@ -3015,7 +3015,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/2k5/8/P7/8 w - - 5 4",
           "fenAfter": "8/8/1K6/8/2k5/8/P7/8 b - - 6 4",
-          "coachText": "Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb6."
+          "coachText": "Circling to intercept. Play Kb6."
         },
         {
           "ply": 7,
@@ -3032,7 +3032,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/1k6/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/K7/8/1k6/8/P7/8 b - - 8 5",
-          "coachText": "Ka6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka6."
+          "coachText": "Still no way to cut the path off. Play Ka6."
         },
         {
           "ply": 9,
@@ -3049,7 +3049,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K7/8/k7/8/P7/8 w - - 9 6",
           "fenAfter": "8/8/K7/8/k7/P7/8/8 b - - 0 6",
-          "coachText": "a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a3."
+          "coachText": "Pushing the pawn on, though it won't survive long. Play a3."
         },
         {
           "ply": 11,
@@ -3066,7 +3066,7 @@
           "moveUci": "a6a5",
           "fenBefore": "8/8/K7/8/8/k7/8/8 w - - 0 7",
           "fenAfter": "8/8/8/K7/8/k7/8/8 b - - 1 7",
-          "coachText": "Ka5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka5."
+          "coachText": "And it's taken almost immediately — another perfectly good way to reach a draw. Play Ka5."
         },
         {
           "ply": 13,
@@ -3083,7 +3083,7 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/8/1k6/8/8 w - - 2 8",
           "fenAfter": "8/8/1K6/8/8/1k6/8/8 b - - 3 8",
-          "coachText": "Kb6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb6."
+          "coachText": "Bare kings now; nothing left to decide. Play Kb6."
         },
         {
           "ply": 15,
@@ -3100,7 +3100,7 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1K6/8/2k5/8/8/8 w - - 4 9",
           "fenAfter": "8/1K6/8/8/2k5/8/8/8 b - - 5 9",
-          "coachText": "Kb7 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb7."
+          "coachText": "Still nothing at stake. Play Kb7."
         },
         {
           "ply": 17,
@@ -3117,7 +3117,7 @@
           "moveUci": "b7a6",
           "fenBefore": "8/1K6/8/8/8/3k4/8/8 w - - 6 10",
           "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
-          "coachText": "Ka6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ka6."
+          "coachText": "Wandering harmlessly. Play Ka6."
         },
         {
           "ply": 19,
@@ -3134,7 +3134,7 @@
           "moveUci": "a6b7",
           "fenBefore": "8/8/K7/8/8/8/2k5/8 w - - 8 11",
           "fenAfter": "8/1K6/8/8/8/8/2k5/8 b - - 9 11",
-          "coachText": "Kb7 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb7."
+          "coachText": "Last few moves of a draw settled by the capture. Play Kb7."
         }
       ],
       "planCheckpoints": [],
@@ -3221,7 +3221,7 @@
           "moveUci": "a4b5",
           "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
           "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kb5 does exactly that, making useful progress without giving anything away. Play Kb5."
+          "coachText": "Black's king starts right next to the pawn here, and takes it immediately — the fastest possible route to a draw in this whole course. Play Kb5."
         },
         {
           "ply": 3,
@@ -3238,7 +3238,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/1k6/8/8 w - - 2 3",
           "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 3 3",
-          "coachText": "Kc5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc5."
+          "coachText": "Bare kings from move one; nothing left to fight over. Play Kc5."
         },
         {
           "ply": 5,
@@ -3255,7 +3255,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/8/2K5/8/2k5/8/8 w - - 4 4",
           "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 5 4",
-          "coachText": "Kd6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kd6."
+          "coachText": "Just marking time in a position that's already settled. Play Kd6."
         },
         {
           "ply": 7,
@@ -3272,7 +3272,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/8/3K4/8/3k4/8/8/8 w - - 6 5",
           "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
-          "coachText": "Ke6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ke6."
+          "coachText": "Still nothing at stake. Play Ke6."
         },
         {
           "ply": 9,
@@ -3289,7 +3289,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/4K3/8/4k3/8/8/8 w - - 8 6",
           "fenAfter": "8/8/3K4/8/4k3/8/8/8 b - - 9 6",
-          "coachText": "Kd6 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kd6."
+          "coachText": "Wandering harmlessly. Play Kd6."
         },
         {
           "ply": 11,
@@ -3306,7 +3306,7 @@
           "moveUci": "d6c5",
           "fenBefore": "8/8/3K4/8/5k2/8/8/8 w - - 10 7",
           "fenAfter": "8/8/8/2K5/5k2/8/8/8 b - - 11 7",
-          "coachText": "Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc5."
+          "coachText": "Nothing left to decide, wherever either king goes. Play Kc5."
         },
         {
           "ply": 13,
@@ -3323,7 +3323,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2K3k1/8/8/8/8 w - - 12 8",
           "fenAfter": "8/8/8/6k1/2K5/8/8/8 b - - 13 8",
-          "coachText": "Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc4."
+          "coachText": "Last stretch of an already-drawn position. Play Kc4."
         },
         {
           "ply": 15,
@@ -3340,7 +3340,7 @@
           "moveUci": "c4d3",
           "fenBefore": "8/8/6k1/8/2K5/8/8/8 w - - 14 9",
           "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
-          "coachText": "Kd3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kd3."
+          "coachText": "Still filling out the rest of the moves. Play Kd3."
         },
         {
           "ply": 17,
@@ -3357,7 +3357,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/8/8/3K4/8/8 w - - 16 10",
           "fenAfter": "8/5k2/8/8/3K4/8/8/8 b - - 17 10",
-          "coachText": "Kd4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kd4."
+          "coachText": "Nothing to add here. Play Kd4."
         },
         {
           "ply": 19,
@@ -3374,7 +3374,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/6k1/8/8/3K4/8/8/8 w - - 18 11",
           "fenAfter": "8/6k1/8/4K3/8/8/8/8 b - - 19 11",
-          "coachText": "Ke5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Ke5."
+          "coachText": "And that's the game — decided on move one. Play Ke5."
         }
       ],
       "planCheckpoints": [],
@@ -3396,7 +3396,7 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Kc2 does exactly that, making useful progress without giving anything away. Play Kc2."
+          "coachText": "Black's king starts adjacent to White's own king here, which makes the corner an easy walk — worth noticing how little distance the defender actually needs. Play Kc2."
         },
         {
           "ply": 2,
@@ -3413,7 +3413,7 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/2k5/8/PK6/8 b - - 3 2",
-          "coachText": "Kb2 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb2."
+          "coachText": "Testing the approach. Play Kb2."
         },
         {
           "ply": 4,
@@ -3430,7 +3430,7 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/2K5/P7/8 b - - 5 3",
-          "coachText": "Kc3 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc3."
+          "coachText": "Circling round. Play Kc3."
         },
         {
           "ply": 6,
@@ -3447,7 +3447,7 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/1k6/8/2K5/P7/8 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4",
-          "coachText": "Kc2 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc2."
+          "coachText": "Black shuffles comfortably between the safe squares. Play Kc2."
         },
         {
           "ply": 8,
@@ -3464,7 +3464,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/k7/8/8/8/P1K5/8 w - - 8 5",
           "fenAfter": "8/8/k7/8/P7/8/2K5/8 b - - 0 5",
-          "coachText": "a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a4."
+          "coachText": "Pushing the pawn on regardless. Play a4."
         },
         {
           "ply": 10,
@@ -3481,7 +3481,7 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/1k6/8/P7/8/2K5/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "Kc3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc3."
+          "coachText": "One more attempt. Play Kc3."
         },
         {
           "ply": 12,
@@ -3498,7 +3498,7 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/2k5/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/8/2k5/P7/1K6/8/8 b - - 4 7",
-          "coachText": "Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb3."
+          "coachText": "Trying a different angle. Play Kb3."
         },
         {
           "ply": 14,
@@ -3515,7 +3515,7 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 5 8",
           "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8",
-          "coachText": "Kb2 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb2."
+          "coachText": "Still nothing giving way. Play Kb2."
         },
         {
           "ply": 16,
@@ -3532,7 +3532,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/P7/8/1K6/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Kb3 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb3."
+          "coachText": "Last real approach. Play Kb3."
         },
         {
           "ply": 18,
@@ -3549,7 +3549,7 @@
           "moveUci": "b3c3",
           "fenBefore": "8/k7/8/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/k7/8/8/P7/2K5/8/8 b - - 10 10",
-          "coachText": "Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc3."
+          "coachText": "Nothing left to try that hasn't already failed. Play Kc3."
         },
         {
           "ply": 20,
@@ -3699,7 +3699,7 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. Ka3 does exactly that, making useful progress without giving anything away. Play Ka3."
+          "coachText": "Another close start for Black — the corner's well within reach from here. Play Ka3."
         },
         {
           "ply": 2,
@@ -3716,7 +3716,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/K7/P7/8 w - - 2 2",
           "fenAfter": "8/8/1k6/8/K7/8/P7/8 b - - 3 2",
-          "coachText": "Ka4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Ka4."
+          "coachText": "Testing the route regardless. Play Ka4."
         },
         {
           "ply": 4,
@@ -3733,7 +3733,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/k7/8/K7/8/P7/8 w - - 4 3",
           "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3",
-          "coachText": "Kb4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb4."
+          "coachText": "Circling closer. Play Kb4."
         },
         {
           "ply": 6,
@@ -3750,7 +3750,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 6 4",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 0 4",
-          "coachText": "a3 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a3."
+          "coachText": "Pushing the pawn on. Play a3."
         },
         {
           "ply": 8,
@@ -3767,7 +3767,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 1 5",
           "fenAfter": "8/8/2k5/8/PK6/8/8/8 b - - 0 5",
-          "coachText": "a4 advances the pawn a step; Black's king simply follows it home to the corner, so the draw holds regardless. Play a4."
+          "coachText": "One more push. Play a4."
         },
         {
           "ply": 10,
@@ -3784,7 +3784,7 @@
           "moveUci": "b4c3",
           "fenBefore": "8/8/1k6/8/PK6/8/8/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "Kc3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kc3."
+          "coachText": "Trying a different angle. Play Kc3."
         },
         {
           "ply": 12,
@@ -3801,7 +3801,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "Still nothing giving way. Play Kb4."
         },
         {
           "ply": 14,
@@ -3818,7 +3818,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 5 8",
           "fenAfter": "8/k7/8/8/P1K5/8/8/8 b - - 6 8",
-          "coachText": "Kc4 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kc4."
+          "coachText": "Last real attempt. Play Kc4."
         },
         {
           "ply": 16,
@@ -3835,7 +3835,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Kb3 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb3."
+          "coachText": "Circling back. Play Kb3."
         },
         {
           "ply": 18,
@@ -3852,7 +3852,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/k7/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/8/k7/8/P1K5/8/8/8 b - - 10 10",
-          "coachText": "Kc4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc4."
+          "coachText": "Nothing left to try that hasn't already failed. Play Kc4."
         },
         {
           "ply": 20,
@@ -3968,7 +3968,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
-          "coachText": "That's the whole story with a rook pawn: once the defending king reaches that corner pocket, the normal key-square rules stop applying and no amount of technique forces the win — this is a draw no matter what White tries. a4 does exactly that, making useful progress without giving anything away. Play a4."
+          "coachText": "Pushing the pawn on early, since there's nothing to lose. Play a4."
         },
         {
           "ply": 3,
@@ -3985,7 +3985,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 1 3",
           "fenAfter": "8/1k6/8/1K6/P7/8/8/8 b - - 2 3",
-          "coachText": "Kb5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Kb5."
+          "coachText": "Closing in on the corner zone. Play Kb5."
         },
         {
           "ply": 5,
@@ -4002,7 +4002,7 @@
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K6/P7/8/8/8 w - - 3 4",
           "fenAfter": "2k5/8/2K5/8/P7/8/8/8 b - - 4 4",
-          "coachText": "Kc6 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc6."
+          "coachText": "Right up against the defence now. Play Kc6."
         },
         {
           "ply": 7,
@@ -4019,7 +4019,7 @@
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/8/P7/8/8/8 w - - 5 5",
           "fenAfter": "1k6/8/1K6/8/P7/8/8/8 b - - 6 5",
-          "coachText": "Kb6 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb6."
+          "coachText": "Black's still comfortably holding the key squares. Play Kb6."
         },
         {
           "ply": 9,
@@ -4036,7 +4036,7 @@
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/1K6/8/P7/8/8/8 w - - 7 6",
           "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 6",
-          "coachText": "a5 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a5."
+          "coachText": "Pushing further. Play a5."
         },
         {
           "ply": 11,
@@ -4053,7 +4053,7 @@
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 1 7",
           "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 7",
-          "coachText": "a6 pushes the pawn up, but it changes nothing about the result — Black's king is still close enough to shepherd it right back into the drawing pocket. Play a6."
+          "coachText": "One more square. Play a6."
         },
         {
           "ply": 13,
@@ -4070,7 +4070,7 @@
           "moveUci": "b6c5",
           "fenBefore": "k7/8/PK6/8/8/8/8/8 w - - 1 8",
           "fenAfter": "k7/8/P7/2K5/8/8/8/8 b - - 2 8",
-          "coachText": "Kc5 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kc5."
+          "coachText": "Trying to squeeze in from a different angle. Play Kc5."
         },
         {
           "ply": 15,
@@ -4087,7 +4087,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/k7/P7/2K5/8/8/8/8 w - - 3 9",
           "fenAfter": "8/k7/P7/1K6/8/8/8/8 b - - 4 9",
-          "coachText": "Kb5 shuffles the king to test Black's technique, but it doesn't change the verdict — the corner is close enough that any accurate reply still draws. Play Kb5."
+          "coachText": "Still nothing giving way. Play Kb5."
         },
         {
           "ply": 17,
@@ -4104,7 +4104,7 @@
           "moveUci": "b5a5",
           "fenBefore": "k7/8/P7/1K6/8/8/8/8 w - - 5 10",
           "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10",
-          "coachText": "Ka5 keeps probing for a chance, but Black's king is never more than a couple of moves from a7, a8, b7 or b8, so nothing changes. Play Ka5."
+          "coachText": "Last real approach. Play Ka5."
         },
         {
           "ply": 19,
@@ -4121,7 +4121,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/k7/P7/K7/8/8/8/8 w - - 7 11",
           "fenAfter": "8/k7/P7/8/1K6/8/8/8 b - - 8 11",
-          "coachText": "Kb4 makes a natural try, though with Black's king already guarding the corner box there's no route to real progress. Play Kb4."
+          "coachText": "Nothing left to try — the corner held the whole way through. Play Kb4."
         }
       ],
       "planCheckpoints": [],
@@ -4207,7 +4207,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
-          "coachText": "The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a4 starts building that fence right away. Play a4."
+          "coachText": "This time the exception doesn't apply — Black's king starts too far from the corner to ever set up the fortress, so this rook pawn just wins normally, like any other pawn would. Play a4."
         },
         {
           "ply": 2,
@@ -4224,7 +4224,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P7/1k6/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/P7/8/1k6/8/K7 b - - 0 2",
-          "coachText": "With the blockade holding, a5 advances the pawn another step — there is nothing left for Black to do about it. Play a5."
+          "coachText": "Pushing straight on; Black can't get back in time. Play a5."
         },
         {
           "ply": 4,
@@ -4241,7 +4241,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/k7/8/8/K7 w - - 1 3",
           "fenAfter": "8/8/P7/8/k7/8/8/K7 b - - 0 3",
-          "coachText": "With the blockade holding, a6 advances the pawn another step — there is nothing left for Black to do about it. Play a6."
+          "coachText": "One more square. Play a6."
         },
         {
           "ply": 6,
@@ -4258,7 +4258,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/1k6/8/8/8/K7 w - - 1 4",
           "fenAfter": "8/P7/8/1k6/8/8/8/K7 b - - 0 4",
-          "coachText": "With the blockade holding, a7 advances the pawn another step — there is nothing left for Black to do about it. Play a7."
+          "coachText": "Nearly home, and Black's king is nowhere close. Play a7."
         },
         {
           "ply": 8,
@@ -4275,7 +4275,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/8/2k5/8/8/K7 w - - 1 5",
           "fenAfter": "Q7/8/8/8/2k5/8/8/K7 b - - 0 5",
-          "coachText": "a8=Q queens the pawn — Black's king was never going to make it back in time, and now White has a new queen with the enemy king still stuck on the wrong side of the board. Play a8=Q."
+          "coachText": "Queens — no corner trick was ever available to Black from that far away. Play a8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -4424,7 +4424,7 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
-          "coachText": "The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. Kb2 starts building that fence right away. Play Kb2."
+          "coachText": "Another case where Black starts too far out — the corner fortress needs to be reached in time, and it won't be here. Play Kb2."
         },
         {
           "ply": 2,
@@ -4441,7 +4441,7 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/3k4/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1K1k4/P7/8 b - - 3 2",
-          "coachText": "Kb3 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kb3."
+          "coachText": "Cutting off the direct route toward the queenside. Play Kb3."
         },
         {
           "ply": 4,
@@ -4458,7 +4458,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/8/8/1K2k3/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2K5/4k3/P7/8 b - - 5 3",
-          "coachText": "Kc4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Kc4."
+          "coachText": "Continuing to block the path. Play Kc4."
         },
         {
           "ply": 6,
@@ -4475,7 +4475,7 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/2K5/8/P3k3/8 w - - 6 4",
           "fenAfter": "8/8/8/8/P1K5/8/4k3/8 b - - 0 4",
-          "coachText": "With the blockade holding, a4 advances the pawn another step — there is nothing left for Black to do about it. Play a4."
+          "coachText": "Pushing the pawn on now that the route's secure. Play a4."
         },
         {
           "ply": 8,
@@ -4492,7 +4492,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P1K5/8/8/3k4 w - - 1 5",
           "fenAfter": "8/8/8/P7/2K5/8/8/3k4 b - - 0 5",
-          "coachText": "With the blockade holding, a5 advances the pawn another step — there is nothing left for Black to do about it. Play a5."
+          "coachText": "One more square. Play a5."
         },
         {
           "ply": 10,
@@ -4509,7 +4509,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/P7/8/1K6/8/2k5 b - - 2 6",
-          "coachText": "Kb3 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kb3."
+          "coachText": "Repositioning to guard the pawn's path home. Play Kb3."
         },
         {
           "ply": 12,
@@ -4526,7 +4526,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/8/1K6/3k4/8 w - - 3 7",
           "fenAfter": "8/8/P7/8/8/1K6/3k4/8 b - - 0 7",
-          "coachText": "a6 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a6."
+          "coachText": "Pushing on. Play a6."
         },
         {
           "ply": 14,
@@ -4543,7 +4543,7 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/P7/8/8/1K6/8/3k4 w - - 1 8",
           "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8",
-          "coachText": "Ka4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Ka4."
+          "coachText": "Escorting further. Play Ka4."
         },
         {
           "ply": 16,
@@ -4560,7 +4560,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/P7/8/K7/8/3k4/8 w - - 3 9",
           "fenAfter": "8/8/P7/K7/8/8/3k4/8 b - - 4 9",
-          "coachText": "Ka5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Ka5."
+          "coachText": "Nearly there. Play Ka5."
         },
         {
           "ply": 18,
@@ -4577,7 +4577,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/K7/8/8/2k5/8 w - - 5 10",
           "fenAfter": "8/P7/8/K7/8/8/2k5/8 b - - 0 10",
-          "coachText": "a7 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a7."
+          "coachText": "Last square before queening — Black never got close enough to matter. Play a7."
         },
         {
           "ply": 20,
@@ -4762,7 +4762,7 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
-          "coachText": "The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. Kb4 starts building that fence right away. Play Kb4."
+          "coachText": "Black starts on the far side of the board entirely — no chance of reaching the corner zone in time, so this plays out like a normal winning pawn ending. Play Kb4."
         },
         {
           "ply": 2,
@@ -4779,7 +4779,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K1k4/8/P7/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1K1k4/P7/8/8 b - - 0 2",
-          "coachText": "a3 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a3."
+          "coachText": "Pushing the pawn on. Play a3."
         },
         {
           "ply": 4,
@@ -4796,7 +4796,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3k4/1K6/P7/8/8 w - - 1 3",
           "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3",
-          "coachText": "Kb5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Kb5."
+          "coachText": "Escorting its path. Play Kb5."
         },
         {
           "ply": 6,
@@ -4813,7 +4813,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/8/P7/8/8 w - - 3 4",
           "fenAfter": "8/8/1K1k4/8/8/P7/8/8 b - - 4 4",
-          "coachText": "Kb6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kb6."
+          "coachText": "One more step. Play Kb6."
         },
         {
           "ply": 8,
@@ -4830,7 +4830,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1K2k3/8/8/P7/8/8 w - - 5 5",
           "fenAfter": "8/8/1K2k3/8/P7/8/8/8 b - - 0 5",
-          "coachText": "a4 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a4."
+          "coachText": "Continuing to push. Play a4."
         },
         {
           "ply": 10,
@@ -4847,7 +4847,7 @@
           "moveUci": "b6a7",
           "fenBefore": "8/5k2/1K6/8/P7/8/8/8 w - - 1 6",
           "fenAfter": "8/K4k2/8/8/P7/8/8/8 b - - 2 6",
-          "coachText": "Ka7 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Ka7."
+          "coachText": "Cutting off any last hope of Black catching up. Play Ka7."
         },
         {
           "ply": 12,
@@ -4864,7 +4864,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/6k1/8/P7/8/8/8 w - - 3 7",
           "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7",
-          "coachText": "Ka8 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Ka8."
+          "coachText": "Guarding the queening square in advance. Play Ka8."
         },
         {
           "ply": 14,
@@ -4881,7 +4881,7 @@
           "moveUci": "a8b7",
           "fenBefore": "K7/8/5k2/8/P7/8/8/8 w - - 5 8",
           "fenAfter": "8/1K6/5k2/8/P7/8/8/8 b - - 6 8",
-          "coachText": "Kb7 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Kb7."
+          "coachText": "Heading back to shepherd the pawn home. Play Kb7."
         },
         {
           "ply": 16,
@@ -4898,7 +4898,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/6k1/P7/8/8/8 w - - 7 9",
           "fenAfter": "8/8/2K5/6k1/P7/8/8/8 b - - 8 9",
-          "coachText": "Kc6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kc6."
+          "coachText": "One more step. Play Kc6."
         },
         {
           "ply": 18,
@@ -4915,7 +4915,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K4k/8/P7/8/8/8 w - - 9 10",
           "fenAfter": "8/8/7k/2K5/P7/8/8/8 b - - 10 10",
-          "coachText": "Kc5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kc5."
+          "coachText": "Last king move before the pawn's route is finally clear. Play Kc5."
         },
         {
           "ply": 20,
@@ -5114,7 +5114,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
-          "coachText": "The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a3 starts building that fence right away. Play a3."
+          "coachText": "Black's king starts right next to the pawn, but it's White to move — that one tempo of difference from the drawn levels is the whole reason this one wins instead. Play a3."
         },
         {
           "ply": 2,
@@ -5131,7 +5131,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/K7/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Ka5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Ka5."
+          "coachText": "Racing the king toward the corner ahead of Black. Play Ka5."
         },
         {
           "ply": 4,
@@ -5148,7 +5148,7 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/1K6/8/P7/8/2k5 b - - 4 3",
-          "coachText": "Kb5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Kb5."
+          "coachText": "One more step. Play Kb5."
         },
         {
           "ply": 6,
@@ -5165,7 +5165,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/P7/8/3k4 w - - 5 4",
           "fenAfter": "8/8/8/2K5/8/P7/8/3k4 b - - 6 4",
-          "coachText": "Kc5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kc5."
+          "coachText": "Continuing to build a lead. Play Kc5."
         },
         {
           "ply": 8,
@@ -5182,7 +5182,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/8/P7/4k3/8 w - - 7 5",
           "fenAfter": "8/8/2K5/8/8/P7/4k3/8 b - - 8 5",
-          "coachText": "Kc6 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kc6."
+          "coachText": "Cutting off the path back toward the pawn entirely. Play Kc6."
         },
         {
           "ply": 10,
@@ -5199,7 +5199,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/P7/5k2/8 w - - 9 6",
           "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6",
-          "coachText": "Kc5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kc5."
+          "coachText": "Repositioning slightly, margin intact. Play Kc5."
         },
         {
           "ply": 12,
@@ -5216,7 +5216,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K5/8/P7/8/4k3 w - - 11 7",
           "fenAfter": "8/8/8/1K6/8/P7/8/4k3 b - - 12 7",
-          "coachText": "Kb5 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kb5."
+          "coachText": "One more step. Play Kb5."
         },
         {
           "ply": 14,
@@ -5233,7 +5233,7 @@
           "moveUci": "b5a6",
           "fenBefore": "8/8/8/1K6/8/P7/3k4/8 w - - 13 8",
           "fenAfter": "8/8/K7/8/8/P7/3k4/8 b - - 14 8",
-          "coachText": "Ka6 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Ka6."
+          "coachText": "Guarding the pawn's route home. Play Ka6."
         },
         {
           "ply": 16,
@@ -5250,7 +5250,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/8/P7/4k3/8 w - - 15 9",
           "fenAfter": "8/8/1K6/8/8/P7/4k3/8 b - - 16 9",
-          "coachText": "Kb6 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kb6."
+          "coachText": "Nearly there. Play Kb6."
         },
         {
           "ply": 18,
@@ -5267,7 +5267,7 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/8/P7/8/5k2 w - - 17 10",
           "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10",
-          "coachText": "Ka6 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Ka6."
+          "coachText": "Last king move before the position resolves in White's favour. Play Ka6."
         },
         {
           "ply": 20,
@@ -5424,7 +5424,7 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
-          "coachText": "The plan is to keep Black's king penned away from the a-file and the corner — using your own king as a fence if it tries to cut back across — while the pawn advances the moment the path is clear. a3 starts building that fence right away. Play a3."
+          "coachText": "White to move again, and that single tempo is enough to turn what would otherwise be a draw into a win. Play a3."
         },
         {
           "ply": 2,
@@ -5441,7 +5441,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1K6/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Ka5 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Ka5."
+          "coachText": "Racing to secure the corner zone first. Play Ka5."
         },
         {
           "ply": 4,
@@ -5458,7 +5458,7 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/K7/P7/8/8/2k5 b - - 0 3",
-          "coachText": "a4 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a4."
+          "coachText": "Pushing the pawn on. Play a4."
         },
         {
           "ply": 6,
@@ -5475,7 +5475,7 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/K7/P7/8/8/3k4 w - - 1 4",
           "fenAfter": "8/8/8/8/PK6/8/8/3k4 b - - 2 4",
-          "coachText": "Kb4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kb4."
+          "coachText": "Repositioning to guard its path. Play Kb4."
         },
         {
           "ply": 8,
@@ -5492,7 +5492,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/PK6/8/3k4/8 w - - 3 5",
           "fenAfter": "8/8/8/P7/1K6/8/3k4/8 b - - 0 5",
-          "coachText": "a5 pushes forward now that the corner is safely sealed off, closing the distance to promotion while Black's king still has no way through. Play a5."
+          "coachText": "One more push. Play a5."
         },
         {
           "ply": 10,
@@ -5509,7 +5509,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/P7/1K6/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/PK6/8/8/8/2k5 b - - 2 6",
-          "coachText": "Kb5 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Kb5."
+          "coachText": "Continuing to shepherd it home. Play Kb5."
         },
         {
           "ply": 12,
@@ -5526,7 +5526,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/8/PK6/8/8/3k4/8 w - - 3 7",
           "fenAfter": "8/8/8/P7/2K5/8/3k4/8 b - - 4 7",
-          "coachText": "Kc4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kc4."
+          "coachText": "One more step. Play Kc4."
         },
         {
           "ply": 14,
@@ -5543,7 +5543,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 5 8",
           "fenAfter": "8/8/8/P7/1K6/8/8/2k5 b - - 6 8",
-          "coachText": "Kb4 extends the blockade rather than rushing the pawn — Black's king still has no square that gets it back to a7, a8, b7 or b8 in time. Play Kb4."
+          "coachText": "Back toward the pawn's file. Play Kb4."
         },
         {
           "ply": 16,
@@ -5560,7 +5560,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/P7/1K6/8/3k4/8 w - - 7 9",
           "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9",
-          "coachText": "Ka4 keeps White's king planted between Black's king and the corner, holding the fence firm before the pawn resumes its march. Play Ka4."
+          "coachText": "Cutting off the last practical try. Play Ka4."
         },
         {
           "ply": 18,
@@ -5577,7 +5577,7 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/8/P7/K7/8/2k5/8 w - - 9 10",
           "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 10 10",
-          "coachText": "Kb4 shifts the king to stay squarely in Black's path, so the race stays decided in White's favor. Play Kb4."
+          "coachText": "Last king move before the pawn's path is finally clear — a clean, tempo-perfect finish to close the course. Play Kb4."
         },
         {
           "ply": 20,
