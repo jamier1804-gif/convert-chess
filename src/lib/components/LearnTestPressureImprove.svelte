@@ -10,7 +10,7 @@
 
 <section class="loop" id="how-it-works">
   <div class="loop-head">
-    <span class="loop-label">How it works</span>
+    <span class="loop-label">The loop</span>
     <h2>A deliberate-practice loop, not a course library.</h2>
     <p>Every technique goes through the same four stages before it counts as learned.</p>
   </div>

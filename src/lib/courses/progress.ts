@@ -93,6 +93,19 @@ export function rememberCourseHref(href: string): void {
   import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
 }
 
+/** Whether this browser has ever started a lesson/practice — drives the
+ *  homepage's "Start Course" vs "Continue Course" label. Deliberately looser
+ *  than readLastCourseHref's format check: even a stale/legacy value still
+ *  means "not a first-time visitor." */
+export function hasCourseProgress(): boolean {
+  if (!browser) return false;
+  try {
+    return !!localStorage.getItem(LAST_COURSE_HREF_KEY);
+  } catch {
+    return false;
+  }
+}
+
 export function readLastCourseHref(): string {
   if (!browser) return DEFAULT_COURSE_HREF;
   try {

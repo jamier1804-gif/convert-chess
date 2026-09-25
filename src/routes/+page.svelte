@@ -3,16 +3,14 @@
   import GameCard from '$lib/components/GameCard.svelte';
   import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import LearnTestPressureImprove from '$lib/components/LearnTestPressureImprove.svelte';
   import TestimonialSection from '$lib/components/TestimonialSection.svelte';
-  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
+  import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, hasCourseProgress, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
   import type { TracksFile, Course } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
@@ -31,6 +29,7 @@
   let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
   let expandedTracks = new Set<string>();
   let continueLearningHref = DEFAULT_COURSE_HREF;
+  let startedCourse = false;
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -124,7 +123,8 @@
   onMount(() => {
     track('home_viewed');
     continueLearningHref = readLastCourseHref();
-    const refreshContinueHref = () => { continueLearningHref = readLastCourseHref(); };
+    startedCourse = hasCourseProgress();
+    const refreshContinueHref = () => { continueLearningHref = readLastCourseHref(); startedCourse = hasCourseProgress(); };
     window.addEventListener('cc-progress-synced', refreshContinueHref);
     try {
       const key = 'cc_first_seen_at';
@@ -169,58 +169,20 @@
       <div class="hero-actions">
         <a
           class="hero-cta"
-          href="#practice"
-          on:click={() => track('primary_cta_clicked', { cta: 'start_training_free' })}
-        >Start training free</a>
+          href={continueLearningHref}
+          on:click={() => track('primary_cta_clicked', { cta: startedCourse ? 'continue_course' : 'start_course', href: continueLearningHref })}
+        >{startedCourse ? 'Continue Course' : 'Start Course'}</a>
         <a
           class="hero-secondary"
-          href="#how-it-works"
-          on:click={() => track('secondary_cta_clicked', { cta: 'see_how_it_works' })}
-        >See how it works</a>
-      </div>
-      {#if $currentUser}
+          href="#practice"
+          on:click={() => track('primary_cta_clicked', { cta: 'start_training' })}
+        >Start Training</a>
         <a
-          class="hero-continue-link"
-          href={continueLearningHref}
-          on:click={() => track('continue_learning_clicked', { href: continueLearningHref })}
-        >Continue learning →</a>
-      {/if}
-    </div>
-  </section>
-
-  <!-- ── Product demo: Convert It / Hold the Draw ─────────────────────── -->
-  <section class="demo">
-    <div class="demo-card">
-      <MiniBoard fen="3K4/3P1k2/8/8/8/8/4R3/2r5 w - - 0 1" size={200} />
-      <div class="demo-copy">
-        <span class="demo-label" style="color:#fb923c">Convert It</span>
-        <h2>Knowing the technique isn't enough. You have to convert it.</h2>
-        <p>This position is winning. You still have to finish the game — against full-strength Stockfish, with a move and time budget. One careless move and the advantage is gone.</p>
+          class="hero-tertiary"
+          href="/how-it-works"
+          on:click={() => track('secondary_cta_clicked', { cta: 'how_it_works' })}
+        >How It Works</a>
       </div>
-    </div>
-    <div class="demo-card reverse">
-      <div class="demo-copy">
-        <span class="demo-label" style="color:#60a5fa">Hold the Draw</span>
-        <h2>The position looks lost. The tablebase says draw. Survive.</h2>
-        <p>Here White has only a king against king, bishop and pawn — the engine's shallow eval screams "lost." The tablebase disagrees: this is a known drawn fortress. Find the accurate defence and hold it.</p>
-      </div>
-      <MiniBoard fen="8/8/8/2b5/6k1/7p/8/6K1 w - - 0 1" size={200} />
-    </div>
-  </section>
-
-  <LearnTestPressureImprove />
-
-  <!-- ── Weakness diagnosis promo ──────────────────────────────────────── -->
-  <section class="weakness">
-    <div class="weakness-copy">
-      <span class="connect-eyebrow">Personalised training</span>
-      <h2>Train what you're actually bad at.</h2>
-      <p>Every test and pressure-mode run feeds your profile. ConvertChess tracks your accuracy across pawn, rook, minor-piece and queen endings, finds your weakest technique, and builds a training pack to fix it — no guessing about what to practise next.</p>
-      <a
-        class="weakness-cta"
-        href="/profile"
-        on:click={() => track('recommendation_viewed', { source: 'homepage' })}
-      >See your weakest endgame →</a>
     </div>
   </section>
 
@@ -343,41 +305,12 @@
   .hero-copy h1 { margin: 0 auto; max-width: 15ch; color: #f5f3ee; font-size: clamp(2.35rem, 4.6vw, 3.85rem); line-height: 1; letter-spacing: -0.05em; font-weight: 950; }
   .hero-copy > p { max-width: 58ch; margin: 14px auto 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
   .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-  .hero-cta, .hero-secondary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
+  .hero-cta, .hero-secondary, .hero-tertiary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
   .hero-cta { color: #071009; background: #44cc44; }
   .hero-secondary { color: #1a0d02; border: 1px solid #ffad55; background: #fb923c; }
   .hero-secondary:hover { background: #ffa353; border-color: #ffb66c; }
-  .hero-continue-link {
-    display: inline-block; margin-top: 16px; color: #a8a49c; font-size: 0.86rem;
-    font-weight: 700; text-decoration: none;
-  }
-  .hero-continue-link:hover { color: #e6e3db; }
-
-  /* ── Product demo ────────────────────────────────────────────────────── */
-  .demo { width: 100%; max-width: 1120px; margin: 0 auto; padding: 8px 0 32px; display: flex; flex-direction: column; gap: 18px; }
-  .demo-card {
-    display: flex; align-items: center; gap: 28px; padding: 24px;
-    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
-  }
-  .demo-card.reverse { flex-direction: row-reverse; }
-  .demo-copy { min-width: 0; flex: 1; }
-  .demo-label { display: block; margin-bottom: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .demo-copy h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.01em; line-height: 1.25; }
-  .demo-copy p { margin: 0; color: #9a9791; font-size: 0.9rem; line-height: 1.55; }
-  @media (max-width: 700px) {
-    .demo-card, .demo-card.reverse { flex-direction: column; text-align: center; }
-  }
-
-  /* ── Weakness diagnosis promo ────────────────────────────────────────── */
-  .weakness { width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 0 8px; }
-  .weakness-copy {
-    max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 28px;
-    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
-  }
-  .weakness-copy h2 { margin: 8px 0 12px; font-size: 1.5rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.02em; }
-  .weakness-copy p { margin: 0 0 18px; color: #9a9791; font-size: 0.94rem; line-height: 1.6; }
-  .weakness-cta { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
-  .weakness-cta:hover { text-decoration: underline; }
+  .hero-tertiary { color: #d8d5cd; border: 1px solid #34312c; background: transparent; }
+  .hero-tertiary:hover { border-color: #4a4640; color: #fff; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }

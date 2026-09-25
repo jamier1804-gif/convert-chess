@@ -83,6 +83,7 @@
     '/privacy',
     '/terms',
     '/support',
+    '/how-it-works',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/mate-rush',
