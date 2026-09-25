@@ -2,7 +2,6 @@
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import HowItWorksSteps from '$lib/components/HowItWorksSteps.svelte';
-  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { track } from '$lib/analytics';
   import '$lib/styles/theme.css';
 
@@ -24,26 +23,6 @@
   </header>
 
   <HowItWorksSteps />
-
-  <!-- ── Product demo: Convert It / Hold the Draw ─────────────────────── -->
-  <section class="demo">
-    <div class="demo-card">
-      <MiniBoard fen="3K4/3P1k2/8/8/8/8/4R3/2r5 w - - 0 1" size={200} />
-      <div class="demo-copy">
-        <span class="demo-label" style="color:#fb923c">Convert It</span>
-        <h2>Knowing the technique isn't enough. You have to convert it.</h2>
-        <p>This position is winning. You still have to finish the game — against full-strength Stockfish, with a move and time budget. One careless move and the advantage is gone.</p>
-      </div>
-    </div>
-    <div class="demo-card reverse">
-      <div class="demo-copy">
-        <span class="demo-label" style="color:#60a5fa">Hold the Draw</span>
-        <h2>The position looks lost. The tablebase says draw. Survive.</h2>
-        <p>Here White has only a king against king, bishop and pawn — the engine's shallow eval screams "lost." The tablebase disagrees: this is a known drawn fortress. Find the accurate defence and hold it.</p>
-      </div>
-      <MiniBoard fen="8/8/8/2b5/6k1/7p/8/6K1 w - - 0 1" size={200} />
-    </div>
-  </section>
 
   <!-- ── Weakness diagnosis promo ──────────────────────────────────────── -->
   <section class="weakness">
@@ -78,23 +57,8 @@
   .intro h1 { margin: 0 0 10px; color: #f5f3ee; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 950; }
   .intro p { margin: 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
 
-  /* ── Product demo ────────────────────────────────────────────────────── */
-  .demo { width: 100%; margin: 8px 0 32px; display: flex; flex-direction: column; gap: 18px; }
-  .demo-card {
-    display: flex; align-items: center; gap: 28px; padding: 24px;
-    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
-  }
-  .demo-card.reverse { flex-direction: row-reverse; }
-  .demo-copy { min-width: 0; flex: 1; }
-  .demo-label { display: block; margin-bottom: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .demo-copy h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.01em; line-height: 1.25; }
-  .demo-copy p { margin: 0; color: #9a9791; font-size: 0.9rem; line-height: 1.55; }
-  @media (max-width: 700px) {
-    .demo-card, .demo-card.reverse { flex-direction: column; text-align: center; }
-  }
-
   /* ── Weakness diagnosis promo ────────────────────────────────────────── */
-  .weakness { width: 100%; margin: 24px 0 8px; }
+  .weakness { width: 100%; margin: 32px 0 8px; }
   .weakness-copy {
     max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 28px;
     border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
