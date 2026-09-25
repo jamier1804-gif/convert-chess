@@ -1,56 +1,70 @@
 <script lang="ts">
-  interface Step { n: string; title: string; body: string; }
+  interface Step { n: string; title: string; body: string; href: string; linkLabel: string; }
   const STEPS: Step[] = [
-    { n: '01', title: 'Learn', body: 'Learn the technique through a structured guided lesson.' },
-    { n: '02', title: 'Test', body: 'Solve the same type of position without guidance.' },
-    { n: '03', title: 'Pressure', body: 'Play the position against engine resistance and prove you can execute it.' },
-    { n: '04', title: 'Improve', body: 'Use your results to identify what to train next.' },
+    {
+      n: '01',
+      title: '27 guided courses',
+      body: "Learn the endgame techniques that actually decide games — pawn endings, rook endings, the Lucena and Philidor positions, minor-piece endings, and more — one step at a time.",
+      href: '/#courses',
+      linkLabel: 'See the courses',
+    },
+    {
+      n: '02',
+      title: '5 training games',
+      body: 'Put what you learned under pressure: convert a winning position, hold a drawn one, mate a defending king, spot a blunder, solve puzzles against the clock.',
+      href: '/#practice',
+      linkLabel: 'See the training modes',
+    },
+    {
+      n: '03',
+      title: 'Your profile',
+      body: "Every course and every run feeds your profile. It tells you exactly which technique is costing you games, and builds a training pack to fix it.",
+      href: '/profile',
+      linkLabel: 'See your profile',
+    },
   ];
 </script>
 
-<section class="loop" id="how-it-works">
-  <div class="loop-head">
-    <span class="loop-label">The loop</span>
-    <h2>A deliberate-practice loop, not a course library.</h2>
-    <p>Every technique goes through the same four stages before it counts as learned.</p>
+<section class="steps">
+  <div class="steps-head">
+    <h2>Learn it, prove it, fix what's actually holding you back.</h2>
   </div>
-  <ol class="loop-grid">
+  <ol class="steps-grid">
     {#each STEPS as s, i (s.title)}
-      <li class="loop-step">
-        <span class="loop-n">{s.n}</span>
+      <li class="step">
+        <span class="step-n">{s.n}</span>
         <h3>{s.title}</h3>
         <p>{s.body}</p>
-        {#if i < STEPS.length - 1}<span class="loop-arrow" aria-hidden="true">→</span>{/if}
+        <a class="step-link" href={s.href}>{s.linkLabel} →</a>
+        {#if i < STEPS.length - 1}<span class="step-arrow" aria-hidden="true">→</span>{/if}
       </li>
     {/each}
   </ol>
 </section>
 
 <style>
-  .loop { width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 0 8px; }
-  .loop-head { text-align: center; max-width: 620px; margin: 0 auto 28px; }
-  .loop-label { display: block; margin-bottom: 8px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .loop-head h2 { margin: 0 0 8px; color: #f2f0ec; font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; }
-  .loop-head p { margin: 0; color: #9a9791; font-size: 0.95rem; line-height: 1.5; }
+  .steps { width: 100%; max-width: 1120px; margin: 0 auto; padding: 40px 0 8px; }
+  .steps-head { text-align: center; max-width: 620px; margin: 0 auto 24px; }
+  .steps-head h2 { margin: 0; color: #f2f0ec; font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; }
 
-  .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
-  .loop-step {
-    position: relative; padding: 22px 18px; border-radius: 16px;
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .step {
+    position: relative; padding: 22px 20px; border-radius: 16px;
     border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
+    display: flex; flex-direction: column;
   }
-  .loop-n { display: block; font-size: 0.75rem; font-weight: 800; color: #6f6c66; letter-spacing: 0.08em; margin-bottom: 10px; }
-  .loop-step h3 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 900; color: #f2f0ec; }
-  .loop-step p { margin: 0; font-size: 0.86rem; line-height: 1.45; color: #9a9791; }
-  .loop-arrow {
+  .step-n { display: block; font-size: 0.75rem; font-weight: 800; color: #6f6c66; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 900; color: #f2f0ec; }
+  .step p { margin: 0 0 14px; font-size: 0.86rem; line-height: 1.5; color: #9a9791; flex: 1; }
+  .step-link { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.86rem; }
+  .step-link:hover { text-decoration: underline; }
+  .step-arrow {
     display: none; position: absolute; top: 50%; right: -20px; transform: translateY(-50%);
     color: #3a3833; font-size: 1.2rem;
   }
-  @media (min-width: 900px) { .loop-arrow { display: block; } }
+  @media (min-width: 900px) { .step-arrow { display: block; } }
 
   @media (max-width: 900px) {
-    .loop-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .loop-grid { grid-template-columns: 1fr; gap: 12px; }
+    .steps-grid { grid-template-columns: 1fr; gap: 12px; }
   }
 </style>

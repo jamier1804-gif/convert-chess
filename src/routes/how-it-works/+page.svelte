@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import LearnTestPressureImprove from '$lib/components/LearnTestPressureImprove.svelte';
+  import HowItWorksSteps from '$lib/components/HowItWorksSteps.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { track } from '$lib/analytics';
   import '$lib/styles/theme.css';
@@ -20,10 +20,10 @@
   <header class="intro">
     <span class="connect-eyebrow">How it works</span>
     <h1>Knowing a technique isn't the same as being able to play it.</h1>
-    <p>Here's the loop every ConvertChess technique goes through, and what training under pressure actually looks like.</p>
+    <p>You learn the technique through the courses, practise it under pressure in the training games, then your profile tells you exactly what to work on next.</p>
   </header>
 
-  <LearnTestPressureImprove />
+  <HowItWorksSteps />
 
   <!-- ── Product demo: Convert It / Hold the Draw ─────────────────────── -->
   <section class="demo">
