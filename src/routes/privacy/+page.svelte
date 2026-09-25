@@ -47,11 +47,23 @@
     </section>
 
     <section class="card">
-      <h2>Why we collect it</h2>
+      <h2>Why we collect it, and our legal basis</h2>
+      <ul>
+        <li><strong>Running the product</strong> — authenticating you, saving your progress, processing your subscription, keeping leaderboards working. Legal basis: necessary to perform our contract with you (the account you've created).</li>
+        <li><strong>Product analytics and error monitoring</strong> — understanding usage and fixing bugs. Legal basis: our legitimate interest in operating and improving the service, balanced against your privacy (see "Cookies and similar technologies" below for what this involves).</li>
+        <li><strong>Support emails</strong> (e.g. a reminder before your trial ends, or a note if a checkout wasn't completed) — legal basis: legitimate interest in providing customer service, and contract performance for trial/billing notices.</li>
+      </ul>
+      <p>We don't use your data for advertising, and we don't sell it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Cookies and similar technologies</h2>
       <p>
-        To run the product: authenticate you, save your progress, process your subscription,
-        keep the leaderboards working, and fix bugs. We don't use your data for advertising,
-        and we don't sell it.
+        ConvertChess doesn't set third-party advertising or tracking cookies. Sign-in is handled
+        by Supabase and stored in your browser's local storage, not a cookie. Our analytics
+        (first-party, described above) similarly uses local/session storage in your browser to
+        hold an anonymous device ID and a session ID, so we can tell repeat visits apart from new
+        ones — this is not shared with, or matched against, any advertising network.
       </p>
     </section>
 
@@ -60,19 +72,35 @@
       <ul>
         <li><strong>Supabase</strong> — database, authentication, and hosting for your account and app data.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
+        <li><strong>Resend</strong> — sends transactional emails (e.g. a trial-ending reminder, an abandoned-checkout nudge, or a note when you cancel).</li>
         <li><strong>Sentry</strong> — error monitoring.</li>
       </ul>
-      <p>We don't share your data with anyone else, and we never sell it.</p>
+      <p>
+        We don't share your data with anyone else, and we never sell it. Some of these providers
+        may process data outside the UK/EEA as part of their own infrastructure; where that
+        happens, we rely on the safeguards (such as standard contractual clauses) built into our
+        agreements with them.
+      </p>
     </section>
 
     <section class="card">
       <h2>Your rights</h2>
+      <p>
+        Under UK GDPR you have the right to access, correct, delete, restrict, or export
+        (portability) the personal data we hold about you, and to object to processing based on
+        our legitimate interests.
+      </p>
       <p>
         You can delete your account and all associated data at any time from
         <a href="/account">Account</a> — this permanently removes your profile, progress, scores,
         and cancels any active subscription. It's immediate and irreversible. If you'd rather we
         do it for you, or you want a copy of your data first, email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a>.
+      </p>
+      <p>
+        If you're unhappy with how we've handled your data, you can also complain to the UK's
+        data protection regulator, the
+        <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">Information Commissioner's Office (ICO)</a>.
       </p>
     </section>
 

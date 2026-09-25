@@ -56,9 +56,9 @@
     <section class="card">
       <h2>Subscriptions and billing</h2>
       <ul>
-        <li>Premium is billed monthly or yearly, as shown at checkout. New subscriptions include a 7-day free trial — cancel before it ends and you won't be charged.</li>
-        <li>Payments are processed by Lemon Squeezy, acting as merchant of record. Your payment details are held by them, not by us.</li>
-        <li>You can cancel anytime from <a href="/account">Account</a>. You keep Premium access until the end of the period you've already paid for.</li>
+        <li>Premium is billed monthly or yearly, as shown at checkout. New subscriptions include a 7-day free trial — cancel before it ends and you won't be charged. We'll email you a reminder before the trial ends and you're charged.</li>
+        <li>Payments are processed by Lemon Squeezy, acting as merchant of record — they are the seller for your purchase, and their own terms govern the transaction alongside these. Your payment details are held by them, not by us.</li>
+        <li>To cancel, go to <a href="/account">Account</a> or your <a href="/profile">Profile</a> and select "Manage" on your subscription — this opens Lemon Squeezy's customer portal, where you can cancel in a couple of clicks. You keep Premium access until the end of the period you've already paid for.</li>
         <li>We don't offer refunds for partial billing periods, except where required by law.</li>
       </ul>
     </section>

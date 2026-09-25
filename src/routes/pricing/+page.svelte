@@ -158,7 +158,7 @@
     >{loading ? 'Starting…' : 'Start free trial'}</button>
 
     <p class="fineprint">
-      Card required for trial. You won't be charged until day 7 — cancel any time before then for free.
+      Card required for trial. You won't be charged until day 8 — cancel any time before then for free.
     </p>
   </section>
 
