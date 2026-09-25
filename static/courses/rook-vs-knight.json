@@ -216,7 +216,7 @@
           "moveUci": "b7d8",
           "fenBefore": "8/1n6/8/6K1/8/5k2/8/8 b - - 5 12",
           "fenAfter": "3n4/8/8/6K1/8/5k2/8/8 w - - 6 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nd8."
+          "coachText": "The knight stays tucked right beside its own king — that safe distance is the whole reason this holds as a draw. Play Nd8."
         }
       ],
       "planCheckpoints": [],
@@ -434,7 +434,7 @@
           "moveUci": "e5f6",
           "fenBefore": "5K2/4n3/8/4k3/8/8/8/8 b - - 19 12",
           "fenAfter": "5K2/4n3/5k2/8/8/8/8/8 w - - 20 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kf6."
+          "coachText": "The king stays close enough to shield the knight the whole way through. Play Kf6."
         }
       ],
       "planCheckpoints": [],
@@ -652,7 +652,7 @@
           "moveUci": "c1b3",
           "fenBefore": "1R6/1K6/8/8/3k4/8/8/2n5 b - - 23 12",
           "fenAfter": "1R6/1K6/8/8/3k4/1n6/8/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nb3."
+          "coachText": "Repositioning to a fresh square, still safely within reach of its own king. Play Nb3."
         }
       ],
       "planCheckpoints": [],
@@ -870,7 +870,7 @@
           "moveUci": "e5f3",
           "fenBefore": "8/7R/8/4n3/4k3/8/1K6/8 b - - 23 12",
           "fenAfter": "8/7R/8/8/4k3/5n2/1K6/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nf3."
+          "coachText": "One more shuffle, still never straying far from its king. Play Nf3."
         }
       ],
       "planCheckpoints": [],
@@ -1088,7 +1088,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/2RK4/8/4k3/4n3/8/8 b - - 23 12",
           "fenAfter": "8/8/2RK4/8/3k4/4n3/8/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd4."
+          "coachText": "The king keeps the knight covered no matter which square White's rook aims at. Play Kd4."
         }
       ],
       "planCheckpoints": [],
@@ -1306,7 +1306,7 @@
           "moveUci": "e3f5",
           "fenBefore": "8/8/3K4/8/4k3/4n3/8/7R b - - 23 12",
           "fenAfter": "8/8/3K4/5n2/4k3/8/8/7R w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Nf5+."
+          "coachText": "Check, and the knight still has its king close enough to matter. Play Nf5+."
         }
       ],
       "planCheckpoints": [],
@@ -1524,7 +1524,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/8/2n1k3/8/4K3/R7/8/8 b - - 23 12",
           "fenAfter": "8/8/2nk4/8/4K3/R7/8/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd6."
+          "coachText": "Continuing to shadow the knight with the king. Play Kd6."
         }
       ],
       "planCheckpoints": [],
@@ -1742,7 +1742,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/2nk4/5K2/8/R7/8/8 b - - 23 12",
           "fenAfter": "8/8/2n5/3k1K2/8/R7/8/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kd5."
+          "coachText": "The king and knight stay paired up, same idea as always. Play Kd5."
         }
       ],
       "planCheckpoints": [],
@@ -1960,7 +1960,7 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12",
           "fenAfter": "8/8/8/1k1K4/8/1n6/2R5/8 w - - 24 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Kb5."
+          "coachText": "One more step for the king, keeping the knight safe. Play Kb5."
         }
       ],
       "planCheckpoints": [],
@@ -2178,7 +2178,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/3k4/8/8/5n2/2K5/8 b - - 17 12",
           "fenAfter": "8/8/8/4k3/8/5n2/2K5/8 w - - 18 13",
-          "coachText": "The knight keeps shuffling to a square its king still protects — nothing to win here. Play Ke5."
+          "coachText": "Still shadowing the knight — the defence hasn't cracked. Play Ke5."
         }
       ],
       "planCheckpoints": [],
@@ -2537,7 +2537,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/4K3/8/4k3/8/8/8/2R5 b - - 20 12",
           "fenAfter": "8/4K3/8/8/4k3/8/8/2R5 w - - 21 13",
-          "coachText": "Play Ke4."
+          "coachText": "The knight's already been cut off from its king, so White keeps tightening the net. Play Ke4."
         }
       ],
       "planCheckpoints": [],
@@ -2755,7 +2755,7 @@
           "moveUci": "e6d6",
           "fenBefore": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12",
           "fenAfter": "8/7R/3k4/8/8/3K4/8/8 w - - 21 13",
-          "coachText": "Play Kd6."
+          "coachText": "Continuing to close in now that the knight's isolated. Play Kd6."
         }
       ],
       "planCheckpoints": [],
@@ -2973,7 +2973,7 @@
           "moveUci": "e3d3",
           "fenBefore": "8/6K1/8/1R6/8/4k3/8/8 b - - 20 12",
           "fenAfter": "8/6K1/8/1R6/8/3k4/8/8 w - - 21 13",
-          "coachText": "Play Kd3."
+          "coachText": "One more step, closing the distance on the cut-off knight. Play Kd3."
         }
       ],
       "planCheckpoints": [],
@@ -3191,7 +3191,7 @@
           "moveUci": "e3e2",
           "fenBefore": "8/8/8/5K2/5R2/4k3/8/8 b - - 22 12",
           "fenAfter": "8/8/8/5K2/5R2/8/4k3/8 w - - 23 13",
-          "coachText": "Play Ke2."
+          "coachText": "Continuing to march the king in for the finish. Play Ke2."
         }
       ],
       "planCheckpoints": [],
@@ -3409,7 +3409,7 @@
           "moveUci": "g7h7",
           "fenBefore": "8/6k1/2K5/8/8/8/8/4R3 b - - 20 12",
           "fenAfter": "8/7k/2K5/8/8/8/8/4R3 w - - 21 13",
-          "coachText": "Play Kh7."
+          "coachText": "The knight has no king nearby to shelter it, so White just keeps closing in. Play Kh7."
         }
       ],
       "planCheckpoints": [],
@@ -3627,7 +3627,7 @@
           "moveUci": "a1b1",
           "fenBefore": "2R5/8/8/8/8/1K6/8/k7 b - - 20 12",
           "fenAfter": "2R5/8/8/8/8/1K6/8/1k6 w - - 21 13",
-          "coachText": "Play Kb1."
+          "coachText": "One more step toward the isolated knight. Play Kb1."
         }
       ],
       "planCheckpoints": [],
@@ -3845,7 +3845,7 @@
           "moveUci": "a7a6",
           "fenBefore": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12",
           "fenAfter": "8/2K5/k7/5R2/8/8/8/8 w - - 21 13",
-          "coachText": "Play Ka6."
+          "coachText": "Continuing to close the net on the cut-off knight. Play Ka6."
         }
       ],
       "planCheckpoints": [],
@@ -4063,7 +4063,7 @@
           "moveUci": "f8g8",
           "fenBefore": "5k2/3R4/5K2/8/8/8/8/8 b - - 20 12",
           "fenAfter": "6k1/3R4/5K2/8/8/8/8/8 w - - 21 13",
-          "coachText": "Play Kg8."
+          "coachText": "With the knight stranded away from its king, White keeps tightening the net. Play Kg8."
         }
       ],
       "planCheckpoints": [],
@@ -4281,7 +4281,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/8/8/2R5/8/K2k4/8/8 b - - 16 12",
           "fenAfter": "8/8/8/2R5/4k3/K7/8/8 w - - 17 13",
-          "coachText": "Play Ke4."
+          "coachText": "One more step, closing in on the isolated knight. Play Ke4."
         }
       ],
       "planCheckpoints": [],

@@ -267,7 +267,7 @@
           "moveUci": "d7c8",
           "fenBefore": "8/3k4/8/2P5/8/3K4/8/8 b - - 27 15",
           "fenAfter": "2k5/8/8/2P5/8/3K4/8/8 w - - 28 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+          "coachText": "Still perpetual check territory — Black's queen can keep this up indefinitely. Play Kc8."
         }
       ],
       "planCheckpoints": [],
@@ -663,7 +663,7 @@
           "moveUci": "c8c7",
           "fenBefore": "2k5/8/2P5/8/K7/8/8/8 b - - 2 15",
           "fenAfter": "8/2k5/2P5/8/K7/8/8/8 w - - 3 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc7."
+          "coachText": "The checks keep coming with no way to escape them for good. Play Kc7."
         }
       ],
       "planCheckpoints": [],
@@ -1059,7 +1059,7 @@
           "moveUci": "c7c8",
           "fenBefore": "8/2k5/2P5/1K6/8/8/8/8 b - - 0 15",
           "fenAfter": "2k5/8/2P5/1K6/8/8/8/8 w - - 1 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+          "coachText": "Same story — the king can't find shelter from the checks. Play Kc8."
         }
       ],
       "planCheckpoints": [],
@@ -1434,7 +1434,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/2k5/2P5/8/8/K7/8/8 b - - 10 15",
           "fenAfter": "8/8/2k5/8/8/K7/8/8 w - - 0 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kxc6."
+          "coachText": "Taking back material changes nothing about the drawn result here. Play Kxc6."
         }
       ],
       "planCheckpoints": [],
@@ -1830,7 +1830,7 @@
           "moveUci": "c8c7",
           "fenBefore": "2k5/8/4K3/8/8/8/8/8 b - - 13 15",
           "fenAfter": "8/2k5/4K3/8/8/8/8/8 w - - 14 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc7."
+          "coachText": "The king keeps shuffling with no way out of check range. Play Kc7."
         }
       ],
       "planCheckpoints": [],
@@ -2191,7 +2191,7 @@
           "moveUci": "d7a4",
           "fenBefore": "2k5/3q4/5Q2/2P5/2K5/8/8/8 b - - 29 15",
           "fenAfter": "2k5/8/5Q2/2P5/q1K5/8/8/8 w - - 30 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Qa4+."
+          "coachText": "Check, and Black's queen simply keeps the perpetual going. Play Qa4+."
         }
       ],
       "planCheckpoints": [],
@@ -2566,7 +2566,7 @@
           "moveUci": "c7b8",
           "fenBefore": "8/2k5/8/2P5/4K3/8/8/8 b - - 25 15",
           "fenAfter": "1k6/8/8/2P5/4K3/8/8/8 w - - 26 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kb8."
+          "coachText": "One more forced step — the checks never actually stop. Play Kb8."
         }
       ],
       "planCheckpoints": [],
@@ -2927,7 +2927,7 @@
           "moveUci": "f7g8",
           "fenBefore": "8/5k2/8/8/8/1K6/8/8 b - - 6 15",
           "fenAfter": "6k1/8/8/8/8/1K6/8/8 w - - 7 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kg8."
+          "coachText": "Still no shelter from the checks. Play Kg8."
         }
       ],
       "planCheckpoints": [],
@@ -3302,7 +3302,7 @@
           "moveUci": "c7c8",
           "fenBefore": "8/2k5/2P5/3K4/8/8/8/8 b - - 0 15",
           "fenAfter": "2k5/8/2P5/3K4/8/8/8/8 w - - 1 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Kc8."
+          "coachText": "The perpetual holds regardless of where the king runs. Play Kc8."
         }
       ],
       "planCheckpoints": [],
@@ -3670,7 +3670,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/k3q3/1Q6/2P5/8/8/1K6/8 b - - 29 15",
           "fenAfter": "k7/4q3/1Q6/2P5/8/8/1K6/8 w - - 30 16",
-          "coachText": "The position holds — nothing changes: the draw was decided the moment the queens came off (or stayed on with no way to make progress). Play Ka8."
+          "coachText": "One more step, still caught in the same checking pattern. Play Ka8."
         }
       ],
       "planCheckpoints": [],
@@ -5890,7 +5890,7 @@
           "moveUci": "a4b3",
           "fenBefore": "8/3P4/8/2K5/k7/8/8/8 b - - 0 15",
           "fenAfter": "8/3P4/8/2K5/8/1k6/8/8 w - - 1 16",
-          "coachText": "White keeps making progress — the pawn (or the resulting king and pawn ending) wins from here. Play Kb3."
+          "coachText": "White's extra pawn keeps the pressure on — the technique is still working. Play Kb3."
         }
       ],
       "planCheckpoints": [],
@@ -6265,7 +6265,7 @@
           "moveUci": "f8e8",
           "fenBefore": "5k2/8/3P4/2K5/8/8/8/8 b - - 8 15",
           "fenAfter": "4k3/8/3P4/2K5/8/8/8/8 w - - 9 16",
-          "coachText": "White keeps making progress — the pawn (or the resulting king and pawn ending) wins from here. Play Ke8."
+          "coachText": "Continuing to press with the extra pawn's support. Play Ke8."
         }
       ],
       "planCheckpoints": [],

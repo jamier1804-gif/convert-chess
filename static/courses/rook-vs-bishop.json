@@ -216,7 +216,7 @@
           "moveUci": "a8b8",
           "fenBefore": "k7/8/2K5/8/3b4/6R1/8/8 b - - 23 12",
           "fenAfter": "1k6/8/2K5/8/3b4/6R1/8/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Kb8."
+          "coachText": "The king stays tucked in the safe corner, same defensive idea as always. Play Kb8."
         }
       ],
       "planCheckpoints": [],
@@ -434,7 +434,7 @@
           "moveUci": "h2e5",
           "fenBefore": "2k5/8/1K6/8/8/7R/7b/8 b - - 23 12",
           "fenAfter": "2k5/8/1K6/4b3/8/7R/8/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Be5."
+          "coachText": "Repositioning the bishop along its diagonal, still covering the corner. Play Be5."
         }
       ],
       "planCheckpoints": [],
@@ -652,7 +652,7 @@
           "moveUci": "f2b6",
           "fenBefore": "k7/8/4K3/8/8/8/5b2/8 b - - 9 12",
           "fenAfter": "k7/8/1b2K3/8/8/8/8/8 w - - 10 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bb6."
+          "coachText": "One more shift, still holding the same defensive setup. Play Bb6."
         }
       ],
       "planCheckpoints": [],
@@ -870,7 +870,7 @@
           "moveUci": "a5c7",
           "fenBefore": "8/8/2k5/b7/8/3K4/7R/8 b - - 23 12",
           "fenAfter": "8/2b5/2k5/8/8/3K4/7R/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bc7."
+          "coachText": "The bishop keeps shuffling along its diagonal to stay in touch with the corner. Play Bc7."
         }
       ],
       "planCheckpoints": [],
@@ -1088,7 +1088,7 @@
           "moveUci": "d3e2",
           "fenBefore": "7R/3K4/8/8/8/3k4/5b2/8 b - - 23 12",
           "fenAfter": "7R/3K4/8/8/8/8/4kb2/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Ke2."
+          "coachText": "Continuing to hold the defensive setup. Play Ke2."
         }
       ],
       "planCheckpoints": [],
@@ -1306,7 +1306,7 @@
           "moveUci": "d2b4",
           "fenBefore": "R7/8/4k3/8/3K4/8/3b4/8 b - - 23 12",
           "fenAfter": "R7/8/4k3/8/1b1K4/8/8/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bb4."
+          "coachText": "Repositioning the bishop, still covering the right squares. Play Bb4."
         }
       ],
       "planCheckpoints": [],
@@ -1524,7 +1524,7 @@
           "moveUci": "g1h2",
           "fenBefore": "8/k7/2K5/8/5R2/8/8/6b1 b - - 23 12",
           "fenAfter": "8/k7/2K5/8/5R2/8/7b/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bh2."
+          "coachText": "One more shift along the diagonal. Play Bh2."
         }
       ],
       "planCheckpoints": [],
@@ -1742,7 +1742,7 @@
           "moveUci": "h2g3",
           "fenBefore": "1k6/8/8/8/3K4/8/4R2b/8 b - - 23 12",
           "fenAfter": "1k6/8/8/8/3K4/6b1/4R3/8 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bg3."
+          "coachText": "The bishop keeps finding a fresh square on the same diagonal. Play Bg3."
         }
       ],
       "planCheckpoints": [],
@@ -1960,7 +1960,7 @@
           "moveUci": "f8g7",
           "fenBefore": "4Kb2/8/8/1k6/8/8/8/R7 b - - 23 12",
           "fenAfter": "4K3/6b1/8/1k6/8/8/8/R7 w - - 24 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Bg7."
+          "coachText": "Still holding the same defensive fortress. Play Bg7."
         }
       ],
       "planCheckpoints": [],
@@ -2178,7 +2178,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/1b3k2/8/2K5/8/8/8 b - - 21 12",
           "fenAfter": "8/8/1b6/4k3/2K5/8/8/8 w - - 22 13",
-          "coachText": "The bishop just keeps shuffling along its diagonal to stay in touch — the fortress holds no matter how White probes. Play Ke5."
+          "coachText": "Same idea in the other corner — the defence holds regardless. Play Ke5."
         }
       ],
       "planCheckpoints": [],
