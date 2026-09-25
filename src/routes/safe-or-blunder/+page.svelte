@@ -88,6 +88,32 @@
   const outcomeLabel = (o: RunOutcome) =>
     o === 'correct' ? 'Solved' : o === 'timeout' ? 'Timed out' : o === 'refutation-missed' ? 'Missed refutation' : 'Wrong call';
 
+  // Short, theme-only line — no per-position free text. The generated
+  // per-drill `explanation` field (board-specific detail like "your rook on
+  // g4 falls for nothing") is sometimes wrong, so neither the live result
+  // nor the review view use it; this fixed wording is always accurate.
+  const PATTERN_MISSED_MESSAGE: Record<string, string> = {
+    fork: 'You missed a fork.',
+    hangingPiece: 'That piece was hanging.',
+    pin: 'You missed a pin.',
+    skewer: 'You missed a skewer.',
+    discoveredAttack: 'You missed a discovered attack.',
+    trappedPiece: 'That piece was trapped.',
+    deflection: 'You missed a deflection.',
+    attraction: 'You missed an attraction sacrifice.',
+    sacrifice: 'You missed a winning sacrifice.',
+    intermezzo: 'You missed an in-between move.',
+    overloading: 'The defender was overloaded.',
+    removeTheDefender: 'You missed removing the defender.',
+    defensiveMove: 'There was a defensive resource.',
+    quietMove: 'You missed a quiet move.',
+  };
+  function reviewMessage(e: RunEntry): string {
+    if (e.isSafe) return e.outcome === 'correct' ? 'Correctly called safe.' : 'This move was actually safe.';
+    if (e.outcome === 'correct') return 'Correctly spotted as a blunder.';
+    return PATTERN_MISSED_MESSAGE[e.patternTag] ?? 'You missed the tactic here.';
+  }
+
   // ── Survival run ────────────────────────────────────────────────
   const MAX_LIVES = 3;
   const QUESTION_TIME = 15;    // seconds to make the call
@@ -649,7 +675,7 @@
     reviewing = true;
     reviewIdx = i;
     const { moves, fens, side } = computeSeq(entry.drill);
-    revMoves = moves; revFens = fens; revStep = 0; revSide = side;
+    revMoves = moves; revFens = fens; revStep = 0; revSide = side; revPlayingThrough = false;
     revProposedUci = entry.drill.proposed_move_uci;
     currentOrientation = side;
     engine.setOrientation(side);
@@ -660,6 +686,29 @@
     );
     engine.disableUserMoves();
     engine.syncBoard();
+  }
+
+  let revPlayingThrough = false;
+  async function revPlayThrough() {
+    if (revPlayingThrough || revMoves.length === 0) return;
+    revPlayingThrough = true;
+    revStep = 0;
+    engine.loadFen(revFens[0]);
+    engine.setAutoArrowsAndSquares(
+      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }],
+      []
+    );
+    engine.syncBoard();
+    await new Promise<void>(r => setTimeout(r, 600));
+    for (let i = 0; i < revMoves.length; i++) {
+      engine.loadFen(revFens[i]);
+      engine.setAutoArrowsAndSquares([], []);
+      engine.syncBoard();
+      engine.playStep({ move: revMoves[i].san, uci: revMoves[i].uci });
+      revStep = i + 1;
+      await new Promise<void>(r => setTimeout(r, 800));
+    }
+    revPlayingThrough = false;
   }
 
   function revForward() {
@@ -958,19 +1007,21 @@
             <p class="rv-move">
               {e.isSafe ? 'Safe move' : 'Blunder'}: <strong>{e.san}</strong>
             </p>
-            <span class="rv-tag">{patternLabel(e.patternTag, e.isSafe)}</span>
-            <p class="rv-explain">{e.drill.explanation}</p>
+            <p class="rv-explain">{reviewMessage(e)}</p>
           </div>
 
           <div class="rv-steps">
-            <button class="rv-step" on:click={revBack} disabled={revStep <= 0} aria-label="Previous move">
+            <button class="rv-step" on:click={revBack} disabled={revStep <= 0 || revPlayingThrough} aria-label="Previous move">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <span class="rv-step-count">Move {revStep} / {revMoves.length}</span>
-            <button class="rv-step" on:click={revForward} disabled={revStep >= revMoves.length} aria-label="Next move">
+            <button class="rv-step" on:click={revForward} disabled={revStep >= revMoves.length || revPlayingThrough} aria-label="Next move">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
+          <button class="btn-play-through" on:click={revPlayThrough} disabled={revPlayingThrough}>
+            {revPlayingThrough ? '▶ Playing…' : '▶ Watch it play out'}
+          </button>
 
           <div class="rv-nav">
             <button class="rv-nav-btn" on:click={reviewPrev} disabled={reviewIdx === 0}>← Prev drill</button>
@@ -1063,22 +1114,7 @@
                 <p class="result-explanation">This move is safe.</p>
               {/if}
               {#if !drill.is_safe}
-                {@const patternMessage = {
-                  fork: "You missed a fork.",
-                  hangingPiece: "That piece was hanging.",
-                  pin: "You missed a pin.",
-                  skewer: "You missed a skewer.",
-                  discoveredAttack: "You missed a discovered attack.",
-                  trappedPiece: "That piece was trapped.",
-                  deflection: "You missed a deflection.",
-                  attraction: "You missed an attraction sacrifice.",
-                  sacrifice: "You missed a winning sacrifice.",
-                  intermezzo: "You missed an in-between move.",
-                  overloading: "The defender was overloaded.",
-                  removeTheDefender: "You missed removing the defender.",
-                  defensiveMove: "There was a defensive resource.",
-                  quietMove: "You missed a quiet move."
-                }[drill.pattern_tag] ?? ''}
+                {@const patternMessage = PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? ''}
                 {#if patternMessage}
                   <p class="result-pattern-header">{patternMessage}</p>
                 {/if}
@@ -1242,7 +1278,6 @@
   .rv-info { display: flex; flex-direction: column; gap: 7px; padding: 14px; border-radius: 12px; background: #121110; border: 1px solid #1e1e1c; }
   .rv-move { margin: 0; font-size: 0.92rem; font-weight: 700; color: #ddd; }
   .rv-move strong { color: #fff; }
-  .rv-tag { align-self: flex-start; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #9a9a9a; background: #1b1b19; border: 1px solid #262624; border-radius: 6px; padding: 2px 8px; }
   .rv-explain { margin: 2px 0 0; font-size: 0.82rem; line-height: 1.5; color: #a8a8a4; }
   .rv-steps { display: flex; align-items: center; justify-content: center; gap: 14px; }
   .rv-step {
@@ -1784,7 +1819,7 @@
     .result-phase .result-card { padding: 6px 9px; gap: 3px; }
     .result-phase .result-title { font-size: 0.82rem; }
     .result-phase .result-refutation { font-size: 0.72rem; }
-    .result-phase .result-pattern-header,
+    .result-phase .result-pattern-header { font-size: 0.72rem; margin: 0; }
     .result-phase .result-explanation { display: none; }
     .result-phase .seq-controls { gap: 3px; }
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
@@ -1803,7 +1838,9 @@
       overflow: hidden;
     }
     .reviewing-phase .rv-steps,
+    .reviewing-phase .btn-play-through,
     .reviewing-phase .rv-nav { margin-top: 0; }
+    .reviewing-phase .btn-play-through { width: 100%; padding: 6px 10px; font-size: 0.74rem; }
     .seq-nav { justify-content: center; }
   }
 
