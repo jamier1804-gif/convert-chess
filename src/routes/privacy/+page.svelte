@@ -1,6 +1,16 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { getAnalyticsConsent, setAnalyticsConsent, type ConsentState } from '$lib/consent';
   import '$lib/styles/theme.css';
+
+  let consent: ConsentState = null;
+  onMount(() => { consent = getAnalyticsConsent(); });
+
+  function choose(state: 'accepted' | 'declined') {
+    setAnalyticsConsent(state);
+    consent = state;
+  }
 </script>
 
 <svelte:head>
@@ -50,7 +60,8 @@
       <h2>Why we collect it, and our legal basis</h2>
       <ul>
         <li><strong>Running the product</strong> — authenticating you, saving your progress, processing your subscription, keeping leaderboards working. Legal basis: necessary to perform our contract with you (the account you've created).</li>
-        <li><strong>Product analytics and error monitoring</strong> — understanding usage and fixing bugs. Legal basis: our legitimate interest in operating and improving the service, balanced against your privacy (see "Cookies and similar technologies" below for what this involves).</li>
+        <li><strong>Product analytics</strong> — understanding usage so we can improve the product. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
+        <li><strong>Error monitoring</strong> — catching crashes so we can fix them. Legal basis: our legitimate interest in keeping the service working.</li>
         <li><strong>Support emails</strong> (e.g. a reminder before your trial ends, or a note if a checkout wasn't completed) — legal basis: legitimate interest in providing customer service, and contract performance for trial/billing notices.</li>
       </ul>
       <p>We don't use your data for advertising, and we don't sell it.</p>
@@ -59,12 +70,26 @@
     <section class="card">
       <h2>Cookies and similar technologies</h2>
       <p>
-        ConvertChess doesn't set third-party advertising or tracking cookies. Sign-in is handled
-        by Supabase and stored in your browser's local storage, not a cookie. Our analytics
-        (first-party, described above) similarly uses local/session storage in your browser to
-        hold an anonymous device ID and a session ID, so we can tell repeat visits apart from new
-        ones — this is not shared with, or matched against, any advertising network.
+        ConvertChess doesn't set cookies, and doesn't use third-party advertising or tracking
+        technology of any kind. Sign-in is handled by Supabase and stored in your browser's local
+        storage, which is necessary for the account features to work.
       </p>
+      <p>
+        Our own first-party analytics uses a similar browser-storage identifier to tell repeat
+        visits apart from new ones, so we can see things like which pages lead to someone starting
+        a trial. That identifier is only created, and analytics events only sent, once you've said
+        yes below — declining, or not choosing, means nothing is created and nothing is sent. This
+        is never shared with, or matched against, any advertising network, and we never sell it.
+      </p>
+      <div class="consent-toggle">
+        {#if consent === 'accepted'}
+          <span class="consent-status">Analytics: <strong>on</strong>.</span>
+          <button type="button" on:click={() => choose('declined')}>Turn off</button>
+        {:else}
+          <span class="consent-status">Analytics: <strong>off</strong>{consent === null ? ' (not yet chosen)' : ''}.</span>
+          <button type="button" on:click={() => choose('accepted')}>Turn on</button>
+        {/if}
+      </div>
     </section>
 
     <section class="card">
@@ -88,7 +113,8 @@
       <p>
         Under UK GDPR you have the right to access, correct, delete, restrict, or export
         (portability) the personal data we hold about you, and to object to processing based on
-        our legitimate interests.
+        our legitimate interests. You can withdraw analytics consent at any time using the toggle
+        above — as easily as you gave it.
       </p>
       <p>
         You can delete your account and all associated data at any time from
@@ -174,4 +200,16 @@
   .card strong { color: #e0e0d8; }
   .card a { color: #8fc95f; }
   .card a:hover { text-decoration: underline; }
+
+  .consent-toggle {
+    display: flex; align-items: center; gap: 12px; margin-top: 4px;
+    padding-top: 14px; border-top: 1px solid #1e1e1c;
+  }
+  .consent-status { color: #b0b0a8; font-size: 0.9rem; }
+  .consent-status strong { color: #e0e0d8; }
+  .consent-toggle button {
+    padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 800;
+    cursor: pointer; border: 1px solid #34312c; background: #1d1b18; color: #d8d5cd;
+  }
+  .consent-toggle button:hover { border-color: #4a4640; color: #fff; }
 </style>

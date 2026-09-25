@@ -15,6 +15,7 @@
 import { supabase } from './supabase';
 import { env as pubEnv } from '$env/dynamic/public';
 import { INTRO_SET_VERSION } from './data/introTest';
+import { getAnalyticsConsent } from './consent';
 
 const EXPERIENCE_VERSION = 'cold_open_v1';
 
@@ -161,6 +162,11 @@ function bindUnloadFlush() {
 
 export function track(event: string, props: Props = {}): void {
   if (typeof window === 'undefined') return; // SSR no-op
+  // No consent recorded yet, or declined: don't create the persistent
+  // anonymous_id, don't enrich, don't queue, don't send. This is the ONLY
+  // gate — nothing above this point in the file runs for an unconsenting
+  // visitor. See $lib/consent.ts.
+  if (getAnalyticsConsent() !== 'accepted') return;
   try {
     const enriched: Enriched = {
       event,

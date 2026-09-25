@@ -6,6 +6,7 @@
   import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
+  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import { page } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { initProfile, loginDates } from '$lib/stores/progress';
@@ -136,5 +137,7 @@
 <ScorePopups />
 
 <ToastStack />
+
+<ConsentBanner />
 
 {@render children()}
