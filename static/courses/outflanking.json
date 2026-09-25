@@ -20,7 +20,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "That gap is the whole plan: a lone king can never guard all three key squares in front of a pawn at once, so reaching c5 wins the pawn ending outright. Kc4 starts the march toward that open square, swinging around rather than walking straight up the d-file where Black's king already has things covered. Play Kc4."
+          "coachText": "Welcome to Outflanking — when the defending king blocks you head-on (opposition), you don't force it, you go around: step sideways to threaten both sides of the board at once, so the defender can only cover one. Black's king is squarely in front here, so let's start circling. Play Kc4."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/5k2/8/8/2KP4/8/8/8 b - - 0 2",
-          "coachText": "d4 advances it a step, using the moment to gain ground while the king manoeuvre continues. Play d4."
+          "coachText": "Pushing the pawn now that the king's stepped out of its way. Play d4."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "c4c5",
           "fenBefore": "4k3/8/8/8/2KP4/8/8/8 w - - 1 3",
           "fenAfter": "4k3/8/8/2K5/3P4/8/8/8 b - - 2 3",
-          "coachText": "Kc5 continues the outflanking march toward c5, aiming for the key square Black just left uncovered. Play Kc5."
+          "coachText": "Continuing around the side — Black's king can't easily get back in front from here. Play Kc5."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc6."
+          "coachText": "One more step along this flank. Play Kc6."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 5 5",
           "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 6 5",
-          "coachText": "Kd6 carries on toward the pawn, since nothing here can be defended any more. Play Kd6."
+          "coachText": "Cutting back toward the pawn's own file, now that the outflanking manoeuvre has done its job. Play Kd6."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/6k1/3K4/8/3P4/8/8/8 w - - 7 6",
           "fenAfter": "8/3K2k1/8/8/3P4/8/8/8 b - - 8 6",
-          "coachText": "Kd7 continues shepherding things forward, since the technique from here is just careful escorting. Play Kd7."
+          "coachText": "Escorting the pawn's path forward. Play Kd7."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "d7e7",
           "fenBefore": "8/3K3k/8/8/3P4/8/8/8 w - - 9 7",
           "fenAfter": "8/4K2k/8/8/3P4/8/8/8 b - - 10 7",
-          "coachText": "Ke7 carries on toward the pawn, since nothing here can be defended any more. Play Ke7."
+          "coachText": "One more step, and Black's king is being squeezed toward the edge. Play Ke7."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4K3/6k1/8/3P4/8/8/8 w - - 11 8",
           "fenAfter": "8/4K3/6k1/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "Pawn advances again. Play d5."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/3P3k/8/8/8/8 w - - 1 9",
           "fenAfter": "8/4K3/3P4/7k/8/8/8/8 b - - 0 9",
-          "coachText": "d6 advances the pawn again, since the king already has everything covered. Play d6."
+          "coachText": "Pushing on. Play d6."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/3P4/8/7k/8/8/8 w - - 1 10",
           "fenAfter": "8/8/3P1K2/8/7k/8/8/8 b - - 2 10",
-          "coachText": "Kf6 continues shepherding things forward, since the technique from here is just careful escorting. Play Kf6."
+          "coachText": "Cutting off Black's king from behind the pawn's path. Play Kf6."
         },
         {
           "ply": 20,
@@ -190,7 +190,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P1K2/7k/8/8/8/8 w - - 3 11",
           "fenAfter": "8/3P4/5K2/7k/8/8/8/8 b - - 0 11",
-          "coachText": "d7 pushes it forward — one step closer to the queen. Play d7."
+          "coachText": "One square from queening. Play d7."
         },
         {
           "ply": 22,
@@ -207,7 +207,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/3P4/5K2/8/6k1/8/8/8 w - - 1 12",
           "fenAfter": "8/3P4/8/4K3/6k1/8/8/8 b - - 2 12",
-          "coachText": "Ke5 continues improving the king's position, tightening the net around Black's king. Play Ke5."
+          "coachText": "Herding Black's king away from anywhere useful. Play Ke5."
         },
         {
           "ply": 24,
@@ -224,7 +224,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/8/4K3/8/5k2/8/8 w - - 3 13",
           "fenAfter": "3Q4/8/8/4K3/8/5k2/8/8 b - - 0 13",
-          "coachText": "d8=Q promotes — the point of the whole manoeuvre, finally realised. Play d8=Q."
+          "coachText": "Queens — the outflank at the start did all the hard work. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -415,7 +415,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/2k5/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "That's the target: e5 is the key square Black's king can't reach in time, and once White's king plants itself there, the pawn on d3 queens by force. Kc4 begins the trip back toward the centre, the first step of a long swing that will eventually curl around toward the kingside. Play Kc4."
+          "coachText": "Blocked head-on again, so the same idea applies: sidestep instead of pushing through. Play Kc4."
         },
         {
           "ply": 2,
@@ -432,7 +432,7 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/1k6/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/1k6/8/1K6/3P4/8/8 b - - 3 2",
-          "coachText": "Kb4 edges further toward b4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover. Play Kb4."
+          "coachText": "Another step along the rank, widening the threat. Play Kb4."
         },
         {
           "ply": 4,
@@ -449,7 +449,7 @@
           "moveUci": "b4a5",
           "fenBefore": "8/k7/8/8/1K6/3P4/8/8 w - - 4 3",
           "fenAfter": "8/k7/8/K7/8/3P4/8/8 b - - 5 3",
-          "coachText": "Ka5 keeps circling around toward a5, since going wide is the only way past a king holding the direct route. Play Ka5."
+          "coachText": "Continuing to probe both sides at once. Play Ka5."
         },
         {
           "ply": 6,
@@ -466,7 +466,7 @@
           "moveUci": "a5b6",
           "fenBefore": "k7/8/8/K7/8/3P4/8/8 w - - 6 4",
           "fenAfter": "k7/8/1K6/8/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kb6 answers by continuing the swing toward b6, aiming at a key square Black's king can't also guard. Play Kb6."
+          "coachText": "Black's king has to keep choosing which side to defend. Play Kb6."
         },
         {
           "ply": 8,
@@ -483,7 +483,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/1K6/8/8/3P4/8/8 w - - 8 5",
           "fenAfter": "1k6/8/1K6/8/3P4/8/8/8 b - - 0 5",
-          "coachText": "d4 takes the free tempo to move the pawn a square closer to home. Play d4."
+          "coachText": "With some ground gained, the pawn can get moving. Play d4."
         },
         {
           "ply": 10,
@@ -500,7 +500,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/8/3P4/8/8/8 w - - 1 6",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 2 6",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Cutting toward the pawn's own file now. Play Kc6."
         },
         {
           "ply": 12,
@@ -517,7 +517,7 @@
           "moveUci": "c6d6",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 3 7",
           "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 4 7",
-          "coachText": "Kd6 does the same, continuing to close things out. Play Kd6."
+          "coachText": "One more step, tightening the net. Play Kd6."
         },
         {
           "ply": 14,
@@ -534,7 +534,7 @@
           "moveUci": "d4d5",
           "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 5 8",
           "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pushing on. Play d5."
         },
         {
           "ply": 16,
@@ -551,7 +551,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 1 9",
           "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 2 9",
-          "coachText": "Kd7 moves the king onward to help usher the pawn the rest of the way. Play Kd7."
+          "coachText": "Escorting the pawn's path. Play Kd7."
         },
         {
           "ply": 18,
@@ -568,7 +568,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/1k6/3P4/8/8/8/8 w - - 3 10",
           "fenAfter": "8/8/1k1K4/3P4/8/8/8/8 b - - 4 10",
-          "coachText": "Kd6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kd6."
+          "coachText": "Back toward the centre, keeping Black's options limited. Play Kd6."
         },
         {
           "ply": 20,
@@ -585,7 +585,7 @@
           "moveUci": "d6e7",
           "fenBefore": "8/8/3K4/1k1P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/4K3/8/1k1P4/8/8/8/8 b - - 6 11",
-          "coachText": "Ke7 moves the king onward to help usher the pawn the rest of the way. Play Ke7."
+          "coachText": "Herding the king further away. Play Ke7."
         },
         {
           "ply": 22,
@@ -602,7 +602,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/k7/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "8/4K3/k2P4/8/8/8/8/8 b - - 0 12",
-          "coachText": "d6 pushes it forward — one step closer to the queen. Play d6."
+          "coachText": "Pawn advances again. Play d6."
         },
         {
           "ply": 24,
@@ -619,7 +619,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k2K3/3P4/8/8/8/8/8 w - - 1 13",
           "fenAfter": "8/1k1PK3/8/8/8/8/8/8 b - - 0 13",
-          "coachText": "d7 advances the pawn again, since the king already has everything covered. Play d7."
+          "coachText": "One step from home. Play d7."
         },
         {
           "ply": 26,
@@ -636,7 +636,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 1 14",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 14",
-          "coachText": "d8=Q promotes the pawn, ending the technical part of the game. Play d8=Q."
+          "coachText": "Queens — a longer manoeuvre, but the same outflanking idea throughout. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -715,7 +715,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/4k3/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "c5 is therefore the square to aim for — once White's king gets there, the pawn queens no matter what Black tries. Kc4 starts that journey, heading toward the centre before curling in on c5 itself. Play Kc4."
+          "coachText": "Black's king sits right in front of where the pawn wants to go — time to go around rather than through. Play Kc4."
         },
         {
           "ply": 2,
@@ -732,7 +732,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/8/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 3 2",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "One more step along the flank. Play Kc5."
         },
         {
           "ply": 4,
@@ -749,7 +749,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kc6 moves the king onward to help usher the pawn the rest of the way. Play Kc6."
+          "coachText": "Continuing to press from the side. Play Kc6."
         },
         {
           "ply": 6,
@@ -766,7 +766,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "Black's king shifts too, trying to keep pace. Play Kc5."
         },
         {
           "ply": 8,
@@ -783,7 +783,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "Testing the other direction now — that's the whole point of an outflank, keep both options open. Play Kd5."
         },
         {
           "ply": 10,
@@ -800,7 +800,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/3K4/3P1k2/8/8/8 b - - 0 6",
-          "coachText": "d4 pushes it forward — one step closer to the queen. Play d4."
+          "coachText": "With the king centralised, the pawn can start moving. Play d4."
         },
         {
           "ply": 12,
@@ -817,7 +817,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 1 7",
           "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 2 7",
-          "coachText": "Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour. Play Kd6."
+          "coachText": "Following up the advance. Play Kd6."
         },
         {
           "ply": 14,
@@ -834,7 +834,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/3K2k1/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "8/8/6k1/4K3/3P4/8/8/8 b - - 4 8",
-          "coachText": "Ke5 advances the king further, clearing the way for the pawn's next steps. Play Ke5."
+          "coachText": "Continuing to squeeze Black's king back. Play Ke5."
         },
         {
           "ply": 16,
@@ -851,7 +851,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/7k/8/4K3/3P4/8/8/8 w - - 5 9",
           "fenAfter": "8/7k/8/3PK3/8/8/8/8 b - - 0 9",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 18,
@@ -868,7 +868,7 @@
           "moveUci": "d5d6",
           "fenBefore": "6k1/8/8/3PK3/8/8/8/8 w - - 1 10",
           "fenAfter": "6k1/8/3P4/4K3/8/8/8/8 b - - 0 10",
-          "coachText": "d6 advances the pawn again, since the king already has everything covered. Play d6."
+          "coachText": "One more step. Play d6."
         },
         {
           "ply": 20,
@@ -885,7 +885,7 @@
           "moveUci": "e5f6",
           "fenBefore": "5k2/8/3P4/4K3/8/8/8/8 w - - 1 11",
           "fenAfter": "5k2/8/3P1K2/8/8/8/8/8 b - - 2 11",
-          "coachText": "Kf6 does the same, continuing to close things out. Play Kf6."
+          "coachText": "Cutting off the escape route. Play Kf6."
         },
         {
           "ply": 22,
@@ -902,7 +902,7 @@
           "moveUci": "f6e6",
           "fenBefore": "4k3/8/3P1K2/8/8/8/8/8 w - - 3 12",
           "fenAfter": "4k3/8/3PK3/8/8/8/8/8 b - - 4 12",
-          "coachText": "Ke6 keeps making progress — the result was decided once the key square was secured. Play Ke6."
+          "coachText": "Herding the king toward the corner. Play Ke6."
         },
         {
           "ply": 24,
@@ -919,7 +919,7 @@
           "moveUci": "d6d7",
           "fenBefore": "3k4/8/3PK3/8/8/8/8/8 w - - 5 13",
           "fenAfter": "3k4/3P4/4K3/8/8/8/8/8 b - - 0 13",
-          "coachText": "d7 advances the pawn again, since the king already has everything covered. Play d7."
+          "coachText": "One square left. Play d7."
         },
         {
           "ply": 26,
@@ -936,7 +936,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/2kP4/4K3/8/8/8/8/8 w - - 1 14",
           "fenAfter": "8/2kPK3/8/8/8/8/8/8 b - - 2 14",
-          "coachText": "Ke7 keeps making progress — the result was decided once the key square was secured. Play Ke7."
+          "coachText": "Guarding the queening square before cashing in. Play Ke7."
         },
         {
           "ply": 28,
@@ -953,7 +953,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3PK3/2k5/8/8/8/8/8 w - - 3 15",
           "fenAfter": "3Q4/4K3/2k5/8/8/8/8/8 b - - 0 15",
-          "coachText": "d8=Q promotes the pawn, ending the technical part of the game. Play d8=Q."
+          "coachText": "Queens — the outflank at moves 9-11 is what made all of this possible. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1144,7 +1144,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/3k4/2K5/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "The kings start almost on top of each other, White on c5 and Black right there on d6 — and from d6, Black's king actually covers all three key squares in front of the pawn: c5, d5 and e5 alike. Play Kd4."
+          "coachText": "Straight opposition again — the fix is always the same: don't push through it, go around it. Play Kd4."
         },
         {
           "ply": 2,
@@ -1161,7 +1161,7 @@
           "moveUci": "d4e4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 3 2",
-          "coachText": "Ke4 continues the outflanking march toward e4, aiming for the key square Black just left uncovered. Play Ke4."
+          "coachText": "Probing the kingside first. Play Ke4."
         },
         {
           "ply": 4,
@@ -1178,7 +1178,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/3k4/8/8/4K3/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/4K3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Ke5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Ke5."
+          "coachText": "One more step along this flank. Play Ke5."
         },
         {
           "ply": 6,
@@ -1195,7 +1195,7 @@
           "moveUci": "e5e4",
           "fenBefore": "4k3/8/8/4K3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "4k3/8/8/8/4K3/3P4/8/8 b - - 7 4",
-          "coachText": "Ke4 presses on toward the pawn's path — every route from here leads to the same result. Play Ke4."
+          "coachText": "Back to test the other side — Black's king can't guard both forever. Play Ke4."
         },
         {
           "ply": 8,
@@ -1212,7 +1212,7 @@
           "moveUci": "e4d4",
           "fenBefore": "3k4/8/8/8/4K3/3P4/8/8 w - - 8 5",
           "fenAfter": "3k4/8/8/8/3K4/3P4/8/8 b - - 9 5",
-          "coachText": "Kd4 continues improving the king's position, tightening the net around Black's king. Play Kd4."
+          "coachText": "Trying the queenside instead now. Play Kd4."
         },
         {
           "ply": 10,
@@ -1229,7 +1229,7 @@
           "moveUci": "d4e5",
           "fenBefore": "4k3/8/8/8/3K4/3P4/8/8 w - - 10 6",
           "fenAfter": "4k3/8/8/4K3/8/3P4/8/8 b - - 11 6",
-          "coachText": "Ke5 takes that key square, and the technique from here is simply to escort the pawn home. Play Ke5."
+          "coachText": "Continuing the switch. Play Ke5."
         },
         {
           "ply": 12,
@@ -1246,7 +1246,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/4k3/8/4K3/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/4K3/3P4/8/8/8 b - - 0 7",
-          "coachText": "d4 pushes it forward — one step closer to the queen. Play d4."
+          "coachText": "With the outflanking groundwork done, the pawn finally gets moving. Play d4."
         },
         {
           "ply": 14,
@@ -1263,7 +1263,7 @@
           "moveUci": "e5d6",
           "fenBefore": "5k2/8/8/4K3/3P4/8/8/8 w - - 1 8",
           "fenAfter": "5k2/8/3K4/8/3P4/8/8/8 b - - 2 8",
-          "coachText": "Kd6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kd6."
+          "coachText": "Pushing further around the side. Play Kd6."
         },
         {
           "ply": 16,
@@ -1280,7 +1280,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 3 9",
           "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 4 9",
-          "coachText": "Ke6 continues improving the king's position, tightening the net around Black's king. Play Ke6."
+          "coachText": "One more step, tightening the squeeze. Play Ke6."
         },
         {
           "ply": 18,
@@ -1297,7 +1297,7 @@
           "moveUci": "e6d6",
           "fenBefore": "3k4/8/4K3/8/3P4/8/8/8 w - - 5 10",
           "fenAfter": "3k4/8/3K4/8/3P4/8/8/8 b - - 6 10",
-          "coachText": "Kd6 carries on toward the pawn, since nothing here can be defended any more. Play Kd6."
+          "coachText": "Circling back to keep Black's king boxed in. Play Kd6."
         },
         {
           "ply": 20,
@@ -1314,7 +1314,7 @@
           "moveUci": "d6c6",
           "fenBefore": "2k5/8/3K4/8/3P4/8/8/8 w - - 7 11",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 8 11",
-          "coachText": "Kc6 continues improving the king's position, tightening the net around Black's king. Play Kc6."
+          "coachText": "Cutting off the last useful square. Play Kc6."
         },
         {
           "ply": 22,
@@ -1331,7 +1331,7 @@
           "moveUci": "d4d5",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 9 12",
           "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 12",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pawn advances again. Play d5."
         },
         {
           "ply": 24,
@@ -1348,7 +1348,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4k3/2K5/3P4/8/8/8/8 w - - 1 13",
           "fenAfter": "8/4k3/2KP4/8/8/8/8/8 b - - 0 13",
-          "coachText": "d6+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way. Play d6+."
+          "coachText": "Check, forcing the king further away. Play d6+."
         },
         {
           "ply": 26,
@@ -1365,7 +1365,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/2KP1k2/8/8/8/8/8 w - - 1 14",
           "fenAfter": "8/3P4/2K2k2/8/8/8/8/8 b - - 0 14",
-          "coachText": "d7 advances the pawn again, since the king already has everything covered. Play d7."
+          "coachText": "One square left. Play d7."
         },
         {
           "ply": 28,
@@ -1382,7 +1382,7 @@
           "moveUci": "d7d8q",
           "fenBefore": "8/3P4/2K5/6k1/8/8/8/8 w - - 1 15",
           "fenAfter": "3Q4/8/2K5/6k1/8/8/8/8 b - - 0 15",
-          "coachText": "d8=Q+ promotes — the point of the whole manoeuvre, finally realised. Play d8=Q+."
+          "coachText": "Queens with check to finish. Play d8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1510,7 +1510,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/4k3/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "This is a winning pawn ending: White's king starts on b3, well back on the queenside, while Black's king already occupies e5 itself — one of the three key squares outright, and close enough that White's king can never even approach d5 without walking into an illegal adjacency. Play Kc4."
+          "coachText": "A genuinely patient one — expect plenty of back-and-forth probing before either side commits. Play Kc4."
         },
         {
           "ply": 2,
@@ -1527,7 +1527,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 continues sliding the king toward d4, working around the side to reach one of those key squares. Play Kd4."
+          "coachText": "Testing the kingside approach. Play Kd4."
         },
         {
           "ply": 4,
@@ -1544,7 +1544,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 5 3",
-          "coachText": "Kc4 continues the outflanking march toward c4, aiming for the key square Black just left uncovered. Play Kc4."
+          "coachText": "Back toward the queenside — keeping Black guessing which flank matters. Play Kc4."
         },
         {
           "ply": 6,
@@ -1561,7 +1561,7 @@
           "moveUci": "c4d5",
           "fenBefore": "8/3k4/8/8/2K5/3P4/8/8 w - - 6 4",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kd5 takes that key square, and the technique from here is simply to escort the pawn home. Play Kd5."
+          "coachText": "One more step, still probing. Play Kd5."
         },
         {
           "ply": 8,
@@ -1578,7 +1578,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/2k5/4K3/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Ke6 continues shepherding things forward, since the technique from here is just careful escorting. Play Ke6."
+          "coachText": "Continuing to press from the kingside. Play Ke6."
         },
         {
           "ply": 10,
@@ -1595,7 +1595,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/1k2K3/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/1k6/5K2/8/3P4/8/8 b - - 11 6",
-          "coachText": "Kf5 carries on toward the pawn, since nothing here can be defended any more. Play Kf5."
+          "coachText": "Testing further round. Play Kf5."
         },
         {
           "ply": 12,
@@ -1612,7 +1612,7 @@
           "moveUci": "f5e6",
           "fenBefore": "8/8/8/1k3K2/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/4K3/1k6/8/3P4/8/8 b - - 13 7",
-          "coachText": "Ke6 continues improving the king's position, tightening the net around Black's king. Play Ke6."
+          "coachText": "Circling back toward the centre. Play Ke6."
         },
         {
           "ply": 14,
@@ -1629,7 +1629,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/2k5/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 15 8",
-          "coachText": "Ke5 takes that key square, and the technique from here is simply to escort the pawn home. Play Ke5."
+          "coachText": "Another probe. Play Ke5."
         },
         {
           "ply": 16,
@@ -1646,7 +1646,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/1k6/4K3/8/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/1k6/8/3K4/3P4/8/8 b - - 17 9",
-          "coachText": "Kd4 continues shepherding things forward, since the technique from here is just careful escorting. Play Kd4."
+          "coachText": "Trying the queenside once more. Play Kd4."
         },
         {
           "ply": 18,
@@ -1663,7 +1663,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/2k5/8/3K4/3P4/8/8 w - - 18 10",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 19 10",
-          "coachText": "Ke5 takes that key square, and the technique from here is simply to escort the pawn home. Play Ke5."
+          "coachText": "Back to the kingside — patience really is the whole lesson here. Play Ke5."
         },
         {
           "ply": 20,
@@ -1680,7 +1680,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2k1K3/8/3P4/8/8 w - - 20 11",
           "fenAfter": "8/8/8/2k1K3/3P4/8/8/8 b - - 0 11",
-          "coachText": "d4+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way. Play d4+."
+          "coachText": "With enough ground finally gained, the pawn moves, with check. Play d4+."
         },
         {
           "ply": 22,
@@ -1697,7 +1697,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 1 12",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 2 12",
-          "coachText": "Kd5 carries on toward the pawn, since nothing here can be defended any more. Play Kd5."
+          "coachText": "Following up. Play Kd5."
         },
         {
           "ply": 24,
@@ -1714,7 +1714,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/k2K4/3P4/8/8/8 w - - 3 13",
           "fenAfter": "8/8/8/k1K5/3P4/8/8/8 b - - 4 13",
-          "coachText": "Kc5 continues improving the king's position, tightening the net around Black's king. Play Kc5."
+          "coachText": "One more step. Play Kc5."
         },
         {
           "ply": 26,
@@ -1731,7 +1731,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/2K5/k2P4/8/8/8 w - - 5 14",
           "fenAfter": "8/8/8/2KP4/k7/8/8/8 b - - 0 14",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 28,
@@ -1748,7 +1748,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/k1KP4/8/8/8/8 w - - 1 15",
           "fenAfter": "8/8/2K5/k2P4/8/8/8/8 b - - 2 15",
-          "coachText": "Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc6."
+          "coachText": "Escorting it home. Play Kc6."
         },
         {
           "ply": 30,
@@ -1947,7 +1947,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/2k5/8/8/1K1P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Kc4 begins the march toward the centre, the first leg of a trip that will eventually swing around to the kingside where Black's king can't follow in time. Kc4 gets things moving in the right direction. Play Kc4."
+          "coachText": "Another long probing battle — Black's king has room to manoeuvre, so don't expect a quick resolution. Play Kc4."
         },
         {
           "ply": 2,
@@ -1964,7 +1964,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 continues the outflanking march toward d4, aiming for the key square Black just left uncovered. Play Kd4."
+          "coachText": "Testing the kingside. Play Kd4."
         },
         {
           "ply": 4,
@@ -1981,7 +1981,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kd5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kd5."
+          "coachText": "One more step that way. Play Kd5."
         },
         {
           "ply": 6,
@@ -1998,7 +1998,7 @@
           "moveUci": "d5c5",
           "fenBefore": "4k3/8/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "4k3/8/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kc5 carries on toward the pawn, since nothing here can be defended any more. Play Kc5."
+          "coachText": "Trying the queenside instead. Play Kc5."
         },
         {
           "ply": 8,
@@ -2015,7 +2015,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kd5 continues improving the king's position, tightening the net around Black's king. Play Kd5."
+          "coachText": "Back to the centre. Play Kd5."
         },
         {
           "ply": 10,
@@ -2032,7 +2032,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 b - - 11 6",
-          "coachText": "Kc4 presses on toward the pawn's path — every route from here leads to the same result. Play Kc4."
+          "coachText": "Retreating a touch — sometimes stepping back is what actually makes progress here. Play Kc4."
         },
         {
           "ply": 12,
@@ -2049,7 +2049,7 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/5k2/8/2K5/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/5k2/8/8/1K1P4/8/8 b - - 13 7",
-          "coachText": "Kb3 continues improving the king's position, tightening the net around Black's king. Play Kb3."
+          "coachText": "Widening the search for a way through. Play Kb3."
         },
         {
           "ply": 14,
@@ -2066,7 +2066,7 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/4k3/8/1K1P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 15 8",
-          "coachText": "Kc4 carries on toward the pawn, since nothing here can be defended any more. Play Kc4."
+          "coachText": "Back toward the centre. Play Kc4."
         },
         {
           "ply": 16,
@@ -2083,7 +2083,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/5k2/2K5/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/8/5k2/2KP4/8/8/8 b - - 0 9",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With enough space finally cleared, the pawn advances. Play d4."
         },
         {
           "ply": 18,
@@ -2100,7 +2100,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/5k2/8/2KP4/8/8/8 w - - 1 10",
           "fenAfter": "8/8/5k2/2K5/3P4/8/8/8 b - - 2 10",
-          "coachText": "Kc5 carries on toward the pawn, since nothing here can be defended any more. Play Kc5."
+          "coachText": "Continuing to press. Play Kc5."
         },
         {
           "ply": 20,
@@ -2117,7 +2117,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/6k1/2K5/3P4/8/8/8 w - - 3 11",
           "fenAfter": "8/8/6k1/1K6/3P4/8/8/8 b - - 4 11",
-          "coachText": "Kb5 continues improving the king's position, tightening the net around Black's king. Play Kb5."
+          "coachText": "One more step along the flank. Play Kb5."
         },
         {
           "ply": 22,
@@ -2134,7 +2134,7 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/5k2/1K6/3P4/8/8/8 w - - 5 12",
           "fenAfter": "8/8/1K3k2/8/3P4/8/8/8 b - - 6 12",
-          "coachText": "Kb6 carries on toward the pawn, since nothing here can be defended any more. Play Kb6."
+          "coachText": "Squeezing Black's king back. Play Kb6."
         },
         {
           "ply": 24,
@@ -2151,7 +2151,7 @@
           "moveUci": "b6c6",
           "fenBefore": "8/4k3/1K6/8/3P4/8/8/8 w - - 7 13",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 8 13",
-          "coachText": "Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc6."
+          "coachText": "Cutting off the approach entirely. Play Kc6."
         },
         {
           "ply": 26,
@@ -2168,7 +2168,7 @@
           "moveUci": "c6c7",
           "fenBefore": "5k2/8/2K5/8/3P4/8/8/8 w - - 9 14",
           "fenAfter": "5k2/2K5/8/8/3P4/8/8/8 b - - 10 14",
-          "coachText": "Kc7 presses on toward the pawn's path — every route from here leads to the same result. Play Kc7."
+          "coachText": "Nearly there. Play Kc7."
         },
         {
           "ply": 28,
@@ -2185,7 +2185,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K2k2/8/8/3P4/8/8/8 w - - 11 15",
           "fenAfter": "8/1K3k2/8/8/3P4/8/8/8 b - - 12 15",
-          "coachText": "Kb7 continues improving the king's position, tightening the net around Black's king. Play Kb7."
+          "coachText": "Last step before the pawn's route is finally clear. Play Kb7."
         },
         {
           "ply": 30,
@@ -2328,7 +2328,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/4k3/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "White's king starts on b4, and Black's king is already sitting on e5, one of the key squares, while also making d5 unreachable for White by adjacency — but this is a winning position for White all the same. That leaves c5 as the only door in. Play Kc5."
+          "coachText": "Heading toward the kingside flank first. Play Kc5."
         },
         {
           "ply": 2,
@@ -2345,7 +2345,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Kc6 continues shepherding things forward, since the technique from here is just careful escorting. Play Kc6."
+          "coachText": "One more step. Play Kc6."
         },
         {
           "ply": 4,
@@ -2362,7 +2362,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/4k3/2K5/8/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 0 3",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With the king committed, the pawn can move. Play d4."
         },
         {
           "ply": 6,
@@ -2379,7 +2379,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 1 4",
           "fenAfter": "8/8/5k2/3K4/3P4/8/8/8 b - - 2 4",
-          "coachText": "Kd5 continues shepherding things forward, since the technique from here is just careful escorting. Play Kd5."
+          "coachText": "Continuing around this side. Play Kd5."
         },
         {
           "ply": 8,
@@ -2396,7 +2396,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/6k1/8/3K4/3P4/8/8/8 w - - 3 5",
           "fenAfter": "8/6k1/8/4K3/3P4/8/8/8 b - - 4 5",
-          "coachText": "Ke5 carries on toward the pawn, since nothing here can be defended any more. Play Ke5."
+          "coachText": "Pressing further. Play Ke5."
         },
         {
           "ply": 10,
@@ -2413,7 +2413,7 @@
           "moveUci": "e5e6",
           "fenBefore": "6k1/8/8/4K3/3P4/8/8/8 w - - 5 6",
           "fenAfter": "6k1/8/4K3/8/3P4/8/8/8 b - - 6 6",
-          "coachText": "Ke6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Ke6."
+          "coachText": "One more square, right up against Black's defence. Play Ke6."
         },
         {
           "ply": 12,
@@ -2430,7 +2430,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/7k/4K3/8/3P4/8/8/8 w - - 7 7",
           "fenAfter": "8/7k/8/3K4/3P4/8/8/8 b - - 8 7",
-          "coachText": "Kd5 presses on toward the pawn's path — every route from here leads to the same result. Play Kd5."
+          "coachText": "Trying a different angle now. Play Kd5."
         },
         {
           "ply": 14,
@@ -2447,7 +2447,7 @@
           "moveUci": "d5c4",
           "fenBefore": "6k1/8/8/3K4/3P4/8/8/8 w - - 9 8",
           "fenAfter": "6k1/8/8/8/2KP4/8/8/8 b - - 10 8",
-          "coachText": "Kc4 continues improving the king's position, tightening the net around Black's king. Play Kc4."
+          "coachText": "Testing the queenside instead — keep both flanks in play. Play Kc4."
         },
         {
           "ply": 16,
@@ -2464,7 +2464,7 @@
           "moveUci": "c4b5",
           "fenBefore": "8/6k1/8/8/2KP4/8/8/8 w - - 11 9",
           "fenAfter": "8/6k1/8/1K6/3P4/8/8/8 b - - 12 9",
-          "coachText": "Kb5 carries on toward the pawn, since nothing here can be defended any more. Play Kb5."
+          "coachText": "One more step. Play Kb5."
         },
         {
           "ply": 18,
@@ -2481,7 +2481,7 @@
           "moveUci": "b5c4",
           "fenBefore": "5k2/8/8/1K6/3P4/8/8/8 w - - 13 10",
           "fenAfter": "5k2/8/8/8/2KP4/8/8/8 b - - 14 10",
-          "coachText": "Kc4 continues improving the king's position, tightening the net around Black's king. Play Kc4."
+          "coachText": "Back toward the centre. Play Kc4."
         },
         {
           "ply": 20,
@@ -2498,7 +2498,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/4k3/8/8/2KP4/8/8/8 w - - 15 11",
           "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 b - - 16 11",
-          "coachText": "Kc5 carries on toward the pawn, since nothing here can be defended any more. Play Kc5."
+          "coachText": "Continuing to probe. Play Kc5."
         },
         {
           "ply": 22,
@@ -2515,7 +2515,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/3P4/8/8/8 w - - 17 12",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 18 12",
-          "coachText": "Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc6."
+          "coachText": "One more square. Play Kc6."
         },
         {
           "ply": 24,
@@ -2532,7 +2532,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 w - - 19 13",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 0 13",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "With Black's king finally out of position, the pawn advances again. Play d5."
         },
         {
           "ply": 26,
@@ -2549,7 +2549,7 @@
           "moveUci": "c6b5",
           "fenBefore": "5k2/8/2K5/3P4/8/8/8/8 w - - 1 14",
           "fenAfter": "5k2/8/8/1K1P4/8/8/8/8 b - - 2 14",
-          "coachText": "Kb5 continues shepherding things forward, since the technique from here is just careful escorting. Play Kb5."
+          "coachText": "Circling round to finish the job. Play Kb5."
         },
         {
           "ply": 28,
@@ -2566,7 +2566,7 @@
           "moveUci": "b5c6",
           "fenBefore": "8/4k3/8/1K1P4/8/8/8/8 w - - 3 15",
           "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 4 15",
-          "coachText": "Kc6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc6."
+          "coachText": "Last king move before the pawn's path is clear. Play Kc6."
         },
         {
           "ply": 30,
@@ -2765,7 +2765,7 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Kc4 starts the walk back toward the centre, the beginning of a swing that will eventually curl around to the kingside and claim that key square. Kc4 sets that plan in motion. Play Kc4."
+          "coachText": "Testing the kingside first. Play Kc4."
         },
         {
           "ply": 2,
@@ -2782,7 +2782,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 presses on toward d4, widening the gap Black has to cover. Play Kd4."
+          "coachText": "One more step. Play Kd4."
         },
         {
           "ply": 4,
@@ -2799,7 +2799,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/4k3/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/4k3/8/8/2K5/3P4/8/8 b - - 5 3",
-          "coachText": "Kc4 continues sliding the king toward c4, working around the side to reach one of those key squares. Play Kc4."
+          "coachText": "Back toward the queenside — this one takes a real search for the right side to go around. Play Kc4."
         },
         {
           "ply": 6,
@@ -2816,7 +2816,7 @@
           "moveUci": "c4b5",
           "fenBefore": "3k4/8/8/8/2K5/3P4/8/8 w - - 6 4",
           "fenAfter": "3k4/8/8/1K6/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kb5 continues the outflanking march toward b5, aiming for the key square Black just left uncovered. Play Kb5."
+          "coachText": "Trying that flank instead. Play Kb5."
         },
         {
           "ply": 8,
@@ -2833,7 +2833,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/2k5/8/1K6/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/2k5/8/2K5/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kc5 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc5."
+          "coachText": "Continuing to press. Play Kc5."
         },
         {
           "ply": 10,
@@ -2850,7 +2850,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 11 6",
-          "coachText": "Kd5 continues improving the king's position, tightening the net around Black's king. Play Kd5."
+          "coachText": "One more square. Play Kd5."
         },
         {
           "ply": 12,
@@ -2867,7 +2867,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 13 7",
-          "coachText": "Kc5 carries on toward the pawn, since nothing here can be defended any more. Play Kc5."
+          "coachText": "Back toward the centre. Play Kc5."
         },
         {
           "ply": 14,
@@ -2884,7 +2884,7 @@
           "moveUci": "c5d6",
           "fenBefore": "8/8/5k2/2K5/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/3K1k2/8/8/3P4/8/8 b - - 15 8",
-          "coachText": "Kd6 continues shepherding things forward, since the technique from here is just careful escorting. Play Kd6."
+          "coachText": "Pressing from the kingside now. Play Kd6."
         },
         {
           "ply": 16,
@@ -2901,7 +2901,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K4/5k2/8/3P4/8/8 w - - 16 9",
           "fenAfter": "8/8/2K5/5k2/8/3P4/8/8 b - - 17 9",
-          "coachText": "Kc6 carries on toward the pawn, since nothing here can be defended any more. Play Kc6."
+          "coachText": "Circling further. Play Kc6."
         },
         {
           "ply": 18,
@@ -2918,7 +2918,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 19 10",
-          "coachText": "Kc5 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc5."
+          "coachText": "One more probe. Play Kc5."
         },
         {
           "ply": 20,
@@ -2935,7 +2935,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 20 11",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 21 11",
-          "coachText": "Kc6 presses on toward the pawn's path — every route from here leads to the same result. Play Kc6."
+          "coachText": "Continuing the search. Play Kc6."
         },
         {
           "ply": 22,
@@ -2952,7 +2952,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/5k2/2K5/8/8/3P4/8/8 w - - 22 12",
           "fenAfter": "8/1K3k2/8/8/8/3P4/8/8 b - - 23 12",
-          "coachText": "Kb7 continues improving the king's position, tightening the net around Black's king. Play Kb7."
+          "coachText": "Cutting off another escape square. Play Kb7."
         },
         {
           "ply": 24,
@@ -2969,7 +2969,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/1K6/5k2/8/8/3P4/8/8 w - - 24 13",
           "fenAfter": "8/1K6/5k2/8/3P4/8/8/8 b - - 0 13",
-          "coachText": "d4 advances the pawn again, since the king already has everything covered. Play d4."
+          "coachText": "With enough ground gained, the pawn finally moves. Play d4."
         },
         {
           "ply": 26,
@@ -2986,7 +2986,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/4k3/8/3P4/8/8/8 w - - 1 14",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 2 14",
-          "coachText": "Kc6 lands the king right there, on one of the key squares in front of the pawn — from here the promotion can no longer be stopped. Play Kc6."
+          "coachText": "Back to the centre to escort it. Play Kc6."
         },
         {
           "ply": 28,
@@ -3003,7 +3003,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/5k2/3P4/8/8/8 w - - 3 15",
           "fenAfter": "8/8/8/2K2k2/3P4/8/8/8 b - - 4 15",
-          "coachText": "Kc5 presses on toward the pawn's path — every route from here leads to the same result. Play Kc5."
+          "coachText": "One more step before the pawn's route opens up. Play Kc5."
         },
         {
           "ply": 30,
@@ -3160,7 +3160,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Only c5 is left open. Kc5 heads directly for it: with Black's king pinned to the kingside key squares, there's nothing to stop White's king from claiming the other side. Play Kc5."
+          "coachText": "Heading toward the kingside. Play Kc5."
         },
         {
           "ply": 2,
@@ -3177,7 +3177,7 @@
           "moveUci": "c5b4",
           "fenBefore": "8/8/8/2K5/5k2/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1K3k2/3P4/8/8 b - - 3 2",
-          "coachText": "Kb4 advances the king further, clearing the way for the pawn's next steps. Play Kb4."
+          "coachText": "One more step that way. Play Kb4."
         },
         {
           "ply": 4,
@@ -3194,7 +3194,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/5k2/1K6/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/8/2K2k2/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour. Play Kc5."
+          "coachText": "Back toward the centre. Play Kc5."
         },
         {
           "ply": 6,
@@ -3211,7 +3211,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K3k1/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/6k1/3K4/3P4/8/8 b - - 7 4",
-          "coachText": "Kd4 advances the king further, clearing the way for the pawn's next steps. Play Kd4."
+          "coachText": "Testing the other flank. Play Kd4."
         },
         {
           "ply": 8,
@@ -3228,7 +3228,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/5k2/3K4/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kd5 arrives on d5, one of the key squares, which settles the whole position in White's favour. Play Kd5."
+          "coachText": "Pressing further. Play Kd5."
         },
         {
           "ply": 10,
@@ -3245,7 +3245,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/8/8/3K4/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/2K2k2/3P4/8/8 b - - 11 6",
-          "coachText": "Kc4 advances the king further, clearing the way for the pawn's next steps. Play Kc4."
+          "coachText": "Back to the queenside. Play Kc4."
         },
         {
           "ply": 12,
@@ -3262,7 +3262,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/8/2K5/3Pk3/8/8 w - - 12 7",
           "fenAfter": "8/8/8/8/2KP4/4k3/8/8 b - - 0 7",
-          "coachText": "d4 pushes it forward — one step closer to the queen. Play d4."
+          "coachText": "With Black's king pushed off balance, the pawn moves. Play d4."
         },
         {
           "ply": 14,
@@ -3279,7 +3279,7 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/8/8/2KP1k2/8/8/8 w - - 1 8",
           "fenAfter": "8/8/8/8/3P1k2/2K5/8/8 b - - 2 8",
-          "coachText": "Kc3 keeps making progress — the result was decided once the key square was secured. Play Kc3."
+          "coachText": "Continuing the squeeze. Play Kc3."
         },
         {
           "ply": 16,
@@ -3296,7 +3296,7 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/8/5k2/3P4/2K5/8/8 w - - 3 9",
           "fenAfter": "8/8/8/5k2/1K1P4/8/8/8 b - - 4 9",
-          "coachText": "Kb4 does the same, continuing to close things out. Play Kb4."
+          "coachText": "One more step. Play Kb4."
         },
         {
           "ply": 18,
@@ -3313,7 +3313,7 @@
           "moveUci": "b4c5",
           "fenBefore": "8/8/8/8/1K1Pk3/8/8/8 w - - 5 10",
           "fenAfter": "8/8/8/2K5/3Pk3/8/8/8 b - - 6 10",
-          "coachText": "Kc5 keeps making progress — the result was decided once the key square was secured. Play Kc5."
+          "coachText": "Pressing from this side now. Play Kc5."
         },
         {
           "ply": 20,
@@ -3330,7 +3330,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/2K5/3P4/3k4/8/8 w - - 7 11",
           "fenAfter": "8/8/8/2KP4/8/3k4/8/8 b - - 0 11",
-          "coachText": "d5 advances the pawn again, since the king already has everything covered. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 22,
@@ -3347,7 +3347,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/8/2KP4/8/8/2k5/8 w - - 1 12",
           "fenAfter": "8/8/8/3P4/2K5/8/2k5/8 b - - 2 12",
-          "coachText": "Kc4 keeps making progress — the result was decided once the key square was secured. Play Kc4."
+          "coachText": "Herding Black's king toward the corner. Play Kc4."
         },
         {
           "ply": 24,
@@ -3364,7 +3364,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/8/3P4/2K5/8/1k6/8 w - - 3 13",
           "fenAfter": "8/8/8/3P4/3K4/8/1k6/8 b - - 4 13",
-          "coachText": "Kd4 does the same, continuing to close things out. Play Kd4."
+          "coachText": "One more square. Play Kd4."
         },
         {
           "ply": 26,
@@ -3381,7 +3381,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/3P4/3K4/8/8/1k6 w - - 5 14",
           "fenAfter": "8/8/8/3P4/8/4K3/8/1k6 b - - 6 14",
-          "coachText": "Ke3 keeps making progress — the result was decided once the key square was secured. Play Ke3."
+          "coachText": "Cutting off the last escape. Play Ke3."
         },
         {
           "ply": 28,
@@ -3398,7 +3398,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3P4/8/4K3/8/k7 w - - 7 15",
           "fenAfter": "8/8/3P4/8/8/4K3/8/k7 b - - 0 15",
-          "coachText": "d6 keeps the pawn marching, with nothing left on the board to slow it down. Play d6."
+          "coachText": "Last push before the pawn's route is finally clear. Play d6."
         },
         {
           "ply": 30,
@@ -3597,7 +3597,7 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/4k3/1K6/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Kc4 starts closing the distance, heading toward the centre before turning in on that open key square. Kc4 is simply the first step. Play Kc4."
+          "coachText": "Testing the kingside approach first. Play Kc4."
         },
         {
           "ply": 2,
@@ -3614,7 +3614,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 continues sliding the king toward d4, working around the side to reach one of those key squares. Play Kd4."
+          "coachText": "One more step. Play Kd4."
         },
         {
           "ply": 4,
@@ -3631,7 +3631,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kc5 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc5."
+          "coachText": "Pressing further. Play Kc5."
         },
         {
           "ply": 6,
@@ -3648,7 +3648,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2K1k3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/2K1k3/3P4/8/8/8 b - - 0 4",
-          "coachText": "d4+ pushes forward with check, gaining a tempo while forcing Black's king to react instead of getting in the way. Play d4+."
+          "coachText": "With Black's king committed, the pawn advances with check. Play d4+."
         },
         {
           "ply": 8,
@@ -3665,7 +3665,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/3P4/8/8/8 w - - 1 5",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 2 5",
-          "coachText": "Kc6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc6."
+          "coachText": "Following up. Play Kc6."
         },
         {
           "ply": 10,
@@ -3682,7 +3682,7 @@
           "moveUci": "c6d6",
           "fenBefore": "8/8/2K5/5k2/3P4/8/8/8 w - - 3 6",
           "fenAfter": "8/8/3K4/5k2/3P4/8/8/8 b - - 4 6",
-          "coachText": "Kd6 continues improving the king's position, tightening the net around Black's king. Play Kd6."
+          "coachText": "One more step, tightening the squeeze. Play Kd6."
         },
         {
           "ply": 12,
@@ -3699,7 +3699,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/8/3K1k2/8/3P4/8/8/8 w - - 5 7",
           "fenAfter": "8/8/2K2k2/8/3P4/8/8/8 b - - 6 7",
-          "coachText": "Kc6 carries on toward the pawn, since nothing here can be defended any more. Play Kc6."
+          "coachText": "Back toward the centre. Play Kc6."
         },
         {
           "ply": 14,
@@ -3716,7 +3716,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/4k3/2K5/8/3P4/8/8/8 w - - 7 8",
           "fenAfter": "8/4k3/8/2K5/3P4/8/8/8 b - - 8 8",
-          "coachText": "Kc5 continues shepherding things forward, since the technique from here is just careful escorting. Play Kc5."
+          "coachText": "Circling round. Play Kc5."
         },
         {
           "ply": 16,
@@ -3733,7 +3733,7 @@
           "moveUci": "c5d6",
           "fenBefore": "4k3/8/8/2K5/3P4/8/8/8 w - - 9 9",
           "fenAfter": "4k3/8/3K4/8/3P4/8/8/8 b - - 10 9",
-          "coachText": "Kd6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kd6."
+          "coachText": "Testing another angle. Play Kd6."
         },
         {
           "ply": 18,
@@ -3750,7 +3750,7 @@
           "moveUci": "d6c6",
           "fenBefore": "3k4/8/3K4/8/3P4/8/8/8 w - - 11 10",
           "fenAfter": "3k4/8/2K5/8/3P4/8/8/8 b - - 12 10",
-          "coachText": "Kc6 continues improving the king's position, tightening the net around Black's king. Play Kc6."
+          "coachText": "One more probe. Play Kc6."
         },
         {
           "ply": 20,
@@ -3767,7 +3767,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2K5/8/3P4/8/8/8 w - - 13 11",
           "fenAfter": "4k3/2K5/8/8/3P4/8/8/8 b - - 14 11",
-          "coachText": "Kc7 presses on toward the pawn's path — every route from here leads to the same result. Play Kc7."
+          "coachText": "Cutting off an escape square. Play Kc7."
         },
         {
           "ply": 22,
@@ -3784,7 +3784,7 @@
           "moveUci": "c7b7",
           "fenBefore": "8/2K2k2/8/8/3P4/8/8/8 w - - 15 12",
           "fenAfter": "8/1K3k2/8/8/3P4/8/8/8 b - - 16 12",
-          "coachText": "Kb7 continues improving the king's position, tightening the net around Black's king. Play Kb7."
+          "coachText": "Herding Black's king back. Play Kb7."
         },
         {
           "ply": 24,
@@ -3801,7 +3801,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/4k3/8/3P4/8/8/8 w - - 17 13",
           "fenAfter": "8/8/2K1k3/8/3P4/8/8/8 b - - 18 13",
-          "coachText": "Kc6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc6."
+          "coachText": "Continuing the squeeze. Play Kc6."
         },
         {
           "ply": 26,
@@ -3818,7 +3818,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/8/2K2k2/8/3P4/8/8/8 w - - 19 14",
           "fenAfter": "8/8/5k2/3K4/3P4/8/8/8 b - - 20 14",
-          "coachText": "Kd5 continues shepherding things forward, since the technique from here is just careful escorting. Play Kd5."
+          "coachText": "Nearly there. Play Kd5."
         },
         {
           "ply": 28,
@@ -3835,7 +3835,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K1k2/3P4/8/8/8 w - - 21 15",
           "fenAfter": "8/8/8/2K2k2/3P4/8/8/8 b - - 22 15",
-          "coachText": "Kc5 carries on toward the pawn, since nothing here can be defended any more. Play Kc5."
+          "coachText": "Last step before the pawn's route is clear. Play Kc5."
         },
         {
           "ply": 30,
@@ -4034,7 +4034,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/3k4/8/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "Kd4 brings the king forward to apply pressure and force Black's king to eventually commit to one side, at which point the other key square becomes available. The technique here is about patience: improve first, and let Black's king create the gap. Play Kd4."
+          "coachText": "Heading toward the kingside flank. Play Kd4."
         },
         {
           "ply": 2,
@@ -4051,7 +4051,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/2k5/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Ke5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Ke5."
+          "coachText": "One more step. Play Ke5."
         },
         {
           "ply": 4,
@@ -4068,7 +4068,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "Testing further round. Play Kd5."
         },
         {
           "ply": 6,
@@ -4085,7 +4085,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/2k5/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kc5 keeps making progress — the result was decided once the key square was secured. Play Kc5."
+          "coachText": "Back toward the queenside. Play Kc5."
         },
         {
           "ply": 8,
@@ -4102,7 +4102,7 @@
           "moveUci": "c5c4",
           "fenBefore": "1k6/8/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "1k6/8/8/8/2K5/3P4/8/8 b - - 9 5",
-          "coachText": "Kc4 moves the king onward to help usher the pawn the rest of the way. Play Kc4."
+          "coachText": "Continuing to probe. Play Kc4."
         },
         {
           "ply": 10,
@@ -4119,7 +4119,7 @@
           "moveUci": "c4c5",
           "fenBefore": "2k5/8/8/8/2K5/3P4/8/8 w - - 10 6",
           "fenAfter": "2k5/8/8/2K5/8/3P4/8/8 b - - 11 6",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "One more square. Play Kc5."
         },
         {
           "ply": 12,
@@ -4136,7 +4136,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/2k5/8/2K5/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/2k5/8/2K5/3P4/8/8/8 b - - 0 7",
-          "coachText": "d4 advances the pawn again, since the king already has everything covered. Play d4."
+          "coachText": "With enough ground gained, the pawn moves. Play d4."
         },
         {
           "ply": 14,
@@ -4153,7 +4153,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/3P4/8/8/8 w - - 1 8",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 2 8",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "Following up. Play Kd5."
         },
         {
           "ply": 16,
@@ -4170,7 +4170,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/2k5/8/3K4/3P4/8/8/8 w - - 3 9",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 4 9",
-          "coachText": "Ke5 does the same, continuing to close things out. Play Ke5."
+          "coachText": "Testing the kingside again. Play Ke5."
         },
         {
           "ply": 18,
@@ -4187,7 +4187,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 5 10",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 6 10",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "Back to the centre. Play Kd5."
         },
         {
           "ply": 20,
@@ -4204,7 +4204,7 @@
           "moveUci": "d5e6",
           "fenBefore": "2k5/8/8/3K4/3P4/8/8/8 w - - 7 11",
           "fenAfter": "2k5/8/4K3/8/3P4/8/8/8 b - - 8 11",
-          "coachText": "Ke6 arrives on e6, one of the key squares, which settles the whole position in White's favour. Play Ke6."
+          "coachText": "Cutting toward the far side. Play Ke6."
         },
         {
           "ply": 22,
@@ -4221,7 +4221,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2k5/4K3/8/3P4/8/8/8 w - - 9 12",
           "fenAfter": "8/2k5/4K3/3P4/8/8/8/8 b - - 0 12",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 24,
@@ -4238,7 +4238,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/1k2K3/3P4/8/8/8/8 w - - 1 13",
           "fenAfter": "8/4K3/1k6/3P4/8/8/8/8 b - - 2 13",
-          "coachText": "Ke7 moves the king onward to help usher the pawn the rest of the way. Play Ke7."
+          "coachText": "Herding Black's king back. Play Ke7."
         },
         {
           "ply": 26,
@@ -4255,7 +4255,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/4K3/8/1k1P4/8/8/8/8 w - - 3 14",
           "fenAfter": "8/4K3/3P4/1k6/8/8/8/8 b - - 0 14",
-          "coachText": "d6 keeps the pawn marching, with nothing left on the board to slow it down. Play d6."
+          "coachText": "One more step. Play d6."
         },
         {
           "ply": 28,
@@ -4272,7 +4272,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/4K3/2kP4/8/8/8/8/8 w - - 1 15",
           "fenAfter": "8/3PK3/2k5/8/8/8/8/8 b - - 0 15",
-          "coachText": "d7 pushes it forward — one step closer to the queen. Play d7."
+          "coachText": "Last push before the pawn's path is clear. Play d7."
         },
         {
           "ply": 30,
@@ -4471,7 +4471,7 @@
           "moveUci": "c3c4",
           "fenBefore": "8/8/8/4k3/8/2KP4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/4k3/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "White's king starts on c3, and Black's king already sits on e5, taking one key square and ruling out d5 by adjacency — but the position is winning for White regardless. c5 is the only one left. Play Kc4."
+          "coachText": "Testing the kingside first. Play Kc4."
         },
         {
           "ply": 2,
@@ -4488,7 +4488,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 edges further toward d4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover. Play Kd4."
+          "coachText": "One more step. Play Kd4."
         },
         {
           "ply": 4,
@@ -4505,7 +4505,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/2k5/8/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/8/4K3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Ke5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Ke5."
+          "coachText": "Pressing further round. Play Ke5."
         },
         {
           "ply": 6,
@@ -4522,7 +4522,7 @@
           "moveUci": "e5f5",
           "fenBefore": "8/1k6/8/4K3/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/1k6/8/5K2/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kf5 moves the king onward to help usher the pawn the rest of the way. Play Kf5."
+          "coachText": "Continuing this flank. Play Kf5."
         },
         {
           "ply": 8,
@@ -4539,7 +4539,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/1k6/5K2/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/1k6/5K2/3P4/8/8/8 b - - 0 5",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With Black's king pushed back, the pawn moves. Play d4."
         },
         {
           "ply": 10,
@@ -4556,7 +4556,7 @@
           "moveUci": "f5e5",
           "fenBefore": "8/2k5/8/5K2/3P4/8/8/8 w - - 1 6",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 2 6",
-          "coachText": "Ke5 does the same, continuing to close things out. Play Ke5."
+          "coachText": "Back toward the centre. Play Ke5."
         },
         {
           "ply": 12,
@@ -4573,7 +4573,7 @@
           "moveUci": "e5f6",
           "fenBefore": "1k6/8/8/4K3/3P4/8/8/8 w - - 3 7",
           "fenAfter": "1k6/8/5K2/8/3P4/8/8/8 b - - 4 7",
-          "coachText": "Kf6 keeps making progress — the result was decided once the key square was secured. Play Kf6."
+          "coachText": "One more step. Play Kf6."
         },
         {
           "ply": 14,
@@ -4590,7 +4590,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/k7/5K2/8/3P4/8/8/8 w - - 5 8",
           "fenAfter": "8/k7/8/4K3/3P4/8/8/8 b - - 6 8",
-          "coachText": "Ke5 does the same, continuing to close things out. Play Ke5."
+          "coachText": "Testing again. Play Ke5."
         },
         {
           "ply": 16,
@@ -4607,7 +4607,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/3K4/3P4/8/8/8 b - - 8 9",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "Circling round the other way. Play Kd5."
         },
         {
           "ply": 18,
@@ -4624,7 +4624,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/k2K4/3P4/8/8/8 w - - 9 10",
           "fenAfter": "8/8/8/k3K3/3P4/8/8/8 b - - 10 10",
-          "coachText": "Ke5 does the same, continuing to close things out. Play Ke5."
+          "coachText": "Pressing further. Play Ke5."
         },
         {
           "ply": 20,
@@ -4641,7 +4641,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/1k2K3/3P4/8/8/8 w - - 11 11",
           "fenAfter": "8/8/8/1k1PK3/8/8/8/8 b - - 0 11",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 22,
@@ -4658,7 +4658,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/3PK3/2k5/8/8/8 w - - 1 12",
           "fenAfter": "8/8/8/3P4/2k1K3/8/8/8 b - - 2 12",
-          "coachText": "Ke4 does the same, continuing to close things out. Play Ke4."
+          "coachText": "Herding Black's king. Play Ke4."
         },
         {
           "ply": 24,
@@ -4675,7 +4675,7 @@
           "moveUci": "e4e3",
           "fenBefore": "8/8/8/3P4/4K3/2k5/8/8 w - - 3 13",
           "fenAfter": "8/8/8/3P4/8/2k1K3/8/8 b - - 4 13",
-          "coachText": "Ke3 keeps making progress — the result was decided once the key square was secured. Play Ke3."
+          "coachText": "One more step. Play Ke3."
         },
         {
           "ply": 26,
@@ -4692,7 +4692,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/8/8/3P4/2k5/4K3/8/8 w - - 5 14",
           "fenAfter": "8/8/3P4/8/2k5/4K3/8/8 b - - 0 14",
-          "coachText": "d6 keeps the pawn marching, with nothing left on the board to slow it down. Play d6."
+          "coachText": "Nearly there. Play d6."
         },
         {
           "ply": 28,
@@ -4709,7 +4709,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/8/3P4/2k5/8/4K3/8/8 w - - 1 15",
           "fenAfter": "8/3P4/8/2k5/8/4K3/8/8 b - - 0 15",
-          "coachText": "d7 pushes it forward — one step closer to the queen. Play d7."
+          "coachText": "Last push before the pawn's route opens up. Play d7."
         },
         {
           "ply": 30,
@@ -4908,7 +4908,7 @@
           "moveUci": "c4d4",
           "fenBefore": "8/8/3k4/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/3P4/8/8 b - - 1 1",
-          "coachText": "That means there's nothing to force yet — the plan is to keep improving and wait for Black's king to commit to guarding one side, opening up the other. Kd4 steps forward to add pressure from behind the pawn. Play Kd4."
+          "coachText": "Heading toward the kingside. Play Kd4."
         },
         {
           "ply": 2,
@@ -4925,7 +4925,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 3 2",
-          "coachText": "Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour. Play Kc5."
+          "coachText": "One more step that way. Play Kc5."
         },
         {
           "ply": 4,
@@ -4942,7 +4942,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "Testing further. Play Kd5."
         },
         {
           "ply": 6,
@@ -4959,7 +4959,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/4k3/8/3K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/4k3/8/2K5/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kc5 does the same, continuing to close things out. Play Kc5."
+          "coachText": "Back to this flank once more. Play Kc5."
         },
         {
           "ply": 8,
@@ -4976,7 +4976,7 @@
           "moveUci": "c5d6",
           "fenBefore": "4k3/8/8/2K5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "4k3/8/3K4/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kd6 advances the king further, clearing the way for the pawn's next steps. Play Kd6."
+          "coachText": "Continuing the search for a way through. Play Kd6."
         },
         {
           "ply": 10,
@@ -4993,7 +4993,7 @@
           "moveUci": "d6c5",
           "fenBefore": "8/5k2/3K4/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/5k2/8/2K5/8/3P4/8/8 b - - 11 6",
-          "coachText": "Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour. Play Kc5."
+          "coachText": "Testing the other side. Play Kc5."
         },
         {
           "ply": 12,
@@ -5010,7 +5010,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/4k3/8/2K5/8/3P4/8/8 w - - 12 7",
           "fenAfter": "8/4k3/8/3K4/8/3P4/8/8 b - - 13 7",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "One more probe. Play Kd5."
         },
         {
           "ply": 14,
@@ -5027,7 +5027,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/5k2/8/3K4/8/3P4/8/8 w - - 14 8",
           "fenAfter": "8/5k2/8/3K4/3P4/8/8/8 b - - 0 8",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With enough ground gained, the pawn finally moves. Play d4."
         },
         {
           "ply": 16,
@@ -5044,7 +5044,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/6k1/8/3K4/3P4/8/8/8 w - - 1 9",
           "fenAfter": "8/6k1/8/4K3/3P4/8/8/8 b - - 2 9",
-          "coachText": "Ke5 keeps making progress — the result was decided once the key square was secured. Play Ke5."
+          "coachText": "Following up. Play Ke5."
         },
         {
           "ply": 18,
@@ -5061,7 +5061,7 @@
           "moveUci": "e5d6",
           "fenBefore": "8/5k2/8/4K3/3P4/8/8/8 w - - 3 10",
           "fenAfter": "8/5k2/3K4/8/3P4/8/8/8 b - - 4 10",
-          "coachText": "Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour. Play Kd6."
+          "coachText": "Circling round. Play Kd6."
         },
         {
           "ply": 20,
@@ -5078,7 +5078,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/8/3P4/8/8/8 w - - 5 11",
           "fenAfter": "4k3/8/4K3/8/3P4/8/8/8 b - - 6 11",
-          "coachText": "Ke6 keeps making progress — the result was decided once the key square was secured. Play Ke6."
+          "coachText": "One more step, tightening the squeeze. Play Ke6."
         },
         {
           "ply": 22,
@@ -5095,7 +5095,7 @@
           "moveUci": "e6d7",
           "fenBefore": "5k2/8/4K3/8/3P4/8/8/8 w - - 7 12",
           "fenAfter": "5k2/3K4/8/8/3P4/8/8/8 b - - 8 12",
-          "coachText": "Kd7 moves the king onward to help usher the pawn the rest of the way. Play Kd7."
+          "coachText": "Cutting off an escape square. Play Kd7."
         },
         {
           "ply": 24,
@@ -5112,7 +5112,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K1k2/8/8/3P4/8/8/8 w - - 9 13",
           "fenAfter": "8/5k2/2K5/8/3P4/8/8/8 b - - 10 13",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Herding Black's king back. Play Kc6."
         },
         {
           "ply": 26,
@@ -5129,7 +5129,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K1k3/8/3P4/8/8/8 w - - 11 14",
           "fenAfter": "8/8/4k3/2K5/3P4/8/8/8 b - - 12 14",
-          "coachText": "Kc5 moves the king onward to help usher the pawn the rest of the way. Play Kc5."
+          "coachText": "One more step. Play Kc5."
         },
         {
           "ply": 28,
@@ -5146,7 +5146,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/4k3/8/2K5/3P4/8/8/8 w - - 13 15",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 14 15",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Last king move before the pawn's route is clear. Play Kc6."
         },
         {
           "ply": 30,
@@ -5345,7 +5345,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/4k3/8/2K5/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 1 1",
-          "coachText": "Kc5 heads straight there — with the king already centrally placed, this is one of the more direct routes to a key square, and Black's king simply can't get back in time to contest it. Play Kc5."
+          "coachText": "Heading toward the kingside flank. Play Kc5."
         },
         {
           "ply": 2,
@@ -5362,7 +5362,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/3k4/8/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 3 2",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "One more step. Play Kd5."
         },
         {
           "ply": 4,
@@ -5379,7 +5379,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/2k5/8/3K4/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/2k5/4K3/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Ke6 moves the king onward to help usher the pawn the rest of the way. Play Ke6."
+          "coachText": "Testing further round. Play Ke6."
         },
         {
           "ply": 6,
@@ -5396,7 +5396,7 @@
           "moveUci": "e6d5",
           "fenBefore": "1k6/8/4K3/8/8/3P4/8/8 w - - 6 4",
           "fenAfter": "1k6/8/8/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kd5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kd5."
+          "coachText": "Back toward the queenside — this one takes a fair bit of searching. Play Kd5."
         },
         {
           "ply": 8,
@@ -5413,7 +5413,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/k7/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/k7/2K5/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kc6 moves the king onward to help usher the pawn the rest of the way. Play Kc6."
+          "coachText": "Testing that flank. Play Kc6."
         },
         {
           "ply": 10,
@@ -5430,7 +5430,7 @@
           "moveUci": "d3d4",
           "fenBefore": "1k6/8/2K5/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "1k6/8/2K5/8/3P4/8/8/8 b - - 0 6",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With ground gained, the pawn moves. Play d4."
         },
         {
           "ply": 12,
@@ -5447,7 +5447,7 @@
           "moveUci": "c6b6",
           "fenBefore": "k7/8/2K5/8/3P4/8/8/8 w - - 1 7",
           "fenAfter": "k7/8/1K6/8/3P4/8/8/8 b - - 2 7",
-          "coachText": "Kb6 moves the king onward to help usher the pawn the rest of the way. Play Kb6."
+          "coachText": "Continuing to squeeze. Play Kb6."
         },
         {
           "ply": 14,
@@ -5464,7 +5464,7 @@
           "moveUci": "d4d5",
           "fenBefore": "1k6/8/1K6/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "1k6/8/1K6/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "d5 advances the pawn again, since the king already has everything covered. Play d5."
+          "coachText": "One more step. Play d5."
         },
         {
           "ply": 16,
@@ -5481,7 +5481,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/3P4/8/8/8/8 w - - 1 9",
           "fenAfter": "2k5/8/2K5/3P4/8/8/8/8 b - - 2 9",
-          "coachText": "Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour. Play Kc6."
+          "coachText": "Herding Black's king further back. Play Kc6."
         },
         {
           "ply": 18,
@@ -5498,7 +5498,7 @@
           "moveUci": "c6d6",
           "fenBefore": "1k6/8/2K5/3P4/8/8/8/8 w - - 3 10",
           "fenAfter": "1k6/8/3K4/3P4/8/8/8/8 b - - 4 10",
-          "coachText": "Kd6 keeps making progress — the result was decided once the key square was secured. Play Kd6."
+          "coachText": "Cutting off another square. Play Kd6."
         },
         {
           "ply": 20,
@@ -5515,7 +5515,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 5 11",
           "fenAfter": "8/1k1K4/8/3P4/8/8/8/8 b - - 6 11",
-          "coachText": "Kd7 moves the king onward to help usher the pawn the rest of the way. Play Kd7."
+          "coachText": "One more step. Play Kd7."
         },
         {
           "ply": 22,
@@ -5532,7 +5532,7 @@
           "moveUci": "d7d6",
           "fenBefore": "8/3K4/k7/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "8/8/k2K4/3P4/8/8/8/8 b - - 8 12",
-          "coachText": "Kd6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kd6."
+          "coachText": "Back toward the centre to keep control. Play Kd6."
         },
         {
           "ply": 24,
@@ -5549,7 +5549,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/8/1k1K4/3P4/8/8/8/8 w - - 9 13",
           "fenAfter": "8/8/1k6/3PK3/8/8/8/8 b - - 10 13",
-          "coachText": "Ke5 moves the king onward to help usher the pawn the rest of the way. Play Ke5."
+          "coachText": "Pressing from the kingside now. Play Ke5."
         },
         {
           "ply": 26,
@@ -5566,7 +5566,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/2k5/8/3PK3/8/8/8/8 w - - 11 14",
           "fenAfter": "8/2k5/4K3/3P4/8/8/8/8 b - - 12 14",
-          "coachText": "Ke6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Ke6."
+          "coachText": "One more push. Play Ke6."
         },
         {
           "ply": 28,
@@ -5583,7 +5583,7 @@
           "moveUci": "d5d6",
           "fenBefore": "2k5/8/4K3/3P4/8/8/8/8 w - - 13 15",
           "fenAfter": "2k5/8/3PK3/8/8/8/8/8 b - - 0 15",
-          "coachText": "d6 keeps the pawn marching, with nothing left on the board to slow it down. Play d6."
+          "coachText": "Last pawn advance before the route is clear. Play d6."
         },
         {
           "ply": 30,
@@ -5782,7 +5782,7 @@
           "moveUci": "d4e5",
           "fenBefore": "8/8/8/2k5/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Black's king has grabbed c5 for itself here, one of the three key squares, and by sitting there it also makes d5 off-limits to White's king through simple adjacency — yet this is still a winning position for White. Ke5 starts that journey around to the other side. Play Ke5."
+          "coachText": "Heading toward the kingside first. Play Ke5."
         },
         {
           "ply": 2,
@@ -5799,7 +5799,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/8/2k5/4K3/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k1K3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Ke6 advances the king further, clearing the way for the pawn's next steps. Play Ke6."
+          "coachText": "One more step. Play Ke6."
         },
         {
           "ply": 4,
@@ -5816,7 +5816,7 @@
           "moveUci": "e6f7",
           "fenBefore": "8/1k6/4K3/8/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/1k3K2/8/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kf7 does the same, continuing to close things out. Play Kf7."
+          "coachText": "Testing further round. Play Kf7."
         },
         {
           "ply": 6,
@@ -5833,7 +5833,7 @@
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/2k5/8/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/2k1K3/8/8/3P4/8/8 b - - 7 4",
-          "coachText": "Ke6 keeps making progress — the result was decided once the key square was secured. Play Ke6."
+          "coachText": "Back toward the centre. Play Ke6."
         },
         {
           "ply": 8,
@@ -5850,7 +5850,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/8/4K3/2k5/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 9 5",
-          "coachText": "Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour. Play Ke5."
+          "coachText": "Continuing to press. Play Ke5."
         },
         {
           "ply": 10,
@@ -5867,7 +5867,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/8/4K3/1k6/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/1k2K3/3P4/8/8 b - - 11 6",
-          "coachText": "Ke4 advances the king further, clearing the way for the pawn's next steps. Play Ke4."
+          "coachText": "One more probe. Play Ke4."
         },
         {
           "ply": 12,
@@ -5884,7 +5884,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/8/8/k3K3/3P4/8/8 w - - 12 7",
           "fenAfter": "8/8/8/8/k2K4/3P4/8/8 b - - 13 7",
-          "coachText": "Kd4 does the same, continuing to close things out. Play Kd4."
+          "coachText": "Back toward the pawn's file. Play Kd4."
         },
         {
           "ply": 14,
@@ -5901,7 +5901,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/8/1k1K4/3P4/8/8 w - - 14 8",
           "fenAfter": "8/8/8/3K4/1k6/3P4/8/8 b - - 15 8",
-          "coachText": "Kd5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kd5."
+          "coachText": "Circling the other way now. Play Kd5."
         },
         {
           "ply": 16,
@@ -5918,7 +5918,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/8/8/3K4/8/k2P4/8/8 w - - 16 9",
           "fenAfter": "8/8/2K5/8/8/k2P4/8/8 b - - 17 9",
-          "coachText": "Kc6 moves the king onward to help usher the pawn the rest of the way. Play Kc6."
+          "coachText": "Testing the queenside. Play Kc6."
         },
         {
           "ply": 18,
@@ -5935,7 +5935,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/1k1P4/8/8 w - - 18 10",
           "fenAfter": "8/8/8/2K5/8/1k1P4/8/8 b - - 19 10",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "One more step. Play Kc5."
         },
         {
           "ply": 20,
@@ -5952,7 +5952,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/8/8/2K5/8/3P4/k7/8 w - - 20 11",
           "fenAfter": "8/8/8/8/3K4/3P4/k7/8 b - - 21 11",
-          "coachText": "Kd4 moves the king onward to help usher the pawn the rest of the way. Play Kd4."
+          "coachText": "Back to the centre. Play Kd4."
         },
         {
           "ply": 22,
@@ -5969,7 +5969,7 @@
           "moveUci": "d4e3",
           "fenBefore": "8/8/8/8/3K4/1k1P4/8/8 w - - 22 12",
           "fenAfter": "8/8/8/8/8/1k1PK3/8/8 b - - 23 12",
-          "coachText": "Ke3 keeps making progress — the result was decided once the key square was secured. Play Ke3."
+          "coachText": "Continuing the squeeze. Play Ke3."
         },
         {
           "ply": 24,
@@ -5986,7 +5986,7 @@
           "moveUci": "e3f4",
           "fenBefore": "8/8/8/8/1k6/3PK3/8/8 w - - 24 13",
           "fenAfter": "8/8/8/8/1k3K2/3P4/8/8 b - - 25 13",
-          "coachText": "Kf4 does the same, continuing to close things out. Play Kf4."
+          "coachText": "Testing the kingside again. Play Kf4."
         },
         {
           "ply": 26,
@@ -6003,7 +6003,7 @@
           "moveUci": "f4f5",
           "fenBefore": "8/8/8/8/5K2/k2P4/8/8 w - - 26 14",
           "fenAfter": "8/8/8/5K2/8/k2P4/8/8 b - - 27 14",
-          "coachText": "Kf5 keeps making progress — the result was decided once the key square was secured. Play Kf5."
+          "coachText": "One more push. Play Kf5."
         },
         {
           "ply": 28,
@@ -6020,7 +6020,7 @@
           "moveUci": "f5e4",
           "fenBefore": "8/8/8/5K2/8/3P4/1k6/8 w - - 28 15",
           "fenAfter": "8/8/8/8/4K3/3P4/1k6/8 b - - 29 15",
-          "coachText": "Ke4 does the same, continuing to close things out. Play Ke4."
+          "coachText": "Last king move before the pawn finally gets its chance. Play Ke4."
         },
         {
           "ply": 30,
@@ -6142,7 +6142,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/8/4k3/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 1 1",
-          "coachText": "Black's king already sits on e5, one of the key squares, and rules out d5 as well since White's king could never stand next to it. Kc5 sets off toward it — a long way from d4, but Black's king can't defend both wings of the board with one piece. Play Kc5."
+          "coachText": "Testing the queenside flank first. Play Kc5."
         },
         {
           "ply": 2,
@@ -6159,7 +6159,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2K1k3/8/8/3P4/8/8 b - - 3 2",
-          "coachText": "Kc6 continues shepherding things forward, since the technique from here is just careful escorting. Play Kc6."
+          "coachText": "One more step. Play Kc6."
         },
         {
           "ply": 4,
@@ -6176,7 +6176,7 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/4k3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kc5 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc5."
+          "coachText": "Back to test the centre. Play Kc5."
         },
         {
           "ply": 6,
@@ -6193,7 +6193,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/5k2/2K5/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/5k2/3K4/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kd5 continues improving the king's position, tightening the net around Black's king. Play Kd5."
+          "coachText": "Continuing round. Play Kd5."
         },
         {
           "ply": 8,
@@ -6210,7 +6210,7 @@
           "moveUci": "d5d6",
           "fenBefore": "8/5k2/8/3K4/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/5k2/3K4/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kd6 presses on toward the pawn's path — every route from here leads to the same result. Play Kd6."
+          "coachText": "One more probe. Play Kd6."
         },
         {
           "ply": 10,
@@ -6227,7 +6227,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/3K1k2/8/8/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/3K1k2/8/3P4/8/8/8 b - - 0 6",
-          "coachText": "d4 pushes it forward — one step closer to the queen. Play d4."
+          "coachText": "With ground gained, the pawn moves. Play d4."
         },
         {
           "ply": 12,
@@ -6244,7 +6244,7 @@
           "moveUci": "d6d7",
           "fenBefore": "8/5k2/3K4/8/3P4/8/8/8 w - - 1 7",
           "fenAfter": "8/3K1k2/8/8/3P4/8/8/8 b - - 2 7",
-          "coachText": "Kd7 presses on toward the pawn's path — every route from here leads to the same result. Play Kd7."
+          "coachText": "Cutting toward the pawn's escort route. Play Kd7."
         },
         {
           "ply": 14,
@@ -6261,7 +6261,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/3K4/5k2/8/3P4/8/8/8 w - - 3 8",
           "fenAfter": "8/3K4/5k2/3P4/8/8/8/8 b - - 0 8",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pushing on. Play d5."
         },
         {
           "ply": 16,
@@ -6278,7 +6278,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K4/8/3Pk3/8/8/8/8 w - - 1 9",
           "fenAfter": "8/8/2K5/3Pk3/8/8/8/8 b - - 2 9",
-          "coachText": "Kc6 takes that key square, and the technique from here is simply to escort the pawn home. Play Kc6."
+          "coachText": "Circling round toward the kingside now. Play Kc6."
         },
         {
           "ply": 18,
@@ -6295,7 +6295,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/8/2K5/3P4/5k2/8/8/8 w - - 3 10",
           "fenAfter": "8/1K6/8/3P4/5k2/8/8/8 b - - 4 10",
-          "coachText": "Kb7 continues shepherding things forward, since the technique from here is just careful escorting. Play Kb7."
+          "coachText": "One more step. Play Kb7."
         },
         {
           "ply": 20,
@@ -6312,7 +6312,7 @@
           "moveUci": "b7c7",
           "fenBefore": "8/1K6/8/3P1k2/8/8/8/8 w - - 5 11",
           "fenAfter": "8/2K5/8/3P1k2/8/8/8/8 b - - 6 11",
-          "coachText": "Kc7 carries on toward the pawn, since nothing here can be defended any more. Play Kc7."
+          "coachText": "Herding Black's king toward the corner. Play Kc7."
         },
         {
           "ply": 22,
@@ -6329,7 +6329,7 @@
           "moveUci": "c7b8",
           "fenBefore": "8/2K5/6k1/3P4/8/8/8/8 w - - 7 12",
           "fenAfter": "1K6/8/6k1/3P4/8/8/8/8 b - - 8 12",
-          "coachText": "Kb8 continues improving the king's position, tightening the net around Black's king. Play Kb8."
+          "coachText": "One more square. Play Kb8."
         },
         {
           "ply": 24,
@@ -6346,7 +6346,7 @@
           "moveUci": "b8c8",
           "fenBefore": "1K6/7k/8/3P4/8/8/8/8 w - - 9 13",
           "fenAfter": "2K5/7k/8/3P4/8/8/8/8 b - - 10 13",
-          "coachText": "Kc8 carries on toward the pawn, since nothing here can be defended any more. Play Kc8."
+          "coachText": "Nearly there. Play Kc8."
         },
         {
           "ply": 26,
@@ -6363,7 +6363,7 @@
           "moveUci": "c8b7",
           "fenBefore": "2K5/6k1/8/3P4/8/8/8/8 w - - 11 14",
           "fenAfter": "8/1K4k1/8/3P4/8/8/8/8 b - - 12 14",
-          "coachText": "Kb7 continues improving the king's position, tightening the net around Black's king. Play Kb7."
+          "coachText": "Continuing to squeeze. Play Kb7."
         },
         {
           "ply": 28,
@@ -6380,7 +6380,7 @@
           "moveUci": "b7a8",
           "fenBefore": "8/1K6/7k/3P4/8/8/8/8 w - - 13 15",
           "fenAfter": "K7/8/7k/3P4/8/8/8/8 b - - 14 15",
-          "coachText": "Ka8 carries on toward the pawn, since nothing here can be defended any more. Play Ka8."
+          "coachText": "Last king move before the pawn's route is finally clear. Play Ka8."
         },
         {
           "ply": 30,
@@ -6509,7 +6509,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/2kK4/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k1K3/8/3P4/8/8 b - - 1 1",
-          "coachText": "This is a winning position for White: Black's king has taken c5, one of the key squares, and that also rules out d5 for White by adjacency — even though White's king starts right there on d5, it can't stay. e5 is the square to head for instead. Play Ke5."
+          "coachText": "Testing the kingside flank first. Play Ke5."
         },
         {
           "ply": 2,
@@ -6526,7 +6526,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/2k5/4K3/8/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/3P4/8/8/8 b - - 0 2",
-          "coachText": "d4 advances the pawn again, since the king already has everything covered. Play d4."
+          "coachText": "With ground gained, the pawn moves. Play d4."
         },
         {
           "ply": 4,
@@ -6543,7 +6543,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 1 3",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 2 3",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "Continuing to press. Play Kd5."
         },
         {
           "ply": 6,
@@ -6560,7 +6560,7 @@
           "moveUci": "d5c6",
           "fenBefore": "8/4k3/8/3K4/3P4/8/8/8 w - - 3 4",
           "fenAfter": "8/4k3/2K5/8/3P4/8/8/8 b - - 4 4",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Circling round. Play Kc6."
         },
         {
           "ply": 8,
@@ -6577,7 +6577,7 @@
           "moveUci": "c6c7",
           "fenBefore": "4k3/8/2K5/8/3P4/8/8/8 w - - 5 5",
           "fenAfter": "4k3/2K5/8/8/3P4/8/8/8 b - - 6 5",
-          "coachText": "Kc7 moves the king onward to help usher the pawn the rest of the way. Play Kc7."
+          "coachText": "One more step. Play Kc7."
         },
         {
           "ply": 10,
@@ -6594,7 +6594,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/2K1k3/8/8/3P4/8/8/8 w - - 7 6",
           "fenAfter": "8/2K1k3/8/3P4/8/8/8/8 b - - 0 6",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 12,
@@ -6611,7 +6611,7 @@
           "moveUci": "c7d6",
           "fenBefore": "8/2K2k2/8/3P4/8/8/8/8 w - - 1 7",
           "fenAfter": "8/5k2/3K4/3P4/8/8/8/8 b - - 2 7",
-          "coachText": "Kd6 arrives on d6, one of the key squares, which settles the whole position in White's favour. Play Kd6."
+          "coachText": "Following up. Play Kd6."
         },
         {
           "ply": 14,
@@ -6628,7 +6628,7 @@
           "moveUci": "d6e6",
           "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 3 8",
           "fenAfter": "4k3/8/4K3/3P4/8/8/8/8 b - - 4 8",
-          "coachText": "Ke6 keeps making progress — the result was decided once the key square was secured. Play Ke6."
+          "coachText": "One more square. Play Ke6."
         },
         {
           "ply": 16,
@@ -6645,7 +6645,7 @@
           "moveUci": "e6d7",
           "fenBefore": "5k2/8/4K3/3P4/8/8/8/8 w - - 5 9",
           "fenAfter": "5k2/3K4/8/3P4/8/8/8/8 b - - 6 9",
-          "coachText": "Kd7 moves the king onward to help usher the pawn the rest of the way. Play Kd7."
+          "coachText": "Cutting off Black's king from behind. Play Kd7."
         },
         {
           "ply": 18,
@@ -6662,7 +6662,7 @@
           "moveUci": "d7c6",
           "fenBefore": "8/3K1k2/8/3P4/8/8/8/8 w - - 7 10",
           "fenAfter": "8/5k2/2K5/3P4/8/8/8/8 b - - 8 10",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Testing the other flank now. Play Kc6."
         },
         {
           "ply": 20,
@@ -6679,7 +6679,7 @@
           "moveUci": "c6b5",
           "fenBefore": "8/8/2K2k2/3P4/8/8/8/8 w - - 9 11",
           "fenAfter": "8/8/5k2/1K1P4/8/8/8/8 b - - 10 11",
-          "coachText": "Kb5 moves the king onward to help usher the pawn the rest of the way. Play Kb5."
+          "coachText": "One more probe. Play Kb5."
         },
         {
           "ply": 22,
@@ -6696,7 +6696,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K1P1k2/8/8/8/8 w - - 11 12",
           "fenAfter": "8/8/8/2KP1k2/8/8/8/8 b - - 12 12",
-          "coachText": "Kc5 keeps making progress — the result was decided once the key square was secured. Play Kc5."
+          "coachText": "Continuing to press. Play Kc5."
         },
         {
           "ply": 24,
@@ -6713,7 +6713,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2KPk3/8/8/8/8 w - - 13 13",
           "fenAfter": "8/8/2K5/3Pk3/8/8/8/8 b - - 14 13",
-          "coachText": "Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour. Play Kc6."
+          "coachText": "Circling further round. Play Kc6."
         },
         {
           "ply": 26,
@@ -6730,7 +6730,7 @@
           "moveUci": "c6b7",
           "fenBefore": "8/8/2K5/3P1k2/8/8/8/8 w - - 15 14",
           "fenAfter": "8/1K6/8/3P1k2/8/8/8/8 b - - 16 14",
-          "coachText": "Kb7 advances the king further, clearing the way for the pawn's next steps. Play Kb7."
+          "coachText": "One more step. Play Kb7."
         },
         {
           "ply": 28,
@@ -6747,7 +6747,7 @@
           "moveUci": "b7c8",
           "fenBefore": "8/1K6/8/3P4/6k1/8/8/8 w - - 17 15",
           "fenAfter": "2K5/8/8/3P4/6k1/8/8/8 b - - 18 15",
-          "coachText": "Kc8 does the same, continuing to close things out. Play Kc8."
+          "coachText": "Last king move before the pawn's route opens up. Play Kc8."
         },
         {
           "ply": 30,
@@ -6841,7 +6841,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/2k5/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Black's king sits on c5, occupying one key square and, through adjacency, denying White's king the use of d5 as well — but the position is a clean win for White. e5 is the only key square left uncontested, and it happens to be the one closest to White's king on e3. Play Ke4."
+          "coachText": "Testing the kingside first. Play Ke4."
         },
         {
           "ply": 2,
@@ -6858,7 +6858,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/2k5/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour. Play Ke5."
+          "coachText": "One more step. Play Ke5."
         },
         {
           "ply": 4,
@@ -6875,7 +6875,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/1k6/8/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/1k6/8/4K3/3P4/8/8/8 b - - 0 3",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With ground gained, the pawn moves. Play d4."
         },
         {
           "ply": 6,
@@ -6892,7 +6892,7 @@
           "moveUci": "e5e6",
           "fenBefore": "8/8/1k6/4K3/3P4/8/8/8 w - - 1 4",
           "fenAfter": "8/8/1k2K3/8/3P4/8/8/8 b - - 2 4",
-          "coachText": "Ke6 arrives on e6, one of the key squares, which settles the whole position in White's favour. Play Ke6."
+          "coachText": "Continuing to press. Play Ke6."
         },
         {
           "ply": 8,
@@ -6909,7 +6909,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/k7/4K3/8/3P4/8/8/8 w - - 3 5",
           "fenAfter": "8/k7/8/5K2/3P4/8/8/8 b - - 4 5",
-          "coachText": "Kf5 advances the king further, clearing the way for the pawn's next steps. Play Kf5."
+          "coachText": "One more square, pushing Black's king further back. Play Kf5."
         },
         {
           "ply": 10,
@@ -6926,7 +6926,7 @@
           "moveUci": "f5e4",
           "fenBefore": "1k6/8/8/5K2/3P4/8/8/8 w - - 5 6",
           "fenAfter": "1k6/8/8/8/3PK3/8/8/8 b - - 6 6",
-          "coachText": "Ke4 does the same, continuing to close things out. Play Ke4."
+          "coachText": "Back toward the centre. Play Ke4."
         },
         {
           "ply": 12,
@@ -6943,7 +6943,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/3PK3/8/8/8 w - - 7 7",
           "fenAfter": "8/2k5/8/4K3/3P4/8/8/8 b - - 8 7",
-          "coachText": "Ke5 keeps making progress — the result was decided once the key square was secured. Play Ke5."
+          "coachText": "One more probe. Play Ke5."
         },
         {
           "ply": 14,
@@ -6960,7 +6960,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 9 8",
           "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 10 8",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "Testing the queenside now. Play Kd5."
         },
         {
           "ply": 16,
@@ -6977,7 +6977,7 @@
           "moveUci": "d5c6",
           "fenBefore": "2k5/8/8/3K4/3P4/8/8/8 w - - 11 9",
           "fenAfter": "2k5/8/2K5/8/3P4/8/8/8 b - - 12 9",
-          "coachText": "Kc6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc6."
+          "coachText": "Continuing round. Play Kc6."
         },
         {
           "ply": 18,
@@ -6994,7 +6994,7 @@
           "moveUci": "d4d5",
           "fenBefore": "3k4/8/2K5/8/3P4/8/8/8 w - - 13 10",
           "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 0 10",
-          "coachText": "d5 pushes it forward — one step closer to the queen. Play d5."
+          "coachText": "With Black's king cut off, the pawn advances again. Play d5."
         },
         {
           "ply": 20,
@@ -7011,7 +7011,7 @@
           "moveUci": "c6d6",
           "fenBefore": "2k5/8/2K5/3P4/8/8/8/8 w - - 1 11",
           "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 2 11",
-          "coachText": "Kd6 keeps making progress — the result was decided once the key square was secured. Play Kd6."
+          "coachText": "One more step. Play Kd6."
         },
         {
           "ply": 22,
@@ -7028,7 +7028,7 @@
           "moveUci": "d6e6",
           "fenBefore": "8/1k6/3K4/3P4/8/8/8/8 w - - 3 12",
           "fenAfter": "8/1k6/4K3/3P4/8/8/8/8 b - - 4 12",
-          "coachText": "Ke6 does the same, continuing to close things out. Play Ke6."
+          "coachText": "Herding the king further. Play Ke6."
         },
         {
           "ply": 24,
@@ -7045,7 +7045,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/k7/4K3/3P4/8/8/8/8 w - - 5 13",
           "fenAfter": "8/k3K3/8/3P4/8/8/8/8 b - - 6 13",
-          "coachText": "Ke7 advances the king further, clearing the way for the pawn's next steps. Play Ke7."
+          "coachText": "One more square. Play Ke7."
         },
         {
           "ply": 26,
@@ -7062,7 +7062,7 @@
           "moveUci": "e7f6",
           "fenBefore": "k7/4K3/8/3P4/8/8/8/8 w - - 7 14",
           "fenAfter": "k7/8/5K2/3P4/8/8/8/8 b - - 8 14",
-          "coachText": "Kf6 does the same, continuing to close things out. Play Kf6."
+          "coachText": "Testing the kingside once more. Play Kf6."
         },
         {
           "ply": 28,
@@ -7079,7 +7079,7 @@
           "moveUci": "f6g5",
           "fenBefore": "8/k7/5K2/3P4/8/8/8/8 w - - 9 15",
           "fenAfter": "8/k7/8/3P2K1/8/8/8/8 b - - 10 15",
-          "coachText": "Kg5 keeps making progress — the result was decided once the key square was secured. Play Kg5."
+          "coachText": "Last king move before the pawn's path is finally clear. Play Kg5."
         },
         {
           "ply": 30,
@@ -7278,7 +7278,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/2k5/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/2k5/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Ke4 heads straight for it — this is one of the more direct routes among these positions, since White's king already starts on the side of the board Black can't defend. Play Ke4."
+          "coachText": "Testing the kingside first. Play Ke4."
         },
         {
           "ply": 2,
@@ -7295,7 +7295,7 @@
           "moveUci": "e4e5",
           "fenBefore": "8/2k5/8/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/2k5/8/4K3/8/3P4/8/8 b - - 3 2",
-          "coachText": "Ke5 arrives on e5, one of the key squares, which settles the whole position in White's favour. Play Ke5."
+          "coachText": "One more step. Play Ke5."
         },
         {
           "ply": 4,
@@ -7312,7 +7312,7 @@
           "moveUci": "e5d5",
           "fenBefore": "8/8/1k6/4K3/8/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/1k6/3K4/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kd5 keeps making progress — the result was decided once the key square was secured. Play Kd5."
+          "coachText": "Back toward the queenside. Play Kd5."
         },
         {
           "ply": 6,
@@ -7329,7 +7329,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/1k1K4/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/1k2K3/8/3P4/8/8 b - - 7 4",
-          "coachText": "Ke5 does the same, continuing to close things out. Play Ke5."
+          "coachText": "Testing further. Play Ke5."
         },
         {
           "ply": 8,
@@ -7346,7 +7346,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/4K3/1k6/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/4K3/1k1P4/8/8/8 b - - 0 5",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "With Black's king pushed off balance, the pawn moves. Play d4."
         },
         {
           "ply": 10,
@@ -7363,7 +7363,7 @@
           "moveUci": "e5f6",
           "fenBefore": "8/8/8/k3K3/3P4/8/8/8 w - - 1 6",
           "fenAfter": "8/8/5K2/k7/3P4/8/8/8 b - - 2 6",
-          "coachText": "Kf6 does the same, continuing to close things out. Play Kf6."
+          "coachText": "Circling round toward the kingside now. Play Kf6."
         },
         {
           "ply": 12,
@@ -7380,7 +7380,7 @@
           "moveUci": "f6e6",
           "fenBefore": "8/8/5K2/1k6/3P4/8/8/8 w - - 3 7",
           "fenAfter": "8/8/4K3/1k6/3P4/8/8/8 b - - 4 7",
-          "coachText": "Ke6 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Ke6."
+          "coachText": "One more step. Play Ke6."
         },
         {
           "ply": 14,
@@ -7397,7 +7397,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/4K3/8/2kP4/8/8/8 w - - 5 8",
           "fenAfter": "8/8/4K3/3P4/2k5/8/8/8 b - - 0 8",
-          "coachText": "d5 keeps the pawn marching, with nothing left on the board to slow it down. Play d5."
+          "coachText": "Pushing the pawn on. Play d5."
         },
         {
           "ply": 16,
@@ -7414,7 +7414,7 @@
           "moveUci": "e6f5",
           "fenBefore": "8/8/4K3/3P4/8/3k4/8/8 w - - 1 9",
           "fenAfter": "8/8/8/3P1K2/8/3k4/8/8 b - - 2 9",
-          "coachText": "Kf5 advances the king further, clearing the way for the pawn's next steps. Play Kf5."
+          "coachText": "Chasing Black's king across the board. Play Kf5."
         },
         {
           "ply": 18,
@@ -7431,7 +7431,7 @@
           "moveUci": "f5g4",
           "fenBefore": "8/8/8/3P1K2/8/8/2k5/8 w - - 3 10",
           "fenAfter": "8/8/8/3P4/6K1/8/2k5/8 b - - 4 10",
-          "coachText": "Kg4 does the same, continuing to close things out. Play Kg4."
+          "coachText": "Continuing the chase. Play Kg4."
         },
         {
           "ply": 20,
@@ -7448,7 +7448,7 @@
           "moveUci": "g4g3",
           "fenBefore": "8/8/8/3P4/6K1/8/8/3k4 w - - 5 11",
           "fenAfter": "8/8/8/3P4/8/6K1/8/3k4 b - - 6 11",
-          "coachText": "Kg3 keeps making progress — the result was decided once the key square was secured. Play Kg3."
+          "coachText": "One more step. Play Kg3."
         },
         {
           "ply": 22,
@@ -7465,7 +7465,7 @@
           "moveUci": "g3g4",
           "fenBefore": "8/8/8/3P4/8/6K1/4k3/8 w - - 7 12",
           "fenAfter": "8/8/8/3P4/6K1/8/4k3/8 b - - 8 12",
-          "coachText": "Kg4 does the same, continuing to close things out. Play Kg4."
+          "coachText": "Still chasing — Black's king is running out of squares. Play Kg4."
         },
         {
           "ply": 24,
@@ -7482,7 +7482,7 @@
           "moveUci": "g4h4",
           "fenBefore": "8/8/8/3P4/6K1/8/8/5k2 w - - 9 13",
           "fenAfter": "8/8/8/3P4/7K/8/8/5k2 b - - 10 13",
-          "coachText": "Kh4 keeps making progress — the result was decided once the key square was secured. Play Kh4."
+          "coachText": "One more square. Play Kh4."
         },
         {
           "ply": 26,
@@ -7499,7 +7499,7 @@
           "moveUci": "h4g3",
           "fenBefore": "8/8/8/3P4/7K/8/8/4k3 w - - 11 14",
           "fenAfter": "8/8/8/3P4/8/6K1/8/4k3 b - - 12 14",
-          "coachText": "Kg3 does the same, continuing to close things out. Play Kg3."
+          "coachText": "Nearly there. Play Kg3."
         },
         {
           "ply": 28,
@@ -7516,7 +7516,7 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/3P4/8/6K1/8/5k2 w - - 13 15",
           "fenAfter": "8/8/8/3P4/5K2/8/8/5k2 b - - 14 15",
-          "coachText": "Kf4 keeps making progress — the result was decided once the key square was secured. Play Kf4."
+          "coachText": "Last king move before the position resolves. Play Kf4."
         },
         {
           "ply": 30,
@@ -7715,7 +7715,7 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/4k3/8/8/3PK3/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/4K3/3P4/8/8 b - - 1 1",
-          "coachText": "Ke4 begins closing the distance to the centre first; the actual outflanking swing toward c5 will come once the king is closer to the action. Black's king can shadow the kingside key squares, but it can never also reach across to c5 in time. Play Ke4."
+          "coachText": "Testing the kingside flank first. Play Ke4."
         },
         {
           "ply": 2,
@@ -7732,7 +7732,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/5k2/8/4K3/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/5k2/8/3K4/3P4/8/8 b - - 3 2",
-          "coachText": "Kd4 edges further toward d4 regardless — the whole point of outflanking is that Black's king will eventually run out of squares to cover. Play Kd4."
+          "coachText": "One more step, this time toward the queenside. Play Kd4."
         },
         {
           "ply": 4,
@@ -7749,7 +7749,7 @@
           "moveUci": "d4c5",
           "fenBefore": "8/8/4k3/8/3K4/3P4/8/8 w - - 4 3",
           "fenAfter": "8/8/4k3/2K5/8/3P4/8/8 b - - 5 3",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "Continuing round. Play Kc5."
         },
         {
           "ply": 6,
@@ -7766,7 +7766,7 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K2k2/8/3P4/8/8 w - - 6 4",
           "fenAfter": "8/8/8/1K3k2/8/3P4/8/8 b - - 7 4",
-          "coachText": "Kb5 moves the king onward to help usher the pawn the rest of the way. Play Kb5."
+          "coachText": "Testing the other side now. Play Kb5."
         },
         {
           "ply": 8,
@@ -7783,7 +7783,7 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K2k3/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2K1k3/8/3P4/8/8 b - - 9 5",
-          "coachText": "Kc5 claims it: with the king on a key square, the pawn queens by force no matter what Black tries. Play Kc5."
+          "coachText": "Back toward the centre. Play Kc5."
         },
         {
           "ply": 10,
@@ -7800,7 +7800,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/5k2/3P4/8/8 w - - 10 6",
           "fenAfter": "8/8/8/3K4/5k2/3P4/8/8 b - - 11 6",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "One more probe. Play Kd5."
         },
         {
           "ply": 12,
@@ -7817,7 +7817,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/8/8/3K4/8/3P1k2/8/8 w - - 12 7",
           "fenAfter": "8/8/8/4K3/8/3P1k2/8/8 b - - 13 7",
-          "coachText": "Ke5 keeps making progress — the result was decided once the key square was secured. Play Ke5."
+          "coachText": "Continuing the search. Play Ke5."
         },
         {
           "ply": 14,
@@ -7834,7 +7834,7 @@
           "moveUci": "e5d4",
           "fenBefore": "8/8/8/4K3/8/3P4/4k3/8 w - - 14 8",
           "fenAfter": "8/8/8/8/3K4/3P4/4k3/8 b - - 15 8",
-          "coachText": "Kd4 moves the king onward to help usher the pawn the rest of the way. Play Kd4."
+          "coachText": "Back to the centre once more. Play Kd4."
         },
         {
           "ply": 16,
@@ -7851,7 +7851,7 @@
           "moveUci": "d4c4",
           "fenBefore": "8/8/8/8/3K4/3P4/3k4/8 w - - 16 9",
           "fenAfter": "8/8/8/8/2K5/3P4/3k4/8 b - - 17 9",
-          "coachText": "Kc4 keeps making progress — the result was decided once the key square was secured. Play Kc4."
+          "coachText": "One more step. Play Kc4."
         },
         {
           "ply": 18,
@@ -7868,7 +7868,7 @@
           "moveUci": "c4c5",
           "fenBefore": "8/8/8/8/2K5/3P4/8/2k5 w - - 18 10",
           "fenAfter": "8/8/8/2K5/8/3P4/8/2k5 b - - 19 10",
-          "coachText": "Kc5 arrives on c5, one of the key squares, which settles the whole position in White's favour. Play Kc5."
+          "coachText": "With enough ground finally gained, the king closes in. Play Kc5."
         },
         {
           "ply": 20,
@@ -7885,7 +7885,7 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/8/2K5/8/3P4/2k5/8 w - - 20 11",
           "fenAfter": "8/8/8/2K5/3P4/8/2k5/8 b - - 0 11",
-          "coachText": "d4 keeps the pawn marching, with nothing left on the board to slow it down. Play d4."
+          "coachText": "The pawn finally moves. Play d4."
         },
         {
           "ply": 22,
@@ -7902,7 +7902,7 @@
           "moveUci": "c5d5",
           "fenBefore": "8/8/8/2K5/3P4/3k4/8/8 w - - 1 12",
           "fenAfter": "8/8/8/3K4/3P4/3k4/8/8 b - - 2 12",
-          "coachText": "Kd5 does the same, continuing to close things out. Play Kd5."
+          "coachText": "Escorting its path. Play Kd5."
         },
         {
           "ply": 24,
@@ -7919,7 +7919,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/8/8/3K4/3P4/8/4k3/8 w - - 3 13",
           "fenAfter": "8/8/8/2K5/3P4/8/4k3/8 b - - 4 13",
-          "coachText": "Kc5 keeps making progress — the result was decided once the key square was secured. Play Kc5."
+          "coachText": "One more step. Play Kc5."
         },
         {
           "ply": 26,
@@ -7936,7 +7936,7 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/3P4/8/3k4/8 w - - 5 14",
           "fenAfter": "8/8/2K5/8/3P4/8/3k4/8 b - - 6 14",
-          "coachText": "Kc6 arrives on c6, one of the key squares, which settles the whole position in White's favour. Play Kc6."
+          "coachText": "Continuing to squeeze. Play Kc6."
         },
         {
           "ply": 28,
@@ -7953,7 +7953,7 @@
           "moveUci": "c6b5",
           "fenBefore": "8/8/2K5/8/3P4/8/2k5/8 w - - 7 15",
           "fenAfter": "8/8/8/1K6/3P4/8/2k5/8 b - - 8 15",
-          "coachText": "Kb5 advances the king further, clearing the way for the pawn's next steps. Play Kb5."
+          "coachText": "Last king move before the pawn's route is clear. Play Kb5."
         },
         {
           "ply": 30,
