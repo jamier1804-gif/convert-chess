@@ -90,6 +90,7 @@
     '/hold-the-draw',
     '/endgame-rush',
     '/courses/',
+    '/endgames/',
   ];
   let onPublicRoute = $derived(
     PUBLIC_ROUTES.has($page.route.id ?? '')

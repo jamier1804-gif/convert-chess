@@ -42,6 +42,8 @@
   <url><loc>https://convertchess.com/courses/queen-pawn-vs-queen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/rook-vs-bishop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/rook-vs-knight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://convertchess.com/endgames/lucena-position</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://convertchess.com/endgames/philidor-position</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://convertchess.com/support</loc>
     <changefreq>monthly</changefreq>

@@ -3,6 +3,9 @@
   import GameCard from '$lib/components/GameCard.svelte';
   import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import LearnTestPressureImprove from '$lib/components/LearnTestPressureImprove.svelte';
+  import TestimonialSection from '$lib/components/TestimonialSection.svelte';
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
@@ -149,10 +152,10 @@
 </script>
 
 <svelte:head>
-  <title>ConvertChess — Learn and drill chess endgames</title>
-  <meta name="description" content="Master the endgames that decide your games with short guided lessons, engine practice, and technique-level progress." />
-  <meta property="og:title" content="ConvertChess — Learn and drill chess endgames" />
-  <meta property="og:description" content="Master the endgames that decide your games with short guided lessons and engine practice." />
+  <title>ConvertChess — Stop throwing away winning endgames</title>
+  <meta name="description" content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back." />
+  <meta property="og:title" content="ConvertChess — Stop throwing away winning endgames" />
+  <meta property="og:description" content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -162,19 +165,62 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Learn through 27 guided endgame courses and sharpen your play across 5 training modes. Your profile tracks what you’ve mastered and pinpoints the endgames that still need work.</p>
+      <p>Learn the techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back.</p>
       <div class="hero-actions">
         <a
           class="hero-cta"
-          href={continueLearningHref}
-          on:click={() => track('hero_continue_learning_clicked', { href: continueLearningHref })}
-        >Continue Learning</a>
+          href="#practice"
+          on:click={() => track('primary_cta_clicked', { cta: 'start_training_free' })}
+        >Start training free</a>
         <a
           class="hero-secondary"
-          href="#practice"
-          on:click={() => track('hero_training_clicked')}
-        >Play Training</a>
+          href="#how-it-works"
+          on:click={() => track('secondary_cta_clicked', { cta: 'see_how_it_works' })}
+        >See how it works</a>
       </div>
+      {#if $currentUser}
+        <a
+          class="hero-continue-link"
+          href={continueLearningHref}
+          on:click={() => track('continue_learning_clicked', { href: continueLearningHref })}
+        >Continue learning →</a>
+      {/if}
+    </div>
+  </section>
+
+  <!-- ── Product demo: Convert It / Hold the Draw ─────────────────────── -->
+  <section class="demo">
+    <div class="demo-card">
+      <MiniBoard fen="3K4/3P1k2/8/8/8/8/4R3/2r5 w - - 0 1" size={200} />
+      <div class="demo-copy">
+        <span class="demo-label" style="color:#fb923c">Convert It</span>
+        <h2>Knowing the technique isn't enough. You have to convert it.</h2>
+        <p>This position is winning. You still have to finish the game — against full-strength Stockfish, with a move and time budget. One careless move and the advantage is gone.</p>
+      </div>
+    </div>
+    <div class="demo-card reverse">
+      <div class="demo-copy">
+        <span class="demo-label" style="color:#60a5fa">Hold the Draw</span>
+        <h2>The position looks lost. The tablebase says draw. Survive.</h2>
+        <p>Here White has only a king against king, bishop and pawn — the engine's shallow eval screams "lost." The tablebase disagrees: this is a known drawn fortress. Find the accurate defence and hold it.</p>
+      </div>
+      <MiniBoard fen="8/8/8/2b5/6k1/7p/8/6K1 w - - 0 1" size={200} />
+    </div>
+  </section>
+
+  <LearnTestPressureImprove />
+
+  <!-- ── Weakness diagnosis promo ──────────────────────────────────────── -->
+  <section class="weakness">
+    <div class="weakness-copy">
+      <span class="connect-eyebrow">Personalised training</span>
+      <h2>Train what you're actually bad at.</h2>
+      <p>Every test and pressure-mode run feeds your profile. ConvertChess tracks your accuracy across pawn, rook, minor-piece and queen endings, finds your weakest technique, and builds a training pack to fix it — no guessing about what to practise next.</p>
+      <a
+        class="weakness-cta"
+        href="/profile"
+        on:click={() => track('recommendation_viewed', { source: 'homepage' })}
+      >See your weakest endgame →</a>
     </div>
   </section>
 
@@ -247,9 +293,9 @@
   <section class="arcade" id="practice">
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Training games</span>
+        <span class="arcade-label">Training modes</span>
         <span class="arcade-sub">
-          Play focused endgame challenges that track your graded attempts, build your technique profile, and reveal the weaknesses you should train next.
+          Five ways to put the courses under pressure — each one trains a different part of actually converting an endgame, not just knowing it.
         </span>
       </div>
       {#if $currentUser}
@@ -262,6 +308,8 @@
       {/each}
     </div>
   </section>
+
+  <TestimonialSection />
 
   <footer class="app-footer">
     <div class="footer-links">
@@ -299,6 +347,37 @@
   .hero-cta { color: #071009; background: #44cc44; }
   .hero-secondary { color: #1a0d02; border: 1px solid #ffad55; background: #fb923c; }
   .hero-secondary:hover { background: #ffa353; border-color: #ffb66c; }
+  .hero-continue-link {
+    display: inline-block; margin-top: 16px; color: #a8a49c; font-size: 0.86rem;
+    font-weight: 700; text-decoration: none;
+  }
+  .hero-continue-link:hover { color: #e6e3db; }
+
+  /* ── Product demo ────────────────────────────────────────────────────── */
+  .demo { width: 100%; max-width: 1120px; margin: 0 auto; padding: 8px 0 32px; display: flex; flex-direction: column; gap: 18px; }
+  .demo-card {
+    display: flex; align-items: center; gap: 28px; padding: 24px;
+    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
+  }
+  .demo-card.reverse { flex-direction: row-reverse; }
+  .demo-copy { min-width: 0; flex: 1; }
+  .demo-label { display: block; margin-bottom: 8px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .demo-copy h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.01em; line-height: 1.25; }
+  .demo-copy p { margin: 0; color: #9a9791; font-size: 0.9rem; line-height: 1.55; }
+  @media (max-width: 700px) {
+    .demo-card, .demo-card.reverse { flex-direction: column; text-align: center; }
+  }
+
+  /* ── Weakness diagnosis promo ────────────────────────────────────────── */
+  .weakness { width: 100%; max-width: 1120px; margin: 0 auto; padding: 24px 0 8px; }
+  .weakness-copy {
+    max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 28px;
+    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
+  }
+  .weakness-copy h2 { margin: 8px 0 12px; font-size: 1.5rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.02em; }
+  .weakness-copy p { margin: 0 0 18px; color: #9a9791; font-size: 0.94rem; line-height: 1.6; }
+  .weakness-cta { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
+  .weakness-cta:hover { text-decoration: underline; }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
   .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }

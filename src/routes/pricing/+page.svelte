@@ -72,7 +72,7 @@
   const FEATURES = [
     'The complete 27-course path from basic checkmates to defensive fortresses',
     'Guided lessons, unguided course tests, and engine-backed practice',
-    'Technique-level progress that shows exactly what to learn next',
+    'Personalised training packs built from your weakest endgame categories',
     'Unlimited runs across all five pressure-training modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
@@ -82,7 +82,7 @@
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Guided course library', free: '5 starter courses', premium: 'All 27 courses' },
     { feature: 'Course tests', free: 'Starter courses', premium: 'Every course' },
-    { feature: 'What to learn next', free: 'Basic', premium: 'Technique-level' },
+    { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Technique-level, with training packs' },
     { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },
     { feature: 'Progress across devices', free: 'Included', premium: 'Included' },
   ];
@@ -185,7 +185,9 @@
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
       takes you from an explained position to an unguided test, then reinforces
-      the same ideas in pressure modes against an active defence.
+      the same ideas in pressure modes against an active defence — and tracks
+      which techniques are actually costing you games, so you know what to
+      train next instead of guessing.
     </p>
     <p>
       The free tier includes one complete starter course in each track and five

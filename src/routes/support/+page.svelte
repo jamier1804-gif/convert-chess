@@ -37,9 +37,6 @@
 
         <dt>I hit my daily run limit but I'm on Premium.</dt>
         <dd>That shouldn't happen — Premium's limits are generous soft-caps, not a real restriction. Email us with your account email and which mode, and we'll sort it quickly.</dd>
-
-        <dt>My Chess.com/Lichess games aren't showing up.</dt>
-        <dd>Double-check the username is spelled exactly as it appears on that platform, and that the account has public game history. If it still doesn't work, email us the username and platform.</dd>
       </dl>
     </section>
 

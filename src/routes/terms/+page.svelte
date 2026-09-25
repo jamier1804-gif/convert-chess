@@ -36,9 +36,10 @@
     <section class="card">
       <h2>The service</h2>
       <p>
-        ConvertChess is an endgame chess training app: arcade-style training modes, and (for
-        signed-in users) analysis of your linked Chess.com/Lichess game history to identify
-        recurring endgame weaknesses. Free and Premium tiers are described on the
+        ConvertChess is an endgame chess training app: guided courses, tests, and arcade-style
+        pressure-training modes. For signed-in users, we analyse your accuracy across your
+        ConvertChess training activity to identify recurring endgame weaknesses and recommend
+        what to train next. Free and Premium tiers are described on the
         <a href="/pricing">pricing page</a>.
       </p>
     </section>
@@ -72,15 +73,6 @@
         <li>Use the service to harm, abuse, or impersonate others.</li>
       </ul>
       <p>We may suspend or terminate accounts that violate this.</p>
-    </section>
-
-    <section class="card">
-      <h2>Game data</h2>
-      <p>
-        Chess.com and Lichess game data we analyze on your behalf is already public on those
-        platforms. Linking an account or entering a username to analyze it means you're asking
-        us to fetch and process that public data for you.
-      </p>
     </section>
 
     <section class="card">
