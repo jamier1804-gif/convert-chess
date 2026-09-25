@@ -21,13 +21,19 @@
   // Every live arcade mode posts scores.
   const LIVE = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
 
-  // Per-mode presentation: the score's unit and a one-line subtitle.
-  const META: Record<string, { unit: string; sub: string }> = {
-    'safe-or-blunder': { unit: 'pts', sub: 'Highest Safe or Blunder runs' },
-    'countdown': { unit: 'solved', sub: 'Most puzzles cleared before the clock' },
-    'mate-rush': { unit: 'pts', sub: 'Fastest checkmates' },
-    'convert-it': { unit: 'pts', sub: 'Cleanest conversions' },
-    'hold-the-draw': { unit: 'pts', sub: 'Best held draws' },
+  // Per-mode presentation: unit, subtitle, and which extra columns are
+  // actually meaningful. Every mode submits a score; accuracy and combo are
+  // optional per-mode fields (see the submitScore calls in each mode's
+  // +page.svelte) — showing a column that's always null for a mode (e.g.
+  // Accuracy on Mate Rush/Convert It, which never send it) just reads as
+  // broken, and omitting one that IS sent (Safe or Blunder's combo,
+  // Endgame Puzzle Rush's streak) hides a real, earned stat.
+  const META: Record<string, { unit: string; sub: string; showAccuracy: boolean; comboLabel: string | null }> = {
+    'safe-or-blunder': { unit: 'pts', sub: 'Highest Safe or Blunder runs', showAccuracy: true, comboLabel: 'Best combo' },
+    'countdown': { unit: 'solved', sub: 'Most puzzles cleared before the clock', showAccuracy: true, comboLabel: 'Best streak' },
+    'mate-rush': { unit: 'pts', sub: 'Fastest checkmates', showAccuracy: false, comboLabel: null },
+    'convert-it': { unit: 'pts', sub: 'Cleanest conversions', showAccuracy: false, comboLabel: null },
+    'hold-the-draw': { unit: 'pts', sub: 'Best held draws', showAccuracy: true, comboLabel: null },
   };
 
   // Drive the selector off the shared GAMES taxonomy.
@@ -40,6 +46,8 @@
     live: LIVE.has(g.key),
     unit: META[g.key]?.unit ?? 'pts',
     sub: META[g.key]?.sub ?? '',
+    showAccuracy: META[g.key]?.showAccuracy ?? true,
+    comboLabel: META[g.key]?.comboLabel ?? null,
   }));
 
   // Scroll-fade hints on the mode selector — it overflows on narrow screens
@@ -55,7 +63,10 @@
   }
 
   let mode = 'safe-or-blunder';
-  let period: 'weekly' | 'alltime' = 'weekly';
+  // Launching all-time only — a "this week" view looks dead with a small
+  // player base. Revisit once there's enough weekly volume for it to be
+  // worth splitting out again; the API already supports 'weekly'/'daily'.
+  const period = 'alltime';
   let entries: Entry[] = [];
   let userRank: number | null = null;
   let userBest: number | null = null;
@@ -96,12 +107,6 @@
     goto(`/leaderboard?mode=${k}`, { replaceState: true, noScroll: true, keepFocus: true });
     load();
   }
-  function setPeriod(p: 'weekly' | 'alltime') {
-    if (p === period) return;
-    period = p;
-    load();
-  }
-
   onMount(() => {
     const q = $page.url.searchParams.get('mode');
     if (q && MODES.some((m) => m.key === q)) mode = q;
@@ -140,12 +145,7 @@
         </div>
         <div>
           <h1 class="lb-title">Leaderboards</h1>
-          <p class="lb-sub">{current.sub}{period === 'alltime' ? ' · all time' : ' · this week'}</p>
-        </div>
-
-        <div class="period-toggle" role="tablist">
-          <button class="period-btn" class:active={period === 'weekly'} on:click={() => setPeriod('weekly')}>This week</button>
-          <button class="period-btn" class:active={period === 'alltime'} on:click={() => setPeriod('alltime')}>All time</button>
+          <p class="lb-sub">{current.sub} · all time</p>
         </div>
       </div>
 
@@ -313,7 +313,8 @@
               <th class="col-rank">#</th>
               <th class="col-player">Player</th>
               <th class="col-score">Score</th>
-              <th class="col-accuracy">Accuracy</th>
+              {#if current.showAccuracy}<th class="col-accuracy">Accuracy</th>{/if}
+              {#if current.comboLabel}<th class="col-combo">{current.comboLabel}</th>{/if}
             </tr>
           </thead>
           <tbody>
@@ -347,13 +348,24 @@
                 <td class="col-score">
                   <span class="score-val" class:gold={e.rank === 1} class:silver={e.rank === 2} class:bronze={e.rank === 3}>{e.score}</span>
                 </td>
-                <td class="col-accuracy">
-                  {#if e.accuracy != null}
-                    <span class="stat-val" class:acc-high={e.accuracy >= 80} class:acc-mid={e.accuracy >= 60 && e.accuracy < 80} class:acc-low={e.accuracy < 60}>{e.accuracy}%</span>
-                  {:else}
-                    <span class="stat-empty">—</span>
-                  {/if}
-                </td>
+                {#if current.showAccuracy}
+                  <td class="col-accuracy">
+                    {#if e.accuracy != null}
+                      <span class="stat-val" class:acc-high={e.accuracy >= 80} class:acc-mid={e.accuracy >= 60 && e.accuracy < 80} class:acc-low={e.accuracy < 60}>{e.accuracy}%</span>
+                    {:else}
+                      <span class="stat-empty">—</span>
+                    {/if}
+                  </td>
+                {/if}
+                {#if current.comboLabel}
+                  <td class="col-combo">
+                    {#if e.best_combo != null}
+                      <span class="stat-val">{e.best_combo}</span>
+                    {:else}
+                      <span class="stat-empty">—</span>
+                    {/if}
+                  </td>
+                {/if}
               </tr>
             {/each}
           </tbody>
@@ -380,10 +392,6 @@
   /* ── HEADER ── */
   .lb-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
   .lb-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  .period-toggle { display: flex; gap: 4px; margin-left: auto; background: #16150f; border: 1px solid #2a2926; border-radius: 12px; padding: 4px; }
-  .period-btn { background: none; border: none; color: #888; cursor: pointer; font-size: 0.82rem; font-weight: 800; padding: 8px 16px; border-radius: 9px; transition: color 0.15s, background 0.15s; }
-  .period-btn:hover { color: #ccc; }
-  .period-btn.active { color: #0a0a0a; background: #fbbf24; }
   .lb-icon { width: 52px; height: 52px; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .lb-title { font-size: 1.9rem; font-weight: 900; letter-spacing: -1px; margin: 0 0 4px; }
   .lb-sub { font-size: 0.8rem; color: #555; margin: 0; }
@@ -475,8 +483,10 @@
   .col-rank { width: 52px; }
   .col-score { width: 90px; }
   .col-accuracy { width: 90px; white-space: nowrap; }
+  .col-combo { width: 90px; white-space: nowrap; }
   .lb-table th.col-score, .lb-table td.col-score,
-  .lb-table th.col-accuracy, .lb-table td.col-accuracy { text-align: center; }
+  .lb-table th.col-accuracy, .lb-table td.col-accuracy,
+  .lb-table th.col-combo, .lb-table td.col-combo { text-align: center; }
   .stat-val { font-size: 0.82rem; font-weight: 700; color: #888; }
   .stat-val.acc-high { color: #44cc44; }
   .stat-val.acc-mid { color: #f97316; }
