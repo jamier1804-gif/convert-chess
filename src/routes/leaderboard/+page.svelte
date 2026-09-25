@@ -42,6 +42,18 @@
     sub: META[g.key]?.sub ?? '',
   }));
 
+  // Scroll-fade hints on the mode selector — it overflows on narrow screens
+  // with no native scrollbar (scrollbar-width: none below), so without this
+  // there's no visual sign there's more to see off to the right.
+  let filterEl: HTMLDivElement;
+  let canScrollLeft = false;
+  let canScrollRight = false;
+  function updateScrollFade() {
+    if (!filterEl) return;
+    canScrollLeft = filterEl.scrollLeft > 4;
+    canScrollRight = filterEl.scrollLeft + filterEl.clientWidth < filterEl.scrollWidth - 4;
+  }
+
   let mode = 'safe-or-blunder';
   let period: 'weekly' | 'alltime' = 'weekly';
   let entries: Entry[] = [];
@@ -94,6 +106,9 @@
     const q = $page.url.searchParams.get('mode');
     if (q && MODES.some((m) => m.key === q)) mode = q;
     load();
+    updateScrollFade();
+    window.addEventListener('resize', updateScrollFade);
+    return () => window.removeEventListener('resize', updateScrollFade);
   });
 
   const MEDAL = {
@@ -157,20 +172,24 @@
     </div>
 
     <!-- Mode selector -->
-    <div class="mode-filter">
-      {#each MODES as m (m.key)}
-        <button
-          class="mode-btn"
-          class:active={mode === m.key}
-          class:soon={!m.live}
-          style="--m-accent: {m.accent}"
-          on:click={() => selectMode(m.key)}
-        >
-          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{@html m.icon}</svg>
-          <span class="mode-label">{m.name}</span>
-          {#if !m.live}<span class="mode-soon">Soon</span>{/if}
-        </button>
-      {/each}
+    <div class="mode-filter-wrap">
+      <div class="mode-filter" bind:this={filterEl} on:scroll={updateScrollFade}>
+        {#each MODES as m (m.key)}
+          <button
+            class="mode-btn"
+            class:active={mode === m.key}
+            class:soon={!m.live}
+            style="--m-accent: {m.accent}"
+            on:click={() => selectMode(m.key)}
+          >
+            <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{@html m.icon}</svg>
+            <span class="mode-label">{m.name}</span>
+            {#if !m.live}<span class="mode-soon">Soon</span>{/if}
+          </button>
+        {/each}
+      </div>
+      <div class="scroll-fade scroll-fade-left" class:visible={canScrollLeft}><span class="scroll-arrow">‹</span></div>
+      <div class="scroll-fade scroll-fade-right" class:visible={canScrollRight}><span class="scroll-arrow">›</span></div>
     </div>
 
     <!-- Board -->
@@ -221,7 +240,13 @@
         {#if entries.length >= 3}
           <div class="podium">
             <div class="pod-entry pod-2">
-              <div class="pod-avatar"><span class="pod-piece">{entries[1].avatar_piece || '♟'}</span></div>
+              <div class="pod-avatar">
+                {#if isMe(entries[1].user_id) && $customAvatarUrl}
+                  <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
+                {:else}
+                  <span class="pod-piece">{entries[1].avatar_piece || '♟'}</span>
+                {/if}
+              </div>
               <div class="pod-medal">
                 <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
                   <circle cx="15" cy="15" r="13" fill="{MEDAL[2].bg}" stroke="{MEDAL[2].color}" stroke-width="1.75"/>
@@ -241,7 +266,13 @@
                   <rect x="4" y="22" width="26" height="3" rx="1.5" fill="#fbbf24"/>
                 </svg>
               </div>
-              <div class="pod-avatar pod-avatar-1"><span class="pod-piece">{entries[0].avatar_piece || '♟'}</span></div>
+              <div class="pod-avatar pod-avatar-1">
+                {#if isMe(entries[0].user_id) && $customAvatarUrl}
+                  <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
+                {:else}
+                  <span class="pod-piece">{entries[0].avatar_piece || '♟'}</span>
+                {/if}
+              </div>
               <div class="pod-medal">
                 <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
                   <circle cx="17" cy="17" r="15" fill="{MEDAL[1].bg}" stroke="{MEDAL[1].color}" stroke-width="2"/>
@@ -254,7 +285,13 @@
             </div>
 
             <div class="pod-entry pod-3">
-              <div class="pod-avatar"><span class="pod-piece">{entries[2].avatar_piece || '♟'}</span></div>
+              <div class="pod-avatar">
+                {#if isMe(entries[2].user_id) && $customAvatarUrl}
+                  <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
+                {:else}
+                  <span class="pod-piece">{entries[2].avatar_piece || '♟'}</span>
+                {/if}
+              </div>
               <div class="pod-medal">
                 <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
                   <circle cx="15" cy="15" r="13" fill="{MEDAL[3].bg}" stroke="{MEDAL[3].color}" stroke-width="1.75"/>
@@ -296,7 +333,13 @@
                 </td>
                 <td class="col-player">
                   <div class="player-cell">
-                    <div class="row-avatar" class:row-avatar-me={me}><span class="row-piece">{e.avatar_piece || '♟'}</span></div>
+                    <div class="row-avatar" class:row-avatar-me={me}>
+                      {#if me && $customAvatarUrl}
+                        <img src={$customAvatarUrl} alt="" class="row-avatar-img" />
+                      {:else}
+                        <span class="row-piece">{e.avatar_piece || '♟'}</span>
+                      {/if}
+                    </div>
                     <span class="player-name" class:me-name={me}>{e.username}</span>
                     {#if me}<span class="you-tag">you</span>{/if}
                   </div>
@@ -355,8 +398,23 @@
   .you-rank.unranked { color: #444; }
 
   /* ── MODE SELECTOR ── */
+  .mode-filter-wrap { position: relative; }
   .mode-filter { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .mode-filter::-webkit-scrollbar { display: none; }
+  .scroll-fade {
+    position: absolute; top: 0; bottom: 4px; width: 40px;
+    display: flex; align-items: center;
+    pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  }
+  .scroll-fade.visible { opacity: 1; }
+  .scroll-fade-left { left: 0; justify-content: flex-start; background: linear-gradient(to right, #0a0a09 40%, transparent); }
+  .scroll-fade-right { right: 0; justify-content: flex-end; background: linear-gradient(to left, #0a0a09 40%, transparent); }
+  .scroll-arrow {
+    display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #232220; border: 1px solid #38352f;
+    color: #bbb; font-size: 0.9rem; font-weight: 900; line-height: 1;
+  }
   .mode-btn {
     display: flex; align-items: center; gap: 7px; flex-shrink: 0;
     background: #111110; border: 1px solid #1e1e1c; border-radius: 11px;
@@ -393,9 +451,10 @@
   .pod-2 { border-color: rgba(148,163,184,0.2); }
   .pod-3 { border-color: rgba(205,124,76,0.2); }
   .pod-crown { position: absolute; top: -22px; filter: drop-shadow(0 0 8px rgba(251,191,36,0.6)); }
-  .pod-avatar { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a2a28, #111); border: 2px solid #2a2a28; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; }
+  .pod-avatar { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a2a28, #111); border: 2px solid #2a2a28; display: flex; align-items: center; justify-content: center; margin-bottom: 2px; overflow: hidden; }
   .pod-avatar-1 { width: 72px; height: 72px; border-color: rgba(251,191,36,0.5); box-shadow: 0 0 16px rgba(251,191,36,0.2); }
   .pod-piece { font-size: 1.9rem; line-height: 1; }
+  .pod-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
   .pod-medal { line-height: 1; filter: drop-shadow(0 0 5px currentColor); }
   .pod-name { font-size: 0.8rem; font-weight: 800; color: #aaa; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pod-name.pod-you { color: var(--accent); }
@@ -427,9 +486,10 @@
   .rank-num { font-size: 0.75rem; font-weight: 800; color: #444; }
 
   .player-cell { display: flex; align-items: center; gap: 10px; }
-  .row-avatar { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a2a28, #111); border: 2px solid #222; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .row-avatar { width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #2a2a28, #111); border: 2px solid #222; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
   .row-avatar-me { border-color: var(--accent); box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 25%, transparent); }
   .row-piece { font-size: 1.4rem; line-height: 1; }
+  .row-avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
   .player-name { font-size: 0.88rem; font-weight: 700; color: #ccc; }
   .player-name.me-name { color: var(--accent); }
 
