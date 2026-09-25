@@ -20,7 +20,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/2N5/8/8 b - - 0 1",
-          "coachText": "On its own, a rook pawn with just a king escort would be a dead draw the moment Black's king reaches the a8 corner, since a bare king can never be forced out of it. Kxa6 starts by simply collecting the free piece. Play Kxa6."
+          "coachText": "Welcome to Bishop vs Knight. Whether your own minor piece is a bishop or a knight can decide whether a rook pawn actually queens, since a knight isn't limited to one square colour the way a bishop is. Here, White's king simply grabs the undefended bishop first. Play Kxa6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "a6b6",
           "fenBefore": "1k6/8/K7/8/P7/2N5/8/8 w - - 1 2",
           "fenAfter": "1k6/8/1K6/8/P7/2N5/8/8 b - - 2 2",
-          "coachText": "Kb6 keeps tightening that grip, taking a7, b7 and c7 away as well and squeezing the king toward a corner it can no longer hide in. Play Kb6."
+          "coachText": "Bringing the king back to escort the pawn. Play Kb6."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a4a5",
           "fenBefore": "k7/8/1K6/8/P7/2N5/8/8 w - - 3 3",
           "fenAfter": "k7/8/1K6/P7/8/2N5/8/8 b - - 0 3",
-          "coachText": "There's no downside to advancing now, so a5 simply carries the pawn forward while your king keeps the net closed. Play a5."
+          "coachText": "Pushing the pawn forward — with a knight, not a bishop, doing the supporting work, the pawn's colour is never in question. Play a5."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/2N5/8/8 w - - 1 4",
           "fenAfter": "1k6/8/PK6/8/8/2N5/8/8 b - - 0 4",
-          "coachText": "a6 pushes the pawn right up next to your king, still fully protected, and starts eating into Black's last shuffling squares. Play a6."
+          "coachText": "Continuing. Play a6."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "a6a7",
           "fenBefore": "2k5/8/PK6/8/8/2N5/8/8 w - - 1 5",
           "fenAfter": "2k5/P7/1K6/8/8/2N5/8/8 b - - 0 5",
-          "coachText": "a7 pushes on, still guarded by your king, and leaves Black with even less room to manoeuvre. Play a7."
+          "coachText": "One more step. Play a7."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "a7a8q",
           "fenBefore": "3k4/P7/1K6/8/8/2N5/8/8 w - - 1 6",
           "fenAfter": "Q2k4/8/1K6/8/8/2N5/8/8 b - - 0 6",
-          "coachText": "That finally clears a8 completely, so a8=Q+ queens with nothing left to stop it, delivering check along the back rank as a bonus. Play a8=Q+."
+          "coachText": "Queens with check. Play a8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -127,7 +127,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P2N4/8/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P2N4/8/8/8 b - - 0 1",
-          "coachText": "A lone king could hold the a8 corner forever against a bare rook pawn, but a knight, unlike a wrong-coloured bishop, can control squares of either colour, which is exactly what's needed to break that fortress. Kxa6 starts by simply winning the piece. Play Kxa6."
+          "coachText": "Same idea — grab the undefended bishop first. Play Kxa6."
         },
         {
           "ply": 2,
@@ -144,7 +144,7 @@
           "moveUci": "a6a5",
           "fenBefore": "1k6/8/K7/8/P2N4/8/8/8 w - - 1 2",
           "fenAfter": "1k6/8/8/K7/P2N4/8/8/8 b - - 2 2",
-          "coachText": "This time the king sidesteps to a5, tucking out of the knight's way so the knight on d4 can swing to b5 next and start covering the same key squares your king used last time. Play Ka5."
+          "coachText": "Bringing the king across. Play Ka5."
         },
         {
           "ply": 4,
@@ -161,7 +161,7 @@
           "moveUci": "d4b5",
           "fenBefore": "2k5/8/8/K7/P2N4/8/8/8 w - - 3 3",
           "fenAfter": "2k5/8/8/KN6/P7/8/8/8 b - - 4 3",
-          "coachText": "Nb5 answers by bringing the knight to a square where it starts covering a7, c7 and d6 — exactly the flight squares Black's king would want. Play Nb5."
+          "coachText": "Repositioning the knight to help control the pawn's path. Play Nb5."
         },
         {
           "ply": 6,
@@ -178,7 +178,7 @@
           "moveUci": "a5b6",
           "fenBefore": "1k6/8/8/KN6/P7/8/8/8 w - - 5 4",
           "fenAfter": "1k6/8/1K6/1N6/P7/8/8/8 b - - 6 4",
-          "coachText": "Kb6 continues the squeeze, adding a7, b7 and c7 to the squares your king covers and leaving the knight free to reroute further. Play Kb6."
+          "coachText": "Continuing to march the king. Play Kb6."
         },
         {
           "ply": 8,
@@ -195,7 +195,7 @@
           "moveUci": "b6c6",
           "fenBefore": "2k5/8/1K6/1N6/P7/8/8/8 w - - 7 5",
           "fenAfter": "2k5/8/2K5/1N6/P7/8/8/8 b - - 8 5",
-          "coachText": "Kc6 keeps marching the king forward, now eyeing d7 and b7 as the net keeps closing regardless of which side Black tries. Play Kc6."
+          "coachText": "One more step. Play Kc6."
         },
         {
           "ply": 10,
@@ -212,7 +212,7 @@
           "moveUci": "a4a5",
           "fenBefore": "3k4/8/2K5/1N6/P7/8/8/8 w - - 9 6",
           "fenAfter": "3k4/8/2K5/PN6/8/8/8/8 b - - 0 6",
-          "coachText": "That's the moment to get the pawn moving again — a5 advances now that the king has this side of the board fully under control. Play a5."
+          "coachText": "Pushing the pawn forward. Play a5."
         },
         {
           "ply": 12,
@@ -229,7 +229,7 @@
           "moveUci": "c6b6",
           "fenBefore": "2k5/8/2K5/PN6/8/8/8/8 w - - 1 7",
           "fenAfter": "2k5/8/1K6/PN6/8/8/8/8 b - - 2 7",
-          "coachText": "Kb6 doesn't need to chase — it drops back to guard a7 and b7 again, keeping the corner sealed while the a-pawn is free to run. Play Kb6."
+          "coachText": "Continuing to escort it. Play Kb6."
         },
         {
           "ply": 14,
@@ -246,7 +246,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/3k4/1K6/PN6/8/8/8/8 w - - 3 8",
           "fenAfter": "8/3k4/PK6/1N6/8/8/8/8 b - - 0 8",
-          "coachText": "That's fine: a6 just keeps advancing since nothing back here can catch it. Play a6."
+          "coachText": "The pawn advances again. Play a6."
         },
         {
           "ply": 16,
@@ -263,7 +263,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/PK2k3/1N6/8/8/8/8 w - - 1 9",
           "fenAfter": "8/P7/1K2k3/1N6/8/8/8/8 b - - 0 9",
-          "coachText": "a7 takes advantage immediately — one step from promoting, and there's nothing on the board that can get back in time to stop it. Play a7."
+          "coachText": "One more step, closing in on promotion. Play a7."
         },
         {
           "ply": 18,
@@ -280,7 +280,7 @@
           "moveUci": "b5d4",
           "fenBefore": "8/P7/1K6/1N3k2/8/8/8/8 w - - 1 10",
           "fenAfter": "8/P7/1K6/5k2/3N4/8/8/8 b - - 2 10",
-          "coachText": "Nd4+ is a free tempo — it develops the knight toward better squares while forcing Black's king to react, and promotion is only a move or two away regardless of what Black tries. Play Nd4+."
+          "coachText": "Check, using the knight to keep chasing the black king away. Play Nd4+."
         },
         {
           "ply": 20,
@@ -310,7 +310,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/b7/1K6/P7/4N3/8/8 w - - 0 1",
           "fenAfter": "k7/8/K7/8/P7/4N3/8/8 b - - 0 1",
-          "coachText": "Same picture as the other lines here: a hanging bishop on a6, undefended by Black's king on a8, with White holding king, knight and a-pawn. Kxa6 grabs the free piece and gets the technique underway. Play Kxa6."
+          "coachText": "Grabbing the undefended bishop right away. Play Kxa6."
         },
         {
           "ply": 2,
@@ -327,7 +327,7 @@
           "moveUci": "e3c2",
           "fenBefore": "1k6/8/K7/8/P7/4N3/8/8 w - - 1 2",
           "fenAfter": "1k6/8/K7/8/P7/8/2N5/8 b - - 2 2",
-          "coachText": "Nc2 starts the knight's journey toward the action, heading for d4 and then the squares around Black's king. Play Nc2."
+          "coachText": "Repositioning the knight to help escort the pawn. Play Nc2."
         },
         {
           "ply": 4,
@@ -344,7 +344,7 @@
           "moveUci": "c2d4",
           "fenBefore": "8/2k5/K7/8/P7/8/2N5/8 w - - 3 3",
           "fenAfter": "8/2k5/K7/8/P2N4/8/8/8 b - - 4 3",
-          "coachText": "Nd4 continues the route, aiming for b5 or c6 next to help control squares around Black's king. Play Nd4."
+          "coachText": "One more shift. Play Nd4."
         },
         {
           "ply": 6,
@@ -361,7 +361,7 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K2k4/8/P2N4/8/8/8 w - - 5 4",
           "fenAfter": "8/8/1K1k4/8/P2N4/8/8/8 b - - 6 4",
-          "coachText": "Kb6 uses the moment to bring your own king forward, ready to support the pawn's advance the moment it starts. Play Kb6."
+          "coachText": "Bringing the king across. Play Kb6."
         },
         {
           "ply": 8,
@@ -378,7 +378,7 @@
           "moveUci": "d4b5",
           "fenBefore": "8/8/1K6/4k3/P2N4/8/8/8 w - - 7 5",
           "fenAfter": "8/8/1K6/1N2k3/P7/8/8/8 b - - 8 5",
-          "coachText": "Nb5 finds a strong outpost, ready to hop into d6 or c7 later and help control squares near wherever Black's king ends up. Play Nb5."
+          "coachText": "Repositioning the knight again. Play Nb5."
         },
         {
           "ply": 10,
@@ -395,7 +395,7 @@
           "moveUci": "b6c5",
           "fenBefore": "8/8/1K6/1N6/P3k3/8/8/8 w - - 9 6",
           "fenAfter": "8/8/8/1NK5/P3k3/8/8/8 b - - 10 6",
-          "coachText": "Kc5 simply advances, keeping the king and knight coordinated while there's no counterplay to worry about. Play Kc5."
+          "coachText": "Continuing to march the king. Play Kc5."
         },
         {
           "ply": 12,
@@ -412,7 +412,7 @@
           "moveUci": "b5d6",
           "fenBefore": "8/8/8/1NK1k3/P7/8/8/8 w - - 11 7",
           "fenAfter": "8/8/3N4/2K1k3/P7/8/8/8 b - - 12 7",
-          "coachText": "Nd6 repositions the knight centrally, covering key squares like b5, b7, c8 and f5 so it's ready to help however the a-pawn's march unfolds. Play Nd6."
+          "coachText": "One more shift for the knight. Play Nd6."
         },
         {
           "ply": 14,
@@ -429,7 +429,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/3N4/2K5/P4k2/8/8/8 w - - 13 8",
           "fenAfter": "8/8/3N4/P1K5/5k2/8/8/8 b - - 0 8",
-          "coachText": "a5 gets the pawn moving again, completely unopposed. Play a5."
+          "coachText": "With everything in place, the pawn can push. Play a5."
         },
         {
           "ply": 16,
@@ -446,7 +446,7 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/3N4/P1K1k3/8/8/8/8 w - - 1 9",
           "fenAfter": "8/8/P2N4/2K1k3/8/8/8/8 b - - 0 9",
-          "coachText": "a6 just continues rolling forward — nothing on the board can intercept it. Play a6."
+          "coachText": "Continuing. Play a6."
         },
         {
           "ply": 18,
@@ -463,7 +463,7 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P2N1k2/2K5/8/8/8/8 w - - 1 10",
           "fenAfter": "8/P7/3N1k2/2K5/8/8/8/8 b - - 0 10",
-          "coachText": "a7 is one step from queening, and Black's king is much too far away to do anything about it. Play a7."
+          "coachText": "One more step, closing in on promotion. Play a7."
         },
         {
           "ply": 20,
@@ -493,7 +493,7 @@
           "moveUci": "a4a5",
           "fenBefore": "8/k7/1n6/1K6/P2B4/8/8/8 w - - 0 1",
           "fenAfter": "8/k7/1n6/PK6/3B4/8/8/8 b - - 0 1",
-          "coachText": "Push the pawn to a5 and it attacks that knight directly — Black's king does guard b6, but a5 also means the knight can never again help defend against what's coming. a5 sets that whole plan in motion. Play a5."
+          "coachText": "This time White's own minor piece is the bishop instead of the knight — and it matters, since a bishop needs the right colour for wherever the pawn ends up queening. Play a5."
         },
         {
           "ply": 2,
@@ -510,7 +510,7 @@
           "moveUci": "a5b6",
           "fenBefore": "k7/8/1n6/PK6/3B4/8/8/8 w - - 1 2",
           "fenAfter": "k7/8/1P6/1K6/3B4/8/8/8 b - - 0 2",
-          "coachText": "axb6 just takes it for free, and now it's a simple bishop-and-pawn win with no counterplay left on the board. Play axb6."
+          "coachText": "Capturing the undefended knight — and conveniently, this shifts the pawn onto the b-file, a colour this bishop actually controls. Play axb6."
         },
         {
           "ply": 4,
@@ -527,7 +527,7 @@
           "moveUci": "d4f6",
           "fenBefore": "8/1k6/1P6/1K6/3B4/8/8/8 w - - 1 3",
           "fenAfter": "8/1k6/1P3B2/1K6/8/8/8/8 b - - 2 3",
-          "coachText": "Bf6 answers by sliding onto the long diagonal, covering d8 and e7 so Black's king can never swing around behind the pawn to attack it from the back rank. Play Bf6."
+          "coachText": "Repositioning the bishop to help escort the pawn home. Play Bf6."
         },
         {
           "ply": 6,
@@ -544,7 +544,7 @@
           "moveUci": "b5c6",
           "fenBefore": "k7/8/1P3B2/1K6/8/8/8/8 w - - 3 4",
           "fenAfter": "k7/8/1PK2B2/8/8/8/8/8 b - - 4 4",
-          "coachText": "Kc6 brings your king forward at last, now free to escort the pawn since the bishop has the back rank covered. Play Kc6."
+          "coachText": "Bringing the king across. Play Kc6."
         },
         {
           "ply": 8,
@@ -561,7 +561,7 @@
           "moveUci": "b6b7",
           "fenBefore": "1k6/8/1PK2B2/8/8/8/8/8 w - - 5 5",
           "fenAfter": "1k6/1P6/2K2B2/8/8/8/8/8 b - - 0 5",
-          "coachText": "b7 pushes right up next to Black's king, but it's perfectly safe — your king on c6 defends it, so Black still can't touch it. Play b7."
+          "coachText": "The pawn advances. Play b7."
         },
         {
           "ply": 10,
@@ -578,7 +578,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/kP6/2K2B2/8/8/8/8/8 w - - 1 6",
           "fenAfter": "8/kP6/2K5/4B3/8/8/8/8 b - - 2 6",
-          "coachText": "Be5 slides back down the diagonal to cover b8 itself, so that square is now off-limits to Black's king even before the pawn arrives. Play Be5."
+          "coachText": "Repositioning the bishop once more. Play Be5."
         },
         {
           "ply": 12,
@@ -595,7 +595,7 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/k1K5/4B3/8/8/8/8 w - - 3 7",
           "fenAfter": "1Q6/8/k1K5/4B3/8/8/8/8 b - - 0 7",
-          "coachText": "b8=Q promotes safely — the bishop's control of b8 means Black's king could never have stood there anyway. Play b8=Q."
+          "coachText": "Queens — the bishop and the promotion square turned out to be the same colour, exactly what a bishop escort needs. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -716,7 +716,7 @@
           "moveUci": "d4c6",
           "fenBefore": "8/2k5/2b5/1K6/2PN4/8/8/8 w - - 0 1",
           "fenAfter": "8/2k5/2N5/1K6/2P5/8/8/8 b - - 0 1",
-          "coachText": "Nxc6 just wins the bishop outright, since taking back would mean walking Black's king right next to yours, which isn't legal. Nxc6 starts the technique off a full piece ahead. Play Nxc6."
+          "coachText": "Here it's the knight itself that grabs the undefended bishop, rather than the king. Play Nxc6."
         },
         {
           "ply": 2,
@@ -733,7 +733,7 @@
           "moveUci": "c6e5",
           "fenBefore": "8/3k4/2N5/1K6/2P5/8/8/8 w - - 1 2",
           "fenAfter": "8/3k4/8/1K2N3/2P5/8/8/8 b - - 2 2",
-          "coachText": "Ne5+ gains a free tempo with check, forcing the king to react while the knight heads toward more useful squares. Play Ne5+."
+          "coachText": "Check, repositioning while gaining a tempo. Play Ne5+."
         },
         {
           "ply": 4,
@@ -750,7 +750,7 @@
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K2N3/2P5/8/8/8 w - - 3 3",
           "fenAfter": "2k5/8/2K5/4N3/2P5/8/8/8 b - - 4 3",
-          "coachText": "Kc6 brings your king fully into the game, now supporting the pawn's advance and cutting off more of the board. Play Kc6."
+          "coachText": "Bringing the king in to help. Play Kc6."
         },
         {
           "ply": 6,
@@ -767,7 +767,7 @@
           "moveUci": "e5d3",
           "fenBefore": "1k6/8/2K5/4N3/2P5/8/8/8 w - - 5 4",
           "fenAfter": "1k6/8/2K5/8/2P5/3N4/8/8 b - - 6 4",
-          "coachText": "Nd3 tidies up the knight's position, freeing it to reroute toward the kingside squares while the king and pawn take over the queenside work. Play Nd3."
+          "coachText": "Repositioning the knight. Play Nd3."
         },
         {
           "ply": 8,
@@ -784,7 +784,7 @@
           "moveUci": "d3e1",
           "fenBefore": "2k5/8/2K5/8/2P5/3N4/8/8 w - - 7 5",
           "fenAfter": "2k5/8/2K5/8/2P5/8/8/4N3 b - - 8 5",
-          "coachText": "Ne1 keeps repositioning; the knight's done its job on this side and is heading toward f3 to help control squares further afield. Play Ne1."
+          "coachText": "One more shift. Play Ne1."
         },
         {
           "ply": 10,
@@ -801,7 +801,7 @@
           "moveUci": "c4c5",
           "fenBefore": "1k6/8/2K5/8/2P5/8/8/4N3 w - - 9 6",
           "fenAfter": "1k6/8/2K5/2P5/8/8/8/4N3 b - - 0 6",
-          "coachText": "c5 advances the pawn now that the king has this square fully covered. Play c5."
+          "coachText": "With the defender gone and this pawn not even a rook pawn, colour was never going to be an issue — push it forward. Play c5."
         },
         {
           "ply": 12,
@@ -818,7 +818,7 @@
           "moveUci": "c6b5",
           "fenBefore": "k7/8/2K5/2P5/8/8/8/4N3 w - - 1 7",
           "fenAfter": "k7/8/8/1KP5/8/8/8/4N3 b - - 2 7",
-          "coachText": "Kb5 repositions to shepherd the pawn up the board, ready to meet Black's king if it tries to come back. Play Kb5."
+          "coachText": "Continuing to march the king. Play Kb5."
         },
         {
           "ply": 14,
@@ -835,7 +835,7 @@
           "moveUci": "e1f3",
           "fenBefore": "8/1k6/8/1KP5/8/8/8/4N3 w - - 3 8",
           "fenAfter": "8/1k6/8/1KP5/8/5N2/8/8 b - - 4 8",
-          "coachText": "Nf3 continues its journey toward the kingside squares, well clear of any trouble on the queenside. Play Nf3."
+          "coachText": "Repositioning the knight once more. Play Nf3."
         },
         {
           "ply": 16,
@@ -852,7 +852,7 @@
           "moveUci": "b5a6",
           "fenBefore": "k7/8/8/1KP5/8/5N2/8/8 w - - 5 9",
           "fenAfter": "k7/8/K7/2P5/8/5N2/8/8 b - - 6 9",
-          "coachText": "Ka6 advances the king further, continuing to squeeze space away from Black's king. Play Ka6."
+          "coachText": "One more step for the king. Play Ka6."
         },
         {
           "ply": 18,
@@ -869,7 +869,7 @@
           "moveUci": "f3g1",
           "fenBefore": "1k6/8/K7/2P5/8/5N2/8/8 w - - 7 10",
           "fenAfter": "1k6/8/K7/2P5/8/8/8/6N1 b - - 8 10",
-          "coachText": "Ng1 finishes the knight's trip toward the kingside, ready to help control squares there whenever the pawn or king need it. Play Ng1."
+          "coachText": "Repositioning the knight, closing in on the win. Play Ng1."
         },
         {
           "ply": 20,
