@@ -20,7 +20,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "That rook on a1 isn't defended by anything, so Rxa1 wins it outright and turns this into a pure rook-versus-pawn fight — normally an easy win, except White's king is all the way across the board and can't reach the d-pawn in time to help capture it. Play Rxa1."
+          "coachText": "Welcome to Short-Side Defense — Black's rook on a1 is simply hanging, so take it for free. But don't celebrate yet: what's left is a lone rook against a king-and-pawn team that's already well organised, and grabbing material doesn't always mean winning. Play Rxa1."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "a1e1",
           "fenBefore": "6K1/8/8/3pk3/8/8/8/R7 w - - 1 2",
           "fenAfter": "6K1/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "coachText": "Re1+ checks immediately — with nowhere to hide, the king is forced to keep shuffling instead of settling anywhere useful. Play Re1+."
+          "coachText": "Check, using the rook actively while there's still a chance to disrupt Black's king. Play Re1+."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "g8g7",
           "fenBefore": "6K1/8/8/3p1k2/8/8/8/4R3 w - - 3 3",
           "fenAfter": "8/6K1/8/3p1k2/8/8/8/4R3 b - - 4 3",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "Bringing your own king in — a rook alone often can't stop a pawn that already has its king's full support, so the king needs to join the fight too. Play Kg7."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "g7f7",
           "fenBefore": "8/6K1/8/3p4/5k2/8/8/4R3 w - - 5 4",
           "fenAfter": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4",
-          "coachText": "Kf7 brings White's king a step nearer to f7, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kf7."
+          "coachText": "Continuing to march the king toward the action. Play Kf7."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "f7e6",
           "fenBefore": "8/5K2/8/8/3p1k2/8/8/4R3 w - - 0 5",
           "fenAfter": "8/8/4K3/8/3p1k2/8/8/4R3 b - - 1 5",
-          "coachText": "With Ke6, the king edges toward the action at e6 — every tempo it saves now matters once it has to help stop the pawn for good. Play Ke6."
+          "coachText": "Still closing in, though Black's king is calmly escorting the pawn forward regardless. Play Ke6."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "e1h1",
           "fenBefore": "8/8/4K3/8/5k2/3p4/8/4R3 w - - 0 6",
           "fenAfter": "8/8/4K3/8/5k2/3p4/8/7R b - - 1 6",
-          "coachText": "Moving to h1 with Rh1 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rh1."
+          "coachText": "Repositioning the rook to try a check from a different angle. Play Rh1."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "e6d5",
           "fenBefore": "8/8/4K3/8/5k2/8/3p4/7R w - - 0 7",
           "fenAfter": "8/8/8/3K4/5k2/8/3p4/7R b - - 1 7",
-          "coachText": "Kd5 puts White's king on the pawn's own file at d5, directly in its way, while staying clear of the rook's checking lines. Play Kd5."
+          "coachText": "One more step for the king. Play Kd5."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "h1h3",
           "fenBefore": "8/8/8/3K4/8/4k3/3p4/7R w - - 2 8",
           "fenAfter": "8/8/8/3K4/8/4k2R/3p4/8 b - - 3 8",
-          "coachText": "Rh3+ checks again, and because the king still has no shelter, it gains nothing from the last move and has to keep running. Play Rh3+."
+          "coachText": "Check — but with open squares on this side of the pawn, Black's king can step aside and come straight back to its job. Play Rh3+."
         },
         {
           "ply": 16,
@@ -268,7 +268,7 @@
           "moveUci": "g1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "The plan from here is pure rook technique: check the Black king from the side that gives it nowhere to shelter next to its pawn, and never let it settle in front of c5 without interference — accurate defense holds the draw. Rxa1 gets the material fight started on the right footing. Play Rxa1."
+          "coachText": "Same idea on a different file — the stray rook is free to take, but Black's king already reached a good square to shepherd its own pawn, so this may hold as a draw regardless. Play Rxa1."
         },
         {
           "ply": 2,
@@ -285,7 +285,7 @@
           "moveUci": "g8h8",
           "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
           "fenAfter": "7K/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Kh8 closes the gap toward h8, since the rook alone is only buying time — the king still has to get there eventually. Play Kh8."
+          "coachText": "Heading toward the corner to bring the king into the game. Play Kh8."
         },
         {
           "ply": 4,
@@ -302,7 +302,7 @@
           "moveUci": "a1h1",
           "fenBefore": "7K/8/8/3k4/2p5/8/8/R7 w - - 0 3",
           "fenAfter": "7K/8/8/3k4/2p5/8/8/7R b - - 1 3",
-          "coachText": "Rh1 repositions the rook to h1, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rh1."
+          "coachText": "Repositioning the rook, looking for a useful checking angle. Play Rh1."
         },
         {
           "ply": 6,
@@ -319,7 +319,7 @@
           "moveUci": "h8g8",
           "fenBefore": "7K/8/8/8/2p1k3/8/8/7R w - - 2 4",
           "fenAfter": "6K1/8/8/8/2p1k3/8/8/7R b - - 3 4",
-          "coachText": "With Kg8, the king edges toward the action at g8 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kg8."
+          "coachText": "Bringing the king further across the board. Play Kg8."
         },
         {
           "ply": 8,
@@ -336,7 +336,7 @@
           "moveUci": "h1d1",
           "fenBefore": "6K1/8/8/8/2p5/3k4/8/7R w - - 4 5",
           "fenAfter": "6K1/8/8/8/2p5/3k4/8/3R4 b - - 5 5",
-          "coachText": "Rd1+ checks again, and because the king still has no shelter, it gains nothing from the last move and has to keep running. Play Rd1+."
+          "coachText": "Check along the file — Black's king simply steps aside and returns to the pawn, since nothing here forces it away for good. Play Rd1+."
         },
         {
           "ply": 10,
@@ -353,7 +353,7 @@
           "moveUci": "d1d6",
           "fenBefore": "6K1/8/8/8/2p5/8/2k5/3R4 w - - 6 6",
           "fenAfter": "6K1/8/3R4/8/2p5/8/2k5/8 b - - 7 6",
-          "coachText": "Rd6 repositions the rook to d6, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rd6."
+          "coachText": "Trying a cut-off along the d-file instead. Play Rd6."
         },
         {
           "ply": 12,
@@ -370,7 +370,7 @@
           "moveUci": "d6c6",
           "fenBefore": "6K1/8/3R4/8/8/2p5/2k5/8 w - - 0 7",
           "fenAfter": "6K1/8/2R5/8/8/2p5/2k5/8 b - - 1 7",
-          "coachText": "Rc6 plants the rook on c6, directly on the pawn's file, so the king can't step in front of it from this side without walking into the rook. Play Rc6."
+          "coachText": "Shifting the rook onto the pawn's own file. Play Rc6."
         },
         {
           "ply": 14,
@@ -387,7 +387,7 @@
           "moveUci": "g8g7",
           "fenBefore": "6K1/8/2R5/8/8/2p5/1k6/8 w - - 2 8",
           "fenAfter": "8/6K1/2R5/8/8/2p5/1k6/8 b - - 3 8",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "One more step for the king. Play Kg7."
         },
         {
           "ply": 16,
@@ -537,7 +537,7 @@
           "moveUci": "h1a1",
           "fenBefore": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "The rook has to do the work alone at first: check from the side where the Black king finds no shelter, so it can never stand guard in front of c5 undisturbed. Rxa1 is step one. Play Rxa1."
+          "coachText": "Free rook, taken — now it's rook and king against a well-escorted pawn, which is a much tougher nut to crack than the material count suggests. Play Rxa1."
         },
         {
           "ply": 2,
@@ -554,7 +554,7 @@
           "moveUci": "g8f8",
           "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
           "fenAfter": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Kf8 brings White's king a step nearer to f8, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kf8."
+          "coachText": "Heading toward the corner with the king. Play Kf8."
         },
         {
           "ply": 4,
@@ -571,7 +571,7 @@
           "moveUci": "f8g7",
           "fenBefore": "5K2/8/8/3k4/2p5/8/8/R7 w - - 0 3",
           "fenAfter": "8/6K1/8/3k4/2p5/8/8/R7 b - - 1 3",
-          "coachText": "With Kg7, the king edges toward the action at g7 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kg7."
+          "coachText": "One more step in. Play Kg7."
         },
         {
           "ply": 6,
@@ -588,7 +588,7 @@
           "moveUci": "a1a8",
           "fenBefore": "8/6K1/8/3k4/8/2p5/8/R7 w - - 0 4",
           "fenAfter": "R7/6K1/8/3k4/8/2p5/8/8 b - - 1 4",
-          "coachText": "Moving to a8 with Ra8 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Ra8."
+          "coachText": "Repositioning the rook along the back rank. Play Ra8."
         },
         {
           "ply": 8,
@@ -605,7 +605,7 @@
           "moveUci": "a8f8",
           "fenBefore": "R7/6K1/8/4k3/8/2p5/8/8 w - - 2 5",
           "fenAfter": "5R2/6K1/8/4k3/8/2p5/8/8 b - - 3 5",
-          "coachText": "Rf8 repositions the rook to f8, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rf8."
+          "coachText": "Shifting the rook to a different file, probing for a way in. Play Rf8."
         },
         {
           "ply": 10,
@@ -622,7 +622,7 @@
           "moveUci": "f8f1",
           "fenBefore": "5R2/6K1/8/8/4k3/2p5/8/8 w - - 4 6",
           "fenAfter": "8/6K1/8/8/4k3/2p5/8/5R2 b - - 5 6",
-          "coachText": "Rf1 shifts the rook to f1, lining up the next check from the shelterless side before the king can settle anywhere. Play Rf1."
+          "coachText": "Bringing the rook down to try a cut-off closer to the pawn. Play Rf1."
         },
         {
           "ply": 12,
@@ -639,7 +639,7 @@
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/4k3/8/2p5/5R2 w - - 0 7",
           "fenAfter": "8/8/5K2/8/4k3/8/2p5/5R2 b - - 1 7",
-          "coachText": "Kf6 closes the gap toward f6, since the rook alone is only buying time — the king still has to get there eventually. Play Kf6."
+          "coachText": "Continuing to bring the king toward the centre. Play Kf6."
         },
         {
           "ply": 14,
@@ -656,7 +656,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/4k3/2p5/5R2 w - - 2 8",
           "fenAfter": "8/8/8/4K3/8/4k3/2p5/5R2 b - - 3 8",
-          "coachText": "Ke5 brings White's king a step nearer to e5, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Ke5."
+          "coachText": "One more step for the king. Play Ke5."
         },
         {
           "ply": 16,
@@ -771,7 +771,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "The rook on a1 is undefended, so Rxa1 wins it and leaves Black with just a king shepherding a lone pawn against White's rook — a fight White should win or at worst draw, provided the corner king doesn't cost too much time. Rxa1 opens that fight. Play Rxa1."
+          "coachText": "Grab the loose rook — but a lone rook against a pawn that already has king support in front of it is a well-known way to end up with nothing to show for the extra material. Play Rxa1."
         },
         {
           "ply": 2,
@@ -788,7 +788,7 @@
           "moveUci": "a1a7",
           "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
           "fenAfter": "7K/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "coachText": "Ra7 shifts the rook to a7, lining up the next check from the shelterless side before the king can settle anywhere. Play Ra7."
+          "coachText": "Repositioning the rook to a more useful rank. Play Ra7."
         },
         {
           "ply": 4,
@@ -805,7 +805,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/R7/8/5k2/4p3/8/8/8 w - - 0 3",
           "fenAfter": "8/R5K1/8/5k2/4p3/8/8/8 b - - 1 3",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "Bringing the king in to help. Play Kg7."
         },
         {
           "ply": 6,
@@ -822,7 +822,7 @@
           "moveUci": "a7e7",
           "fenBefore": "8/R5K1/8/8/4p1k1/8/8/8 w - - 2 4",
           "fenAfter": "8/4R1K1/8/8/4p1k1/8/8/8 b - - 3 4",
-          "coachText": "Re7 slides the rook onto the pawn's own file at e7, cutting the king off from ever crossing back to escort it. Play Re7."
+          "coachText": "Cutting along the e-file to restrict Black's king. Play Re7."
         },
         {
           "ply": 8,
@@ -839,7 +839,7 @@
           "moveUci": "g7g6",
           "fenBefore": "8/4R1K1/8/8/4pk2/8/8/8 w - - 4 5",
           "fenAfter": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5",
-          "coachText": "With Kg6, the king edges toward the action at g6 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kg6."
+          "coachText": "One more step for the king. Play Kg6."
         },
         {
           "ply": 10,
@@ -856,7 +856,7 @@
           "moveUci": "e7f7",
           "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 6 6",
           "fenAfter": "8/5R2/6K1/8/4p3/5k2/8/8 b - - 7 6",
-          "coachText": "Rf7+ gives check from a side with no cover at all, so the king can't use this moment to get comfortable near its pawn. Play Rf7+."
+          "coachText": "Check, using the rook actively rather than just holding the cut-off. Play Rf7+."
         },
         {
           "ply": 12,
@@ -873,7 +873,7 @@
           "moveUci": "f7e7",
           "fenBefore": "8/5R2/6K1/8/4p3/8/6k1/8 w - - 8 7",
           "fenAfter": "8/4R3/6K1/8/4p3/8/6k1/8 b - - 9 7",
-          "coachText": "Re7 slides the rook onto the pawn's own file at e7, cutting the king off from ever crossing back to escort it. Play Re7."
+          "coachText": "Back to the cut-off file after the check achieves nothing lasting. Play Re7."
         },
         {
           "ply": 14,
@@ -890,7 +890,7 @@
           "moveUci": "g6f6",
           "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 10 8",
           "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 11 8",
-          "coachText": "With Kf6, the king edges toward the action at f6 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kf6."
+          "coachText": "Continuing to bring the king closer. Play Kf6."
         },
         {
           "ply": 16,
@@ -991,7 +991,7 @@
           "moveUci": "g1a1",
           "fenBefore": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
           "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "The technique is to keep checking Black's king from whichever side offers it no shelter, so it's never allowed to stand in front of its own pawn undisturbed while it queens, which is enough to hold the draw. Rxa1 begins that process. Play Rxa1."
+          "coachText": "Same story again: take the free rook, but don't expect the extra material to translate into an easy win against a pawn this well escorted. Play Rxa1."
         },
         {
           "ply": 2,
@@ -1008,7 +1008,7 @@
           "moveUci": "a1e1",
           "fenBefore": "7K/8/8/3pk3/8/8/8/R7 w - - 1 2",
           "fenAfter": "7K/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "coachText": "Re1+ checks immediately — with nowhere to hide, the king is forced to keep shuffling instead of settling anywhere useful. Play Re1+."
+          "coachText": "Check, testing Black's king immediately. Play Re1+."
         },
         {
           "ply": 4,
@@ -1025,7 +1025,7 @@
           "moveUci": "e1h1",
           "fenBefore": "7K/8/8/3p4/5k2/8/8/4R3 w - - 3 3",
           "fenAfter": "7K/8/8/3p4/5k2/8/8/7R b - - 4 3",
-          "coachText": "Rh1 repositions the rook to h1, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rh1."
+          "coachText": "Repositioning to try a different checking line. Play Rh1."
         },
         {
           "ply": 6,
@@ -1042,7 +1042,7 @@
           "moveUci": "h1d1",
           "fenBefore": "7K/8/8/8/3p1k2/8/8/7R w - - 0 4",
           "fenAfter": "7K/8/8/8/3p1k2/8/8/3R4 b - - 1 4",
-          "coachText": "Rd1 plants the rook on d1, directly on the pawn's file, so the king can't step in front of it from this side without walking into the rook. Play Rd1."
+          "coachText": "Shifting the rook onto the pawn's file to press from behind. Play Rd1."
         },
         {
           "ply": 8,
@@ -1059,7 +1059,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/8/3pk3/8/8/3R4 w - - 2 5",
           "fenAfter": "8/6K1/8/8/3pk3/8/8/3R4 b - - 3 5",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "Bringing the king in to help, since the rook alone hasn't managed to slow the pawn down. Play Kg7."
         },
         {
           "ply": 10,
@@ -1076,7 +1076,7 @@
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/3p4/4k3/8/3R4 w - - 4 6",
           "fenAfter": "8/8/5K2/8/3p4/4k3/8/3R4 b - - 5 6",
-          "coachText": "Kf6 brings White's king a step nearer to f6, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kf6."
+          "coachText": "Continuing to march the king across. Play Kf6."
         },
         {
           "ply": 12,
@@ -1093,7 +1093,7 @@
           "moveUci": "f6e5",
           "fenBefore": "8/8/5K2/8/8/3pk3/8/3R4 w - - 0 7",
           "fenAfter": "8/8/8/4K3/8/3pk3/8/3R4 b - - 1 7",
-          "coachText": "With Ke5, the king edges toward the action at e5 — every tempo it saves now matters once it has to help stop the pawn for good. Play Ke5."
+          "coachText": "One more step. Play Ke5."
         },
         {
           "ply": 14,
@@ -1110,7 +1110,7 @@
           "moveUci": "d1a1",
           "fenBefore": "8/8/8/4K3/8/4k3/3p4/3R4 w - - 0 8",
           "fenAfter": "8/8/8/4K3/8/4k3/3p4/R7 b - - 1 8",
-          "coachText": "Moving to a1 with Ra1 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Ra1."
+          "coachText": "Repositioning the rook once more, still searching for a way to break through. Play Ra1."
         },
         {
           "ply": 16,
@@ -1225,7 +1225,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "The rook alone must check the Black king from the side that leaves it no shelter next to e5, buying time before the king can arrive. Rxa1 kicks that plan off. Play Rxa1."
+          "coachText": "Take the loose rook — the real test starts now, seeing whether the rook and king together can actually catch a pawn this far along with its own king already shepherding it. Play Rxa1."
         },
         {
           "ply": 2,
@@ -1242,7 +1242,7 @@
           "moveUci": "a1f1",
           "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
           "fenAfter": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2",
-          "coachText": "Rf1+ answers with check, and since there's still no square nearby that shelters the king, it just has to move again and burn another tempo. Play Rf1+."
+          "coachText": "Check right away. Play Rf1+."
         },
         {
           "ply": 4,
@@ -1259,7 +1259,7 @@
           "moveUci": "f1f6",
           "fenBefore": "7K/8/8/4p3/6k1/8/8/5R2 w - - 3 3",
           "fenAfter": "7K/8/5R2/4p3/6k1/8/8/8 b - - 4 3",
-          "coachText": "Rf6 shifts the rook to f6, lining up the next check from the shelterless side before the king can settle anywhere. Play Rf6."
+          "coachText": "Cutting off Black's king along the f-file. Play Rf6."
         },
         {
           "ply": 6,
@@ -1276,7 +1276,7 @@
           "moveUci": "f6e6",
           "fenBefore": "7K/8/5R2/4p3/8/6k1/8/8 w - - 5 4",
           "fenAfter": "7K/8/4R3/4p3/8/6k1/8/8 b - - 6 4",
-          "coachText": "Re6 moves the rook to e6, staying on the pawn's file to keep the king from ever supervising its own pawn's advance. Play Re6."
+          "coachText": "Shifting the cut-off to the e-file instead. Play Re6."
         },
         {
           "ply": 8,
@@ -1293,7 +1293,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/4R3/4p3/5k2/8/8/8 w - - 7 5",
           "fenAfter": "8/6K1/4R3/4p3/5k2/8/8/8 b - - 8 5",
-          "coachText": "Kg7 brings White's king a step nearer to g7, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kg7."
+          "coachText": "Bringing the king in to help press the point. Play Kg7."
         },
         {
           "ply": 10,
@@ -1310,7 +1310,7 @@
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/4R3/8/4pk2/8/8/8 w - - 0 6",
           "fenAfter": "8/8/4RK2/8/4pk2/8/8/8 b - - 1 6",
-          "coachText": "With Kf6, the king edges toward the action at f6 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kf6."
+          "coachText": "One more step for the king. Play Kf6."
         },
         {
           "ply": 12,
@@ -1327,7 +1327,7 @@
           "moveUci": "f6g7",
           "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 0 7",
           "fenAfter": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "Continuing to manoeuvre for a way through. Play Kg7."
         },
         {
           "ply": 14,
@@ -1344,7 +1344,7 @@
           "moveUci": "g7g6",
           "fenBefore": "8/6K1/4R3/8/8/4pk2/8/8 w - - 2 8",
           "fenAfter": "8/8/4R1K1/8/8/4pk2/8/8 b - - 3 8",
-          "coachText": "Kg6 brings White's king a step nearer to g6, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kg6."
+          "coachText": "Repositioning again. Play Kg6."
         },
         {
           "ply": 16,
@@ -1445,7 +1445,7 @@
           "moveUci": "h1a1",
           "fenBefore": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
           "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "The rook on a1 has no defender, so Rxa1 wins it for free, leaving a rook against a king and pawn — but the corner king means White can't rely on a quick rescue, so the rook has to carry the position by itself for a while. Rxa1 starts it. Play Rxa1."
+          "coachText": "Free rook, taken — now the real question is whether rook and king together can catch up to a pawn that already has its own king in support. Play Rxa1."
         },
         {
           "ply": 2,
@@ -1462,7 +1462,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/2pk4/8/8/8/R7 w - - 1 2",
           "fenAfter": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "With Kg7, the king edges toward the action at g7 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kg7."
+          "coachText": "Bringing the king in to help. Play Kg7."
         },
         {
           "ply": 4,
@@ -1479,7 +1479,7 @@
           "moveUci": "a1c1",
           "fenBefore": "8/6K1/8/2p5/4k3/8/8/R7 w - - 3 3",
           "fenAfter": "8/6K1/8/2p5/4k3/8/8/2R5 b - - 4 3",
-          "coachText": "Rc1 moves the rook to c1, staying on the pawn's file to keep the king from ever supervising its own pawn's advance. Play Rc1."
+          "coachText": "Repositioning the rook to try a cut-off on the pawn's own file. Play Rc1."
         },
         {
           "ply": 6,
@@ -1496,7 +1496,7 @@
           "moveUci": "c1h1",
           "fenBefore": "8/6K1/8/2p5/3k4/8/8/2R5 w - - 5 4",
           "fenAfter": "8/6K1/8/2p5/3k4/8/8/7R b - - 6 4",
-          "coachText": "Rh1 repositions the rook to h1, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rh1."
+          "coachText": "Shifting to a different file, probing for a better angle. Play Rh1."
         },
         {
           "ply": 8,
@@ -1513,7 +1513,7 @@
           "moveUci": "h1h6",
           "fenBefore": "8/6K1/8/8/2pk4/8/8/7R w - - 0 5",
           "fenAfter": "8/6K1/7R/8/2pk4/8/8/8 b - - 1 5",
-          "coachText": "Rh6 shifts the rook to h6, lining up the next check from the shelterless side before the king can settle anywhere. Play Rh6."
+          "coachText": "Sliding the rook down the h-file to attack from behind. Play Rh6."
         },
         {
           "ply": 10,
@@ -1530,7 +1530,7 @@
           "moveUci": "h6h5",
           "fenBefore": "8/6K1/7R/8/3k4/2p5/8/8 w - - 0 6",
           "fenAfter": "8/6K1/8/7R/3k4/2p5/8/8 b - - 1 6",
-          "coachText": "Moving to h5 with Rh5 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rh5."
+          "coachText": "Continuing to reposition along the same file. Play Rh5."
         },
         {
           "ply": 12,
@@ -1547,7 +1547,7 @@
           "moveUci": "h5h7",
           "fenBefore": "8/6K1/8/7R/2k5/2p5/8/8 w - - 2 7",
           "fenAfter": "8/6KR/8/8/2k5/2p5/8/8 b - - 3 7",
-          "coachText": "Rh7 repositions the rook to h7, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rh7."
+          "coachText": "One more shift, still hunting for a way in. Play Rh7."
         },
         {
           "ply": 14,
@@ -1564,7 +1564,7 @@
           "moveUci": "g7g8",
           "fenBefore": "8/6KR/8/8/2k5/8/2p5/8 w - - 0 8",
           "fenAfter": "6K1/7R/8/8/2k5/8/2p5/8 b - - 1 8",
-          "coachText": "With Kg8, the king edges toward the action at g8 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kg8."
+          "coachText": "Bringing the king further across. Play Kg8."
         },
         {
           "ply": 16,
@@ -1686,7 +1686,7 @@
           "moveUci": "g2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "That rook is undefended on a2, so Rxa2 wins it outright, leaving Black's king to shepherd its lone pawn against White's rook alone — the corner king can't help immediately. The job now is to check from whichever side leaves Black's king no shelter beside its pawn, denying it a safe escort. Play Rxa2."
+          "coachText": "Take the free rook — with Black's king already well placed to escort its own pawn, the win (if there is one) will have to be earned move by move, not handed over by the extra material. Play Rxa2."
         },
         {
           "ply": 2,
@@ -1703,7 +1703,7 @@
           "moveUci": "a2h2",
           "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
           "fenAfter": "6K1/8/8/2pk4/8/8/7R/8 b - - 2 2",
-          "coachText": "Moving to h2 with Rh2 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rh2."
+          "coachText": "Repositioning the rook onto a fresh file. Play Rh2."
         },
         {
           "ply": 4,
@@ -1720,7 +1720,7 @@
           "moveUci": "h2h5",
           "fenBefore": "6K1/8/8/3k4/2p5/8/7R/8 w - - 0 3",
           "fenAfter": "6K1/8/8/3k3R/2p5/8/8/8 b - - 1 3",
-          "coachText": "Rh5+ checks again, and because the king still has no shelter, it gains nothing from the last move and has to keep running. Play Rh5+."
+          "coachText": "Check, using the rook actively. Play Rh5+."
         },
         {
           "ply": 6,
@@ -1737,7 +1737,7 @@
           "moveUci": "h5h6",
           "fenBefore": "6K1/8/8/7R/2pk4/8/8/8 w - - 2 4",
           "fenAfter": "6K1/8/7R/8/2pk4/8/8/8 b - - 3 4",
-          "coachText": "Rh6 shifts the rook to h6, lining up the next check from the shelterless side before the king can settle anywhere. Play Rh6."
+          "coachText": "Sliding along the same file, still probing. Play Rh6."
         },
         {
           "ply": 8,
@@ -1754,7 +1754,7 @@
           "moveUci": "h6h7",
           "fenBefore": "6K1/8/7R/3k4/2p5/8/8/8 w - - 4 5",
           "fenAfter": "6K1/7R/8/3k4/2p5/8/8/8 b - - 5 5",
-          "coachText": "Moving to h7 with Rh7 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rh7."
+          "coachText": "One more shift. Play Rh7."
         },
         {
           "ply": 10,
@@ -1771,7 +1771,7 @@
           "moveUci": "h7c7",
           "fenBefore": "6K1/7R/8/2k5/2p5/8/8/8 w - - 6 6",
           "fenAfter": "6K1/2R5/8/2k5/2p5/8/8/8 b - - 7 6",
-          "coachText": "Rc7+ gives check from a side with no cover at all, so the king can't use this moment to get comfortable near its pawn. Play Rc7+."
+          "coachText": "Check again, this time from behind. Play Rc7+."
         },
         {
           "ply": 12,
@@ -1788,7 +1788,7 @@
           "moveUci": "g8f8",
           "fenBefore": "6K1/2R5/8/8/2pk4/8/8/8 w - - 8 7",
           "fenAfter": "5K2/2R5/8/8/2pk4/8/8/8 b - - 9 7",
-          "coachText": "With Kf8, the king edges toward the action at f8 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kf8."
+          "coachText": "Bringing the king across to help. Play Kf8."
         },
         {
           "ply": 14,
@@ -1805,7 +1805,7 @@
           "moveUci": "f8f7",
           "fenBefore": "5K2/2R5/8/8/2p5/3k4/8/8 w - - 10 8",
           "fenAfter": "8/2R2K2/8/8/2p5/3k4/8/8 b - - 11 8",
-          "coachText": "Kf7 closes the gap toward f7, since the rook alone is only buying time — the king still has to get there eventually. Play Kf7."
+          "coachText": "Continuing to march the king in. Play Kf7."
         },
         {
           "ply": 16,
@@ -1983,7 +1983,7 @@
           "moveUci": "h2a2",
           "fenBefore": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
           "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "The rook must check from the side that denies Black's king shelter next to the pawn while White's own king works its way toward the action, which holds the draw. Rxa2 gets that underway. Play Rxa2."
+          "coachText": "Grab the loose rook — the resulting rook-vs-pawn fight is the real lesson, and it's far closer than the material difference makes it look. Play Rxa2."
         },
         {
           "ply": 2,
@@ -2000,7 +2000,7 @@
           "moveUci": "a2a8",
           "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
           "fenAfter": "R5K1/8/8/2pk4/8/8/8/8 b - - 2 2",
-          "coachText": "Ra8 repositions the rook to a8, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Ra8."
+          "coachText": "Repositioning to the back rank. Play Ra8."
         },
         {
           "ply": 4,
@@ -2017,7 +2017,7 @@
           "moveUci": "g8h7",
           "fenBefore": "R5K1/8/8/2p1k3/8/8/8/8 w - - 3 3",
           "fenAfter": "R7/7K/8/2p1k3/8/8/8/8 b - - 4 3",
-          "coachText": "With Kh7, the king edges toward the action at h7 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kh7."
+          "coachText": "Bringing the king toward the action. Play Kh7."
         },
         {
           "ply": 6,
@@ -2034,7 +2034,7 @@
           "moveUci": "a8c8",
           "fenBefore": "R7/7K/8/4k3/2p5/8/8/8 w - - 0 4",
           "fenAfter": "2R5/7K/8/4k3/2p5/8/8/8 b - - 1 4",
-          "coachText": "Rc8 moves the rook to c8, staying on the pawn's file to keep the king from ever supervising its own pawn's advance. Play Rc8."
+          "coachText": "Shifting the rook to cut off the pawn's file directly. Play Rc8."
         },
         {
           "ply": 8,
@@ -2051,7 +2051,7 @@
           "moveUci": "h7g8",
           "fenBefore": "2R5/7K/8/8/2pk4/8/8/8 w - - 2 5",
           "fenAfter": "2R3K1/8/8/8/2pk4/8/8/8 b - - 3 5",
-          "coachText": "Kg8 brings White's king a step nearer to g8, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kg8."
+          "coachText": "Continuing to march the king in. Play Kg8."
         },
         {
           "ply": 10,
@@ -2068,7 +2068,7 @@
           "moveUci": "g8h8",
           "fenBefore": "2R3K1/8/8/3k4/2p5/8/8/8 w - - 4 6",
           "fenAfter": "2R4K/8/8/3k4/2p5/8/8/8 b - - 5 6",
-          "coachText": "With Kh8, the king edges toward the action at h8 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kh8."
+          "coachText": "One more step toward the corner. Play Kh8."
         },
         {
           "ply": 12,
@@ -2085,7 +2085,7 @@
           "moveUci": "c8f8",
           "fenBefore": "2R4K/8/8/8/2pk4/8/8/8 w - - 6 7",
           "fenAfter": "5R1K/8/8/8/2pk4/8/8/8 b - - 7 7",
-          "coachText": "Moving to f8 with Rf8 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rf8."
+          "coachText": "Repositioning the rook again, still searching for a break-in point. Play Rf8."
         },
         {
           "ply": 14,
@@ -2102,7 +2102,7 @@
           "moveUci": "f8d8",
           "fenBefore": "5R1K/8/8/2k5/2p5/8/8/8 w - - 8 8",
           "fenAfter": "3R3K/8/8/2k5/2p5/8/8/8 b - - 9 8",
-          "coachText": "Rd8 repositions the rook to d8, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rd8."
+          "coachText": "Shifting once more. Play Rd8."
         },
         {
           "ply": 16,
@@ -2238,7 +2238,7 @@
           "moveUci": "h2a2",
           "fenBefore": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
           "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
-          "coachText": "The rook on a2 isn't defended, so Rxa2 wins it clean, turning this into rook against a lone advancing pawn — but with the king still in the corner, the rook has to hold things together on its own at first. Rxa2 begins that fight. Play Rxa2."
+          "coachText": "Take the free rook — now it's a straightforward-looking rook-vs-pawn position that's anything but straightforward once Black's king is already in support. Play Rxa2."
         },
         {
           "ply": 2,
@@ -2255,7 +2255,7 @@
           "moveUci": "a2g2",
           "fenBefore": "7K/8/8/5pk1/8/8/R7/8 w - - 1 2",
           "fenAfter": "7K/8/8/5pk1/8/8/6R1/8 b - - 2 2",
-          "coachText": "Rg2+ answers with check, and since there's still no square nearby that shelters the king, it just has to move again and burn another tempo. Play Rg2+."
+          "coachText": "Check right away, using the rook actively. Play Rg2+."
         },
         {
           "ply": 4,
@@ -2272,7 +2272,7 @@
           "moveUci": "h8g7",
           "fenBefore": "7K/8/8/5p2/7k/8/6R1/8 w - - 3 3",
           "fenAfter": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3",
-          "coachText": "Kg7 closes the gap toward g7, since the rook alone is only buying time — the king still has to get there eventually. Play Kg7."
+          "coachText": "Bringing the king in to help chase the pawn down. Play Kg7."
         },
         {
           "ply": 6,
@@ -2289,7 +2289,7 @@
           "moveUci": "g7f6",
           "fenBefore": "8/6K1/8/8/5p1k/8/6R1/8 w - - 0 4",
           "fenAfter": "8/8/5K2/8/5p1k/8/6R1/8 b - - 1 4",
-          "coachText": "Kf6 puts White's king on the pawn's own file at f6, directly in its way, while staying clear of the rook's checking lines. Play Kf6."
+          "coachText": "One more step. Play Kf6."
         },
         {
           "ply": 8,
@@ -2306,7 +2306,7 @@
           "moveUci": "g2g5",
           "fenBefore": "8/8/5K2/8/7k/5p2/6R1/8 w - - 0 5",
           "fenAfter": "8/8/5K2/6R1/7k/5p2/8/8 b - - 1 5",
-          "coachText": "Rg5 shifts the rook to g5, lining up the next check from the shelterless side before the king can settle anywhere. Play Rg5."
+          "coachText": "Repositioning the rook to a new attacking square. Play Rg5."
         },
         {
           "ply": 10,
@@ -2323,7 +2323,7 @@
           "moveUci": "f6e7",
           "fenBefore": "8/8/5K2/6R1/8/5p1k/8/8 w - - 2 6",
           "fenAfter": "8/4K3/8/6R1/8/5p1k/8/8 b - - 3 6",
-          "coachText": "Ke7 closes the gap toward e7, since the rook alone is only buying time — the king still has to get there eventually. Play Ke7."
+          "coachText": "Continuing to bring the king across. Play Ke7."
         },
         {
           "ply": 12,
@@ -2340,7 +2340,7 @@
           "moveUci": "e7f6",
           "fenBefore": "8/4K3/8/6R1/8/5p2/7k/8 w - - 4 7",
           "fenAfter": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7",
-          "coachText": "Kf6 steps onto f6, right in front of the pawn's path, so it can't simply walk through when the king finally arrives to blockade it. Play Kf6."
+          "coachText": "One more step for the king. Play Kf6."
         },
         {
           "ply": 14,
@@ -2357,7 +2357,7 @@
           "moveUci": "g5h5",
           "fenBefore": "8/8/5K2/6R1/8/8/5p1k/8 w - - 0 8",
           "fenAfter": "8/8/5K2/7R/8/8/5p1k/8 b - - 1 8",
-          "coachText": "Rh5+ gives check from a side with no cover at all, so the king can't use this moment to get comfortable near its pawn. Play Rh5+."
+          "coachText": "Check again, still probing for a way through. Play Rh5+."
         },
         {
           "ply": 16,
@@ -2451,7 +2451,7 @@
           "moveUci": "h3a3",
           "fenBefore": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
           "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
-          "coachText": "The plan is to check from whichever side leaves Black's king no shelter near e5, keeping it away from a safe escort. Rxa3 starts that process. Play Rxa3."
+          "coachText": "Free rook, taken — the pawn's already advanced with its king close by, so this is the real test of whether a lone rook can actually stop it in time. Play Rxa3."
         },
         {
           "ply": 2,
@@ -2468,7 +2468,7 @@
           "moveUci": "a3a7",
           "fenBefore": "6K1/8/8/4pk2/8/R7/8/8 w - - 1 2",
           "fenAfter": "6K1/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "coachText": "Moving to a7 with Ra7 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Ra7."
+          "coachText": "Repositioning the rook to a more useful rank. Play Ra7."
         },
         {
           "ply": 4,
@@ -2485,7 +2485,7 @@
           "moveUci": "g8g7",
           "fenBefore": "6K1/R7/8/4p3/5k2/8/8/8 w - - 3 3",
           "fenAfter": "8/R5K1/8/4p3/5k2/8/8/8 b - - 4 3",
-          "coachText": "Kg7 brings White's king a step nearer to g7, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Kg7."
+          "coachText": "Bringing the king in. Play Kg7."
         },
         {
           "ply": 6,
@@ -2502,7 +2502,7 @@
           "moveUci": "a7e7",
           "fenBefore": "8/R5K1/8/8/4pk2/8/8/8 w - - 0 4",
           "fenAfter": "8/4R1K1/8/8/4pk2/8/8/8 b - - 1 4",
-          "coachText": "Re7 plants the rook on e7, directly on the pawn's file, so the king can't step in front of it from this side without walking into the rook. Play Re7."
+          "coachText": "Cutting along the e-file. Play Re7."
         },
         {
           "ply": 8,
@@ -2519,7 +2519,7 @@
           "moveUci": "g7f6",
           "fenBefore": "8/4R1K1/8/8/4p3/5k2/8/8 w - - 2 5",
           "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 3 5",
-          "coachText": "Kf6 closes the gap toward f6, since the rook alone is only buying time — the king still has to get there eventually. Play Kf6."
+          "coachText": "One more step for the king. Play Kf6."
         },
         {
           "ply": 10,
@@ -2536,7 +2536,7 @@
           "moveUci": "e7e6",
           "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 0 6",
           "fenAfter": "8/8/4RK2/8/8/4pk2/8/8 b - - 1 6",
-          "coachText": "Re6 slides the rook onto the pawn's own file at e6, cutting the king off from ever crossing back to escort it. Play Re6."
+          "coachText": "Shifting the cut-off closer to the pawn. Play Re6."
         },
         {
           "ply": 12,
@@ -2553,7 +2553,7 @@
           "moveUci": "e6e7",
           "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 2 7",
           "fenAfter": "8/4R3/5K2/8/5k2/4p3/8/8 b - - 3 7",
-          "coachText": "Re7 plants the rook on e7, directly on the pawn's file, so the king can't step in front of it from this side without walking into the rook. Play Re7."
+          "coachText": "Repositioning again after the cut-off doesn't quite land. Play Re7."
         },
         {
           "ply": 14,
@@ -2570,7 +2570,7 @@
           "moveUci": "f6f5",
           "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 4 8",
           "fenAfter": "8/4R3/8/5K2/8/4pk2/8/8 b - - 5 8",
-          "coachText": "Kf5 closes the gap toward f5, since the rook alone is only buying time — the king still has to get there eventually. Play Kf5."
+          "coachText": "Continuing to bring the king across. Play Kf5."
         },
         {
           "ply": 16,
@@ -2671,7 +2671,7 @@
           "moveUci": "b3h3",
           "fenBefore": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
           "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
-          "coachText": "The task is to check Black's king from the side that leaves it no shelter beside e5, buying the time White's king needs to cross the board. Rxh3 is the opening move of that plan. Play Rxh3."
+          "coachText": "This time Black's own rook was hanging on h3 instead — take it, and the same story plays out: a lone rook chasing a pawn that's already got its king for company. Play Rxh3."
         },
         {
           "ply": 2,
@@ -2688,7 +2688,7 @@
           "moveUci": "a8a7",
           "fenBefore": "K7/8/8/3kp3/8/7R/8/8 w - - 1 2",
           "fenAfter": "8/K7/8/3kp3/8/7R/8/8 b - - 2 2",
-          "coachText": "Ka7 brings White's king a step nearer to a7, closing the distance it will need to help finish this off, without getting in its own rook's way. Play Ka7."
+          "coachText": "Heading for the corner with the king. Play Ka7."
         },
         {
           "ply": 4,
@@ -2705,7 +2705,7 @@
           "moveUci": "a7b7",
           "fenBefore": "8/K7/8/4p3/2k5/7R/8/8 w - - 3 3",
           "fenAfter": "8/1K6/8/4p3/2k5/7R/8/8 b - - 4 3",
-          "coachText": "With Kb7, the king edges toward the action at b7 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kb7."
+          "coachText": "One more step. Play Kb7."
         },
         {
           "ply": 6,
@@ -2722,7 +2722,7 @@
           "moveUci": "h3h5",
           "fenBefore": "8/1K6/8/3kp3/8/7R/8/8 w - - 5 4",
           "fenAfter": "8/1K6/8/3kp2R/8/8/8/8 b - - 6 4",
-          "coachText": "Moving to h5 with Rh5 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Rh5."
+          "coachText": "Repositioning the rook to attack the pawn from a fresh angle. Play Rh5."
         },
         {
           "ply": 8,
@@ -2739,7 +2739,7 @@
           "moveUci": "h5h3",
           "fenBefore": "8/1K6/8/4p2R/4k3/8/8/8 w - - 7 5",
           "fenAfter": "8/1K6/8/4p3/4k3/7R/8/8 b - - 8 5",
-          "coachText": "Rh3 repositions the rook to h3, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Rh3."
+          "coachText": "Shifting again, still hunting for a way in. Play Rh3."
         },
         {
           "ply": 10,
@@ -2756,7 +2756,7 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/4p3/3k4/7R/8/8 w - - 9 6",
           "fenAfter": "8/8/2K5/4p3/3k4/7R/8/8 b - - 10 6",
-          "coachText": "With Kc6, the king edges toward the action at c6 — every tempo it saves now matters once it has to help stop the pawn for good. Play Kc6."
+          "coachText": "Bringing the king across to help instead. Play Kc6."
         },
         {
           "ply": 12,
@@ -2773,7 +2773,7 @@
           "moveUci": "h3a3",
           "fenBefore": "8/8/2K5/8/3kp3/7R/8/8 w - - 0 7",
           "fenAfter": "8/8/2K5/8/3kp3/R7/8/8 b - - 1 7",
-          "coachText": "Moving to a3 with Ra3 keeps the rook ready to check the instant the king tries to advance, from a side it can't escape into. Play Ra3."
+          "coachText": "Cutting the rook onto the pawn's own file. Play Ra3."
         },
         {
           "ply": 14,
@@ -2790,7 +2790,7 @@
           "moveUci": "a3a1",
           "fenBefore": "8/8/2K5/8/3k4/R3p3/8/8 w - - 0 8",
           "fenAfter": "8/8/2K5/8/3k4/4p3/8/R7 b - - 1 8",
-          "coachText": "Ra1 repositions the rook to a1, keeping it on the side of the board where the king still has no shelter once it tries to step forward again. Play Ra1."
+          "coachText": "One more shift, keeping the pressure on. Play Ra1."
         },
         {
           "ply": 16,
