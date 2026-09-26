@@ -14,8 +14,19 @@
 
 <div class="toast-stack" aria-live="polite">
   {#each $toastQueue as t (t.id)}
-    <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-    <div class="toast" on:click={() => dismissToast(t.id)}>
+    <div
+      class="toast"
+      role="button"
+      tabindex="0"
+      aria-label="Dismiss notification"
+      on:click={() => dismissToast(t.id)}
+      on:keydown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dismissToast(t.id);
+        }
+      }}
+    >
       <div class="toast-badge toast-badge-{t.kind}">
         {#if t.kind === 'streak'}
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a0f00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -59,6 +70,7 @@
     max-width: min(320px, calc(100vw - 32px));
   }
   .toast-text { font-size: 0.86rem; font-weight: 650; color: #fff; line-height: 1.3; }
+  .toast:focus-visible { outline: 2px solid #44cc44; outline-offset: 2px; }
 
   /* Same badge-with-glow language as CelebrationOverlay's trophy icon —
      a radial-gradient circle in the site's own accent colors, not a

@@ -142,6 +142,7 @@
       startingRun = false;
     }
 
+    track('activation_started', { kind: 'arcade', mode: 'mate-rush' });
     roundPlan = buildRoundPlan(ROUNDS);
     roundIdx = 0;
     roundResults = [];

@@ -231,6 +231,7 @@
       startingRun = false;
     }
 
+    track('activation_started', { kind: 'arcade', mode: 'hold-the-draw' });
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
     roundResults = [];

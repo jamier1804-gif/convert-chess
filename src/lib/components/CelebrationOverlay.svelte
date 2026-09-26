@@ -24,12 +24,18 @@
     dismissCelebration();
   }
 
+  function handleKeydown(e: KeyboardEvent) {
+    if (e.key === 'Escape' && current) close();
+  }
+
   onDestroy(() => { if (timer) clearTimeout(timer); });
 </script>
 
+<svelte:window on:keydown={handleKeydown} />
+
 {#if current}
   <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
-  <div class="cel-backdrop" on:click={close}>
+  <div class="cel-backdrop" role="presentation" on:click={close}>
     <div class="cel-card cel-{current.kind}" on:click|stopPropagation>
       <div class="cel-burst" aria-hidden="true">
         {#each Array(8) as _, i}<span class="cel-ray" style="--i:{i}"></span>{/each}

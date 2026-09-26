@@ -294,6 +294,7 @@
       startingRun = false;
     }
 
+    track('activation_started', { kind: 'arcade', mode: 'convert-it' });
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS);
     roundResults = [];
