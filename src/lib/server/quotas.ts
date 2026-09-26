@@ -63,7 +63,7 @@ export interface QuotaBlockedResult {
 // Single source of truth. Edit here, no other files need changes. Numbers
 // chosen so 99% of real users never see the soft caps on Premium.
 
-const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
+export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     arcade_run: { kind: 'daily', limit: 5 },     // 5 runs per mode per UTC day
   },
@@ -74,9 +74,9 @@ const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
 
 // ── Period key generators ────────────────────────────────────────────────
 
-function dayKey(d = new Date()):    string { return `d:${d.toISOString().slice(0, 10)}`; }
-function monthKey(d = new Date()):  string { return `m:${d.toISOString().slice(0, 7)}`;  }
-function weekKey(d = new Date()):   string {
+export function dayKey(d = new Date()):    string { return `d:${d.toISOString().slice(0, 10)}`; }
+export function monthKey(d = new Date()):  string { return `m:${d.toISOString().slice(0, 7)}`;  }
+export function weekKey(d = new Date()):   string {
   // ISO week key (year-Wnn). Matches Postgres date_part('week', ...).
   const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
   const dayNum = target.getUTCDay() || 7;
@@ -86,7 +86,7 @@ function weekKey(d = new Date()):   string {
   return `w:${target.getUTCFullYear()}-W${String(weekNum).padStart(2, '0')}`;
 }
 
-function periodKeyFor(kind: LimitKind): string {
+export function periodKeyFor(kind: LimitKind): string {
   switch (kind) {
     case 'daily':     return dayKey();
     case 'weekly':    return weekKey();
@@ -97,7 +97,7 @@ function periodKeyFor(kind: LimitKind): string {
 }
 
 // End-of-period timestamp for the UI to show "resets in X hours".
-function periodResetAt(kind: LimitKind): string | null {
+export function periodResetAt(kind: LimitKind): string | null {
   const now = new Date();
   switch (kind) {
     case 'daily': {
