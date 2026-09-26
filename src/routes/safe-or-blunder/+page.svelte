@@ -817,7 +817,6 @@
     startingRun = false;
     if (blocked) return false;
 
-    track('activation_started', { kind: 'arcade', mode: 'safe-or-blunder' });
     clearAutoAdvance();
     runScore = 0;
     lives = MAX_LIVES;

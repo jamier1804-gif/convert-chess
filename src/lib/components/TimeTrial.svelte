@@ -151,7 +151,6 @@
       startingRun = false;
     }
 
-    track('activation_started', { kind: 'arcade', mode: 'countdown' });
     startGame();
   }
 
