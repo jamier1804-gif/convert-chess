@@ -23,9 +23,9 @@ export const MODE_MAX_SCORE: Record<string, number> = {
 
 // A run has no fixed clock, so allow up to 60 min between session start and
 // submission before the token is considered stale.
-const MAX_SESSION_AGE_MS = 60 * 60 * 1000;
+export const MAX_SESSION_AGE_MS = 60 * 60 * 1000;
 
-function sign(payload: string): string {
+export function sign(payload: string): string {
   return createHmac('sha256', SCORE_SESSION_SECRET).update(payload).digest('base64url');
 }
 
@@ -58,7 +58,7 @@ export async function createArcadeSession(mode: string, userId: string): Promise
 }
 
 /** Verifies the signature/expiry/identity match WITHOUT consuming the token. */
-function parseAndVerify(
+export function parseAndVerify(
   token: string,
   expectedMode: string,
   expectedUserId: string,
