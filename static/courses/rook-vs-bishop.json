@@ -20,7 +20,7 @@
           "moveUci": "a1a6",
           "fenBefore": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "k7/b7/R1K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Because the bishop on a7 doesn't match the color of the a8 corner, it can always find shelter near the king along that diagonal — this fortress is sound, and the result is a draw with correct play. Ra6 starts putting that plan into action. Play Ra6."
+          "coachText": "Welcome to Rook vs Bishop. When the defending king is stuck in a corner the wrong colour for its own bishop, the bishop can always find a shelter square right next to the king along its diagonal — a real fortress. That's exactly the case here, so this position genuinely draws. Play Ra6."
         },
         {
           "ply": 2,
@@ -37,7 +37,7 @@
           "moveUci": "a6a2",
           "fenBefore": "1k6/b7/R1K5/8/8/8/8/8 w - - 2 2",
           "fenAfter": "1k6/b7/2K5/8/8/8/R7/8 b - - 3 2",
-          "coachText": "Ra2 shifts the rook to a2, changing the angle of attack without giving Black anything new to work with. Play Ra2."
+          "coachText": "Repositioning, probing for any crack in the fortress. Play Ra2."
         },
         {
           "ply": 4,
@@ -54,7 +54,7 @@
           "moveUci": "a2a3",
           "fenBefore": "1k6/8/2K5/8/8/4b3/R7/8 w - - 4 3",
           "fenAfter": "1k6/8/2K5/8/8/R3b3/8/8 b - - 5 3",
-          "coachText": "Ra3 repositions to a3, still probing the same fortress from a different rank or file. Play Ra3."
+          "coachText": "Shifting to a different file. Play Ra3."
         },
         {
           "ply": 6,
@@ -71,7 +71,7 @@
           "moveUci": "a3b3",
           "fenBefore": "1k6/8/2K5/8/3b4/R7/8/8 w - - 6 4",
           "fenAfter": "1k6/8/2K5/8/3b4/1R6/8/8 b - - 7 4",
-          "coachText": "Rb3+ gives check on b3, probing the fortress once more without weakening anything on your side. Play Rb3+."
+          "coachText": "Check, still testing the defence. Play Rb3+."
         },
         {
           "ply": 8,
@@ -88,7 +88,7 @@
           "moveUci": "b3a3",
           "fenBefore": "k7/8/2K5/8/3b4/1R6/8/8 w - - 8 5",
           "fenAfter": "k7/8/2K5/8/3b4/R7/8/8 b - - 9 5",
-          "coachText": "Ra3+ gives check on a3, probing the fortress once more without weakening anything on your side. Play Ra3+."
+          "coachText": "Another check. Play Ra3+."
         },
         {
           "ply": 10,
@@ -105,7 +105,7 @@
           "moveUci": "a3a1",
           "fenBefore": "k7/b7/2K5/8/8/R7/8/8 w - - 10 6",
           "fenAfter": "k7/b7/2K5/8/8/8/8/R7 b - - 11 6",
-          "coachText": "Ra1 shifts the rook to a1, changing the angle of attack without giving Black anything new to work with. Play Ra1."
+          "coachText": "Repositioning again. Play Ra1."
         },
         {
           "ply": 12,
@@ -122,7 +122,7 @@
           "moveUci": "c6d7",
           "fenBefore": "1k6/b7/2K5/8/8/8/8/R7 w - - 12 7",
           "fenAfter": "1k6/b2K4/8/8/8/8/8/R7 b - - 13 7",
-          "coachText": "Kd7 shifts the king to d7, keeping options open while the fortress stays intact regardless. Play Kd7."
+          "coachText": "Bringing the king in, though the fortress holds regardless of how close it gets. Play Kd7."
         },
         {
           "ply": 14,
@@ -139,7 +139,7 @@
           "moveUci": "a1e1",
           "fenBefore": "k7/b2K4/8/8/8/8/8/R7 w - - 14 8",
           "fenAfter": "k7/b2K4/8/8/8/8/8/4R3 b - - 15 8",
-          "coachText": "Re1 swings the rook over to e1 — patient, since there's no way to force a breakthrough here. Play Re1."
+          "coachText": "Repositioning the rook once more. Play Re1."
         },
         {
           "ply": 16,
@@ -156,7 +156,7 @@
           "moveUci": "e1e2",
           "fenBefore": "k7/3K4/8/8/8/8/5b2/4R3 w - - 16 9",
           "fenAfter": "k7/3K4/8/8/8/8/4Rb2/8 b - - 17 9",
-          "coachText": "Re2 repositions to e2, still probing the same fortress from a different rank or file. Play Re2."
+          "coachText": "One more shift. Play Re2."
         },
         {
           "ply": 18,
@@ -173,7 +173,7 @@
           "moveUci": "e2g2",
           "fenBefore": "k7/3K4/8/8/8/8/4R3/6b1 w - - 18 10",
           "fenAfter": "k7/3K4/8/8/8/8/6R1/6b1 b - - 19 10",
-          "coachText": "Rg2 repositions to g2, still probing the same fortress from a different rank or file. Play Rg2."
+          "coachText": "Continuing to probe from a different angle. Play Rg2."
         },
         {
           "ply": 20,
@@ -190,7 +190,7 @@
           "moveUci": "g2g3",
           "fenBefore": "k7/3K4/1b6/8/8/8/6R1/8 w - - 20 11",
           "fenAfter": "k7/3K4/1b6/8/8/6R1/8/8 b - - 21 11",
-          "coachText": "Rg3 repositions to g3, still probing the same fortress from a different rank or file. Play Rg3."
+          "coachText": "One more shift. Play Rg3."
         },
         {
           "ply": 22,
@@ -207,7 +207,7 @@
           "moveUci": "d7c6",
           "fenBefore": "k7/3K4/8/8/3b4/6R1/8/8 w - - 22 12",
           "fenAfter": "k7/8/2K5/8/3b4/6R1/8/8 b - - 23 12",
-          "coachText": "Kc6 brings the king to c6, staying active without ever forcing anything the position can't give. Play Kc6."
+          "coachText": "Continuing to march the king. Play Kc6."
         },
         {
           "ply": 24,
@@ -238,7 +238,7 @@
           "moveUci": "h1h8",
           "fenBefore": "k7/b7/2K5/8/8/8/8/7R w - - 0 1",
           "fenAfter": "k6R/b7/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "That bishop will always have a flight square along the long diagonal next to the king, so no amount of rook maneuvering actually breaks through; this is a genuine draw. Rh8+ opens with check, immediately putting that plan into action. Play Rh8+."
+          "coachText": "Check, probing the same fortress from a different angle. Play Rh8+."
         },
         {
           "ply": 2,
@@ -255,7 +255,7 @@
           "moveUci": "h8d8",
           "fenBefore": "kb5R/8/2K5/8/8/8/8/8 w - - 2 2",
           "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 b - - 3 2",
-          "coachText": "Rd8 shifts the rook to d8, changing the angle of attack without giving Black anything new to work with. Play Rd8."
+          "coachText": "Repositioning. Play Rd8."
         },
         {
           "ply": 4,
@@ -272,7 +272,7 @@
           "moveUci": "d8d7",
           "fenBefore": "1b1R4/k7/2K5/8/8/8/8/8 w - - 4 3",
           "fenAfter": "1b6/k2R4/2K5/8/8/8/8/8 b - - 5 3",
-          "coachText": "Rd7+ checks from d7, testing whether Black can be pushed out of the corner — good practical try, though correct defense still holds. Play Rd7+."
+          "coachText": "Check again. Play Rd7+."
         },
         {
           "ply": 6,
@@ -289,7 +289,7 @@
           "moveUci": "c6b6",
           "fenBefore": "kb6/3R4/2K5/8/8/8/8/8 w - - 6 4",
           "fenAfter": "kb6/3R4/1K6/8/8/8/8/8 b - - 7 4",
-          "coachText": "Kb6 shifts the king to b6, keeping options open while the fortress stays intact regardless. Play Kb6."
+          "coachText": "Bringing the king across. Play Kb6."
         },
         {
           "ply": 8,
@@ -306,7 +306,7 @@
           "moveUci": "d7d2",
           "fenBefore": "k7/3R4/1K6/4b3/8/8/8/8 w - - 8 5",
           "fenAfter": "k7/8/1K6/4b3/8/8/3R4/8 b - - 9 5",
-          "coachText": "Rd2 swings the rook over to d2 — patient, since there's no way to force a breakthrough here. Play Rd2."
+          "coachText": "Repositioning the rook. Play Rd2."
         },
         {
           "ply": 10,
@@ -323,7 +323,7 @@
           "moveUci": "d2e2",
           "fenBefore": "k7/8/1K6/8/5b2/8/3R4/8 w - - 10 6",
           "fenAfter": "k7/8/1K6/8/5b2/8/4R3/8 b - - 11 6",
-          "coachText": "Re2 shifts the rook to e2, changing the angle of attack without giving Black anything new to work with. Play Re2."
+          "coachText": "One more shift. Play Re2."
         },
         {
           "ply": 12,
@@ -340,7 +340,7 @@
           "moveUci": "b6c6",
           "fenBefore": "k7/8/1K6/8/8/6b1/4R3/8 w - - 12 7",
           "fenAfter": "k7/8/2K5/8/8/6b1/4R3/8 b - - 13 7",
-          "coachText": "Kc6 brings the king to c6, staying active without ever forcing anything the position can't give. Play Kc6."
+          "coachText": "Continuing to march the king. Play Kc6."
         },
         {
           "ply": 14,
@@ -357,7 +357,7 @@
           "moveUci": "e2a2",
           "fenBefore": "8/k7/2K5/8/8/6b1/4R3/8 w - - 14 8",
           "fenAfter": "8/k7/2K5/8/8/6b1/R7/8 b - - 15 8",
-          "coachText": "Ra2+ gives check on a2, probing the fortress once more without weakening anything on your side. Play Ra2+."
+          "coachText": "Check, still testing. Play Ra2+."
         },
         {
           "ply": 16,
@@ -374,7 +374,7 @@
           "moveUci": "a2a3",
           "fenBefore": "1k6/8/2K5/8/8/6b1/R7/8 w - - 16 9",
           "fenAfter": "1k6/8/2K5/8/8/R5b1/8/8 b - - 17 9",
-          "coachText": "Ra3 swings the rook over to a3 — patient, since there's no way to force a breakthrough here. Play Ra3."
+          "coachText": "Repositioning. Play Ra3."
         },
         {
           "ply": 18,
@@ -391,7 +391,7 @@
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/4b3/8/R7/8/8 w - - 18 10",
           "fenAfter": "1k6/8/1K6/4b3/8/R7/8/8 b - - 19 10",
-          "coachText": "Kb6 brings the king to b6, staying active without ever forcing anything the position can't give. Play Kb6."
+          "coachText": "One more step for the king. Play Kb6."
         },
         {
           "ply": 20,
@@ -408,7 +408,7 @@
           "moveUci": "a3b3",
           "fenBefore": "2k5/8/1K6/4b3/8/R7/8/8 w - - 20 11",
           "fenAfter": "2k5/8/1K6/4b3/8/1R6/8/8 b - - 21 11",
-          "coachText": "Rb3 shifts the rook to b3, changing the angle of attack without giving Black anything new to work with. Play Rb3."
+          "coachText": "Repositioning once more. Play Rb3."
         },
         {
           "ply": 22,
@@ -425,7 +425,7 @@
           "moveUci": "b3h3",
           "fenBefore": "2k5/8/1K6/8/8/1R6/7b/8 w - - 22 12",
           "fenAfter": "2k5/8/1K6/8/8/7R/7b/8 b - - 23 12",
-          "coachText": "Rh3 repositions to h3, still probing the same fortress from a different rank or file. Play Rh3."
+          "coachText": "One more shift — the fortress holds no matter the angle. Play Rh3."
         },
         {
           "ply": 24,
@@ -456,7 +456,7 @@
           "moveUci": "d4d8",
           "fenBefore": "k7/b7/2K5/8/3R4/8/8/8 w - - 0 1",
           "fenAfter": "k2R4/b7/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Because the bishop on a7 doesn't match the color of the a8 corner, it can always find shelter near the king along that diagonal — this fortress is sound, and the result is a draw with correct play. Rd8+ opens with check, immediately putting that plan into action. Play Rd8+."
+          "coachText": "Check, probing the fortress. Play Rd8+."
         },
         {
           "ply": 2,
@@ -473,7 +473,7 @@
           "moveUci": "d8c8",
           "fenBefore": "kb1R4/8/2K5/8/8/8/8/8 w - - 2 2",
           "fenAfter": "kbR5/8/2K5/8/8/8/8/8 b - - 3 2",
-          "coachText": "Rc8 swings the rook over to c8 — patient, since there's no way to force a breakthrough here. Play Rc8."
+          "coachText": "Repositioning. Play Rc8."
         },
         {
           "ply": 4,
@@ -490,7 +490,7 @@
           "moveUci": "c8g8",
           "fenBefore": "1bR5/k7/2K5/8/8/8/8/8 w - - 4 3",
           "fenAfter": "1b4R1/k7/2K5/8/8/8/8/8 b - - 5 3",
-          "coachText": "Rg8 shifts the rook to g8, changing the angle of attack without giving Black anything new to work with. Play Rg8."
+          "coachText": "One more shift. Play Rg8."
         },
         {
           "ply": 6,
@@ -507,7 +507,7 @@
           "moveUci": "g8g4",
           "fenBefore": "6R1/k7/2K5/8/5b2/8/8/8 w - - 6 4",
           "fenAfter": "8/k7/2K5/8/5bR1/8/8/8 b - - 7 4",
-          "coachText": "Rg4 shifts the rook to g4, changing the angle of attack without giving Black anything new to work with. Play Rg4."
+          "coachText": "Repositioning again. Play Rg4."
         },
         {
           "ply": 8,
@@ -524,7 +524,7 @@
           "moveUci": "g4g3",
           "fenBefore": "8/k7/2K5/8/6R1/4b3/8/8 w - - 8 5",
           "fenAfter": "8/k7/2K5/8/8/4b1R1/8/8 b - - 9 5",
-          "coachText": "Rg3 swings the rook over to g3 — patient, since there's no way to force a breakthrough here. Play Rg3."
+          "coachText": "One more shift. Play Rg3."
         },
         {
           "ply": 10,
@@ -541,7 +541,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/k7/2K5/8/3b4/6R1/8/8 w - - 10 6",
           "fenAfter": "8/k1K5/8/8/3b4/6R1/8/8 b - - 11 6",
-          "coachText": "Kc7 shifts the king to c7, keeping options open while the fortress stays intact regardless. Play Kc7."
+          "coachText": "Bringing the king in. Play Kc7."
         },
         {
           "ply": 12,
@@ -558,7 +558,7 @@
           "moveUci": "c7c6",
           "fenBefore": "8/k1K5/8/4b3/8/6R1/8/8 w - - 12 7",
           "fenAfter": "8/k7/2K5/4b3/8/6R1/8/8 b - - 13 7",
-          "coachText": "Kc6 shifts the king to c6, keeping options open while the fortress stays intact regardless. Play Kc6."
+          "coachText": "One more step. Play Kc6."
         },
         {
           "ply": 14,
@@ -575,7 +575,7 @@
           "moveUci": "c6d5",
           "fenBefore": "8/k7/2K5/8/8/6b1/8/8 w - - 0 8",
           "fenAfter": "8/k7/8/3K4/8/6b1/8/8 b - - 1 8",
-          "coachText": "Kd5 doesn't need to prove anything. Play Kd5."
+          "coachText": "Continuing. Play Kd5."
         },
         {
           "ply": 16,
@@ -592,7 +592,7 @@
           "moveUci": "d5c5",
           "fenBefore": "8/k7/8/3Kb3/8/8/8/8 w - - 2 9",
           "fenAfter": "8/k7/8/2K1b3/8/8/8/8 b - - 3 9",
-          "coachText": "Kc5 doesn't need to prove anything. Play Kc5."
+          "coachText": "One more step. Play Kc5."
         },
         {
           "ply": 18,
@@ -609,7 +609,7 @@
           "moveUci": "c5d4",
           "fenBefore": "8/k7/8/2K5/8/6b1/8/8 w - - 4 10",
           "fenAfter": "8/k7/8/8/3K4/6b1/8/8 b - - 5 10",
-          "coachText": "Kd4 doesn't need to prove anything. Play Kd4."
+          "coachText": "Continuing. Play Kd4."
         },
         {
           "ply": 20,
@@ -626,7 +626,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/k7/8/8/3K4/8/5b2/8 w - - 6 11",
           "fenAfter": "8/k7/8/3K4/8/8/5b2/8 b - - 7 11",
-          "coachText": "Kd5 is as good as any other legal move here. Play Kd5."
+          "coachText": "Back again. Play Kd5."
         },
         {
           "ply": 22,
@@ -643,7 +643,7 @@
           "moveUci": "d5e6",
           "fenBefore": "k7/8/8/3K4/8/8/5b2/8 w - - 8 12",
           "fenAfter": "k7/8/4K3/8/8/8/5b2/8 b - - 9 12",
-          "coachText": "Ke6 is as good as any other legal move here. Play Ke6."
+          "coachText": "Still no crack in the fortress. Play Ke6."
         },
         {
           "ply": 24,
@@ -674,7 +674,7 @@
           "moveUci": "c6d5",
           "fenBefore": "k7/b7/2K5/8/4R3/8/8/8 w - - 0 1",
           "fenAfter": "k7/b7/8/3K4/4R3/8/8/8 b - - 1 1",
-          "coachText": "That bishop will always have a flight square along the long diagonal next to the king, so no amount of rook maneuvering actually breaks through; this is a genuine draw. Kd5 starts putting that plan into action. Play Kd5."
+          "coachText": "Bringing the king in first. Play Kd5."
         },
         {
           "ply": 2,
@@ -691,7 +691,7 @@
           "moveUci": "e4a4",
           "fenBefore": "k7/8/1b6/3K4/4R3/8/8/8 w - - 2 2",
           "fenAfter": "k7/8/1b6/3K4/R7/8/8/8 b - - 3 2",
-          "coachText": "Ra4+ checks from a4, testing whether Black can be pushed out of the corner — good practical try, though correct defense still holds. Play Ra4+."
+          "coachText": "Check, probing the defence. Play Ra4+."
         },
         {
           "ply": 4,
@@ -708,7 +708,7 @@
           "moveUci": "a4a3",
           "fenBefore": "k7/b7/8/3K4/R7/8/8/8 w - - 4 3",
           "fenAfter": "k7/b7/8/3K4/8/R7/8/8 b - - 5 3",
-          "coachText": "Ra3 shifts the rook to a3, changing the angle of attack without giving Black anything new to work with. Play Ra3."
+          "coachText": "Repositioning. Play Ra3."
         },
         {
           "ply": 6,
@@ -725,7 +725,7 @@
           "moveUci": "a3d3",
           "fenBefore": "1k6/b7/8/3K4/8/R7/8/8 w - - 6 4",
           "fenAfter": "1k6/b7/8/3K4/8/3R4/8/8 b - - 7 4",
-          "coachText": "Rd3 shifts the rook to d3, changing the angle of attack without giving Black anything new to work with. Play Rd3."
+          "coachText": "One more shift. Play Rd3."
         },
         {
           "ply": 8,
@@ -742,7 +742,7 @@
           "moveUci": "d5e6",
           "fenBefore": "8/bk6/8/3K4/8/3R4/8/8 w - - 8 5",
           "fenAfter": "8/bk6/4K3/8/8/3R4/8/8 b - - 9 5",
-          "coachText": "Ke6 shifts the king to e6, keeping options open while the fortress stays intact regardless. Play Ke6."
+          "coachText": "Continuing to march the king. Play Ke6."
         },
         {
           "ply": 10,
@@ -759,7 +759,7 @@
           "moveUci": "e6e5",
           "fenBefore": "8/1k6/4K3/2b5/8/3R4/8/8 w - - 10 6",
           "fenAfter": "8/1k6/8/2b1K3/8/3R4/8/8 b - - 11 6",
-          "coachText": "Ke5 brings the king to e5, staying active without ever forcing anything the position can't give. Play Ke5."
+          "coachText": "One more step. Play Ke5."
         },
         {
           "ply": 12,
@@ -776,7 +776,7 @@
           "moveUci": "e5d6",
           "fenBefore": "8/bk6/8/4K3/8/3R4/8/8 w - - 12 7",
           "fenAfter": "8/bk6/3K4/8/8/3R4/8/8 b - - 13 7",
-          "coachText": "Kd6 brings the king to d6, staying active without ever forcing anything the position can't give. Play Kd6."
+          "coachText": "Continuing. Play Kd6."
         },
         {
           "ply": 14,
@@ -793,7 +793,7 @@
           "moveUci": "d6e5",
           "fenBefore": "8/1k6/3K4/8/8/3R4/5b2/8 w - - 14 8",
           "fenAfter": "8/1k6/8/4K3/8/3R4/5b2/8 b - - 15 8",
-          "coachText": "Ke5 brings the king to e5, staying active without ever forcing anything the position can't give. Play Ke5."
+          "coachText": "Back again. Play Ke5."
         },
         {
           "ply": 16,
@@ -810,7 +810,7 @@
           "moveUci": "d3d2",
           "fenBefore": "8/8/2k5/4K3/8/3R4/5b2/8 w - - 16 9",
           "fenAfter": "8/8/2k5/4K3/8/8/3R1b2/8 b - - 17 9",
-          "coachText": "Rd2 swings the rook over to d2 — patient, since there's no way to force a breakthrough here. Play Rd2."
+          "coachText": "Repositioning the rook. Play Rd2."
         },
         {
           "ply": 18,
@@ -827,7 +827,7 @@
           "moveUci": "e5e4",
           "fenBefore": "8/8/2k5/4K3/8/6b1/3R4/8 w - - 18 10",
           "fenAfter": "8/8/2k5/8/4K3/6b1/3R4/8 b - - 19 10",
-          "coachText": "Ke4 brings the king to e4, staying active without ever forcing anything the position can't give. Play Ke4."
+          "coachText": "One more step. Play Ke4."
         },
         {
           "ply": 20,
@@ -844,7 +844,7 @@
           "moveUci": "d2h2",
           "fenBefore": "8/8/2k5/8/4K3/8/3R4/4b3 w - - 20 11",
           "fenAfter": "8/8/2k5/8/4K3/8/7R/4b3 b - - 21 11",
-          "coachText": "Rh2 shifts the rook to h2, changing the angle of attack without giving Black anything new to work with. Play Rh2."
+          "coachText": "Repositioning once more. Play Rh2."
         },
         {
           "ply": 22,
@@ -861,7 +861,7 @@
           "moveUci": "e4d3",
           "fenBefore": "8/8/2k5/b7/4K3/8/7R/8 w - - 22 12",
           "fenAfter": "8/8/2k5/b7/8/3K4/7R/8 b - - 23 12",
-          "coachText": "Kd3 shifts the king to d3, keeping options open while the fortress stays intact regardless. Play Kd3."
+          "coachText": "Continuing — the fortress holds regardless. Play Kd3."
         },
         {
           "ply": 24,
@@ -892,7 +892,7 @@
           "moveUci": "c6d7",
           "fenBefore": "kb6/8/2K5/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "kb6/3K4/8/8/8/8/8/R7 b - - 1 1",
-          "coachText": "That bishop will always have a flight square along the long diagonal next to the king, so no amount of rook maneuvering actually breaks through; this is a genuine draw. Kd7+ opens with check, immediately putting that plan into action. Play Kd7+."
+          "coachText": "Check, bringing the king in. Play Kd7+."
         },
         {
           "ply": 2,
@@ -909,7 +909,7 @@
           "moveUci": "d7e8",
           "fenBefore": "k7/b2K4/8/8/8/8/8/R7 w - - 2 2",
           "fenAfter": "k3K3/b7/8/8/8/8/8/R7 b - - 3 2",
-          "coachText": "Ke8 shifts the king to e8, keeping options open while the fortress stays intact regardless. Play Ke8."
+          "coachText": "One more step. Play Ke8."
         },
         {
           "ply": 4,
@@ -926,7 +926,7 @@
           "moveUci": "a1d1",
           "fenBefore": "4K3/bk6/8/8/8/8/8/R7 w - - 4 3",
           "fenAfter": "4K3/bk6/8/8/8/8/8/3R4 b - - 5 3",
-          "coachText": "Rd1 shifts the rook to d1, changing the angle of attack without giving Black anything new to work with. Play Rd1."
+          "coachText": "Repositioning the rook, probing the fortress. Play Rd1."
         },
         {
           "ply": 6,
@@ -943,7 +943,7 @@
           "moveUci": "d1h1",
           "fenBefore": "4K3/b7/2k5/8/8/8/8/3R4 w - - 6 4",
           "fenAfter": "4K3/b7/2k5/8/8/8/8/7R b - - 7 4",
-          "coachText": "Rh1 shifts the rook to h1, changing the angle of attack without giving Black anything new to work with. Play Rh1."
+          "coachText": "One more shift. Play Rh1."
         },
         {
           "ply": 8,
@@ -960,7 +960,7 @@
           "moveUci": "h1e1",
           "fenBefore": "4K3/b7/8/3k4/8/8/8/7R w - - 8 5",
           "fenAfter": "4K3/b7/8/3k4/8/8/8/4R3 b - - 9 5",
-          "coachText": "Re1 shifts the rook to e1, changing the angle of attack without giving Black anything new to work with. Play Re1."
+          "coachText": "Repositioning again. Play Re1."
         },
         {
           "ply": 10,
@@ -977,7 +977,7 @@
           "moveUci": "e1f1",
           "fenBefore": "4K3/8/8/3k4/8/8/5b2/4R3 w - - 10 6",
           "fenAfter": "4K3/8/8/3k4/8/8/5b2/5R2 b - - 11 6",
-          "coachText": "Rf1 swings the rook over to f1 — patient, since there's no way to force a breakthrough here. Play Rf1."
+          "coachText": "One more shift. Play Rf1."
         },
         {
           "ply": 12,
@@ -994,7 +994,7 @@
           "moveUci": "f1f8",
           "fenBefore": "4K3/8/8/3k4/8/4b3/8/5R2 w - - 12 7",
           "fenAfter": "4KR2/8/8/3k4/8/4b3/8/8 b - - 13 7",
-          "coachText": "Rf8 shifts the rook to f8, changing the angle of attack without giving Black anything new to work with. Play Rf8."
+          "coachText": "Continuing to probe. Play Rf8."
         },
         {
           "ply": 14,
@@ -1011,7 +1011,7 @@
           "moveUci": "e8d8",
           "fenBefore": "4KR2/8/8/3k4/8/8/3b4/8 w - - 14 8",
           "fenAfter": "3K1R2/8/8/3k4/8/8/3b4/8 b - - 15 8",
-          "coachText": "Kd8 brings the king to d8, staying active without ever forcing anything the position can't give. Play Kd8."
+          "coachText": "Bringing the king back. Play Kd8."
         },
         {
           "ply": 16,
@@ -1028,7 +1028,7 @@
           "moveUci": "d8c7",
           "fenBefore": "3K1R2/8/8/8/2k5/8/3b4/8 w - - 16 9",
           "fenAfter": "5R2/2K5/8/8/2k5/8/3b4/8 b - - 17 9",
-          "coachText": "Kc7 brings the king to c7, staying active without ever forcing anything the position can't give. Play Kc7."
+          "coachText": "One more step. Play Kc7."
         },
         {
           "ply": 18,
@@ -1045,7 +1045,7 @@
           "moveUci": "f8g8",
           "fenBefore": "5R2/2K5/8/8/8/3k4/3b4/8 w - - 18 10",
           "fenAfter": "6R1/2K5/8/8/8/3k4/3b4/8 b - - 19 10",
-          "coachText": "Rg8 shifts the rook to g8, changing the angle of attack without giving Black anything new to work with. Play Rg8."
+          "coachText": "Repositioning once more. Play Rg8."
         },
         {
           "ply": 20,
@@ -1062,7 +1062,7 @@
           "moveUci": "g8h8",
           "fenBefore": "6R1/2K5/8/8/8/3kb3/8/8 w - - 20 11",
           "fenAfter": "7R/2K5/8/8/8/3kb3/8/8 b - - 21 11",
-          "coachText": "Rh8 swings the rook over to h8 — patient, since there's no way to force a breakthrough here. Play Rh8."
+          "coachText": "One more shift. Play Rh8."
         },
         {
           "ply": 22,
@@ -1079,7 +1079,7 @@
           "moveUci": "c7d7",
           "fenBefore": "7R/2K5/8/8/8/3k4/5b2/8 w - - 22 12",
           "fenAfter": "7R/3K4/8/8/8/3k4/5b2/8 b - - 23 12",
-          "coachText": "Kd7 shifts the king to d7, keeping options open while the fortress stays intact regardless. Play Kd7."
+          "coachText": "Still no way through. Play Kd7."
         },
         {
           "ply": 24,
@@ -1110,7 +1110,7 @@
           "moveUci": "b6c6",
           "fenBefore": "kb6/8/1K6/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/8/8/8/R7 b - - 1 1",
-          "coachText": "Because the bishop on b8 doesn't match the color of the a8 corner, it can always find shelter near the king along that diagonal — this fortress is sound, and the result is a draw with correct play. Kc6+ opens with check, immediately putting that plan into action. Play Kc6+."
+          "coachText": "Check, bringing the king in. Play Kc6+."
         },
         {
           "ply": 2,
@@ -1127,7 +1127,7 @@
           "moveUci": "c6d6",
           "fenBefore": "k7/b7/2K5/8/8/8/8/R7 w - - 2 2",
           "fenAfter": "k7/b7/3K4/8/8/8/8/R7 b - - 3 2",
-          "coachText": "Kd6 brings the king to d6, staying active without ever forcing anything the position can't give. Play Kd6."
+          "coachText": "One more step. Play Kd6."
         },
         {
           "ply": 4,
@@ -1144,7 +1144,7 @@
           "moveUci": "a1b1",
           "fenBefore": "8/bk6/3K4/8/8/8/8/R7 w - - 4 3",
           "fenAfter": "8/bk6/3K4/8/8/8/8/1R6 b - - 5 3",
-          "coachText": "Rb1+ gives check on b1, probing the fortress once more without weakening anything on your side. Play Rb1+."
+          "coachText": "Check, probing the fortress. Play Rb1+."
         },
         {
           "ply": 6,
@@ -1161,7 +1161,7 @@
           "moveUci": "b1f1",
           "fenBefore": "2k5/b7/3K4/8/8/8/8/1R6 w - - 6 4",
           "fenAfter": "2k5/b7/3K4/8/8/8/8/5R2 b - - 7 4",
-          "coachText": "Rf1 shifts the rook to f1, changing the angle of attack without giving Black anything new to work with. Play Rf1."
+          "coachText": "Repositioning. Play Rf1."
         },
         {
           "ply": 8,
@@ -1178,7 +1178,7 @@
           "moveUci": "f1c1",
           "fenBefore": "8/bk6/3K4/8/8/8/8/5R2 w - - 8 5",
           "fenAfter": "8/bk6/3K4/8/8/8/8/2R5 b - - 9 5",
-          "coachText": "Rc1 repositions to c1, still probing the same fortress from a different rank or file. Play Rc1."
+          "coachText": "One more shift. Play Rc1."
         },
         {
           "ply": 10,
@@ -1195,7 +1195,7 @@
           "moveUci": "c1h1",
           "fenBefore": "8/1k6/3K4/8/8/4b3/8/2R5 w - - 10 6",
           "fenAfter": "8/1k6/3K4/8/8/4b3/8/7R b - - 11 6",
-          "coachText": "Rh1 swings the rook over to h1 — patient, since there's no way to force a breakthrough here. Play Rh1."
+          "coachText": "Repositioning again. Play Rh1."
         },
         {
           "ply": 12,
@@ -1212,7 +1212,7 @@
           "moveUci": "h1a1",
           "fenBefore": "8/8/1k1K4/8/8/4b3/8/7R w - - 12 7",
           "fenAfter": "8/8/1k1K4/8/8/4b3/8/R7 b - - 13 7",
-          "coachText": "Ra1 swings the rook over to a1 — patient, since there's no way to force a breakthrough here. Play Ra1."
+          "coachText": "One more shift. Play Ra1."
         },
         {
           "ply": 14,
@@ -1229,7 +1229,7 @@
           "moveUci": "d6d5",
           "fenBefore": "8/8/1k1K4/8/5b2/8/8/R7 w - - 14 8",
           "fenAfter": "8/8/1k6/3K4/5b2/8/8/R7 b - - 15 8",
-          "coachText": "Kd5 shifts the king to d5, keeping options open while the fortress stays intact regardless. Play Kd5."
+          "coachText": "Continuing to march the king. Play Kd5."
         },
         {
           "ply": 16,
@@ -1246,7 +1246,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/1k6/3K4/8/8/3b4/R7 w - - 16 9",
           "fenAfter": "8/8/1k6/8/4K3/8/3b4/R7 b - - 17 9",
-          "coachText": "Ke4 shifts the king to e4, keeping options open while the fortress stays intact regardless. Play Ke4."
+          "coachText": "One more step. Play Ke4."
         },
         {
           "ply": 18,
@@ -1263,7 +1263,7 @@
           "moveUci": "e4d4",
           "fenBefore": "8/8/2k5/8/4K3/8/3b4/R7 w - - 18 10",
           "fenAfter": "8/8/2k5/8/3K4/8/3b4/R7 b - - 19 10",
-          "coachText": "Kd4 shifts the king to d4, keeping options open while the fortress stays intact regardless. Play Kd4."
+          "coachText": "Continuing. Play Kd4."
         },
         {
           "ply": 20,
@@ -1280,7 +1280,7 @@
           "moveUci": "a1a7",
           "fenBefore": "8/3k4/8/8/3K4/8/3b4/R7 w - - 20 11",
           "fenAfter": "8/R2k4/8/8/3K4/8/3b4/8 b - - 21 11",
-          "coachText": "Ra7+ gives check on a7, probing the fortress once more without weakening anything on your side. Play Ra7+."
+          "coachText": "Check, still testing. Play Ra7+."
         },
         {
           "ply": 22,
@@ -1297,7 +1297,7 @@
           "moveUci": "a7a8",
           "fenBefore": "8/R7/4k3/8/3K4/8/3b4/8 w - - 22 12",
           "fenAfter": "R7/8/4k3/8/3K4/8/3b4/8 b - - 23 12",
-          "coachText": "Ra8 shifts the rook to a8, changing the angle of attack without giving Black anything new to work with. Play Ra8."
+          "coachText": "One more shift — nothing breaks through. Play Ra8."
         },
         {
           "ply": 24,
@@ -1328,7 +1328,7 @@
           "moveUci": "h1h4",
           "fenBefore": "kb6/8/2K5/8/8/8/8/7R w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/7R/8/8/8 b - - 1 1",
-          "coachText": "That bishop will always have a flight square along the long diagonal next to the king, so no amount of rook maneuvering actually breaks through; this is a genuine draw. Rh4 starts putting that plan into action. Play Rh4."
+          "coachText": "Repositioning, probing the defence. Play Rh4."
         },
         {
           "ply": 2,
@@ -1345,7 +1345,7 @@
           "moveUci": "h4a4",
           "fenBefore": "k7/8/2K5/8/7R/6b1/8/8 w - - 2 2",
           "fenAfter": "k7/8/2K5/8/R7/6b1/8/8 b - - 3 2",
-          "coachText": "Ra4+ checks from a4, testing whether Black can be pushed out of the corner — good practical try, though correct defense still holds. Play Ra4+."
+          "coachText": "Check. Play Ra4+."
         },
         {
           "ply": 4,
@@ -1362,7 +1362,7 @@
           "moveUci": "a4a3",
           "fenBefore": "1k6/8/2K5/8/R7/6b1/8/8 w - - 4 3",
           "fenAfter": "1k6/8/2K5/8/8/R5b1/8/8 b - - 5 3",
-          "coachText": "Ra3 repositions to a3, still probing the same fortress from a different rank or file. Play Ra3."
+          "coachText": "Repositioning again. Play Ra3."
         },
         {
           "ply": 6,
@@ -1379,7 +1379,7 @@
           "moveUci": "a3h3",
           "fenBefore": "1k6/8/2K5/8/8/R7/5b2/8 w - - 6 4",
           "fenAfter": "1k6/8/2K5/8/8/7R/5b2/8 b - - 7 4",
-          "coachText": "Rh3 swings the rook over to h3 — patient, since there's no way to force a breakthrough here. Play Rh3."
+          "coachText": "One more shift. Play Rh3."
         },
         {
           "ply": 8,
@@ -1396,7 +1396,7 @@
           "moveUci": "h3f3",
           "fenBefore": "1k6/8/2K5/8/8/7R/8/6b1 w - - 8 5",
           "fenAfter": "1k6/8/2K5/8/8/5R2/8/6b1 b - - 9 5",
-          "coachText": "Rf3 repositions to f3, still probing the same fortress from a different rank or file. Play Rf3."
+          "coachText": "Repositioning once more. Play Rf3."
         },
         {
           "ply": 10,
@@ -1413,7 +1413,7 @@
           "moveUci": "f3a3",
           "fenBefore": "1k6/8/2K5/8/8/5R2/7b/8 w - - 10 6",
           "fenAfter": "1k6/8/2K5/8/8/R7/7b/8 b - - 11 6",
-          "coachText": "Ra3 swings the rook over to a3 — patient, since there's no way to force a breakthrough here. Play Ra3."
+          "coachText": "Back again. Play Ra3."
         },
         {
           "ply": 12,
@@ -1430,7 +1430,7 @@
           "moveUci": "a3h3",
           "fenBefore": "1k6/8/2K5/8/8/R7/8/6b1 w - - 12 7",
           "fenAfter": "1k6/8/2K5/8/8/7R/8/6b1 b - - 13 7",
-          "coachText": "Rh3 swings the rook over to h3 — patient, since there's no way to force a breakthrough here. Play Rh3."
+          "coachText": "One more shift. Play Rh3."
         },
         {
           "ply": 14,
@@ -1447,7 +1447,7 @@
           "moveUci": "h3h5",
           "fenBefore": "1k6/8/2K5/8/8/7R/5b2/8 w - - 14 8",
           "fenAfter": "1k6/8/2K5/7R/8/8/5b2/8 b - - 15 8",
-          "coachText": "Rh5 repositions to h5, still probing the same fortress from a different rank or file. Play Rh5."
+          "coachText": "Continuing to probe. Play Rh5."
         },
         {
           "ply": 16,
@@ -1464,7 +1464,7 @@
           "moveUci": "h5d5",
           "fenBefore": "8/k7/2K5/7R/8/8/5b2/8 w - - 16 9",
           "fenAfter": "8/k7/2K5/3R4/8/8/5b2/8 b - - 17 9",
-          "coachText": "Rd5 repositions to d5, still probing the same fortress from a different rank or file. Play Rd5."
+          "coachText": "Repositioning. Play Rd5."
         },
         {
           "ply": 18,
@@ -1481,7 +1481,7 @@
           "moveUci": "d5f5",
           "fenBefore": "8/k7/2K5/3R4/8/8/8/6b1 w - - 18 10",
           "fenAfter": "8/k7/2K5/5R2/8/8/8/6b1 b - - 19 10",
-          "coachText": "Rf5 swings the rook over to f5 — patient, since there's no way to force a breakthrough here. Play Rf5."
+          "coachText": "One more shift. Play Rf5."
         },
         {
           "ply": 20,
@@ -1498,7 +1498,7 @@
           "moveUci": "f5f8",
           "fenBefore": "1k6/8/2K5/5R2/8/8/8/6b1 w - - 20 11",
           "fenAfter": "1k3R2/8/2K5/8/8/8/8/6b1 b - - 21 11",
-          "coachText": "Rf8+ checks from f8, testing whether Black can be pushed out of the corner — good practical try, though correct defense still holds. Play Rf8+."
+          "coachText": "Check, still hunting for a crack. Play Rf8+."
         },
         {
           "ply": 22,
@@ -1515,7 +1515,7 @@
           "moveUci": "f8f4",
           "fenBefore": "5R2/k7/2K5/8/8/8/8/6b1 w - - 22 12",
           "fenAfter": "8/k7/2K5/8/5R2/8/8/6b1 b - - 23 12",
-          "coachText": "Rf4 shifts the rook to f4, changing the angle of attack without giving Black anything new to work with. Play Rf4."
+          "coachText": "Repositioning once more — the fortress holds regardless. Play Rf4."
         },
         {
           "ply": 24,
@@ -1546,7 +1546,7 @@
           "moveUci": "d4d8",
           "fenBefore": "kb6/8/2K5/8/3R4/8/8/8 w - - 0 1",
           "fenAfter": "kb1R4/8/2K5/8/8/8/8/8 b - - 1 1",
-          "coachText": "Because the bishop on b8 doesn't match the color of the a8 corner, it can always find shelter near the king along that diagonal — this fortress is sound, and the result is a draw with correct play. Rd8 starts putting that plan into action. Play Rd8."
+          "coachText": "Repositioning. Play Rd8."
         },
         {
           "ply": 2,
@@ -1563,7 +1563,7 @@
           "moveUci": "d8d3",
           "fenBefore": "1b1R4/k7/2K5/8/8/8/8/8 w - - 2 2",
           "fenAfter": "1b6/k7/2K5/8/8/3R4/8/8 b - - 3 2",
-          "coachText": "Rd3 repositions to d3, still probing the same fortress from a different rank or file. Play Rd3."
+          "coachText": "One more shift. Play Rd3."
         },
         {
           "ply": 4,
@@ -1580,7 +1580,7 @@
           "moveUci": "c6b5",
           "fenBefore": "8/k7/2K5/8/5b2/3R4/8/8 w - - 4 3",
           "fenAfter": "8/k7/8/1K6/5b2/3R4/8/8 b - - 5 3",
-          "coachText": "Kb5 brings the king to b5, staying active without ever forcing anything the position can't give. Play Kb5."
+          "coachText": "Bringing the king in. Play Kb5."
         },
         {
           "ply": 6,
@@ -1597,7 +1597,7 @@
           "moveUci": "d3d5",
           "fenBefore": "8/k7/8/1K4b1/8/3R4/8/8 w - - 6 4",
           "fenAfter": "8/k7/8/1K1R2b1/8/8/8/8 b - - 7 4",
-          "coachText": "Rd5 repositions to d5, still probing the same fortress from a different rank or file. Play Rd5."
+          "coachText": "Repositioning again. Play Rd5."
         },
         {
           "ply": 8,
@@ -1614,7 +1614,7 @@
           "moveUci": "d5e5",
           "fenBefore": "8/k7/8/1K1R4/8/8/8/2b5 w - - 8 5",
           "fenAfter": "8/k7/8/1K2R3/8/8/8/2b5 b - - 9 5",
-          "coachText": "Re5 swings the rook over to e5 — patient, since there's no way to force a breakthrough here. Play Re5."
+          "coachText": "One more shift. Play Re5."
         },
         {
           "ply": 10,
@@ -1631,7 +1631,7 @@
           "moveUci": "e5e7",
           "fenBefore": "8/k7/8/1K2R3/5b2/8/8/8 w - - 10 6",
           "fenAfter": "8/k3R3/8/1K6/5b2/8/8/8 b - - 11 6",
-          "coachText": "Re7+ checks from e7, testing whether Black can be pushed out of the corner — good practical try, though correct defense still holds. Play Re7+."
+          "coachText": "Check, probing the defence. Play Re7+."
         },
         {
           "ply": 12,
@@ -1648,7 +1648,7 @@
           "moveUci": "b5c5",
           "fenBefore": "1k6/4R3/8/1K6/5b2/8/8/8 w - - 12 7",
           "fenAfter": "1k6/4R3/8/2K5/5b2/8/8/8 b - - 13 7",
-          "coachText": "Kc5 shifts the king to c5, keeping options open while the fortress stays intact regardless. Play Kc5."
+          "coachText": "Continuing to march the king. Play Kc5."
         },
         {
           "ply": 14,
@@ -1665,7 +1665,7 @@
           "moveUci": "e7e4",
           "fenBefore": "k7/4R3/8/2K5/5b2/8/8/8 w - - 14 8",
           "fenAfter": "k7/8/8/2K5/4Rb2/8/8/8 b - - 15 8",
-          "coachText": "Re4 shifts the rook to e4, changing the angle of attack without giving Black anything new to work with. Play Re4."
+          "coachText": "Repositioning once more. Play Re4."
         },
         {
           "ply": 16,
@@ -1682,7 +1682,7 @@
           "moveUci": "c5d4",
           "fenBefore": "k7/8/8/2K5/4R3/6b1/8/8 w - - 16 9",
           "fenAfter": "k7/8/8/8/3KR3/6b1/8/8 b - - 17 9",
-          "coachText": "Kd4 shifts the king to d4, keeping options open while the fortress stays intact regardless. Play Kd4."
+          "coachText": "One more step. Play Kd4."
         },
         {
           "ply": 18,
@@ -1699,7 +1699,7 @@
           "moveUci": "d4d5",
           "fenBefore": "k7/2b5/8/8/3KR3/8/8/8 w - - 18 10",
           "fenAfter": "k7/2b5/8/3K4/4R3/8/8/8 b - - 19 10",
-          "coachText": "Kd5 shifts the king to d5, keeping options open while the fortress stays intact regardless. Play Kd5."
+          "coachText": "Continuing. Play Kd5."
         },
         {
           "ply": 20,
@@ -1716,7 +1716,7 @@
           "moveUci": "d5d4",
           "fenBefore": "k7/8/8/3K4/4R3/8/7b/8 w - - 20 11",
           "fenAfter": "k7/8/8/8/3KR3/8/7b/8 b - - 21 11",
-          "coachText": "Kd4 brings the king to d4, staying active without ever forcing anything the position can't give. Play Kd4."
+          "coachText": "Back again. Play Kd4."
         },
         {
           "ply": 22,
@@ -1733,7 +1733,7 @@
           "moveUci": "e4e2",
           "fenBefore": "1k6/8/8/8/3KR3/8/7b/8 w - - 22 12",
           "fenAfter": "1k6/8/8/8/3K4/8/4R2b/8 b - - 23 12",
-          "coachText": "Re2 swings the rook over to e2 — patient, since there's no way to force a breakthrough here. Play Re2."
+          "coachText": "One more shift — still no way through. Play Re2."
         },
         {
           "ply": 24,
@@ -1764,7 +1764,7 @@
           "moveUci": "e4e3",
           "fenBefore": "kb6/8/2K5/8/4R3/8/8/8 w - - 0 1",
           "fenAfter": "kb6/8/2K5/8/8/4R3/8/8 b - - 1 1",
-          "coachText": "That bishop will always have a flight square along the long diagonal next to the king, so no amount of rook maneuvering actually breaks through; this is a genuine draw. Re3 starts putting that plan into action. Play Re3."
+          "coachText": "Repositioning, probing the fortress. Play Re3."
         },
         {
           "ply": 2,
@@ -1781,7 +1781,7 @@
           "moveUci": "e3e6",
           "fenBefore": "k7/8/2K5/8/5b2/4R3/8/8 w - - 2 2",
           "fenAfter": "k7/8/2K1R3/8/5b2/8/8/8 b - - 3 2",
-          "coachText": "Re6 swings the rook over to e6 — patient, since there's no way to force a breakthrough here. Play Re6."
+          "coachText": "One more shift. Play Re6."
         },
         {
           "ply": 4,
@@ -1798,7 +1798,7 @@
           "moveUci": "c6b5",
           "fenBefore": "k7/8/2K1R3/8/8/6b1/8/8 w - - 4 3",
           "fenAfter": "k7/8/4R3/1K6/8/6b1/8/8 b - - 5 3",
-          "coachText": "Kb5 shifts the king to b5, keeping options open while the fortress stays intact regardless. Play Kb5."
+          "coachText": "Bringing the king in. Play Kb5."
         },
         {
           "ply": 6,
@@ -1815,7 +1815,7 @@
           "moveUci": "e6e4",
           "fenBefore": "k7/8/4R3/1K6/7b/8/8/8 w - - 6 4",
           "fenAfter": "k7/8/8/1K6/4R2b/8/8/8 b - - 7 4",
-          "coachText": "Re4 shifts the rook to e4, changing the angle of attack without giving Black anything new to work with. Play Re4."
+          "coachText": "Repositioning again. Play Re4."
         },
         {
           "ply": 8,
@@ -1832,7 +1832,7 @@
           "moveUci": "b5b6",
           "fenBefore": "k7/8/8/1K6/4R3/6b1/8/8 w - - 8 5",
           "fenAfter": "k7/8/1K6/8/4R3/6b1/8/8 b - - 9 5",
-          "coachText": "Kb6 shifts the king to b6, keeping options open while the fortress stays intact regardless. Play Kb6."
+          "coachText": "One more step. Play Kb6."
         },
         {
           "ply": 10,
@@ -1849,7 +1849,7 @@
           "moveUci": "b6c7",
           "fenBefore": "k7/8/1K6/8/4R3/8/5b2/8 w - - 10 6",
           "fenAfter": "k7/2K5/8/8/4R3/8/5b2/8 b - - 11 6",
-          "coachText": "Kc7 brings the king to c7, staying active without ever forcing anything the position can't give. Play Kc7."
+          "coachText": "Continuing. Play Kc7."
         },
         {
           "ply": 12,
@@ -1866,7 +1866,7 @@
           "moveUci": "c7c8",
           "fenBefore": "k7/2K5/8/8/4R3/6b1/8/8 w - - 12 7",
           "fenAfter": "k1K5/8/8/8/4R3/6b1/8/8 b - - 13 7",
-          "coachText": "Kc8 brings the king to c8, staying active without ever forcing anything the position can't give. Play Kc8."
+          "coachText": "One more step. Play Kc8."
         },
         {
           "ply": 14,
@@ -1883,7 +1883,7 @@
           "moveUci": "c8d8",
           "fenBefore": "2K5/k7/8/8/4R3/6b1/8/8 w - - 14 8",
           "fenAfter": "3K4/k7/8/8/4R3/6b1/8/8 b - - 15 8",
-          "coachText": "Kd8 brings the king to d8, staying active without ever forcing anything the position can't give. Play Kd8."
+          "coachText": "Continuing. Play Kd8."
         },
         {
           "ply": 16,
@@ -1900,7 +1900,7 @@
           "moveUci": "e4c4",
           "fenBefore": "3K4/8/k7/8/4R3/6b1/8/8 w - - 16 9",
           "fenAfter": "3K4/8/k7/8/2R5/6b1/8/8 b - - 17 9",
-          "coachText": "Rc4 repositions to c4, still probing the same fortress from a different rank or file. Play Rc4."
+          "coachText": "Repositioning once more. Play Rc4."
         },
         {
           "ply": 18,
@@ -1917,7 +1917,7 @@
           "moveUci": "c4c1",
           "fenBefore": "3K4/8/8/1k6/2R5/6b1/8/8 w - - 18 10",
           "fenAfter": "3K4/8/8/1k6/8/6b1/8/2R5 b - - 19 10",
-          "coachText": "Rc1 shifts the rook to c1, changing the angle of attack without giving Black anything new to work with. Play Rc1."
+          "coachText": "One more shift. Play Rc1."
         },
         {
           "ply": 20,
@@ -1934,7 +1934,7 @@
           "moveUci": "c1a1",
           "fenBefore": "3K4/8/3b4/1k6/8/8/8/2R5 w - - 20 11",
           "fenAfter": "3K4/8/3b4/1k6/8/8/8/R7 b - - 21 11",
-          "coachText": "Ra1 shifts the rook to a1, changing the angle of attack without giving Black anything new to work with. Play Ra1."
+          "coachText": "Repositioning again. Play Ra1."
         },
         {
           "ply": 22,
@@ -1951,7 +1951,7 @@
           "moveUci": "d8e8",
           "fenBefore": "3K1b2/8/8/1k6/8/8/8/R7 w - - 22 12",
           "fenAfter": "4Kb2/8/8/1k6/8/8/8/R7 b - - 23 12",
-          "coachText": "Ke8 shifts the king to e8, keeping options open while the fortress stays intact regardless. Play Ke8."
+          "coachText": "Still no crack in the fortress. Play Ke8."
         },
         {
           "ply": 24,
@@ -1982,7 +1982,7 @@
           "moveUci": "h1h6",
           "fenBefore": "7k/6b1/6K1/8/8/8/8/7R w - - 0 1",
           "fenAfter": "7k/6b1/6KR/8/8/8/8/8 b - - 1 1",
-          "coachText": "The practical plan is to simplify rather than gamble: trade the rook for the bishop the first clean chance you get, since bare kings can't lose. Rh6+ opens with check, immediately putting that plan into action. Play Rh6+."
+          "coachText": "Check first. Play Rh6+."
         },
         {
           "ply": 2,
@@ -1999,7 +1999,7 @@
           "moveUci": "g6f5",
           "fenBefore": "7k/8/6Kb/8/8/8/8/8 w - - 0 2",
           "fenAfter": "7k/8/7b/5K2/8/8/8/8 b - - 1 2",
-          "coachText": "Kf5 doesn't need to prove anything. Play Kf5."
+          "coachText": "Bringing the king across. Play Kf5."
         },
         {
           "ply": 4,
@@ -2016,7 +2016,7 @@
           "moveUci": "f5e4",
           "fenBefore": "7k/8/8/5K2/8/4b3/8/8 w - - 2 3",
           "fenAfter": "7k/8/8/8/4K3/4b3/8/8 b - - 3 3",
-          "coachText": "Ke4 doesn't need to prove anything. Play Ke4."
+          "coachText": "One more step. Play Ke4."
         },
         {
           "ply": 6,
@@ -2033,7 +2033,7 @@
           "moveUci": "e4d3",
           "fenBefore": "7k/8/8/8/3bK3/8/8/8 w - - 4 4",
           "fenAfter": "7k/8/8/8/3b4/3K4/8/8 b - - 5 4",
-          "coachText": "Kd3 doesn't need to prove anything. Play Kd3."
+          "coachText": "Continuing. Play Kd3."
         },
         {
           "ply": 8,
@@ -2050,7 +2050,7 @@
           "moveUci": "d3e3",
           "fenBefore": "7k/8/8/4b3/8/3K4/8/8 w - - 6 5",
           "fenAfter": "7k/8/8/4b3/8/4K3/8/8 b - - 7 5",
-          "coachText": "Ke3 doesn't need to prove anything. Play Ke3."
+          "coachText": "One more step. Play Ke3."
         },
         {
           "ply": 10,
@@ -2067,7 +2067,7 @@
           "moveUci": "e3f3",
           "fenBefore": "7k/8/8/8/5b2/4K3/8/8 w - - 8 6",
           "fenAfter": "7k/8/8/8/5b2/5K2/8/8 b - - 9 6",
-          "coachText": "Kf3 is as good as any other legal move here. Play Kf3."
+          "coachText": "Continuing. Play Kf3."
         },
         {
           "ply": 12,
@@ -2084,7 +2084,7 @@
           "moveUci": "f3f2",
           "fenBefore": "6k1/8/8/8/5b2/5K2/8/8 w - - 10 7",
           "fenAfter": "6k1/8/8/8/5b2/8/5K2/8 b - - 11 7",
-          "coachText": "Kf2 is as good as any other legal move here. Play Kf2."
+          "coachText": "One more step. Play Kf2."
         },
         {
           "ply": 14,
@@ -2101,7 +2101,7 @@
           "moveUci": "f2e2",
           "fenBefore": "6k1/8/8/8/8/8/5K1b/8 w - - 12 8",
           "fenAfter": "6k1/8/8/8/8/8/4K2b/8 b - - 13 8",
-          "coachText": "Ke2 is as good as any other legal move here. Play Ke2."
+          "coachText": "Continuing. Play Ke2."
         },
         {
           "ply": 16,
@@ -2118,7 +2118,7 @@
           "moveUci": "e2d3",
           "fenBefore": "6k1/8/8/8/8/8/4K3/6b1 w - - 14 9",
           "fenAfter": "6k1/8/8/8/8/3K4/8/6b1 b - - 15 9",
-          "coachText": "Kd3 is as good as any other legal move here. Play Kd3."
+          "coachText": "Back again. Play Kd3."
         },
         {
           "ply": 18,
@@ -2135,7 +2135,7 @@
           "moveUci": "d3e4",
           "fenBefore": "8/5k2/8/8/8/3K4/8/6b1 w - - 16 10",
           "fenAfter": "8/5k2/8/8/4K3/8/8/6b1 b - - 17 10",
-          "coachText": "Ke4 is as good as any other legal move here. Play Ke4."
+          "coachText": "One more step. Play Ke4."
         },
         {
           "ply": 20,
@@ -2152,7 +2152,7 @@
           "moveUci": "e4d5",
           "fenBefore": "8/5k2/1b6/8/4K3/8/8/8 w - - 18 11",
           "fenAfter": "8/5k2/1b6/3K4/8/8/8/8 b - - 19 11",
-          "coachText": "Kd5 doesn't need to prove anything. Play Kd5."
+          "coachText": "Continuing. Play Kd5."
         },
         {
           "ply": 22,
@@ -2169,7 +2169,7 @@
           "moveUci": "d5c4",
           "fenBefore": "8/8/1b3k2/3K4/8/8/8/8 w - - 20 12",
           "fenAfter": "8/8/1b3k2/8/2K5/8/8/8 b - - 21 12",
-          "coachText": "Kc4 doesn't need to prove anything. Play Kc4."
+          "coachText": "One more step. Play Kc4."
         },
         {
           "ply": 24,
@@ -2200,7 +2200,7 @@
           "moveUci": "h1h8",
           "fenBefore": "k7/1b6/1K6/8/8/8/8/7R w - - 0 1",
           "fenAfter": "k6R/1b6/1K6/8/8/8/8/8 b - - 1 1",
-          "coachText": "The plan is direct: use the rook to strip away whatever flight squares remain and finish with mate before Black can untangle the pieces. Rh8+ opens with check, immediately putting that plan into action. Play Rh8+."
+          "coachText": "Now the roles flip: the king's cornered so badly that this check forces the bishop to block on the only available square. Play Rh8+."
         },
         {
           "ply": 2,
@@ -2217,7 +2217,7 @@
           "moveUci": "h8c8",
           "fenBefore": "k1b4R/8/1K6/8/8/8/8/8 w - - 2 2",
           "fenAfter": "k1R5/8/1K6/8/8/8/8/8 b - - 0 2",
-          "coachText": "Rxc8# covers every remaining escape square while giving check, and that's checkmate. Play Rxc8#."
+          "coachText": "With the bishop forced to block, simply capture it — checkmate, since the king still has nowhere to go. Play Rxc8#."
         }
       ],
       "planCheckpoints": [],
@@ -2239,7 +2239,7 @@
           "moveUci": "c6c7",
           "fenBefore": "k7/8/b1K5/8/8/8/8/R7 w - - 0 1",
           "fenAfter": "k7/2K5/b7/8/8/8/8/R7 b - - 1 1",
-          "coachText": "The plan is direct: use the rook to strip away whatever flight squares remain and finish with mate before Black can untangle the pieces. Kc7 starts putting that plan into action. Play Kc7."
+          "coachText": "Bringing the king in first to help finish. Play Kc7."
         },
         {
           "ply": 2,
@@ -2256,7 +2256,7 @@
           "moveUci": "a1a5",
           "fenBefore": "8/k1K5/b7/8/8/8/8/R7 w - - 2 2",
           "fenAfter": "8/k1K5/b7/R7/8/8/8/8 b - - 3 2",
-          "coachText": "Ra5 brings the rook to a5, tightening the net before the final check. Play Ra5."
+          "coachText": "Repositioning the rook toward the bishop. Play Ra5."
         },
         {
           "ply": 4,
@@ -2273,7 +2273,7 @@
           "moveUci": "a5a6",
           "fenBefore": "k7/2K5/b7/R7/8/8/8/8 w - - 4 3",
           "fenAfter": "k7/2K5/R7/8/8/8/8/8 b - - 0 3",
-          "coachText": "Rxa6# covers every remaining escape square while giving check, and that's checkmate. Play Rxa6#."
+          "coachText": "Checkmate — the bishop falls and the king has no escape. Play Rxa6#."
         }
       ],
       "planCheckpoints": [],
@@ -2295,7 +2295,7 @@
           "moveUci": "h1a1",
           "fenBefore": "k7/8/b1K5/8/8/8/8/7R w - - 0 1",
           "fenAfter": "k7/8/b1K5/8/8/8/8/R7 b - - 1 1",
-          "coachText": "From here it's a mating attack, not a slow squeeze — keep taking away squares with the rook until the king has none left. Ra1 starts putting that plan into action. Play Ra1."
+          "coachText": "Repositioning the rook toward the bishop. Play Ra1."
         },
         {
           "ply": 2,
@@ -2312,7 +2312,7 @@
           "moveUci": "a1a6",
           "fenBefore": "1k6/8/b1K5/8/8/8/8/R7 w - - 2 2",
           "fenAfter": "1k6/8/R1K5/8/8/8/8/8 b - - 0 2",
-          "coachText": "Rxa6 scoops up the bishop — with the defender's only real resource gone, the rest is a straightforward mate to deliver. Play Rxa6."
+          "coachText": "Taking the bishop. Play Rxa6."
         },
         {
           "ply": 4,
@@ -2329,7 +2329,7 @@
           "moveUci": "a6a8",
           "fenBefore": "2k5/8/R1K5/8/8/8/8/8 w - - 1 3",
           "fenAfter": "R1k5/8/2K5/8/8/8/8/8 b - - 2 3",
-          "coachText": "Ra8# delivers mate — the king has no flight square left and nothing can block or capture the rook. Play Ra8#."
+          "coachText": "Checkmate — the king's still trapped in the corner with nowhere to run. Play Ra8#."
         }
       ],
       "planCheckpoints": [],
@@ -2351,7 +2351,7 @@
           "moveUci": "h1a1",
           "fenBefore": "kb6/8/1K6/8/8/8/8/7R w - - 0 1",
           "fenAfter": "kb6/8/1K6/8/8/8/8/R7 b - - 1 1",
-          "coachText": "Black's own bishop on b8 is blocking the king's flight squares out of a8 — with White's king and rook already this close, the fortress never gets the chance to form, and the win is already in hand. Ra1+ opens with check, immediately putting that plan into action. Play Ra1+."
+          "coachText": "Check, forcing the bishop to block again on the only available square. Play Ra1+."
         },
         {
           "ply": 2,
@@ -2368,7 +2368,7 @@
           "moveUci": "a1a7",
           "fenBefore": "k7/b7/1K6/8/8/8/8/R7 w - - 2 2",
           "fenAfter": "k7/R7/1K6/8/8/8/8/8 b - - 0 2",
-          "coachText": "Rxa7+ scoops up the bishop — with the defender's only real resource gone, the rest is a straightforward mate to deliver. Play Rxa7+."
+          "coachText": "Taking the blocking bishop, with check. Play Rxa7+."
         },
         {
           "ply": 4,
@@ -2385,7 +2385,7 @@
           "moveUci": "a7c7",
           "fenBefore": "1k6/R7/1K6/8/8/8/8/8 w - - 1 3",
           "fenAfter": "1k6/2R5/1K6/8/8/8/8/8 b - - 2 3",
-          "coachText": "Rc7 repositions the rook to c7, cutting off more of the board and leaving the king fewer places to hide. Play Rc7."
+          "coachText": "Repositioning to cut off the last escape square. Play Rc7."
         },
         {
           "ply": 6,
@@ -2402,7 +2402,7 @@
           "moveUci": "c7c8",
           "fenBefore": "k7/2R5/1K6/8/8/8/8/8 w - - 3 4",
           "fenAfter": "k1R5/8/1K6/8/8/8/8/8 b - - 4 4",
-          "coachText": "Rc8# delivers mate — the king has no flight square left and nothing can block or capture the rook. Play Rc8#."
+          "coachText": "Checkmate. Play Rc8#."
         }
       ],
       "planCheckpoints": [],
