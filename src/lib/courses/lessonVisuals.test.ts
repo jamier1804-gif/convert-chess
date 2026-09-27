@@ -26,11 +26,12 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
-  it('outlines the rule-of-the-square zone on selected lessons', () => {
+  it('fills the complete rule-of-the-square zone on the introductory lesson', () => {
     const visual = lessonVisuals('square-of-the-pawn', line(), 0, 0);
     expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b8', brush: 'g' }]);
-    expect(visual?.squares.length).toBeGreaterThan(4);
-    expect(visual?.note).toContain('pawn’s square');
+    expect(visual?.squares).toHaveLength(16);
+    expect(visual?.squares).toContainEqual({ square: 'e7', brush: 'y', fill: true });
+    expect(visual?.note).toContain('complete square');
   });
 
   it('keeps overlays off ordinary later moves and unselected lessons', () => {
@@ -38,9 +39,43 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
-  it('adds one restrained plan arrow to the opening lesson of a course', () => {
-    const visual = lessonVisuals('lucena-position', line(), 0, 0);
-    expect(visual?.arrows).toHaveLength(1);
-    expect(visual?.squares).toHaveLength(1);
+  it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
+    expect(lessonVisuals('lucena-position', line(), 0, 0)).toBeNull();
+  });
+
+  it('draws the rook wall on the introductory cutting-off lesson', () => {
+    const cutoff = line({
+      startFen: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',
+      mainLine: [{
+        ply: 1,
+        mover: 'white',
+        moveSan: 'Rg1',
+        moveUci: 'f1g1',
+        fenBefore: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',
+        fenAfter: '8/8/8/7k/8/5P2/5K2/6R1 b - - 1 1',
+      }],
+    });
+    const visual = lessonVisuals('cutting-off-the-king', cutoff, 0, 0);
+    expect(visual?.arrows).toEqual([{ orig: 'f1', dest: 'g1', brush: 'g' }]);
+    expect(visual?.squares).toHaveLength(8);
+    expect(visual?.squares).toContainEqual({ square: 'g5', brush: 'b', fill: true });
+  });
+
+  it('draws a skewer only when a checking slider has an enemy piece behind the king', () => {
+    const skewer = line({
+      startFen: '6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1',
+      mainLine: [{
+        ply: 1,
+        mover: 'white',
+        moveSan: 'Rg1+',
+        moveUci: 'e1g1',
+        fenBefore: '6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1',
+        fenAfter: '6r1/8/8/8/6k1/4P3/4K3/6R1 b - - 1 1',
+      }],
+    });
+    const visual = lessonVisuals('cutting-off-the-king', skewer, 0, 2);
+    expect(visual?.arrows).toContainEqual({ orig: 'g1', dest: 'g8', brush: 'r' });
+    expect(visual?.squares).toEqual([]);
+    expect(visual?.note).toContain('skewer');
   });
 });

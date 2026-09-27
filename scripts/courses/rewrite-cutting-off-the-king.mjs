@@ -44,8 +44,8 @@ const REWRITES = {
     13: "Queens — Black's king never got anywhere near it. Play e8=Q.",
   },
   'file-cutoff-e-file-pawn-on-rank-3-gap-2--12': {
-    1: "Black still has a rook here, so there's a trade to win first: this check can only be blocked by that rook, which then falls. Play Rg1+.",
-    3: "Capturing the rook that had no choice but to block. Play Rxg8.",
+    1: "Here’s a skewer: the check sends the king away and leaves the rook on g8 exposed behind it. The king escapes; the rook misses the bus. Play Rg1+.",
+    3: "The king has moved, exposing the rook on g8. Complete the skewer and collect it. Play Rxg8.",
     5: "With the material won and the file cut off, the pawn gets moving. Play e4.",
     7: "One more step, safely behind the wall. Play e5.",
     9: "Continuing on. Play e6.",
@@ -114,8 +114,8 @@ const REWRITES = {
     15: "Advancing the king to escort it home. Play Kd5.",
   },
   'file-cutoff-d-file-pawn-on-rank-3-gap-2--11': {
-    1: "Black still has a rook here — this check forces it to block, and it falls next move. Play Rf1+.",
-    3: "Taking the rook that had no other option. Play Rxf8.",
+    1: "This check skewers the king against the rook on f8. Once the king moves, the rook is yours. Play Rf1+.",
+    3: "The king stepped away, so finish the skewer and take the rook on f8. Play Rxf8.",
     5: "Repositioning to hold the cutting file properly. Play Rf2.",
     7: "With the material won and the wall up, the pawn gets moving. Play d4.",
     9: "One more push. Play d5.",
@@ -124,7 +124,7 @@ const REWRITES = {
     15: "One square left. Play d7.",
   },
   'file-cutoff-c-file-pawn-on-rank-3-gap-2--13': {
-    1: "Another rook to win first — the check leaves Black no choice but to block with it. Play Re1+.",
+    1: "This check lines up a skewer: the king must move while the rook waits behind it on e8. Play Re1+.",
     3: "Black's king grabs the pawn instead of losing the rook outright — a fair trade, and the position's still winning either way. Play c4+.",
     5: "Capturing the rook now that it's undefended. Play Rxe8.",
     7: "Repositioning to hold the file. Play Re1.",

@@ -90,6 +90,9 @@ function mirrorFiles(fen) {
 
 function coachText(setup, step, whiteMoveNumber) {
   const play = `Play ${step.san}.`;
+  if (setup.id === 'queen-supported-finish' && whiteMoveNumber === 1) {
+    return `Welcome to Basic Checkmating Techniques. Checkmate means the king is in check with no legal way to run, block, or capture the attacker. Qg7 is protected by your king and covers every escape square, so Black’s king has officially run out of doors. ${play}`;
+  }
   if (whiteMoveNumber === 1) return `${setup.summary} ${play}`;
   if (step.san.includes('#')) return `Every escape square is covered; this is the finish. ${play}`;
   if (step.san.includes('+')) return `Use the check to tighten the net without leaving the checking piece loose. ${play}`;

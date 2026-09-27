@@ -20,7 +20,7 @@
           "moveUci": "g4g7",
           "fenBefore": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
           "fenAfter": "7k/6Q1/5K2/8/8/8/8/8 b - - 1 1",
-          "coachText": "Qg7 delivers check right next to the king while your own king on f6 protects the queen and blankets f7 and f8, so h8's king has nowhere to run: g8, h7, and h8 itself are all covered by the queen. That's checkmate. Play Qg7#."
+          "coachText": "Welcome to Basic Checkmating Techniques. Checkmate means the king is in check with no legal way to run, block, or capture the attacker. Qg7 is protected by your king and covers every escape square, so Black’s king has officially run out of doors. Play Qg7#."
         }
       ],
       "planCheckpoints": [],

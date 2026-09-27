@@ -589,7 +589,7 @@
           "moveUci": "e1g1",
           "fenBefore": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
           "fenAfter": "6r1/8/8/8/6k1/4P3/4K3/6R1 b - - 1 1",
-          "coachText": "Black still has a rook here, so there's a trade to win first: this check can only be blocked by that rook, which then falls. Play Rg1+."
+          "coachText": "Here’s a skewer: the check sends the king away and leaves the rook on g8 exposed behind it. The king escapes; the rook misses the bus. Play Rg1+."
         },
         {
           "ply": 2,
@@ -606,7 +606,7 @@
           "moveUci": "g1g8",
           "fenBefore": "6r1/8/8/8/8/4P2k/4K3/6R1 w - - 2 2",
           "fenAfter": "6R1/8/8/8/8/4P2k/4K3/8 b - - 0 2",
-          "coachText": "Capturing the rook that had no choice but to block. Play Rxg8."
+          "coachText": "The king has moved, exposing the rook on g8. Complete the skewer and collect it. Play Rxg8."
         },
         {
           "ply": 4,
@@ -2807,7 +2807,7 @@
           "moveUci": "d1f1",
           "fenBefore": "5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1",
           "fenAfter": "5r2/8/8/8/5k2/3P4/3K4/5R2 b - - 1 1",
-          "coachText": "Black still has a rook here — this check forces it to block, and it falls next move. Play Rf1+."
+          "coachText": "This check skewers the king against the rook on f8. Once the king moves, the rook is yours. Play Rf1+."
         },
         {
           "ply": 2,
@@ -2824,7 +2824,7 @@
           "moveUci": "f1f8",
           "fenBefore": "5r2/8/8/6k1/8/3P4/3K4/5R2 w - - 2 2",
           "fenAfter": "5R2/8/8/6k1/8/3P4/3K4/8 b - - 0 2",
-          "coachText": "Taking the rook that had no other option. Play Rxf8."
+          "coachText": "The king stepped away, so finish the skewer and take the rook on f8. Play Rxf8."
         },
         {
           "ply": 4,
@@ -3125,7 +3125,7 @@
           "moveUci": "c1e1",
           "fenBefore": "4r3/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1",
           "fenAfter": "4r3/8/8/8/4k3/2P5/2K5/4R3 b - - 1 1",
-          "coachText": "Another rook to win first — the check leaves Black no choice but to block with it. Play Re1+."
+          "coachText": "This check lines up a skewer: the king must move while the rook waits behind it on e8. Play Re1+."
         },
         {
           "ply": 2,

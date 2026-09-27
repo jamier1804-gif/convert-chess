@@ -113,6 +113,13 @@ cg-board square.annotation-best {
   background: rgba(47, 174, 78, 0.62) !important;
 }
 
+/* Course teaching diagrams. These intentionally use restrained translucent
+   fills so a multi-square concept reads as one zone without hiding pieces. */
+cg-board square.concept-g { background: rgba(21, 120, 27, 0.30) !important; }
+cg-board square.concept-r { background: rgba(204, 34, 34, 0.28) !important; }
+cg-board square.concept-b { background: rgba(59, 130, 246, 0.28) !important; }
+cg-board square.concept-y { background: rgba(249, 115, 22, 0.27) !important; }
+
 /* This handles the pulse on the King piece */
 /* We target the piece directly using the 'check' class Chessground provides */
 cg-board piece.king.check {

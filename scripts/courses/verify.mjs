@@ -24,6 +24,9 @@ const MOVE_TOKEN_RE = /\b(?:O-O-O|O-O|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN]
 
 const BAD_VERDICTS = new Set(['only draws', 'throws the win away', 'lets the defender escape with a draw']);
 const DOWNGRADE_WORDS = /\b(only|draw|draws|throw|throws|away|not|instead|trap|worse|loses|gives up|slip)\b/i;
+const TACTIC_WORDS = ['skewer', 'pin', 'fork'];
+const CHECK_BLOCK_CLAIM = /\b(?:block(?:s|ed|ing)? (?:the|this|that) check|check (?:can|could|must|is|was|has).{0,24}\bblock(?:ed|s|ing)?\b|block with (?:the |that |this )?(?:rook|queen|bishop|knight|pawn))\b/i;
+const KING_REPLY_CLAIM = /\b(?:king (?:has|had) moved|when (?:the |their |black'?s |white'?s )?king moves?|force[sd]? (?:the |their |black'?s |white'?s )?king to move)\b/i;
 
 function extractMoveTokens(text) {
   const raw = text.match(MOVE_TOKEN_RE) ?? [];
@@ -39,10 +42,37 @@ function extractMoveTokens(text) {
  */
 export function verifyCoachText(text, fact) {
   const issues = [];
-  const known = new Map([[fact.san, 'played'], ...fact.alternatives.map((a) => [a.san, a])]);
+  const known = new Map();
+  const rememberMove = (san, value) => {
+    known.set(san, value);
+    known.set(san.replace(/[+#]$/, ''), value);
+  };
+  rememberMove(fact.san, 'played');
+  for (const alternative of fact.alternatives) rememberMove(alternative.san, alternative);
+  if (fact.previousSequence?.moveSan) rememberMove(fact.previousSequence.moveSan, 'previous');
+  const pieceLetter = { king: 'K', queen: 'Q', rook: 'R', bishop: 'B', knight: 'N', pawn: '' };
+  const occupiedPieceLabels = new Set(
+    (fact.move?.positionPieces ?? []).map((piece) => `${pieceLetter[piece.type]}${piece.square}`),
+  );
+  const knownSquares = new Set([
+    fact.move?.from,
+    fact.move?.to,
+    fact.move?.tactic?.kingSquare,
+    fact.move?.tactic?.rearPieceSquare,
+    fact.previousSequence?.tactic?.kingSquare,
+    fact.previousSequence?.tactic?.rearPieceSquare,
+    fact.lineFollowup?.captureSquare,
+    ...(fact.move?.positionPieces?.map((piece) => piece.square) ?? []),
+  ].filter(Boolean));
 
   const tokens = extractMoveTokens(text);
   for (const tok of tokens) {
+    // Lowercase bare coordinates are ambiguous with pawn SAN, but in prose
+    // they are overwhelmingly square labels ("the rook on g8"). Played and
+    // alternative pawn moves are still checked through the closing prompt and
+    // their full SAN entries; do not reject accurate square descriptions.
+    if (/^[a-h][1-8]$/.test(tok)) continue;
+    if (occupiedPieceLabels.has(tok.replace(/[+#]$/, ''))) continue;
     if (!known.has(tok)) {
       issues.push(`unverified move mentioned: "${tok}" is not the played move or a listed alternative`);
       continue;
@@ -62,6 +92,29 @@ export function verifyCoachText(text, fact) {
     issues.push('missing a closing "Play <move>." prompt');
   } else if (promptMatch[1] !== fact.san) {
     issues.push(`closing prompt says "Play ${promptMatch[1]}" but the move played is ${fact.san}`);
+  }
+
+  // Semantic gates for the tactical words most likely to turn a fluent
+  // sentence into a false explanation. These claims must be present in the
+  // replay-derived fact object; the model is never trusted to infer them.
+  const verifiedTactics = new Set([
+    fact.move?.tactic?.type,
+    fact.previousSequence?.tactic?.type,
+  ].filter(Boolean));
+  for (const tactic of TACTIC_WORDS) {
+    if (new RegExp(`\\b${tactic}s?\\b`, 'i').test(text) && !verifiedTactics.has(tactic)) {
+      issues.push(`unverified tactic mentioned: "${tactic}"`);
+    }
+  }
+  if (CHECK_BLOCK_CLAIM.test(text) && fact.lineReply?.responseKind !== 'block-check') {
+    issues.push(`text says the reply blocks the check, but the verified reply is ${fact.lineReply?.responseKind ?? 'not a check response'}`);
+  }
+  const verifiedReplyKinds = new Set([
+    fact.lineReply?.responseKind,
+    fact.previousSequence?.replyKind,
+  ].filter(Boolean));
+  if (KING_REPLY_CLAIM.test(text) && !verifiedReplyKinds.has('king-move')) {
+    issues.push(`text says the king replies by moving, but no verified king-move reply exists`);
   }
 
   return issues.length ? { ok: false, issues } : { ok: true };

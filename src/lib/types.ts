@@ -7,6 +7,8 @@ export type ArrowBrush = 'g' | 'r' | 'b' | 'y';
 export interface Square {
   square: string;
   brush: ArrowBrush;
+  /** Full-cell teaching overlay instead of chessground's default ring. */
+  fill?: boolean;
 }
 
 // 4. Board arrow annotation

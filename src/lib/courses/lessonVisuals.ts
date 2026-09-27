@@ -1,5 +1,6 @@
+import { Chess } from 'chess.js';
 import type { Arrow, Square } from '$lib/types';
-import type { Line } from '$lib/courses/types';
+import type { Line, MainLineStep } from '$lib/courses/types';
 
 export interface LessonVisuals {
   arrows: Arrow[];
@@ -7,8 +8,10 @@ export interface LessonVisuals {
   note: string;
 }
 
-function piecesFromFen(fen: string) {
-  const pieces: { piece: string; square: string }[] = [];
+type BoardPiece = { piece: string; square: string };
+
+function piecesFromFen(fen: string): BoardPiece[] {
+  const pieces: BoardPiece[] = [];
   let rank = 8;
   let file = 0;
   for (const char of fen.split(' ')[0]) {
@@ -20,68 +23,172 @@ function piecesFromFen(fen: string) {
   return pieces;
 }
 
+function fileIndex(square: string): number {
+  return square.charCodeAt(0) - 97;
+}
+
+function square(file: number, rank: number): string {
+  return `${'abcdefgh'[file]}${rank}`;
+}
+
+function allSquaresOnFile(file: number): Square[] {
+  return Array.from({ length: 8 }, (_, index) => ({ square: square(file, index + 1), brush: 'b' as const, fill: true }));
+}
+
+function allSquaresOnRank(rank: number): Square[] {
+  return Array.from({ length: 8 }, (_, file) => ({ square: square(file, rank), brush: 'b' as const, fill: true }));
+}
+
 function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | null {
-  // A few representative levels carry the full overlay. Repeating it on all
-  // 25 positions would turn a useful diagram into wallpaper.
-  if (lineIndex % 4 !== 0) return null;
+  // Teach the diagram on the first level. Repeating a large overlay on every
+  // position would turn a useful diagram into wallpaper.
+  if (lineIndex !== 0) return null;
   const pieces = piecesFromFen(line.startFen);
   const pawn = pieces.find((piece) => piece.piece === 'P');
   const enemyKing = pieces.find((piece) => piece.piece === 'k');
   if (!pawn || !enemyKing) return null;
 
-  const pawnFile = pawn.square.charCodeAt(0) - 97;
+  const pawnFile = fileIndex(pawn.square);
   const pawnRank = Number(pawn.square[1]);
-  const kingFile = enemyKing.square.charCodeAt(0) - 97;
+  const kingFile = fileIndex(enemyKing.square);
   const movesToPromote = 8 - pawnRank;
-  const edgeFile = Math.max(0, Math.min(7, pawnFile + Math.sign(kingFile - pawnFile || 1) * movesToPromote));
+  const candidateEdges = [pawnFile - movesToPromote, pawnFile + movesToPromote]
+    .filter((file) => file >= 0 && file <= 7);
+  if (!candidateEdges.length) return null;
+  // Near an edge, only one full square fits on the board. When both fit,
+  // draw the one facing the defending king.
+  const edgeFile = candidateEdges.length === 1
+    ? candidateEdges[0]
+    : candidateEdges.reduce((best, candidate) => (
+        Math.abs(candidate - kingFile) < Math.abs(best - kingFile) ? candidate : best
+      ));
   const fromFile = Math.min(pawnFile, edgeFile);
   const toFile = Math.max(pawnFile, edgeFile);
   const squares: Square[] = [];
 
+  // Fill the complete geometric square, not merely its outline. The zone is
+  // the concept being taught, so every highlighted cell earns its place.
   for (let rank = pawnRank; rank <= 8; rank += 1) {
     for (let file = fromFile; file <= toFile; file += 1) {
-      const onOutline = rank === pawnRank || rank === 8 || file === fromFile || file === toFile;
-      if (onOutline) squares.push({ square: `${'abcdefgh'[file]}${rank}`, brush: 'y' });
+      squares.push({ square: square(file, rank), brush: 'y', fill: true });
     }
   }
 
   return {
     arrows: [{ orig: pawn.square, dest: `${pawn.square[0]}8`, brush: 'g' }],
     squares,
-    note: 'Gold outlines the pawn’s square; the green arrow shows its race to promotion.',
+    note: 'Gold shows the complete square. If the king cannot enter that zone, it cannot catch the pawn.',
   };
 }
 
-/** Selective teaching overlays: never more than the opening position of a line. */
-export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
-  const firstUserStep = line.mainLine.findIndex((step) => step.mover === 'white');
-  if (stepIndex !== firstUserStep) return null;
+function keySquareVisuals(line: Line, step: MainLineStep, lineIndex: number): LessonVisuals | null {
+  if (lineIndex !== 0) return null;
+  const pawn = piecesFromFen(step.fenBefore).find((piece) => piece.piece === 'P');
+  if (!pawn) return null;
 
-  if (courseId === 'square-of-the-pawn') {
-    const square = ruleOfSquareVisuals(line, lineIndex);
-    if (square) return square;
-  }
-
-  const selectedConceptLines: Record<string, number[]> = {
-    'opposition-key-squares': [0, 4, 11],
-    breakthrough: [0, 4, 9],
-    'cutting-off-the-king': [0, 9, 16],
-    'rook-behind-the-passed-pawn': [0, 10, 20],
-    'wrong-bishop': [0, 8],
-    triangulation: [0, 7, 15],
-  };
-  const isSelected = lineIndex === 0 || selectedConceptLines[courseId]?.includes(lineIndex);
-  if (!isSelected) return null;
-
-  const step = line.mainLine[stepIndex];
-  const from = step.moveUci.slice(0, 2);
-  const to = step.moveUci.slice(2, 4);
-  const pieces = piecesFromFen(step.fenBefore);
-  const enemyKing = pieces.find((piece) => piece.piece === 'k');
+  const pawnFile = fileIndex(pawn.square);
+  const pawnRank = Number(pawn.square[1]);
+  // For a white pawn on its fifth rank or beyond, the three squares one rank
+  // ahead are its key squares. Unsupported positions deliberately get no marks.
+  if (pawnRank < 5 || pawnRank >= 8) return null;
+  const keyRank = pawnRank + 1;
+  const keySquares = [pawnFile - 1, pawnFile, pawnFile + 1]
+    .filter((file) => file >= 0 && file <= 7)
+    .map((file) => ({ square: square(file, keyRank), brush: 'y' as const, fill: true }));
 
   return {
-    arrows: [{ orig: from, dest: to, brush: 'g' }],
-    squares: enemyKing ? [{ square: enemyKing.square, brush: 'y' }] : [],
-    note: 'The green arrow shows the plan; gold marks the key defensive reference.',
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: keySquares,
+    note: 'Gold marks the pawn’s key squares: occupy one with your king and the pawn can force promotion.',
   };
+}
+
+function cutoffWallVisuals(step: MainLineStep, lineIndex: number): LessonVisuals | null {
+  // Level 1 introduces a file wall. Level 17 is the first rotated example,
+  // where the same idea becomes a rank wall.
+  if (lineIndex !== 0 && lineIndex !== 16) return null;
+  const game = new Chess(step.fenBefore);
+  const from = step.moveUci.slice(0, 2);
+  const to = step.moveUci.slice(2, 4);
+  const moved = game.get(from as Parameters<Chess['get']>[0]);
+  if (moved?.type !== 'r') return null;
+
+  const fileWall = lineIndex === 0;
+  return {
+    arrows: [{ orig: from, dest: to, brush: 'g' }],
+    squares: fileWall ? allSquaresOnFile(fileIndex(to)) : allSquaresOnRank(Number(to[1])),
+    note: fileWall
+      ? `Blue shows the ${to[0]}-file wall: the king cannot cross a line controlled by the rook.`
+      : `Blue shows the ${to[1]}th-rank wall: the rook keeps the king on the far side.`,
+  };
+}
+
+function rayBeyondKing(attacker: string, king: string): string[] {
+  const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
+  const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
+  const aligned = fileDelta === 0 || rankDelta === 0
+    || Math.abs(fileIndex(king) - fileIndex(attacker)) === Math.abs(Number(king[1]) - Number(attacker[1]));
+  if (!aligned || (fileDelta === 0 && rankDelta === 0)) return [];
+
+  const out: string[] = [];
+  let file = fileIndex(king) + fileDelta;
+  let rank = Number(king[1]) + rankDelta;
+  while (file >= 0 && file <= 7 && rank >= 1 && rank <= 8) {
+    out.push(square(file, rank));
+    file += fileDelta;
+    rank += rankDelta;
+  }
+  return out;
+}
+
+function skewerVisuals(step: MainLineStep): LessonVisuals | null {
+  if (!step.moveSan.includes('+')) return null;
+  const game = new Chess(step.fenBefore);
+  const from = step.moveUci.slice(0, 2);
+  const to = step.moveUci.slice(2, 4);
+  const move = game.move({ from, to, promotion: step.moveUci[4] });
+  if (!move || !['r', 'b', 'q'].includes(move.piece)) return null;
+
+  const board = piecesFromFen(game.fen());
+  const enemyKing = board.find((piece) => piece.piece === (move.color === 'w' ? 'k' : 'K'));
+  if (!enemyKing) return null;
+  const beyond = rayBeyondKing(to, enemyKing.square);
+  const rearPiece = beyond.map((candidate) => board.find((piece) => piece.square === candidate)).find(Boolean);
+  if (!rearPiece || rearPiece.piece.toLowerCase() === 'k') return null;
+  const sameEnemyColor = move.color === 'w'
+    ? rearPiece.piece === rearPiece.piece.toLowerCase()
+    : rearPiece.piece === rearPiece.piece.toUpperCase();
+  if (!sameEnemyColor) return null;
+
+  return {
+    arrows: [
+      { orig: from, dest: to, brush: 'g' },
+      { orig: to, dest: rearPiece.square, brush: 'r' },
+    ],
+    squares: [],
+    note: `Red shows the skewer: the king must answer the check, exposing the piece on ${rearPiece.square}.`,
+  };
+}
+
+/**
+ * Selective teaching overlays. A diagram is returned only when a concrete,
+ * mechanically verified board relationship explains the lesson text.
+ */
+export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
+  const firstUserStep = line.mainLine.findIndex((step) => step.mover === 'white');
+  const step = line.mainLine[stepIndex];
+  if (!step || step.mover !== 'white') return null;
+
+  // A tactical relationship can be worth drawing even outside Level 1.
+  const skewer = skewerVisuals(step);
+  if (skewer) return skewer;
+
+  if (stepIndex !== firstUserStep) return null;
+  if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);
+  if (courseId === 'opposition-key-squares') return keySquareVisuals(line, step, lineIndex);
+  if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
+
+  // No generic fallback: highlighting a king merely because it exists adds
+  // noise and can imply a relationship that the lesson is not teaching.
+  return null;
 }

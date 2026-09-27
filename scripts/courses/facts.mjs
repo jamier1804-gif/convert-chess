@@ -8,6 +8,101 @@
  * captured while building the line.
  */
 
+import { Chess } from 'chess.js';
+
+const PIECE_NAMES = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
+
+function verboseMove(fen, uci) {
+  const game = new Chess(fen);
+  const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
+  if (!move) throw new Error(`illegal main-line move ${uci} in ${fen}`);
+  return { game, move };
+}
+
+function pieceAt(game, square) {
+  const piece = game.get(square);
+  return piece ? { color: piece.color === 'w' ? 'white' : 'black', type: PIECE_NAMES[piece.type], square } : null;
+}
+
+function findKing(game, color) {
+  for (const row of game.board()) {
+    for (const piece of row) {
+      if (piece?.type === 'k' && piece.color === color) return piece.square;
+    }
+  }
+  return null;
+}
+
+function listPieces(game) {
+  const pieces = [];
+  for (const row of game.board()) {
+    for (const piece of row) {
+      if (piece) pieces.push({
+        color: piece.color === 'w' ? 'white' : 'black',
+        type: PIECE_NAMES[piece.type],
+        square: piece.square,
+      });
+    }
+  }
+  return pieces;
+}
+
+function fileIndex(square) { return square.charCodeAt(0) - 97; }
+function boardSquare(file, rank) { return `${'abcdefgh'[file]}${rank}`; }
+
+function skewerAfterMove(game, move) {
+  if (!game.inCheck() || !['r', 'b', 'q'].includes(move.piece)) return null;
+  const king = findKing(game, move.color === 'w' ? 'b' : 'w');
+  if (!king) return null;
+  const attacker = move.to;
+  const df = Math.sign(fileIndex(king) - fileIndex(attacker));
+  const dr = Math.sign(Number(king[1]) - Number(attacker[1]));
+  const aligned = df === 0 || dr === 0
+    || Math.abs(fileIndex(king) - fileIndex(attacker)) === Math.abs(Number(king[1]) - Number(attacker[1]));
+  if (!aligned || (df === 0 && dr === 0)) return null;
+
+  let file = fileIndex(king) + df;
+  let rank = Number(king[1]) + dr;
+  while (file >= 0 && file <= 7 && rank >= 1 && rank <= 8) {
+    const targetSquare = boardSquare(file, rank);
+    const target = pieceAt(game, targetSquare);
+    if (target) {
+      const enemyColor = move.color === 'w' ? 'black' : 'white';
+      return target.color === enemyColor && target.type !== 'king'
+        ? { type: 'skewer', kingSquare: king, rearPiece: target.type, rearPieceSquare: targetSquare }
+        : null;
+    }
+    file += df;
+    rank += dr;
+  }
+  return null;
+}
+
+function responseKind(previous, current) {
+  if (!previous?.move.givesCheck) return null;
+  if (current.move.piece === 'king') return 'king-move';
+  if (current.move.isCapture && current.move.to === previous.move.to) return 'capture-checking-piece';
+  return 'block-check';
+}
+
+function buildMoveFact(step) {
+  const positionPieces = listPieces(new Chess(step.fenBefore));
+  const { game, move } = verboseMove(step.fenBefore, step.uci);
+  return {
+    positionPieces,
+    piece: PIECE_NAMES[move.piece],
+    from: move.from,
+    to: move.to,
+    isCapture: !!move.captured,
+    capturedPiece: move.captured ? PIECE_NAMES[move.captured] : null,
+    isPromotion: !!move.promotion,
+    promotedTo: move.promotion ? PIECE_NAMES[move.promotion] : null,
+    givesCheck: game.inCheck(),
+    givesCheckmate: game.isCheckmate(),
+    tactic: skewerAfterMove(game, move),
+  };
+}
+
 /** Pick 2-4 "tempting" alternatives to the move actually played: prefer
  * ones that look natural but only draw or lose, so the coach text can call
  * them out specifically ("Rd1 looks natural but only draws"). */
@@ -26,7 +121,8 @@ function pickAlternatives(playedUci, allMoves, resultFilter) {
  * "preserving" the result for each mover and how alternatives are worded.
  */
 export function buildFacts(mainLineSteps, expectedResult = 'win') {
-  return mainLineSteps.map((step) => {
+  const moveFacts = mainLineSteps.map(buildMoveFact);
+  return mainLineSteps.map((step, index) => {
     const isWhite = step.mover === 'white';
     const resultFilter = resultFilterFor(isWhite, expectedResult);
 
@@ -45,7 +141,41 @@ export function buildFacts(mainLineSteps, expectedResult = 'win') {
       uci: step.uci,
       checkpointId: step.checkpointId ?? null,
       alternatives,
+      move: moveFacts[index],
     };
+    const previous = index > 0 ? { step: mainLineSteps[index - 1], move: moveFacts[index - 1] } : null;
+    fact.responseToPreviousMove = previous ? responseKind(previous, { step, move: moveFacts[index] }) : null;
+    if (index >= 2 && mainLineSteps[index - 2].mover === step.mover) {
+      fact.previousSequence = {
+        moveSan: mainLineSteps[index - 2].san,
+        tactic: moveFacts[index - 2].tactic,
+        replySan: mainLineSteps[index - 1].san,
+        replyKind: responseKind(
+          { step: mainLineSteps[index - 2], move: moveFacts[index - 2] },
+          { step: mainLineSteps[index - 1], move: moveFacts[index - 1] },
+        ),
+      };
+    }
+    const reply = mainLineSteps[index + 1];
+    if (reply) {
+      fact.lineReply = {
+        san: reply.san,
+        uci: reply.uci,
+        piece: moveFacts[index + 1].piece,
+        responseKind: responseKind({ step, move: moveFacts[index] }, { step: reply, move: moveFacts[index + 1] }),
+      };
+    }
+    const followup = mainLineSteps[index + 2];
+    if (followup && followup.mover === step.mover) {
+      fact.lineFollowup = {
+        san: followup.san,
+        uci: followup.uci,
+        piece: moveFacts[index + 2].piece,
+        isCapture: moveFacts[index + 2].isCapture,
+        capturedPiece: moveFacts[index + 2].capturedPiece,
+        captureSquare: moveFacts[index + 2].isCapture ? moveFacts[index + 2].to : null,
+      };
+    }
     if (!isWhite && step.dtz != null) {
       fact.defenderReasoning = `Most stubborn defense available — every other legal move loses faster (dtz ${step.dtz} here vs. less for the alternatives).`;
     }

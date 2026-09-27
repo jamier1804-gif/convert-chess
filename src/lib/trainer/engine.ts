@@ -48,12 +48,28 @@ export function createTrainerEngine() {
       return shape;
     });
 
-    const squareShapes = autoSquares.map((s) => ({
+    const squareShapes = autoSquares.filter((s) => !s.fill).map((s) => ({
       orig: s.square as Key,
       brush: brushMap[s.brush ?? 'g'] ?? 'green'
     }));
 
     return [...arrowShapes, ...squareShapes, ...moveAnnotationShapes];
+  }
+
+  function toHighlightMap() {
+    const highlights = new Map<Key, string>(moveAnnotationHighlights);
+    for (const square of autoSquares) {
+      if (square.fill) highlights.set(square.square as Key, `concept-${square.brush}`);
+    }
+    return highlights;
+  }
+
+  function refreshTeachingShapes() {
+    if (!cg) return;
+    cg.set({
+      highlight: { custom: toHighlightMap() },
+      drawable: { autoShapes: toAutoShapes() },
+    });
   }
 
   function toCgDests() {
@@ -95,7 +111,7 @@ export function createTrainerEngine() {
         autoDistance: true
       },
       selectable: { enabled: true },
-      highlight: { lastMove: true, check: true },
+      highlight: { lastMove: true, check: true, custom: toHighlightMap() },
       // Square-click handler (used by click-to-answer modes like Threat
       // Detection). Fires for any clicked square regardless of movability.
       // NB: must be an object, never undefined — passing `events: undefined`
@@ -185,18 +201,18 @@ export function createTrainerEngine() {
 
   function setAutoArrows(arrows: Arrow[] | undefined) {
     autoArrows = arrows ?? [];
-    if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
+    refreshTeachingShapes();
   }
 
   function setAutoSquares(squares: Square[] | undefined) {
     autoSquares = squares ?? [];
-    if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
+    refreshTeachingShapes();
   }
 
   function setAutoArrowsAndSquares(arrows: Arrow[] | undefined, squares: Square[] | undefined) {
     autoArrows = arrows ?? [];
     autoSquares = squares ?? [];
-    if (cg) cg.set({ drawable: { autoShapes: toAutoShapes() } });
+    refreshTeachingShapes();
   }
 
   // Chess.com-style move-quality marking: `highlight.custom` creates real
@@ -238,7 +254,7 @@ export function createTrainerEngine() {
       ];
     }
     if (cg) cg.set({
-      highlight: { custom: moveAnnotationHighlights },
+      highlight: { custom: toHighlightMap() },
       drawable: { autoShapes: toAutoShapes() },
     });
   }
@@ -255,6 +271,7 @@ export function createTrainerEngine() {
         showDests: true
       },
       drawable: { autoShapes: toAutoShapes() },
+      highlight: { custom: toHighlightMap() },
       ...(lastMove ? { lastMove } : {})
     });
   }

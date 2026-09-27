@@ -62,6 +62,13 @@ verdict of your own for a move not listed). Do not state any evaluation,
 result, or "only move" claim that isn't directly given to you in the fact
 object or its alternatives list.
 
+The "Verified move facts" section is the complete set of concrete tactical
+claims you may make. Never infer a pin, skewer, fork, block, capture, forced
+king move, promotion, or check directly from the FEN. Name one of those
+ideas only when it is explicitly present in that section. In particular,
+"king-move" means the king answered a check by moving; it does NOT mean a
+different piece blocked the check.
+
 Write one short sentence, then the move prompt. Exception: on ply 1, use two
 concise sentences so the player understands the situation and the plan before moving:
 - Name the plan step being served, if any, in plain language (e.g. "Now
@@ -83,6 +90,26 @@ function factPrompt(fact) {
   lines.push(`Move played: ${fact.san} (${fact.uci})`);
   lines.push(`Position after (FEN): ${fact.fenAfter}`);
   lines.push(`Plan step served: ${fact.checkpointId ? CHECKPOINT_LABEL[fact.checkpointId] : 'none'}`);
+  lines.push('Verified move facts (the only tactical claims you may state):');
+  lines.push(`  - ${fact.move.piece} moves ${fact.move.from} to ${fact.move.to}`);
+  lines.push(`  - gives check: ${fact.move.givesCheck}`);
+  lines.push(`  - gives checkmate: ${fact.move.givesCheckmate}`);
+  lines.push(`  - captures: ${fact.move.isCapture ? `${fact.move.capturedPiece} on ${fact.move.to}` : 'nothing'}`);
+  lines.push(`  - promotes: ${fact.move.isPromotion ? fact.move.promotedTo : 'no'}`);
+  if (fact.move.tactic) {
+    lines.push(`  - verified tactic: ${fact.move.tactic.type}; king on ${fact.move.tactic.kingSquare}; ${fact.move.tactic.rearPiece} behind it on ${fact.move.tactic.rearPieceSquare}`);
+  } else {
+    lines.push('  - verified tactic: none');
+  }
+  if (fact.lineReply) {
+    lines.push(`  - recorded reply: ${fact.lineReply.san}; response type: ${fact.lineReply.responseKind ?? 'ordinary move'}`);
+  }
+  if (fact.lineFollowup) {
+    lines.push(`  - recorded same-side follow-up: ${fact.lineFollowup.san}; captures: ${fact.lineFollowup.isCapture ? `${fact.lineFollowup.capturedPiece} on ${fact.lineFollowup.captureSquare}` : 'nothing'}`);
+  }
+  if (fact.previousSequence) {
+    lines.push(`  - previous same-side move: ${fact.previousSequence.moveSan}; verified tactic: ${fact.previousSequence.tactic?.type ?? 'none'}; opponent replied ${fact.previousSequence.replySan} by ${fact.previousSequence.replyKind ?? 'ordinary move'}`);
+  }
   if (fact.defenderReasoning) lines.push(`Why this defense: ${fact.defenderReasoning}`);
   if (fact.alternatives.length) {
     lines.push('Alternatives considered (verdict already decided, do not re-judge):');
