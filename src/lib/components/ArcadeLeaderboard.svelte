@@ -91,12 +91,21 @@
   {:else}
     <div class="lb-list">
       {#each top as e (e.user_id)}
-        <div class="lb-row" class:me={e.user_id === uid}>
-          <span class="lb-rank" style={MEDAL[e.rank] ? `color:${MEDAL[e.rank]}` : ''}>{e.rank}</span>
-          <span class="lb-av">{e.avatar_piece || '♟'}</span>
-          <span class="lb-name">{e.username}</span>
-          <span class="lb-score">{e.score}</span>
-        </div>
+        {#if e.user_id === uid}
+          <div class="lb-row me">
+            <span class="lb-rank" style={MEDAL[e.rank] ? `color:${MEDAL[e.rank]}` : ''}>{e.rank}</span>
+            <span class="lb-av">{e.avatar_piece || '♟'}</span>
+            <span class="lb-name">{e.username}</span>
+            <span class="lb-score">{e.score}</span>
+          </div>
+        {:else}
+          <a class="lb-row lb-link" href="/profile/{e.user_id}">
+            <span class="lb-rank" style={MEDAL[e.rank] ? `color:${MEDAL[e.rank]}` : ''}>{e.rank}</span>
+            <span class="lb-av">{e.avatar_piece || '♟'}</span>
+            <span class="lb-name">{e.username}</span>
+            <span class="lb-score">{e.score}</span>
+          </a>
+        {/if}
       {/each}
     </div>
 
@@ -132,8 +141,12 @@
   .lb-row {
     display: grid; grid-template-columns: 22px 20px 1fr auto; align-items: center; gap: 8px;
     padding: 7px 9px; border-radius: 8px; background: #121110; border: 1px solid #1e1d1b;
+    text-decoration: none;
   }
   .lb-row.me { background: color-mix(in srgb, var(--accent) 10%, #121110); border-color: color-mix(in srgb, var(--accent) 35%, #1e1d1b); }
+  .lb-link { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .lb-link:hover { border-color: color-mix(in srgb, var(--accent) 45%, #1e1d1b); background: #171615; }
+  .lb-link:hover .lb-name { text-decoration: underline; }
   .lb-rank { font-size: 0.8rem; font-weight: 900; color: #888; text-align: center; font-variant-numeric: tabular-nums; }
   .lb-av { font-size: 1rem; line-height: 1; text-align: center; color: #eee; }
   .lb-name { font-size: 0.82rem; font-weight: 700; color: #e8e8e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

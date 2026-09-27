@@ -1,0 +1,51 @@
+import { json } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
+import { createClient } from '@supabase/supabase-js';
+import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
+
+// Public profile lookup — no auth required. Service role bypasses RLS (the
+// `profiles` table only allows a user to SELECT their own row), so this
+// handler is the enforcement boundary: it must ONLY ever select and return
+// the allowlisted public columns below. Never add tier, subscription_*,
+// lemonsqueezy_*, lifetime_*_used, or linked_* (Lichess/Chess.com account
+// link) fields here — those are private account/billing details.
+const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const PUBLIC_COLUMNS = 'username, avatar_piece, custom_avatar_url, member_since, player_rating';
+
+export const GET: RequestHandler = async ({ params }) => {
+  const userId = params.userId;
+  if (!userId) return json({ error: 'Missing userId' }, { status: 400 });
+
+  const { data: profile, error: profileErr } = await supabase
+    .from('profiles')
+    .select(PUBLIC_COLUMNS)
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (profileErr) return json({ error: profileErr.message }, { status: 500 });
+  if (!profile) return json({ error: 'Not found' }, { status: 404 });
+
+  // Best score per arcade mode this player has posted — same public data the
+  // leaderboards already show, just pivoted to "one player, every mode".
+  const { data: scores } = await supabase
+    .from('arcade_scores')
+    .select('mode, score, accuracy, best_combo, created_at')
+    .eq('user_id', userId)
+    .order('score', { ascending: false });
+
+  const bestByMode: Record<string, { score: number; accuracy: number | null; best_combo: number | null }> = {};
+  for (const row of scores ?? []) {
+    if (!VALID_ARCADE_MODES.has(row.mode)) continue;
+    const existing = bestByMode[row.mode];
+    if (!existing || row.score > existing.score) {
+      bestByMode[row.mode] = { score: row.score, accuracy: row.accuracy, best_combo: row.best_combo };
+    }
+  }
+
+  return json({ profile, bestByMode });
+};
