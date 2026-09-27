@@ -1654,91 +1654,6 @@
           "moveUci": "a4a3",
           "fenBefore": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
           "fenAfter": "8/8/8/8/8/k7/2K5/8 w - - 0 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "c2c3",
-          "fenBefore": "8/8/8/8/8/k7/2K5/8 w - - 0 6",
-          "fenAfter": "8/8/8/8/8/k1K5/8/8 b - - 1 6",
-          "coachText": "And there it is — Black simply takes the pawn, which is its own kind of draw: no pawns left, no way for either side to win. Play Kc3."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a3a4",
-          "fenBefore": "8/8/8/8/8/k1K5/8/8 b - - 1 6",
-          "fenAfter": "8/8/8/8/k7/2K5/8/8 w - - 2 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c3c4",
-          "fenBefore": "8/8/8/8/k7/2K5/8/8 w - - 2 7",
-          "fenAfter": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
-          "coachText": "Bare kings from here; nothing left to decide. Play Kc4."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ka5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/8/8/8/k1K5/8/8/8 b - - 3 7",
-          "fenAfter": "8/8/8/k7/2K5/8/8/8 w - - 4 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c4c5",
-          "fenBefore": "8/8/8/k7/2K5/8/8/8 w - - 4 8",
-          "fenAfter": "8/8/8/k1K5/8/8/8/8 b - - 5 8",
-          "coachText": "Still nothing at stake. Play Kc5."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/8/8/k1K5/8/8/8/8 b - - 5 8",
-          "fenAfter": "8/8/k7/2K5/8/8/8/8 w - - 6 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/k7/2K5/8/8/8/8 w - - 6 9",
-          "fenAfter": "8/8/k1K5/8/8/8/8/8 b - - 7 9",
-          "coachText": "Wandering harmlessly. Play Kc6."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Ka5",
-          "moveUci": "a6a5",
-          "fenBefore": "8/8/k1K5/8/8/8/8/8 b - - 7 9",
-          "fenAfter": "8/8/2K5/k7/8/8/8/8 w - - 8 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "8/8/2K5/k7/8/8/8/8 w - - 8 10",
-          "fenAfter": "8/8/8/k2K4/8/8/8/8 b - - 9 10",
-          "coachText": "Last few moves of a position settled by the capture several moves back. Play Kd5."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "a5b5",
-          "fenBefore": "8/8/8/k2K4/8/8/8/8 b - - 9 10",
-          "fenAfter": "8/8/8/1k1K4/8/8/8/8 w - - 10 11"
         }
       ],
       "planCheckpoints": [],
@@ -3058,83 +2973,6 @@
           "moveUci": "a4a3",
           "fenBefore": "8/8/K7/8/k7/P7/8/8 b - - 0 6",
           "fenAfter": "8/8/K7/8/8/k7/8/8 w - - 0 7"
-        },
-        {
-          "ply": 12,
-          "mover": "white",
-          "moveSan": "Ka5",
-          "moveUci": "a6a5",
-          "fenBefore": "8/8/K7/8/8/k7/8/8 w - - 0 7",
-          "fenAfter": "8/8/8/K7/8/k7/8/8 b - - 1 7",
-          "coachText": "And it's taken almost immediately — another perfectly good way to reach a draw. Play Ka5."
-        },
-        {
-          "ply": 13,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a3b3",
-          "fenBefore": "8/8/8/K7/8/k7/8/8 b - - 1 7",
-          "fenAfter": "8/8/8/K7/8/1k6/8/8 w - - 2 8"
-        },
-        {
-          "ply": 14,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "8/8/8/K7/8/1k6/8/8 w - - 2 8",
-          "fenAfter": "8/8/1K6/8/8/1k6/8/8 b - - 3 8",
-          "coachText": "Bare kings now; nothing left to decide. Play Kb6."
-        },
-        {
-          "ply": 15,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "b3c4",
-          "fenBefore": "8/8/1K6/8/8/1k6/8/8 b - - 3 8",
-          "fenAfter": "8/8/1K6/8/2k5/8/8/8 w - - 4 9"
-        },
-        {
-          "ply": 16,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1K6/8/2k5/8/8/8 w - - 4 9",
-          "fenAfter": "8/1K6/8/8/2k5/8/8/8 b - - 5 9",
-          "coachText": "Still nothing at stake. Play Kb7."
-        },
-        {
-          "ply": 17,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "c4d3",
-          "fenBefore": "8/1K6/8/8/2k5/8/8/8 b - - 5 9",
-          "fenAfter": "8/1K6/8/8/8/3k4/8/8 w - - 6 10"
-        },
-        {
-          "ply": 18,
-          "mover": "white",
-          "moveSan": "Ka6",
-          "moveUci": "b7a6",
-          "fenBefore": "8/1K6/8/8/8/3k4/8/8 w - - 6 10",
-          "fenAfter": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
-          "coachText": "Wandering harmlessly. Play Ka6."
-        },
-        {
-          "ply": 19,
-          "mover": "black",
-          "moveSan": "Kc2",
-          "moveUci": "d3c2",
-          "fenBefore": "8/8/K7/8/8/3k4/8/8 b - - 7 10",
-          "fenAfter": "8/8/K7/8/8/8/2k5/8 w - - 8 11"
-        },
-        {
-          "ply": 20,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "a6b7",
-          "fenBefore": "8/8/K7/8/8/8/2k5/8 w - - 8 11",
-          "fenAfter": "8/1K6/8/8/8/8/2k5/8 b - - 9 11",
-          "coachText": "Last few moves of a draw settled by the capture. Play Kb7."
         }
       ],
       "planCheckpoints": [],
@@ -3198,191 +3036,8 @@
       ]
     },
     {
-      "id": "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
-      "name": "Level 12 — The Sharp Corner Hold",
-      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
-      "distinctnessNote": "a2 pawn, king a4 vs king b2, Black to move (draw)",
-      "startFen": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "black",
-          "moveSan": "Kxa2",
-          "moveUci": "b2a2",
-          "fenBefore": "8/8/8/8/K7/8/Pk6/8 b - - 0 1",
-          "fenAfter": "8/8/8/8/K7/8/k7/8 w - - 0 2"
-        },
-        {
-          "ply": 2,
-          "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "a4b5",
-          "fenBefore": "8/8/8/8/K7/8/k7/8 w - - 0 2",
-          "fenAfter": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "coachText": "Black's king starts right next to the pawn here, and takes it immediately — the fastest possible route to a draw in this whole course. Play Kb5."
-        },
-        {
-          "ply": 3,
-          "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a2b3",
-          "fenBefore": "8/8/8/1K6/8/8/k7/8 b - - 1 2",
-          "fenAfter": "8/8/8/1K6/8/1k6/8/8 w - - 2 3"
-        },
-        {
-          "ply": 4,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "b5c5",
-          "fenBefore": "8/8/8/1K6/8/1k6/8/8 w - - 2 3",
-          "fenAfter": "8/8/8/2K5/8/1k6/8/8 b - - 3 3",
-          "coachText": "Bare kings from move one; nothing left to fight over. Play Kc5."
-        },
-        {
-          "ply": 5,
-          "mover": "black",
-          "moveSan": "Kc3",
-          "moveUci": "b3c3",
-          "fenBefore": "8/8/8/2K5/8/1k6/8/8 b - - 3 3",
-          "fenAfter": "8/8/8/2K5/8/2k5/8/8 w - - 4 4"
-        },
-        {
-          "ply": 6,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "c5d6",
-          "fenBefore": "8/8/8/2K5/8/2k5/8/8 w - - 4 4",
-          "fenAfter": "8/8/3K4/8/8/2k5/8/8 b - - 5 4",
-          "coachText": "Just marking time in a position that's already settled. Play Kd6."
-        },
-        {
-          "ply": 7,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c3d4",
-          "fenBefore": "8/8/3K4/8/8/2k5/8/8 b - - 5 4",
-          "fenAfter": "8/8/3K4/8/3k4/8/8/8 w - - 6 5"
-        },
-        {
-          "ply": 8,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "8/8/3K4/8/3k4/8/8/8 w - - 6 5",
-          "fenAfter": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
-          "coachText": "Still nothing at stake. Play Ke6."
-        },
-        {
-          "ply": 9,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d4e4",
-          "fenBefore": "8/8/4K3/8/3k4/8/8/8 b - - 7 5",
-          "fenAfter": "8/8/4K3/8/4k3/8/8/8 w - - 8 6"
-        },
-        {
-          "ply": 10,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "8/8/4K3/8/4k3/8/8/8 w - - 8 6",
-          "fenAfter": "8/8/3K4/8/4k3/8/8/8 b - - 9 6",
-          "coachText": "Wandering harmlessly. Play Kd6."
-        },
-        {
-          "ply": 11,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "e4f4",
-          "fenBefore": "8/8/3K4/8/4k3/8/8/8 b - - 9 6",
-          "fenAfter": "8/8/3K4/8/5k2/8/8/8 w - - 10 7"
-        },
-        {
-          "ply": 12,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d6c5",
-          "fenBefore": "8/8/3K4/8/5k2/8/8/8 w - - 10 7",
-          "fenAfter": "8/8/8/2K5/5k2/8/8/8 b - - 11 7",
-          "coachText": "Nothing left to decide, wherever either king goes. Play Kc5."
-        },
-        {
-          "ply": 13,
-          "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f4g5",
-          "fenBefore": "8/8/8/2K5/5k2/8/8/8 b - - 11 7",
-          "fenAfter": "8/8/8/2K3k1/8/8/8/8 w - - 12 8"
-        },
-        {
-          "ply": 14,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c5c4",
-          "fenBefore": "8/8/8/2K3k1/8/8/8/8 w - - 12 8",
-          "fenAfter": "8/8/8/6k1/2K5/8/8/8 b - - 13 8",
-          "coachText": "Last stretch of an already-drawn position. Play Kc4."
-        },
-        {
-          "ply": 15,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "g5g6",
-          "fenBefore": "8/8/8/6k1/2K5/8/8/8 b - - 13 8",
-          "fenAfter": "8/8/6k1/8/2K5/8/8/8 w - - 14 9"
-        },
-        {
-          "ply": 16,
-          "mover": "white",
-          "moveSan": "Kd3",
-          "moveUci": "c4d3",
-          "fenBefore": "8/8/6k1/8/2K5/8/8/8 w - - 14 9",
-          "fenAfter": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
-          "coachText": "Still filling out the rest of the moves. Play Kd3."
-        },
-        {
-          "ply": 17,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "g6f7",
-          "fenBefore": "8/8/6k1/8/8/3K4/8/8 b - - 15 9",
-          "fenAfter": "8/5k2/8/8/8/3K4/8/8 w - - 16 10"
-        },
-        {
-          "ply": 18,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "d3d4",
-          "fenBefore": "8/5k2/8/8/8/3K4/8/8 w - - 16 10",
-          "fenAfter": "8/5k2/8/8/3K4/8/8/8 b - - 17 10",
-          "coachText": "Nothing to add here. Play Kd4."
-        },
-        {
-          "ply": 19,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "f7g7",
-          "fenBefore": "8/5k2/8/8/3K4/8/8/8 b - - 17 10",
-          "fenAfter": "8/6k1/8/8/3K4/8/8/8 w - - 18 11"
-        },
-        {
-          "ply": 20,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "d4e5",
-          "fenBefore": "8/6k1/8/8/3K4/8/8/8 w - - 18 11",
-          "fenAfter": "8/6k1/8/4K3/8/8/8/8 b - - 19 11",
-          "coachText": "And that's the game — decided on move one. Play Ke5."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
-      "name": "Level 13 — The Long Corner Hold",
+      "name": "Level 12 — The Long Corner Hold",
       "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
@@ -3685,7 +3340,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
-      "name": "Level 14 — The Short Corner Hold",
+      "name": "Level 13 — The Short Corner Hold",
       "techniqueSummary": "Over in a handful of moves, once you know the idea.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
@@ -3946,7 +3601,7 @@
     },
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
-      "name": "Level 15 — The Central Corner Hold",
+      "name": "Level 14 — The Central Corner Hold",
       "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
@@ -4193,7 +3848,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
-      "name": "Level 16 — The Flanking Rook-Pawn Break",
+      "name": "Level 15 — The Flanking Rook-Pawn Break",
       "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
@@ -4410,7 +4065,7 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
-      "name": "Level 17 — The Timely Rook-Pawn Break",
+      "name": "Level 16 — The Timely Rook-Pawn Break",
       "techniqueSummary": "The very last move decides whether you force the win.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
@@ -4748,7 +4403,7 @@
     },
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
-      "name": "Level 18 — The Forcing Rook-Pawn Break",
+      "name": "Level 17 — The Forcing Rook-Pawn Break",
       "techniqueSummary": "Almost every move is forced — find the only try that works.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
@@ -5100,7 +4755,7 @@
     },
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
-      "name": "Level 19 — The Deep Rook-Pawn Break",
+      "name": "Level 18 — The Deep Rook-Pawn Break",
       "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
@@ -5410,7 +5065,7 @@
     },
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
-      "name": "Level 20 — The Clean Rook-Pawn Break",
+      "name": "Level 19 — The Clean Rook-Pawn Break",
       "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",

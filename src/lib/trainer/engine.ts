@@ -352,6 +352,10 @@ export function createTrainerEngine() {
     return game.isDraw();
   }
 
+  function isGameOver() {
+    return game.isGameOver();
+  }
+
   function legalMoves(): { from: string; to: string }[] {
     return game.moves({ verbose: true }).map((m) => ({ from: m.from, to: m.to }));
   }
@@ -481,6 +485,7 @@ export function createTrainerEngine() {
     isCheckmate,
     isStalemate,
     isDraw,
+    isGameOver,
     legalMoves
   };
 }

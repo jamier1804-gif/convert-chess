@@ -186,7 +186,9 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       fen = move.fenAfter;
       seenFens.add(fen.split(' ').slice(0, 4).join(' '));
       if (move.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); break; }
-      if (new Chess(fen).isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      const position = new Chess(fen);
+      if (position.isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      if (position.isGameOver()) throw new Error(`winning line reached a drawn terminal position at ${fen}`);
     } else {
       const move = await pickDefenderMove(fen, ranker, seenFens);
       steps.push({
@@ -199,7 +201,9 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       log(`  ${ply}. ... ${move.san}  (dtz=${move.dtz})`);
       fen = move.fenAfter;
       seenFens.add(fen.split(' ').slice(0, 4).join(' '));
-      if (new Chess(fen).isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      const position = new Chess(fen);
+      if (position.isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      if (position.isGameOver()) throw new Error(`winning line reached a drawn terminal position at ${fen}`);
     }
   }
 
@@ -254,7 +258,7 @@ export async function buildDrawLine(startFen, ranker, log = () => {}, maxPlies =
     log(`  ${ply}. ${mover === 'black' ? '... ' : ''}${applied.san}`);
     fen = applied.fen;
 
-    if (new Chess(fen).isCheckmate() || new Chess(fen).isStalemate()) { log('  terminal position — demonstration complete.'); break; }
+    if (new Chess(fen).isGameOver()) { log('  terminal position — demonstration complete.'); break; }
   }
 
   return { steps, checkpointAchievedAtPly: {}, finalFen: fen };
@@ -275,7 +279,9 @@ export async function buildDrawLine(startFen, ranker, log = () => {}, maxPlies =
  */
 export async function buildGenericLine(startFen, expectedResult, ranker, log = () => {}, maxPlies = DEFAULT_MAX_PLIES) {
   const steps = [];
-  const seenFens = new Set([startFen.split(' ').slice(0, 4).join(' ')]);
+  const startKey = startFen.split(' ').slice(0, 4).join(' ');
+  const seenFens = new Set([startKey]);
+  const positionCounts = new Map([[startKey, 1]]);
   let fen = startFen;
   let ply = 0;
 
@@ -335,7 +341,16 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     });
     log(`  ${ply}. ${mover === 'black' ? '... ' : ''}${applied.san}`);
     fen = applied.fen;
-    seenFens.add(fen.split(' ').slice(0, 4).join(' '));
+    const positionKey = fen.split(' ').slice(0, 4).join(' ');
+    seenFens.add(positionKey);
+    const occurrence = (positionCounts.get(positionKey) ?? 0) + 1;
+    positionCounts.set(positionKey, occurrence);
+
+    if (occurrence >= 3) {
+      if (expectedResult === 'win') throw new Error(`winning line reached a claimable threefold repetition at ${fen}`);
+      log('  threefold repetition — demonstration complete.');
+      break;
+    }
 
     // A promotion only means "done" if it's the side working toward
     // expectedResult reaching its own goal (White promoting for a
@@ -348,7 +363,14 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     // like Black just equalized.
     const promotionCompletes = expectedResult === 'draw' || mover === 'white';
     if (applied.mv.flags.includes('p') && promotionCompletes) { log('  pawn promoted — main line complete.'); break; }
-    if (new Chess(fen).isCheckmate() || new Chess(fen).isStalemate()) { log('  terminal position — main line complete.'); break; }
+    const position = new Chess(fen);
+    if (position.isGameOver()) {
+      if (expectedResult === 'win' && !position.isCheckmate()) {
+        throw new Error(`winning line reached a drawn terminal position at ${fen}`);
+      }
+      log('  terminal position — main line complete.');
+      break;
+    }
   }
 
   return { steps, checkpointAchievedAtPly: {}, finalFen: fen };

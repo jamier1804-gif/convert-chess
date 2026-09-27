@@ -9,7 +9,7 @@ type Step = {
   ply: number; mover: 'white' | 'black'; moveSan: string; moveUci: string;
   fenBefore: string; fenAfter: string; coachText?: string; checkpointId?: string;
 };
-type Line = { id: string; expectedResult: 'win' | 'draw'; mainLine: Step[] };
+type Line = { id: string; startFen: string; expectedResult: 'win' | 'draw'; mainLine: Step[] };
 type Course = { id: string; lines: Line[] };
 
 const courseDir = resolve(process.cwd(), 'static/courses');
@@ -35,8 +35,11 @@ describe('course explanation facts', () => {
   it('replays every recorded move to the stored resulting position', () => {
     for (const course of courses) {
       for (const line of course.lines) {
-        for (const step of line.mainLine) {
-          const game = new Chess(step.fenBefore);
+        const game = new Chess(line.startFen);
+        for (let stepIndex = 0; stepIndex < line.mainLine.length; stepIndex += 1) {
+          const step = line.mainLine[stepIndex];
+          expect(game.isGameOver(), `${course.id}/${line.id} continues after the game ended at ply ${stepIndex}`).toBe(false);
+          expect(game.fen(), `${course.id}/${line.id} ply ${step.ply} has the wrong fenBefore`).toBe(step.fenBefore);
           const move = game.move({
             from: step.moveUci.slice(0, 2),
             to: step.moveUci.slice(2, 4),
@@ -44,6 +47,9 @@ describe('course explanation facts', () => {
           });
           expect(move, `${course.id}/${line.id} ply ${step.ply} is illegal`).not.toBeNull();
           expect(game.fen(), `${course.id}/${line.id} ply ${step.ply} has the wrong fenAfter`).toBe(step.fenAfter);
+        }
+        if (line.expectedResult === 'win' && game.isGameOver()) {
+          expect(game.isCheckmate(), `${course.id}/${line.id} is labelled a win but ends in a draw`).toBe(true);
         }
       }
     }

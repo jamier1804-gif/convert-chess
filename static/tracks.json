@@ -53,7 +53,6 @@
             "win-b2-pawn-defending-king-on-d2-white-to-mo-5",
             "win-b2-pawn-defending-king-on-g8-white-to-mo-6",
             "win-b5-pawn-defending-king-on-g8-white-to-mo-10",
-            "draw-b2-pawn-defending-king-on-a1-black-to-mo-1",
             "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
             "draw-b2-pawn-defending-king-on-a4-white-to-mo-3",
             "draw-b2-pawn-defending-king-on-b5-white-to-mo-4",
@@ -65,7 +64,6 @@
             "draw-b3-pawn-defending-king-on-d4-black-to-mo-10",
             "draw-b3-pawn-defending-king-on-e4-black-to-mo-11",
             "draw-b3-pawn-defending-king-on-f6-white-to-mo-12",
-            "draw-b4-pawn-defending-king-on-a3-black-to-mo-13",
             "draw-b4-pawn-defending-king-on-d4-white-to-mo-14",
             "draw-b5-pawn-defending-king-on-a5-white-to-mo-15"
           ]
@@ -146,7 +144,6 @@
             "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
             "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
             "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
-            "draw-a2-pawn-king-a4-vs-king-b2-black-to-move-12",
             "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
             "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
             "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
@@ -614,7 +611,6 @@
             "rook-shielding-on-a-central-file",
             "rook-far-from-both-kings",
             "rook-defended-by-king-near-an-edge",
-            "rook-defended-by-king-corner-defence",
             "rook-defended-by-king-centre-board"
           ]
         },

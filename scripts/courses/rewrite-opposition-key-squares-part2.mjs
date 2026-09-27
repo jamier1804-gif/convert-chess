@@ -154,7 +154,7 @@ const REWRITES = {
   // pawn at all, so Black just takes it on move one — the shortest,
   // simplest version of "this was already a draw."
   'draw-e3-pawn-king-e6-vs-king-e4-white-to-move-3': {
-    1: "Look at the distances here: your king's on e6, the pawn's on e3, and Black's king is standing right next to it. There's no version of this where the pawn survives, and that's fine — no pawns left means no way for either side to win. Play Kf6.",
+    1: "Black's king is already attacking your e3-pawn, and your king is too far away to save it. That's okay: after ...Kxe3 only the kings remain, so the game is automatically drawn by insufficient material. Play Kf6.",
     3: "The pawn's already gone in all but name, so there's nothing left to protect. Play Kg5.",
     5: "A bare king can wander wherever it likes now — there's nothing left to calculate. Play Kf6.",
     7: "Still just two kings on an empty board. This is as safe as chess positions get. Play Kg7.",

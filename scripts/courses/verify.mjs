@@ -50,6 +50,8 @@ export function verifyCoachText(text, fact) {
   rememberMove(fact.san, 'played');
   for (const alternative of fact.alternatives) rememberMove(alternative.san, alternative);
   if (fact.previousSequence?.moveSan) rememberMove(fact.previousSequence.moveSan, 'previous');
+  if (fact.lineReply?.san) rememberMove(fact.lineReply.san, 'verified-line-move');
+  if (fact.lineFollowup?.san) rememberMove(fact.lineFollowup.san, 'verified-line-move');
   const pieceLetter = { king: 'K', queen: 'Q', rook: 'R', bishop: 'B', knight: 'N', pawn: '' };
   const occupiedPieceLabels = new Set(
     (fact.move?.positionPieces ?? []).map((piece) => `${pieceLetter[piece.type]}${piece.square}`),
@@ -78,7 +80,7 @@ export function verifyCoachText(text, fact) {
       continue;
     }
     const entry = known.get(tok);
-    if (entry === 'played') continue;
+    if (entry === 'played' || entry === 'previous' || entry === 'verified-line-move') continue;
     // A mentioned alternative must be flagged as not-the-move, unless its
     // own verdict is already a "still wins/loses" non-issue (nothing to
     // warn about) — only bad-verdict alternatives require a downgrade word.

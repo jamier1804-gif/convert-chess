@@ -4179,40 +4179,6 @@
           "moveUci": "e2f2",
           "fenBefore": "8/8/8/4K3/8/8/4kR2/8 b - - 0 6",
           "fenAfter": "8/8/8/4K3/8/8/5k2/8 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "e5f4",
-          "fenBefore": "8/8/8/4K3/8/8/5k2/8 w - - 0 7",
-          "fenAfter": "8/8/8/8/5K2/8/5k2/8 b - - 1 7",
-          "coachText": "Bringing the king in to finish. Play Kf4."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kg2",
-          "moveUci": "f2g2",
-          "fenBefore": "8/8/8/8/5K2/8/5k2/8 b - - 1 7",
-          "fenAfter": "8/8/8/8/5K2/8/6k1/8 w - - 2 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kg4",
-          "moveUci": "f4g4",
-          "fenBefore": "8/8/8/8/5K2/8/6k1/8 w - - 2 8",
-          "fenAfter": "8/8/8/8/6K1/8/6k1/8 b - - 3 8",
-          "coachText": "One more step to close things out. Play Kg4."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kf2",
-          "moveUci": "g2f2",
-          "fenBefore": "8/8/8/8/6K1/8/6k1/8 b - - 3 8",
-          "fenAfter": "8/8/8/8/6K1/8/5k2/8 w - - 4 9"
         }
       ],
       "planCheckpoints": [],

@@ -69,6 +69,13 @@
     // Auto-play every consecutive Black step, landing on the next White
     // step (or the end of the line).
     while (true) {
+      // Course data is validated at build time, but the runtime must never
+      // ask for another move after checkmate, stalemate, insufficient
+      // material or another chess.js terminal state.
+      if (engine.isGameOver()) {
+        stepIndex = line?.mainLine.length ?? stepIndex;
+        break;
+      }
       const step = currentStep();
       if (!step || step.mover === 'white') break;
       phase = 'auto';
