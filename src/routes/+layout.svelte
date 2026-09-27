@@ -3,7 +3,6 @@
   import { SITE_URL } from '$lib/siteUrl';
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
-  import CelebrationOverlay from '$lib/components/CelebrationOverlay.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
@@ -132,8 +131,6 @@
 {/if}
 
 <PaywallModal />
-
-<CelebrationOverlay />
 
 <ScorePopups />
 
