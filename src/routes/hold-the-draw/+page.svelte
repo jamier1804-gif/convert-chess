@@ -99,7 +99,6 @@
   let boardLocked = false;
   let roundOutcome: HoldOutcome | null = null;
   let lastRoundScore = 0;
-  let currentSavingMoves: string[] = [];
   // The saving moves for the exact position the player is about to move
   // from — refreshed each turn from the tablebase so the "what held
   // instead" hint on a crack is accurate, not just the pool's opening set.
@@ -251,7 +250,6 @@
     const { fen, preFen, savingMoves } = picked;
     roundContentId = picked.id;
     roundCategory = classifyEndgame(fen);
-    currentSavingMoves = savingMoves;
     liveSavingMoves = savingMoves;
     currentTimeLimitSecs = picked.timeLimitSecs;
     currentMoveCap = picked.moveCap;
@@ -510,6 +508,12 @@
     // chess.js terminal draws are an immediate hold.
     if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
 
+    // Tracks the saving-move UCIs for fenBeforePlayerMove specifically, so
+    // recordCrack() below always gets a list computed for THIS position —
+    // never leftover data from an earlier ply. Stays empty in the
+    // eval-fallback branch, where there's no tablebase list to offer.
+    let drawSaverUcis: string[] = [];
+
     // Judge the player's move at the position it was made from (defender to
     // move): the tablebase lists every legal move's verdict. A move that
     // isn't one of the drawing moves lost the draw; a drawing move that
@@ -518,9 +522,10 @@
     if (tbBefore && tbBefore.category === 'draw' && tbBefore.moves.length) {
       const savers = tbBefore.moves.filter((m) => m.category === 'draw');
       liveSavingMoves = savers.map((m) => m.uci);
+      drawSaverUcis = liveSavingMoves;
       const playedSaver = savers.some((m) => m.uci === playerUci);
       if (!playedSaver) {
-        recordCrack(fenBeforePlayerMove, playerSan);
+        recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis);
         finishRound('cracked');
         return;
       }
@@ -560,7 +565,7 @@
         engine.syncBoard([from as any, to as any]);
         roundHistory = [...roundHistory, { san: replySan, uci: reply.uci }];
         roundHistoryFens = [...roundHistoryFens, engine.getFen()];
-        if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan); finishRound('cracked'); return; }
+        if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis); finishRound('cracked'); return; }
         if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
       }
     }
@@ -582,10 +587,14 @@
     resumeClock();
   }
 
-  function recordCrack(fenBeforePlayerMove: string, playerSan: string) {
+  // `heldUcis` must be the saving moves for THIS EXACT fenBeforePlayerMove
+  // — never a list left over from an earlier ply. Passing it explicitly
+  // (instead of reading liveSavingMoves/currentSavingMoves implicitly)
+  // is what prevents a stale list from a previous position being decoded
+  // against the current board and shown as a bogus "held instead" move.
+  function recordCrack(fenBeforePlayerMove: string, playerSan: string, heldUcis: string[] = []) {
     crackMoveSan = playerSan || null;
-    const held = liveSavingMoves.length ? liveSavingMoves : currentSavingMoves;
-    crackHeldSans = sansForUcis(fenBeforePlayerMove, held).slice(0, 3);
+    crackHeldSans = sansForUcis(fenBeforePlayerMove, heldUcis).slice(0, 3);
   }
 
   function pieceCount(fen: string): number {
