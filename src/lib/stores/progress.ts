@@ -12,6 +12,9 @@ export const boardSize = writable<number>(560);
 export const userName = writable<string>('Chess Player');
 export const avatarPiece = writable<string>('♚');
 export const customAvatarUrl = writable<string | null>(null);
+// Private by default, especially for younger players. When enabled, the
+// display name, chess-piece avatar and arcade scores can appear publicly.
+export const leaderboardOptIn = writable<boolean>(false);
 
 export const lastVisited = writable<string | null>(null);
 
@@ -129,6 +132,7 @@ export function initProfile(uid: string): void {
             customAvatarUrl: localStorage.getItem('customAvatarUrl') ?? null,
             memberSince: localStorage.getItem('memberSince') ?? null,
             playerRating: parseInt(localStorage.getItem('playerRating') ?? '800'),
+            leaderboardOptIn: localStorage.getItem('leaderboardOptIn') === 'true',
           }),
         })
       ).catch((e) => console.error('Profile sync error:', e));
@@ -141,6 +145,10 @@ export function initProfile(uid: string): void {
     userName.subscribe(() => scheduleProfileSync());
     avatarPiece.subscribe(() => scheduleProfileSync());
     customAvatarUrl.subscribe(() => scheduleProfileSync());
+    leaderboardOptIn.subscribe((val) => {
+      localStorage.setItem('leaderboardOptIn', String(val));
+      scheduleProfileSync();
+    });
     playerRating.subscribe(() => scheduleProfileSync());
     // Cross-device progress: push to the server whenever a synced store changes.
     // (No-op until pullProgress has merged the server state in — see progressSync.)
@@ -164,6 +172,7 @@ export function initProfile(uid: string): void {
         if (profile.custom_avatar_url !== undefined) customAvatarUrl.set(profile.custom_avatar_url);
         if (profile.member_since) memberSince.set(profile.member_since);
         if (typeof profile.player_rating === 'number') playerRating.set(profile.player_rating);
+        leaderboardOptIn.set(profile.leaderboard_opt_in === true);
       }
     })
     .catch((e) => console.error('Profile load error:', e))

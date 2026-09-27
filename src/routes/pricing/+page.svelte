@@ -6,6 +6,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { onMount } from 'svelte';
   import { track, anonymousId } from '$lib/analytics';
+  import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
   import '$lib/styles/theme.css';
 
@@ -43,7 +44,13 @@
       const res = await authedFetch('/api/checkout/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ variant, returnTo, priceVariant, anonymousId: anonymousId() }),
+        body: JSON.stringify({
+          variant,
+          returnTo,
+          priceVariant,
+          analyticsConsent: getAnalyticsConsent() === 'accepted',
+          anonymousId: getAnalyticsConsent() === 'accepted' ? anonymousId() : undefined,
+        }),
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));

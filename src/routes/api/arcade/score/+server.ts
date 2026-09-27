@@ -42,6 +42,15 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ error: 'Invalid, expired, or already-used session' }, { status: 403 });
   }
 
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('leaderboard_opt_in')
+    .eq('user_id', user.id)
+    .maybeSingle();
+  if (profile?.leaderboard_opt_in !== true) {
+    return json({ ok: true, published: false });
+  }
+
   const { error } = await supabase.from('arcade_scores').insert({
     user_id: user.id,
     mode,
@@ -57,5 +66,5 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ error: error.message }, { status: 500 });
   }
 
-  return json({ ok: true });
+  return json({ ok: true, published: true });
 };

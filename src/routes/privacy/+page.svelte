@@ -24,13 +24,14 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 24 September 2026</p>
+      <p class="page-sub">Last updated 27 September 2026</p>
     </header>
 
     <section class="card">
       <p>
-        ConvertChess ("we", "us") is an endgame chess training app. This page explains what
-        data we collect, why, and how you can control it. If anything here is unclear, email
+        ConvertChess ("we", "us") is an endgame chess training app for adults and younger players.
+        This notice explains what personal information we use, why, and the choices available to you.
+        If anything is unclear, email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a> and ask.
       </p>
     </section>
@@ -48,21 +49,24 @@
       <h2>What we collect</h2>
       <ul>
         <li><strong>Account info.</strong> Email address, and if you sign in with Google, your Google account ID and profile photo. Authentication is handled by Supabase — we never see or store your password.</li>
-        <li><strong>Profile data you set.</strong> Display name and avatar.</li>
-        <li><strong>Training activity.</strong> Scores, streaks, accuracy, and progress across the training modes and courses, so your stats and leaderboard position persist across devices.</li>
-        <li><strong>Billing info.</strong> If you subscribe to Premium, payment is handled entirely by Lemon Squeezy, our merchant of record. We never see or store your card details — we only receive your subscription status and renewal dates from them.</li>
-        <li><strong>Basic product analytics.</strong> First-party only — page views and in-app events, tied to an anonymous device ID and, once you're signed in, your account. We don't use third-party ad trackers and we don't sell data to anyone.</li>
-        <li><strong>Error reports.</strong> If something crashes, we may capture a stack trace and basic browser/device info via Sentry, so we can fix it.</li>
+        <li><strong>Profile data.</strong> The display name, chess-piece avatar, optional uploaded profile image, membership month, rating and leaderboard visibility choice you set.</li>
+        <li><strong>Training activity.</strong> Course progress, attempts, scores, streaks, accuracy, recommendations and arcade results.</li>
+        <li><strong>Public information you choose to share.</strong> Leaderboard sharing is off by default. If you turn it on, your display name, chess-piece avatar, membership month and arcade results can appear publicly. Do not use your real name if you want to remain private. Turning sharing off hides your profile and scores.</li>
+        <li><strong>Billing records.</strong> Lemon Squeezy is the merchant of record. We receive customer and subscription identifiers, plan, status, trial, renewal and cancellation dates, but not full card details.</li>
+        <li><strong>Optional product analytics.</strong> If you consent, we record page paths, events, referrer and campaign information, device category, timestamps and stable browser/session identifiers. After sign-in these can be linked to your account, so they are pseudonymous rather than anonymous.</li>
+        <li><strong>Service and security information.</strong> Request, quota and anti-abuse records, and minimised crash reports such as a stack trace, page, browser/device details and IP information processed by our infrastructure. We do not use session replay.</li>
+        <li><strong>Email records.</strong> Administrative message type, time, delivery status and provider message ID.</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>Why we collect it, and our legal basis</h2>
       <ul>
-        <li><strong>Running the product</strong> — authenticating you, saving your progress, processing your subscription, keeping leaderboards working. Legal basis: necessary to perform our contract with you (the account you've created).</li>
+        <li><strong>Providing the service</strong> — authentication, saved progress, recommendations, subscriptions and features you request. Legal basis: performance of our contract with you, or steps requested before entering it.</li>
         <li><strong>Product analytics</strong> — understanding usage so we can improve the product. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
-        <li><strong>Error monitoring</strong> — catching crashes so we can fix them. Legal basis: our legitimate interest in keeping the service working.</li>
-        <li><strong>Support emails</strong> (e.g. a reminder before your trial ends, or a note if a checkout wasn't completed) — legal basis: legitimate interest in providing customer service, and contract performance for trial/billing notices.</li>
+        <li><strong>Security and reliability</strong> — preventing abuse, enforcing limits and fixing faults. Legal basis: our legitimate interests in securing and operating ConvertChess. We balance those interests against your rights and minimise what is collected.</li>
+        <li><strong>Administrative emails</strong> — magic links, support replies and billing/trial notices. Legal basis: contract performance. We do not send abandoned-checkout or promotional lifecycle emails without the consent or soft-opt-in required by law.</li>
+        <li><strong>Legal and accounting duties</strong> — responding to lawful requests and retaining records where required. Legal basis: legal obligation.</li>
       </ul>
       <p>We don't use your data for advertising, and we don't sell it.</p>
     </section>
@@ -70,16 +74,16 @@
     <section class="card">
       <h2>Cookies and similar technologies</h2>
       <p>
-        ConvertChess doesn't set cookies, and doesn't use third-party advertising or tracking
-        technology of any kind. Sign-in is handled by Supabase and stored in your browser's local
-        storage, which is necessary for the account features to work.
+        ConvertChess does not use advertising cookies. It uses browser local/session storage for
+        sign-in, security, your privacy choice, game progress and preferences such as board theme.
+        These are needed to provide the features you request or remember your settings.
       </p>
       <p>
         Our own first-party analytics uses a similar browser-storage identifier to tell repeat
-        visits apart from new ones, so we can see things like which pages lead to someone starting
-        a trial. That identifier is only created, and analytics events only sent, once you've said
-        yes below — declining, or not choosing, means nothing is created and nothing is sent. This
-        is never shared with, or matched against, any advertising network, and we never sell it.
+        visits apart from new ones. Its identifiers and events are created only after you choose
+        analytics “on”. Turning it off stops future collection, clears analytics identifiers and
+        queued events from this browser, and leaves essential storage untouched. We do not use
+        advertising networks or sell this information.
       </p>
       <div class="consent-toggle">
         {#if consent === 'accepted'}
@@ -95,16 +99,18 @@
     <section class="card">
       <h2>Who we share it with</h2>
       <ul>
-        <li><strong>Supabase</strong> — database, authentication, and hosting for your account and app data.</li>
+        <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
+        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”.</li>
+        <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
-        <li><strong>Resend</strong> — sends transactional emails (e.g. a trial-ending reminder, an abandoned-checkout nudge, or a note when you cancel).</li>
-        <li><strong>Sentry</strong> — error monitoring.</li>
+        <li><strong>Resend</strong> — administrative and account emails.</li>
+        <li><strong>Sentry</strong> — minimised error monitoring without session replay.</li>
       </ul>
       <p>
-        We don't share your data with anyone else, and we never sell it. Some of these providers
-        may process data outside the UK/EEA as part of their own infrastructure; where that
-        happens, we rely on the safeguards (such as standard contractual clauses) built into our
-        agreements with them.
+        We do not sell personal information. Providers may process it outside the UK. Where a
+        restricted transfer occurs, we use an applicable UK adequacy decision or contractual
+        safeguards such as the UK International Data Transfer Agreement or UK Addendum. You may
+        ask us for information about the safeguard used for a particular provider.
       </p>
     </section>
 
@@ -117,9 +123,10 @@
         above — as easily as you gave it.
       </p>
       <p>
-        You can delete your account and all associated data at any time from
-        <a href="/account">Account</a> — this permanently removes your profile, progress, scores,
-        and cancels any active subscription. It's immediate and irreversible. If you'd rather we
+        You can delete your account from <a href="/account">Account</a>. This cancels an active
+        subscription and removes active account, profile, progress, score and user-linked analytics
+        records. Providers may retain limited backups, security logs, delivery records or transaction
+        records for the periods described below or where legally required. If you'd rather we
         do it for you, or you want a copy of your data first, email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a>.
       </p>
@@ -133,22 +140,33 @@
     <section class="card">
       <h2>Data retention</h2>
       <p>
-        We keep your data while your account is active. If you delete your account, your data is
-        deleted immediately — we don't keep a soft-deleted copy. Anonymous analytics events
-        (not tied to any account) may be retained in aggregate for product decisions.
+        Account, profile and training data are kept while your account is active. Optional analytics
+        and cost telemetry are deleted after 12 months; our own email-send ledger after 12 months;
+        security and quota incident logs after 90 days; and single-use arcade security records after
+        30 days. Sentry error reports are retained for no more than its hosted plan's 90-day maximum.
+        Email and hosting providers may retain their service records under their published terms,
+        and provider backups may persist temporarily on their normal backup cycle. Lemon Squeezy may retain transaction and
+        tax records for its legal obligations as merchant of record. Truly anonymised aggregate
+        statistics may be kept because they no longer identify anyone.
       </p>
     </section>
 
     <section class="card">
       <h2>Children</h2>
-      <p>ConvertChess isn't directed at children under 13, and we don't knowingly collect data from them.</p>
+      <p>
+        Children may use ConvertChess. Privacy is high by default: analytics is off unless chosen,
+        leaderboard sharing is off, and session replay is not used. A parent or guardian should help
+        a child under 13 create or manage an account and make any consent choice. Purchases must be
+        made or approved by an adult. Children and parents can contact us to access or delete an
+        account. Do not put a child's real name or photo in a public profile.
+      </p>
     </section>
 
     <section class="card">
       <h2>Changes to this policy</h2>
       <p>
-        If we make a material change, we'll update the date at the top of this page. Continued
-        use of ConvertChess after a change means you accept the update.
+        We will update the date above and provide a prominent notice before a material new use of
+        personal information begins. Where consent is required, we will ask again rather than assume it.
       </p>
     </section>
 

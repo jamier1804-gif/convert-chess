@@ -17,12 +17,13 @@
 {#if visible}
   <div class="consent-banner" role="region" aria-label="Analytics consent">
     <p>
-      We use first-party analytics to see what's working — no ads, no third-party trackers, never sold.
+      Optional first-party analytics helps us improve ConvertChess — no ads, no session replay, never sold.
+      If you are under 13, ask a parent or guardian to make this choice.
       <a href="/privacy">Privacy Policy</a>
     </p>
     <div class="consent-actions">
       <button type="button" class="consent-decline" on:click={() => choose('declined')}>No thanks</button>
-      <button type="button" class="consent-accept" on:click={() => choose('accepted')}>Accept</button>
+      <button type="button" class="consent-accept" on:click={() => choose('accepted')}>Turn on</button>
     </div>
   </div>
 {/if}

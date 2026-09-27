@@ -15,7 +15,6 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
 import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
-import { sendCancellationFeedback } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -28,6 +27,10 @@ async function recordRevenueEvent(
   custom: Record<string, unknown>,
   event: any,
 ): Promise<void> {
+  // Subscription state is required to deliver the paid service, but copying
+  // billing events into product analytics is optional and follows the
+  // consent choice carried through this checkout.
+  if (custom.analytics_consent !== true && custom.analytics_consent !== 'true') return;
   const anonymousId = typeof custom.anonymous_id === 'string'
     ? custom.anonymous_id.slice(0, 64)
     : `user:${userId}`;
@@ -136,14 +139,6 @@ export const POST: RequestHandler = async ({ request }) => {
         await recordRevenueEvent(attrs.status === 'on_trial' ? 'trial_started' : 'checkout_paid', userId, customData, event);
       }
 
-      // Real-time trigger, not a scan — the cancellation-feedback ask is
-      // most relevant right when someone cancels, not hours later. Dedupe
-      // is keyed on (user, subscription) so a webhook retry never resends.
-      if (eventName === 'subscription_cancelled') {
-        sendCancellationFeedback(userId, subscriptionId).catch((e) =>
-          console.error('[ls-webhook] cancellation feedback email failed:', e?.message ?? e),
-        );
-      }
       break;
     }
 

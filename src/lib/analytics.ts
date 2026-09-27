@@ -1,7 +1,7 @@
 // Product analytics — first-party, Supabase-backed.
 //
 // Provider: this app's OWN `analytics_events` table (no third-party vendor, no
-// second analytics stack, no cookie-consent banner required). Events are
+// second analytics stack). Events are
 // enriched here, queued, and POSTed to /api/analytics, which stamps the
 // authoritative user_id + environment and inserts with the service role.
 //
@@ -119,6 +119,14 @@ const queue: Enriched[] = [];
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let listenersBound = false;
 
+if (typeof window !== 'undefined') {
+  window.addEventListener('cc:analytics-withdrawn', () => {
+    queue.length = 0;
+    if (flushTimer) clearTimeout(flushTimer);
+    flushTimer = null;
+  });
+}
+
 function scheduleFlush() {
   if (queue.length >= 10) { void flush(); return; }
   if (flushTimer) return;
@@ -126,6 +134,12 @@ function scheduleFlush() {
 }
 
 async function flush(): Promise<void> {
+  // Consent can be withdrawn after an event is queued but before its timer or
+  // pagehide flush fires. In that case discard the queue immediately.
+  if (getAnalyticsConsent() !== 'accepted') {
+    queue.length = 0;
+    return;
+  }
   if (!NETWORK_ENABLED || queue.length === 0) return;
   const batch = queue.splice(0, queue.length);
   try {

@@ -19,6 +19,7 @@
 import { browser } from '$app/environment';
 import { env } from '$env/dynamic/public';
 import { anonymousId } from '$lib/analytics';
+import { getAnalyticsConsent } from '$lib/consent';
 
 export type PricingVariant = 'control' | 'high';
 
@@ -76,5 +77,6 @@ export function bucketFor(anonId: string): PricingVariant {
  */
 export function pricingVariant(): PricingVariant {
   if (!browser || !ENABLED) return 'control';
+  if (getAnalyticsConsent() !== 'accepted') return 'control';
   return bucketFor(anonymousId());
 }

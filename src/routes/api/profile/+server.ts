@@ -16,7 +16,7 @@ export const GET: RequestHandler = async ({ request }) => {
 
   const { data, error } = await supabase
     .from('profiles')
-    .select('username, avatar_piece, custom_avatar_url, member_since, player_rating')
+    .select('username, avatar_piece, custom_avatar_url, member_since, player_rating, leaderboard_opt_in')
     .eq('user_id', user.id)
     .single();
 
@@ -30,7 +30,7 @@ export const GET: RequestHandler = async ({ request }) => {
 
 export const PUT: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
-  const { username, avatarPiece, customAvatarUrl, memberSince, playerRating } =
+  const { username, avatarPiece, customAvatarUrl, memberSince, playerRating, leaderboardOptIn } =
     await request.json();
 
   const { error } = await supabase.from('profiles').upsert(
@@ -41,6 +41,7 @@ export const PUT: RequestHandler = async ({ request }) => {
       custom_avatar_url: customAvatarUrl ?? null,
       member_since: memberSince ?? null,
       player_rating: playerRating ?? 800,
+      leaderboard_opt_in: leaderboardOptIn === true,
       updated_at: new Date().toISOString(),
     },
     { onConflict: 'user_id' }

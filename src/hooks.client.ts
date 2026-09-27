@@ -7,17 +7,14 @@
 
 import { dev } from '$app/environment';
 import { PUBLIC_SENTRY_DSN } from '$env/static/public';
-import { handleErrorWithSentry, replayIntegration } from '@sentry/sveltekit';
+import { handleErrorWithSentry } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
 
 if (PUBLIC_SENTRY_DSN && !dev) {
   Sentry.init({
     dsn: PUBLIC_SENTRY_DSN,
-    // Capture 10% of normal sessions and 100% of sessions that hit an error.
-    // The free plan ships 50 replays/month; tune down if you blow through it.
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
-    integrations: [replayIntegration()],
+    // Deliberately no Session Replay. Basic crash reports are enough to keep
+    // the service reliable without recording a visitor's interactions.
   });
 }
 

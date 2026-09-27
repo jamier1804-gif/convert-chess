@@ -1,6 +1,6 @@
 // Analytics consent — gates the persistent cross-session tracking ID in
 // analytics.ts (`cc_anon_id` in localStorage), not the app's functional
-// storage (auth session, pricing-experiment bucketing, checkout attribution).
+// storage (auth session, saved game state and interface preferences).
 //
 // Until a choice is recorded, analytics.track() no-ops entirely: no ID is
 // created, nothing is queued or sent. Declining also no-ops permanently.
@@ -23,6 +23,18 @@ export function getAnalyticsConsent(): ConsentState {
 export function setAnalyticsConsent(state: 'accepted' | 'declined'): void {
   try {
     localStorage.setItem(KEY, state);
+    if (state === 'declined') {
+      localStorage.removeItem('cc_anon_id');
+      localStorage.removeItem('cc_acq');
+      sessionStorage.removeItem('cc_session');
+      sessionStorage.removeItem('cc-analytics-debug');
+      try {
+        const w = window as unknown as { dataLayer?: unknown[] };
+        if (Array.isArray(w.dataLayer)) w.dataLayer.length = 0;
+      } catch { /* not running in a browser */ }
+      try { window.dispatchEvent(new CustomEvent('cc:analytics-withdrawn')); }
+      catch { /* not running in a browser */ }
+    }
   } catch {
     // storage disabled — the banner will just keep reappearing, which is
     // an acceptable fallback (never track without a recorded choice).

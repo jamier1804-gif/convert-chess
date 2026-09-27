@@ -15,7 +15,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const PUBLIC_COLUMNS = 'username, avatar_piece, custom_avatar_url, member_since';
+const PUBLIC_COLUMNS = 'username, avatar_piece, custom_avatar_url, member_since, leaderboard_opt_in';
 
 export const GET: RequestHandler = async ({ params }) => {
   const userId = params.userId;
@@ -29,6 +29,10 @@ export const GET: RequestHandler = async ({ params }) => {
 
   if (profileErr) return json({ error: profileErr.message }, { status: 500 });
   if (!profile) return json({ error: 'Not found' }, { status: 404 });
+  if (profile.leaderboard_opt_in !== true) return json({ error: 'Not found' }, { status: 404 });
+
+  // Do not expose the internal visibility flag in the public response.
+  const { leaderboard_opt_in: _visibility, ...publicProfile } = profile;
 
   // Best score per arcade mode this player has posted — same public data the
   // leaderboards already show, just pivoted to "one player, every mode".
@@ -47,5 +51,5 @@ export const GET: RequestHandler = async ({ params }) => {
     }
   }
 
-  return json({ profile, bestByMode });
+  return json({ profile: publicProfile, bestByMode });
 };

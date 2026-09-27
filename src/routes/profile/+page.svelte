@@ -4,7 +4,7 @@
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import { reviewSchedule, dueConcepts } from '$lib/training/spacedRepetition';
   import { CONCEPT_INFO } from '$lib/endgame/concepts';
-  import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl } from '$lib/stores/progress';
+  import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium } from '$lib/stores/tier';
   import { onMount } from 'svelte';
@@ -328,6 +328,22 @@
         </div>
 
         <section class="preferences">
+          {#if $currentUser}
+            <div class="privacy-setting">
+              <div>
+                <strong>Public leaderboard profile</strong>
+                <p>Off by default. Turn this on to publish your display name, chess-piece avatar and arcade scores. Never use your real name if you want to stay private.</p>
+              </div>
+              <label class="privacy-switch">
+                <input
+                  type="checkbox"
+                  checked={$leaderboardOptIn}
+                  on:change={(e) => leaderboardOptIn.set((e.currentTarget as HTMLInputElement).checked)}
+                />
+                <span>{$leaderboardOptIn ? 'Public' : 'Private'}</span>
+              </label>
+            </div>
+          {/if}
           <div class="preferences-heading">
             <span>Appearance preferences</span>
             <small>Pieces and board theme</small>
@@ -761,6 +777,11 @@
   .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
 
   .preferences { margin-top: 2px; padding-top: 18px; border-top: 1px solid #25241f; }
+  .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #25241f; }
+  .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
+  .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
+  .privacy-switch { display: flex; align-items: center; gap: 7px; color: #aaa79f; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .privacy-switch input { accent-color: #44cc44; width: 17px; height: 17px; }
   .preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #d2cfc7; font-size: 0.8rem; font-weight: 800; }
   .preferences-heading small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
   .appearance-inline { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }

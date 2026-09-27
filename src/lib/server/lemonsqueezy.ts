@@ -27,6 +27,7 @@ export interface CheckoutArgs {
   cadence: 'monthly' | 'yearly';
   priceVariant: 'control' | 'high';
   anonymousId: string;
+  analyticsConsent: boolean;
 }
 
 // Creates a hosted checkout session via the LS API and returns the URL.
@@ -45,6 +46,7 @@ export async function createCheckout(args: CheckoutArgs): Promise<string> {
           custom: {
             user_id: args.userId,
             anonymous_id: args.anonymousId,
+            analytics_consent: args.analyticsConsent,
             cadence: args.cadence,
             price_variant: args.priceVariant,
           },

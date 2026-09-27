@@ -37,6 +37,8 @@ over time*, not as an authoritative apply order.
 | `daily_puzzle_solves_first_try.sql` | Adds a `first_try` column to daily puzzle solves. |
 | `user_progress.sql` | Per-user cross-device progress + stats blob. |
 | `analytics_events.sql` | First-party product-analytics event log. |
+| `data_retention.sql` | Daily deletion schedule for analytics, email, quota, LLM-cost, and arcade-session records. |
+| `leaderboard_privacy.sql` | Adds private-by-default leaderboard sharing and blocks direct public score-table reads. |
 | `drop_review_and_diagnosis_features.sql` | Drops tables exclusive to the removed "Review my games" / diagnosis features. |
 | `drop_profiles_xp_total.sql` | Drops `profiles.xp_total` (superseded cache column). |
 | `arcade_scores.sql` | Generic per-mode leaderboard table for arcade games. |

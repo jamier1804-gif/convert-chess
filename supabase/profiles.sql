@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   custom_avatar_url TEXT,
   member_since     TEXT,
   player_rating    INTEGER NOT NULL DEFAULT 800,
+  leaderboard_opt_in BOOLEAN NOT NULL DEFAULT false,
   updated_at       TIMESTAMPTZ DEFAULT now()
 );
 

@@ -9,6 +9,7 @@
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import { currentUser, authLoading, signOut } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
+  import { setAnalyticsConsent } from '$lib/consent';
   import '$lib/styles/theme.css';
 
   let deleting = false;
@@ -31,6 +32,11 @@
         return;
       }
       await signOut();
+      // Account deletion should also remove this origin's locally stored
+      // profile/progress, not leave a child's name or stats on a shared device.
+      localStorage.clear();
+      sessionStorage.clear();
+      setAnalyticsConsent('declined');
       goto('/');
     } catch (e: any) {
       deleteError = e?.message ?? 'Could not delete account';

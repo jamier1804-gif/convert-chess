@@ -1,5 +1,6 @@
-// POST /api/cron/lifecycle-emails — runs the trial-ending and
-// abandoned-checkout scans (see $lib/server/lifecycleEmails.ts).
+// POST /api/cron/lifecycle-emails — runs the administrative trial-ending
+// reminder. Marketing lifecycle sends stay disabled unless a compliant
+// opt-in/unsubscribe system is added.
 //
 // This app has no paid Render cron add-on, so a free GitHub Actions
 // schedule pings this endpoint every few hours instead (see
@@ -9,7 +10,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { runTrialEndingScan, runAbandonedCheckoutScan } from '$lib/server/lifecycleEmails';
+import { runTrialEndingScan } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -17,10 +18,6 @@ export const POST: RequestHandler = async ({ request }) => {
   if (!secret) throw error(503, 'Lifecycle cron not configured');
   if (request.headers.get('x-cron-secret') !== secret) throw error(401, 'Invalid cron secret');
 
-  const [trialEnding, abandonedCheckout] = await Promise.all([
-    runTrialEndingScan(),
-    runAbandonedCheckoutScan(),
-  ]);
-
-  return json({ ok: true, trialEnding, abandonedCheckout });
+  const trialEnding = await runTrialEndingScan();
+  return json({ ok: true, trialEnding });
 };

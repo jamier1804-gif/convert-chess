@@ -45,7 +45,23 @@ SET search_path = public
 AS $$
 DECLARE
   tbl text;
+  linked_anonymous_ids text[];
 BEGIN
+  -- Pre-login analytics rows have no user_id, but a consented stable browser
+  -- identifier can later be stitched to an account. Capture and erase that
+  -- entire pseudonymous history inside this same transaction.
+  IF to_regclass('public.analytics_events') IS NOT NULL THEN
+    SELECT array_agg(DISTINCT anonymous_id)
+      INTO linked_anonymous_ids
+      FROM analytics_events
+      WHERE user_id::text = p_user_id;
+
+    IF linked_anonymous_ids IS NOT NULL THEN
+      DELETE FROM analytics_events
+      WHERE anonymous_id = ANY(linked_anonymous_ids);
+    END IF;
+  END IF;
+
   FOREACH tbl IN ARRAY p_tables LOOP
     IF to_regclass('public.' || tbl) IS NOT NULL THEN
       EXECUTE format('DELETE FROM %I WHERE user_id::text = $1', tbl) USING p_user_id;

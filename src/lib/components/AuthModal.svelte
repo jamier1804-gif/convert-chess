@@ -75,6 +75,10 @@
       <button class="btn-skip" onclick={continueAsGuest}>
         Skip for now
       </button>
+      <p class="legal-note">
+        By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the
+        <a href="/privacy">Privacy Policy</a>. Leaderboard sharing is private by default.
+      </p>
     {/if}
   </div>
 </div>
@@ -102,6 +106,9 @@
     flex-direction: column;
     align-items: center;
   }
+
+  .legal-note { margin: 16px 0 0; color: #77746d; font-size: 0.72rem; line-height: 1.45; text-align: center; }
+  .legal-note a { color: #9bba7d; }
 
   .modal-logo {
     font-size: 1.8rem;

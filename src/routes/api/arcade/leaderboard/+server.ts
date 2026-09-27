@@ -1,10 +1,13 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { createClient } from '@supabase/supabase-js';
-import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
+import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
 
-const supabase = createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY);
+const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
 
 function periodStart(period: string): string | null {
   const now = new Date();
@@ -45,9 +48,18 @@ export const GET: RequestHandler = async ({ url }) => {
     return json({ error: error.message }, { status: 500 });
   }
 
-  // Best score per user (prefer newer rows on ties so fresh accuracy shows).
+  // Visibility is private by default. Filter server-side as well as in RLS so
+  // old rows disappear immediately when someone turns sharing off.
+  const userIds = [...new Set((data ?? []).map((row) => row.user_id))];
+  const { data: visibleProfiles } = userIds.length
+    ? await supabase.from('profiles').select('user_id').in('user_id', userIds).eq('leaderboard_opt_in', true)
+    : { data: [] as { user_id: string }[] };
+  const visibleIds = new Set((visibleProfiles ?? []).map((row) => row.user_id));
+
+  // Best score per opted-in user (prefer newer rows on ties so fresh accuracy shows).
   const bestPerUser = new Map<string, typeof data[0]>();
   for (const row of data ?? []) {
+    if (!visibleIds.has(row.user_id)) continue;
     const existing = bestPerUser.get(row.user_id);
     if (!existing || row.score > existing.score) bestPerUser.set(row.user_id, row);
   }

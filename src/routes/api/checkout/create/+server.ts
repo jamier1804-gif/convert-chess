@@ -19,6 +19,7 @@ interface ReqBody {
    *  $lib/experiments/pricing.ts. Anything but 'high' resolves to control. */
   priceVariant?: string;
   anonymousId?: string;
+  analyticsConsent?: boolean;
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
@@ -65,6 +66,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
       anonymousId: typeof body.anonymousId === 'string' && body.anonymousId.length <= 64
         ? body.anonymousId
         : `user:${user.id}`,
+      analyticsConsent: body.analyticsConsent === true,
     });
     return json({ url: checkoutUrl });
   } catch (e: any) {
