@@ -239,7 +239,7 @@
         <!-- Top-3 podium -->
         {#if entries.length >= 3}
           <div class="podium">
-            <div class="pod-entry pod-2">
+            <svelte:element this={isMe(entries[1].user_id) ? 'div' : 'a'} href={isMe(entries[1].user_id) ? undefined : `/profile/${entries[1].user_id}`} class="pod-entry pod-2" class:pod-link={!isMe(entries[1].user_id)}>
               <div class="pod-avatar">
                 {#if isMe(entries[1].user_id) && $customAvatarUrl}
                   <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
@@ -256,9 +256,9 @@
               <div class="pod-name" class:pod-you={isMe(entries[1].user_id)}>{entries[1].username}{isMe(entries[1].user_id) ? ' (you)' : ''}</div>
               <div class="pod-score" style="color:#94a3b8">{entries[1].score}</div>
               <div class="pod-label">{current.unit}</div>
-            </div>
+            </svelte:element>
 
-            <div class="pod-entry pod-1">
+            <svelte:element this={isMe(entries[0].user_id) ? 'div' : 'a'} href={isMe(entries[0].user_id) ? undefined : `/profile/${entries[0].user_id}`} class="pod-entry pod-1" class:pod-link={!isMe(entries[0].user_id)}>
               <div class="pod-crown">
                 <svg width="34" height="26" viewBox="0 0 34 26" fill="none">
                   <path d="M4 22L8 9L17 16L26 9L30 22H4Z" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="1.75" stroke-linejoin="round"/>
@@ -282,9 +282,9 @@
               <div class="pod-name" class:pod-you={isMe(entries[0].user_id)}>{entries[0].username}{isMe(entries[0].user_id) ? ' (you)' : ''}</div>
               <div class="pod-score" style="color:#fbbf24">{entries[0].score}</div>
               <div class="pod-label">{current.unit}</div>
-            </div>
+            </svelte:element>
 
-            <div class="pod-entry pod-3">
+            <svelte:element this={isMe(entries[2].user_id) ? 'div' : 'a'} href={isMe(entries[2].user_id) ? undefined : `/profile/${entries[2].user_id}`} class="pod-entry pod-3" class:pod-link={!isMe(entries[2].user_id)}>
               <div class="pod-avatar">
                 {#if isMe(entries[2].user_id) && $customAvatarUrl}
                   <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
@@ -301,7 +301,7 @@
               <div class="pod-name" class:pod-you={isMe(entries[2].user_id)}>{entries[2].username}{isMe(entries[2].user_id) ? ' (you)' : ''}</div>
               <div class="pod-score" style="color:#cd7c4c">{entries[2].score}</div>
               <div class="pod-label">{current.unit}</div>
-            </div>
+            </svelte:element>
           </div>
           <div class="divider"></div>
         {/if}
@@ -321,7 +321,15 @@
             {#each entries as e (e.user_id)}
               {@const me = isMe(e.user_id)}
               {@const m = MEDAL[e.rank]}
-              <tr class="lb-row" class:me-row={me}>
+              <tr
+                class="lb-row"
+                class:me-row={me}
+                class:lb-row-link={!me}
+                tabindex={me ? -1 : 0}
+                role={me ? undefined : 'link'}
+                on:click={() => { if (!me) goto(`/profile/${e.user_id}`); }}
+                on:keydown={(ev) => { if (!me && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); goto(`/profile/${e.user_id}`); } }}
+              >
                 <td class="col-rank">
                   {#if m}
                     <svg class="table-medal" width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -454,7 +462,10 @@
 
   /* ── PODIUM ── */
   .podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; padding: 8px 0 32px; }
-  .pod-entry { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #111110; border: 1px solid #1e1e1c; border-radius: 16px; padding: 16px 20px; min-width: 150px; text-align: center; position: relative; }
+  .pod-entry { display: flex; flex-direction: column; align-items: center; gap: 4px; background: #111110; border: 1px solid #1e1e1c; border-radius: 16px; padding: 16px 20px; min-width: 150px; text-align: center; position: relative; text-decoration: none; }
+  .pod-link { cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+  .pod-link:hover { transform: translateY(-2px); border-color: #3a3a36; }
+  .pod-link:hover .pod-name { color: #ddd; }
   .pod-1 { border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.04); padding-top: 20px; }
   .pod-2 { border-color: rgba(148,163,184,0.2); }
   .pod-3 { border-color: rgba(205,124,76,0.2); }
@@ -479,6 +490,9 @@
   .lb-row:hover { background: #111110; }
   .lb-row.me-row { background: color-mix(in srgb, var(--accent) 5%, transparent); }
   .lb-row.me-row:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .lb-row-link { cursor: pointer; }
+  .lb-row-link:hover .player-name { text-decoration: underline; }
+  .lb-row-link:focus-visible { outline: 2px solid #44cc44; outline-offset: -2px; }
   .lb-table td { padding: 9px 12px; vertical-align: middle; }
   .col-rank { width: 52px; }
   .col-score { width: 90px; }
