@@ -20,7 +20,6 @@
     avatar_piece: string | null;
     custom_avatar_url: string | null;
     member_since: string | null;
-    player_rating: number | null;
   }
   interface ModeBest { score: number; accuracy: number | null; best_combo: number | null }
 
@@ -50,8 +49,6 @@
 
   onMount(() => { if (viewedId) load(viewedId); });
   $: if (viewedId) load(viewedId);
-
-  $: playedGames = GAMES.filter((g) => bestByMode[g.key]);
 </script>
 
 <svelte:head>
@@ -84,32 +81,21 @@
             <p class="id-since">{profile.member_since ? `Member since ${profile.member_since}` : 'ConvertChess player'}</p>
           </div>
         </div>
-
-        {#if profile.player_rating != null}
-          <div class="id-stats-row">
-            <div class="id-stat">
-              <span class="id-stat-val">{profile.player_rating}</span>
-              <span class="id-stat-label">Rating</span>
-            </div>
-          </div>
-        {/if}
       </div>
 
       <section class="game-stats">
-        <h2 class="gs-title">Best runs</h2>
-        {#if playedGames.length === 0}
-          <p class="gs-intro">No arcade runs posted yet.</p>
-        {:else}
-          <div class="gs-grid">
-            {#each playedGames as g (g.key)}
-              {@const best = bestByMode[g.key]}
-              <div class="gs-card" style="--accent: {g.accent}">
-                <div class="gs-head">
-                  <div class="gs-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
-                  </div>
-                  <span class="gs-name">{g.name}</span>
+        <h2 class="gs-title">Leaderboard stats</h2>
+        <div class="gs-grid">
+          {#each GAMES as g (g.key)}
+            {@const best = bestByMode[g.key]}
+            <div class="gs-card" style="--accent: {g.accent}">
+              <div class="gs-head">
+                <div class="gs-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
                 </div>
+                <span class="gs-name">{g.name}</span>
+              </div>
+              {#if best}
                 <div class="gs-tiles">
                   <div class="gs-tile">
                     <span class="gs-val">{best.score.toLocaleString()}</span>
@@ -128,10 +114,12 @@
                     </div>
                   {/if}
                 </div>
-              </div>
-            {/each}
-          </div>
-        {/if}
+              {:else}
+                <div class="gs-empty">Not played yet</div>
+              {/if}
+            </div>
+          {/each}
+        </div>
       </section>
     {/if}
   </main>
@@ -156,14 +144,8 @@
   .id-name { font-size: 1.8rem; font-weight: 900; margin: 0 0 4px; letter-spacing: -1px; }
   .id-since { font-size: 0.88rem; color: #85827a; margin: 0; }
 
-  .id-stats-row { display: flex; gap: 14px; padding-top: 4px; border-top: 1px solid #1c1c1a; padding-top: 20px; }
-  .id-stat { display: flex; flex-direction: column; gap: 2px; }
-  .id-stat-val { font-size: 1.5rem; font-weight: 900; color: #44cc44; line-height: 1; }
-  .id-stat-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #909090; }
-
   .game-stats { margin-bottom: 24px; }
   .gs-title { font-size: 1.4rem; font-weight: 900; color: #fff; margin: 0 0 16px; letter-spacing: -0.4px; }
-  .gs-intro { color: #8f8c85; font-size: 0.86rem; }
   .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
   .gs-card {
     display: flex; flex-direction: column; gap: 14px;
@@ -189,6 +171,7 @@
   }
   .gs-val { font-size: 1.2rem; font-weight: 900; color: var(--accent); line-height: 1; }
   .gs-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #909090; }
+  .gs-empty { font-size: 0.82rem; font-weight: 600; color: #666; }
 
   @media (max-width: 640px) {
     .content { padding: 16px 16px 60px; }

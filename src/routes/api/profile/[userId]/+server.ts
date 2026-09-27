@@ -15,7 +15,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-const PUBLIC_COLUMNS = 'username, avatar_piece, custom_avatar_url, member_since, player_rating';
+const PUBLIC_COLUMNS = 'username, avatar_piece, custom_avatar_url, member_since';
 
 export const GET: RequestHandler = async ({ params }) => {
   const userId = params.userId;
