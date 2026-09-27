@@ -1,0 +1,29 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import type { Course, TracksFile } from "./types";
+
+const root = process.cwd();
+const tracks = JSON.parse(
+  readFileSync(resolve(root, "static/tracks.json"), "utf8"),
+) as TracksFile;
+
+describe("homepage course summaries", () => {
+  for (const track of tracks.tracks) {
+    for (const listing of track.courses.filter((course) => course.available)) {
+      it(`matches the full ${listing.id} course`, () => {
+        const course = JSON.parse(
+          readFileSync(
+            resolve(root, `static/courses/${listing.id}.json`),
+            "utf8",
+          ),
+        ) as Course;
+
+        expect(listing.title).toBe(course.title);
+        expect(listing.description).toBe(course.description);
+        expect(listing.startFen).toBe(course.lines[0]?.startFen);
+        expect(listing.lineIds).toEqual(course.lines.map((line) => line.id));
+      });
+    }
+  }
+});

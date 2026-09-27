@@ -14,7 +14,7 @@ import { browser } from '$app/environment';
 
 const KEY = 'cc-course-progress';
 const LAST_COURSE_HREF_KEY = 'cc-last-course-href';
-export const DEFAULT_COURSE_HREF = '/courses/basic-checkmates/queen-shrink-the-box/learn';
+export const DEFAULT_COURSE_HREF = '/courses/basic-checkmates/queen-supported-finish/learn';
 
 export interface LineProgress {
   learnCompletedAt?: string;

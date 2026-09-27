@@ -11,7 +11,7 @@
 <script lang="ts">
   // Testimonial grid — built to render real user feedback once it exists.
   // No fabricated quotes/counts: while `testimonials` is empty, this shows a
-  // neutral beta-invite instead of a populated wall of praise.
+  // verification/founding-player message instead of a populated wall of praise.
   export let testimonials: Testimonial[] = [];
 </script>
 
@@ -39,9 +39,9 @@
     </div>
   {:else}
     <div class="sp-invite">
-      <h2>We're inviting early players to help shape ConvertChess.</h2>
-      <p>ConvertChess is new — there's no user count or rating stats to show off yet. If you train here and it helps, we'd like to hear about it.</p>
-      <a class="sp-invite-cta" href="/support">Get in touch →</a>
+      <h2>Built to make endgames playable, not just memorable.</h2>
+      <p>Every lesson line is replay-checked for legal moves, and the coaching is checked against the position before it ships. ConvertChess is still early, so founding players can help shape what gets improved next.</p>
+      <a class="sp-invite-cta" href="/support">Help shape ConvertChess →</a>
     </div>
   {/if}
 </section>

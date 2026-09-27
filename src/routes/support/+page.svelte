@@ -36,7 +36,7 @@
         <dd>Go to <a href="/account">Account</a> → Delete account. This is immediate, permanent, and also cancels any active subscription.</dd>
 
         <dt>I hit my daily run limit but I'm on Premium.</dt>
-        <dd>That shouldn't happen — Premium's limits are generous soft-caps, not a real restriction. Email us with your account email and which mode, and we'll sort it quickly.</dd>
+        <dd>That shouldn't happen during normal play — Premium includes unlimited runs. Email us with your account email and which mode, and we'll sort it quickly.</dd>
       </dl>
     </section>
 

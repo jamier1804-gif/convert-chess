@@ -9,9 +9,8 @@
   import { GAMES } from '$lib/data/skills';
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
-  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, hasCourseProgress, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
-  import type { TracksFile, Course } from '$lib/courses/types';
+  import type { TracksFile } from '$lib/courses/types';
   import '$lib/styles/theme.css';
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -43,40 +42,36 @@
       const res = await fetch('/tracks.json');
       if (!res.ok) throw new Error('tracks unavailable');
       const data: TracksFile = await res.json();
-      // Course JSON used to load one file at a time. With 27 courses that made
-      // a refresh sit on the placeholder for several seconds. Fetch every
-      // course concurrently, while preserving the order from tracks.json.
-      const sections = await Promise.all(data.tracks.map(async (t): Promise<TrackSection> => {
-        const loaded = await Promise.all(t.courses.filter((c) => c.available).map(async (c) => {
-          try {
-            const cRes = await fetch(`/courses/${c.id}.json`);
-            if (!cRes.ok) return null;
-            const course: Course = await cRes.json();
-            const firstLine = course.lines[0];
-            const learned = courseLinesLearned(course.id, course.lines.map((l) => l.id));
-            const completed = isCourseComplete(course.id, course.lines.map((l) => l.id));
-            const practiceLearned = readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt ? 1 : 0;
-            return {
-              id: course.id,
-              title: course.title,
-              description: course.description,
-              startFen: firstLine?.startFen ?? 'start',
-              linesTotal: course.lines.length + 1,
-              linesLearned: learned + practiceLearned,
-              completed,
-              href: `/courses/${course.id}`,
-              ctaLabel: completed ? 'Review course' : learned > 0 ? 'Continue' : 'Start learning',
-            } satisfies CourseCardData;
-          } catch { return null; }
-        }));
+      // The manifest carries only the metadata these cards need. Full lesson
+      // files are fetched after a player opens a course, not on the homepage.
+      const sections = data.tracks.map((t): TrackSection => {
+        const loaded = t.courses.filter((c) => c.available).map((course) => {
+          if (!course.startFen || !Array.isArray(course.lineIds)) {
+            throw new Error(`Course summary missing for ${course.id}`);
+          }
+          const learned = courseLinesLearned(course.id, course.lineIds);
+          const completed = isCourseComplete(course.id, course.lineIds);
+          const practiceLearned = readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt ? 1 : 0;
+          return {
+            id: course.id,
+            title: course.title,
+            description: course.description,
+            startFen: course.startFen,
+            linesTotal: course.lineIds.length + 1,
+            linesLearned: learned + practiceLearned,
+            completed,
+            href: `/courses/${course.id}`,
+            ctaLabel: completed ? 'Review course' : learned > 0 ? 'Continue' : 'Start learning',
+          } satisfies CourseCardData;
+        });
         return {
           id: t.id,
           title: t.title,
           description: t.description,
-          courses: loaded.filter((course): course is CourseCardData => course !== null),
+          courses: loaded,
           comingSoon: t.courses.filter((c) => !c.available),
         };
-      }));
+      });
       trackSections = sections;
       // Collapsed by default, except the first track — gives a sense of
       // what a course card looks like without the page opening onto a
@@ -140,13 +135,6 @@
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
     void loadTracks();
-    // Warm the shared Stockfish worker as early as possible from the hub
-    // page everyone lands on before picking a mode — was previously warmed
-    // from the root layout on EVERY route (Pricing, Privacy, Support...),
-    // most of which never touch the engine at all. getSharedStockfish() is
-    // a module-level singleton, so a mode page's own call later is a no-op
-    // if this already finished (or just awaits the same in-flight init).
-    getSharedStockfish();
     return () => window.removeEventListener('cc-progress-synced', refreshContinueHref);
   });
 </script>

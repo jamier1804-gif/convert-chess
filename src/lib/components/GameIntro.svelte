@@ -72,11 +72,13 @@
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;
     padding: 24px;
+    overflow-y: auto;
     background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #0a0a09), #0a0a09 60%);
     font-family: 'Inter', sans-serif;
   }
   .intro-card {
     width: 100%; max-width: 460px;
+    box-sizing: border-box; max-height: calc(100dvh - 48px); overflow-y: auto; margin: auto;
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: linear-gradient(145deg, #17160f, #121110);
     border: 1px solid color-mix(in srgb, var(--accent) 28%, #232220);
@@ -130,7 +132,8 @@
   .intro-back:hover { color: #ccc; }
 
   @media (max-width: 480px) {
-    .intro-card { padding: 26px 20px 22px; }
+    .intro { padding: 16px; }
+    .intro-card { max-height: calc(100dvh - 32px); padding: 26px 20px 22px; }
     .intro-name { font-size: 1.7rem; }
   }
 </style>

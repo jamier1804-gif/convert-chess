@@ -35,6 +35,10 @@ export interface CourseListing {
   title: string;
   description: string;
   available: boolean;
+  // Lightweight homepage metadata generated from the full course JSON.
+  // Unavailable courses do not have either field yet.
+  startFen?: string;
+  lineIds?: string[];
 }
 
 export interface Course {
