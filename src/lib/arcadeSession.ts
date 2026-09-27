@@ -4,8 +4,31 @@ import { continueAsGuest, showSignInModal } from '$lib/stores/auth';
 import { track } from '$lib/analytics';
 import type { GameKey } from '$lib/data/skills';
 
-const GUEST_RUN_KEY = 'cc_guest_arcade_run_used';
-let guestRunUsedInMemory = false;
+// Guests get the same daily allowance as a free account (5 runs/mode/day),
+// tracked client-side per mode since there's no user_id to key a server
+// counter on. UTC day so it lines up with the server-side quota's reset.
+const GUEST_DAILY_LIMIT = 5;
+const guestRunsInMemory = new Map<string, { day: string; count: number }>();
+
+function todayKey(): string { return new Date().toISOString().slice(0, 10); }
+function guestRunsStorageKey(mode: GameKey): string { return `cc_guest_arcade_runs:${mode}`; }
+
+function readGuestRunState(mode: GameKey): { day: string; count: number } {
+  const fallback = guestRunsInMemory.get(mode) ?? { day: todayKey(), count: 0 };
+  try {
+    const raw = localStorage.getItem(guestRunsStorageKey(mode));
+    if (raw) {
+      const parsed = JSON.parse(raw) as { day: string; count: number };
+      if (parsed && parsed.day === todayKey()) return parsed;
+    }
+  } catch { /* storage unavailable — fall back to in-memory guard */ }
+  return fallback.day === todayKey() ? fallback : { day: todayKey(), count: 0 };
+}
+
+function writeGuestRunState(mode: GameKey, state: { day: string; count: number }): void {
+  guestRunsInMemory.set(mode, state);
+  try { localStorage.setItem(guestRunsStorageKey(mode), JSON.stringify(state)); } catch { /* in-memory guard still applies */ }
+}
 
 export interface ArcadeRunAccess {
   allowed: boolean;
@@ -17,11 +40,12 @@ export interface ArcadeRunAccess {
 /**
  * Opens an arcade run without putting an auth wall in front of first value.
  *
- * A browser gets one complete guest run across the arcade. After that, the
- * existing free-account allowance (five runs per mode/day) takes over. This is
- * an activation affordance, not an entitlement boundary: localStorage can be
- * cleared, but guest runs never receive a signed leaderboard token or write a
- * public score. Authenticated quotas remain server-authoritative.
+ * A browser gets the same free-tier allowance (five runs per mode per UTC
+ * day) as a signed-in free account, tracked client-side since guests have no
+ * user_id. This is an activation affordance, not an entitlement boundary:
+ * localStorage can be cleared, but guest runs never receive a signed
+ * leaderboard token or write a public score. Authenticated quotas remain
+ * server-authoritative.
  */
 export async function requestArcadeRun(mode: GameKey): Promise<ArcadeRunAccess> {
   let authenticated = false;
@@ -31,17 +55,15 @@ export async function requestArcadeRun(mode: GameKey): Promise<ArcadeRunAccess> 
   } catch { /* offline/failed auth lookup behaves as a guest experience */ }
 
   if (!authenticated) {
-    let alreadyUsed = guestRunUsedInMemory;
-    try { alreadyUsed ||= localStorage.getItem(GUEST_RUN_KEY) === '1'; } catch { /* storage unavailable */ }
+    const state = readGuestRunState(mode);
 
-    if (alreadyUsed) {
+    if (state.count >= GUEST_DAILY_LIMIT) {
       track('authentication_prompted', { trigger: 'guest_arcade_replay', mode });
       showSignInModal();
       return { allowed: false, token: null, access: 'blocked' };
     }
 
-    guestRunUsedInMemory = true;
-    try { localStorage.setItem(GUEST_RUN_KEY, '1'); } catch { /* in-memory guard still prevents replay */ }
+    writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
     continueAsGuest();
     track('activation_started', { kind: 'arcade', mode, access: 'guest' });
     return { allowed: true, token: null, access: 'guest' };
