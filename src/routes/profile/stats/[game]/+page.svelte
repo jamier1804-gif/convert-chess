@@ -14,7 +14,17 @@
 
   // ── Trend chart geometry ────────────────────────────────────────────────
   const W = 640, H = 190, PAD = 12;
-  $: pts = detail?.history ?? [];
+  // Plot the running personal best rather than raw per-run scores — a single
+  // bad run (which can legitimately score 0) would otherwise yank the line
+  // down to the baseline and make the trend look like it crashed.
+  $: pts = (() => {
+    const raw = detail?.history ?? [];
+    let best = -Infinity;
+    return raw.map((p) => {
+      best = Math.max(best, p.v);
+      return { t: p.t, v: best };
+    });
+  })();
   $: isAcc = detail?.metric === 'accuracy';
   $: vals = pts.map((p) => p.v);
   $: lo = pts.length ? (isAcc ? 0 : Math.min(...vals)) : 0;
@@ -73,7 +83,7 @@
         <!-- Trend chart -->
         <section class="card chart-card">
           <div class="chart-head">
-            <span class="chart-title">{isAcc ? 'Accuracy' : 'Score'} over time</span>
+            <span class="chart-title">Best {isAcc ? 'accuracy' : 'score'} over time</span>
             {#if pts.length}<span class="chart-latest">{pts[pts.length - 1].v}{isAcc ? '%' : ''}</span>{/if}
           </div>
           {#if line}
