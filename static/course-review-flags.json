@@ -1,6 +1,6 @@
 {
-  "checkedLines": 457,
-  "checkedVariants": 6527,
+  "checkedLines": 458,
+  "checkedVariants": 6520,
   "flagged": {
     "bishop-vs-pawns": [
       {
@@ -718,20 +718,6 @@
         "startFenBlocked": true
       }
     ],
-    "short-side-defense": [
-      {
-        "blockedVariantIndices": [
-          0
-        ],
-        "learnBlocked": true,
-        "learnBlockedReasons": [
-          "OPPOSITE_SIDE_IN_CHECK"
-        ],
-        "lineId": "three-file-rule",
-        "practiceBlocked": true,
-        "startFenBlocked": true
-      }
-    ],
     "square-of-the-pawn": [
       {
         "blockedVariantIndices": [
@@ -1055,6 +1041,6 @@
       }
     ]
   },
-  "flaggedLineCount": 89,
+  "flaggedLineCount": 88,
   "generatedBy": "verify/legality/generate_review_flags.py"
 }

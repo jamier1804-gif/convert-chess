@@ -349,17 +349,18 @@
         {
           "id": "short-side-defense",
           "title": "Short-Side Defence",
-          "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side.",
+          "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side — and learn to recognise the exact conditions where that defence holds, and where it quietly fails.",
           "available": true,
-          "startFen": "R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1",
+          "startFen": "1R6/8/8/8/5pk1/8/r7/5K2 b - - 0 1",
           "lineIds": [
-            "two-sides-two-jobs",
-            "start-the-side-checks",
-            "three-file-rule",
-            "check-before-shelter",
-            "switch-behind-the-pawn",
-            "why-two-files-fail",
-            "full-defense-opposite-wing"
+            "choosing-your-side",
+            "the-textbook-position",
+            "whose-move-is-it",
+            "one-file-too-close",
+            "keres-one-square-exception",
+            "a-real-game-ward-arkell",
+            "the-near-miss",
+            "the-save"
           ]
         }
       ]
