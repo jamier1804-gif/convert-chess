@@ -48,9 +48,11 @@ describe('reviewFlags', () => {
   });
 
   it('isLineUnderReview (Learn) only reflects startFen/mainLine, never a variant-only problem', () => {
-    // short-side-defense#three-file-rule: startFen itself is illegal.
-    expect(isLineUnderReview(manifest, 'short-side-defense', 'three-file-rule')).toBe(true);
-    expect(isLineUnderReview(manifest, 'short-side-defense', 'two-sides-two-jobs')).toBe(false);
+    // bishop-vs-pawns#holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8: startFen itself is illegal.
+    expect(isLineUnderReview(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8')).toBe(
+      true,
+    );
+    expect(isLineUnderReview(manifest, 'short-side-defense', 'choosing-your-side')).toBe(false);
     expect(isLineUnderReview(manifest, 'basic-checkmates', 'anything')).toBe(false);
 
     // Find a line flagged ONLY via a variant (learnBlocked: false) and
@@ -90,8 +92,12 @@ describe('reviewFlags', () => {
   });
 
   it('isVariantBlocked/isStartFenBlockedForPractice agree with the manifest for a known case', () => {
-    // three-file-rule: startFen blocked, its one variant (index 0) also blocked.
-    expect(isStartFenBlockedForPractice(manifest, 'short-side-defense', 'three-file-rule')).toBe(true);
-    expect(isVariantBlocked(manifest, 'short-side-defense', 'three-file-rule', 0)).toBe(true);
+    // holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8: startFen blocked, its first variant also blocked.
+    expect(
+      isStartFenBlockedForPractice(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8'),
+    ).toBe(true);
+    expect(
+      isVariantBlocked(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8', 0),
+    ).toBe(true);
   });
 });
