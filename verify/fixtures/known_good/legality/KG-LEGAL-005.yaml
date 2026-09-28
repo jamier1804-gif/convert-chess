@@ -1,0 +1,10 @@
+id: KG-LEGAL-005
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1"
+context: {}
+expected_rejection: null
+why_this_is_bad: >
+  Black is correctly recorded as the side to move while its king is checked by the
+  white rook, making this a legal check position and a useful opposite-check control.

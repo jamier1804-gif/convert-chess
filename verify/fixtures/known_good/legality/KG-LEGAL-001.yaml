@@ -1,0 +1,9 @@
+id: KG-LEGAL-001
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+context: {}
+expected_rejection: null
+why_this_is_bad: >
+  This is the ordinary initial chess position and is included as a plainly valid control.

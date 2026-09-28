@@ -1,0 +1,10 @@
+id: KB-LEGAL-014
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/8/4K3 b k - 0 1"
+context: {}
+expected_rejection: BAD_CASTLING_RIGHTS
+why_this_is_bad: >
+  Black is recorded as retaining kingside castling rights, but there is no black
+  rook on its home square h8.

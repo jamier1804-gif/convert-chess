@@ -1,0 +1,10 @@
+id: KB-LEGAL-007
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/P7/PPPPPPPP/8/4K3 w - - 0 1"
+context: {}
+expected_rejection: TOO_MANY_WHITE_PAWNS
+why_this_is_bad: >
+  White has nine pawns: one on a4 and eight on the third rank. A side starts with
+  only eight pawns and can never gain another pawn.

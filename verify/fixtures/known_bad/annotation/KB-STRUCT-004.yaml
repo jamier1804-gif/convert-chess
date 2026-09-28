@@ -1,0 +1,14 @@
+id: KB-STRUCT-004
+category: annotation
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"
+context:
+  arrows:
+    - from: a1
+      to: a8
+  claimed_text: "Advance the pawn on e2."
+expected_rejection: ARROW_FROM_EMPTY_SQUARE
+why_this_is_bad: >
+  The arrow begins on a1, but a1 is empty in the supplied position. It therefore
+  cannot illustrate a move or relationship involving a piece on that square.

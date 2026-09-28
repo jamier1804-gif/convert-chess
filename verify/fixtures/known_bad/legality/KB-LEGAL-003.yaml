@@ -1,0 +1,10 @@
+id: KB-LEGAL-003
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/1B5B/8/8/4R3/4K3 b - - 0 1"
+context: {}
+expected_rejection: TOO_MANY_CHECKERS
+why_this_is_bad: >
+  The black king on e8 is checked at once by the rook on e2 and the bishops on b5
+  and h5. No legal previous move can create a three-piece check.

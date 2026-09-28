@@ -1,0 +1,10 @@
+id: KB-LEGAL-011
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/8/8 w - - 0 1"
+context: {}
+expected_rejection: MISSING_KING
+why_this_is_bad: >
+  The board has a black king on e8 but no white king. Every legal chess position
+  must contain exactly one king of each colour.

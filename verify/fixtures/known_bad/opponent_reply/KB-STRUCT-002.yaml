@@ -1,0 +1,12 @@
+id: KB-STRUCT-002
+category: opponent_reply
+origin: synthetic
+legacy_ref: null
+fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+context:
+  learner_move: e2e4
+  scripted_opponent_reply: e7e4
+expected_rejection: ILLEGAL_OPPONENT_REPLY
+why_this_is_bad: >
+  After White plays e2-e4, the black pawn on e7 cannot move three squares to e4,
+  and e4 is occupied by White's pawn.

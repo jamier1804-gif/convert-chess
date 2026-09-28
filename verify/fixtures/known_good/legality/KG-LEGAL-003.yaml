@@ -1,0 +1,10 @@
+id: KG-LEGAL-003
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1"
+context: {}
+expected_rejection: null
+why_this_is_bad: >
+  Both kings and all four rooks occupy their home squares, so the recorded castling
+  rights are structurally valid.

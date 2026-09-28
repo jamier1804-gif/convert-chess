@@ -1,0 +1,10 @@
+id: KG-LEGAL-004
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1"
+context: {}
+expected_rejection: null
+why_this_is_bad: >
+  White's pawn can just have moved from e2 to e4, leaving the valid en passant target
+  e3 for the adjacent black pawn on d4.

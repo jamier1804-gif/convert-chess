@@ -1,0 +1,10 @@
+id: KB-LEGAL-015
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/8/4K3 b - e3 0 1"
+context: {}
+expected_rejection: INVALID_EN_PASSANT_SQUARE
+why_this_is_bad: >
+  The FEN names e3 as the en passant target, but there is no white pawn on e4 that
+  could just have advanced two squares from e2.

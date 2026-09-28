@@ -1,0 +1,10 @@
+id: KB-LEGAL-004
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/2N3N1/8/8/8/8/8/4K3 b - - 0 1"
+context: {}
+expected_rejection: IMPOSSIBLE_DOUBLE_CHECK
+why_this_is_bad: >
+  Both white knights, on c7 and g7, check the black king on e8. A single preceding
+  white move could not have placed both knights on their checking squares.

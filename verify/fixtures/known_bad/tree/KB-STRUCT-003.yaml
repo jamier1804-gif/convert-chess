@@ -1,0 +1,17 @@
+id: KB-STRUCT-003
+category: tree
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1"
+context:
+  scripted_positions:
+    - ply: 0
+      fen: "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1"
+    - ply: 1
+      fen: "8/8/8/8/8/8/4R3/4K3 w - - 1 2"
+    - ply: 2
+      fen: "5k2/8/8/8/8/8/4R3/4K3 b - - 2 2"
+expected_rejection: ILLEGAL_INTERMEDIATE_POSITION
+why_this_is_bad: >
+  The scripted line's intermediate position has no black king. A line cannot become
+  legal again later after passing through a position that is itself illegal.

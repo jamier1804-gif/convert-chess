@@ -1,0 +1,10 @@
+id: KB-LEGAL-002
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "8/8/8/8/8/8/4k3/4K3 w - - 0 1"
+context: {}
+expected_rejection: KINGS_ADJACENT
+why_this_is_bad: >
+  The kings are on e1 and e2. Kings attack every adjacent square, so the two kings
+  can never legally stand next to each other.

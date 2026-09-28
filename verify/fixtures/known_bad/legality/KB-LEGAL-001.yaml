@@ -1,0 +1,10 @@
+id: KB-LEGAL-001
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/4R3/4K3 w - - 0 1"
+context: {}
+expected_rejection: OPPOSITE_SIDE_IN_CHECK
+why_this_is_bad: >
+  It is White's turn, but the white rook on e2 already attacks the black king on e8.
+  A legal game cannot hand the move back to White while Black remains in check.

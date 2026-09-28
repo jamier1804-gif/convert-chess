@@ -1,0 +1,14 @@
+id: KB-LEGACY-001
+category: legality
+origin: legacy_incident
+legacy_ref: "static/courses/short-side-defense.json#three-file-rule"
+fen: "8/1r6/8/8/2R1k3/8/4p3/6K1 w - - 0 1"
+context:
+  course_title: Short-Side Defence
+  level_name: Level 3 — The Three-File Rule
+  scripted_learner_move: c4a4
+expected_rejection: OPPOSITE_SIDE_IN_CHECK
+why_this_is_bad: >
+  It is White's turn, but the white rook on c4 already attacks the black king on e4.
+  This is the owner-reported Short-Side Defence incident in which the non-moving
+  king begins in check.
