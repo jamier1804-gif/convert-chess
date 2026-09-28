@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getFlaggedLineIds, isLineUnderReview, type ReviewFlagsManifest } from './reviewFlags';
+import {
+  isLineAvailableInPractice,
+  isLineUnderReview,
+  isStartFenBlockedForPractice,
+  isVariantBlocked,
+  type ReviewFlagsManifest,
+} from './reviewFlags';
 import type { Course } from './types';
 
 const root = process.cwd();
@@ -22,28 +28,70 @@ describe('reviewFlags', () => {
     }
   });
 
+  it('every blockedVariantIndices entry is a real index into that line\'s variants', () => {
+    for (const [courseId, lines] of Object.entries(manifest.flagged)) {
+      const course = JSON.parse(
+        readFileSync(resolve(root, `static/courses/${courseId}.json`), 'utf8'),
+      ) as Course;
+      for (const flagged of lines) {
+        const line = course.lines.find((l) => l.id === flagged.lineId)!;
+        for (const idx of flagged.blockedVariantIndices) {
+          expect(idx, `${courseId}#${flagged.lineId} variant index out of range`).toBeLessThan(line.variants.length);
+        }
+      }
+    }
+  });
+
   it('flaggedLineCount matches the number of flagged entries', () => {
     const total = Object.values(manifest.flagged).reduce((sum, lines) => sum + lines.length, 0);
     expect(manifest.flaggedLineCount).toBe(total);
   });
 
-  it('isLineUnderReview agrees with the manifest for a known flagged and known clean line', () => {
+  it('isLineUnderReview (Learn) only reflects startFen/mainLine, never a variant-only problem', () => {
+    // short-side-defense#three-file-rule: startFen itself is illegal.
     expect(isLineUnderReview(manifest, 'short-side-defense', 'three-file-rule')).toBe(true);
     expect(isLineUnderReview(manifest, 'short-side-defense', 'two-sides-two-jobs')).toBe(false);
     expect(isLineUnderReview(manifest, 'basic-checkmates', 'anything')).toBe(false);
+
+    // Find a line flagged ONLY via a variant (learnBlocked: false) and
+    // confirm Learn does NOT hide it.
+    let foundVariantOnlyCase = false;
+    for (const [courseId, lines] of Object.entries(manifest.flagged)) {
+      for (const l of lines) {
+        if (!l.learnBlocked && l.blockedVariantIndices.length > 0) {
+          foundVariantOnlyCase = true;
+          expect(isLineUnderReview(manifest, courseId, l.lineId), `${courseId}#${l.lineId}`).toBe(false);
+        }
+      }
+    }
+    expect(foundVariantOnlyCase, 'expected at least one variant-only flagged line in the fixture data').toBe(true);
   });
 
-  it('fails closed (treats every line as flagged) when the manifest failed to load', () => {
+  it('fails closed when the manifest failed to load', () => {
     expect(isLineUnderReview(null, 'basic-checkmates', 'anything')).toBe(true);
-    expect(getFlaggedLineIds(null, 'basic-checkmates', ['a', 'b'])).toEqual(new Set(['a', 'b']));
+    expect(isStartFenBlockedForPractice(null, 'basic-checkmates', 'anything')).toBe(true);
+    expect(isVariantBlocked(null, 'basic-checkmates', 'anything', 0)).toBe(true);
+    expect(isLineAvailableInPractice(null, 'basic-checkmates', 'anything')).toBe(false);
   });
 
-  it('getFlaggedLineIds returns exactly the manifest set for a flagged course', () => {
-    // T003b flags a line if its startFen OR any of its variants is illegal
-    // (T003 only checked startFen), so this count grew from 7 to 16 once
-    // variant checking was added — see reports/T003-census-v2.csv.
-    const ids = getFlaggedLineIds(manifest, 'triangulation', []);
-    expect(ids.size).toBe(16);
-    expect(ids.has('c4-pawn-king-b7-vs-king-c8-triangulation-11')).toBe(true);
+  it('isLineAvailableInPractice is false only when every position for a line is blocked', () => {
+    // A line with a bad startFen but at least one good variant stays
+    // available; only fully-exhausted lines (practiceBlocked) are not.
+    for (const [courseId, lines] of Object.entries(manifest.flagged)) {
+      for (const l of lines) {
+        expect(
+          isLineAvailableInPractice(manifest, courseId, l.lineId),
+          `${courseId}#${l.lineId}`,
+        ).toBe(!l.practiceBlocked);
+      }
+    }
+    // An untouched line (not in the manifest at all) is available.
+    expect(isLineAvailableInPractice(manifest, 'basic-checkmates', 'anything-not-flagged')).toBe(true);
+  });
+
+  it('isVariantBlocked/isStartFenBlockedForPractice agree with the manifest for a known case', () => {
+    // three-file-rule: startFen blocked, its one variant (index 0) also blocked.
+    expect(isStartFenBlockedForPractice(manifest, 'short-side-defense', 'three-file-rule')).toBe(true);
+    expect(isVariantBlocked(manifest, 'short-side-defense', 'three-file-rule', 0)).toBe(true);
   });
 });

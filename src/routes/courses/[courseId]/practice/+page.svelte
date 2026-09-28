@@ -16,7 +16,13 @@
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import type { Course, Line } from '$lib/courses/types';
   import { isFreeCourse } from '$lib/courses/entitlements';
-  import { loadReviewFlags, getFlaggedLineIds } from '$lib/courses/reviewFlags';
+  import {
+    loadReviewFlags,
+    isLineAvailableInPractice,
+    isStartFenBlockedForPractice,
+    isVariantBlocked,
+    type ReviewFlagsManifest,
+  } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
@@ -47,6 +53,7 @@
 
   let course: Course | null = null;
   let line: Line | null = null;
+  let reviewFlags: ReviewFlagsManifest | null = null;
   let queue: Line[] = [];
   let queueIndex = 0;
   let hintVisible = false;
@@ -76,8 +83,23 @@
     });
   }
 
+  // Excludes exactly the positions the manifest knows are illegal — a bad
+  // variant among several good ones just drops out of the pool, it doesn't
+  // take the whole line down (that's practiceBlocked's job, checked before
+  // a line ever reaches this queue). guardOrFail() still runs after this as
+  // an independent last check (validatePosition doesn't trust the manifest
+  // either), but the point here is to not even offer a position we already
+  // know is bad.
   function pickStartFen(l: Line): string {
-    const pool = [l.startFen, ...l.variants.map((v) => v.fen)];
+    const pool: string[] = [];
+    if (!isStartFenBlockedForPractice(reviewFlags, courseId, l.id)) pool.push(l.startFen);
+    l.variants.forEach((v, i) => {
+      if (!isVariantBlocked(reviewFlags, courseId, l.id, i)) pool.push(v.fen);
+    });
+    // Shouldn't happen — a line only reaches the queue if
+    // isLineAvailableInPractice() was true, which guarantees a non-empty
+    // pool here — but never hand back undefined if it somehow does.
+    if (!pool.length) return l.startFen;
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -228,12 +250,15 @@
       course = await res.json();
       if (!course?.lines.length) { phase = 'not-found'; return; }
 
-      // Flagged lines never reach the board — same rule as Learn mode.
-      // Excluded from both the queue and the "every line learned" gate, so
-      // one flagged line can't permanently lock a course's Practice mode.
-      const reviewFlags = await loadReviewFlags();
-      const flaggedIds = getFlaggedLineIds(reviewFlags, courseId, course.lines.map((l) => l.id));
-      const playableLines = course.lines.filter((l) => !flaggedIds.has(l.id));
+      // A line is excluded from the queue (and the "every line learned"
+      // gate) only when NO valid starting position remains for it at all —
+      // a line with one bad variant among several good ones, or a bad
+      // variant but a fine startFen, stays in Practice with a smaller pool
+      // (pickStartFen below). This is deliberately narrower than Learn's
+      // isLineUnderReview gate, which fires on startFen/mainLine issues a
+      // variant-only problem never touches.
+      reviewFlags = await loadReviewFlags();
+      const playableLines = course.lines.filter((l) => isLineAvailableInPractice(reviewFlags, courseId, l.id));
       if (!playableLines.length) { phase = 'not-found'; return; }
 
       if (courseLinesLearned(course.id, playableLines.map((item) => item.id)) < playableLines.length) {
