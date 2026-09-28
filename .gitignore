@@ -49,3 +49,8 @@ scripts/.hold-the-draw.pid
 # (scripts/courses/reports/) ARE committed.
 scripts/courses/.tbcache.json
 scripts/courses/.coachcache.json
+
+# verify/legality/'s Python virtualenv (T003) — requirements.txt is pinned
+# and committed; the venv itself is local, throwaway, and platform-specific.
+verify/legality/.venv/
+__pycache__/

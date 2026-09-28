@@ -20,6 +20,8 @@
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
+  import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
+  import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -29,7 +31,22 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'wrong' | 'complete';
+
+  // T003b step 5: validatePosition() is the runtime guard — it works from
+  // the FEN alone, independently of static/course-review-flags.json (which
+  // can only be as fresh as its last regeneration). Every place a position
+  // reaches the board goes through this first; on failure the board never
+  // renders that position at all.
+  function guardOrFail(fen: string): boolean {
+    const result = validatePosition(fen);
+    if (!result.valid) {
+      console.error('[learn] validatePosition rejected a position', fen, result.reasons, result.parseError);
+      phase = 'guard-failed';
+      return false;
+    }
+    return true;
+  }
   let phase: Phase = 'loading';
 
   let course: Course | null = null;
@@ -82,6 +99,7 @@
       await delay(500);
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
+      if (!guardOrFail(engine.getFen())) return;
       playSound('move');
       await delay(350);
       stepIndex++;
@@ -135,6 +153,7 @@
       return;
     }
     engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
+    if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
     engine.setAutoArrowsAndSquares([], []);
@@ -174,6 +193,23 @@
       course = await res.json();
       line = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!line) { phase = 'not-found'; return; }
+
+      // Never let an illegal position reach the board (AGENTS.md's whole
+      // reason for existing) — two independent checks, both before
+      // engine.loadFen, not after: the pre-generated manifest (cheap, but
+      // only as fresh as its last regeneration) and validatePosition()
+      // itself (works from the FEN alone, so it still catches a position
+      // the manifest doesn't know about yet).
+      const reviewFlags = await loadReviewFlags();
+      if (isLineUnderReview(reviewFlags, courseId, lineId)) {
+        phase = 'under-review';
+        return;
+      }
+      if (!validatePosition(line.startFen).valid) {
+        phase = 'guard-failed';
+        return;
+      }
+
       rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
       userSteps = line.mainLine.filter((s) => s.mover === 'white');
 
@@ -249,6 +285,21 @@
         <h1>Unlock this course</h1>
         <p>Premium includes all 27 guided courses, final practice levels, and unlimited training modes.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
+      </div>
+    </div>
+  {:else if phase === 'under-review'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>This level is under review</h1>
+        <p>We found an issue with this position and pulled it while we check it. Nothing is lost — it'll come back once it's verified.</p>
+        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
+      </div>
+    </div>
+  {:else if phase === 'guard-failed'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>This lesson is temporarily unavailable while we check it.</h1>
+        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
       </div>
     </div>
   {:else}

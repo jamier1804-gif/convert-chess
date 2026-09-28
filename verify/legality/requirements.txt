@@ -1,0 +1,10 @@
+# Pinned per AGENTS.md rule 7 ("results must be deterministic").
+#
+# The PyPI distribution is named "chess" (imported as `import chess`), not
+# "python-chess" — "python-chess" on PyPI is an unrelated placeholder
+# package (version 1.999) that most of the ecosystem's own docs still call
+# "python-chess" out of habit. T001 and T002's reports both say
+# "python-chess 1.11.2", which is correct as a description of this
+# package's version; this file pins it by its real distribution name.
+chess==1.11.2
+PyYAML==6.0.3

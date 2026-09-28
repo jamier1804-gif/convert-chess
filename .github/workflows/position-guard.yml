@@ -1,0 +1,87 @@
+# T003/T003b: stops a newly-illegal chess position from shipping un-flagged.
+#
+# Checks:
+#   1. verify/legality/run_fixtures.py must still pass — proves the Python
+#      checker rejects every known_bad legality fixture and passes every
+#      known_good one (T003b: 0 documented gaps now that KINGS_ADJACENT,
+#      IMPOSSIBLE_DOUBLE_CHECK and PROMOTION_BUDGET_EXCEEDED are
+#      implemented — see reports/T003-position-guard.md).
+#   2. static/course-review-flags.json, regenerated fresh from the live
+#      static/courses/*.json (startFen AND every variant, since T003b), must
+#      match what's committed. Fix locally with:
+#        python3 verify/legality/generate_review_flags.py
+#   3. verify/legality/differential_dataset.json (every unique shipped FEN +
+#      every fixture, Python checker's results) must also match what's
+#      committed. Fix locally with:
+#        python3 verify/legality/export_differential_dataset.py
+#   4. The Vitest suite (validatePosition's own fixture proof, the
+#      differential test against #3's dataset, and the review-flags tests)
+#      must pass — this is what proves the TypeScript runtime guard agrees
+#      with the Python checker, not just that the Python side is internally
+#      consistent.
+name: Position legality guard
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths:
+      - 'static/courses/**'
+      - 'static/course-review-flags.json'
+      - 'verify/legality/**'
+      - 'verify/fixtures/**'
+      - 'src/lib/trainer/validatePosition*'
+      - 'src/lib/courses/reviewFlags*'
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned checker dependencies
+        run: pip install -r verify/legality/requirements.txt
+
+      - name: Prove the Python checker against T002's fixture corpus
+        run: python3 verify/legality/run_fixtures.py
+
+      - name: Regenerate the live-content review-flags manifest
+        run: python3 verify/legality/generate_review_flags.py
+
+      - name: Fail if the committed manifest has drifted
+        run: |
+          if ! git diff --exit-code -- static/course-review-flags.json; then
+            echo ""
+            echo "::error::static/course-review-flags.json is out of date."
+            echo "A course position changed legality status without the manifest being regenerated."
+            echo "Run: python3 verify/legality/generate_review_flags.py"
+            echo "then commit the updated static/course-review-flags.json."
+            exit 1
+          fi
+
+      - name: Regenerate the TS/Python differential dataset
+        run: python3 verify/legality/export_differential_dataset.py
+
+      - name: Fail if the committed differential dataset has drifted
+        run: |
+          if ! git diff --exit-code -- verify/legality/differential_dataset.json; then
+            echo ""
+            echo "::error::verify/legality/differential_dataset.json is out of date."
+            echo "Run: python3 verify/legality/export_differential_dataset.py"
+            echo "then commit the updated file."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Run the TypeScript guard's own test suites
+        run: npx vitest run src/lib/trainer/validatePosition.fixtures.test.ts src/lib/trainer/validatePosition.differential.test.ts src/lib/courses/reviewFlags.test.ts

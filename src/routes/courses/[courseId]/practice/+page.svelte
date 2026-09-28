@@ -16,6 +16,14 @@
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import type { Course, Line } from '$lib/courses/types';
   import { isFreeCourse } from '$lib/courses/entitlements';
+  import {
+    loadReviewFlags,
+    isLineAvailableInPractice,
+    isStartFenBlockedForPractice,
+    isVariantBlocked,
+    type ReviewFlagsManifest,
+  } from '$lib/courses/reviewFlags';
+  import { validatePosition } from '$lib/trainer/validatePosition';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
@@ -26,11 +34,26 @@
 
   const courseId = $page.params.courseId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'locked' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'locked' | 'guard-failed' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
   let phase: Phase = 'loading';
+
+  // T003b step 5: independent of static/course-review-flags.json (which
+  // only excludes a whole Line if its startFen or a variant was already
+  // known-bad at generation time) — this checks the actual FEN about to
+  // reach the board, every time, including every randomly-picked variant.
+  function guardOrFail(fen: string): boolean {
+    const result = validatePosition(fen);
+    if (!result.valid) {
+      console.error('[practice] validatePosition rejected a position', fen, result.reasons, result.parseError);
+      phase = 'guard-failed';
+      return false;
+    }
+    return true;
+  }
 
   let course: Course | null = null;
   let line: Line | null = null;
+  let reviewFlags: ReviewFlagsManifest | null = null;
   let queue: Line[] = [];
   let queueIndex = 0;
   let hintVisible = false;
@@ -60,8 +83,23 @@
     });
   }
 
+  // Excludes exactly the positions the manifest knows are illegal — a bad
+  // variant among several good ones just drops out of the pool, it doesn't
+  // take the whole line down (that's practiceBlocked's job, checked before
+  // a line ever reaches this queue). guardOrFail() still runs after this as
+  // an independent last check (validatePosition doesn't trust the manifest
+  // either), but the point here is to not even offer a position we already
+  // know is bad.
   function pickStartFen(l: Line): string {
-    const pool = [l.startFen, ...l.variants.map((v) => v.fen)];
+    const pool: string[] = [];
+    if (!isStartFenBlockedForPractice(reviewFlags, courseId, l.id)) pool.push(l.startFen);
+    l.variants.forEach((v, i) => {
+      if (!isVariantBlocked(reviewFlags, courseId, l.id, i)) pool.push(v.fen);
+    });
+    // Shouldn't happen — a line only reaches the queue if
+    // isLineAvailableInPractice() was true, which guarantees a non-empty
+    // pool here — but never hand back undefined if it somehow does.
+    if (!pool.length) return l.startFen;
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
@@ -77,6 +115,7 @@
   async function startAttempt() {
     if (!line) return;
     const startFen = pickStartFen(line);
+    if (!guardOrFail(startFen)) return;
     hadFailure = false;
     moveCount = 0;
     failInfo = null;
@@ -118,6 +157,7 @@
     const preserved = line.expectedResult === 'draw' ? found.verdict === 'draw' : found.verdict === 'loss';
 
     engine.applyMoveToGame(orig, dest, found.uci.length > 4 ? found.uci[4] : undefined);
+    if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound(preserved ? 'move' : 'fail');
     moveCount++;
@@ -178,6 +218,7 @@
       const mv = c.move({ from: choice.uci.slice(0, 2), to: choice.uci.slice(2, 4), promotion: choice.uci.length > 4 ? choice.uci[4] : 'q' });
       if (!mv) { phase = 'error'; return; }
       engine.applyMoveToGame(choice.uci.slice(0, 2), choice.uci.slice(2, 4), choice.uci.length > 4 ? choice.uci[4] : undefined);
+      if (!guardOrFail(engine.getFen())) return;
       engine.syncBoard([choice.uci.slice(0, 2) as any, choice.uci.slice(2, 4) as any]);
       playSound('move');
     } catch { phase = 'error'; return; }
@@ -208,11 +249,23 @@
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
       if (!course?.lines.length) { phase = 'not-found'; return; }
-      if (courseLinesLearned(course.id, course.lines.map((item) => item.id)) < course.lines.length) {
+
+      // A line is excluded from the queue (and the "every line learned"
+      // gate) only when NO valid starting position remains for it at all —
+      // a line with one bad variant among several good ones, or a bad
+      // variant but a fine startFen, stays in Practice with a smaller pool
+      // (pickStartFen below). This is deliberately narrower than Learn's
+      // isLineUnderReview gate, which fires on startFen/mainLine issues a
+      // variant-only problem never touches.
+      reviewFlags = await loadReviewFlags();
+      const playableLines = course.lines.filter((l) => isLineAvailableInPractice(reviewFlags, courseId, l.id));
+      if (!playableLines.length) { phase = 'not-found'; return; }
+
+      if (courseLinesLearned(course.id, playableLines.map((item) => item.id)) < playableLines.length) {
         phase = 'locked';
         return;
       }
-      queue = shuffle(course.lines);
+      queue = shuffle(playableLines);
       queueIndex = 0;
       line = queue[queueIndex];
 
@@ -272,6 +325,13 @@
         <h1>Practice is locked</h1>
         <p>Complete every course level first. The final level mixes all of them together.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
+      </div>
+    </div>
+  {:else if phase === 'guard-failed'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>This lesson is temporarily unavailable while we check it.</h1>
+        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
       </div>
     </div>
   {:else if phase === 'premium-locked'}
