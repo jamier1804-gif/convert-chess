@@ -1,0 +1,10 @@
+id: KB-LEGAL-010
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "qq2k3/pppppppp/8/8/8/8/8/4K3 w - - 0 1"
+context: {}
+expected_rejection: IMPOSSIBLE_PROMOTED_MATERIAL
+why_this_is_bad: >
+  Black still has all eight pawns but has two queens. The extra queen would require
+  at least one pawn to have promoted, so this material cannot come from a legal game.

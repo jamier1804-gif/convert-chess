@@ -1,0 +1,15 @@
+id: KB-STRUCT-005
+category: annotation
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/4P3/8/8/4K3 w - - 0 1"
+context:
+  highlights:
+    - a1
+  claimed_text: "The white pawn on e4 is the subject of this explanation."
+  claims:
+    - subject_square: e4
+expected_rejection: UNREFERENCED_HIGHLIGHT
+why_this_is_bad: >
+  The annotation highlights a1, while the only text and structured claim refer to
+  the pawn on e4. Nothing explains why a1 is highlighted.

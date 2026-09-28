@@ -1,0 +1,9 @@
+id: KG-LEGAL-002
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/4P3/8/4K3/8 w - - 0 1"
+context: {}
+expected_rejection: null
+why_this_is_bad: >
+  This is a simple legal king-and-pawn versus king position used as a valid control.

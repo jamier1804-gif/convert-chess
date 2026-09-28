@@ -1,0 +1,17 @@
+id: KB-LEGACY-003
+category: solution_set
+origin: legacy_incident
+legacy_ref: "static/courses/short-side-defense.json#start-the-side-checks"
+fen: "8/7r/8/R7/8/4k3/4p3/6K1 w - - 0 1"
+context:
+  course_title: Short-Side Defence
+  level_name: Level 2 — Start the Side Checks
+  scripted_accepted_moves:
+    - a5a3
+  claimed_text: "The first side check is the only move that keeps the draw."
+  owner_reported_result_preserving_move_count: 4
+  verification_status: reported by owner, not yet verified
+expected_rejection: FALSE_UNIQUENESS_CLAIM
+why_this_is_bad: >
+  The level presents Ra3+ as the only drawing move, while the owner reports that
+  four moves achieve the required draw. That count is reported by owner, not yet verified.

@@ -1,0 +1,10 @@
+id: KB-LEGAL-005
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/8/P3K3 w - - 0 1"
+context: {}
+expected_rejection: PAWN_ON_BACK_RANK
+why_this_is_bad: >
+  The white pawn is on a1. A pawn reaching White's first rank cannot arise from a
+  legal pawn move, and a pawn reaching the far rank must promote immediately.

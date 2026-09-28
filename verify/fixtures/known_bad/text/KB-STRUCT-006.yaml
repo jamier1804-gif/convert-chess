@@ -1,0 +1,14 @@
+id: KB-STRUCT-006
+category: text
+origin: synthetic
+legacy_ref: null
+fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+context:
+  accepted_moves:
+    - e2e4
+    - d2d4
+  claimed_text: "e4 is the only move."
+expected_rejection: FALSE_UNIQUENESS_CLAIM
+why_this_is_bad: >
+  The explanation calls e4 the only move, but the same fixture explicitly accepts
+  both e4 and d4. The prose contradicts the accepted-move set.

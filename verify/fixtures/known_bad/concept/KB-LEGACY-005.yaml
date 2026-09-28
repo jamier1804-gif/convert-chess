@@ -1,0 +1,21 @@
+id: KB-LEGACY-005
+category: concept
+origin: legacy_incident
+legacy_ref: "static/courses/cutting-off-the-king.json#file-cutoff-e-file-pawn-on-rank-3-gap-2--12"
+fen: "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1"
+context:
+  source_revision: "791dbb6^"
+  scripted_moves:
+    - e1g1
+    - g4h3
+    - g1g8
+  claimed_text:
+    - "This check can only be blocked by that rook, which then falls."
+    - "Capture the rook that had no choice but to block."
+  observed_reply: g4h3
+  corrected_concept_in_later_legacy_text: skewer
+expected_rejection: TEXT_BOARD_MISMATCH
+why_this_is_bad: >
+  The legacy explanation says the rook on g8 blocks the check, but the scripted
+  reply moves the king from g4 to h3 and leaves the rook on g8 to be captured.
+  The described mechanism does not match the recorded board sequence.

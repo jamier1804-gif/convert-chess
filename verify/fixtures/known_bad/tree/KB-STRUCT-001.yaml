@@ -1,0 +1,14 @@
+id: KB-STRUCT-001
+category: tree
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/8/8/8/8/4K3/8 w - - 0 1"
+context:
+  accepted_moves:
+    - e2e3
+  continuations: {}
+  terminal: false
+expected_rejection: ACCEPTED_MOVE_WITHOUT_OUTCOME
+why_this_is_bad: >
+  Ke3 is accepted, but the fixture supplies neither a continuation after it nor a
+  terminal state. A learner who plays the accepted move would reach a dead end.

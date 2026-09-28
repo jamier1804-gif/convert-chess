@@ -1,0 +1,10 @@
+id: KB-LEGAL-013
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "r2k3r/8/8/8/8/8/8/4K3 b kq - 0 1"
+context: {}
+expected_rejection: BAD_CASTLING_RIGHTS
+why_this_is_bad: >
+  Black is recorded as retaining both castling rights, but the black king is on d8
+  rather than its home square e8.

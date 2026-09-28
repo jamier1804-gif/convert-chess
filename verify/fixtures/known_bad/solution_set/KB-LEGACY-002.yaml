@@ -1,0 +1,17 @@
+id: KB-LEGACY-002
+category: solution_set
+origin: legacy_incident
+legacy_ref: "static/courses/short-side-defense.json#two-sides-two-jobs"
+fen: "R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1"
+context:
+  course_title: Short-Side Defence
+  level_name: Level 1 — Two Sides, Two Jobs
+  scripted_accepted_moves:
+    - f1g1
+  owner_reported_result_preserving_move_count: 17
+  verification_status: reported by owner, not yet verified
+expected_rejection: INCOMPLETE_SOLUTION_SET
+why_this_is_bad: >
+  The level expects Kg1, but the owner reports that 17 moves preserve the draw.
+  That count is reported by owner, not yet verified; accepting only the scripted
+  move would reject other moves that achieve the stated result.

@@ -1,0 +1,10 @@
+id: KB-LEGAL-008
+category: legality
+origin: synthetic
+legacy_ref: null
+fen: "4k3/8/pppppppp/p7/8/8/8/4K3 w - - 0 1"
+context: {}
+expected_rejection: TOO_MANY_BLACK_PAWNS
+why_this_is_bad: >
+  Black has nine pawns: eight on the sixth rank and one on a5. A side starts with
+  only eight pawns and can never gain another pawn.
