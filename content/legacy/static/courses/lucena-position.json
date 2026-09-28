@@ -1,0 +1,2929 @@
+{
+  "id": "lucena-position",
+  "trackId": "rook-endgames",
+  "title": "The Lucena Position",
+  "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
+  "lines": [
+    {
+      "id": "checks-from-behind",
+      "name": "Level 1 — Checks From Behind",
+      "techniqueSummary": "The defending rook checks from behind — build the bridge to shelter your king.",
+      "distinctnessNote": "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the defending rook checking from directly behind the pawn along its file. Every other line in this course changes at least one of: the direction the defender checks from, which side the defending king is cut off toward, the pawn's file (including the rook-pawn exception), or the winning idea required at the key decision point.",
+      "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "checkpointId": "cut-off-king",
+          "coachText": "Welcome to The Lucena Position — the single most important technique in rook endgames. King and pawn are one step from queening, but Black's rook keeps checking to stop it. The fix is 'building a bridge': get your rook to the 4th rank so it can block a check by sliding across, instead of your king running forever. Play Re1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc2",
+          "moveUci": "d2c2",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "e1e5",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
+          "coachText": "Repositioning the rook, watching for the right moment to head to the 4th rank. Play Re5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "c2c1",
+          "fenBefore": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
+          "fenAfter": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rf5+",
+          "moveUci": "e5f5",
+          "fenBefore": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3",
+          "fenAfter": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
+          "coachText": "Check of your own, gaining a tempo while Black's king reacts. Play Rf5+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
+          "fenAfter": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4",
+          "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
+          "checkpointId": "king-out",
+          "coachText": "King heads toward the queening corner — these checks are coming from directly behind, so there's no side to just walk away to yet. Play Ke8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "c1e1",
+          "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
+          "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5",
+          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
+          "coachText": "Sidestepping the check. Play Kf8."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "e1d1",
+          "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
+          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f5f7",
+          "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
+          "coachText": "Repositioning the rook to cut off Black's king from behind. Play Rf7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "g6g5",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
+          "fenAfter": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7",
+          "fenAfter": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
+          "coachText": "Back toward the pawn's file. Play Ke8."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f7f4",
+          "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8",
+          "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
+          "checkpointId": "build-bridge",
+          "coachText": "Shifting the rook toward the 4th rank — the bridge is close now. Play Rf4."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "d1e1",
+          "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
+          "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
+          "coachText": "Another check to dodge, still no bridge quite in place yet. Play Kf8."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "e1d1",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "f8e7",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
+          "coachText": "Continuing to work toward the corner. Play Ke7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "d1e1",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
+          "coachText": "One more check to sidestep. Play Kd6."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
+          "coachText": "And another. Play Kc6."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "g6g5",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
+          "fenAfter": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "f4c4",
+          "fenBefore": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13",
+          "fenAfter": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
+          "coachText": "Here's the bridge: the rook lands on the 4th rank on the right file, ready to block any check along it by sliding across. Play Rc4."
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
+          "fenAfter": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14",
+          "fenAfter": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
+          "coachText": "With the bridge built, the king tucks in beside the pawn — Black's checks have nowhere left to land. Play Kc7."
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
+          "fenAfter": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15",
+          "fenAfter": "3Q4/2K5/8/6k1/2R5/8/3r4/8 b - - 0 15",
+          "coachText": "Queens with check. The whole point of the last 25 moves was to make this single move possible. Play d8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-behind-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "checks-from-behind-variant-2",
+          "fen": "5K2/5P1k/8/8/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "checks-from-behind-variant-3",
+          "fen": "4K3/2k1P3/8/8/8/8/4r3/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-behind-variant-4",
+          "fen": "2K5/k1P5/8/8/8/8/2r5/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "checks-from-behind-variant-5",
+          "fen": "3K4/1k1P4/8/8/8/8/3r4/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "checks-from-behind-variant-6",
+          "fen": "3K4/3P2k1/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-7",
+          "fen": "3K1k2/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-behind-variant-8",
+          "fen": "3K4/3P4/5k2/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-9",
+          "fen": "3K2k1/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-10",
+          "fen": "3K4/3P4/4k3/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-11",
+          "fen": "3K4/3P4/6k1/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-12",
+          "fen": "3K4/3P3k/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-13",
+          "fen": "3K4/3P4/8/5k2/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-behind-variant-14",
+          "fen": "3K4/3P1k2/8/8/8/8/4r3/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-15",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-16",
+          "fen": "3K4/3P1k2/8/8/8/3r4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-behind-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/4r3/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/2r5/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-19",
+          "fen": "3K4/3P1k2/8/8/8/8/5r2/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-20",
+          "fen": "3K4/3P1k2/8/8/8/8/1r6/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-21",
+          "fen": "3K4/3P1k2/8/8/3r4/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-behind-variant-22",
+          "fen": "3K4/3P1k2/8/8/8/8/3r4/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-23",
+          "fen": "3K4/3P1k2/8/8/8/R7/3r4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "checks-from-behind-variant-24",
+          "fen": "4K1k1/4P3/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "checks-from-the-side-same-side",
+      "name": "Level 2 — Checks From the Side",
+      "techniqueSummary": "Checks come from the side this time — the bridge still holds if you know where to put it.",
+      "distinctnessNote": "Rook checks from the side (a rank, not the pawn's file), on the SAME side as the king's cutoff — a genuinely different first phase than \"Checks From Behind\" since the checks come from a different direction.",
+      "startFen": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
+          "checkpointId": "cut-off-king",
+          "coachText": "This time the checks will come from the side, along a rank, rather than from directly behind — a genuinely easier case, since the king can just walk toward them instead of needing the bridge. Play Re1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "g3c3",
+          "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf1+",
+          "moveUci": "e1f1",
+          "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
+          "coachText": "Check, forcing a reaction. Play Rf1+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
+          "fenAfter": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3",
+          "fenAfter": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
+          "checkpointId": "king-out",
+          "coachText": "Heading toward the queening corner. Play Ke8."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "c3e3",
+          "fenBefore": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
+          "fenAfter": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4",
+          "fenAfter": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
+          "coachText": "Sidestepping — walking toward the side the checks are coming from, not away from it. Play Kd8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
+          "fenAfter": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f1f4",
+          "fenBefore": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
+          "checkpointId": "build-bridge",
+          "coachText": "Repositioning the rook. Play Rf4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "e3c3",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6",
+          "fenAfter": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
+          "coachText": "Continuing the walk toward the corner. Play Ke7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "c3e3",
+          "fenBefore": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
+          "fenAfter": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
+          "coachText": "One more step, closer to shutting the checks down entirely. Play Kd6."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rd3+",
+          "moveUci": "e3d3",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
+          "coachText": "Closer still. Play Kc6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d3d1",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "f4c4",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9",
+          "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "coachText": "Repositioning the rook to help finish. Play Rc4."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "fenAfter": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10",
+          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
+          "coachText": "Nearly there — Black's checks are running out of useful squares. Play Kc7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "d1a1",
+          "fenBefore": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
+          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rc5+",
+          "moveUci": "c4c5",
+          "fenBefore": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11",
+          "fenAfter": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
+          "coachText": "Check, using the rook actively now that the king's tucked in safely. Play Rc5+."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
+          "fenAfter": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rc4+",
+          "moveUci": "c5c4",
+          "fenBefore": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12",
+          "fenAfter": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
+          "coachText": "Continuing to press. Play Rc4+."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
+          "fenAfter": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Rc3+",
+          "moveUci": "c4c3",
+          "fenBefore": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13",
+          "fenAfter": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
+          "coachText": "One more check. Play Rc3+."
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f3f4",
+          "fenBefore": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
+          "fenAfter": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Rf3+",
+          "moveUci": "c3f3",
+          "fenBefore": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14",
+          "fenAfter": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
+          "coachText": "Last check before the point's made — the king was never in real danger once it reached the corner. Play Rf3+."
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kxf3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
+          "fenAfter": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15",
+          "fenAfter": "3Q4/2K5/8/8/8/5k2/8/r7 b - - 0 15",
+          "coachText": "Queens — no bridge needed this time, just a walk to safety. Play d8=Q."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-the-side-same-side-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/7r/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-2",
+          "fen": "4K3/2k1P3/8/8/8/1r6/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-3",
+          "fen": "3K4/1k1P4/8/8/8/r7/8/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-4",
+          "fen": "3K4/3P2k1/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-5",
+          "fen": "3K1k2/3P4/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-6",
+          "fen": "3K4/3P4/5k2/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-7",
+          "fen": "3K2k1/3P4/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-8",
+          "fen": "3K4/3P4/4k3/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-9",
+          "fen": "3K4/3P4/6k1/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-10",
+          "fen": "3K4/3P3k/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-11",
+          "fen": "3K4/3P4/8/5k2/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-12",
+          "fen": "3K4/3P1k2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-13",
+          "fen": "3K4/3P1k2/8/8/8/5r2/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-14",
+          "fen": "3K4/3P1k2/8/8/6r1/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-15",
+          "fen": "3K4/3P1k2/8/8/8/8/6r1/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-16",
+          "fen": "3K4/3P1k2/8/8/7r/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/8/5r2/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-19",
+          "fen": "3K4/3P1k2/8/8/5r2/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-20",
+          "fen": "3K4/3P1k2/8/8/8/4r3/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-21",
+          "fen": "3K4/3P1k2/8/6r1/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-22",
+          "fen": "3K4/3P1k2/8/8/8/6r1/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-23",
+          "fen": "3K4/3P1k2/8/8/8/6r1/R7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-24",
+          "fen": "3K4/3P1k2/8/8/8/6r1/1R6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,1"
+        }
+      ]
+    },
+    {
+      "id": "checks-from-the-side-opposite-side",
+      "name": "Level 3 — Checks From the Opposite Side",
+      "techniqueSummary": "Mirror the bridge to the other side of the board — same idea, opposite wing.",
+      "distinctnessNote": "Rook checks from the side, OPPOSITE the king's cutoff direction — a third check-direction pattern distinct from both \"Checks From Behind\" and \"Checks From the Side\".",
+      "startFen": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+          "fenAfter": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
+          "checkpointId": "cut-off-king",
+          "coachText": "Same idea, mirrored — checks from the side work the same way no matter which flank they come from. Play Re1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rg3",
+          "moveUci": "h3g3",
+          "fenBefore": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
+          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "e1h1",
+          "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2",
+          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
+          "coachText": "Repositioning the rook out of the way of the check. Play Rh1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
+          "fenAfter": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3",
+          "fenAfter": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
+          "checkpointId": "king-out",
+          "coachText": "Heading toward the corner. Play Ke8."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "g3e3",
+          "fenBefore": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
+          "fenAfter": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4",
+          "fenAfter": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
+          "coachText": "Sidestepping the check by walking toward it, same as always. Play Kf8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rf3",
+          "moveUci": "e3f3",
+          "fenBefore": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
+          "fenAfter": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "h1h4",
+          "fenBefore": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5",
+          "fenAfter": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
+          "checkpointId": "build-bridge",
+          "coachText": "Continuing to reposition the rook usefully. Play Rh4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d6d5",
+          "fenBefore": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
+          "fenAfter": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rg4",
+          "moveUci": "h4g4",
+          "fenBefore": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6",
+          "fenAfter": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
+          "coachText": "One more shift. Play Rg4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
+          "fenAfter": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g4g7",
+          "fenBefore": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7",
+          "fenAfter": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
+          "coachText": "Cutting off Black's king from behind while the walk continues. Play Rg7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
+          "fenAfter": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8",
+          "fenAfter": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
+          "coachText": "Nearly at the corner. Play Kg8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Re3",
+          "moveUci": "f3e3",
+          "fenBefore": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
+          "fenAfter": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rg5+",
+          "moveUci": "g7g5",
+          "fenBefore": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9",
+          "fenAfter": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
+          "coachText": "Check, using the rook actively. Play Rg5+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
+          "fenAfter": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "g5g1",
+          "fenBefore": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10",
+          "fenAfter": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
+          "coachText": "Repositioning once more. Play Rg1."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rf3",
+          "moveUci": "e3f3",
+          "fenBefore": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
+          "fenAfter": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g1g7",
+          "fenBefore": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11",
+          "fenAfter": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
+          "coachText": "Cutting off the king again. Play Rg7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
+          "fenAfter": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "f8=Q+",
+          "moveUci": "f7f8q",
+          "fenBefore": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12",
+          "fenAfter": "5QK1/6R1/3k4/8/8/5r2/8/8 b - - 0 12",
+          "coachText": "Queens with check — the side-check case resolves itself once the king's safely tucked away. Play f8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-the-side-opposite-side-variant-1",
+          "fen": "2K5/2P1k3/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-2",
+          "fen": "5K2/2k2P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-3",
+          "fen": "3k1K2/5P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-4",
+          "fen": "5K2/5P2/3k4/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-5",
+          "fen": "5K2/5P2/2k5/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-6",
+          "fen": "5K2/5P2/4k3/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-7",
+          "fen": "2k2K2/5P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-8",
+          "fen": "5K2/1k3P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-9",
+          "fen": "5K2/5P2/8/3k4/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-10",
+          "fen": "5K2/3k1P2/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-11",
+          "fen": "5K2/3k1P2/8/8/7r/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-12",
+          "fen": "5K2/3k1P2/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-13",
+          "fen": "5K2/3k1P2/8/8/8/8/6r1/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-14",
+          "fen": "5K2/3k1P2/8/8/6r1/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-15",
+          "fen": "5K2/3k1P2/8/8/8/5r2/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-16",
+          "fen": "5K2/3k1P2/8/7r/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-17",
+          "fen": "5K2/3k1P2/8/8/8/7r/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-18",
+          "fen": "5K2/3k1P2/8/8/8/7r/R7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-19",
+          "fen": "5K2/3k1P2/8/8/8/7r/1R6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-20",
+          "fen": "5K2/3k1P2/8/8/8/7r/8/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        }
+      ]
+    },
+    {
+      "id": "beside-own-king",
+      "name": "Level 4 — Checks From Beside Its Own King",
+      "techniqueSummary": "The rook checks from right beside its own king — spot why that changes nothing.",
+      "distinctnessNote": "Defending rook checks from directly beside its own king — a pattern that only produced real (non-trivial) content at the board edge; every central-file attempt at this placement was too easy to be worth teaching.",
+      "startFen": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
+          "checkpointId": "king-out",
+          "coachText": "An awkward case for the defender: the checking rook sits right next to its own king, which means the king itself gets in the way of its own rook's escape squares. Play Kb8."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Re8+",
+          "moveUci": "e7e8",
+          "fenBefore": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
+          "fenAfter": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b8b7",
+          "fenBefore": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2",
+          "fenAfter": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
+          "coachText": "Sidestepping the check. Play Kb7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Re2",
+          "moveUci": "e8e2",
+          "fenBefore": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
+          "fenAfter": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "h1b1",
+          "fenBefore": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3",
+          "fenAfter": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
+          "checkpointId": "cut-off-king",
+          "coachText": "Repositioning the rook, no rush yet. Play Rb1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re7",
+          "moveUci": "e2e7",
+          "fenBefore": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
+          "fenAfter": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb4",
+          "moveUci": "b1b4",
+          "fenBefore": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4",
+          "fenAfter": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
+          "checkpointId": "build-bridge",
+          "coachText": "One more shift. Play Rb4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke6+",
+          "moveUci": "d7e6",
+          "fenBefore": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
+          "fenAfter": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5",
+          "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
+          "coachText": "Sidestepping another check — Black's own king being nearby is actually working against the defence here. Play Ka6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Re8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
+          "fenAfter": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re4+",
+          "moveUci": "b4e4",
+          "fenBefore": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6",
+          "fenAfter": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
+          "coachText": "Check of your own, using the rook actively. Play Re4+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
+          "fenAfter": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rxe8",
+          "moveUci": "e4e8",
+          "fenBefore": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7",
+          "fenAfter": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7",
+          "coachText": "Capturing the rook outright — with the defending king crowding its own rook's squares, this tactic was available the whole time. Play Rxe8."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d6c5",
+          "fenBefore": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7",
+          "fenAfter": "4R3/P7/K7/2k5/8/8/8/8 w - - 1 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "e8e4",
+          "fenBefore": "4R3/P7/K7/2k5/8/8/8/8 w - - 1 8",
+          "fenAfter": "8/P7/K7/2k5/4R3/8/8/8 b - - 2 8",
+          "coachText": "Repositioning after winning the exchange. Play Re4."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/P7/K7/2k5/4R3/8/8/8 b - - 2 8",
+          "fenAfter": "8/P7/K1k5/8/4R3/8/8/8 w - - 3 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "e4e1",
+          "fenBefore": "8/P7/K1k5/8/4R3/8/8/8 w - - 3 9",
+          "fenAfter": "8/P7/K1k5/8/8/8/8/4R3 b - - 4 9",
+          "coachText": "One more shift. Play Re1."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "c6c5",
+          "fenBefore": "8/P7/K1k5/8/8/8/8/4R3 b - - 4 9",
+          "fenAfter": "8/P7/K7/2k5/8/8/8/4R3 w - - 5 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Re8",
+          "moveUci": "e1e8",
+          "fenBefore": "8/P7/K7/2k5/8/8/8/4R3 w - - 5 10",
+          "fenAfter": "4R3/P7/K7/2k5/8/8/8/8 b - - 6 10",
+          "coachText": "Cutting off Black's king from the queening file. Play Re8."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "4R3/P7/K7/2k5/8/8/8/8 b - - 6 10",
+          "fenAfter": "4R3/P7/K7/8/3k4/8/8/8 w - - 7 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "a6b5",
+          "fenBefore": "4R3/P7/K7/8/3k4/8/8/8 w - - 7 11",
+          "fenAfter": "4R3/P7/8/1K6/3k4/8/8/8 b - - 8 11",
+          "coachText": "Bringing the king across to help finish off what's now a simple win. Play Kb5."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "4R3/P7/8/1K6/3k4/8/8/8 b - - 8 11",
+          "fenAfter": "4R3/P7/8/1K6/8/3k4/8/8 w - - 9 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "4R3/P7/8/1K6/8/3k4/8/8 w - - 9 12",
+          "fenAfter": "4R3/P7/1K6/8/8/3k4/8/8 b - - 10 12",
+          "coachText": "One more step. Play Kb6."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kc2",
+          "moveUci": "d3c2",
+          "fenBefore": "4R3/P7/1K6/8/8/3k4/8/8 b - - 10 12",
+          "fenAfter": "4R3/P7/1K6/8/8/8/2k5/8 w - - 11 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "4R3/P7/1K6/8/8/8/2k5/8 w - - 11 13",
+          "fenAfter": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13",
+          "coachText": "Continuing to close in. Play Kb5."
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "c2d1",
+          "fenBefore": "4R3/P7/8/1K6/8/8/2k5/8 b - - 12 13",
+          "fenAfter": "4R3/P7/8/1K6/8/8/8/3k4 w - - 13 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Re7",
+          "moveUci": "e8e7",
+          "fenBefore": "4R3/P7/8/1K6/8/8/8/3k4 w - - 13 14",
+          "fenAfter": "8/P3R3/8/1K6/8/8/8/3k4 b - - 14 14",
+          "coachText": "Repositioning the rook. Play Re7."
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/P3R3/8/1K6/8/8/8/3k4 b - - 14 14",
+          "fenAfter": "8/P3R3/8/1K6/8/8/8/2k5 w - - 15 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Re8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/P3R3/8/1K6/8/8/8/2k5 w - - 15 15",
+          "fenAfter": "4R3/P7/8/1K6/8/8/8/2k5 b - - 16 15",
+          "coachText": "One more shift. Play Re8."
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "c1b1",
+          "fenBefore": "4R3/P7/8/1K6/8/8/8/2k5 b - - 16 15",
+          "fenAfter": "4R3/P7/8/1K6/8/8/8/1k6 w - - 17 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "e8e2",
+          "fenBefore": "4R3/P7/8/1K6/8/8/8/1k6 w - - 17 16",
+          "fenAfter": "8/P7/8/1K6/8/8/4R3/1k6 b - - 18 16",
+          "coachText": "Cutting off the king again. Play Re2."
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "b1c1",
+          "fenBefore": "8/P7/8/1K6/8/8/4R3/1k6 b - - 18 16",
+          "fenAfter": "8/P7/8/1K6/8/8/4R3/2k5 w - - 19 17"
+        },
+        {
+          "ply": 33,
+          "mover": "white",
+          "moveSan": "Rg2",
+          "moveUci": "e2g2",
+          "fenBefore": "8/P7/8/1K6/8/8/4R3/2k5 w - - 19 17",
+          "fenAfter": "8/P7/8/1K6/8/8/6R1/2k5 b - - 20 17",
+          "coachText": "Shifting to the g-file to box Black's king in completely. Play Rg2."
+        },
+        {
+          "ply": 34,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "c1b1",
+          "fenBefore": "8/P7/8/1K6/8/8/6R1/2k5 b - - 20 17",
+          "fenAfter": "8/P7/8/1K6/8/8/6R1/1k6 w - - 21 18"
+        },
+        {
+          "ply": 35,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P7/8/1K6/8/8/6R1/1k6 w - - 21 18",
+          "fenAfter": "Q7/8/8/1K6/8/8/6R1/1k6 b - - 0 18",
+          "coachText": "Queens — the material won earlier made this a formality. Play a8=Q."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "beside-own-king-variant-1",
+          "fen": "7K/3rk2P/8/8/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "beside-own-king-variant-2",
+          "fen": "K2k4/P3r3/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "beside-own-king-variant-3",
+          "fen": "K7/P3r3/3k4/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "beside-own-king-variant-4",
+          "fen": "K3k3/P3r3/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "beside-own-king-variant-5",
+          "fen": "K7/P3r3/4k3/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-6",
+          "fen": "K7/P3rk2/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "beside-own-king-variant-7",
+          "fen": "K7/P3r3/8/3k4/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "beside-own-king-variant-8",
+          "fen": "K7/P2k1r2/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "beside-own-king-variant-9",
+          "fen": "K7/P2k4/4r3/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "beside-own-king-variant-10",
+          "fen": "K7/P2k4/3r4/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-11",
+          "fen": "K7/P2k4/5r2/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-12",
+          "fen": "K7/P2k2r1/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "beside-own-king-variant-13",
+          "fen": "K7/P1rk4/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "beside-own-king-variant-14",
+          "fen": "K7/P2k4/8/4r3/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-2"
+        },
+        {
+          "id": "beside-own-king-variant-15",
+          "fen": "K7/P2kr3/8/8/8/8/8/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "beside-own-king-variant-16",
+          "fen": "K7/P2kr3/8/8/8/8/7R/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "beside-own-king-variant-17",
+          "fen": "K7/P2kr3/8/8/8/8/6R1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,1"
+        },
+        {
+          "id": "beside-own-king-variant-18",
+          "fen": "K7/P2kr3/8/8/8/8/8/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "beside-own-king-variant-19",
+          "fen": "K7/P2kr3/8/8/8/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "rook-pawn-draw",
+      "name": "Level 5 — The Rook-Pawn Exception",
+      "techniqueSummary": "A rook pawn breaks the normal winning method — this one's a draw, not a win.",
+      "distinctnessNote": "A rook-pawn (a-file) with the king cut off only 2 files does NOT win — the only line in this course with a different expected result. Taught immediately before the next line as a direct contrast: same pawn, one more file of cutoff distance, opposite result.",
+      "startFen": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "h1c1",
+          "fenBefore": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+          "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
+          "coachText": "Here's why rook pawns break even this technique: there's no room to build a bridge or walk the king to safety in the a8 corner, so with Black's king already close enough, the checks simply never stop. Play Rc1+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "c1d1",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
+          "coachText": "Sidestepping, but there's nowhere to actually hide from the next one. Play Rd1+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "d1c1",
+          "fenBefore": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
+          "coachText": "Same story — every square the king tries, Black's rook has an answer. Play Rc1+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "c1d1",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
+          "coachText": "And it repeats forever: perpetual check, and a draw no matter how good the technique is otherwise. Play Rd1+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 8 5",
+          "coachText": "The defending king slips into the corner just in time — with a rook pawn this close, that's enough to hold the draw. Play Kc8."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "rook-pawn-draw-variant-1",
+          "fen": "7K/5k1P/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "rook-pawn-draw-variant-2",
+          "fen": "K1k5/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-3",
+          "fen": "K7/P1k5/8/8/8/8/1r6/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-4",
+          "fen": "K7/P1k5/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-5",
+          "fen": "K7/P1k5/8/8/8/1r6/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-6",
+          "fen": "K7/P1k5/8/8/8/8/2r5/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-7",
+          "fen": "K7/P1k5/8/8/8/8/r7/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-8",
+          "fen": "K7/P1k5/8/8/8/8/r7/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-9",
+          "fen": "K7/P1k5/8/8/8/7R/r7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "rook-pawn-win",
+      "name": "Level 6 — The Rook-Pawn Exception — Just Enough Room",
+      "techniqueSummary": "The rare rook-pawn case that IS winning — just enough room for the king to hide.",
+      "distinctnessNote": "Same pawn file and same rook style as \"The Rook-Pawn Exception\", only the cutoff distance differs (3 files instead of 2) — this is the exact boundary case where the result flips from draw to win.",
+      "startFen": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
+          "fenAfter": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
+          "checkpointId": "king-out",
+          "coachText": "Same rook-pawn setup, but Black's king starts further away this time — just enough room for White's king to shake off the checks by walking across the open board instead of trying to hide in the corner. Play Kb7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
+          "fenAfter": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2",
+          "fenAfter": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
+          "coachText": "Sidestepping, buying time to get further from the corner. Play Ka6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "b2a2",
+          "fenBefore": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
+          "fenAfter": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3",
+          "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
+          "coachText": "Another step away from the checks. Play Kb6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
+          "fenAfter": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4",
+          "fenAfter": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
+          "coachText": "Continuing the escape. Play Kc5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
+          "fenAfter": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c5b4",
+          "fenBefore": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5",
+          "fenAfter": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
+          "coachText": "One more step — the checks are starting to run out of bite. Play Kb4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc8",
+          "moveUci": "c2c8",
+          "fenBefore": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
+          "fenAfter": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6",
+          "fenAfter": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
+          "coachText": "With some breathing room finally won, the king can head back toward the pawn. Play Kb5."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
+          "fenAfter": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "h1d1",
+          "fenBefore": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7",
+          "fenAfter": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
+          "checkpointId": "cut-off-king",
+          "coachText": "Repositioning the rook now that the immediate danger's passed. Play Rd1."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
+          "fenAfter": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8",
+          "fenAfter": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
+          "checkpointId": "build-bridge",
+          "coachText": "Shifting toward the pawn's file. Play Rd4."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "c8a8",
+          "fenBefore": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
+          "fenAfter": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ra4",
+          "moveUci": "d4a4",
+          "fenBefore": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9",
+          "fenAfter": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
+          "coachText": "Cutting off Black's king along the a-file. Play Ra4."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
+          "fenAfter": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10",
+          "fenAfter": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
+          "coachText": "Bringing the king back toward the action. Play Kb6."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
+          "fenAfter": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11",
+          "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
+          "coachText": "One more step. Play Kb7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "a8g8",
+          "fenBefore": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
+          "fenAfter": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "a4a6",
+          "fenBefore": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12",
+          "fenAfter": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
+          "coachText": "Check, using the rook actively again now that the position's under control. Play Ra6+."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
+          "fenAfter": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a6a5",
+          "fenBefore": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13",
+          "fenAfter": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
+          "coachText": "Another check. Play Ra5+."
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
+          "fenAfter": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a5a4",
+          "fenBefore": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14",
+          "fenAfter": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
+          "coachText": "One more. Play Ra4+."
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "f4g3",
+          "fenBefore": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
+          "fenAfter": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a4a3",
+          "fenBefore": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15",
+          "fenAfter": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
+          "coachText": "Last check before the point's finally made. Play Ra3+."
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "g3f4",
+          "fenBefore": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
+          "fenAfter": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16",
+          "fenAfter": "Q5r1/1K6/8/8/5k2/R7/8/8 b - - 0 16",
+          "coachText": "Queens — the extra room at the start was exactly what made this a win instead of a draw. Play a8=Q."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "rook-pawn-win-variant-1",
+          "fen": "7K/4k2P/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "rook-pawn-win-variant-2",
+          "fen": "K7/P3k3/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-3",
+          "fen": "K2k4/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-4",
+          "fen": "K7/P7/3k4/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-5",
+          "fen": "K3k3/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-6",
+          "fen": "K7/P7/2k5/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-7",
+          "fen": "K7/P7/4k3/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-8",
+          "fen": "K7/P4k2/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-9",
+          "fen": "K7/P7/8/3k4/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "rook-pawn-win-variant-10",
+          "fen": "K7/P2k4/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-11",
+          "fen": "K7/P2k4/8/8/8/8/2r5/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-12",
+          "fen": "K7/P2k4/8/8/r7/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "rook-pawn-win-variant-13",
+          "fen": "K7/P2k4/8/8/8/8/r7/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-14",
+          "fen": "K7/P2k4/8/8/8/8/r7/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-15",
+          "fen": "K7/P2k4/8/8/8/7R/r7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Level 7 — Reaching the Position",
+      "techniqueSummary": "Before the bridge, you have to reach the position at all — the setup moves that get you there.",
+      "distinctnessNote": "The attacking king starts away from the queening square entirely (not yet in the standard setup) — every other line in this course begins with the king already in position. Verified: the tablebase's own best play spends its first several moves walking the king in and dodging checks before the familiar technique (cut off, king out, build the bridge) begins.",
+      "startFen": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "fenAfter": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
+          "coachText": "Before you can build a bridge, you have to actually reach the Lucena position in the first place — this level is about that approach, not the technique itself yet. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
+          "fenAfter": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2",
+          "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
+          "coachText": "Sidestepping a check while continuing toward the pawn's queening file. Play Kd6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
+          "fenAfter": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3",
+          "fenAfter": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
+          "coachText": "Another check to dodge. Play Kc7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
+          "fenAfter": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "c7d8",
+          "fenBefore": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
+          "checkpointId": "king-to-queening-square",
+          "coachText": "Heading all the way to the corner — this is the setup, not the bridge yet. Play Kd8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
+          "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "a1f1",
+          "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5",
+          "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
+          "checkpointId": "cut-off-king",
+          "coachText": "Now that the king's in position, the rook starts getting involved. Play Rf1."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
+          "fenAfter": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f1f4",
+          "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6",
+          "fenAfter": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
+          "checkpointId": "build-bridge",
+          "coachText": "Repositioning toward the 4th rank in preparation. Play Rf4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
+          "coachText": "With the setup nearly complete, the king can start the walk that finishes the job. Play Ke7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Re2+",
+          "moveUci": "c2e2",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e7f8",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
+          "coachText": "Sidestepping a check. Play Kf8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "e2d2",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f4f7",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
+          "coachText": "Cutting off Black's king from behind. Play Rf7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d2d1",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
+          "coachText": "One more step toward finishing the approach — from here it's the exact same technique as the earlier levels. Play Ke8."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/3r4/8/8 w - - 20 11",
+          "coachText": "Black's rook shuffles back to keep checking from behind, but the position has fully arrived at the standard technique now — ready to convert from here. Play Rd3."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "approach-variant-1",
+          "fen": "8/4P1k1/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "approach-variant-2",
+          "fen": "8/5P1k/8/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "approach-variant-3",
+          "fen": "8/2k1P3/8/5K2/8/8/4r3/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "approach-variant-4",
+          "fen": "8/k1P5/8/3K4/8/8/2r5/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "approach-variant-5",
+          "fen": "8/1k1P4/8/4K3/8/8/3r4/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "approach-variant-6",
+          "fen": "8/3P2k1/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "approach-variant-7",
+          "fen": "5k2/3P4/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-8",
+          "fen": "8/3P4/5k2/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "approach-variant-9",
+          "fen": "8/3P4/6k1/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "approach-variant-10",
+          "fen": "8/3P3k/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "approach-variant-11",
+          "fen": "8/3P4/8/2K2k2/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "approach-variant-12",
+          "fen": "8/3P1k2/8/2K5/8/3r4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "approach-variant-13",
+          "fen": "8/3P1k2/8/2K5/8/8/3r4/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "approach-variant-14",
+          "fen": "8/3P1k2/8/2K5/8/8/3r4/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        },
+        {
+          "id": "approach-variant-15",
+          "fen": "8/3P1k2/8/2K5/8/R7/3r4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "approach-variant-16",
+          "fen": "6k1/4P3/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-17",
+          "fen": "8/4P3/6k1/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "approach-variant-18",
+          "fen": "8/4P2k/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "approach-variant-19",
+          "fen": "7k/5P2/8/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-20",
+          "fen": "8/5P2/7k/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "spot-the-check",
+      "name": "Level 8 — Spot the Check",
+      "techniqueSummary": "Recognise the exact moment the bridge is available before the defender gets there first.",
+      "distinctnessNote": "A short \"spot the mistake\" line starting 2 plies into the position (after 1.Re1 Rc2) — the tablebase confirms the tempting Re2 throws the win away, where the correct Rf1+ keeps it. A genuinely different start position from line 1's own opening move, not a relabeling of it.",
+      "startFen": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "e1e4",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
+          "checkpointId": "build-bridge",
+          "coachText": "A short one: the position's already reached, so this is purely about recognising the check and responding with the right idea immediately. Play Re4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "c2c1",
+          "fenBefore": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
+          "fenAfter": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf4+",
+          "moveUci": "e4f4",
+          "fenBefore": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3",
+          "fenAfter": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
+          "coachText": "Check — and the response is the same as always: head toward the corner. Play Rf4+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
+          "checkpointId": "king-out",
+          "coachText": "Sidestepping. Play Ke7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "c1e1",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
+          "coachText": "Another check to spot and answer calmly. Play Kd6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
+          "coachText": "One more — by now the pattern should be obvious every time it appears. Play Kc6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 w - - 12 7",
+          "coachText": "Black keeps shuffling the rook to check from behind, but with the bridge and the king both in place, there's nothing more it can do. Play Rd3."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "king-to-queening-square",
+          "label": "King to the queening square",
+          "order": 1
+        },
+        {
+          "id": "cut-off-king",
+          "label": "Cut off the king",
+          "order": 2
+        },
+        {
+          "id": "king-out",
+          "label": "King out",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build the bridge",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "spot-the-check-variant-1",
+          "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "spot-the-check-variant-2",
+          "fen": "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "spot-the-check-variant-3",
+          "fen": "4K3/4P1k1/8/8/8/8/3r4/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "spot-the-check-variant-4",
+          "fen": "4K3/2k1P3/8/8/8/8/5r2/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "spot-the-check-variant-5",
+          "fen": "3K4/1k1P4/8/8/8/8/4r3/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "spot-the-check-variant-6",
+          "fen": "5K2/3k1P2/8/8/8/8/6r1/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "spot-the-check-variant-7",
+          "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "spot-the-check-variant-8",
+          "fen": "3K1k2/3P4/8/8/8/8/2r5/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-9",
+          "fen": "3K4/3P1k2/8/8/8/8/3r4/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "spot-the-check-variant-10",
+          "fen": "3K4/3P1k2/8/8/8/8/1r6/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "spot-the-check-variant-11",
+          "fen": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-12",
+          "fen": "3K4/3P1k2/8/8/8/3r4/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "spot-the-check-variant-13",
+          "fen": "3K4/3P1k2/8/8/8/1r6/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "spot-the-check-variant-14",
+          "fen": "3K4/3P1k2/8/8/8/8/r7/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "spot-the-check-variant-15",
+          "fen": "3K4/3P1k2/8/8/2r5/8/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "spot-the-check-variant-16",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "spot-the-check-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        },
+        {
+          "id": "spot-the-check-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/4R3/2r5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "spot-the-check-variant-19",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-20",
+          "fen": "2K1k3/2P5/8/8/8/8/1r6/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-21",
+          "fen": "4K1k1/4P3/8/8/8/8/3r4/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    }
+  ]
+}

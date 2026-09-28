@@ -1,0 +1,3914 @@
+{
+  "id": "rook-vs-knight",
+  "trackId": "queen-and-fortress-endgames",
+  "title": "Rook vs Knight",
+  "description": "A draw when the knight stays close to its king — a loss the moment it gets cut off.",
+  "lines": [
+    {
+      "id": "draw-king-d5-knight-e5-white-king-g5-rook-f1--1",
+      "name": "Level 1 — The Straight Knight Shelter",
+      "techniqueSummary": "The direct route through this knight shelter — execute cleanly and hold the draw.",
+      "distinctnessNote": "king d5, knight e5, White king g5, rook f1 (draw for White)",
+      "startFen": "8/8/8/3kn1K1/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "f1d1",
+          "fenBefore": "8/8/8/3kn1K1/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/3kn1K1/8/8/8/3R4 b - - 1 1",
+          "coachText": "Welcome to Rook vs Knight. As long as the knight stays right next to its own king, any square the rook attacks it from is also defended — the rook can never actually win it, and this is a dead draw no matter how well White plays. Play Rd1+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/8/3kn1K1/8/8/8/3R4 b - - 1 1",
+          "fenAfter": "8/8/8/4n1K1/4k3/8/8/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "d1a1",
+          "fenBefore": "8/8/8/4n1K1/4k3/8/8/3R4 w - - 2 2",
+          "fenAfter": "8/8/8/4n1K1/4k3/8/8/R7 b - - 3 2",
+          "coachText": "Repositioning to try a different angle — Black just has to prove the shelter works there too. Play Ra1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Nd3",
+          "moveUci": "e5d3",
+          "fenBefore": "8/8/8/4n1K1/4k3/8/8/R7 b - - 3 2",
+          "fenAfter": "8/8/8/6K1/4k3/3n4/8/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/6K1/4k3/3n4/8/R7 w - - 4 3",
+          "fenAfter": "8/8/8/6K1/4k3/3n4/R7/8 b - - 5 3",
+          "coachText": "One more shift. Play Ra2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "e4e3",
+          "fenBefore": "8/8/8/6K1/4k3/3n4/R7/8 b - - 5 3",
+          "fenAfter": "8/8/8/6K1/8/3nk3/R7/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g5f6",
+          "fenBefore": "8/8/8/6K1/8/3nk3/R7/8 w - - 6 4",
+          "fenAfter": "8/8/5K2/8/8/3nk3/R7/8 b - - 7 4",
+          "coachText": "Bringing the king in, though it changes nothing about the shelter. Play Kf6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Nf2",
+          "moveUci": "d3f2",
+          "fenBefore": "8/8/5K2/8/8/3nk3/R7/8 b - - 7 4",
+          "fenAfter": "8/8/5K2/8/8/4k3/R4n2/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "a2a8",
+          "fenBefore": "8/8/5K2/8/8/4k3/R4n2/8 w - - 8 5",
+          "fenAfter": "R7/8/5K2/8/8/4k3/5n2/8 b - - 9 5",
+          "coachText": "Repositioning again. Play Ra8."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ne4+",
+          "moveUci": "f2e4",
+          "fenBefore": "R7/8/5K2/8/8/4k3/5n2/8 b - - 9 5",
+          "fenAfter": "R7/8/5K2/8/4n3/4k3/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "R7/8/5K2/8/4n3/4k3/8/8 w - - 10 6",
+          "fenAfter": "R7/8/8/4K3/4n3/4k3/8/8 b - - 11 6",
+          "coachText": "One more step for the king. Play Ke5."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Nd2",
+          "moveUci": "e4d2",
+          "fenBefore": "R7/8/8/4K3/4n3/4k3/8/8 b - - 11 6",
+          "fenAfter": "R7/8/8/4K3/8/4k3/3n4/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a8a3",
+          "fenBefore": "R7/8/8/4K3/8/4k3/3n4/8 w - - 12 7",
+          "fenAfter": "8/8/8/4K3/8/R3k3/3n4/8 b - - 13 7",
+          "coachText": "Check, still testing every angle. Play Ra3+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/4K3/8/R3k3/3n4/8 b - - 13 7",
+          "fenAfter": "8/8/8/4K3/8/R7/3nk3/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra5",
+          "moveUci": "a3a5",
+          "fenBefore": "8/8/8/4K3/8/R7/3nk3/8 w - - 14 8",
+          "fenAfter": "8/8/8/R3K3/8/8/3nk3/8 b - - 15 8",
+          "coachText": "Repositioning once more. Play Ra5."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nc4+",
+          "moveUci": "d2c4",
+          "fenBefore": "8/8/8/R3K3/8/8/3nk3/8 b - - 15 8",
+          "fenAfter": "8/8/8/R3K3/2n5/8/4k3/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/8/R3K3/2n5/8/4k3/8 w - - 16 9",
+          "fenAfter": "8/8/8/R7/2n2K2/8/4k3/8 b - - 17 9",
+          "coachText": "One more step. Play Kf4."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Nxa5",
+          "moveUci": "c4a5",
+          "fenBefore": "8/8/8/R7/2n2K2/8/4k3/8 b - - 17 9",
+          "fenAfter": "8/8/8/n7/5K2/8/4k3/8 w - - 0 10"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-g5-rook-b1--2",
+      "name": "Level 2 — The Cross-Counter Knight Shelter",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
+      "distinctnessNote": "king d5, knight e5, White king g5, rook b1 (draw for White)",
+      "startFen": "8/8/8/3kn1K1/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "8/8/8/3kn1K1/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/1R1kn1K1/8/8/8/8 b - - 1 1",
+          "coachText": "Check, probing the shelter. Play Rb5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/1R1kn1K1/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/8/8/1R2n1K1/3k4/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd5+",
+          "moveUci": "b5d5",
+          "fenBefore": "8/8/8/1R2n1K1/3k4/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/8/3Rn1K1/3k4/8/8/8 b - - 3 2",
+          "coachText": "Another check. Play Rd5+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kxd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/8/3Rn1K1/3k4/8/8/8 b - - 3 2",
+          "fenAfter": "8/8/8/3kn1K1/8/8/8/8 w - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-a5-rook-f1--3",
+      "name": "Level 3 — The Heavy Knight Shelter",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this knight shelter.",
+      "distinctnessNote": "king d5, knight e5, White king a5, rook f1 (draw for White)",
+      "startFen": "8/8/8/K2kn3/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf2",
+          "moveUci": "f1f2",
+          "fenBefore": "8/8/8/K2kn3/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/K2kn3/8/8/5R2/8 b - - 1 1",
+          "coachText": "Repositioning, testing a new angle. Play Rf2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Nd3",
+          "moveUci": "e5d3",
+          "fenBefore": "8/8/8/K2kn3/8/8/5R2/8 b - - 1 1",
+          "fenAfter": "8/8/8/K2k4/8/3n4/5R2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f2f7",
+          "fenBefore": "8/8/8/K2k4/8/3n4/5R2/8 w - - 2 2",
+          "fenAfter": "8/5R2/8/K2k4/8/3n4/8/8 b - - 3 2",
+          "coachText": "One more shift. Play Rf7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/5R2/8/K2k4/8/3n4/8/8 b - - 3 2",
+          "fenAfter": "8/5R2/8/K7/3k4/3n4/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "a5b5",
+          "fenBefore": "8/5R2/8/K7/3k4/3n4/8/8 w - - 4 3",
+          "fenAfter": "8/5R2/8/1K6/3k4/3n4/8/8 b - - 5 3",
+          "coachText": "Bringing the king across. Play Kb5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "8/5R2/8/1K6/3k4/3n4/8/8 b - - 5 3",
+          "fenAfter": "8/5R2/8/1K6/8/3nk3/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rc7",
+          "moveUci": "f7c7",
+          "fenBefore": "8/5R2/8/1K6/8/3nk3/8/8 w - - 6 4",
+          "fenAfter": "8/2R5/8/1K6/8/3nk3/8/8 b - - 7 4",
+          "coachText": "Repositioning again. Play Rc7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e3d4",
+          "fenBefore": "8/2R5/8/1K6/8/3nk3/8/8 b - - 7 4",
+          "fenAfter": "8/2R5/8/1K6/3k4/3n4/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rc4+",
+          "moveUci": "c7c4",
+          "fenBefore": "8/2R5/8/1K6/3k4/3n4/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/1K6/2Rk4/3n4/8/8 b - - 9 5",
+          "coachText": "Check, still probing. Play Rc4+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/1K6/2Rk4/3n4/8/8 b - - 9 5",
+          "fenAfter": "8/8/8/1K2k3/2R5/3n4/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "c4c8",
+          "fenBefore": "8/8/8/1K2k3/2R5/3n4/8/8 w - - 10 6",
+          "fenAfter": "2R5/8/8/1K2k3/8/3n4/8/8 b - - 11 6",
+          "coachText": "Repositioning once more. Play Rc8."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "2R5/8/8/1K2k3/8/3n4/8/8 b - - 11 6",
+          "fenAfter": "2R5/8/8/1K6/3k4/3n4/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "c8b8",
+          "fenBefore": "2R5/8/8/1K6/3k4/3n4/8/8 w - - 12 7",
+          "fenAfter": "1R6/8/8/1K6/3k4/3n4/8/8 b - - 13 7",
+          "coachText": "One more shift. Play Rb8."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "d3e5",
+          "fenBefore": "1R6/8/8/1K6/3k4/3n4/8/8 b - - 13 7",
+          "fenAfter": "1R6/8/8/1K2n3/3k4/8/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "b8h8",
+          "fenBefore": "1R6/8/8/1K2n3/3k4/8/8/8 w - - 14 8",
+          "fenAfter": "7R/8/8/1K2n3/3k4/8/8/8 b - - 15 8",
+          "coachText": "Continuing to probe. Play Rh8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nd3",
+          "moveUci": "e5d3",
+          "fenBefore": "7R/8/8/1K2n3/3k4/8/8/8 b - - 15 8",
+          "fenAfter": "7R/8/8/1K6/3k4/3n4/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rf8",
+          "moveUci": "h8f8",
+          "fenBefore": "7R/8/8/1K6/3k4/3n4/8/8 w - - 16 9",
+          "fenAfter": "5R2/8/8/1K6/3k4/3n4/8/8 b - - 17 9",
+          "coachText": "One more shift. Play Rf8."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "5R2/8/8/1K6/3k4/3n4/8/8 b - - 17 9",
+          "fenAfter": "5R2/8/8/1K6/4k3/3n4/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b5a6",
+          "fenBefore": "5R2/8/8/1K6/4k3/3n4/8/8 w - - 18 10",
+          "fenAfter": "5R2/8/K7/8/4k3/3n4/8/8 b - - 19 10",
+          "coachText": "One more step for the king. Play Ka6."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Nc1",
+          "moveUci": "d3c1",
+          "fenBefore": "5R2/8/K7/8/4k3/3n4/8/8 b - - 19 10",
+          "fenAfter": "5R2/8/K7/8/4k3/8/8/2n5 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "f8b8",
+          "fenBefore": "5R2/8/K7/8/4k3/8/8/2n5 w - - 20 11",
+          "fenAfter": "1R6/8/K7/8/4k3/8/8/2n5 b - - 21 11",
+          "coachText": "Repositioning again. Play Rb8."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "1R6/8/K7/8/4k3/8/8/2n5 b - - 21 11",
+          "fenAfter": "1R6/8/K7/8/3k4/8/8/2n5 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "a6b7",
+          "fenBefore": "1R6/8/K7/8/3k4/8/8/2n5 w - - 22 12",
+          "fenAfter": "1R6/1K6/8/8/3k4/8/8/2n5 b - - 23 12",
+          "coachText": "Still no crack in the shelter. Play Kb7."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Nb3",
+          "moveUci": "c1b3",
+          "fenBefore": "1R6/1K6/8/8/3k4/8/8/2n5 b - - 23 12",
+          "fenAfter": "1R6/1K6/8/8/3k4/1n6/8/8 w - - 24 13",
+          "coachText": "Repositioning to a fresh square, still safely within reach of its own king. Play Nb3."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-a5-rook-b1--4",
+      "name": "Level 4 — The Quiet Knight Shelter",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
+      "distinctnessNote": "king d5, knight e5, White king a5, rook b1 (draw for White)",
+      "startFen": "8/8/8/K2kn3/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "b1h1",
+          "fenBefore": "8/8/8/K2kn3/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/K2kn3/8/8/8/7R b - - 1 1",
+          "coachText": "Repositioning. Play Rh1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/K2kn3/8/8/8/7R b - - 1 1",
+          "fenAfter": "8/8/8/K3n3/3k4/8/8/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/8/8/K3n3/3k4/8/8/7R w - - 2 2",
+          "fenAfter": "8/8/8/4n3/1K1k4/8/8/7R b - - 3 2",
+          "coachText": "Bringing the king across. Play Kb4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/4n3/1K1k4/8/8/7R b - - 3 2",
+          "fenAfter": "8/8/8/4n3/1K2k3/8/8/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "h1b1",
+          "fenBefore": "8/8/8/4n3/1K2k3/8/8/7R w - - 4 3",
+          "fenAfter": "8/8/8/4n3/1K2k3/8/8/1R6 b - - 5 3",
+          "coachText": "Repositioning again. Play Rb1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/4n3/1K2k3/8/8/1R6 b - - 5 3",
+          "fenAfter": "8/8/8/4n3/1K1k4/8/8/1R6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb3",
+          "moveUci": "b1b3",
+          "fenBefore": "8/8/8/4n3/1K1k4/8/8/1R6 w - - 6 4",
+          "fenAfter": "8/8/8/4n3/1K1k4/1R6/8/8 b - - 7 4",
+          "coachText": "One more shift. Play Rb3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Nc6+",
+          "moveUci": "e5c6",
+          "fenBefore": "8/8/8/4n3/1K1k4/1R6/8/8 b - - 7 4",
+          "fenAfter": "8/8/2n5/8/1K1k4/1R6/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka4",
+          "moveUci": "b4a4",
+          "fenBefore": "8/8/2n5/8/1K1k4/1R6/8/8 w - - 8 5",
+          "fenAfter": "8/8/2n5/8/K2k4/1R6/8/8 b - - 9 5",
+          "coachText": "One more step for the king. Play Ka4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/2n5/8/K2k4/1R6/8/8 b - - 9 5",
+          "fenAfter": "8/8/2n5/4k3/K7/1R6/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb6",
+          "moveUci": "b3b6",
+          "fenBefore": "8/8/2n5/4k3/K7/1R6/8/8 w - - 10 6",
+          "fenAfter": "8/8/1Rn5/4k3/K7/8/8/8 b - - 11 6",
+          "coachText": "Repositioning once more. Play Rb6."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Nd8",
+          "moveUci": "c6d8",
+          "fenBefore": "8/8/1Rn5/4k3/K7/8/8/8 b - - 11 6",
+          "fenAfter": "3n4/8/1R6/4k3/K7/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ka3",
+          "moveUci": "a4a3",
+          "fenBefore": "3n4/8/1R6/4k3/K7/8/8/8 w - - 12 7",
+          "fenAfter": "3n4/8/1R6/4k3/8/K7/8/8 b - - 13 7",
+          "coachText": "Continuing. Play Ka3."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "3n4/8/1R6/4k3/8/K7/8/8 b - - 13 7",
+          "fenAfter": "3n4/8/1R6/8/4k3/K7/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kb2",
+          "moveUci": "a3b2",
+          "fenBefore": "3n4/8/1R6/8/4k3/K7/8/8 w - - 14 8",
+          "fenAfter": "3n4/8/1R6/8/4k3/8/1K6/8 b - - 15 8",
+          "coachText": "One more step. Play Kb2."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nf7",
+          "moveUci": "d8f7",
+          "fenBefore": "3n4/8/1R6/8/4k3/8/1K6/8 b - - 15 8",
+          "fenAfter": "8/5n2/1R6/8/4k3/8/1K6/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rb5",
+          "moveUci": "b6b5",
+          "fenBefore": "8/5n2/1R6/8/4k3/8/1K6/8 w - - 16 9",
+          "fenAfter": "8/5n2/8/1R6/4k3/8/1K6/8 b - - 17 9",
+          "coachText": "Repositioning again. Play Rb5."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Nd6",
+          "moveUci": "f7d6",
+          "fenBefore": "8/5n2/8/1R6/4k3/8/1K6/8 b - - 17 9",
+          "fenAfter": "8/8/3n4/1R6/4k3/8/1K6/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rb3",
+          "moveUci": "b5b3",
+          "fenBefore": "8/8/3n4/1R6/4k3/8/1K6/8 w - - 18 10",
+          "fenAfter": "8/8/3n4/8/4k3/1R6/1K6/8 b - - 19 10",
+          "coachText": "One more shift. Play Rb3."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Nf7",
+          "moveUci": "d6f7",
+          "fenBefore": "8/8/3n4/8/4k3/1R6/1K6/8 b - - 19 10",
+          "fenAfter": "8/5n2/8/8/4k3/1R6/1K6/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rb7",
+          "moveUci": "b3b7",
+          "fenBefore": "8/5n2/8/8/4k3/1R6/1K6/8 w - - 20 11",
+          "fenAfter": "8/1R3n2/8/8/4k3/8/1K6/8 b - - 21 11",
+          "coachText": "Continuing to probe. Play Rb7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "f7e5",
+          "fenBefore": "8/1R3n2/8/8/4k3/8/1K6/8 b - - 21 11",
+          "fenAfter": "8/1R6/8/4n3/4k3/8/1K6/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rh7",
+          "moveUci": "b7h7",
+          "fenBefore": "8/1R6/8/4n3/4k3/8/1K6/8 w - - 22 12",
+          "fenAfter": "8/7R/8/4n3/4k3/8/1K6/8 b - - 23 12",
+          "coachText": "Still nothing works — the shelter holds. Play Rh7."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Nf3",
+          "moveUci": "e5f3",
+          "fenBefore": "8/7R/8/4n3/4k3/8/1K6/8 b - - 23 12",
+          "fenAfter": "8/7R/8/8/4k3/5n2/1K6/8 w - - 24 13",
+          "coachText": "One more shuffle, still never straying far from its king. Play Nf3."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-d8-rook-f1--5",
+      "name": "Level 5 — The Patient Knight Shelter",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
+      "distinctnessNote": "king d5, knight e5, White king d8, rook f1 (draw for White)",
+      "startFen": "3K4/8/8/3kn3/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "f1d1",
+          "fenBefore": "3K4/8/8/3kn3/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "3K4/8/8/3kn3/8/8/8/3R4 b - - 1 1",
+          "coachText": "Check, testing the shelter. Play Rd1+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "3K4/8/8/3kn3/8/8/8/3R4 b - - 1 1",
+          "fenAfter": "3K4/8/4k3/4n3/8/8/8/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2",
+          "moveUci": "d1d2",
+          "fenBefore": "3K4/8/4k3/4n3/8/8/8/3R4 w - - 2 2",
+          "fenAfter": "3K4/8/4k3/4n3/8/8/3R4/8 b - - 3 2",
+          "coachText": "Repositioning. Play Rd2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "3K4/8/4k3/4n3/8/8/3R4/8 b - - 3 2",
+          "fenAfter": "3K4/8/5k2/4n3/8/8/3R4/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3K4/8/5k2/4n3/8/8/3R4/8 w - - 4 3",
+          "fenAfter": "8/2K5/5k2/4n3/8/8/3R4/8 b - - 5 3",
+          "coachText": "Bringing the king across. Play Kc7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/2K5/5k2/4n3/8/8/3R4/8 b - - 5 3",
+          "fenAfter": "8/2K5/4k3/4n3/8/8/3R4/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd8",
+          "moveUci": "d2d8",
+          "fenBefore": "8/2K5/4k3/4n3/8/8/3R4/8 w - - 6 4",
+          "fenAfter": "3R4/2K5/4k3/4n3/8/8/8/8 b - - 7 4",
+          "coachText": "One more shift. Play Rd8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ng6",
+          "moveUci": "e5g6",
+          "fenBefore": "3R4/2K5/4k3/4n3/8/8/8/8 b - - 7 4",
+          "fenAfter": "3R4/2K5/4k1n1/8/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "d8d1",
+          "fenBefore": "3R4/2K5/4k1n1/8/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/2K5/4k1n1/8/8/8/8/3R4 b - - 9 5",
+          "coachText": "Repositioning again. Play Rd1."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/2K5/4k1n1/8/8/8/8/3R4 b - - 9 5",
+          "fenAfter": "8/2K5/6n1/5k2/8/8/8/3R4 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "d1g1",
+          "fenBefore": "8/2K5/6n1/5k2/8/8/8/3R4 w - - 10 6",
+          "fenAfter": "8/2K5/6n1/5k2/8/8/8/6R1 b - - 11 6",
+          "coachText": "One more shift. Play Rg1."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "g6e5",
+          "fenBefore": "8/2K5/6n1/5k2/8/8/8/6R1 b - - 11 6",
+          "fenAfter": "8/2K5/8/4nk2/8/8/8/6R1 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "g1c1",
+          "fenBefore": "8/2K5/8/4nk2/8/8/8/6R1 w - - 12 7",
+          "fenAfter": "8/2K5/8/4nk2/8/8/8/2R5 b - - 13 7",
+          "coachText": "Continuing to probe. Play Rc1."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Nf3",
+          "moveUci": "e5f3",
+          "fenBefore": "8/2K5/8/4nk2/8/8/8/2R5 b - - 13 7",
+          "fenAfter": "8/2K5/8/5k2/8/5n2/8/2R5 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "8/2K5/8/5k2/8/5n2/8/2R5 w - - 14 8",
+          "fenAfter": "8/8/3K4/5k2/8/5n2/8/2R5 b - - 15 8",
+          "coachText": "One more step for the king. Play Kd6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/3K4/5k2/8/5n2/8/2R5 b - - 15 8",
+          "fenAfter": "8/8/3K4/8/4k3/5n2/8/2R5 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "c1b1",
+          "fenBefore": "8/8/3K4/8/4k3/5n2/8/2R5 w - - 16 9",
+          "fenAfter": "8/8/3K4/8/4k3/5n2/8/1R6 b - - 17 9",
+          "coachText": "Repositioning once more. Play Rb1."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Nd4",
+          "moveUci": "f3d4",
+          "fenBefore": "8/8/3K4/8/4k3/5n2/8/1R6 b - - 17 9",
+          "fenAfter": "8/8/3K4/8/3nk3/8/8/1R6 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "b1b8",
+          "fenBefore": "8/8/3K4/8/3nk3/8/8/1R6 w - - 18 10",
+          "fenAfter": "1R6/8/3K4/8/3nk3/8/8/8 b - - 19 10",
+          "coachText": "One more shift. Play Rb8."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Nc2",
+          "moveUci": "d4c2",
+          "fenBefore": "1R6/8/3K4/8/3nk3/8/8/8 b - - 19 10",
+          "fenAfter": "1R6/8/3K4/8/4k3/8/2n5/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1R6/8/3K4/8/4k3/8/2n5/8 w - - 20 11",
+          "fenAfter": "2R5/8/3K4/8/4k3/8/2n5/8 b - - 21 11",
+          "coachText": "Continuing. Play Rc8."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ne3",
+          "moveUci": "c2e3",
+          "fenBefore": "2R5/8/3K4/8/4k3/8/2n5/8 b - - 21 11",
+          "fenAfter": "2R5/8/3K4/8/4k3/4n3/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rc6",
+          "moveUci": "c8c6",
+          "fenBefore": "2R5/8/3K4/8/4k3/4n3/8/8 w - - 22 12",
+          "fenAfter": "8/8/2RK4/8/4k3/4n3/8/8 b - - 23 12",
+          "coachText": "Still no way through. Play Rc6."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/2RK4/8/4k3/4n3/8/8 b - - 23 12",
+          "fenAfter": "8/8/2RK4/8/3k4/4n3/8/8 w - - 24 13",
+          "coachText": "The king keeps the knight covered no matter which square White's rook aims at. Play Kd4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-d8-rook-b1--6",
+      "name": "Level 6 — The Distant Knight Shelter",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
+      "distinctnessNote": "king d5, knight e5, White king d8, rook b1 (draw for White)",
+      "startFen": "3K4/8/8/3kn3/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "b1c1",
+          "fenBefore": "3K4/8/8/3kn3/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "3K4/8/8/3kn3/8/8/8/2R5 b - - 1 1",
+          "coachText": "Repositioning. Play Rc1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Nd3",
+          "moveUci": "e5d3",
+          "fenBefore": "3K4/8/8/3kn3/8/8/8/2R5 b - - 1 1",
+          "fenAfter": "3K4/8/8/3k4/8/3n4/8/2R5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "c1b1",
+          "fenBefore": "3K4/8/8/3k4/8/3n4/8/2R5 w - - 2 2",
+          "fenAfter": "3K4/8/8/3k4/8/3n4/8/1R6 b - - 3 2",
+          "coachText": "One more shift. Play Rb1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "3K4/8/8/3k4/8/3n4/8/1R6 b - - 3 2",
+          "fenAfter": "3K4/8/8/8/4k3/3n4/8/1R6 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "b1g1",
+          "fenBefore": "3K4/8/8/8/4k3/3n4/8/1R6 w - - 4 3",
+          "fenAfter": "3K4/8/8/8/4k3/3n4/8/6R1 b - - 5 3",
+          "coachText": "Repositioning again. Play Rg1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "d3e5",
+          "fenBefore": "3K4/8/8/8/4k3/3n4/8/6R1 b - - 5 3",
+          "fenAfter": "3K4/8/8/4n3/4k3/8/8/6R1 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3K4/8/8/4n3/4k3/8/8/6R1 w - - 6 4",
+          "fenAfter": "2K5/8/8/4n3/4k3/8/8/6R1 b - - 7 4",
+          "coachText": "Bringing the king across. Play Kc8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "2K5/8/8/4n3/4k3/8/8/6R1 b - - 7 4",
+          "fenAfter": "2K5/8/8/4n3/5k2/8/8/6R1 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "g1a1",
+          "fenBefore": "2K5/8/8/4n3/5k2/8/8/6R1 w - - 8 5",
+          "fenAfter": "2K5/8/8/4n3/5k2/8/8/R7 b - - 9 5",
+          "coachText": "One more shift. Play Ra1."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Nf3",
+          "moveUci": "e5f3",
+          "fenBefore": "2K5/8/8/4n3/5k2/8/8/R7 b - - 9 5",
+          "fenAfter": "2K5/8/8/8/5k2/5n2/8/R7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "2K5/8/8/8/5k2/5n2/8/R7 w - - 10 6",
+          "fenAfter": "8/3K4/8/8/5k2/5n2/8/R7 b - - 11 6",
+          "coachText": "One more step for the king. Play Kd7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/3K4/8/8/5k2/5n2/8/R7 b - - 11 6",
+          "fenAfter": "8/3K4/8/8/4k3/5n2/8/R7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ra7",
+          "moveUci": "a1a7",
+          "fenBefore": "8/3K4/8/8/4k3/5n2/8/R7 w - - 12 7",
+          "fenAfter": "8/R2K4/8/8/4k3/5n2/8/8 b - - 13 7",
+          "coachText": "Repositioning once more. Play Ra7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Nh2",
+          "moveUci": "f3h2",
+          "fenBefore": "8/R2K4/8/8/4k3/5n2/8/8 b - - 13 7",
+          "fenAfter": "8/R2K4/8/8/4k3/8/7n/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/R2K4/8/8/4k3/8/7n/8 w - - 14 8",
+          "fenAfter": "8/R7/2K5/8/4k3/8/7n/8 b - - 15 8",
+          "coachText": "Continuing. Play Kc6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nf1",
+          "moveUci": "h2f1",
+          "fenBefore": "8/R7/2K5/8/4k3/8/7n/8 b - - 15 8",
+          "fenAfter": "8/R7/2K5/8/4k3/8/8/5n2 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/R7/2K5/8/4k3/8/8/5n2 w - - 16 9",
+          "fenAfter": "8/R7/3K4/8/4k3/8/8/5n2 b - - 17 9",
+          "coachText": "One more step. Play Kd6."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ne3",
+          "moveUci": "f1e3",
+          "fenBefore": "8/R7/3K4/8/4k3/8/8/5n2 b - - 17 9",
+          "fenAfter": "8/R7/3K4/8/4k3/4n3/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rh7",
+          "moveUci": "a7h7",
+          "fenBefore": "8/R7/3K4/8/4k3/4n3/8/8 w - - 18 10",
+          "fenAfter": "8/7R/3K4/8/4k3/4n3/8/8 b - - 19 10",
+          "coachText": "Repositioning again. Play Rh7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ng2",
+          "moveUci": "e3g2",
+          "fenBefore": "8/7R/3K4/8/4k3/4n3/8/8 b - - 19 10",
+          "fenAfter": "8/7R/3K4/8/4k3/8/6n1/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rh5",
+          "moveUci": "h7h5",
+          "fenBefore": "8/7R/3K4/8/4k3/8/6n1/8 w - - 20 11",
+          "fenAfter": "8/8/3K4/7R/4k3/8/6n1/8 b - - 21 11",
+          "coachText": "One more shift. Play Rh5."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ne3",
+          "moveUci": "g2e3",
+          "fenBefore": "8/8/3K4/7R/4k3/8/6n1/8 b - - 21 11",
+          "fenAfter": "8/8/3K4/7R/4k3/4n3/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "h5h1",
+          "fenBefore": "8/8/3K4/7R/4k3/4n3/8/8 w - - 22 12",
+          "fenAfter": "8/8/3K4/8/4k3/4n3/8/7R b - - 23 12",
+          "coachText": "Still nothing works. Play Rh1."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Nf5+",
+          "moveUci": "e3f5",
+          "fenBefore": "8/8/3K4/8/4k3/4n3/8/7R b - - 23 12",
+          "fenAfter": "8/8/3K4/5n2/4k3/8/8/7R w - - 24 13",
+          "coachText": "Check, and the knight still has its king close enough to matter. Play Nf5+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-d2-rook-f1--7",
+      "name": "Level 7 — The Narrow Knight Shelter",
+      "techniqueSummary": "Only one plan actually works in this knight shelter — everything else misses.",
+      "distinctnessNote": "king d5, knight e5, White king d2, rook f1 (draw for White)",
+      "startFen": "8/8/8/3kn3/8/8/3K4/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/3kn3/8/8/3K4/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/3kn3/8/4K3/8/5R2 b - - 1 1",
+          "coachText": "Bringing the king in first. Play Ke3."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "e5c6",
+          "fenBefore": "8/8/8/3kn3/8/4K3/8/5R2 b - - 1 1",
+          "fenAfter": "8/8/2n5/3k4/8/4K3/8/5R2 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "f1a1",
+          "fenBefore": "8/8/2n5/3k4/8/4K3/8/5R2 w - - 2 2",
+          "fenAfter": "8/8/2n5/3k4/8/4K3/8/R7 b - - 3 2",
+          "coachText": "Repositioning the rook. Play Ra1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Nb4",
+          "moveUci": "c6b4",
+          "fenBefore": "8/8/2n5/3k4/8/4K3/8/R7 b - - 3 2",
+          "fenAfter": "8/8/8/3k4/1n6/4K3/8/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra7",
+          "moveUci": "a1a7",
+          "fenBefore": "8/8/8/3k4/1n6/4K3/8/R7 w - - 4 3",
+          "fenAfter": "8/R7/8/3k4/1n6/4K3/8/8 b - - 5 3",
+          "coachText": "One more shift. Play Ra7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "b4c6",
+          "fenBefore": "8/R7/8/3k4/1n6/4K3/8/8 b - - 5 3",
+          "fenAfter": "8/R7/2n5/3k4/8/4K3/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a7a3",
+          "fenBefore": "8/R7/2n5/3k4/8/4K3/8/8 w - - 6 4",
+          "fenAfter": "8/8/2n5/3k4/8/R3K3/8/8 b - - 7 4",
+          "coachText": "Repositioning again. Play Ra3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "c6e5",
+          "fenBefore": "8/8/2n5/3k4/8/R3K3/8/8 b - - 7 4",
+          "fenAfter": "8/8/8/3kn3/8/R3K3/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/3kn3/8/R3K3/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/3kn3/8/1R2K3/8/8 b - - 9 5",
+          "coachText": "One more shift. Play Rb3."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/8/3kn3/8/1R2K3/8/8 b - - 9 5",
+          "fenAfter": "8/8/3k4/4n3/8/1R2K3/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e3f4",
+          "fenBefore": "8/8/3k4/4n3/8/1R2K3/8/8 w - - 10 6",
+          "fenAfter": "8/8/3k4/4n3/5K2/1R6/8/8 b - - 11 6",
+          "coachText": "One more step for the king. Play Kf4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ng6+",
+          "moveUci": "e5g6",
+          "fenBefore": "8/8/3k4/4n3/5K2/1R6/8/8 b - - 11 6",
+          "fenAfter": "8/8/3k2n1/8/5K2/1R6/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/3k2n1/8/5K2/1R6/8/8 w - - 12 7",
+          "fenAfter": "8/8/3k2n1/8/4K3/1R6/8/8 b - - 13 7",
+          "coachText": "Continuing. Play Ke4."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ne5",
+          "moveUci": "g6e5",
+          "fenBefore": "8/8/3k2n1/8/4K3/1R6/8/8 b - - 13 7",
+          "fenAfter": "8/8/3k4/4n3/4K3/1R6/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb7",
+          "moveUci": "b3b7",
+          "fenBefore": "8/8/3k4/4n3/4K3/1R6/8/8 w - - 14 8",
+          "fenAfter": "8/1R6/3k4/4n3/4K3/8/8/8 b - - 15 8",
+          "coachText": "Repositioning once more. Play Rb7."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "e5c6",
+          "fenBefore": "8/1R6/3k4/4n3/4K3/8/8/8 b - - 15 8",
+          "fenAfter": "8/1R6/2nk4/8/4K3/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "b7f7",
+          "fenBefore": "8/1R6/2nk4/8/4K3/8/8/8 w - - 16 9",
+          "fenAfter": "8/5R2/2nk4/8/4K3/8/8/8 b - - 17 9",
+          "coachText": "One more shift. Play Rf7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/5R2/2nk4/8/4K3/8/8/8 b - - 17 9",
+          "fenAfter": "8/5R2/2n1k3/8/4K3/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rf3",
+          "moveUci": "f7f3",
+          "fenBefore": "8/5R2/2n1k3/8/4K3/8/8/8 w - - 18 10",
+          "fenAfter": "8/8/2n1k3/8/4K3/5R2/8/8 b - - 19 10",
+          "coachText": "Continuing to probe. Play Rf3."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ne7",
+          "moveUci": "c6e7",
+          "fenBefore": "8/8/2n1k3/8/4K3/5R2/8/8 b - - 19 10",
+          "fenAfter": "8/4n3/4k3/8/4K3/5R2/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rd3",
+          "moveUci": "f3d3",
+          "fenBefore": "8/4n3/4k3/8/4K3/5R2/8/8 w - - 20 11",
+          "fenAfter": "8/4n3/4k3/8/4K3/3R4/8/8 b - - 21 11",
+          "coachText": "One more shift. Play Rd3."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "e7c6",
+          "fenBefore": "8/4n3/4k3/8/4K3/3R4/8/8 b - - 21 11",
+          "fenAfter": "8/8/2n1k3/8/4K3/3R4/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "d3a3",
+          "fenBefore": "8/8/2n1k3/8/4K3/3R4/8/8 w - - 22 12",
+          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 23 12",
+          "coachText": "Still no crack in the shelter. Play Ra3."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/2n1k3/8/4K3/R7/8/8 b - - 23 12",
+          "fenAfter": "8/8/2nk4/8/4K3/R7/8/8 w - - 24 13",
+          "coachText": "Continuing to shadow the knight with the king. Play Kd6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-e5-white-king-d2-rook-b1--8",
+      "name": "Level 8 — The Wide Knight Shelter",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
+      "distinctnessNote": "king d5, knight e5, White king d2, rook b1 (draw for White)",
+      "startFen": "8/8/8/3kn3/8/8/3K4/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/3kn3/8/8/3K4/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/3kn3/8/4K3/8/1R6 b - - 1 1",
+          "coachText": "Bringing the king in. Play Ke3."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/8/8/3kn3/8/4K3/8/1R6 b - - 1 1",
+          "fenAfter": "8/8/2k5/4n3/8/4K3/8/1R6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/2k5/4n3/8/4K3/8/1R6 w - - 2 2",
+          "fenAfter": "8/8/2k5/4n3/8/4K3/8/2R5 b - - 3 2",
+          "coachText": "Check, testing the shelter. Play Rc1+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2k5/4n3/8/4K3/8/2R5 b - - 3 2",
+          "fenAfter": "8/8/3k4/4n3/8/4K3/8/2R5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "c1g1",
+          "fenBefore": "8/8/3k4/4n3/8/4K3/8/2R5 w - - 4 3",
+          "fenAfter": "8/8/3k4/4n3/8/4K3/8/6R1 b - - 5 3",
+          "coachText": "Repositioning. Play Rg1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/3k4/4n3/8/4K3/8/6R1 b - - 5 3",
+          "fenAfter": "8/8/2k5/4n3/8/4K3/8/6R1 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "8/8/2k5/4n3/8/4K3/8/6R1 w - - 6 4",
+          "fenAfter": "8/8/2k5/4n3/4K3/8/8/6R1 b - - 7 4",
+          "coachText": "One more step for the king. Play Ke4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2k5/4n3/4K3/8/8/6R1 b - - 7 4",
+          "fenAfter": "8/8/3k4/4n3/4K3/8/8/6R1 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "g1d1",
+          "fenBefore": "8/8/3k4/4n3/4K3/8/8/6R1 w - - 8 5",
+          "fenAfter": "8/8/3k4/4n3/4K3/8/8/3R4 b - - 9 5",
+          "coachText": "Check again. Play Rd1+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/8/3k4/4n3/4K3/8/8/3R4 b - - 9 5",
+          "fenAfter": "8/8/4k3/4n3/4K3/8/8/3R4 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "d1e1",
+          "fenBefore": "8/8/4k3/4n3/4K3/8/8/3R4 w - - 10 6",
+          "fenAfter": "8/8/4k3/4n3/4K3/8/8/4R3 b - - 11 6",
+          "coachText": "Repositioning once more. Play Re1."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "e5c6",
+          "fenBefore": "8/8/4k3/4n3/4K3/8/8/4R3 b - - 11 6",
+          "fenAfter": "8/8/2n1k3/8/4K3/8/8/4R3 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "e1f1",
+          "fenBefore": "8/8/2n1k3/8/4K3/8/8/4R3 w - - 12 7",
+          "fenAfter": "8/8/2n1k3/8/4K3/8/8/5R2 b - - 13 7",
+          "coachText": "One more shift. Play Rf1."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ne7",
+          "moveUci": "c6e7",
+          "fenBefore": "8/8/2n1k3/8/4K3/8/8/5R2 b - - 13 7",
+          "fenAfter": "8/4n3/4k3/8/4K3/8/8/5R2 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "f1a1",
+          "fenBefore": "8/4n3/4k3/8/4K3/8/8/5R2 w - - 14 8",
+          "fenAfter": "8/4n3/4k3/8/4K3/8/8/R7 b - - 15 8",
+          "coachText": "Continuing. Play Ra1."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "e7c6",
+          "fenBefore": "8/4n3/4k3/8/4K3/8/8/R7 b - - 15 8",
+          "fenAfter": "8/8/2n1k3/8/4K3/8/8/R7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ra6",
+          "moveUci": "a1a6",
+          "fenBefore": "8/8/2n1k3/8/4K3/8/8/R7 w - - 16 9",
+          "fenAfter": "8/8/R1n1k3/8/4K3/8/8/8 b - - 17 9",
+          "coachText": "One more shift. Play Ra6."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/R1n1k3/8/4K3/8/8/8 b - - 17 9",
+          "fenAfter": "8/3k4/R1n5/8/4K3/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "a6a8",
+          "fenBefore": "8/3k4/R1n5/8/4K3/8/8/8 w - - 18 10",
+          "fenAfter": "R7/3k4/2n5/8/4K3/8/8/8 b - - 19 10",
+          "coachText": "Repositioning again. Play Ra8."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "R7/3k4/2n5/8/4K3/8/8/8 b - - 19 10",
+          "fenAfter": "R7/8/2n1k3/8/4K3/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a8a3",
+          "fenBefore": "R7/8/2n1k3/8/4K3/8/8/8 w - - 20 11",
+          "fenAfter": "8/8/2n1k3/8/4K3/R7/8/8 b - - 21 11",
+          "coachText": "One more shift. Play Ra3."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/2n1k3/8/4K3/R7/8/8 b - - 21 11",
+          "fenAfter": "8/8/2nk4/8/4K3/R7/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/2nk4/8/4K3/R7/8/8 w - - 22 12",
+          "fenAfter": "8/8/2nk4/5K2/8/R7/8/8 b - - 23 12",
+          "coachText": "Still nothing works — bring the king across instead. Play Kf5."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d6d5",
+          "fenBefore": "8/8/2nk4/5K2/8/R7/8/8 b - - 23 12",
+          "fenAfter": "8/8/2n5/3k1K2/8/R7/8/8 w - - 24 13",
+          "coachText": "The king and knight stay paired up, same idea as always. Play Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-c5-white-king-g5-rook-f1--9",
+      "name": "Level 9 — The Hidden Knight Shelter",
+      "techniqueSummary": "The idea behind this knight shelter isn't obvious at first glance.",
+      "distinctnessNote": "king d5, knight c5, White king g5, rook f1 (draw for White)",
+      "startFen": "8/8/8/2nk2K1/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g5f5",
+          "fenBefore": "8/8/8/2nk2K1/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/2nk1K2/8/8/8/5R2 b - - 1 1",
+          "coachText": "Bringing the king in. Play Kf5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Nb3",
+          "moveUci": "c5b3",
+          "fenBefore": "8/8/8/2nk1K2/8/8/8/5R2 b - - 1 1",
+          "fenAfter": "8/8/8/3k1K2/8/1n6/8/5R2 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "f1d1",
+          "fenBefore": "8/8/8/3k1K2/8/1n6/8/5R2 w - - 2 2",
+          "fenAfter": "8/8/8/3k1K2/8/1n6/8/3R4 b - - 3 2",
+          "coachText": "Check, testing the shelter. Play Rd1+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Nd4+",
+          "moveUci": "b3d4",
+          "fenBefore": "8/8/8/3k1K2/8/1n6/8/3R4 b - - 3 2",
+          "fenAfter": "8/8/8/3k1K2/3n4/8/8/3R4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/8/8/3k1K2/3n4/8/8/3R4 w - - 4 3",
+          "fenAfter": "8/8/8/3k4/3n1K2/8/8/3R4 b - - 5 3",
+          "coachText": "One more step. Play Kf4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/8/3k4/3n1K2/8/8/3R4 b - - 5 3",
+          "fenAfter": "8/8/8/8/2kn1K2/8/8/3R4 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/8/8/2kn1K2/8/8/3R4 w - - 6 4",
+          "fenAfter": "8/8/8/8/2knK3/8/8/3R4 b - - 7 4",
+          "coachText": "Continuing. Play Ke4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Nc6",
+          "moveUci": "d4c6",
+          "fenBefore": "8/8/8/8/2knK3/8/8/3R4 b - - 7 4",
+          "fenAfter": "8/8/2n5/8/2k1K3/8/8/3R4 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/2n5/8/2k1K3/8/8/3R4 w - - 8 5",
+          "fenAfter": "8/8/2n5/8/2k1K3/8/3R4/8 b - - 9 5",
+          "coachText": "Repositioning. Play Rd2."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Na5",
+          "moveUci": "c6a5",
+          "fenBefore": "8/8/2n5/8/2k1K3/8/3R4/8 b - - 9 5",
+          "fenAfter": "8/8/8/n7/2k1K3/8/3R4/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/n7/2k1K3/8/3R4/8 w - - 10 6",
+          "fenAfter": "8/8/8/n7/2k1K3/8/2R5/8 b - - 11 6",
+          "coachText": "Check again. Play Rc2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/8/n7/2k1K3/8/2R5/8 b - - 11 6",
+          "fenAfter": "8/8/8/n7/1k2K3/8/2R5/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "c2c8",
+          "fenBefore": "8/8/8/n7/1k2K3/8/2R5/8 w - - 12 7",
+          "fenAfter": "2R5/8/8/n7/1k2K3/8/8/8 b - - 13 7",
+          "coachText": "Repositioning once more. Play Rc8."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "2R5/8/8/n7/1k2K3/8/8/8 b - - 13 7",
+          "fenAfter": "2R5/8/8/nk6/4K3/8/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "c8c1",
+          "fenBefore": "2R5/8/8/nk6/4K3/8/8/8 w - - 14 8",
+          "fenAfter": "8/8/8/nk6/4K3/8/8/2R5 b - - 15 8",
+          "coachText": "One more shift. Play Rc1."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/8/8/nk6/4K3/8/8/2R5 b - - 15 8",
+          "fenAfter": "8/8/8/n7/1k2K3/8/8/2R5 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/8/n7/1k2K3/8/8/2R5 w - - 16 9",
+          "fenAfter": "8/8/8/n7/1k3K2/8/8/2R5 b - - 17 9",
+          "coachText": "One more step for the king. Play Kf4."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Nb3",
+          "moveUci": "a5b3",
+          "fenBefore": "8/8/8/n7/1k3K2/8/8/2R5 b - - 17 9",
+          "fenAfter": "8/8/8/8/1k3K2/1n6/8/2R5 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rc2",
+          "moveUci": "c1c2",
+          "fenBefore": "8/8/8/8/1k3K2/1n6/8/2R5 w - - 18 10",
+          "fenAfter": "8/8/8/8/1k3K2/1n6/2R5/8 b - - 19 10",
+          "coachText": "Repositioning again. Play Rc2."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Nc5",
+          "moveUci": "b3c5",
+          "fenBefore": "8/8/8/8/1k3K2/1n6/2R5/8 b - - 19 10",
+          "fenAfter": "8/8/8/2n5/1k3K2/8/2R5/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "8/8/8/2n5/1k3K2/8/2R5/8 w - - 20 11",
+          "fenAfter": "8/8/8/2n1K3/1k6/8/2R5/8 b - - 21 11",
+          "coachText": "One more step. Play Ke5."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Nb3",
+          "moveUci": "c5b3",
+          "fenBefore": "8/8/8/2n1K3/1k6/8/2R5/8 b - - 21 11",
+          "fenAfter": "8/8/8/4K3/1k6/1n6/2R5/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/8/4K3/1k6/1n6/2R5/8 w - - 22 12",
+          "fenAfter": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12",
+          "coachText": "Still no way through — the shelter holds. Play Kd5."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/3K4/1k6/1n6/2R5/8 b - - 23 12",
+          "fenAfter": "8/8/8/1k1K4/8/1n6/2R5/8 w - - 24 13",
+          "coachText": "One more step for the king, keeping the knight safe. Play Kb5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "draw-king-d5-knight-c5-white-king-g5-rook-b1--10",
+      "name": "Level 10 — The Bold Knight Shelter",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
+      "distinctnessNote": "king d5, knight c5, White king g5, rook b1 (draw for White)",
+      "startFen": "8/8/8/2nk2K1/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "b1e1",
+          "fenBefore": "8/8/8/2nk2K1/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/2nk2K1/8/8/8/4R3 b - - 1 1",
+          "coachText": "Repositioning. Play Re1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/2nk2K1/8/8/8/4R3 b - - 1 1",
+          "fenAfter": "8/8/8/2n3K1/3k4/8/8/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "e1e5",
+          "fenBefore": "8/8/8/2n3K1/3k4/8/8/4R3 w - - 2 2",
+          "fenAfter": "8/8/8/2n1R1K1/3k4/8/8/8 b - - 3 2",
+          "coachText": "One more shift. Play Re5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Nb3",
+          "moveUci": "c5b3",
+          "fenBefore": "8/8/8/2n1R1K1/3k4/8/8/8 b - - 3 2",
+          "fenAfter": "8/8/8/4R1K1/3k4/1n6/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc5",
+          "moveUci": "e5c5",
+          "fenBefore": "8/8/8/4R1K1/3k4/1n6/8/8 w - - 4 3",
+          "fenAfter": "8/8/8/2R3K1/3k4/1n6/8/8 b - - 5 3",
+          "coachText": "Repositioning again. Play Rc5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kxc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/8/8/2R3K1/3k4/1n6/8/8 b - - 5 3",
+          "fenAfter": "8/8/8/2k3K1/8/1n6/8/8 w - - 0 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-d8-rook-b1--8",
+      "name": "Level 11 — The Steady Knight Cutoff",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
+      "distinctnessNote": "king d5, knight h5, White king d8, rook b1 (win for White)",
+      "startFen": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "3K4/8/8/3k3n/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
+          "coachText": "This time the knight's far from its own king — check first. Play Rb5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "3K4/8/8/1R1k3n/8/8/8/8 b - - 1 1",
+          "fenAfter": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxh5",
+          "moveUci": "b5h5",
+          "fenBefore": "3K4/8/2k5/1R5n/8/8/8/8 w - - 2 2",
+          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2",
+          "coachText": "With the knight undefended, simply take it. Play Rxh5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "3K4/8/2k5/7R/8/8/8/8 b - - 0 2",
+          "fenAfter": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3K4/8/1k6/7R/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3",
+          "coachText": "Bringing the king in to help finish. Play Kd7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/3K4/1k6/7R/8/8/8/8 b - - 2 3",
+          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "h5b5",
+          "fenBefore": "8/1k1K4/8/7R/8/8/8/8 w - - 3 4",
+          "fenAfter": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4",
+          "coachText": "Check, closing in. Play Rb5+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/1k1K4/8/1R6/8/8/8/8 b - - 4 4",
+          "fenAfter": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/3K4/k7/1R6/8/8/8/8 w - - 5 5",
+          "fenAfter": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5",
+          "coachText": "One more step. Play Kc6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/k1K5/1R6/8/8/8/8 b - - 6 5",
+          "fenAfter": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "b5b1",
+          "fenBefore": "8/k7/2K5/1R6/8/8/8/8 w - - 7 6",
+          "fenAfter": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6",
+          "coachText": "Repositioning for the mating net. Play Rb1."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/2K5/8/8/8/8/1R6 b - - 8 6",
+          "fenAfter": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "k7/8/2K5/8/8/8/8/1R6 w - - 9 7",
+          "fenAfter": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7",
+          "coachText": "One more step. Play Kc7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/2K5/8/8/8/8/8/1R6 b - - 10 7",
+          "fenAfter": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra1#",
+          "moveUci": "b1a1",
+          "fenBefore": "8/k1K5/8/8/8/8/8/1R6 w - - 11 8",
+          "fenAfter": "8/k1K5/8/8/8/8/8/R7 b - - 12 8",
+          "coachText": "Checkmate. Play Ra1#."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-a8-white-king-d8-rook-b1--1",
+      "name": "Level 12 — The Sharp Knight Cutoff",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
+      "distinctnessNote": "king d5, knight a8, White king d8, rook b1 (win for White)",
+      "startFen": "n2K4/8/8/3k4/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "b1b8",
+          "fenBefore": "n2K4/8/8/3k4/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "nR1K4/8/8/3k4/8/8/8/8 b - - 1 1",
+          "coachText": "Repositioning toward the undefended knight. Play Rb8."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "nR1K4/8/8/3k4/8/8/8/8 b - - 1 1",
+          "fenAfter": "nR1K4/8/8/8/3k4/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxa8",
+          "moveUci": "b8a8",
+          "fenBefore": "nR1K4/8/8/8/3k4/8/8/8 w - - 2 2",
+          "fenAfter": "R2K4/8/8/8/3k4/8/8/8 b - - 0 2",
+          "coachText": "Taking it outright. Play Rxa8."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "R2K4/8/8/8/3k4/8/8/8 b - - 0 2",
+          "fenAfter": "R2K4/8/8/2k5/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "R2K4/8/8/2k5/8/8/8/8 w - - 1 3",
+          "fenAfter": "R7/2K5/8/2k5/8/8/8/8 b - - 2 3",
+          "coachText": "Bringing the king in. Play Kc7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "c5b4",
+          "fenBefore": "R7/2K5/8/2k5/8/8/8/8 b - - 2 3",
+          "fenAfter": "R7/2K5/8/8/1k6/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "c7d8",
+          "fenBefore": "R7/2K5/8/8/1k6/8/8/8 w - - 3 4",
+          "fenAfter": "R2K4/8/8/8/1k6/8/8/8 b - - 4 4",
+          "coachText": "One more step. Play Kd8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b4c3",
+          "fenBefore": "R2K4/8/8/8/1k6/8/8/8 b - - 4 4",
+          "fenAfter": "R2K4/8/8/8/8/2k5/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "a8b8",
+          "fenBefore": "R2K4/8/8/8/8/2k5/8/8 w - - 5 5",
+          "fenAfter": "1R1K4/8/8/8/8/2k5/8/8 b - - 6 5",
+          "coachText": "Repositioning the rook. Play Rb8."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "c3c4",
+          "fenBefore": "1R1K4/8/8/8/8/2k5/8/8 b - - 6 5",
+          "fenAfter": "1R1K4/8/8/8/2k5/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "b8b1",
+          "fenBefore": "1R1K4/8/8/8/2k5/8/8/8 w - - 7 6",
+          "fenAfter": "3K4/8/8/8/2k5/8/8/1R6 b - - 8 6",
+          "coachText": "One more shift. Play Rb1."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "c4d3",
+          "fenBefore": "3K4/8/8/8/2k5/8/8/1R6 b - - 8 6",
+          "fenAfter": "3K4/8/8/8/8/3k4/8/1R6 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "b1g1",
+          "fenBefore": "3K4/8/8/8/8/3k4/8/1R6 w - - 9 7",
+          "fenAfter": "3K4/8/8/8/8/3k4/8/6R1 b - - 10 7",
+          "coachText": "Repositioning again. Play Rg1."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d3d4",
+          "fenBefore": "3K4/8/8/8/8/3k4/8/6R1 b - - 10 7",
+          "fenAfter": "3K4/8/8/8/3k4/8/8/6R1 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rg5",
+          "moveUci": "g1g5",
+          "fenBefore": "3K4/8/8/8/3k4/8/8/6R1 w - - 11 8",
+          "fenAfter": "3K4/8/8/6R1/3k4/8/8/8 b - - 12 8",
+          "coachText": "One more shift. Play Rg5."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "3K4/8/8/6R1/3k4/8/8/8 b - - 12 8",
+          "fenAfter": "3K4/8/8/6R1/8/4k3/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3K4/8/8/6R1/8/4k3/8/8 w - - 13 9",
+          "fenAfter": "8/3K4/8/6R1/8/4k3/8/8 b - - 14 9",
+          "coachText": "One more step for the king. Play Kd7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e3f4",
+          "fenBefore": "8/3K4/8/6R1/8/4k3/8/8 b - - 14 9",
+          "fenAfter": "8/3K4/8/6R1/5k2/8/8/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "g5g1",
+          "fenBefore": "8/3K4/8/6R1/5k2/8/8/8 w - - 15 10",
+          "fenAfter": "8/3K4/8/8/5k2/8/8/6R1 b - - 16 10",
+          "coachText": "Repositioning once more. Play Rg1."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/3K4/8/8/5k2/8/8/6R1 b - - 16 10",
+          "fenAfter": "8/3K4/8/5k2/8/8/8/6R1 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "g1c1",
+          "fenBefore": "8/3K4/8/5k2/8/8/8/6R1 w - - 17 11",
+          "fenAfter": "8/3K4/8/5k2/8/8/8/2R5 b - - 18 11",
+          "coachText": "One more shift. Play Rc1."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/3K4/8/5k2/8/8/8/2R5 b - - 18 11",
+          "fenAfter": "8/3K4/8/4k3/8/8/8/2R5 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3K4/8/4k3/8/8/8/2R5 w - - 19 12",
+          "fenAfter": "8/4K3/8/4k3/8/8/8/2R5 b - - 20 12",
+          "coachText": "Continuing to close in. Play Ke7."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/4K3/8/4k3/8/8/8/2R5 b - - 20 12",
+          "fenAfter": "8/4K3/8/8/4k3/8/8/2R5 w - - 21 13",
+          "coachText": "The knight's already been cut off from its king, so White keeps tightening the net. Play Ke4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-a2-white-king-d2-rook-b1--2",
+      "name": "Level 13 — The Long Knight Cutoff",
+      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
+      "distinctnessNote": "king d5, knight a2, White king d2, rook b1 (win for White)",
+      "startFen": "8/8/8/3k4/8/8/n2K4/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/8/8/3k4/8/8/n2K4/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/3k4/8/8/nR1K4/8 b - - 1 1",
+          "coachText": "Repositioning toward the knight. Play Rb2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Nc3",
+          "moveUci": "a2c3",
+          "fenBefore": "8/8/8/3k4/8/8/nR1K4/8 b - - 1 1",
+          "fenAfter": "8/8/8/3k4/8/2n5/1R1K4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxc3",
+          "moveUci": "d2c3",
+          "fenBefore": "8/8/8/3k4/8/2n5/1R1K4/8 w - - 2 2",
+          "fenAfter": "8/8/8/3k4/8/2K5/1R6/8 b - - 0 2",
+          "coachText": "The king simply takes it. Play Kxc3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/8/3k4/8/2K5/1R6/8 b - - 0 2",
+          "fenAfter": "8/8/8/8/4k3/2K5/1R6/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/8/4k3/2K5/1R6/8 w - - 1 3",
+          "fenAfter": "8/8/8/8/4k3/8/1RK5/8 b - - 2 3",
+          "coachText": "Bringing the king in further. Play Kc2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/8/8/4k3/8/1RK5/8 b - - 2 3",
+          "fenAfter": "8/8/8/8/5k2/8/1RK5/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/5k2/8/1RK5/8 w - - 3 4",
+          "fenAfter": "8/8/8/8/5k2/8/R1K5/8 b - - 4 4",
+          "coachText": "Repositioning the rook. Play Ra2."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/8/8/5k2/8/R1K5/8 b - - 4 4",
+          "fenAfter": "8/8/8/8/4k3/8/R1K5/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/8/8/4k3/8/R1K5/8 w - - 5 5",
+          "fenAfter": "8/8/8/8/4k3/R7/2K5/8 b - - 6 5",
+          "coachText": "One more shift. Play Ra3."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/8/8/4k3/R7/2K5/8 b - - 6 5",
+          "fenAfter": "8/8/8/4k3/8/R7/2K5/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra6",
+          "moveUci": "a3a6",
+          "fenBefore": "8/8/8/4k3/8/R7/2K5/8 w - - 7 6",
+          "fenAfter": "8/8/R7/4k3/8/8/2K5/8 b - - 8 6",
+          "coachText": "Repositioning again. Play Ra6."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/R7/4k3/8/8/2K5/8 b - - 8 6",
+          "fenAfter": "8/8/R7/3k4/8/8/2K5/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg6",
+          "moveUci": "a6g6",
+          "fenBefore": "8/8/R7/3k4/8/8/2K5/8 w - - 9 7",
+          "fenAfter": "8/8/6R1/3k4/8/8/2K5/8 b - - 10 7",
+          "coachText": "One more shift. Play Rg6."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/8/6R1/3k4/8/8/2K5/8 b - - 10 7",
+          "fenAfter": "8/8/6R1/2k5/8/8/2K5/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "c2c3",
+          "fenBefore": "8/8/6R1/2k5/8/8/2K5/8 w - - 11 8",
+          "fenAfter": "8/8/6R1/2k5/8/2K5/8/8 b - - 12 8",
+          "coachText": "One more step for the king. Play Kc3."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c5d5",
+          "fenBefore": "8/8/6R1/2k5/8/2K5/8/8 b - - 12 8",
+          "fenAfter": "8/8/6R1/3k4/8/2K5/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/6R1/3k4/8/2K5/8/8 w - - 13 9",
+          "fenAfter": "8/6R1/8/3k4/8/2K5/8/8 b - - 14 9",
+          "coachText": "Repositioning once more. Play Rg7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/6R1/8/3k4/8/2K5/8/8 b - - 14 9",
+          "fenAfter": "8/6R1/8/8/4k3/2K5/8/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rc7",
+          "moveUci": "g7c7",
+          "fenBefore": "8/6R1/8/8/4k3/2K5/8/8 w - - 15 10",
+          "fenAfter": "8/2R5/8/8/4k3/2K5/8/8 b - - 16 10",
+          "coachText": "One more shift. Play Rc7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/2R5/8/8/4k3/2K5/8/8 b - - 16 10",
+          "fenAfter": "8/2R5/8/3k4/8/2K5/8/8 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rh7",
+          "moveUci": "c7h7",
+          "fenBefore": "8/2R5/8/3k4/8/2K5/8/8 w - - 17 11",
+          "fenAfter": "8/7R/8/3k4/8/2K5/8/8 b - - 18 11",
+          "coachText": "Continuing. Play Rh7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/7R/8/3k4/8/2K5/8/8 b - - 18 11",
+          "fenAfter": "8/7R/4k3/8/8/2K5/8/8 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "c3d3",
+          "fenBefore": "8/7R/4k3/8/8/2K5/8/8 w - - 19 12",
+          "fenAfter": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12",
+          "coachText": "One more step, closing in on the win. Play Kd3."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/7R/4k3/8/8/3K4/8/8 b - - 20 12",
+          "fenAfter": "8/7R/3k4/8/8/3K4/8/8 w - - 21 13",
+          "coachText": "Continuing to close in now that the knight's isolated. Play Kd6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-g5-rook-f1--3",
+      "name": "Level 14 — The Short Knight Cutoff",
+      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
+      "distinctnessNote": "king d5, knight h5, White king g5, rook f1 (win for White)",
+      "startFen": "8/8/8/3k2Kn/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "f1d1",
+          "fenBefore": "8/8/8/3k2Kn/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/3k2Kn/8/8/8/3R4 b - - 1 1",
+          "coachText": "Check, deflecting the king. Play Rd1+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/8/8/3k2Kn/8/8/8/3R4 b - - 1 1",
+          "fenAfter": "8/8/2k5/6Kn/8/8/8/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxh5",
+          "moveUci": "g5h5",
+          "fenBefore": "8/8/2k5/6Kn/8/8/8/3R4 w - - 2 2",
+          "fenAfter": "8/8/2k5/7K/8/8/8/3R4 b - - 0 2",
+          "coachText": "With the knight undefended, the king simply takes it. Play Kxh5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "8/8/2k5/7K/8/8/8/3R4 b - - 0 2",
+          "fenAfter": "8/1k6/8/7K/8/8/8/3R4 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "d1h1",
+          "fenBefore": "8/1k6/8/7K/8/8/8/3R4 w - - 1 3",
+          "fenAfter": "8/1k6/8/7K/8/8/8/7R b - - 2 3",
+          "coachText": "Repositioning the rook. Play Rh1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "b7b6",
+          "fenBefore": "8/1k6/8/7K/8/8/8/7R b - - 2 3",
+          "fenAfter": "8/8/1k6/7K/8/8/8/7R w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "h1h4",
+          "fenBefore": "8/8/1k6/7K/8/8/8/7R w - - 3 4",
+          "fenAfter": "8/8/1k6/7K/7R/8/8/8 b - - 4 4",
+          "coachText": "One more shift. Play Rh4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/8/1k6/7K/7R/8/8/8 b - - 4 4",
+          "fenAfter": "8/8/8/2k4K/7R/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/8/8/2k4K/7R/8/8/8 w - - 5 5",
+          "fenAfter": "8/8/8/2k4K/8/7R/8/8 b - - 6 5",
+          "coachText": "Continuing. Play Rh3."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/8/2k4K/8/7R/8/8 b - - 6 5",
+          "fenAfter": "8/8/8/7K/3k4/7R/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb3",
+          "moveUci": "h3b3",
+          "fenBefore": "8/8/8/7K/3k4/7R/8/8 w - - 7 6",
+          "fenAfter": "8/8/8/7K/3k4/1R6/8/8 b - - 8 6",
+          "coachText": "Repositioning again. Play Rb3."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/8/7K/3k4/1R6/8/8 b - - 8 6",
+          "fenAfter": "8/8/8/3k3K/8/1R6/8/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "h5g6",
+          "fenBefore": "8/8/8/3k3K/8/1R6/8/8 w - - 9 7",
+          "fenAfter": "8/8/6K1/3k4/8/1R6/8/8 b - - 10 7",
+          "coachText": "One more step for the king. Play Kg6."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/6K1/3k4/8/1R6/8/8 b - - 10 7",
+          "fenAfter": "8/8/6K1/4k3/8/1R6/8/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rg3",
+          "moveUci": "b3g3",
+          "fenBefore": "8/8/6K1/4k3/8/1R6/8/8 w - - 11 8",
+          "fenAfter": "8/8/6K1/4k3/8/6R1/8/8 b - - 12 8",
+          "coachText": "Repositioning once more. Play Rg3."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/8/6K1/4k3/8/6R1/8/8 b - - 12 8",
+          "fenAfter": "8/8/6K1/8/3k4/6R1/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rg2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/6K1/8/3k4/6R1/8/8 w - - 13 9",
+          "fenAfter": "8/8/6K1/8/3k4/8/6R1/8 b - - 14 9",
+          "coachText": "One more shift. Play Rg2."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/6K1/8/3k4/8/6R1/8 b - - 14 9",
+          "fenAfter": "8/8/6K1/4k3/8/8/6R1/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg5+",
+          "moveUci": "g2g5",
+          "fenBefore": "8/8/6K1/4k3/8/8/6R1/8 w - - 15 10",
+          "fenAfter": "8/8/6K1/4k1R1/8/8/8/8 b - - 16 10",
+          "coachText": "Check, tightening the net. Play Rg5+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/8/6K1/4k1R1/8/8/8/8 b - - 16 10",
+          "fenAfter": "8/8/6K1/6R1/3k4/8/8/8 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/6K1/6R1/3k4/8/8/8 w - - 17 11",
+          "fenAfter": "8/6K1/8/6R1/3k4/8/8/8 b - - 18 11",
+          "coachText": "One more step. Play Kg7."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "8/6K1/8/6R1/3k4/8/8/8 b - - 18 11",
+          "fenAfter": "8/6K1/8/6R1/8/4k3/8/8 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rb5",
+          "moveUci": "g5b5",
+          "fenBefore": "8/6K1/8/6R1/8/4k3/8/8 w - - 19 12",
+          "fenAfter": "8/6K1/8/1R6/8/4k3/8/8 b - - 20 12",
+          "coachText": "Repositioning, closing in on the win. Play Rb5."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e3d3",
+          "fenBefore": "8/6K1/8/1R6/8/4k3/8/8 b - - 20 12",
+          "fenAfter": "8/6K1/8/1R6/8/3k4/8/8 w - - 21 13",
+          "coachText": "One more step, closing the distance on the cut-off knight. Play Kd3."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-g5-rook-b1--4",
+      "name": "Level 15 — The Central Knight Cutoff",
+      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
+      "distinctnessNote": "king d5, knight h5, White king g5, rook b1 (win for White)",
+      "startFen": "8/8/8/3k2Kn/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kxh5",
+          "moveUci": "g5h5",
+          "fenBefore": "8/8/8/3k2Kn/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/3k3K/8/8/8/1R6 b - - 0 1",
+          "coachText": "The knight was undefended — the king simply takes it. Play Kxh5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/8/3k3K/8/8/8/1R6 b - - 0 1",
+          "fenAfter": "8/8/8/7K/4k3/8/8/1R6 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/8/8/7K/4k3/8/8/1R6 w - - 1 2",
+          "fenAfter": "8/8/8/7K/4k3/8/1R6/8 b - - 2 2",
+          "coachText": "Repositioning the rook. Play Rb2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/8/7K/4k3/8/1R6/8 b - - 2 2",
+          "fenAfter": "8/8/8/5k1K/8/8/1R6/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re2",
+          "moveUci": "b2e2",
+          "fenBefore": "8/8/8/5k1K/8/8/1R6/8 w - - 3 3",
+          "fenAfter": "8/8/8/5k1K/8/8/4R3/8 b - - 4 3",
+          "coachText": "One more shift. Play Re2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/8/8/5k1K/8/8/4R3/8 b - - 4 3",
+          "fenAfter": "8/8/8/7K/5k2/8/4R3/8 w - - 5 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Re8",
+          "moveUci": "e2e8",
+          "fenBefore": "8/8/8/7K/5k2/8/4R3/8 w - - 5 4",
+          "fenAfter": "4R3/8/8/7K/5k2/8/8/8 b - - 6 4",
+          "coachText": "Repositioning again. Play Re8."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "4R3/8/8/7K/5k2/8/8/8 b - - 6 4",
+          "fenAfter": "4R3/8/8/5k1K/8/8/8/8 w - - 7 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4R3/8/8/5k1K/8/8/8/8 w - - 7 5",
+          "fenAfter": "3R4/8/8/5k1K/8/8/8/8 b - - 8 5",
+          "coachText": "One more shift. Play Rd8."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f5e6",
+          "fenBefore": "3R4/8/8/5k1K/8/8/8/8 b - - 8 5",
+          "fenAfter": "3R4/8/4k3/7K/8/8/8/8 w - - 9 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "h5g4",
+          "fenBefore": "3R4/8/4k3/7K/8/8/8/8 w - - 9 6",
+          "fenAfter": "3R4/8/4k3/8/6K1/8/8/8 b - - 10 6",
+          "coachText": "One more step for the king. Play Kg4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "3R4/8/4k3/8/6K1/8/8/8 b - - 10 6",
+          "fenAfter": "3R4/8/8/4k3/6K1/8/8/8 w - - 11 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "d8a8",
+          "fenBefore": "3R4/8/8/4k3/6K1/8/8/8 w - - 11 7",
+          "fenAfter": "R7/8/8/4k3/6K1/8/8/8 b - - 12 7",
+          "coachText": "Repositioning once more. Play Ra8."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "R7/8/8/4k3/6K1/8/8/8 b - - 12 7",
+          "fenAfter": "R7/8/8/3k4/6K1/8/8/8 w - - 13 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re8",
+          "moveUci": "a8e8",
+          "fenBefore": "R7/8/8/3k4/6K1/8/8/8 w - - 13 8",
+          "fenAfter": "4R3/8/8/3k4/6K1/8/8/8 b - - 14 8",
+          "coachText": "One more shift. Play Re8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "4R3/8/8/3k4/6K1/8/8/8 b - - 14 8",
+          "fenAfter": "4R3/8/8/8/3k2K1/8/8/8 w - - 15 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rb8",
+          "moveUci": "e8b8",
+          "fenBefore": "4R3/8/8/8/3k2K1/8/8/8 w - - 15 9",
+          "fenAfter": "1R6/8/8/8/3k2K1/8/8/8 b - - 16 9",
+          "coachText": "Continuing. Play Rb8."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "1R6/8/8/8/3k2K1/8/8/8 b - - 16 9",
+          "fenAfter": "1R6/8/8/8/2k3K1/8/8/8 w - - 17 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rf8",
+          "moveUci": "b8f8",
+          "fenBefore": "1R6/8/8/8/2k3K1/8/8/8 w - - 17 10",
+          "fenAfter": "5R2/8/8/8/2k3K1/8/8/8 b - - 18 10",
+          "coachText": "One more shift. Play Rf8."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "c4d3",
+          "fenBefore": "5R2/8/8/8/2k3K1/8/8/8 b - - 18 10",
+          "fenAfter": "5R2/8/8/8/6K1/3k4/8/8 w - - 19 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f8f4",
+          "fenBefore": "5R2/8/8/8/6K1/3k4/8/8 w - - 19 11",
+          "fenAfter": "8/8/8/8/5RK1/3k4/8/8 b - - 20 11",
+          "coachText": "Repositioning again. Play Rf4."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d3e3",
+          "fenBefore": "8/8/8/8/5RK1/3k4/8/8 b - - 20 11",
+          "fenAfter": "8/8/8/8/5RK1/4k3/8/8 w - - 21 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/5RK1/4k3/8/8 w - - 21 12",
+          "fenAfter": "8/8/8/5K2/5R2/4k3/8/8 b - - 22 12",
+          "coachText": "One more step, closing in on the win. Play Kf5."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/5K2/5R2/4k3/8/8 b - - 22 12",
+          "fenAfter": "8/8/8/5K2/5R2/8/4k3/8 w - - 23 13",
+          "coachText": "Continuing to march the king in for the finish. Play Ke2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-a5-rook-f1--5",
+      "name": "Level 16 — The Flanking Knight Cutoff",
+      "techniqueSummary": "Go around the side instead of straight through the middle.",
+      "distinctnessNote": "king d5, knight h5, White king a5, rook f1 (win for White)",
+      "startFen": "8/8/8/K2k3n/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf5+",
+          "moveUci": "f1f5",
+          "fenBefore": "8/8/8/K2k3n/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "8/8/8/K2k1R1n/8/8/8/8 b - - 1 1",
+          "coachText": "Check, deflecting the king first. Play Rf5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/8/K2k1R1n/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/8/3k4/K4R1n/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxh5",
+          "moveUci": "f5h5",
+          "fenBefore": "8/8/3k4/K4R1n/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/3k4/K6R/8/8/8/8 b - - 0 2",
+          "coachText": "With the knight undefended, take it. Play Rxh5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/8/3k4/K6R/8/8/8/8 b - - 0 2",
+          "fenAfter": "8/8/4k3/K6R/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "h5h1",
+          "fenBefore": "8/8/4k3/K6R/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/8/4k3/K7/8/8/8/7R b - - 2 3",
+          "coachText": "Repositioning. Play Rh1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k3/K7/8/8/8/7R b - - 2 3",
+          "fenAfter": "8/8/8/K4k2/8/8/8/7R w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ka4",
+          "moveUci": "a5a4",
+          "fenBefore": "8/8/8/K4k2/8/8/8/7R w - - 3 4",
+          "fenAfter": "8/8/8/5k2/K7/8/8/7R b - - 4 4",
+          "coachText": "Bringing the king across. Play Ka4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "f5g5",
+          "fenBefore": "8/8/8/5k2/K7/8/8/7R b - - 4 4",
+          "fenAfter": "8/8/8/6k1/K7/8/8/7R w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/8/8/6k1/K7/8/8/7R w - - 5 5",
+          "fenAfter": "8/8/8/K5k1/8/8/8/7R b - - 6 5",
+          "coachText": "One more step. Play Ka5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/8/8/K5k1/8/8/8/7R b - - 6 5",
+          "fenAfter": "8/8/8/K7/6k1/8/8/7R w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "h1d1",
+          "fenBefore": "8/8/8/K7/6k1/8/8/7R w - - 7 6",
+          "fenAfter": "8/8/8/K7/6k1/8/8/3R4 b - - 8 6",
+          "coachText": "Repositioning again. Play Rd1."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "g4g5",
+          "fenBefore": "8/8/8/K7/6k1/8/8/3R4 b - - 8 6",
+          "fenAfter": "8/8/8/K5k1/8/8/8/3R4 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "d1f1",
+          "fenBefore": "8/8/8/K5k1/8/8/8/3R4 w - - 9 7",
+          "fenAfter": "8/8/8/K5k1/8/8/8/5R2 b - - 10 7",
+          "coachText": "One more shift. Play Rf1."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/8/8/K5k1/8/8/8/5R2 b - - 10 7",
+          "fenAfter": "8/8/6k1/K7/8/8/8/5R2 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a5b6",
+          "fenBefore": "8/8/6k1/K7/8/8/8/5R2 w - - 11 8",
+          "fenAfter": "8/8/1K4k1/8/8/8/8/5R2 b - - 12 8",
+          "coachText": "One more step for the king. Play Kb6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "g6h5",
+          "fenBefore": "8/8/1K4k1/8/8/8/8/5R2 b - - 12 8",
+          "fenAfter": "8/8/1K6/7k/8/8/8/5R2 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "f1g1",
+          "fenBefore": "8/8/1K6/7k/8/8/8/5R2 w - - 13 9",
+          "fenAfter": "8/8/1K6/7k/8/8/8/6R1 b - - 14 9",
+          "coachText": "Repositioning once more. Play Rg1."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kh6",
+          "moveUci": "h5h6",
+          "fenBefore": "8/8/1K6/7k/8/8/8/6R1 b - - 14 9",
+          "fenAfter": "8/8/1K5k/8/8/8/8/6R1 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "g1a1",
+          "fenBefore": "8/8/1K5k/8/8/8/8/6R1 w - - 15 10",
+          "fenAfter": "8/8/1K5k/8/8/8/8/R7 b - - 16 10",
+          "coachText": "One more shift. Play Ra1."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "h6g6",
+          "fenBefore": "8/8/1K5k/8/8/8/8/R7 b - - 16 10",
+          "fenAfter": "8/8/1K4k1/8/8/8/8/R7 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1K4k1/8/8/8/8/R7 w - - 17 11",
+          "fenAfter": "8/8/2K3k1/8/8/8/8/R7 b - - 18 11",
+          "coachText": "Continuing to march the king. Play Kc6."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/2K3k1/8/8/8/8/R7 b - - 18 11",
+          "fenAfter": "8/6k1/2K5/8/8/8/8/R7 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "8/6k1/2K5/8/8/8/8/R7 w - - 19 12",
+          "fenAfter": "8/6k1/2K5/8/8/8/8/4R3 b - - 20 12",
+          "coachText": "One more shift, closing in on the win. Play Re1."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "8/6k1/2K5/8/8/8/8/4R3 b - - 20 12",
+          "fenAfter": "8/7k/2K5/8/8/8/8/4R3 w - - 21 13",
+          "coachText": "The knight has no king nearby to shelter it, so White just keeps closing in. Play Kh7."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-a5-rook-b1--6",
+      "name": "Level 17 — The Timely Knight Cutoff",
+      "techniqueSummary": "The very last move decides whether you force the win.",
+      "distinctnessNote": "king d5, knight h5, White king a5, rook b1 (win for White)",
+      "startFen": "8/8/8/K2k3n/8/8/8/1R6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "8/8/8/K2k3n/8/8/8/1R6 w - - 0 1",
+          "fenAfter": "8/8/8/KR1k3n/8/8/8/8 b - - 1 1",
+          "coachText": "Check, deflecting the king. Play Rb5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/8/KR1k3n/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/8/8/KR5n/2k5/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxh5",
+          "moveUci": "b5h5",
+          "fenBefore": "8/8/8/KR5n/2k5/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/8/K6R/2k5/8/8/8 b - - 0 2",
+          "coachText": "Taking the undefended knight. Play Rxh5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c4b3",
+          "fenBefore": "8/8/8/K6R/2k5/8/8/8 b - - 0 2",
+          "fenAfter": "8/8/8/K6R/8/1k6/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rf5",
+          "moveUci": "h5f5",
+          "fenBefore": "8/8/8/K6R/8/1k6/8/8 w - - 1 3",
+          "fenAfter": "8/8/8/K4R2/8/1k6/8/8 b - - 2 3",
+          "coachText": "Repositioning. Play Rf5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b3c4",
+          "fenBefore": "8/8/8/K4R2/8/1k6/8/8 b - - 2 3",
+          "fenAfter": "8/8/8/K4R2/2k5/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ka4",
+          "moveUci": "a5a4",
+          "fenBefore": "8/8/8/K4R2/2k5/8/8/8 w - - 3 4",
+          "fenAfter": "8/8/8/5R2/K1k5/8/8/8 b - - 4 4",
+          "coachText": "Bringing the king across. Play Ka4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "c4c3",
+          "fenBefore": "8/8/8/5R2/K1k5/8/8/8 b - - 4 4",
+          "fenAfter": "8/8/8/5R2/K7/2k5/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/8/8/5R2/K7/2k5/8/8 w - - 5 5",
+          "fenAfter": "8/8/8/4R3/K7/2k5/8/8 b - - 6 5",
+          "coachText": "One more shift. Play Re5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "c3d3",
+          "fenBefore": "8/8/8/4R3/K7/2k5/8/8 b - - 6 5",
+          "fenAfter": "8/8/8/4R3/K7/3k4/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "a4b5",
+          "fenBefore": "8/8/8/4R3/K7/3k4/8/8 w - - 7 6",
+          "fenAfter": "8/8/8/1K2R3/8/3k4/8/8 b - - 8 6",
+          "coachText": "One more step for the king. Play Kb5."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc2",
+          "moveUci": "d3c2",
+          "fenBefore": "8/8/8/1K2R3/8/3k4/8/8 b - - 8 6",
+          "fenAfter": "8/8/8/1K2R3/8/8/2k5/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/8/1K2R3/8/8/2k5/8 w - - 9 7",
+          "fenAfter": "8/8/8/1K1R4/8/8/2k5/8 b - - 10 7",
+          "coachText": "Repositioning again. Play Rd5."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "c2c3",
+          "fenBefore": "8/8/8/1K1R4/8/8/2k5/8 b - - 10 7",
+          "fenAfter": "8/8/8/1K1R4/8/2k5/8/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd8",
+          "moveUci": "d5d8",
+          "fenBefore": "8/8/8/1K1R4/8/2k5/8/8 w - - 11 8",
+          "fenAfter": "3R4/8/8/1K6/8/2k5/8/8 b - - 12 8",
+          "coachText": "One more shift. Play Rd8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c3b3",
+          "fenBefore": "3R4/8/8/1K6/8/2k5/8/8 b - - 12 8",
+          "fenAfter": "3R4/8/8/1K6/8/1k6/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3R4/8/8/1K6/8/1k6/8/8 w - - 13 9",
+          "fenAfter": "2R5/8/8/1K6/8/1k6/8/8 b - - 14 9",
+          "coachText": "Continuing. Play Rc8."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b3a3",
+          "fenBefore": "2R5/8/8/1K6/8/1k6/8/8 b - - 14 9",
+          "fenAfter": "2R5/8/8/1K6/8/k7/8/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "b5c4",
+          "fenBefore": "2R5/8/8/1K6/8/k7/8/8 w - - 15 10",
+          "fenAfter": "2R5/8/8/8/2K5/k7/8/8 b - - 16 10",
+          "coachText": "One more step for the king. Play Kc4."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "a3b2",
+          "fenBefore": "2R5/8/8/8/2K5/k7/8/8 b - - 16 10",
+          "fenAfter": "2R5/8/8/8/2K5/8/1k6/8 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c4b4",
+          "fenBefore": "2R5/8/8/8/2K5/8/1k6/8 w - - 17 11",
+          "fenAfter": "2R5/8/8/8/1K6/8/1k6/8 b - - 18 11",
+          "coachText": "Continuing. Play Kb4."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b2a1",
+          "fenBefore": "2R5/8/8/8/1K6/8/1k6/8 b - - 18 11",
+          "fenAfter": "2R5/8/8/8/1K6/8/8/k7 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "b4b3",
+          "fenBefore": "2R5/8/8/8/1K6/8/8/k7 w - - 19 12",
+          "fenAfter": "2R5/8/8/8/8/1K6/8/k7 b - - 20 12",
+          "coachText": "One more step, closing in on the win. Play Kb3."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "2R5/8/8/8/8/1K6/8/k7 b - - 20 12",
+          "fenAfter": "2R5/8/8/8/8/1K6/8/1k6 w - - 21 13",
+          "coachText": "One more step toward the isolated knight. Play Kb1."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-d5-knight-h5-white-king-d8-rook-f1--7",
+      "name": "Level 18 — The Forcing Knight Cutoff",
+      "techniqueSummary": "Almost every move is forced — find the only try that works.",
+      "distinctnessNote": "king d5, knight h5, White king d8, rook f1 (win for White)",
+      "startFen": "3K4/8/8/3k3n/8/8/8/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf5+",
+          "moveUci": "f1f5",
+          "fenBefore": "3K4/8/8/3k3n/8/8/8/5R2 w - - 0 1",
+          "fenAfter": "3K4/8/8/3k1R1n/8/8/8/8 b - - 1 1",
+          "coachText": "Check, deflecting the king. Play Rf5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "3K4/8/8/3k1R1n/8/8/8/8 b - - 1 1",
+          "fenAfter": "3K4/8/3k4/5R1n/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxh5",
+          "moveUci": "f5h5",
+          "fenBefore": "3K4/8/3k4/5R1n/8/8/8/8 w - - 2 2",
+          "fenAfter": "3K4/8/3k4/7R/8/8/8/8 b - - 0 2",
+          "coachText": "Taking the undefended knight. Play Rxh5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "3K4/8/3k4/7R/8/8/8/8 b - - 0 2",
+          "fenAfter": "3K4/8/2k5/7R/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "h5h4",
+          "fenBefore": "3K4/8/2k5/7R/8/8/8/8 w - - 1 3",
+          "fenAfter": "3K4/8/2k5/8/7R/8/8/8 b - - 2 3",
+          "coachText": "Repositioning. Play Rh4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "3K4/8/2k5/8/7R/8/8/8 b - - 2 3",
+          "fenAfter": "3K4/8/1k6/8/7R/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "h4c4",
+          "fenBefore": "3K4/8/1k6/8/7R/8/8/8 w - - 3 4",
+          "fenAfter": "3K4/8/1k6/8/2R5/8/8/8 b - - 4 4",
+          "coachText": "One more shift. Play Rc4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "3K4/8/1k6/8/2R5/8/8/8 b - - 4 4",
+          "fenAfter": "3K4/8/8/1k6/2R5/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rc8",
+          "moveUci": "c4c8",
+          "fenBefore": "3K4/8/8/1k6/2R5/8/8/8 w - - 5 5",
+          "fenAfter": "2RK4/8/8/1k6/8/8/8/8 b - - 6 5",
+          "coachText": "Repositioning again. Play Rc8."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b5a6",
+          "fenBefore": "2RK4/8/8/1k6/8/8/8/8 b - - 6 5",
+          "fenAfter": "2RK4/8/k7/8/8/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "2RK4/8/k7/8/8/8/8/8 w - - 7 6",
+          "fenAfter": "2R1K3/8/k7/8/8/8/8/8 b - - 8 6",
+          "coachText": "One more step for the king. Play Ke8."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "2R1K3/8/k7/8/8/8/8/8 b - - 8 6",
+          "fenAfter": "2R1K3/8/1k6/8/8/8/8/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "2R1K3/8/1k6/8/8/8/8/8 w - - 9 7",
+          "fenAfter": "2R5/4K3/1k6/8/8/8/8/8 b - - 10 7",
+          "coachText": "Continuing. Play Ke7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "2R5/4K3/1k6/8/8/8/8/8 b - - 10 7",
+          "fenAfter": "2R5/4K3/8/1k6/8/8/8/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "c8h8",
+          "fenBefore": "2R5/4K3/8/1k6/8/8/8/8 w - - 11 8",
+          "fenAfter": "7R/4K3/8/1k6/8/8/8/8 b - - 12 8",
+          "coachText": "Repositioning once more. Play Rh8."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b5c6",
+          "fenBefore": "7R/4K3/8/1k6/8/8/8/8 b - - 12 8",
+          "fenAfter": "7R/4K3/2k5/8/8/8/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rh5",
+          "moveUci": "h8h5",
+          "fenBefore": "7R/4K3/2k5/8/8/8/8/8 w - - 13 9",
+          "fenAfter": "8/4K3/2k5/7R/8/8/8/8 b - - 14 9",
+          "coachText": "One more shift. Play Rh5."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "8/4K3/2k5/7R/8/8/8/8 b - - 14 9",
+          "fenAfter": "8/1k2K3/8/7R/8/8/8/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/1k2K3/8/7R/8/8/8/8 w - - 15 10",
+          "fenAfter": "8/1k1K4/8/7R/8/8/8/8 b - - 16 10",
+          "coachText": "Continuing to march the king. Play Kd7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "b7b6",
+          "fenBefore": "8/1k1K4/8/7R/8/8/8/8 b - - 16 10",
+          "fenAfter": "8/3K4/1k6/7R/8/8/8/8 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rf5",
+          "moveUci": "h5f5",
+          "fenBefore": "8/3K4/1k6/7R/8/8/8/8 w - - 17 11",
+          "fenAfter": "8/3K4/1k6/5R2/8/8/8/8 b - - 18 11",
+          "coachText": "Repositioning again. Play Rf5."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b6a7",
+          "fenBefore": "8/3K4/1k6/5R2/8/8/8/8 b - - 18 11",
+          "fenAfter": "8/k2K4/8/5R2/8/8/8/8 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "8/k2K4/8/5R2/8/8/8/8 w - - 19 12",
+          "fenAfter": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12",
+          "coachText": "One more step, closing in on the win. Play Kc7."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "a7a6",
+          "fenBefore": "8/k1K5/8/5R2/8/8/8/8 b - - 20 12",
+          "fenAfter": "8/2K5/k7/5R2/8/8/8/8 w - - 21 13",
+          "coachText": "Continuing to close the net on the cut-off knight. Play Ka6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-e4-knight-h7-white-king-h4-rook-f8--9",
+      "name": "Level 19 — The Deep Knight Cutoff",
+      "techniqueSummary": "The real test doesn't arrive until several moves in.",
+      "distinctnessNote": "king e4, knight h7, White king h4, rook f8 (win for White)",
+      "startFen": "5R2/7n/8/8/4k2K/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f8f7",
+          "fenBefore": "5R2/7n/8/8/4k2K/8/8/8 w - - 0 1",
+          "fenAfter": "8/5R1n/8/8/4k2K/8/8/8 b - - 1 1",
+          "coachText": "Repositioning the rook. Play Rf7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ng5",
+          "moveUci": "h7g5",
+          "fenBefore": "8/5R1n/8/8/4k2K/8/8/8 b - - 1 1",
+          "fenAfter": "8/5R2/8/6n1/4k2K/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxg5",
+          "moveUci": "h4g5",
+          "fenBefore": "8/5R2/8/6n1/4k2K/8/8/8 w - - 2 2",
+          "fenAfter": "8/5R2/8/6K1/4k3/8/8/8 b - - 0 2",
+          "coachText": "The king simply takes the undefended knight. Play Kxg5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/5R2/8/6K1/4k3/8/8/8 b - - 0 2",
+          "fenAfter": "8/5R2/8/3k2K1/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh7",
+          "moveUci": "f7h7",
+          "fenBefore": "8/5R2/8/3k2K1/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/7R/8/3k2K1/8/8/8/8 b - - 2 3",
+          "coachText": "Repositioning again. Play Rh7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/7R/8/3k2K1/8/8/8/8 b - - 2 3",
+          "fenAfter": "8/7R/4k3/6K1/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "g5f4",
+          "fenBefore": "8/7R/4k3/6K1/8/8/8/8 w - - 3 4",
+          "fenAfter": "8/7R/4k3/8/5K2/8/8/8 b - - 4 4",
+          "coachText": "One more step for the king. Play Kf4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e6d5",
+          "fenBefore": "8/7R/4k3/8/5K2/8/8/8 b - - 4 4",
+          "fenAfter": "8/7R/8/3k4/5K2/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re7",
+          "moveUci": "h7e7",
+          "fenBefore": "8/7R/8/3k4/5K2/8/8/8 w - - 5 5",
+          "fenAfter": "8/4R3/8/3k4/5K2/8/8/8 b - - 6 5",
+          "coachText": "Repositioning once more. Play Re7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/4R3/8/3k4/5K2/8/8/8 b - - 6 5",
+          "fenAfter": "8/4R3/8/8/3k1K2/8/8/8 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re3",
+          "moveUci": "e7e3",
+          "fenBefore": "8/4R3/8/8/3k1K2/8/8/8 w - - 7 6",
+          "fenAfter": "8/8/8/8/3k1K2/4R3/8/8 b - - 8 6",
+          "coachText": "One more shift. Play Re3."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/8/8/8/3k1K2/4R3/8/8 b - - 8 6",
+          "fenAfter": "8/8/8/2k5/5K2/4R3/8/8 w - - 9 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/8/2k5/5K2/4R3/8/8 w - - 9 7",
+          "fenAfter": "8/8/8/2k2K2/8/4R3/8/8 b - - 10 7",
+          "coachText": "One more step. Play Kf5."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c5d6",
+          "fenBefore": "8/8/8/2k2K2/8/4R3/8/8 b - - 10 7",
+          "fenAfter": "8/8/3k4/5K2/8/4R3/8/8 w - - 11 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ra3",
+          "moveUci": "e3a3",
+          "fenBefore": "8/8/3k4/5K2/8/4R3/8/8 w - - 11 8",
+          "fenAfter": "8/8/3k4/5K2/8/R7/8/8 b - - 12 8",
+          "coachText": "Repositioning again. Play Ra3."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d6e7",
+          "fenBefore": "8/8/3k4/5K2/8/R7/8/8 b - - 12 8",
+          "fenAfter": "8/4k3/8/5K2/8/R7/8/8 w - - 13 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rd3",
+          "moveUci": "a3d3",
+          "fenBefore": "8/4k3/8/5K2/8/R7/8/8 w - - 13 9",
+          "fenAfter": "8/4k3/8/5K2/8/3R4/8/8 b - - 14 9",
+          "coachText": "One more shift. Play Rd3."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e7f7",
+          "fenBefore": "8/4k3/8/5K2/8/3R4/8/8 b - - 14 9",
+          "fenAfter": "8/5k2/8/5K2/8/3R4/8/8 w - - 15 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd7+",
+          "moveUci": "d3d7",
+          "fenBefore": "8/5k2/8/5K2/8/3R4/8/8 w - - 15 10",
+          "fenAfter": "8/3R1k2/8/5K2/8/8/8/8 b - - 16 10",
+          "coachText": "Check, tightening the net. Play Rd7+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/3R1k2/8/5K2/8/8/8/8 b - - 16 10",
+          "fenAfter": "4k3/3R4/8/5K2/8/8/8/8 w - - 17 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f5e6",
+          "fenBefore": "4k3/3R4/8/5K2/8/8/8/8 w - - 17 11",
+          "fenAfter": "4k3/3R4/4K3/8/8/8/8/8 b - - 18 11",
+          "coachText": "One more step for the king. Play Ke6."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4k3/3R4/4K3/8/8/8/8/8 b - - 18 11",
+          "fenAfter": "5k2/3R4/4K3/8/8/8/8/8 w - - 19 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "5k2/3R4/4K3/8/8/8/8/8 w - - 19 12",
+          "fenAfter": "5k2/3R4/5K2/8/8/8/8/8 b - - 20 12",
+          "coachText": "Continuing, closing in on the win. Play Kf6."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5k2/3R4/5K2/8/8/8/8/8 b - - 20 12",
+          "fenAfter": "6k1/3R4/5K2/8/8/8/8/8 w - - 21 13",
+          "coachText": "With the knight stranded away from its king, White keeps tightening the net. Play Kg8."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "win-king-e4-knight-b7-white-king-b4-rook-d8--10",
+      "name": "Level 20 — The Clean Knight Cutoff",
+      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
+      "distinctnessNote": "king e4, knight b7, White king b4, rook d8 (win for White)",
+      "startFen": "3R4/1n6/8/8/1K2k3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3R4/1n6/8/8/1K2k3/8/8/8 w - - 0 1",
+          "fenAfter": "8/1n1R4/8/8/1K2k3/8/8/8 b - - 1 1",
+          "coachText": "Repositioning the rook toward the knight. Play Rd7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "e4e3",
+          "fenBefore": "8/1n1R4/8/8/1K2k3/8/8/8 b - - 1 1",
+          "fenAfter": "8/1n1R4/8/8/1K6/4k3/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d7d5",
+          "fenBefore": "8/1n1R4/8/8/1K6/4k3/8/8 w - - 2 2",
+          "fenAfter": "8/1n6/8/3R4/1K6/4k3/8/8 b - - 3 2",
+          "coachText": "One more shift. Play Rd5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf2",
+          "moveUci": "e3f2",
+          "fenBefore": "8/1n6/8/3R4/1K6/4k3/8/8 b - - 3 2",
+          "fenAfter": "8/1n6/8/3R4/1K6/8/5k2/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rd3",
+          "moveUci": "d5d3",
+          "fenBefore": "8/1n6/8/3R4/1K6/8/5k2/8 w - - 4 3",
+          "fenAfter": "8/1n6/8/8/1K6/3R4/5k2/8 b - - 5 3",
+          "coachText": "Repositioning again. Play Rd3."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Nc5",
+          "moveUci": "b7c5",
+          "fenBefore": "8/1n6/8/8/1K6/3R4/5k2/8 b - - 5 3",
+          "fenAfter": "8/8/8/2n5/1K6/3R4/5k2/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxc5",
+          "moveUci": "b4c5",
+          "fenBefore": "8/8/8/2n5/1K6/3R4/5k2/8 w - - 6 4",
+          "fenAfter": "8/8/8/2K5/8/3R4/5k2/8 b - - 0 4",
+          "coachText": "The king simply takes the undefended knight. Play Kxc5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf1",
+          "moveUci": "f2f1",
+          "fenBefore": "8/8/8/2K5/8/3R4/5k2/8 b - - 0 4",
+          "fenAfter": "8/8/8/2K5/8/3R4/8/5k2 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d3d5",
+          "fenBefore": "8/8/8/2K5/8/3R4/8/5k2 w - - 1 5",
+          "fenAfter": "8/8/8/2KR4/8/8/8/5k2 b - - 2 5",
+          "coachText": "Repositioning once more. Play Rd5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "f1e2",
+          "fenBefore": "8/8/8/2KR4/8/8/8/5k2 b - - 2 5",
+          "fenAfter": "8/8/8/2KR4/8/8/4k3/8 w - - 3 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c5b4",
+          "fenBefore": "8/8/8/2KR4/8/8/4k3/8 w - - 3 6",
+          "fenAfter": "8/8/8/3R4/1K6/8/4k3/8 b - - 4 6",
+          "coachText": "One more step for the king. Play Kb4."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/8/3R4/1K6/8/4k3/8 b - - 4 6",
+          "fenAfter": "8/8/8/3R4/1K6/4k3/8/8 w - - 5 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf5",
+          "moveUci": "d5f5",
+          "fenBefore": "8/8/8/3R4/1K6/4k3/8/8 w - - 5 7",
+          "fenAfter": "8/8/8/5R2/1K6/4k3/8/8 b - - 6 7",
+          "coachText": "Repositioning again. Play Rf5."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "e3d2",
+          "fenBefore": "8/8/8/5R2/1K6/4k3/8/8 b - - 6 7",
+          "fenAfter": "8/8/8/5R2/1K6/8/3k4/8 w - - 7 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/8/5R2/1K6/8/3k4/8 w - - 7 8",
+          "fenAfter": "8/8/8/5R2/8/K7/3k4/8 b - - 8 8",
+          "coachText": "One more step. Play Ka3."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/5R2/8/K7/3k4/8 b - - 8 8",
+          "fenAfter": "8/8/8/5R2/8/K7/4k3/8 w - - 9 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/5R2/8/K7/4k3/8 w - - 9 9",
+          "fenAfter": "8/8/8/5R2/8/1K6/4k3/8 b - - 10 9",
+          "coachText": "Continuing. Play Kb3."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/8/8/5R2/8/1K6/4k3/8 b - - 10 9",
+          "fenAfter": "8/8/8/5R2/8/1K1k4/8/8 w - - 11 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/8/8/5R2/8/1K1k4/8/8 w - - 11 10",
+          "fenAfter": "8/8/8/4R3/8/1K1k4/8/8 b - - 12 10",
+          "coachText": "Repositioning once more. Play Re5."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/8/8/4R3/8/1K1k4/8/8 b - - 12 10",
+          "fenAfter": "8/8/8/4R3/8/1K6/3k4/8 w - - 13 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Ka3",
+          "moveUci": "b3a3",
+          "fenBefore": "8/8/8/4R3/8/1K6/3k4/8 w - - 13 11",
+          "fenAfter": "8/8/8/4R3/8/K7/3k4/8 b - - 14 11",
+          "coachText": "One more step. Play Ka3."
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "8/8/8/4R3/8/K7/3k4/8 b - - 14 11",
+          "fenAfter": "8/8/8/4R3/8/K2k4/8/8 w - - 15 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rc5",
+          "moveUci": "e5c5",
+          "fenBefore": "8/8/8/4R3/8/K2k4/8/8 w - - 15 12",
+          "fenAfter": "8/8/8/2R5/8/K2k4/8/8 b - - 16 12",
+          "coachText": "Continuing, closing in on the win. Play Rc5."
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/8/8/2R5/8/K2k4/8/8 b - - 16 12",
+          "fenAfter": "8/8/8/2R5/4k3/K7/8/8 w - - 17 13",
+          "coachText": "One more step, closing in on the isolated knight. Play Ke4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    }
+  ]
+}

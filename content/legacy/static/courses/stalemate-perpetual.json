@@ -1,0 +1,1208 @@
+{
+  "id": "stalemate-perpetual",
+  "trackId": "queen-and-fortress-endgames",
+  "title": "Stalemate and Perpetual Resources",
+  "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
+  "lines": [
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
+      "name": "Level 1 — The Straight Saving Trick",
+      "techniqueSummary": "The direct route through this saving trick — execute cleanly and hold the draw.",
+      "distinctnessNote": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
+          "coachText": "Welcome to Stalemate and Perpetual Resources — real saving tricks when the material looks hopeless. Down a rook against a queen, the simplest fix is to trade right now: two bare kings can never checkmate each other, so once all the material is off, it's an automatic draw. Play Rxc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/2k5/K7 w - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-c2-king-d-4",
+      "name": "Level 2 — The Cross-Counter Saving Trick",
+      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
+      "distinctnessNote": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1",
+          "coachText": "Same saving trick — trade the rook for the queen right away. Play Rxc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxc2",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/2k5/K7 w - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
+      "name": "Level 3 — The Heavy Saving Trick",
+      "techniqueSummary": "More material on the board means more ways to go wrong in this saving trick.",
+      "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxb3+",
+          "moveUci": "b1b3",
+          "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
+          "coachText": "Same idea, different square — trade the rook for the queen immediately. Play Rxb3+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxb3",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/1k6/8/K7 w - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
+      "name": "Level 4 — The Quiet Saving Trick",
+      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
+      "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxc1",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
+          "coachText": "This time no check is needed — just take the queen. Play Rxc1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxc1",
+          "moveUci": "d2c1",
+          "fenBefore": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/8/K1k5 w - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
+      "name": "Level 5 — The Patient Saving Trick",
+      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "coachText": "Different resource this time: instead of trading material, the rook just checks forever along the rank — the king can never trap it. Play Rc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
+          "coachText": "Another check, sliding along. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
+          "coachText": "Continuing the perpetual. Play Re2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
+          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
+          "coachText": "One more check. Play Rf2+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
+          "fenAfter": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5",
+          "fenAfter": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
+          "coachText": "Sliding back. Play Re2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "coachText": "One more check. Play Rf2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f5g4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
+          "coachText": "Continuing the chase along the rank. Play Rg2+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
+          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
+          "coachText": "Sliding back again. Play Rf2+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
+          "coachText": "One more check. Play Re2+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "coachText": "The rook can keep this up forever — a genuine perpetual check draw. Play Rd2+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook keeps sliding to a fresh checking square, and the queen never gets a moment to actually trap the king. Play Kc4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
+      "name": "Level 6 — The Distant Saving Trick",
+      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
+          "coachText": "Check first, pushing the queen to a square it can be lured onto. Play Rb2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Qc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
+          "coachText": "Now offer the rook — if Black takes it, the king recaptures the queen instead, trading down to a dead draw. Play Ra2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Qxa2+",
+          "moveUci": "c2a2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxa2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 3",
+          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 3",
+          "coachText": "With the queen gone, this really is just two bare kings shuffling. Play Kxa2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
+      "name": "Level 7 — The Narrow Saving Trick",
+      "techniqueSummary": "Only one plan actually works in this saving trick — everything else misses.",
+      "distinctnessNote": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
+      "startFen": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
+          "fenAfter": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
+          "coachText": "This time, instead of trading material, the rook just keeps checking forever — it can never be trapped or caught. Play Ra3+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/1k6/R7/2q5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/1k6/R7/2q5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/1k6/1R6/2q5/K7 b - - 3 2",
+          "coachText": "Another check, sliding along. Play Rb3+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/8/8/1k6/1R6/2q5/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/2k5/1R6/2q5/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/2k5/1R6/2q5/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/1Rk5/8/2q5/K7 b - - 5 3",
+          "coachText": "Continuing the chase. Play Rb4+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/8/8/8/1Rk5/8/2q5/K7 b - - 5 3",
+          "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/3k4/1R6/8/2q5/K7 w - - 6 4",
+          "fenAfter": "8/8/8/1R1k4/8/8/2q5/K7 b - - 7 4",
+          "coachText": "One more check. Play Rb5+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/1R1k4/8/8/2q5/K7 b - - 7 4",
+          "fenAfter": "8/8/8/1R6/3k4/8/2q5/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b5b4",
+          "fenBefore": "8/8/8/1R6/3k4/8/2q5/K7 w - - 8 5",
+          "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 9 5",
+          "coachText": "Sliding back. Play Rb4+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/8/8/8/1R1k4/8/2q5/K7 b - - 9 5",
+          "fenAfter": "8/8/8/2k5/1R6/8/2q5/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/2k5/1R6/8/2q5/K7 w - - 10 6",
+          "fenAfter": "8/8/8/1Rk5/8/8/2q5/K7 b - - 11 6",
+          "coachText": "One more check. Play Rb5+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/8/1Rk5/8/8/2q5/K7 b - - 11 6",
+          "fenAfter": "8/8/2k5/1R6/8/8/2q5/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rb6+",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/2k5/1R6/8/8/2q5/K7 w - - 12 7",
+          "fenAfter": "8/8/1Rk5/8/8/8/2q5/K7 b - - 13 7",
+          "coachText": "Continuing up the file. Play Rb6+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "8/8/1Rk5/8/8/8/2q5/K7 b - - 13 7",
+          "fenAfter": "8/3k4/1R6/8/8/8/2q5/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "b6b7",
+          "fenBefore": "8/3k4/1R6/8/8/8/2q5/K7 w - - 14 8",
+          "fenAfter": "8/1R1k4/8/8/8/8/2q5/K7 b - - 15 8",
+          "coachText": "One more. Play Rb7+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/1R1k4/8/8/8/8/2q5/K7 b - - 15 8",
+          "fenAfter": "3k4/1R6/8/8/8/8/2q5/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rb8+",
+          "moveUci": "b7b8",
+          "fenBefore": "3k4/1R6/8/8/8/8/2q5/K7 w - - 16 9",
+          "fenAfter": "1R1k4/8/8/8/8/8/2q5/K7 b - - 17 9",
+          "coachText": "Continuing. Play Rb8+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "1R1k4/8/8/8/8/8/2q5/K7 b - - 17 9",
+          "fenAfter": "1R6/4k3/8/8/8/8/2q5/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "b8b7",
+          "fenBefore": "1R6/4k3/8/8/8/8/2q5/K7 w - - 18 10",
+          "fenAfter": "8/1R2k3/8/8/8/8/2q5/K7 b - - 19 10",
+          "coachText": "The rook can keep this up forever — a genuine perpetual check. Play Rb7+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/1R2k3/8/8/8/8/2q5/K7 b - - 19 10",
+          "fenAfter": "4k3/1R6/8/8/8/8/2q5/K7 w - - 20 11",
+          "coachText": "Another fresh checking square for the rook — the queen still can't pin the king down. Play Ke8."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
+      "name": "Level 8 — The Wide Saving Trick",
+      "techniqueSummary": "More space to work with than usual — use the extra room.",
+      "distinctnessNote": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
+      "startFen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "b1b3",
+          "fenBefore": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1",
+          "coachText": "Same idea — the rook just checks back and forth forever. Play Rb3+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3k4/1R6/2q5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/3k4/1R6/2q5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 3 2",
+          "coachText": "Another check. Play Rb4+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "8/8/8/8/1R1k4/8/2q5/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/1R6/3k4/2q5/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1R6/3k4/2q5/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1R1k4/2q5/K7 b - - 5 3",
+          "coachText": "Sliding back. Play Rb3+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/8/8/8/1R1k4/2q5/K7 b - - 5 3",
+          "fenAfter": "8/8/8/8/2k5/1R6/2q5/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/2k5/1R6/2q5/K7 w - - 6 4",
+          "fenAfter": "8/8/8/8/1Rk5/8/2q5/K7 b - - 7 4",
+          "coachText": "One more check. Play Rb4+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/8/8/1Rk5/8/2q5/K7 b - - 7 4",
+          "fenAfter": "8/8/8/2k5/1R6/8/2q5/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/2k5/1R6/8/2q5/K7 w - - 8 5",
+          "fenAfter": "8/8/8/1Rk5/8/8/2q5/K7 b - - 9 5",
+          "coachText": "Continuing. Play Rb5+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/8/1Rk5/8/8/2q5/K7 b - - 9 5",
+          "fenAfter": "8/8/8/1R6/3k4/8/2q5/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b5b4",
+          "fenBefore": "8/8/8/1R6/3k4/8/2q5/K7 w - - 10 6",
+          "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 11 6",
+          "coachText": "Sliding back again. Play Rb4+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/1R1k4/8/2q5/K7 b - - 11 6",
+          "fenAfter": "8/8/8/4k3/1R6/8/2q5/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/4k3/1R6/8/2q5/K7 w - - 12 7",
+          "fenAfter": "8/8/8/1R2k3/8/8/2q5/K7 b - - 13 7",
+          "coachText": "One more check. Play Rb5+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/8/1R2k3/8/8/2q5/K7 b - - 13 7",
+          "fenAfter": "8/8/8/1R6/5k2/8/2q5/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b5b4",
+          "fenBefore": "8/8/8/1R6/5k2/8/2q5/K7 w - - 14 8",
+          "fenAfter": "8/8/8/8/1R3k2/8/2q5/K7 b - - 15 8",
+          "coachText": "Continuing the shuffle. Play Rb4+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "f4e3",
+          "fenBefore": "8/8/8/8/1R3k2/8/2q5/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/1R6/4k3/2q5/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1R6/4k3/2q5/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/8/1R2k3/2q5/K7 b - - 17 9",
+          "coachText": "Back again. Play Rb3+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "8/8/8/8/8/1R2k3/2q5/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/4k3/1R6/2q5/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/8/4k3/1R6/2q5/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
+          "coachText": "This can repeat forever — a genuine perpetual check draw. Play Rb4+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
+          "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11",
+          "coachText": "Same idea — the rook always has another check in hand. Play Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
+      "name": "Level 9 — The Hidden Saving Trick",
+      "techniqueSummary": "The idea behind this saving trick isn't obvious at first glance.",
+      "distinctnessNote": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
+          "coachText": "Check, starting the perpetual. Play Rc1+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q6/3k4/K1R5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "c1c2",
+          "fenBefore": "8/8/8/8/8/1q6/3k4/K1R5 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 3 2",
+          "coachText": "Another check. Play Rc2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1q2k3/2R5/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "c2e2",
+          "fenBefore": "8/8/8/8/8/1q2k3/2R5/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q2k3/4R3/K7 b - - 5 3",
+          "coachText": "Sliding along the rank. Play Re2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e3f4",
+          "fenBefore": "8/8/8/8/8/1q2k3/4R3/K7 b - - 5 3",
+          "fenAfter": "8/8/8/8/5k2/1q6/4R3/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/8/5k2/1q6/4R3/K7 w - - 6 4",
+          "fenAfter": "8/8/8/8/5k2/1q6/5R2/K7 b - - 7 4",
+          "coachText": "One more check. Play Rf2+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/8/8/5k2/1q6/5R2/K7 b - - 7 4",
+          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 8 5",
+          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 9 5",
+          "coachText": "Sliding back. Play Re2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/8/3k4/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/3k4/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/8/3k4/8/1q6/3R4/K7 b - - 11 6",
+          "coachText": "Continuing. Play Rd2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/8/8/3k4/8/1q6/3R4/K7 b - - 11 6",
+          "fenAfter": "8/8/8/2k5/8/1q6/3R4/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/2k5/8/1q6/3R4/K7 w - - 12 7",
+          "fenAfter": "8/8/8/2k5/8/1q6/2R5/K7 b - - 13 7",
+          "coachText": "One more check. Play Rc2+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/8/2k5/8/1q6/2R5/K7 b - - 13 7",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 14 8",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 15 8",
+          "coachText": "Sliding back again. Play Rd2+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 15 8",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 16 9",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
+          "coachText": "One more. Play Re2+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "coachText": "The rook can keep this up forever. Play Rd2+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
+          "coachText": "The rook keeps the perpetual going from a new angle each time. Play Kc4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
+      "name": "Level 10 — The Bold Saving Trick",
+      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
+      "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "coachText": "Check, starting the perpetual chase along the rank. Play Rc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "coachText": "Another check. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/4k3/1q6/3R4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/8/4k3/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 5 3",
+          "coachText": "Continuing. Play Re2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e4f3",
+          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/1q3k2/4R3/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/8/8/1q3k2/4R3/K7 w - - 6 4",
+          "fenAfter": "8/8/8/8/8/1q3k2/5R2/K7 b - - 7 4",
+          "coachText": "One more check. Play Rf2+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f3g4",
+          "fenBefore": "8/8/8/8/8/1q3k2/5R2/K7 b - - 7 4",
+          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 8 5",
+          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 9 5",
+          "coachText": "Continuing along the rank. Play Rg2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 9 5",
+          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 10 6",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "coachText": "Sliding back. Play Rf2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/8/6k1/8/8/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/6k1/8/8/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/8/6k1/8/8/1q6/6R1/K7 b - - 13 7",
+          "coachText": "One more check. Play Rg2+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "8/8/6k1/8/8/1q6/6R1/K7 b - - 13 7",
+          "fenAfter": "8/8/5k2/8/8/1q6/6R1/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/6R1/K7 w - - 14 8",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 15 8",
+          "coachText": "Sliding back again. Play Rf2+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 15 8",
+          "fenAfter": "8/8/8/4k3/8/1q6/5R2/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/5R2/K7 w - - 16 9",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
+          "coachText": "Continuing. Play Re2+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/8/8/3k4/8/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/3k4/8/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/8/8/3k4/8/1q6/3R4/K7 b - - 19 10",
+          "coachText": "This can repeat forever — a genuine perpetual check draw. Play Rd2+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/8/8/3k4/8/1q6/3R4/K7 b - - 19 10",
+          "fenAfter": "8/8/4k3/8/8/1q6/3R4/K7 w - - 20 11",
+          "coachText": "Still no way to pin the king down for good. Play Ke6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
+      "name": "Level 11 — The Steady Saving Trick",
+      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
+      "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "coachText": "Offering the rook right away — if the queen takes it, the king recaptures the queen and it's a dead draw. Play Ra2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Qxa2+",
+          "moveUci": "c2a2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxa2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 2",
+          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 2",
+          "coachText": "Recapturing the queen. Play Kxa2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
+      "name": "Level 12 — The Sharp Saving Trick",
+      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "a2e2",
+          "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "coachText": "Same perpetual-check idea, shown in miniature here — the rook just keeps checking along the rank forever. Play Re2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "e1d1",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "coachText": "Another check. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "coachText": "One more — and this can continue indefinitely, so it's a draw. Play Rc2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Qxc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4",
+          "coachText": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    }
+  ]
+}
