@@ -4,9 +4,10 @@ Nothing moves past a step marked **[OWNER GATE]** until the owner signs off. The
 
 ## Phase 0: Reconnaissance and freeze (current)
 
-- **T001 (Claude Code):** map the codebase and content format, trace the king-capture bug, freeze the legacy content and run a legality census.
-- **T002 (Codex):** build the known-bad corpus v1, covering synthetic legality cases and the real legacy incidents.
-- **[OWNER GATE]:** the owner reads both reports, and the tech lead issues the Phase 1 tasks.
+- **T001 (Claude Code) — done:** mapped the codebase and content format, traced the king-capture mechanism, froze the legacy content and ran a legality census. `reports/T001-recon.md`, branch `task/T001-recon`. Found 29 illegal starting positions (`OPPOSITE_CHECK`) across 11 of the 27 courses, none of which the existing test suite catches.
+- **T002 (Codex) — done:** built the known-bad corpus v1, covering synthetic legality cases and the real legacy incidents. `reports/T002-known-bad.md`, branch `task/T002-known-bad`.
+- **T003 (Claude Code):** build the position-legality guard the pipeline will use, prove it against T002's fixtures, and run it over the frozen legacy content so the owner has a concrete list to act on.
+- **[OWNER GATE]:** the owner reads all three reports, and the tech lead issues the Phase 1 tasks.
 
 ## Phase 1: Level specification v1
 

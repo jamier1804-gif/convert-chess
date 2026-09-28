@@ -52,7 +52,7 @@ If you believe some chess content is wrong, report it. Do not correct it.
     - Use one branch per task, named `task/T00X-short-name`.
     - Make small commits.
     - Never force-push.
-    - Never commit directly to `main`.
+    - Never commit directly to `master`.
     - Never touch another agent's branch.
 
 ## Default ownership
