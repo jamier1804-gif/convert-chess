@@ -348,23 +348,18 @@
         },
         {
           "id": "short-side-defense",
-          "title": "Short-Side Defense",
-          "description": "Defending rook endgames by giving checks from the short side.",
+          "title": "Short-Side Defence",
+          "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side.",
           "available": true,
-          "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
+          "startFen": "R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1",
           "lineIds": [
-            "d-file-defending-king-rook-confined-to-t-1",
-            "c-file-defending-king-rook-confined-to-t-2",
-            "c-file-defending-king-rook-confined-to-t-3",
-            "e-file-defending-king-rook-confined-to-t-4",
-            "d-file-defending-king-rook-confined-to-t-5",
-            "e-file-defending-king-rook-confined-to-t-6",
-            "c-file-defending-king-rook-confined-to-t-7",
-            "c-file-defending-king-rook-confined-to-t-8",
-            "c-file-defending-king-rook-confined-to-t-10",
-            "f-file-defending-king-rook-confined-to-t-11",
-            "e-file-defending-king-rook-confined-to-t-12",
-            "e-file-defending-king-rook-confined-to-t-13"
+            "two-sides-two-jobs",
+            "start-the-side-checks",
+            "three-file-rule",
+            "check-before-shelter",
+            "switch-behind-the-pawn",
+            "why-two-files-fail",
+            "full-defense-opposite-wing"
           ]
         }
       ]

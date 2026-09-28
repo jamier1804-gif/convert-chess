@@ -15,8 +15,15 @@ function piecesFromFen(fen: string): BoardPiece[] {
   let rank = 8;
   let file = 0;
   for (const char of fen.split(' ')[0]) {
-    if (char === '/') { rank -= 1; file = 0; continue; }
-    if (/\d/.test(char)) { file += Number(char); continue; }
+    if (char === '/') {
+      rank -= 1;
+      file = 0;
+      continue;
+    }
+    if (/\d/.test(char)) {
+      file += Number(char);
+      continue;
+    }
     pieces.push({ piece: char, square: `${'abcdefgh'[file]}${rank}` });
     file += 1;
   }
@@ -32,11 +39,19 @@ function square(file: number, rank: number): string {
 }
 
 function allSquaresOnFile(file: number): Square[] {
-  return Array.from({ length: 8 }, (_, index) => ({ square: square(file, index + 1), brush: 'b' as const, fill: true }));
+  return Array.from({ length: 8 }, (_, index) => ({
+    square: square(file, index + 1),
+    brush: 'b' as const,
+    fill: true,
+  }));
 }
 
 function allSquaresOnRank(rank: number): Square[] {
-  return Array.from({ length: 8 }, (_, file) => ({ square: square(file, rank), brush: 'b' as const, fill: true }));
+  return Array.from({ length: 8 }, (_, file) => ({
+    square: square(file, rank),
+    brush: 'b' as const,
+    fill: true,
+  }));
 }
 
 function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | null {
@@ -52,16 +67,11 @@ function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | nul
   const pawnRank = Number(pawn.square[1]);
   const kingFile = fileIndex(enemyKing.square);
   const movesToPromote = 8 - pawnRank;
-  const candidateEdges = [pawnFile - movesToPromote, pawnFile + movesToPromote]
-    .filter((file) => file >= 0 && file <= 7);
+  const candidateEdges = [pawnFile - movesToPromote, pawnFile + movesToPromote].filter((file) => file >= 0 && file <= 7);
   if (!candidateEdges.length) return null;
   // Near an edge, only one full square fits on the board. When both fit,
   // draw the one facing the defending king.
-  const edgeFile = candidateEdges.length === 1
-    ? candidateEdges[0]
-    : candidateEdges.reduce((best, candidate) => (
-        Math.abs(candidate - kingFile) < Math.abs(best - kingFile) ? candidate : best
-      ));
+  const edgeFile = candidateEdges.length === 1 ? candidateEdges[0] : candidateEdges.reduce((best, candidate) => (Math.abs(candidate - kingFile) < Math.abs(best - kingFile) ? candidate : best));
   const fromFile = Math.min(pawnFile, edgeFile);
   const toFile = Math.max(pawnFile, edgeFile);
   const squares: Square[] = [];
@@ -94,10 +104,20 @@ function keySquareVisuals(line: Line, step: MainLineStep, lineIndex: number): Le
   const keyRank = pawnRank + 1;
   const keySquares = [pawnFile - 1, pawnFile, pawnFile + 1]
     .filter((file) => file >= 0 && file <= 7)
-    .map((file) => ({ square: square(file, keyRank), brush: 'y' as const, fill: true }));
+    .map((file) => ({
+      square: square(file, keyRank),
+      brush: 'y' as const,
+      fill: true,
+    }));
 
   return {
-    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    arrows: [
+      {
+        orig: step.moveUci.slice(0, 2),
+        dest: step.moveUci.slice(2, 4),
+        brush: 'g',
+      },
+    ],
     squares: keySquares,
     note: 'Gold marks the pawn’s key squares: occupy one with your king and the pawn can force promotion.',
   };
@@ -117,17 +137,53 @@ function cutoffWallVisuals(step: MainLineStep, lineIndex: number): LessonVisuals
   return {
     arrows: [{ orig: from, dest: to, brush: 'g' }],
     squares: fileWall ? allSquaresOnFile(fileIndex(to)) : allSquaresOnRank(Number(to[1])),
-    note: fileWall
-      ? `Blue shows the ${to[0]}-file wall: the king cannot cross a line controlled by the rook.`
-      : `Blue shows the ${to[1]}th-rank wall: the rook keeps the king on the far side.`,
+    note: fileWall ? `Blue shows the ${to[0]}-file wall: the king cannot cross a line controlled by the rook.` : `Blue shows the ${to[1]}th-rank wall: the rook keeps the king on the far side.`,
+  };
+}
+
+function shortSideDefenseVisuals(line: Line, step: MainLineStep, lineIndex: number): LessonVisuals | null {
+  // Introduce the board geography once. Later lessons rely on the player
+  // recognising it without painting half the board on every move.
+  if (lineIndex !== 0) return null;
+  const pieces = piecesFromFen(step.fenBefore);
+  const pawn = pieces.find((piece) => piece.piece.toLowerCase() === 'p');
+  const defendingKing = pieces.find((piece) => piece.piece === (pawn?.piece === 'p' ? 'K' : 'k'));
+  if (!pawn || !defendingKing) return null;
+
+  const pawnFile = fileIndex(pawn.square);
+  const kingFile = fileIndex(defendingKing.square);
+  const kingIsRight = kingFile > pawnFile;
+  const shortFiles = kingIsRight ? Array.from({ length: 7 - pawnFile }, (_, index) => pawnFile + index + 1) : Array.from({ length: pawnFile }, (_, index) => index);
+  const longFiles = kingIsRight ? Array.from({ length: pawnFile }, (_, index) => index) : Array.from({ length: 7 - pawnFile }, (_, index) => pawnFile + index + 1);
+
+  return {
+    arrows: [
+      {
+        orig: step.moveUci.slice(0, 2),
+        dest: step.moveUci.slice(2, 4),
+        brush: 'g',
+      },
+    ],
+    squares: [
+      ...shortFiles.map((file) => ({
+        square: square(file, 1),
+        brush: 'y' as const,
+        fill: true,
+      })),
+      ...longFiles.map((file) => ({
+        square: square(file, 1),
+        brush: 'b' as const,
+        fill: true,
+      })),
+    ],
+    note: 'Gold is the short side for the king. Blue is the long side, which the rook needs for distant checks.',
   };
 }
 
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
-  const aligned = fileDelta === 0 || rankDelta === 0
-    || Math.abs(fileIndex(king) - fileIndex(attacker)) === Math.abs(Number(king[1]) - Number(attacker[1]));
+  const aligned = fileDelta === 0 || rankDelta === 0 || Math.abs(fileIndex(king) - fileIndex(attacker)) === Math.abs(Number(king[1]) - Number(attacker[1]));
   if (!aligned || (fileDelta === 0 && rankDelta === 0)) return [];
 
   const out: string[] = [];
@@ -155,9 +211,7 @@ function skewerVisuals(step: MainLineStep): LessonVisuals | null {
   const beyond = rayBeyondKing(to, enemyKing.square);
   const rearPiece = beyond.map((candidate) => board.find((piece) => piece.square === candidate)).find(Boolean);
   if (!rearPiece || rearPiece.piece.toLowerCase() === 'k') return null;
-  const sameEnemyColor = move.color === 'w'
-    ? rearPiece.piece === rearPiece.piece.toLowerCase()
-    : rearPiece.piece === rearPiece.piece.toUpperCase();
+  const sameEnemyColor = move.color === 'w' ? rearPiece.piece === rearPiece.piece.toLowerCase() : rearPiece.piece === rearPiece.piece.toUpperCase();
   if (!sameEnemyColor) return null;
 
   return {
@@ -187,6 +241,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, step, lineIndex);
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
+  if (courseId === 'short-side-defense') return shortSideDefenseVisuals(line, step, lineIndex);
 
   // No generic fallback: highlighting a king merely because it exists adds
   // noise and can imply a relationship that the lesson is not teaching.

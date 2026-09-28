@@ -1,2912 +1,445 @@
 {
   "id": "short-side-defense",
   "trackId": "rook-endgames",
-  "title": "Short-Side Defense",
-  "description": "Defending rook endgames by giving checks from the short side.",
+  "title": "Short-Side Defence",
+  "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side.",
   "lines": [
     {
-      "id": "d-file-defending-king-rook-confined-to-t-1",
-      "name": "Level 1 — The Straight Short-Side Check",
-      "techniqueSummary": "The direct route through this short-side check — execute cleanly and hold the draw.",
-      "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
-      "startFen": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
+      "id": "two-sides-two-jobs",
+      "name": "Level 1 — Two Sides, Two Jobs",
+      "techniqueSummary": "Put the king on the short side and leave the long side open for distant rook checks.",
+      "distinctnessNote": "Introduces the vocabulary before the pawn reaches the critical rank: king short, rook long.",
+      "startFen": "R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "g1a1",
-          "fenBefore": "6K1/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Welcome to Short-Side Defense — Black's rook on a1 is simply hanging, so take it for free. But don't celebrate yet: what's left is a lone rook against a king-and-pawn team that's already well organised, and grabbing material doesn't always mean winning. Play Rxa1."
+          "moveSan": "Kg1",
+          "moveUci": "f1g1",
+          "fenBefore": "R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1",
+          "fenAfter": "R7/1r6/8/4k3/4p3/8/8/6K1 b - - 1 1",
+          "coachText": "Welcome to Short-Side Defence. The e-pawn leaves three files to its right but four to its left. Put your king on the cramped short side so it never blocks the rook's checks from the roomy long side. Play Kg1."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d6e5",
-          "fenBefore": "6K1/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "fenAfter": "6K1/8/8/3pk3/8/8/8/R7 w - - 1 2"
+          "moveSan": "e3",
+          "moveUci": "e4e3",
+          "fenBefore": "R7/1r6/8/4k3/4p3/8/8/6K1 b - - 1 1",
+          "fenAfter": "R7/1r6/8/4k3/8/4p3/8/6K1 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Re1+",
-          "moveUci": "a1e1",
-          "fenBefore": "6K1/8/8/3pk3/8/8/8/R7 w - - 1 2",
-          "fenAfter": "6K1/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "coachText": "Check, using the rook actively while there's still a chance to disrupt Black's king. Play Re1+."
+          "moveSan": "Ra5+",
+          "moveUci": "a8a5",
+          "fenBefore": "R7/1r6/8/4k3/8/4p3/8/6K1 w - - 0 2",
+          "fenAfter": "8/1r6/8/R3k3/8/4p3/8/6K1 b - - 1 2",
+          "coachText": "Now give the rook the long side. From the a-file it has enough room to check without being chased down immediately. Play Ra5+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "two-sides-two-jobs-mirror",
+          "fen": "7R/6r1/8/3k4/3p4/8/8/2K5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "start-the-side-checks",
+      "name": "Level 2 — Start the Side Checks",
+      "techniqueSummary": "Check from far away before the attacking king can build shelter around the pawn.",
+      "distinctnessNote": "The model position: the first side check is the only move that keeps the draw.",
+      "startFen": "8/7r/8/R7/8/4k3/4p3/6K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a5a3",
+          "fenBefore": "8/7r/8/R7/8/4k3/4p3/6K1 w - - 0 1",
+          "fenAfter": "8/7r/8/8/8/R3k3/4p3/6K1 b - - 1 1",
+          "coachText": "Black threatens to organise the king, pawn and rook. Do not wait: check from the long side while the king still has no shelter. Play Ra3+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "8/7r/8/8/8/R3k3/4p3/6K1 b - - 1 1",
+          "fenAfter": "8/7r/8/8/4k3/R7/4p3/6K1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a3a4",
+          "fenBefore": "8/7r/8/8/4k3/R7/4p3/6K1 w - - 2 2",
+          "fenAfter": "8/7r/8/8/R3k3/8/4p3/6K1 b - - 3 2",
+          "coachText": "Keep the checking distance. The king can move, but it cannot escape the next check without abandoning the pawn. Play Ra4+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/7r/8/8/R3k3/8/4p3/6K1 b - - 3 2",
+          "fenAfter": "8/7r/8/3k4/R7/8/4p3/6K1 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a4a5",
+          "fenBefore": "8/7r/8/3k4/R7/8/4p3/6K1 w - - 4 3",
+          "fenAfter": "8/7r/8/R2k4/8/8/4p3/6K1 b - - 5 3",
+          "coachText": "Follow the king along the ranks. Your rook stays far enough away that chasing it costs Black time. Play Ra5+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/7r/8/R2k4/8/8/4p3/6K1 b - - 5 3",
+          "fenAfter": "8/7r/2k5/R7/8/8/4p3/6K1 w - - 6 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "start-the-side-checks-mirror",
+          "fen": "8/r7/8/7R/8/3k4/3p4/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "three-file-rule",
+      "name": "Level 3 — The Three-File Rule",
+      "techniqueSummary": "Create at least three empty files between the rook and attacking king before checking.",
+      "distinctnessNote": "The rook starts too close on c4; sliding to a4 is the only drawing move and creates the required distance.",
+      "startFen": "8/1r6/8/8/2R1k3/8/4p3/6K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "c4a4",
+          "fenBefore": "8/1r6/8/8/2R1k3/8/4p3/6K1 w - - 0 1",
+          "fenAfter": "8/1r6/8/8/R3k3/8/4p3/6K1 b - - 1 1",
+          "coachText": "Count the gap: from c4 the rook is too close to the king on e4. Slide all the way to a4 and check, leaving three empty files between them. Play Ra4+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/1r6/8/8/R3k3/8/4p3/6K1 b - - 1 1",
+          "fenAfter": "8/1r6/8/3k4/R7/8/4p3/6K1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a4a5",
+          "fenBefore": "8/1r6/8/3k4/R7/8/4p3/6K1 w - - 2 2",
+          "fenAfter": "8/1r6/8/R2k4/8/8/4p3/6K1 b - - 3 2",
+          "coachText": "Black steps closer, so move with the king and preserve the same checking distance. Play Ra5+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "three-file-rule-mirror",
+          "fen": "8/6r1/8/8/3k1R2/8/3p4/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "check-before-shelter",
+      "name": "Level 4 — Check Before the King Finds Shelter",
+      "techniqueSummary": "Start checking immediately; one quiet rook move gives the attacker time to coordinate.",
+      "distinctnessNote": "An f-pawn version where the long side is especially clear and Ra3+ is the only drawing move.",
+      "startFen": "8/1r6/8/R7/8/5k2/5p2/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a5a3",
+          "fenBefore": "8/1r6/8/R7/8/5k2/5p2/7K w - - 0 1",
+          "fenAfter": "8/1r6/8/8/8/R4k2/5p2/7K b - - 1 1",
+          "coachText": "The f-pawn makes the kingside tiny, so your king belongs on h1 and your rook belongs far away on the queenside. Check now—waiting loses. Play Ra3+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f3g4",
+          "fenBefore": "8/1r6/8/8/8/R4k2/5p2/7K b - - 1 1",
+          "fenAfter": "8/1r6/8/8/6k1/R7/5p2/7K w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a3a4",
+          "fenBefore": "8/1r6/8/8/6k1/R7/5p2/7K w - - 2 2",
+          "fenAfter": "8/1r6/8/8/R5k1/8/5p2/7K b - - 3 2",
+          "coachText": "The king tries to escape toward the pawn. Keep checking from maximum range. Play Ra4+."
         },
         {
           "ply": 4,
           "mover": "black",
           "moveSan": "Kf5",
-          "moveUci": "e5f5",
-          "fenBefore": "6K1/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "fenAfter": "6K1/8/8/3p1k2/8/8/8/4R3 w - - 3 3"
+          "moveUci": "g4f5",
+          "fenBefore": "8/1r6/8/8/R5k1/8/5p2/7K b - - 3 2",
+          "fenAfter": "8/1r6/8/5k2/R7/8/5p2/7K w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6K1/8/8/3p1k2/8/8/8/4R3 w - - 3 3",
-          "fenAfter": "8/6K1/8/3p1k2/8/8/8/4R3 b - - 4 3",
-          "coachText": "Bringing your own king in — a rook alone often can't stop a pawn that already has its king's full support, so the king needs to join the fight too. Play Kg7."
+          "moveSan": "Ra5+",
+          "moveUci": "a4a5",
+          "fenBefore": "8/1r6/8/5k2/R7/8/5p2/7K w - - 4 3",
+          "fenAfter": "8/1r6/8/R4k2/8/8/5p2/7K b - - 5 3",
+          "coachText": "Maintain the ladder of side checks. Black still cannot hide without giving up contact with the pawn. Play Ra5+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "check-before-shelter-mirror",
+          "fen": "8/6r1/8/7R/8/2k5/2p5/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "switch-behind-the-pawn",
+      "name": "Level 5 — When the King Chases, Go Behind",
+      "techniqueSummary": "If the attacking king walks toward the rook, use the lost tempi to get behind the pawn.",
+      "distinctnessNote": "Begins after three side checks, when the attacker has chased the rook but left the pawn vulnerable from behind.",
+      "startFen": "8/7r/2k5/R7/8/8/4p3/6K1 w - - 6 4",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "a5a1",
+          "fenBefore": "8/7r/2k5/R7/8/8/4p3/6K1 w - - 6 4",
+          "fenAfter": "8/7r/2k5/8/8/8/4p3/R5K1 b - - 7 4",
+          "coachText": "Black's king has spent three moves chasing your rook away from the pawn. That is your cue to stop checking and get behind it. Play Ra1."
         },
         {
-          "ply": 6,
+          "ply": 2,
           "mover": "black",
+          "moveSan": "e1=Q+",
+          "moveUci": "e2e1q",
+          "fenBefore": "8/7r/2k5/8/8/8/4p3/R5K1 b - - 7 4",
+          "fenAfter": "8/7r/2k5/8/8/8/8/R3q1K1 w - - 0 5"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rxe1",
+          "moveUci": "a1e1",
+          "fenBefore": "8/7r/2k5/8/8/8/8/R3q1K1 w - - 0 5",
+          "fenAfter": "8/7r/2k5/8/8/8/8/4R1K1 b - - 0 5",
+          "coachText": "Promotion looks dramatic, but the new queen is sitting on your rook's rank with no protection. Remove it and the danger is gone. Play Rxe1."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "switch-behind-the-pawn-mirror",
+          "fen": "8/r7/5k2/7R/8/8/3p4/1K6 w - - 6 4",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "why-two-files-fail",
+      "name": "Level 6 — Why Two Files Are Not Enough",
+      "techniqueSummary": "Experience the attacking plan: approach a rook that checks from too close, then use the pawn as shelter.",
+      "distinctnessNote": "The only lesson played from the stronger side. Black placed the rook two empty files away, so White can chase it and win.",
+      "startFen": "8/7R/8/1r6/8/4K3/4P3/6k1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
           "moveSan": "Kf4",
-          "moveUci": "f5f4",
-          "fenBefore": "8/6K1/8/3p1k2/8/8/8/4R3 b - - 4 3",
-          "fenAfter": "8/6K1/8/3p4/5k2/8/8/4R3 w - - 5 4"
+          "moveUci": "e3f4",
+          "fenBefore": "8/7R/8/1r6/8/4K3/4P3/6k1 w - - 0 1",
+          "fenAfter": "8/7R/8/1r6/5K2/8/4P3/6k1 b - - 1 1",
+          "coachText": "Swap roles for one level. Black's rook is checking from too close: only two empty files separate it from your king. Walk toward it and make it move. Play Kf4."
         },
         {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kf7",
-          "moveUci": "g7f7",
-          "fenBefore": "8/6K1/8/3p4/5k2/8/8/4R3 w - - 5 4",
-          "fenAfter": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4",
-          "coachText": "Continuing to march the king toward the action. Play Kf7."
-        },
-        {
-          "ply": 8,
+          "ply": 2,
           "mover": "black",
-          "moveSan": "d4",
-          "moveUci": "d5d4",
-          "fenBefore": "8/5K2/8/3p4/5k2/8/8/4R3 b - - 6 4",
-          "fenAfter": "8/5K2/8/8/3p1k2/8/8/4R3 w - - 0 5"
+          "moveSan": "Rb4+",
+          "moveUci": "b5b4",
+          "fenBefore": "8/7R/8/1r6/5K2/8/4P3/6k1 b - - 1 1",
+          "fenAfter": "8/7R/8/8/1r3K2/8/4P3/6k1 w - - 2 2"
         },
         {
-          "ply": 9,
+          "ply": 3,
           "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "f7e6",
-          "fenBefore": "8/5K2/8/8/3p1k2/8/8/4R3 w - - 0 5",
-          "fenAfter": "8/8/4K3/8/3p1k2/8/8/4R3 b - - 1 5",
-          "coachText": "Still closing in, though Black's king is calmly escorting the pawn forward regardless. Play Ke6."
+          "moveSan": "e4",
+          "moveUci": "e2e4",
+          "fenBefore": "8/7R/8/8/1r3K2/8/4P3/6k1 w - - 2 2",
+          "fenAfter": "8/7R/8/8/1r2PK2/8/8/6k1 b - - 0 2",
+          "coachText": "Use the pawn as a shield from the next check while gaining space. The cramped rook is running out of safe squares. Play e4."
         },
         {
-          "ply": 10,
+          "ply": 4,
           "mover": "black",
-          "moveSan": "d3",
-          "moveUci": "d4d3",
-          "fenBefore": "8/8/4K3/8/3p1k2/8/8/4R3 b - - 1 5",
-          "fenAfter": "8/8/4K3/8/5k2/3p4/8/4R3 w - - 0 6"
+          "moveSan": "Rxe4+",
+          "moveUci": "b4e4",
+          "fenBefore": "8/7R/8/8/1r2PK2/8/8/6k1 b - - 0 2",
+          "fenAfter": "8/7R/8/8/4rK2/8/8/6k1 w - - 0 3"
         },
         {
-          "ply": 11,
+          "ply": 5,
           "mover": "white",
-          "moveSan": "Rh1",
-          "moveUci": "e1h1",
-          "fenBefore": "8/8/4K3/8/5k2/3p4/8/4R3 w - - 0 6",
-          "fenAfter": "8/8/4K3/8/5k2/3p4/8/7R b - - 1 6",
-          "coachText": "Repositioning the rook to try a check from a different angle. Play Rh1."
-        },
+          "moveSan": "Kxe4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/7R/8/8/4rK2/8/8/6k1 w - - 0 3",
+          "fenAfter": "8/7R/8/8/4K3/8/8/6k1 b - - 0 3",
+          "coachText": "Black finally takes the pawn, but the rook lands beside your king. Capture it, leaving the basic rook mate you already know. Play Kxe4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
         {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "d2",
-          "moveUci": "d3d2",
-          "fenBefore": "8/8/4K3/8/5k2/3p4/8/7R b - - 1 6",
-          "fenAfter": "8/8/4K3/8/5k2/8/3p4/7R w - - 0 7"
-        },
+          "id": "why-two-files-fail-mirror",
+          "fen": "8/R7/8/6r1/8/3K4/3P4/1k6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "full-defense-opposite-wing",
+      "name": "Level 7 — Full Defence From the Opposite Wing",
+      "techniqueSummary": "Combine the whole method: king short, rook long, repeated side checks, then switch behind the pawn.",
+      "distinctnessNote": "Final assessment mirrored to the queenside, requiring both phases of the defence without reusing the model position.",
+      "startFen": "8/r7/8/7R/8/3k4/3p4/1K6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
         {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "e6d5",
-          "fenBefore": "8/8/4K3/8/5k2/8/3p4/7R w - - 0 7",
-          "fenAfter": "8/8/8/3K4/5k2/8/3p4/7R b - - 1 7",
-          "coachText": "One more step for the king. Play Kd5."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "f4e3",
-          "fenBefore": "8/8/8/3K4/5k2/8/3p4/7R b - - 1 7",
-          "fenAfter": "8/8/8/3K4/8/4k3/3p4/7R w - - 2 8"
-        },
-        {
-          "ply": 15,
+          "ply": 1,
           "mover": "white",
           "moveSan": "Rh3+",
-          "moveUci": "h1h3",
-          "fenBefore": "8/8/8/3K4/8/4k3/3p4/7R w - - 2 8",
-          "fenAfter": "8/8/8/3K4/8/4k2R/3p4/8 b - - 3 8",
-          "coachText": "Check — but with open squares on this side of the pawn, Black's king can step aside and come straight back to its job. Play Rh3+."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kf2",
-          "moveUci": "e3f2",
-          "fenBefore": "8/8/8/3K4/8/4k2R/3p4/8 b - - 3 8",
-          "fenAfter": "8/8/8/3K4/8/7R/3p1k2/8 w - - 4 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-1",
-          "fen": "7K/8/4k3/4p3/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-2",
-          "fen": "1K6/8/4k3/4p3/8/8/8/1R5r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-3",
-          "fen": "K7/8/3k4/3p4/8/8/8/R5r1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-4",
-          "fen": "6K1/8/4k3/3p4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-5",
-          "fen": "6K1/8/8/2kp4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-6",
-          "fen": "6K1/8/8/3pk3/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-7",
-          "fen": "6K1/8/5k2/3p4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-8",
-          "fen": "6K1/8/8/3p4/3k4/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-9",
-          "fen": "6K1/8/3k4/3p4/8/8/8/1r4R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-10",
-          "fen": "6K1/8/3k4/3p4/8/8/8/2r3R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-11",
-          "fen": "6K1/8/3k4/3p4/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-12",
-          "fen": "6K1/8/3k4/3p4/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-13",
-          "fen": "6K1/8/3k4/3p4/8/8/8/r3R3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-1-variant-14",
-          "fen": "7K/8/5k2/4p3/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-file-defending-king-rook-confined-to-t-2",
-      "name": "Level 2 — The Cross-Counter Short-Side Check",
-      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
-      "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
-      "startFen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "g1a1",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Same idea on a different file — the stray rook is free to take, but Black's king already reached a good square to shepherd its own pawn, so this may hold as a draw regardless. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "fenAfter": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kh8",
-          "moveUci": "g8h8",
-          "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Heading toward the corner to bring the king into the game. Play Kh8."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "c4",
-          "moveUci": "c5c4",
-          "fenBefore": "7K/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "fenAfter": "7K/8/8/3k4/2p5/8/8/R7 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rh1",
-          "moveUci": "a1h1",
-          "fenBefore": "7K/8/8/3k4/2p5/8/8/R7 w - - 0 3",
-          "fenAfter": "7K/8/8/3k4/2p5/8/8/7R b - - 1 3",
-          "coachText": "Repositioning the rook, looking for a useful checking angle. Play Rh1."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "7K/8/8/3k4/2p5/8/8/7R b - - 1 3",
-          "fenAfter": "7K/8/8/8/2p1k3/8/8/7R w - - 2 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kg8",
-          "moveUci": "h8g8",
-          "fenBefore": "7K/8/8/8/2p1k3/8/8/7R w - - 2 4",
-          "fenAfter": "6K1/8/8/8/2p1k3/8/8/7R b - - 3 4",
-          "coachText": "Bringing the king further across the board. Play Kg8."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "e4d3",
-          "fenBefore": "6K1/8/8/8/2p1k3/8/8/7R b - - 3 4",
-          "fenAfter": "6K1/8/8/8/2p5/3k4/8/7R w - - 4 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rd1+",
-          "moveUci": "h1d1",
-          "fenBefore": "6K1/8/8/8/2p5/3k4/8/7R w - - 4 5",
-          "fenAfter": "6K1/8/8/8/2p5/3k4/8/3R4 b - - 5 5",
-          "coachText": "Check along the file — Black's king simply steps aside and returns to the pawn, since nothing here forces it away for good. Play Rd1+."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kc2",
-          "moveUci": "d3c2",
-          "fenBefore": "6K1/8/8/8/2p5/3k4/8/3R4 b - - 5 5",
-          "fenAfter": "6K1/8/8/8/2p5/8/2k5/3R4 w - - 6 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rd6",
-          "moveUci": "d1d6",
-          "fenBefore": "6K1/8/8/8/2p5/8/2k5/3R4 w - - 6 6",
-          "fenAfter": "6K1/8/3R4/8/2p5/8/2k5/8 b - - 7 6",
-          "coachText": "Trying a cut-off along the d-file instead. Play Rd6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "6K1/8/3R4/8/2p5/8/2k5/8 b - - 7 6",
-          "fenAfter": "6K1/8/3R4/8/8/2p5/2k5/8 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rc6",
-          "moveUci": "d6c6",
-          "fenBefore": "6K1/8/3R4/8/8/2p5/2k5/8 w - - 0 7",
-          "fenAfter": "6K1/8/2R5/8/8/2p5/2k5/8 b - - 1 7",
-          "coachText": "Shifting the rook onto the pawn's own file. Play Rc6."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kb2",
-          "moveUci": "c2b2",
-          "fenBefore": "6K1/8/2R5/8/8/2p5/2k5/8 b - - 1 7",
-          "fenAfter": "6K1/8/2R5/8/8/2p5/1k6/8 w - - 2 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6K1/8/2R5/8/8/2p5/1k6/8 w - - 2 8",
-          "fenAfter": "8/6K1/2R5/8/8/2p5/1k6/8 b - - 3 8",
-          "coachText": "One more step for the king. Play Kg7."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "c2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/6K1/2R5/8/8/2p5/1k6/8 b - - 3 8",
-          "fenAfter": "8/6K1/2R5/8/8/8/1kp5/8 w - - 0 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-1",
-          "fen": "7K/8/3k4/3p4/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-2",
-          "fen": "1K6/8/5k2/5p2/8/8/8/1R5r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-3",
-          "fen": "K7/8/4k3/4p3/8/8/8/R5r1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-4",
-          "fen": "6K1/8/3k4/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-5",
-          "fen": "6K1/8/1k6/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-6",
-          "fen": "6K1/3k4/8/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-7",
-          "fen": "6K1/8/8/1kp5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-8",
-          "fen": "6K1/8/8/2pk4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-9",
-          "fen": "6K1/8/4k3/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-10",
-          "fen": "6K1/8/8/2p5/2k5/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-11",
-          "fen": "6K1/8/2k5/2p5/8/8/8/1r4R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-12",
-          "fen": "6K1/8/2k5/2p5/8/8/8/2r3R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-13",
-          "fen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-14",
-          "fen": "6K1/8/2k5/2p5/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-15",
-          "fen": "6K1/8/2k5/2p5/8/8/8/r3R3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-16",
-          "fen": "7K/8/4k3/3p4/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-2-variant-17",
-          "fen": "7K/8/2k5/3p4/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-file-defending-king-rook-confined-to-t-3",
-      "name": "Level 3 — The Heavy Short-Side Check",
-      "techniqueSummary": "More material on the board means more ways to go wrong in this short-side check.",
-      "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
-      "startFen": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "h1a1",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Free rook, taken — now it's rook and king against a well-escorted pawn, which is a much tougher nut to crack than the material count suggests. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "fenAfter": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kf8",
-          "moveUci": "g8f8",
-          "fenBefore": "6K1/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Heading toward the corner with the king. Play Kf8."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "c4",
-          "moveUci": "c5c4",
-          "fenBefore": "5K2/8/8/2pk4/8/8/8/R7 b - - 2 2",
-          "fenAfter": "5K2/8/8/3k4/2p5/8/8/R7 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "f8g7",
-          "fenBefore": "5K2/8/8/3k4/2p5/8/8/R7 w - - 0 3",
-          "fenAfter": "8/6K1/8/3k4/2p5/8/8/R7 b - - 1 3",
-          "coachText": "One more step in. Play Kg7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "8/6K1/8/3k4/2p5/8/8/R7 b - - 1 3",
-          "fenAfter": "8/6K1/8/3k4/8/2p5/8/R7 w - - 0 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ra8",
-          "moveUci": "a1a8",
-          "fenBefore": "8/6K1/8/3k4/8/2p5/8/R7 w - - 0 4",
-          "fenAfter": "R7/6K1/8/3k4/8/2p5/8/8 b - - 1 4",
-          "coachText": "Repositioning the rook along the back rank. Play Ra8."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d5e5",
-          "fenBefore": "R7/6K1/8/3k4/8/2p5/8/8 b - - 1 4",
-          "fenAfter": "R7/6K1/8/4k3/8/2p5/8/8 w - - 2 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rf8",
-          "moveUci": "a8f8",
-          "fenBefore": "R7/6K1/8/4k3/8/2p5/8/8 w - - 2 5",
-          "fenAfter": "5R2/6K1/8/4k3/8/2p5/8/8 b - - 3 5",
-          "coachText": "Shifting the rook to a different file, probing for a way in. Play Rf8."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "e5e4",
-          "fenBefore": "5R2/6K1/8/4k3/8/2p5/8/8 b - - 3 5",
-          "fenAfter": "5R2/6K1/8/8/4k3/2p5/8/8 w - - 4 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rf1",
-          "moveUci": "f8f1",
-          "fenBefore": "5R2/6K1/8/8/4k3/2p5/8/8 w - - 4 6",
-          "fenAfter": "8/6K1/8/8/4k3/2p5/8/5R2 b - - 5 6",
-          "coachText": "Bringing the rook down to try a cut-off closer to the pawn. Play Rf1."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "c2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/6K1/8/8/4k3/2p5/8/5R2 b - - 5 6",
-          "fenAfter": "8/6K1/8/8/4k3/8/2p5/5R2 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/6K1/8/8/4k3/8/2p5/5R2 w - - 0 7",
-          "fenAfter": "8/8/5K2/8/4k3/8/2p5/5R2 b - - 1 7",
-          "coachText": "Continuing to bring the king toward the centre. Play Kf6."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/8/5K2/8/4k3/8/2p5/5R2 b - - 1 7",
-          "fenAfter": "8/8/5K2/8/8/4k3/2p5/5R2 w - - 2 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "8/8/5K2/8/8/4k3/2p5/5R2 w - - 2 8",
-          "fenAfter": "8/8/8/4K3/8/4k3/2p5/5R2 b - - 3 8",
-          "coachText": "One more step for the king. Play Ke5."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "e3d3",
-          "fenBefore": "8/8/8/4K3/8/4k3/2p5/5R2 b - - 3 8",
-          "fenAfter": "8/8/8/4K3/8/3k4/2p5/5R2 w - - 4 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-1",
-          "fen": "1K6/8/5k2/5p2/8/8/8/R6r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-2",
-          "fen": "6K1/8/3k4/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-3",
-          "fen": "6K1/8/1k6/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-4",
-          "fen": "6K1/3k4/8/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-5",
-          "fen": "6K1/8/8/1kp5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-6",
-          "fen": "6K1/8/8/2pk4/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-7",
-          "fen": "6K1/8/4k3/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-8",
-          "fen": "6K1/8/8/2p5/2k5/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-9",
-          "fen": "6K1/8/2k5/2p5/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-10",
-          "fen": "6K1/8/2k5/2p5/8/8/8/2r4R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-11",
-          "fen": "6K1/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-3-variant-12",
-          "fen": "6K1/8/2k5/2p5/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "e-file-defending-king-rook-confined-to-t-4",
-      "name": "Level 4 — The Quiet Short-Side Check",
-      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
-      "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
-      "startFen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "g1a1",
-          "fenBefore": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Grab the loose rook — but a lone rook against a pawn that already has king support in front of it is a well-known way to end up with nothing to show for the extra material. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "e6f5",
-          "fenBefore": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "fenAfter": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra7",
-          "moveUci": "a1a7",
-          "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "coachText": "Repositioning the rook to a more useful rank. Play Ra7."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "e4",
-          "moveUci": "e5e4",
-          "fenBefore": "7K/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "fenAfter": "7K/R7/8/5k2/4p3/8/8/8 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7K/R7/8/5k2/4p3/8/8/8 w - - 0 3",
-          "fenAfter": "8/R5K1/8/5k2/4p3/8/8/8 b - - 1 3",
-          "coachText": "Bringing the king in to help. Play Kg7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "f5g4",
-          "fenBefore": "8/R5K1/8/5k2/4p3/8/8/8 b - - 1 3",
-          "fenAfter": "8/R5K1/8/8/4p1k1/8/8/8 w - - 2 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Re7",
-          "moveUci": "a7e7",
-          "fenBefore": "8/R5K1/8/8/4p1k1/8/8/8 w - - 2 4",
-          "fenAfter": "8/4R1K1/8/8/4p1k1/8/8/8 b - - 3 4",
-          "coachText": "Cutting along the e-file to restrict Black's king. Play Re7."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "g4f4",
-          "fenBefore": "8/4R1K1/8/8/4p1k1/8/8/8 b - - 3 4",
-          "fenAfter": "8/4R1K1/8/8/4pk2/8/8/8 w - - 4 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kg6",
-          "moveUci": "g7g6",
-          "fenBefore": "8/4R1K1/8/8/4pk2/8/8/8 w - - 4 5",
-          "fenAfter": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5",
-          "coachText": "One more step for the king. Play Kg6."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "f4f3",
-          "fenBefore": "8/4R3/6K1/8/4pk2/8/8/8 b - - 5 5",
-          "fenAfter": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 6 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rf7+",
-          "moveUci": "e7f7",
-          "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 6 6",
-          "fenAfter": "8/5R2/6K1/8/4p3/5k2/8/8 b - - 7 6",
-          "coachText": "Check, using the rook actively rather than just holding the cut-off. Play Rf7+."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kg2",
-          "moveUci": "f3g2",
-          "fenBefore": "8/5R2/6K1/8/4p3/5k2/8/8 b - - 7 6",
-          "fenAfter": "8/5R2/6K1/8/4p3/8/6k1/8 w - - 8 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Re7",
-          "moveUci": "f7e7",
-          "fenBefore": "8/5R2/6K1/8/4p3/8/6k1/8 w - - 8 7",
-          "fenAfter": "8/4R3/6K1/8/4p3/8/6k1/8 b - - 9 7",
-          "coachText": "Back to the cut-off file after the check achieves nothing lasting. Play Re7."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "g2f3",
-          "fenBefore": "8/4R3/6K1/8/4p3/8/6k1/8 b - - 9 7",
-          "fenAfter": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 10 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g6f6",
-          "fenBefore": "8/4R3/6K1/8/4p3/5k2/8/8 w - - 10 8",
-          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 11 8",
-          "coachText": "Continuing to bring the king closer. Play Kf6."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "e3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 11 8",
-          "fenAfter": "8/4R3/5K2/8/8/4pk2/8/8 w - - 0 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-1",
-          "fen": "K7/8/3k4/3p4/8/8/8/1R5r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-2",
-          "fen": "7K/8/5k2/4p3/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-3",
-          "fen": "7K/8/8/3kp3/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-4",
-          "fen": "7K/8/8/4pk2/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-5",
-          "fen": "7K/8/8/4p3/4k3/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-6",
-          "fen": "7K/8/4k3/4p3/8/8/8/1r4R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-7",
-          "fen": "7K/8/4k3/4p3/8/8/8/2r3R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-8",
-          "fen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-9",
-          "fen": "7K/8/4k3/4p3/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-4-variant-10",
-          "fen": "7K/8/4k3/4p3/8/8/8/r3R3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "d-file-defending-king-rook-confined-to-t-5",
-      "name": "Level 5 — The Patient Short-Side Check",
-      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
-      "distinctnessNote": "d-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on g1",
-      "startFen": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "g1a1",
-          "fenBefore": "7K/8/3k4/3p4/8/8/8/r5R1 w - - 0 1",
-          "fenAfter": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "coachText": "Same story again: take the free rook, but don't expect the extra material to translate into an easy win against a pawn this well escorted. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d6e5",
-          "fenBefore": "7K/8/3k4/3p4/8/8/8/R7 b - - 0 1",
-          "fenAfter": "7K/8/8/3pk3/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Re1+",
-          "moveUci": "a1e1",
-          "fenBefore": "7K/8/8/3pk3/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "coachText": "Check, testing Black's king immediately. Play Re1+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "e5f4",
-          "fenBefore": "7K/8/8/3pk3/8/8/8/4R3 b - - 2 2",
-          "fenAfter": "7K/8/8/3p4/5k2/8/8/4R3 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rh1",
-          "moveUci": "e1h1",
-          "fenBefore": "7K/8/8/3p4/5k2/8/8/4R3 w - - 3 3",
-          "fenAfter": "7K/8/8/3p4/5k2/8/8/7R b - - 4 3",
-          "coachText": "Repositioning to try a different checking line. Play Rh1."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "d4",
-          "moveUci": "d5d4",
-          "fenBefore": "7K/8/8/3p4/5k2/8/8/7R b - - 4 3",
-          "fenAfter": "7K/8/8/8/3p1k2/8/8/7R w - - 0 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rd1",
-          "moveUci": "h1d1",
-          "fenBefore": "7K/8/8/8/3p1k2/8/8/7R w - - 0 4",
-          "fenAfter": "7K/8/8/8/3p1k2/8/8/3R4 b - - 1 4",
-          "coachText": "Shifting the rook onto the pawn's file to press from behind. Play Rd1."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "f4e4",
-          "fenBefore": "7K/8/8/8/3p1k2/8/8/3R4 b - - 1 4",
-          "fenAfter": "7K/8/8/8/3pk3/8/8/3R4 w - - 2 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7K/8/8/8/3pk3/8/8/3R4 w - - 2 5",
-          "fenAfter": "8/6K1/8/8/3pk3/8/8/3R4 b - - 3 5",
-          "coachText": "Bringing the king in to help, since the rook alone hasn't managed to slow the pawn down. Play Kg7."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/6K1/8/8/3pk3/8/8/3R4 b - - 3 5",
-          "fenAfter": "8/6K1/8/8/3p4/4k3/8/3R4 w - - 4 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/6K1/8/8/3p4/4k3/8/3R4 w - - 4 6",
-          "fenAfter": "8/8/5K2/8/3p4/4k3/8/3R4 b - - 5 6",
-          "coachText": "Continuing to march the king across. Play Kf6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "d3",
-          "moveUci": "d4d3",
-          "fenBefore": "8/8/5K2/8/3p4/4k3/8/3R4 b - - 5 6",
-          "fenAfter": "8/8/5K2/8/8/3pk3/8/3R4 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "8/8/5K2/8/8/3pk3/8/3R4 w - - 0 7",
-          "fenAfter": "8/8/8/4K3/8/3pk3/8/3R4 b - - 1 7",
-          "coachText": "One more step. Play Ke5."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "d2",
-          "moveUci": "d3d2",
-          "fenBefore": "8/8/8/4K3/8/3pk3/8/3R4 b - - 1 7",
-          "fenAfter": "8/8/8/4K3/8/4k3/3p4/3R4 w - - 0 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ra1",
-          "moveUci": "d1a1",
-          "fenBefore": "8/8/8/4K3/8/4k3/3p4/3R4 w - - 0 8",
-          "fenAfter": "8/8/8/4K3/8/4k3/3p4/R7 b - - 1 8",
-          "coachText": "Repositioning the rook once more, still searching for a way to break through. Play Ra1."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "e3d3",
-          "fenBefore": "8/8/8/4K3/8/4k3/3p4/R7 b - - 1 8",
-          "fenAfter": "8/8/8/4K3/8/3k4/3p4/R7 w - - 2 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-1",
-          "fen": "K7/8/4k3/4p3/8/8/8/1R5r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-2",
-          "fen": "7K/8/4k3/3p4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-3",
-          "fen": "7K/4k3/8/3p4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-4",
-          "fen": "7K/8/8/2kp4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-5",
-          "fen": "7K/8/8/3pk3/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-6",
-          "fen": "7K/8/5k2/3p4/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-7",
-          "fen": "7K/8/8/3p4/3k4/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-8",
-          "fen": "7K/8/3k4/3p4/8/8/8/1r4R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-9",
-          "fen": "7K/8/3k4/3p4/8/8/8/2r3R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-10",
-          "fen": "7K/8/3k4/3p4/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-11",
-          "fen": "7K/8/3k4/3p4/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "d-file-defending-king-rook-confined-to-t-5-variant-12",
-          "fen": "7K/8/3k4/3p4/8/8/8/r3R3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "e-file-defending-king-rook-confined-to-t-6",
-      "name": "Level 6 — The Distant Short-Side Check",
-      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
-      "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
-      "startFen": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "h1a1",
-          "fenBefore": "7K/8/4k3/4p3/8/8/8/r6R w - - 0 1",
-          "fenAfter": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "coachText": "Take the loose rook — the real test starts now, seeing whether the rook and king together can actually catch a pawn this far along with its own king already shepherding it. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "e6f5",
-          "fenBefore": "7K/8/4k3/4p3/8/8/8/R7 b - - 0 1",
-          "fenAfter": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rf1+",
-          "moveUci": "a1f1",
-          "fenBefore": "7K/8/8/4pk2/8/8/8/R7 w - - 1 2",
-          "fenAfter": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2",
-          "coachText": "Check right away. Play Rf1+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "f5g4",
-          "fenBefore": "7K/8/8/4pk2/8/8/8/5R2 b - - 2 2",
-          "fenAfter": "7K/8/8/4p3/6k1/8/8/5R2 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rf6",
-          "moveUci": "f1f6",
-          "fenBefore": "7K/8/8/4p3/6k1/8/8/5R2 w - - 3 3",
-          "fenAfter": "7K/8/5R2/4p3/6k1/8/8/8 b - - 4 3",
-          "coachText": "Cutting off Black's king along the f-file. Play Rf6."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg3",
-          "moveUci": "g4g3",
-          "fenBefore": "7K/8/5R2/4p3/6k1/8/8/8 b - - 4 3",
-          "fenAfter": "7K/8/5R2/4p3/8/6k1/8/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Re6",
-          "moveUci": "f6e6",
-          "fenBefore": "7K/8/5R2/4p3/8/6k1/8/8 w - - 5 4",
-          "fenAfter": "7K/8/4R3/4p3/8/6k1/8/8 b - - 6 4",
-          "coachText": "Shifting the cut-off to the e-file instead. Play Re6."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "g3f4",
-          "fenBefore": "7K/8/4R3/4p3/8/6k1/8/8 b - - 6 4",
-          "fenAfter": "7K/8/4R3/4p3/5k2/8/8/8 w - - 7 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7K/8/4R3/4p3/5k2/8/8/8 w - - 7 5",
-          "fenAfter": "8/6K1/4R3/4p3/5k2/8/8/8 b - - 8 5",
-          "coachText": "Bringing the king in to help press the point. Play Kg7."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "e4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/6K1/4R3/4p3/5k2/8/8/8 b - - 8 5",
-          "fenAfter": "8/6K1/4R3/8/4pk2/8/8/8 w - - 0 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/6K1/4R3/8/4pk2/8/8/8 w - - 0 6",
-          "fenAfter": "8/8/4RK2/8/4pk2/8/8/8 b - - 1 6",
-          "coachText": "One more step for the king. Play Kf6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "e3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/8/4RK2/8/4pk2/8/8/8 b - - 1 6",
-          "fenAfter": "8/8/4RK2/8/5k2/4p3/8/8 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "f6g7",
-          "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 0 7",
-          "fenAfter": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7",
-          "coachText": "Continuing to manoeuvre for a way through. Play Kg7."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "f4f3",
-          "fenBefore": "8/6K1/4R3/8/5k2/4p3/8/8 b - - 1 7",
-          "fenAfter": "8/6K1/4R3/8/8/4pk2/8/8 w - - 2 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kg6",
-          "moveUci": "g7g6",
-          "fenBefore": "8/6K1/4R3/8/8/4pk2/8/8 w - - 2 8",
-          "fenAfter": "8/8/4R1K1/8/8/4pk2/8/8 b - - 3 8",
-          "coachText": "Repositioning again. Play Kg6."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke2",
-          "moveUci": "f3e2",
-          "fenBefore": "8/8/4R1K1/8/8/4pk2/8/8 b - - 3 8",
-          "fenAfter": "8/8/4R1K1/8/8/4p3/4k3/8 w - - 4 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-1",
-          "fen": "K7/8/3k4/3p4/8/8/8/R6r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-2",
-          "fen": "7K/8/5k2/4p3/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-3",
-          "fen": "7K/8/8/3kp3/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-4",
-          "fen": "7K/8/8/4pk2/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-5",
-          "fen": "7K/8/6k1/4p3/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-6",
-          "fen": "7K/8/8/4p3/4k3/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-7",
-          "fen": "7K/8/4k3/4p3/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-8",
-          "fen": "7K/8/4k3/4p3/8/8/8/2r4R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-9",
-          "fen": "7K/8/4k3/4p3/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-6-variant-10",
-          "fen": "7K/8/4k3/4p3/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "c-file-defending-king-rook-confined-to-t-7",
-      "name": "Level 7 — The Narrow Short-Side Check",
-      "techniqueSummary": "Only one plan actually works in this short-side check — everything else misses.",
-      "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 1, defending rook on h1",
-      "startFen": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa1",
-          "moveUci": "h1a1",
-          "fenBefore": "7K/8/2k5/2p5/8/8/8/r6R w - - 0 1",
-          "fenAfter": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "coachText": "Free rook, taken — now the real question is whether rook and king together can catch up to a pawn that already has its own king in support. Play Rxa1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "7K/8/2k5/2p5/8/8/8/R7 b - - 0 1",
-          "fenAfter": "7K/8/8/2pk4/8/8/8/R7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7K/8/8/2pk4/8/8/8/R7 w - - 1 2",
-          "fenAfter": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2",
-          "coachText": "Bringing the king in to help. Play Kg7."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "8/6K1/8/2pk4/8/8/8/R7 b - - 2 2",
-          "fenAfter": "8/6K1/8/2p5/4k3/8/8/R7 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rc1",
-          "moveUci": "a1c1",
-          "fenBefore": "8/6K1/8/2p5/4k3/8/8/R7 w - - 3 3",
-          "fenAfter": "8/6K1/8/2p5/4k3/8/8/2R5 b - - 4 3",
-          "coachText": "Repositioning the rook to try a cut-off on the pawn's own file. Play Rc1."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e4d4",
-          "fenBefore": "8/6K1/8/2p5/4k3/8/8/2R5 b - - 4 3",
-          "fenAfter": "8/6K1/8/2p5/3k4/8/8/2R5 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rh1",
-          "moveUci": "c1h1",
-          "fenBefore": "8/6K1/8/2p5/3k4/8/8/2R5 w - - 5 4",
-          "fenAfter": "8/6K1/8/2p5/3k4/8/8/7R b - - 6 4",
-          "coachText": "Shifting to a different file, probing for a better angle. Play Rh1."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "c4",
-          "moveUci": "c5c4",
-          "fenBefore": "8/6K1/8/2p5/3k4/8/8/7R b - - 6 4",
-          "fenAfter": "8/6K1/8/8/2pk4/8/8/7R w - - 0 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rh6",
-          "moveUci": "h1h6",
-          "fenBefore": "8/6K1/8/8/2pk4/8/8/7R w - - 0 5",
-          "fenAfter": "8/6K1/7R/8/2pk4/8/8/8 b - - 1 5",
-          "coachText": "Sliding the rook down the h-file to attack from behind. Play Rh6."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "8/6K1/7R/8/2pk4/8/8/8 b - - 1 5",
-          "fenAfter": "8/6K1/7R/8/3k4/2p5/8/8 w - - 0 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rh5",
-          "moveUci": "h6h5",
-          "fenBefore": "8/6K1/7R/8/3k4/2p5/8/8 w - - 0 6",
-          "fenAfter": "8/6K1/8/7R/3k4/2p5/8/8 b - - 1 6",
-          "coachText": "Continuing to reposition along the same file. Play Rh5."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d4c4",
-          "fenBefore": "8/6K1/8/7R/3k4/2p5/8/8 b - - 1 6",
-          "fenAfter": "8/6K1/8/7R/2k5/2p5/8/8 w - - 2 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rh7",
-          "moveUci": "h5h7",
-          "fenBefore": "8/6K1/8/7R/2k5/2p5/8/8 w - - 2 7",
-          "fenAfter": "8/6KR/8/8/2k5/2p5/8/8 b - - 3 7",
-          "coachText": "One more shift, still hunting for a way in. Play Rh7."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "c2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/6KR/8/8/2k5/2p5/8/8 b - - 3 7",
-          "fenAfter": "8/6KR/8/8/2k5/8/2p5/8 w - - 0 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kg8",
-          "moveUci": "g7g8",
-          "fenBefore": "8/6KR/8/8/2k5/8/2p5/8 w - - 0 8",
-          "fenAfter": "6K1/7R/8/8/2k5/8/2p5/8 b - - 1 8",
-          "coachText": "Bringing the king further across. Play Kg8."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kc3",
-          "moveUci": "c4c3",
-          "fenBefore": "6K1/7R/8/8/2k5/8/2p5/8 b - - 1 8",
-          "fenAfter": "6K1/7R/8/8/8/2k5/2p5/8 w - - 2 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-1",
-          "fen": "K7/8/5k2/5p2/8/8/8/R6r w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-2",
-          "fen": "7K/8/3k4/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-3",
-          "fen": "7K/8/1k6/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-4",
-          "fen": "7K/2k5/8/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-5",
-          "fen": "7K/3k4/8/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-6",
-          "fen": "7K/8/8/1kp5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-7",
-          "fen": "7K/8/8/2pk4/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-8",
-          "fen": "7K/8/4k3/2p5/8/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-9",
-          "fen": "7K/8/8/2p5/2k5/8/8/r6R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-10",
-          "fen": "7K/8/2k5/2p5/8/8/8/1r5R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-11",
-          "fen": "7K/8/2k5/2p5/8/8/8/2r4R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-12",
-          "fen": "7K/8/2k5/2p5/8/8/8/r5R1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-7-variant-13",
-          "fen": "7K/8/2k5/2p5/8/8/8/r4R2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "c-file-defending-king-rook-confined-to-t-8",
-      "name": "Level 8 — The Wide Short-Side Check",
-      "techniqueSummary": "More space to work with than usual — use the extra room.",
-      "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on g2",
-      "startFen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa2",
-          "moveUci": "g2a2",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Take the free rook — with Black's king already well placed to escort its own pawn, the win (if there is one) will have to be earned move by move, not handed over by the extra material. Play Rxa2."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "fenAfter": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rh2",
-          "moveUci": "a2h2",
-          "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
-          "fenAfter": "6K1/8/8/2pk4/8/8/7R/8 b - - 2 2",
-          "coachText": "Repositioning the rook onto a fresh file. Play Rh2."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "c4",
-          "moveUci": "c5c4",
-          "fenBefore": "6K1/8/8/2pk4/8/8/7R/8 b - - 2 2",
-          "fenAfter": "6K1/8/8/3k4/2p5/8/7R/8 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rh5+",
-          "moveUci": "h2h5",
-          "fenBefore": "6K1/8/8/3k4/2p5/8/7R/8 w - - 0 3",
-          "fenAfter": "6K1/8/8/3k3R/2p5/8/8/8 b - - 1 3",
-          "coachText": "Check, using the rook actively. Play Rh5+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "d5d4",
-          "fenBefore": "6K1/8/8/3k3R/2p5/8/8/8 b - - 1 3",
-          "fenAfter": "6K1/8/8/7R/2pk4/8/8/8 w - - 2 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rh6",
-          "moveUci": "h5h6",
-          "fenBefore": "6K1/8/8/7R/2pk4/8/8/8 w - - 2 4",
-          "fenAfter": "6K1/8/7R/8/2pk4/8/8/8 b - - 3 4",
-          "coachText": "Sliding along the same file, still probing. Play Rh6."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "6K1/8/7R/8/2pk4/8/8/8 b - - 3 4",
-          "fenAfter": "6K1/8/7R/3k4/2p5/8/8/8 w - - 4 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rh7",
-          "moveUci": "h6h7",
-          "fenBefore": "6K1/8/7R/3k4/2p5/8/8/8 w - - 4 5",
-          "fenAfter": "6K1/7R/8/3k4/2p5/8/8/8 b - - 5 5",
-          "coachText": "One more shift. Play Rh7."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d5c5",
-          "fenBefore": "6K1/7R/8/3k4/2p5/8/8/8 b - - 5 5",
-          "fenAfter": "6K1/7R/8/2k5/2p5/8/8/8 w - - 6 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rc7+",
-          "moveUci": "h7c7",
-          "fenBefore": "6K1/7R/8/2k5/2p5/8/8/8 w - - 6 6",
-          "fenAfter": "6K1/2R5/8/2k5/2p5/8/8/8 b - - 7 6",
-          "coachText": "Check again, this time from behind. Play Rc7+."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c5d4",
-          "fenBefore": "6K1/2R5/8/2k5/2p5/8/8/8 b - - 7 6",
-          "fenAfter": "6K1/2R5/8/8/2pk4/8/8/8 w - - 8 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kf8",
-          "moveUci": "g8f8",
-          "fenBefore": "6K1/2R5/8/8/2pk4/8/8/8 w - - 8 7",
-          "fenAfter": "5K2/2R5/8/8/2pk4/8/8/8 b - - 9 7",
-          "coachText": "Bringing the king across to help. Play Kf8."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "d4d3",
-          "fenBefore": "5K2/2R5/8/8/2pk4/8/8/8 b - - 9 7",
-          "fenAfter": "5K2/2R5/8/8/2p5/3k4/8/8 w - - 10 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kf7",
-          "moveUci": "f8f7",
-          "fenBefore": "5K2/2R5/8/8/2p5/3k4/8/8 w - - 10 8",
-          "fenAfter": "8/2R2K2/8/8/2p5/3k4/8/8 b - - 11 8",
-          "coachText": "Continuing to march the king in. Play Kf7."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "8/2R2K2/8/8/2p5/3k4/8/8 b - - 11 8",
-          "fenAfter": "8/2R2K2/8/8/8/2pk4/8/8 w - - 0 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-1",
-          "fen": "7K/8/3k4/3p4/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-2",
-          "fen": "1K6/8/5k2/5p2/8/8/1R5r/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-3",
-          "fen": "K7/8/4k3/4p3/8/8/R5r1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-4",
-          "fen": "6K1/8/3k4/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-5",
-          "fen": "6K1/8/1k6/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-6",
-          "fen": "6K1/2k5/8/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-7",
-          "fen": "6K1/3k4/8/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-8",
-          "fen": "6K1/8/8/1kp5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-9",
-          "fen": "6K1/8/8/2pk4/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-10",
-          "fen": "6K1/1k6/8/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-11",
-          "fen": "6K1/8/4k3/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-12",
-          "fen": "6K1/8/k7/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-13",
-          "fen": "6K1/8/8/2p5/2k5/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-14",
-          "fen": "6K1/8/2k5/2p5/8/8/1r4R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-15",
-          "fen": "6K1/8/2k5/2p5/8/8/2r3R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-16",
-          "fen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-17",
-          "fen": "6K1/8/2k5/2p5/8/8/r4R2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-18",
-          "fen": "6K1/8/2k5/2p5/8/8/r3R3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-19",
-          "fen": "7K/3k4/8/3p4/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-20",
-          "fen": "7K/8/4k3/3p4/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-8-variant-21",
-          "fen": "7K/8/2k5/3p4/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-file-defending-king-rook-confined-to-t-10",
-      "name": "Level 9 — The Hidden Short-Side Check",
-      "techniqueSummary": "The idea behind this short-side check isn't obvious at first glance.",
-      "distinctnessNote": "c-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
-      "startFen": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa2",
-          "moveUci": "h2a2",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/r6R/8 w - - 0 1",
-          "fenAfter": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "coachText": "Grab the loose rook — the resulting rook-vs-pawn fight is the real lesson, and it's far closer than the material difference makes it look. Play Rxa2."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "6K1/8/2k5/2p5/8/8/R7/8 b - - 0 1",
-          "fenAfter": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra8",
-          "moveUci": "a2a8",
-          "fenBefore": "6K1/8/8/2pk4/8/8/R7/8 w - - 1 2",
-          "fenAfter": "R5K1/8/8/2pk4/8/8/8/8 b - - 2 2",
-          "coachText": "Repositioning to the back rank. Play Ra8."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d5e5",
-          "fenBefore": "R5K1/8/8/2pk4/8/8/8/8 b - - 2 2",
-          "fenAfter": "R5K1/8/8/2p1k3/8/8/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kh7",
-          "moveUci": "g8h7",
-          "fenBefore": "R5K1/8/8/2p1k3/8/8/8/8 w - - 3 3",
-          "fenAfter": "R7/7K/8/2p1k3/8/8/8/8 b - - 4 3",
-          "coachText": "Bringing the king toward the action. Play Kh7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "c4",
-          "moveUci": "c5c4",
-          "fenBefore": "R7/7K/8/2p1k3/8/8/8/8 b - - 4 3",
-          "fenAfter": "R7/7K/8/4k3/2p5/8/8/8 w - - 0 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rc8",
-          "moveUci": "a8c8",
-          "fenBefore": "R7/7K/8/4k3/2p5/8/8/8 w - - 0 4",
-          "fenAfter": "2R5/7K/8/4k3/2p5/8/8/8 b - - 1 4",
-          "coachText": "Shifting the rook to cut off the pawn's file directly. Play Rc8."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e5d4",
-          "fenBefore": "2R5/7K/8/4k3/2p5/8/8/8 b - - 1 4",
-          "fenAfter": "2R5/7K/8/8/2pk4/8/8/8 w - - 2 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kg8",
-          "moveUci": "h7g8",
-          "fenBefore": "2R5/7K/8/8/2pk4/8/8/8 w - - 2 5",
-          "fenAfter": "2R3K1/8/8/8/2pk4/8/8/8 b - - 3 5",
-          "coachText": "Continuing to march the king in. Play Kg8."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "2R3K1/8/8/8/2pk4/8/8/8 b - - 3 5",
-          "fenAfter": "2R3K1/8/8/3k4/2p5/8/8/8 w - - 4 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kh8",
-          "moveUci": "g8h8",
-          "fenBefore": "2R3K1/8/8/3k4/2p5/8/8/8 w - - 4 6",
-          "fenAfter": "2R4K/8/8/3k4/2p5/8/8/8 b - - 5 6",
-          "coachText": "One more step toward the corner. Play Kh8."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "d5d4",
-          "fenBefore": "2R4K/8/8/3k4/2p5/8/8/8 b - - 5 6",
-          "fenAfter": "2R4K/8/8/8/2pk4/8/8/8 w - - 6 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rf8",
-          "moveUci": "c8f8",
-          "fenBefore": "2R4K/8/8/8/2pk4/8/8/8 w - - 6 7",
-          "fenAfter": "5R1K/8/8/8/2pk4/8/8/8 b - - 7 7",
-          "coachText": "Repositioning the rook again, still searching for a break-in point. Play Rf8."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d4c5",
-          "fenBefore": "5R1K/8/8/8/2pk4/8/8/8 b - - 7 7",
-          "fenAfter": "5R1K/8/8/2k5/2p5/8/8/8 w - - 8 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rd8",
-          "moveUci": "f8d8",
-          "fenBefore": "5R1K/8/8/2k5/2p5/8/8/8 w - - 8 8",
-          "fenAfter": "3R3K/8/8/2k5/2p5/8/8/8 b - - 9 8",
-          "coachText": "Shifting once more. Play Rd8."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "3R3K/8/8/2k5/2p5/8/8/8 b - - 9 8",
-          "fenAfter": "3R3K/8/8/2k5/8/2p5/8/8 w - - 0 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-1",
-          "fen": "1K6/8/5k2/5p2/8/8/R6r/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-2",
-          "fen": "6K1/8/3k4/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-3",
-          "fen": "6K1/8/1k6/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-4",
-          "fen": "6K1/2k5/8/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-5",
-          "fen": "6K1/3k4/8/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-6",
-          "fen": "6K1/8/8/1kp5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-7",
-          "fen": "6K1/8/8/2pk4/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-8",
-          "fen": "6K1/1k6/8/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-9",
-          "fen": "6K1/8/4k3/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-10",
-          "fen": "6K1/8/k7/2p5/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-11",
-          "fen": "6K1/8/8/2p5/2k5/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-12",
-          "fen": "6K1/8/2k5/2p5/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-13",
-          "fen": "6K1/8/2k5/2p5/8/8/2r4R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-14",
-          "fen": "6K1/8/2k5/2p5/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "c-file-defending-king-rook-confined-to-t-10-variant-15",
-          "fen": "6K1/8/2k5/2p5/8/8/r4R2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "f-file-defending-king-rook-confined-to-t-11",
-      "name": "Level 10 — The Bold Short-Side Check",
-      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
-      "distinctnessNote": "f-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 2, defending rook on h2",
-      "startFen": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa2",
-          "moveUci": "h2a2",
-          "fenBefore": "7K/8/5k2/5p2/8/8/r6R/8 w - - 0 1",
-          "fenAfter": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
-          "coachText": "Take the free rook — now it's a straightforward-looking rook-vs-pawn position that's anything but straightforward once Black's king is already in support. Play Rxa2."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f6g5",
-          "fenBefore": "7K/8/5k2/5p2/8/8/R7/8 b - - 0 1",
-          "fenAfter": "7K/8/8/5pk1/8/8/R7/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rg2+",
-          "moveUci": "a2g2",
-          "fenBefore": "7K/8/8/5pk1/8/8/R7/8 w - - 1 2",
-          "fenAfter": "7K/8/8/5pk1/8/8/6R1/8 b - - 2 2",
-          "coachText": "Check right away, using the rook actively. Play Rg2+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kh4",
-          "moveUci": "g5h4",
-          "fenBefore": "7K/8/8/5pk1/8/8/6R1/8 b - - 2 2",
-          "fenAfter": "7K/8/8/5p2/7k/8/6R1/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7K/8/8/5p2/7k/8/6R1/8 w - - 3 3",
-          "fenAfter": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3",
-          "coachText": "Bringing the king in to help chase the pawn down. Play Kg7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "f4",
-          "moveUci": "f5f4",
-          "fenBefore": "8/6K1/8/5p2/7k/8/6R1/8 b - - 4 3",
-          "fenAfter": "8/6K1/8/8/5p1k/8/6R1/8 w - - 0 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/6K1/8/8/5p1k/8/6R1/8 w - - 0 4",
-          "fenAfter": "8/8/5K2/8/5p1k/8/6R1/8 b - - 1 4",
-          "coachText": "One more step. Play Kf6."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "f3",
-          "moveUci": "f4f3",
-          "fenBefore": "8/8/5K2/8/5p1k/8/6R1/8 b - - 1 4",
-          "fenAfter": "8/8/5K2/8/7k/5p2/6R1/8 w - - 0 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rg5",
-          "moveUci": "g2g5",
-          "fenBefore": "8/8/5K2/8/7k/5p2/6R1/8 w - - 0 5",
-          "fenAfter": "8/8/5K2/6R1/7k/5p2/8/8 b - - 1 5",
-          "coachText": "Repositioning the rook to a new attacking square. Play Rg5."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kh3",
-          "moveUci": "h4h3",
-          "fenBefore": "8/8/5K2/6R1/7k/5p2/8/8 b - - 1 5",
-          "fenAfter": "8/8/5K2/6R1/8/5p1k/8/8 w - - 2 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "f6e7",
-          "fenBefore": "8/8/5K2/6R1/8/5p1k/8/8 w - - 2 6",
-          "fenAfter": "8/4K3/8/6R1/8/5p1k/8/8 b - - 3 6",
-          "coachText": "Continuing to bring the king across. Play Ke7."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kh2",
-          "moveUci": "h3h2",
-          "fenBefore": "8/4K3/8/6R1/8/5p1k/8/8 b - - 3 6",
-          "fenAfter": "8/4K3/8/6R1/8/5p2/7k/8 w - - 4 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "e7f6",
-          "fenBefore": "8/4K3/8/6R1/8/5p2/7k/8 w - - 4 7",
-          "fenAfter": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7",
-          "coachText": "One more step for the king. Play Kf6."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "f2",
-          "moveUci": "f3f2",
-          "fenBefore": "8/8/5K2/6R1/8/5p2/7k/8 b - - 5 7",
-          "fenAfter": "8/8/5K2/6R1/8/8/5p1k/8 w - - 0 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rh5+",
-          "moveUci": "g5h5",
-          "fenBefore": "8/8/5K2/6R1/8/8/5p1k/8 w - - 0 8",
-          "fenAfter": "8/8/5K2/7R/8/8/5p1k/8 b - - 1 8",
-          "coachText": "Check again, still probing for a way through. Play Rh5+."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kg2",
-          "moveUci": "h2g2",
-          "fenBefore": "8/8/5K2/7R/8/8/5p1k/8 b - - 1 8",
-          "fenAfter": "8/8/5K2/7R/8/8/5pk1/8 w - - 2 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-1",
-          "fen": "K7/8/2k5/2p5/8/8/R6r/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-2",
-          "fen": "7K/8/6k1/5p2/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-3",
-          "fen": "7K/8/8/4kp2/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-4",
-          "fen": "7K/8/8/5pk1/8/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-5",
-          "fen": "7K/8/8/5p2/5k2/8/r6R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-6",
-          "fen": "7K/8/5k2/5p2/8/8/1r5R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-7",
-          "fen": "7K/8/5k2/5p2/8/8/2r4R/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-8",
-          "fen": "7K/8/5k2/5p2/8/8/r5R1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "f-file-defending-king-rook-confined-to-t-11-variant-9",
-          "fen": "7K/8/5k2/5p2/8/8/r4R2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "e-file-defending-king-rook-confined-to-t-12",
-      "name": "Level 11 — The Steady Short-Side Check",
-      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
-      "distinctnessNote": "e-file — defending king/rook confined to the kingside (short side), attacking rook cutting off on the long side at rank 3, defending rook on h3",
-      "startFen": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxa3",
-          "moveUci": "h3a3",
-          "fenBefore": "6K1/8/4k3/4p3/8/r6R/8/8 w - - 0 1",
-          "fenAfter": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
-          "coachText": "Free rook, taken — the pawn's already advanced with its king close by, so this is the real test of whether a lone rook can actually stop it in time. Play Rxa3."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "e6f5",
-          "fenBefore": "6K1/8/4k3/4p3/8/R7/8/8 b - - 0 1",
-          "fenAfter": "6K1/8/8/4pk2/8/R7/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra7",
-          "moveUci": "a3a7",
-          "fenBefore": "6K1/8/8/4pk2/8/R7/8/8 w - - 1 2",
-          "fenAfter": "6K1/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "coachText": "Repositioning the rook to a more useful rank. Play Ra7."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "f5f4",
-          "fenBefore": "6K1/R7/8/4pk2/8/8/8/8 b - - 2 2",
-          "fenAfter": "6K1/R7/8/4p3/5k2/8/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6K1/R7/8/4p3/5k2/8/8/8 w - - 3 3",
-          "fenAfter": "8/R5K1/8/4p3/5k2/8/8/8 b - - 4 3",
-          "coachText": "Bringing the king in. Play Kg7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "e4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/R5K1/8/4p3/5k2/8/8/8 b - - 4 3",
-          "fenAfter": "8/R5K1/8/8/4pk2/8/8/8 w - - 0 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Re7",
-          "moveUci": "a7e7",
-          "fenBefore": "8/R5K1/8/8/4pk2/8/8/8 w - - 0 4",
-          "fenAfter": "8/4R1K1/8/8/4pk2/8/8/8 b - - 1 4",
-          "coachText": "Cutting along the e-file. Play Re7."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "f4f3",
-          "fenBefore": "8/4R1K1/8/8/4pk2/8/8/8 b - - 1 4",
-          "fenAfter": "8/4R1K1/8/8/4p3/5k2/8/8 w - - 2 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g7f6",
-          "fenBefore": "8/4R1K1/8/8/4p3/5k2/8/8 w - - 2 5",
-          "fenAfter": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 3 5",
-          "coachText": "One more step for the king. Play Kf6."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "e3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/4R3/5K2/8/4p3/5k2/8/8 b - - 3 5",
-          "fenAfter": "8/4R3/5K2/8/8/4pk2/8/8 w - - 0 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Re6",
-          "moveUci": "e7e6",
-          "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 0 6",
-          "fenAfter": "8/8/4RK2/8/8/4pk2/8/8 b - - 1 6",
-          "coachText": "Shifting the cut-off closer to the pawn. Play Re6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "f3f4",
-          "fenBefore": "8/8/4RK2/8/8/4pk2/8/8 b - - 1 6",
-          "fenAfter": "8/8/4RK2/8/5k2/4p3/8/8 w - - 2 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Re7",
-          "moveUci": "e6e7",
-          "fenBefore": "8/8/4RK2/8/5k2/4p3/8/8 w - - 2 7",
-          "fenAfter": "8/4R3/5K2/8/5k2/4p3/8/8 b - - 3 7",
-          "coachText": "Repositioning again after the cut-off doesn't quite land. Play Re7."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "f4f3",
-          "fenBefore": "8/4R3/5K2/8/5k2/4p3/8/8 b - - 3 7",
-          "fenAfter": "8/4R3/5K2/8/8/4pk2/8/8 w - - 4 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kf5",
-          "moveUci": "f6f5",
-          "fenBefore": "8/4R3/5K2/8/8/4pk2/8/8 w - - 4 8",
-          "fenAfter": "8/4R3/8/5K2/8/4pk2/8/8 b - - 5 8",
-          "coachText": "Continuing to bring the king across. Play Kf5."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kf2",
-          "moveUci": "f3f2",
-          "fenBefore": "8/4R3/8/5K2/8/4pk2/8/8 b - - 5 8",
-          "fenAfter": "8/4R3/8/5K2/8/4p3/5k2/8 w - - 6 9"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-1",
-          "fen": "1K6/8/3k4/3p4/8/R6r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-2",
-          "fen": "6K1/8/5k2/4p3/8/r6R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-3",
-          "fen": "6K1/8/8/3kp3/8/r6R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-4",
-          "fen": "6K1/8/8/4pk2/8/r6R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-5",
-          "fen": "6K1/8/6k1/4p3/8/r6R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-6",
-          "fen": "6K1/8/8/4p3/4k3/r6R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-7",
-          "fen": "6K1/8/4k3/4p3/8/1r5R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-8",
-          "fen": "6K1/8/4k3/4p3/8/2r4R/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-9",
-          "fen": "6K1/8/4k3/4p3/8/r5R1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-12-variant-10",
-          "fen": "6K1/8/4k3/4p3/8/r4R2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR--2,0"
-        }
-      ]
-    },
-    {
-      "id": "e-file-defending-king-rook-confined-to-t-13",
-      "name": "Level 12 — The Sharp Short-Side Check",
-      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
-      "distinctnessNote": "e-file — defending king/rook confined to the queenside (short side), attacking rook cutting off on the long side at rank 3, defending rook on b3",
-      "startFen": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxh3",
-          "moveUci": "b3h3",
-          "fenBefore": "K7/8/4k3/4p3/8/1R5r/8/8 w - - 0 1",
-          "fenAfter": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
-          "coachText": "This time Black's own rook was hanging on h3 instead — take it, and the same story plays out: a lone rook chasing a pawn that's already got its king for company. Play Rxh3."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "e6d5",
-          "fenBefore": "K7/8/4k3/4p3/8/7R/8/8 b - - 0 1",
-          "fenAfter": "K7/8/8/3kp3/8/7R/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ka7",
-          "moveUci": "a8a7",
-          "fenBefore": "K7/8/8/3kp3/8/7R/8/8 w - - 1 2",
-          "fenAfter": "8/K7/8/3kp3/8/7R/8/8 b - - 2 2",
-          "coachText": "Heading for the corner with the king. Play Ka7."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d5c4",
-          "fenBefore": "8/K7/8/3kp3/8/7R/8/8 b - - 2 2",
-          "fenAfter": "8/K7/8/4p3/2k5/7R/8/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "a7b7",
-          "fenBefore": "8/K7/8/4p3/2k5/7R/8/8 w - - 3 3",
-          "fenAfter": "8/1K6/8/4p3/2k5/7R/8/8 b - - 4 3",
-          "coachText": "One more step. Play Kb7."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c4d5",
-          "fenBefore": "8/1K6/8/4p3/2k5/7R/8/8 b - - 4 3",
-          "fenAfter": "8/1K6/8/3kp3/8/7R/8/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rh5",
-          "moveUci": "h3h5",
-          "fenBefore": "8/1K6/8/3kp3/8/7R/8/8 w - - 5 4",
-          "fenAfter": "8/1K6/8/3kp2R/8/8/8/8 b - - 6 4",
-          "coachText": "Repositioning the rook to attack the pawn from a fresh angle. Play Rh5."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "8/1K6/8/3kp2R/8/8/8/8 b - - 6 4",
-          "fenAfter": "8/1K6/8/4p2R/4k3/8/8/8 w - - 7 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rh3",
           "moveUci": "h5h3",
-          "fenBefore": "8/1K6/8/4p2R/4k3/8/8/8 w - - 7 5",
-          "fenAfter": "8/1K6/8/4p3/4k3/7R/8/8 b - - 8 5",
-          "coachText": "Shifting again, still hunting for a way in. Play Rh3."
+          "fenBefore": "8/r7/8/7R/8/3k4/3p4/1K6 w - - 0 1",
+          "fenAfter": "8/r7/8/8/8/3k3R/3p4/1K6 b - - 1 1",
+          "coachText": "Final test, opposite wing. Your king is on the short queenside, so the rook checks from the long kingside. Play Rh3+."
         },
         {
-          "ply": 10,
+          "ply": 2,
           "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e4d4",
-          "fenBefore": "8/1K6/8/4p3/4k3/7R/8/8 b - - 8 5",
-          "fenAfter": "8/1K6/8/4p3/3k4/7R/8/8 w - - 9 6"
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/r7/8/8/8/3k3R/3p4/1K6 b - - 1 1",
+          "fenAfter": "8/r7/8/8/2k5/7R/3p4/1K6 w - - 2 2"
         },
         {
-          "ply": 11,
+          "ply": 3,
           "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "8/1K6/8/4p3/3k4/7R/8/8 w - - 9 6",
-          "fenAfter": "8/8/2K5/4p3/3k4/7R/8/8 b - - 10 6",
-          "coachText": "Bringing the king across to help instead. Play Kc6."
+          "moveSan": "Rh4+",
+          "moveUci": "h3h4",
+          "fenBefore": "8/r7/8/8/2k5/7R/3p4/1K6 w - - 2 2",
+          "fenAfter": "8/r7/8/8/2k4R/8/3p4/1K6 b - - 3 2",
+          "coachText": "Keep the rook far away and follow the king with another side check. Play Rh4+."
         },
         {
-          "ply": 12,
+          "ply": 4,
           "mover": "black",
-          "moveSan": "e4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/8/2K5/4p3/3k4/7R/8/8 b - - 10 6",
-          "fenAfter": "8/8/2K5/8/3kp3/7R/8/8 w - - 0 7"
+          "moveSan": "Kb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/r7/8/8/2k4R/8/3p4/1K6 b - - 3 2",
+          "fenAfter": "8/r7/8/1k6/7R/8/3p4/1K6 w - - 4 3"
         },
         {
-          "ply": 13,
+          "ply": 5,
           "mover": "white",
-          "moveSan": "Ra3",
-          "moveUci": "h3a3",
-          "fenBefore": "8/8/2K5/8/3kp3/7R/8/8 w - - 0 7",
-          "fenAfter": "8/8/2K5/8/3kp3/R7/8/8 b - - 1 7",
-          "coachText": "Cutting the rook onto the pawn's own file. Play Ra3."
+          "moveSan": "Rh5+",
+          "moveUci": "h4h5",
+          "fenBefore": "8/r7/8/1k6/7R/8/3p4/1K6 w - - 4 3",
+          "fenAfter": "8/r7/8/1k5R/8/8/3p4/1K6 b - - 5 3",
+          "coachText": "One more check forces the king farther from its pawn. Play Rh5+."
         },
         {
-          "ply": 14,
+          "ply": 6,
           "mover": "black",
-          "moveSan": "e3",
-          "moveUci": "e4e3",
-          "fenBefore": "8/8/2K5/8/3kp3/R7/8/8 b - - 1 7",
-          "fenAfter": "8/8/2K5/8/3k4/R3p3/8/8 w - - 0 8"
+          "moveSan": "Ka6",
+          "moveUci": "b5a6",
+          "fenBefore": "8/r7/8/1k5R/8/8/3p4/1K6 b - - 5 3",
+          "fenAfter": "8/r7/k7/7R/8/8/3p4/1K6 w - - 6 4"
         },
         {
-          "ply": 15,
+          "ply": 7,
           "mover": "white",
-          "moveSan": "Ra1",
-          "moveUci": "a3a1",
-          "fenBefore": "8/8/2K5/8/3k4/R3p3/8/8 w - - 0 8",
-          "fenAfter": "8/8/2K5/8/3k4/4p3/8/R7 b - - 1 8",
-          "coachText": "One more shift, keeping the pressure on. Play Ra1."
+          "moveSan": "Rh1",
+          "moveUci": "h5h1",
+          "fenBefore": "8/r7/k7/7R/8/8/3p4/1K6 w - - 6 4",
+          "fenAfter": "8/r7/k7/8/8/8/3p4/1K5R b - - 7 4",
+          "coachText": "The king has chased your rook all the way to a6. Switch jobs now: go behind the pawn before it promotes. Play Rh1."
         },
         {
-          "ply": 16,
+          "ply": 8,
           "mover": "black",
-          "moveSan": "e2",
-          "moveUci": "e3e2",
-          "fenBefore": "8/8/2K5/8/3k4/4p3/8/R7 b - - 1 8",
-          "fenAfter": "8/8/2K5/8/3k4/8/4p3/R7 w - - 0 9"
+          "moveSan": "d1=Q+",
+          "moveUci": "d2d1q",
+          "fenBefore": "8/r7/k7/8/8/8/3p4/1K5R b - - 7 4",
+          "fenAfter": "8/r7/k7/8/8/8/8/1K1q3R w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rxd1",
+          "moveUci": "h1d1",
+          "fenBefore": "8/r7/k7/8/8/8/8/1K1q3R w - - 0 5",
+          "fenAfter": "8/r7/k7/8/8/8/8/1K1R4 b - - 0 5",
+          "coachText": "Exactly as planned—the promotion cannot survive on the back rank. Capture the queen and secure the draw. Play Rxd1."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-1",
-          "fen": "7K/8/3k4/3p4/8/r5R1/8/8 w - - 0 1",
+          "id": "full-defense-opposite-wing-mirror",
+          "fen": "8/7r/8/R7/8/4k3/4p3/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-2",
-          "fen": "K7/8/5k2/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-3",
-          "fen": "K7/8/3k4/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-4",
-          "fen": "K7/4k3/8/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-5",
-          "fen": "K7/5k2/8/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-6",
-          "fen": "K7/8/8/3kp3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-7",
-          "fen": "K7/8/8/4pk2/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-8",
-          "fen": "K7/3k4/8/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-9",
-          "fen": "K7/8/6k1/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-10",
-          "fen": "K7/8/2k5/4p3/8/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-11",
-          "fen": "K7/8/8/4p3/4k3/1R5r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-12",
-          "fen": "K7/8/4k3/4p3/8/1R4r1/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br--1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-13",
-          "fen": "K7/8/4k3/4p3/8/1R3r2/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br--2,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-14",
-          "fen": "K7/8/4k3/4p3/8/2R4r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-1,0"
-        },
-        {
-          "id": "e-file-defending-king-rook-confined-to-t-13-variant-15",
-          "fen": "K7/8/4k3/4p3/8/3R3r/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-wR-2,0"
         }
       ]
     }
