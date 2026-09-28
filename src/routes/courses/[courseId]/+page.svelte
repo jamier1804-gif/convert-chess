@@ -8,8 +8,9 @@
   import type { Course, Line } from '$lib/courses/types';
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
+  import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
 
-  export let data: { course: Course };
+  export let data: { course: Course; reviewFlags: ReviewFlagsManifest | null };
 
   const courseId = $page.params.courseId as string;
 
@@ -20,8 +21,13 @@
   interface LineRow {
     line: Line;
     completed: boolean;
+    underReview: boolean;
   }
-  let rows: LineRow[] = (data.course?.lines ?? []).map((line) => ({ line, completed: false }));
+  let rows: LineRow[] = (data.course?.lines ?? []).map((line) => ({
+    line,
+    completed: false,
+    underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
+  }));
   let practiceCompleted = false;
   $: courseLocked = !isFreeCourse(courseId) && !$isPremium;
 
@@ -33,6 +39,7 @@
         return {
           line,
           completed: !!p.learnCompletedAt,
+          underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
         };
       });
       practiceCompleted = !!readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt;
@@ -76,17 +83,30 @@
 
     <div class="lines-list">
       {#each rows as row (row.line.id)}
-        <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`}>
-          <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
-          <div class="line-info">
-            <div class="line-name-row">
-              <span class="line-name">{row.line.name}</span>
-              {#if row.completed}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
+        {#if row.underReview}
+          <div class="line-row line-under-review" aria-disabled="true">
+            <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
+            <div class="line-info">
+              <div class="line-name-row">
+                <span class="line-name">{row.line.name}</span>
+                <span class="review-badge">Under review</span>
+              </div>
+              <p class="line-desc">This level is temporarily unavailable while we check it. Nothing is lost — it'll return once it's verified.</p>
             </div>
-            <p class="line-desc">{row.line.techniqueSummary}</p>
           </div>
-          <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
-        </a>
+        {:else}
+          <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`}>
+            <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
+            <div class="line-info">
+              <div class="line-name-row">
+                <span class="line-name">{row.line.name}</span>
+                {#if row.completed}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
+              </div>
+              <p class="line-desc">{row.line.techniqueSummary}</p>
+            </div>
+            <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
+          </a>
+        {/if}
       {/each}
 
       <a class="line-row practice-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/practice`}>
@@ -138,6 +158,12 @@
   }
   .line-row:hover { border-color: rgba(67,199,106,0.55); transform: translateY(-1px); }
   .line-row.line-locked { opacity: 0.72; }
+  .line-row.line-under-review { opacity: 0.6; cursor: default; }
+  .review-badge {
+    display: inline-flex; padding: 3px 9px; border-radius: 999px;
+    background: #3a2f14; color: #e0b862; font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.02em; text-transform: uppercase;
+  }
   .practice-row { border-color: rgba(67,199,106,0.28); }
   .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
   .line-info { min-width: 0; flex: 1; }

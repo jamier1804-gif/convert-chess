@@ -20,6 +20,7 @@
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
+  import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -29,7 +30,7 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'prompt' | 'auto' | 'wrong' | 'complete';
   let phase: Phase = 'loading';
 
   let course: Course | null = null;
@@ -174,6 +175,16 @@
       course = await res.json();
       line = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!line) { phase = 'not-found'; return; }
+
+      // Never let an illegal position reach the board (AGENTS.md's whole
+      // reason for existing) — check the manifest before engine.loadFen,
+      // not after.
+      const reviewFlags = await loadReviewFlags();
+      if (isLineUnderReview(reviewFlags, courseId, lineId)) {
+        phase = 'under-review';
+        return;
+      }
+
       rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
       userSteps = line.mainLine.filter((s) => s.mover === 'white');
 
@@ -249,6 +260,14 @@
         <h1>Unlock this course</h1>
         <p>Premium includes all 27 guided courses, final practice levels, and unlimited training modes.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
+      </div>
+    </div>
+  {:else if phase === 'under-review'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>This level is under review</h1>
+        <p>We found an issue with this position and pulled it while we check it. Nothing is lost — it'll come back once it's verified.</p>
+        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
       </div>
     </div>
   {:else}

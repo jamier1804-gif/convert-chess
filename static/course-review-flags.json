@@ -1,0 +1,145 @@
+{
+  "checkedLines": 457,
+  "flagged": {
+    "bishop-vs-pawns": [
+      {
+        "lineId": "holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "knight-vs-pawns": [
+      {
+        "lineId": "holds-black-a2-pawn-white-knight-on-b1-draw-fo-6",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "outflanking": [
+      {
+        "lineId": "d3-pawn-king-b5-vs-king-c6-outflanking-r-7",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "d3-pawn-king-c5-vs-king-d6-outflanking-r-13",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "d3-pawn-king-d4-vs-king-c5-outflanking-r-14",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "d3-pawn-king-d4-vs-king-e5-outflanking-r-15",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "d3-pawn-king-d5-vs-king-c5-outflanking-r-17",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "queen-pawn-vs-queen": [
+      {
+        "lineId": "draw-c5-pawn-queens-a5-c8-draw-6",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "draw-c5-pawn-queens-a5-c8-draw-8",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "queen-vs-pawn-7th": [
+      {
+        "lineId": "bishop-pawn-draw-1",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "rook-pawn-exception": [
+      {
+        "lineId": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "rook-vs-bishop": [
+      {
+        "lineId": "draw-defending-king-in-the-a8-corner-bishop-b-5",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "draw-defending-king-in-the-a8-corner-bishop-b-6",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "draw-defending-king-in-the-h8-corner-bishop-g-10",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "short-side-defense": [
+      {
+        "lineId": "three-file-rule",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "square-of-the-pawn": [
+      {
+        "lineId": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "stalemate-perpetual": [
+      {
+        "lineId": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ],
+    "triangulation": [
+      {
+        "lineId": "c4-pawn-king-b7-vs-king-c8-triangulation-11",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c7-vs-king-d6-triangulation-19",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c5-vs-king-d6-triangulation-13",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c6-vs-king-c7-triangulation-14",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c6-vs-king-b7-triangulation-15",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c7-vs-king-c8-triangulation-17",
+        "reason": "OPPOSITE_CHECK"
+      },
+      {
+        "lineId": "c4-pawn-king-c7-vs-king-b6-triangulation-18",
+        "reason": "OPPOSITE_CHECK"
+      }
+    ]
+  },
+  "flaggedLineCount": 29,
+  "generatedBy": "verify/legality/generate_review_flags.py"
+}

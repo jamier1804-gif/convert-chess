@@ -1,0 +1,55 @@
+# T003: stops a newly-illegal chess position from shipping un-flagged.
+#
+# Two checks:
+#   1. verify/legality/run_fixtures.py must still pass — proves the checker
+#      itself still agrees with T002's known-bad/known-good fixture corpus
+#      (documented coverage gaps are expected and don't fail the job; see
+#      reports/T003-position-guard.md).
+#   2. static/course-review-flags.json, regenerated fresh from the live
+#      static/courses/*.json, must match what's committed. If a PR
+#      introduces (or removes) an illegal starting position without
+#      regenerating and committing the manifest, this fails — that's the
+#      actual gate. Fix it locally with:
+#        python3 verify/legality/generate_review_flags.py
+#      then commit the updated static/course-review-flags.json.
+name: Position legality guard
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths:
+      - 'static/courses/**'
+      - 'static/course-review-flags.json'
+      - 'verify/legality/**'
+      - 'verify/fixtures/**'
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned checker dependencies
+        run: pip install -r verify/legality/requirements.txt
+
+      - name: Prove the checker against T002's fixture corpus
+        run: python3 verify/legality/run_fixtures.py
+
+      - name: Regenerate the live-content review-flags manifest
+        run: python3 verify/legality/generate_review_flags.py
+
+      - name: Fail if the committed manifest has drifted
+        run: |
+          if ! git diff --exit-code -- static/course-review-flags.json; then
+            echo ""
+            echo "::error::static/course-review-flags.json is out of date."
+            echo "A course position changed legality status without the manifest being regenerated."
+            echo "Run: python3 verify/legality/generate_review_flags.py"
+            echo "then commit the updated static/course-review-flags.json."
+            exit 1
+          fi

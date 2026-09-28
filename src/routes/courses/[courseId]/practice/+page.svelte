@@ -16,6 +16,7 @@
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import type { Course, Line } from '$lib/courses/types';
   import { isFreeCourse } from '$lib/courses/entitlements';
+  import { loadReviewFlags, getFlaggedLineIds } from '$lib/courses/reviewFlags';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
@@ -208,11 +209,20 @@
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
       if (!course?.lines.length) { phase = 'not-found'; return; }
-      if (courseLinesLearned(course.id, course.lines.map((item) => item.id)) < course.lines.length) {
+
+      // Flagged lines never reach the board — same rule as Learn mode.
+      // Excluded from both the queue and the "every line learned" gate, so
+      // one flagged line can't permanently lock a course's Practice mode.
+      const reviewFlags = await loadReviewFlags();
+      const flaggedIds = getFlaggedLineIds(reviewFlags, courseId, course.lines.map((l) => l.id));
+      const playableLines = course.lines.filter((l) => !flaggedIds.has(l.id));
+      if (!playableLines.length) { phase = 'not-found'; return; }
+
+      if (courseLinesLearned(course.id, playableLines.map((item) => item.id)) < playableLines.length) {
         phase = 'locked';
         return;
       }
-      queue = shuffle(course.lines);
+      queue = shuffle(playableLines);
       queueIndex = 0;
       line = queue[queueIndex];
 
