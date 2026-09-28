@@ -11,6 +11,11 @@ T001 found that nothing in this repository currently rejects an illegal chess po
 
 This is deliberately narrow. It is not Phase 1's full verification pipeline — no move-tree walking, no solution-set comparison, no concept or text checks. Just: given a FEN, is the position itself legal, and can we prove the checker is right using T002's known-bad/known-good fixtures.
 
+**Amendment (owner/tech lead, live direction, same day):** two things are added to the scope below. Neither edits chess content — both only change whether/how a line is offered to a learner, which the ownership table already allows ("Website runtime: assigned per task"):
+
+- Flagged lines are hidden behind an **"Under review"** label in the running app rather than being left playable. The interface must never load an illegal `startFen` into the board.
+- A CI gate is added so a newly-introduced illegal position cannot ship un-flagged.
+
 ## Do
 
 1. **Build the checker.** Add `verify/legality/` containing:
@@ -25,11 +30,18 @@ This is deliberately narrow. It is not Phase 1's full verification pipeline — 
    - T002's own report already lists three coverage gaps (double check no legal move could produce, promoted-piece count exceeding missing pawns, adjacent kings only reachable via the same flag as ordinary opposite-check). Confirm your runner reproduces the same three gaps against the same fixtures — do not attempt to write your own detection logic for these. Rule 1 in `AGENTS.md` is explicit: chess facts come from oracles, not your own reasoning. If python-chess's oracle doesn't cover a case, the checker's answer for it is `UNKNOWN`, not a hand-rolled guess, and `UNKNOWN` never counts as a pass.
 3. **Run it over the frozen legacy content.** Using `content/legacy/static/courses/*.json` (the read-only freeze from T001 — do not read `static/courses/` directly for this step), check every `startFen` and every `mainLine[].fenAfter`, same scope as T001's census. Output `reports/T003-legacy-legality.csv` with columns `course, level_id, position_index, fen, flags`. This should reproduce T001's 8,584-row, 29-flagged result — if it doesn't match, that's the headline finding of your report, not something to reconcile quietly.
 4. **Report.** Include: the fixture pass/fail table, the three (or more, if you find others) coverage gaps, confirmation the legacy re-run matches or a clear diff against T001's numbers, and the mapping table itself.
+5. **Generate a live-content review-flags manifest.** Run the same checker (function from step 1, not a re-implementation) over the **live** `static/courses/*.json` (not `content/legacy/`, which is a frozen historical snapshot — the running app serves `static/`) and write `static/course-review-flags.json`: for every course, the list of `lineId`s whose `startFen` is not `VALID`. This file is generated, not hand-authored — never edit it directly; regenerate it.
+6. **Gate the running app on that manifest — hide, don't edit.** A flagged line must never have its position loaded into the board or be offered as a Practice opponent. Concretely:
+   - The course page (`src/routes/courses/[courseId]/+page.svelte`) shows an "Under review" state for a flagged line instead of a link into Learn.
+   - The Learn route (`.../[lineId]/learn/+page.svelte`) checks the manifest before calling `engine.loadFen` and, if flagged, shows an "Under review" phase instead — it must not reach the code path that loads the FEN.
+   - Practice mode (`.../practice/+page.svelte`) excludes flagged lines from its shuffled queue, and the "finish every line before Practice unlocks" gate counts only non-flagged lines, so one flagged line doesn't permanently lock a course's Practice mode.
+   - This changes no `Line` content, only what the runtime does with a `Line` id it already has.
+7. **CI gate.** Add a GitHub Actions workflow that regenerates `static/course-review-flags.json` from `static/courses/*.json` on every push/PR and fails the job if the regenerated file differs from what's committed (`git diff --exit-code`). This is what makes "no new illegal position can ship" actually true: a PR that introduces a newly-illegal position, or fixes one, must regenerate and commit the manifest, or CI fails with a message saying so.
 
 ## Do not
 
-- Do not touch `content/legacy/`, `static/courses/`, or any other app content.
-- Do not fix, reclassify, or "improve" any of the 29 flagged legacy positions. Report only.
+- Do not touch `content/legacy/` — still read-only, still frozen.
+- Do not edit any `Line`'s `startFen`, `mainLine`, or any other chess-content field in `static/courses/*.json`, including the 29 already-flagged ones. Hide, never fix.
 - Do not edit anything under `verify/fixtures/` — that's Codex's, per `AGENTS.md`'s ownership table, and T002's independence rule cuts both ways.
 - Do not invent detection logic for the coverage gaps T002 found. An `UNKNOWN` or a documented gap is an acceptable answer; a hard-coded special case is not.
 - Do not build any part of the move-tree/solution-set pipeline yet — that's Phase 2, after the owner gate.
@@ -39,4 +51,7 @@ This is deliberately narrow. It is not Phase 1's full verification pipeline — 
 - `verify/legality/` exists with a pinned `requirements.txt`, the checker, the expected-rejection mapping table, and the fixture-proving runner.
 - The runner's fixture pass/fail results are in `reports/T003-position-guard.md`, using the standard report format, and every coverage gap is called out explicitly.
 - `reports/T003-legacy-legality.csv` exists and its VALID/flagged counts are reconciled against `reports/T001-legality-census.csv` in the report (match confirmed, or the discrepancy explained).
-- `git diff master` shows changes only under `verify/legality/`, `reports/` and, if genuinely needed for a one-off check, `scratch/`.
+- `static/course-review-flags.json` exists, is generated (not hand-edited), and its flagged-line count matches the report.
+- No flagged line's `startFen` can be loaded through Learn or offered through Practice — state how you verified this (test and/or manual check).
+- A CI workflow exists that fails on drift between the committed manifest and a fresh regeneration.
+- `git diff master` shows changes only under `verify/legality/`, `reports/`, `static/course-review-flags.json`, the specific runtime files listed in step 6, `.github/workflows/`, and, if genuinely needed for a one-off check, `scratch/`. No `static/courses/*.json` content changes.
