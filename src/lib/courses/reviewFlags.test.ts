@@ -39,8 +39,11 @@ describe('reviewFlags', () => {
   });
 
   it('getFlaggedLineIds returns exactly the manifest set for a flagged course', () => {
+    // T003b flags a line if its startFen OR any of its variants is illegal
+    // (T003 only checked startFen), so this count grew from 7 to 16 once
+    // variant checking was added — see reports/T003-census-v2.csv.
     const ids = getFlaggedLineIds(manifest, 'triangulation', []);
-    expect(ids.size).toBe(7);
+    expect(ids.size).toBe(16);
     expect(ids.has('c4-pawn-king-b7-vs-king-c8-triangulation-11')).toBe(true);
   });
 });

@@ -740,12 +740,12 @@ bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10,2,8/8/8/8/3B4/
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11,0,8/8/8/8/8/k1B5/p1K5/8 w - - 0 1,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11,1,7B/8/8/8/8/k7/p1K5/8 b - - 1 1,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c3-draw-fo-11,2,7B/8/8/8/8/k7/2K5/r7 w - - 0 2,VALID
-bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,0,8/8/8/8/1B6/k7/p1K5/8 w - - 0 1,OPPOSITE_CHECK
+bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,0,8/8/8/8/1B6/k7/p1K5/8 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,1,8/8/8/2B5/8/k7/p1K5/8 b - - 1 1,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,2,8/8/8/2B5/k7/8/p1K5/8 w - - 2 2,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,3,8/8/8/2B5/k7/8/pK6/8 b - - 3 2,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8,4,8/8/8/2B5/k7/8/1K6/q7 w - - 0 3,VALID
-bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12,0,8/8/8/2B5/8/k7/p1K5/8 w - - 0 1,OPPOSITE_CHECK
+bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12,0,8/8/8/2B5/8/k7/p1K5/8 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12,1,8/8/3B4/8/8/k7/p1K5/8 b - - 1 1,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12,2,8/8/3B4/8/k7/8/p1K5/8 w - - 2 2,VALID
 bishop-vs-pawns,holds-black-a2-pawn-white-bishop-on-c5-draw-fo-12,3,8/8/3B4/8/k7/8/pK6/8 b - - 3 2,VALID
@@ -1433,7 +1433,7 @@ knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b2-draw-fo-7,1,8/8/8/8/2N5/k
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b2-draw-fo-7,2,8/8/8/8/1kN5/8/p1K5/8 w - - 2 2,VALID
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b2-draw-fo-7,3,8/8/8/8/1kN5/8/pK6/8 b - - 3 2,VALID
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b2-draw-fo-7,4,8/8/8/8/1kN5/8/1K6/r7 w - - 0 3,VALID
-knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b1-draw-fo-6,0,8/8/8/8/8/k7/p1K5/1N6 w - - 0 1,OPPOSITE_CHECK
+knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b1-draw-fo-6,0,8/8/8/8/8/k7/p1K5/1N6 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b1-draw-fo-6,1,8/8/8/8/8/k7/p7/1NK5 b - - 1 1,VALID
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b1-draw-fo-6,2,8/8/8/8/8/1k6/p7/1NK5 w - - 2 2,VALID
 knight-vs-pawns,holds-black-a2-pawn-white-knight-on-b1-draw-fo-6,3,8/8/8/8/8/1k6/p2N4/2K5 b - - 3 2,VALID
@@ -3290,7 +3290,7 @@ outflanking,d3-pawn-king-d4-vs-king-e6-outflanking-r-16,22,8/3P4/5K2/8/6k1/8/8/8
 outflanking,d3-pawn-king-d4-vs-king-e6-outflanking-r-16,23,8/3P4/8/4K3/6k1/8/8/8 b - - 2 12,VALID
 outflanking,d3-pawn-king-d4-vs-king-e6-outflanking-r-16,24,8/3P4/8/4K3/8/5k2/8/8 w - - 3 13,VALID
 outflanking,d3-pawn-king-d4-vs-king-e6-outflanking-r-16,25,3Q4/8/8/4K3/8/5k2/8/8 b - - 0 13,VALID
-outflanking,d3-pawn-king-b5-vs-king-c6-outflanking-r-7,0,8/8/2k5/1K6/8/3P4/8/8 w - - 0 1,OPPOSITE_CHECK
+outflanking,d3-pawn-king-b5-vs-king-c6-outflanking-r-7,0,8/8/2k5/1K6/8/3P4/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 outflanking,d3-pawn-king-b5-vs-king-c6-outflanking-r-7,1,8/8/2k5/8/2K5/3P4/8/8 b - - 1 1,VALID
 outflanking,d3-pawn-king-b5-vs-king-c6-outflanking-r-7,2,8/8/1k6/8/2K5/3P4/8/8 w - - 2 2,VALID
 outflanking,d3-pawn-king-b5-vs-king-c6-outflanking-r-7,3,8/8/1k6/8/1K6/3P4/8/8 b - - 3 2,VALID
@@ -3348,7 +3348,7 @@ outflanking,d3-pawn-king-b3-vs-king-e6-outflanking-r-3,26,8/2kP4/4K3/8/8/8/8/8 w
 outflanking,d3-pawn-king-b3-vs-king-e6-outflanking-r-3,27,8/2kPK3/8/8/8/8/8/8 b - - 2 14,VALID
 outflanking,d3-pawn-king-b3-vs-king-e6-outflanking-r-3,28,8/3PK3/2k5/8/8/8/8/8 w - - 3 15,VALID
 outflanking,d3-pawn-king-b3-vs-king-e6-outflanking-r-3,29,3Q4/4K3/2k5/8/8/8/8/8 b - - 0 15,VALID
-outflanking,d3-pawn-king-c5-vs-king-d6-outflanking-r-13,0,8/8/3k4/2K5/8/3P4/8/8 w - - 0 1,OPPOSITE_CHECK
+outflanking,d3-pawn-king-c5-vs-king-d6-outflanking-r-13,0,8/8/3k4/2K5/8/3P4/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 outflanking,d3-pawn-king-c5-vs-king-d6-outflanking-r-13,1,8/8/3k4/8/3K4/3P4/8/8 b - - 1 1,VALID
 outflanking,d3-pawn-king-c5-vs-king-d6-outflanking-r-13,2,8/8/4k3/8/3K4/3P4/8/8 w - - 2 2,VALID
 outflanking,d3-pawn-king-c5-vs-king-d6-outflanking-r-13,3,8/8/4k3/8/4K3/3P4/8/8 b - - 3 2,VALID
@@ -3688,7 +3688,7 @@ outflanking,d3-pawn-king-c4-vs-king-e6-outflanking-r-12,27,8/2k5/4K3/3P4/8/8/8/8
 outflanking,d3-pawn-king-c4-vs-king-e6-outflanking-r-12,28,2k5/8/4K3/3P4/8/8/8/8 w - - 13 15,VALID
 outflanking,d3-pawn-king-c4-vs-king-e6-outflanking-r-12,29,2k5/8/3PK3/8/8/8/8/8 b - - 0 15,VALID
 outflanking,d3-pawn-king-c4-vs-king-e6-outflanking-r-12,30,8/1k6/3PK3/8/8/8/8/8 w - - 1 16,VALID
-outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,0,8/8/8/2k5/3K4/3P4/8/8 w - - 0 1,OPPOSITE_CHECK
+outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,0,8/8/8/2k5/3K4/3P4/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,1,8/8/8/2k1K3/8/3P4/8/8 b - - 1 1,VALID
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,2,8/8/2k5/4K3/8/3P4/8/8 w - - 2 2,VALID
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,3,8/8/2k1K3/8/8/3P4/8/8 b - - 3 2,VALID
@@ -3719,7 +3719,7 @@ outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,27,8/8/8/5K2/8/k2P4/8/8 
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,28,8/8/8/5K2/8/3P4/1k6/8 w - - 28 15,VALID
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,29,8/8/8/8/4K3/3P4/1k6/8 b - - 29 15,VALID
 outflanking,d3-pawn-king-d4-vs-king-c5-outflanking-r-14,30,8/8/8/8/4K3/2kP4/8/8 w - - 30 16,VALID
-outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,0,8/8/8/4k3/3K4/3P4/8/8 w - - 0 1,OPPOSITE_CHECK
+outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,0,8/8/8/4k3/3K4/3P4/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,1,8/8/8/2K1k3/8/3P4/8/8 b - - 1 1,VALID
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,2,8/8/4k3/2K5/8/3P4/8/8 w - - 2 2,VALID
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,3,8/8/2K1k3/8/8/3P4/8/8 b - - 3 2,VALID
@@ -3750,7 +3750,7 @@ outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,27,8/1K4k1/8/3P4/8/8/8/8
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,28,8/1K6/7k/3P4/8/8/8/8 w - - 13 15,VALID
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,29,K7/8/7k/3P4/8/8/8/8 b - - 14 15,VALID
 outflanking,d3-pawn-king-d4-vs-king-e5-outflanking-r-15,30,K7/7k/8/3P4/8/8/8/8 w - - 15 16,VALID
-outflanking,d3-pawn-king-d5-vs-king-c5-outflanking-r-17,0,8/8/8/2kK4/8/3P4/8/8 w - - 0 1,OPPOSITE_CHECK
+outflanking,d3-pawn-king-d5-vs-king-c5-outflanking-r-17,0,8/8/8/2kK4/8/3P4/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 outflanking,d3-pawn-king-d5-vs-king-c5-outflanking-r-17,1,8/8/8/2k1K3/8/3P4/8/8 b - - 1 1,VALID
 outflanking,d3-pawn-king-d5-vs-king-c5-outflanking-r-17,2,8/8/2k5/4K3/8/3P4/8/8 w - - 2 2,VALID
 outflanking,d3-pawn-king-d5-vs-king-c5-outflanking-r-17,3,8/8/2k5/4K3/3P4/8/8/8 b - - 0 2,VALID
@@ -4371,7 +4371,7 @@ queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-5,13,2k5/8/2P5/3K4/8/8/8/8 b 
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-5,14,8/2k5/2P5/3K4/8/8/8/8 w - - 7 8,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-5,15,8/2k5/2P5/8/3K4/8/8/8 b - - 8 8,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-5,16,8/8/2k5/8/3K4/8/8/8 w - - 0 9,VALID
-queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-6,0,2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1,OPPOSITE_CHECK
+queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-6,0,2qk4/8/8/Q1P5/8/8/1K6/8 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-6,1,2qk4/Q7/8/2P5/8/8/1K6/8 b - - 1 1,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-6,2,3k4/Q7/2q5/2P5/8/8/1K6/8 w - - 2 2,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-6,3,3k4/8/2q5/2P5/8/Q7/1K6/8 b - - 3 2,VALID
@@ -4433,7 +4433,7 @@ queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-7,27,8/1k6/8/2PK4/8/8/8/8 b -
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-7,28,8/2k5/8/2PK4/8/8/8/8 w - - 24 15,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-7,29,8/2k5/8/2P5/4K3/8/8/8 b - - 25 15,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-7,30,1k6/8/8/2P5/4K3/8/8/8 w - - 26 16,VALID
-queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-8,0,2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1,OPPOSITE_CHECK
+queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-8,0,2qk4/8/8/Q1P5/8/8/3K4/8 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-8,1,2qk4/Q7/8/2P5/8/8/3K4/8 b - - 1 1,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-8,2,3k4/Q7/8/2P2q2/8/8/3K4/8 w - - 2 2,VALID
 queen-pawn-vs-queen,draw-c5-pawn-queens-a5-c8-draw-8,3,1Q1k4/8/8/2P2q2/8/8/3K4/8 b - - 3 2,VALID
@@ -5052,7 +5052,7 @@ queen-vs-pawn-7th,draw-a2-pawn-defending-king-a1-white-king-a8--6,5,K7/8/8/8/8/8
 queen-vs-pawn-7th,draw-a2-pawn-defending-king-a1-white-king-a8--6,6,K7/8/8/8/8/8/p4Q2/1k6 w - - 6 4,VALID
 queen-vs-pawn-7th,draw-a2-pawn-defending-king-a1-white-king-a8--6,7,K7/8/8/8/8/8/Q7/1k6 b - - 0 4,VALID
 queen-vs-pawn-7th,draw-a2-pawn-defending-king-a1-white-king-a8--6,8,K7/8/8/8/8/8/k7/8 w - - 0 5,VALID
-queen-vs-pawn-7th,bishop-pawn-draw-1,0,Q3K3/8/8/8/8/8/kp6/8 w - - 0 1,OPPOSITE_CHECK
+queen-vs-pawn-7th,bishop-pawn-draw-1,0,Q3K3/8/8/8/8/8/kp6/8 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 queen-vs-pawn-7th,bishop-pawn-draw-1,1,1Q2K3/8/8/8/8/8/kp6/8 b - - 1 1,VALID
 queen-vs-pawn-7th,bishop-pawn-draw-1,2,1Q2K3/8/8/8/8/8/k7/1q6 w - - 0 2,VALID
 queen-vs-pawn-7th,bishop-pawn-draw-2,0,8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1,VALID
@@ -5677,7 +5677,7 @@ rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5,17,8/1k6/8/8
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5,18,8/1k6/8/8/P7/1K6/8/8 b - - 16 10,VALID
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5,19,8/8/2k5/8/P7/1K6/8/8 w - - 17 11,VALID
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5,20,8/8/2k5/8/P7/8/2K5/8 b - - 18 11,VALID
-rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6,0,8/8/8/8/8/1k6/P7/K7 w - - 0 1,OPPOSITE_CHECK
+rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6,0,8/8/8/8/8/1k6/P7/K7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6,1,8/8/8/8/8/1k6/P7/1K6 b - - 1 1,VALID
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6,2,8/8/8/8/k7/8/P7/1K6 w - - 2 2,VALID
 rook-pawn-exception,draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6,3,8/8/8/8/k7/8/P7/K7 b - - 3 2,VALID
@@ -6031,7 +6031,7 @@ rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-a-4,21,8/8/2k5/8/4K3/
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-a-4,22,8/8/2k5/b7/4K3/8/7R/8 w - - 22 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-a-4,23,8/8/2k5/b7/8/3K4/7R/8 b - - 23 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-a-4,24,8/2b5/2k5/8/8/3K4/7R/8 w - - 24 13,VALID
-rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,0,kb6/8/2K5/8/8/8/8/R7 w - - 0 1,OPPOSITE_CHECK
+rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,0,kb6/8/2K5/8/8/8/8/R7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,1,kb6/3K4/8/8/8/8/8/R7 b - - 1 1,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,2,k7/b2K4/8/8/8/8/8/R7 w - - 2 2,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,3,k3K3/b7/8/8/8/8/8/R7 b - - 3 2,VALID
@@ -6056,7 +6056,7 @@ rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,21,7R/2K5/8/8/8/3
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,22,7R/2K5/8/8/8/3k4/5b2/8 w - - 22 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,23,7R/3K4/8/8/8/3k4/5b2/8 b - - 23 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-5,24,7R/3K4/8/8/8/8/4kb2/8 w - - 24 13,VALID
-rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-6,0,kb6/8/1K6/8/8/8/8/R7 w - - 0 1,OPPOSITE_CHECK
+rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-6,0,kb6/8/1K6/8/8/8/8/R7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-6,1,kb6/8/2K5/8/8/8/8/R7 b - - 1 1,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-6,2,k7/b7/2K5/8/8/8/8/R7 w - - 2 2,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-6,3,k7/b7/3K4/8/8/8/8/R7 b - - 3 2,VALID
@@ -6156,7 +6156,7 @@ rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-9,21,3K4/8/3b4/1k6/
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-9,22,3K1b2/8/8/1k6/8/8/8/R7 w - - 22 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-9,23,4Kb2/8/8/1k6/8/8/8/R7 b - - 23 12,VALID
 rook-vs-bishop,draw-defending-king-in-the-a8-corner-bishop-b-9,24,4K3/6b1/8/1k6/8/8/8/R7 w - - 24 13,VALID
-rook-vs-bishop,draw-defending-king-in-the-h8-corner-bishop-g-10,0,7k/6b1/6K1/8/8/8/8/7R w - - 0 1,OPPOSITE_CHECK
+rook-vs-bishop,draw-defending-king-in-the-h8-corner-bishop-g-10,0,7k/6b1/6K1/8/8/8/8/7R w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 rook-vs-bishop,draw-defending-king-in-the-h8-corner-bishop-g-10,1,7k/6b1/6KR/8/8/8/8/8 b - - 1 1,VALID
 rook-vs-bishop,draw-defending-king-in-the-h8-corner-bishop-g-10,2,7k/8/6Kb/8/8/8/8/8 w - - 0 2,VALID
 rook-vs-bishop,win-defending-king-in-the-a8-corner-bishop-b-1,0,k7/1b6/1K6/8/8/8/8/7R w - - 0 1,VALID
@@ -6641,7 +6641,7 @@ short-side-defense,start-the-side-checks,3,8/7r/8/8/R3k3/8/4p3/6K1 b - - 3 2,VAL
 short-side-defense,start-the-side-checks,4,8/7r/8/3k4/R7/8/4p3/6K1 w - - 4 3,VALID
 short-side-defense,start-the-side-checks,5,8/7r/8/R2k4/8/8/4p3/6K1 b - - 5 3,VALID
 short-side-defense,start-the-side-checks,6,8/7r/2k5/R7/8/8/4p3/6K1 w - - 6 4,VALID
-short-side-defense,three-file-rule,0,8/1r6/8/8/2R1k3/8/4p3/6K1 w - - 0 1,OPPOSITE_CHECK
+short-side-defense,three-file-rule,0,8/1r6/8/8/2R1k3/8/4p3/6K1 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 short-side-defense,three-file-rule,1,8/1r6/8/8/R3k3/8/4p3/6K1 b - - 1 1,VALID
 short-side-defense,three-file-rule,2,8/1r6/8/3k4/R7/8/4p3/6K1 w - - 2 2,VALID
 short-side-defense,three-file-rule,3,8/1r6/8/R2k4/8/8/4p3/6K1 b - - 3 2,VALID
@@ -6799,7 +6799,7 @@ square-of-the-pawn,win-b5-pawn-defending-king-on-g8-white-to-mo-10,13,8/1P6/8/8/
 square-of-the-pawn,win-b5-pawn-defending-king-on-g8-white-to-mo-10,14,8/1P6/8/8/8/3k4/8/5K2 w - - 3 8,VALID
 square-of-the-pawn,win-b5-pawn-defending-king-on-g8-white-to-mo-10,15,8/1P6/8/8/8/3k4/6K1/8 b - - 4 8,VALID
 square-of-the-pawn,win-b5-pawn-defending-king-on-g8-white-to-mo-10,16,8/1P6/8/8/8/4k3/6K1/8 w - - 5 9,VALID
-square-of-the-pawn,draw-b2-pawn-defending-king-on-a3-white-to-mo-2,0,8/8/8/8/8/k7/1P6/7K w - - 0 1,OPPOSITE_CHECK
+square-of-the-pawn,draw-b2-pawn-defending-king-on-a3-white-to-mo-2,0,8/8/8/8/8/k7/1P6/7K w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 square-of-the-pawn,draw-b2-pawn-defending-king-on-a3-white-to-mo-2,1,8/8/8/8/8/k7/1P4K1/8 b - - 1 1,VALID
 square-of-the-pawn,draw-b2-pawn-defending-king-on-a3-white-to-mo-2,2,8/8/8/8/k7/8/1P4K1/8 w - - 2 2,VALID
 square-of-the-pawn,draw-b2-pawn-defending-king-on-a3-white-to-mo-2,3,8/8/8/8/k7/8/1P3K2/8 b - - 3 2,VALID
@@ -6865,7 +6865,7 @@ square-of-the-pawn,draw-b2-pawn-defending-king-on-e6-white-to-mo-8,7,8/8/8/8/1k6
 square-of-the-pawn,draw-b2-pawn-defending-king-on-e6-white-to-mo-8,8,8/8/8/8/8/1k6/1P2K3/8 w - - 8 5,VALID
 square-of-the-pawn,draw-b2-pawn-defending-king-on-e6-white-to-mo-8,9,8/8/8/8/8/1k6/1P6/3K4 b - - 9 5,VALID
 square-of-the-pawn,draw-b2-pawn-defending-king-on-e6-white-to-mo-8,10,8/8/8/8/8/8/1k6/3K4 w - - 0 6,VALID
-square-of-the-pawn,draw-b3-pawn-defending-king-on-a4-white-to-mo-9,0,8/8/8/8/k7/1P6/8/7K w - - 0 1,OPPOSITE_CHECK
+square-of-the-pawn,draw-b3-pawn-defending-king-on-a4-white-to-mo-9,0,8/8/8/8/k7/1P6/8/7K w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 square-of-the-pawn,draw-b3-pawn-defending-king-on-a4-white-to-mo-9,1,8/8/8/8/kP6/8/8/7K b - - 0 1,VALID
 square-of-the-pawn,draw-b3-pawn-defending-king-on-a4-white-to-mo-9,2,8/8/8/8/1k6/8/8/7K w - - 0 2,VALID
 square-of-the-pawn,draw-b3-pawn-defending-king-on-d4-black-to-mo-10,0,8/8/8/8/3k4/1P6/8/7K b - - 0 1,VALID
@@ -6965,13 +6965,13 @@ stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-c-1,17,8/8/8/8/4k3/1q
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-c-1,18,8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-c-1,19,8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-c-1,20,8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11,VALID
-stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,0,8/8/8/8/8/1q6/R2k4/K7 w - - 0 1,OPPOSITE_CHECK
+stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,0,8/8/8/8/8/1q6/R2k4/K7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,1,8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,2,8/8/8/8/8/8/1Rqk4/K7 w - - 2 2,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,3,8/8/8/8/8/8/R1qk4/K7 b - - 3 2,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,4,8/8/8/8/8/8/q2k4/K7 w - - 0 3,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-b3-king-d-3,5,8/8/8/8/8/8/K2k4/8 b - - 0 3,VALID
-stalemate-perpetual,white-king-a1-rook-a2-vs-queen-c2-king-a-6,0,8/8/8/k7/8/8/R1q5/K7 w - - 0 1,OPPOSITE_CHECK
+stalemate-perpetual,white-king-a1-rook-a2-vs-queen-c2-king-a-6,0,8/8/8/k7/8/8/R1q5/K7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-c2-king-a-6,1,8/8/8/k7/8/R7/2q5/K7 b - - 1 1,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-c2-king-a-6,2,8/8/8/8/1k6/R7/2q5/K7 w - - 2 2,VALID
 stalemate-perpetual,white-king-a1-rook-a2-vs-queen-c2-king-a-6,3,8/8/8/8/1k6/1R6/2q5/K7 b - - 3 2,VALID
@@ -7013,7 +7013,7 @@ stalemate-perpetual,white-king-a1-rook-b1-vs-queen-c2-king-c-8,17,8/8/8/8/8/1R2k
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-c2-king-c-8,18,8/8/8/8/4k3/1R6/2q5/K7 w - - 18 10,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-c2-king-c-8,19,8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-c2-king-c-8,20,8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11,VALID
-stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,0,8/8/8/8/8/1q6/8/KR2k3 w - - 0 1,OPPOSITE_CHECK
+stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,0,8/8/8/8/8/1q6/8/KR2k3 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,1,8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,2,8/8/8/8/8/1q6/3k4/K1R5 w - - 2 2,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,3,8/8/8/8/8/1q6/2Rk4/K7 b - - 3 2,VALID
@@ -7034,7 +7034,7 @@ stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,17,8/8/8/4k3/8/1
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,18,8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,19,8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10,VALID
 stalemate-perpetual,white-king-a1-rook-b1-vs-queen-b3-king-e-10,20,8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11,VALID
-stalemate-perpetual,white-king-a1-rook-b2-vs-queen-b3-king-d-11,0,8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1,OPPOSITE_CHECK
+stalemate-perpetual,white-king-a1-rook-b2-vs-queen-b3-king-d-11,0,8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1,OPPOSITE_SIDE_IN_CHECK
 stalemate-perpetual,white-king-a1-rook-b2-vs-queen-b3-king-d-11,1,8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1,VALID
 stalemate-perpetual,white-king-a1-rook-b2-vs-queen-b3-king-d-11,2,8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2,VALID
 stalemate-perpetual,white-king-a1-rook-b2-vs-queen-b3-king-d-11,3,8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2,VALID
@@ -7466,7 +7466,7 @@ trade-or-dont-trade,f6-pawn-rooks-on-the-h-file-trading-thro-9,17,2k5/8/8/8/8/8/
 trade-or-dont-trade,f6-pawn-rooks-on-the-h-file-trading-thro-9,18,1k6/8/8/8/8/8/5RK1/8 w - - 14 10,VALID
 trade-or-dont-trade,f6-pawn-rooks-on-the-h-file-trading-thro-9,19,1k6/8/8/8/5R2/8/6K1/8 b - - 15 10,VALID
 trade-or-dont-trade,f6-pawn-rooks-on-the-h-file-trading-thro-9,20,8/k7/8/8/5R2/8/6K1/8 w - - 16 11,VALID
-triangulation,c4-pawn-king-b7-vs-king-c8-triangulation-11,0,2k5/1K6/8/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-b7-vs-king-c8-triangulation-11,0,2k5/1K6/8/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-b7-vs-king-c8-triangulation-11,1,2k5/8/2K5/8/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-b7-vs-king-c8-triangulation-11,2,1k6/8/2K5/8/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-b7-vs-king-c8-triangulation-11,3,1k6/8/1K6/8/2P5/8/8/8 b - - 3 2,VALID
@@ -7494,7 +7494,7 @@ triangulation,c4-pawn-king-d5-vs-king-b7-triangulation-20,10,8/8/2PK4/1k6/8/8/8/
 triangulation,c4-pawn-king-d5-vs-king-b7-triangulation-20,11,8/2P5/3K4/1k6/8/8/8/8 b - - 0 6,VALID
 triangulation,c4-pawn-king-d5-vs-king-b7-triangulation-20,12,8/2P5/3K4/8/1k6/8/8/8 w - - 1 7,VALID
 triangulation,c4-pawn-king-d5-vs-king-b7-triangulation-20,13,2Q5/8/3K4/8/1k6/8/8/8 b - - 0 7,VALID
-triangulation,c4-pawn-king-c7-vs-king-d6-triangulation-19,0,8/2K5/3k4/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c7-vs-king-d6-triangulation-19,0,8/2K5/3k4/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c7-vs-king-d6-triangulation-19,1,8/8/1K1k4/8/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c7-vs-king-d6-triangulation-19,2,8/4k3/1K6/8/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c7-vs-king-d6-triangulation-19,3,8/4k3/K7/8/2P5/8/8/8 b - - 3 2,VALID
@@ -7871,7 +7871,7 @@ triangulation,c4-pawn-king-b6-vs-king-d6-triangulation-10,27,8/2P5/8/8/8/5k2/1K6
 triangulation,c4-pawn-king-b6-vs-king-d6-triangulation-10,28,8/2P5/8/8/8/8/1K3k2/8 w - - 1 15,VALID
 triangulation,c4-pawn-king-b6-vs-king-d6-triangulation-10,29,8/2P5/8/8/8/8/K4k2/8 b - - 2 15,VALID
 triangulation,c4-pawn-king-b6-vs-king-d6-triangulation-10,30,8/2P5/8/8/8/6k1/K7/8 w - - 3 16,VALID
-triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,0,8/8/3k4/2K5/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,0,8/8/3k4/2K5/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,1,8/8/3k4/1K6/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,2,8/2k5/8/1K6/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,3,8/2k5/8/2K5/2P5/8/8/8 b - - 3 2,VALID
@@ -7902,7 +7902,7 @@ triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,27,2K5/2P1k3/8/8/8/8/8
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,28,2K5/2P5/4k3/8/8/8/8/8 w - - 1 15,VALID
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,29,1K6/2P5/4k3/8/8/8/8/8 b - - 2 15,VALID
 triangulation,c4-pawn-king-c5-vs-king-d6-triangulation-13,30,1K6/2P5/8/4k3/8/8/8/8 w - - 3 16,VALID
-triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,0,8/2k5/2K5/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,0,8/2k5/2K5/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,1,8/2k5/8/2K5/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,2,8/1k6/8/2K5/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,3,8/1k6/3K4/8/2P5/8/8/8 b - - 3 2,VALID
@@ -7933,7 +7933,7 @@ triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,27,8/8/8/1kPK4/8/8/8/8
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,28,8/8/8/k1PK4/8/8/8/8 w - - 5 15,VALID
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,29,8/8/3K4/k1P5/8/8/8/8 b - - 6 15,VALID
 triangulation,c4-pawn-king-c6-vs-king-c7-triangulation-14,30,8/8/3K4/2P5/1k6/8/8/8 w - - 7 16,VALID
-triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,0,8/1k6/2K5/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,0,8/1k6/2K5/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,1,8/1k1K4/8/8/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,2,8/3K4/1k6/8/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,3,8/8/1k1K4/8/2P5/8/8/8 b - - 3 2,VALID
@@ -7964,7 +7964,7 @@ triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,27,8/1K2k3/2P5/8/8/8/8
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,28,8/1K6/2Pk4/8/8/8/8/8 w - - 9 15,VALID
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,29,8/8/1KPk4/8/8/8/8/8 b - - 10 15,VALID
 triangulation,c4-pawn-king-c6-vs-king-b7-triangulation-15,30,8/8/1KP5/3k4/8/8/8/8 w - - 11 16,VALID
-triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,0,2k5/2K5/8/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,0,2k5/2K5/8/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,1,2k5/8/3K4/8/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,2,3k4/8/3K4/8/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,3,3k4/8/3K4/2P5/8/8/8/8 b - - 0 2,VALID
@@ -7995,7 +7995,7 @@ triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,27,2K5/8/2P5/8/8/8/3k4
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,28,2K5/8/2P5/8/8/8/8/3k4 w - - 19 15,VALID
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,29,8/2K5/2P5/8/8/8/8/3k4 b - - 20 15,VALID
 triangulation,c4-pawn-king-c7-vs-king-c8-triangulation-17,30,8/2K5/2P5/8/8/8/3k4/8 w - - 21 16,VALID
-triangulation,c4-pawn-king-c7-vs-king-b6-triangulation-18,0,8/2K5/1k6/8/2P5/8/8/8 w - - 0 1,OPPOSITE_CHECK
+triangulation,c4-pawn-king-c7-vs-king-b6-triangulation-18,0,8/2K5/1k6/8/2P5/8/8/8 w - - 0 1,KINGS_ADJACENT|OPPOSITE_SIDE_IN_CHECK
 triangulation,c4-pawn-king-c7-vs-king-b6-triangulation-18,1,8/8/1k1K4/8/2P5/8/8/8 b - - 1 1,VALID
 triangulation,c4-pawn-king-c7-vs-king-b6-triangulation-18,2,8/k7/3K4/8/2P5/8/8/8 w - - 2 2,VALID
 triangulation,c4-pawn-king-c7-vs-king-b6-triangulation-18,3,8/k7/2K5/8/2P5/8/8/8 b - - 3 2,VALID

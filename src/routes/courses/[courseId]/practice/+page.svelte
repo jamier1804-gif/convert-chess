@@ -17,6 +17,7 @@
   import type { Course, Line } from '$lib/courses/types';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { loadReviewFlags, getFlaggedLineIds } from '$lib/courses/reviewFlags';
+  import { validatePosition } from '$lib/trainer/validatePosition';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
@@ -27,8 +28,22 @@
 
   const courseId = $page.params.courseId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'locked' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'locked' | 'guard-failed' | 'thinking' | 'playing' | 'failed' | 'round-complete' | 'complete' | 'error';
   let phase: Phase = 'loading';
+
+  // T003b step 5: independent of static/course-review-flags.json (which
+  // only excludes a whole Line if its startFen or a variant was already
+  // known-bad at generation time) — this checks the actual FEN about to
+  // reach the board, every time, including every randomly-picked variant.
+  function guardOrFail(fen: string): boolean {
+    const result = validatePosition(fen);
+    if (!result.valid) {
+      console.error('[practice] validatePosition rejected a position', fen, result.reasons, result.parseError);
+      phase = 'guard-failed';
+      return false;
+    }
+    return true;
+  }
 
   let course: Course | null = null;
   let line: Line | null = null;
@@ -78,6 +93,7 @@
   async function startAttempt() {
     if (!line) return;
     const startFen = pickStartFen(line);
+    if (!guardOrFail(startFen)) return;
     hadFailure = false;
     moveCount = 0;
     failInfo = null;
@@ -119,6 +135,7 @@
     const preserved = line.expectedResult === 'draw' ? found.verdict === 'draw' : found.verdict === 'loss';
 
     engine.applyMoveToGame(orig, dest, found.uci.length > 4 ? found.uci[4] : undefined);
+    if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound(preserved ? 'move' : 'fail');
     moveCount++;
@@ -179,6 +196,7 @@
       const mv = c.move({ from: choice.uci.slice(0, 2), to: choice.uci.slice(2, 4), promotion: choice.uci.length > 4 ? choice.uci[4] : 'q' });
       if (!mv) { phase = 'error'; return; }
       engine.applyMoveToGame(choice.uci.slice(0, 2), choice.uci.slice(2, 4), choice.uci.length > 4 ? choice.uci[4] : undefined);
+      if (!guardOrFail(engine.getFen())) return;
       engine.syncBoard([choice.uci.slice(0, 2) as any, choice.uci.slice(2, 4) as any]);
       playSound('move');
     } catch { phase = 'error'; return; }
@@ -282,6 +300,13 @@
         <h1>Practice is locked</h1>
         <p>Complete every course level first. The final level mixes all of them together.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
+      </div>
+    </div>
+  {:else if phase === 'guard-failed'}
+    <div class="wrap">
+      <div class="empty">
+        <h1>This lesson is temporarily unavailable while we check it.</h1>
+        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
       </div>
     </div>
   {:else if phase === 'premium-locked'}

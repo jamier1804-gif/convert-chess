@@ -1,9 +1,11 @@
 // Generated data: static/course-review-flags.json is produced by
-// verify/legality/generate_review_flags.py (T003), never hand-edited. It
-// lists every course line whose startFen python-chess's Board.status()
-// reports as illegal. This module is the one place the running app reads
-// that file — every route that could otherwise load a flagged line into the
-// board goes through here instead of loading the FEN and finding out later.
+// verify/legality/generate_review_flags.py (T003/T003b), never hand-edited.
+// It lists every course line whose startFen OR any of whose
+// Line.variants[].fen is illegal per verify/legality/checker.py's canonical
+// docs/REJECTION_CODES.md reasons. This module is the one place the running
+// app reads that file — every route that could otherwise load a flagged
+// line into the board goes through here instead of loading the FEN and
+// finding out later.
 //
 // Fetched at runtime (same pattern as course JSON itself, see
 // src/routes/courses/[courseId]/+page.ts) rather than statically imported,
@@ -11,11 +13,12 @@
 
 interface FlaggedLine {
   lineId: string;
-  reason: string;
+  reasons: string[];
 }
 
 export interface ReviewFlagsManifest {
   checkedLines: number;
+  checkedVariants: number;
   flaggedLineCount: number;
   flagged: Record<string, FlaggedLine[]>;
 }

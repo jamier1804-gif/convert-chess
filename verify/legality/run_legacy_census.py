@@ -47,7 +47,7 @@ def main() -> None:
                 "level_id": level_id,
                 "position_index": 0,
                 "fen": start_fen,
-                "flags": result.flags_display if result else "MISSING_FEN",
+                "flags": result.reasons_display if result else "MISSING_FEN",
             })
 
             for i, step in enumerate(line.get("mainLine", []), start=1):
@@ -58,7 +58,7 @@ def main() -> None:
                     "level_id": level_id,
                     "position_index": i,
                     "fen": fen_after,
-                    "flags": result.flags_display if result else "MISSING_FEN",
+                    "flags": result.reasons_display if result else "MISSING_FEN",
                 })
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
