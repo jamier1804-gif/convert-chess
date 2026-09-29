@@ -92,23 +92,11 @@ function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | nul
 }
 
 function keySquareVisuals(line: Line, step: MainLineStep, lineIndex: number): LessonVisuals | null {
-  if (lineIndex !== 0) return null;
-  const pawn = piecesFromFen(step.fenBefore).find((piece) => piece.piece === 'P');
-  if (!pawn) return null;
-
-  const pawnFile = fileIndex(pawn.square);
-  const pawnRank = Number(pawn.square[1]);
-  // For a white pawn on its fifth rank or beyond, the three squares one rank
-  // ahead are its key squares. Unsupported positions deliberately get no marks.
-  if (pawnRank < 5 || pawnRank >= 8) return null;
-  const keyRank = pawnRank + 1;
-  const keySquares = [pawnFile - 1, pawnFile, pawnFile + 1]
-    .filter((file) => file >= 0 && file <= 7)
-    .map((file) => ({
-      square: square(file, keyRank),
-      brush: 'y' as const,
-      fill: true,
-    }));
+  // This is deliberately tied to the exact owner-approved lesson and square.
+  // The proposal generator verifies c6 as winning with either side to move for
+  // this precise pawn/defender placement; drawing a generic three-square band
+  // would overstate what the oracle proved.
+  if (line.id !== 'choose-the-far-side-route' || lineIndex !== 4) return null;
 
   return {
     arrows: [
@@ -118,8 +106,8 @@ function keySquareVisuals(line: Line, step: MainLineStep, lineIndex: number): Le
         brush: 'g',
       },
     ],
-    squares: keySquares,
-    note: 'Gold marks the pawn’s key squares: occupy one with your king and the pawn can force promotion.',
+    squares: [{ square: 'c6', brush: 'y', fill: true }],
+    note: 'Gold marks c6, the verified key square for this exact position.',
   };
 }
 

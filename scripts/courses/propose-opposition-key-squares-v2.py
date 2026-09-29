@@ -9,6 +9,7 @@ position, non-unique learner move, changed outcome, or engine-version drift.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "proposals" / "opposition-key-squares.proposal.json"
+PROPOSAL_OUTPUT = ROOT / "proposals" / "opposition-key-squares.proposal.json"
+LIVE_OUTPUT = ROOT / "static" / "courses" / "opposition-key-squares.json"
 
 
 LESSONS: list[dict[str, Any]] = [
@@ -33,7 +35,7 @@ LESSONS: list[dict[str, Any]] = [
         "expectedResult": "win",
         "moves": ["e6e7", "e8f7", "d6d7"],
         "coachText": {
-            "e6e7": "The goal is to promote without letting Black's king take the pawn. Syzygy shows that only e7 keeps the win: the protected push drives the king from e8 while your king stays close to the promotion square. Play e7.",
+            "e6e7": "Welcome to Opposition and Key Squares. The goal is to promote without letting Black's king take the pawn. Syzygy shows that only e7 keeps the win: the protected push drives the king from e8 while your king stays close to the promotion square. Play e7.",
             "d6d7": "Black attacks e8 from f7. Promoting now lets the king take the new queen, so Kd7 is the only move that keeps the win: it protects e8 before the pawn arrives. Play Kd7.",
         },
     },
@@ -297,11 +299,19 @@ def build() -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--publish",
+        action="store_true",
+        help="Write the owner-approved course to static/courses instead of proposals.",
+    )
+    args = parser.parse_args()
     course, evidence = build()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(course, indent=2, ensure_ascii=False) + "\n")
+    output = LIVE_OUTPUT if args.publish else PROPOSAL_OUTPUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(course, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(evidence, indent=2))
-    print(f"wrote {OUTPUT.relative_to(ROOT)}")
+    print(f"wrote {output.relative_to(ROOT)}")
     return 0
 
 

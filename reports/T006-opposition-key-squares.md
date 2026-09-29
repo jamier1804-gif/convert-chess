@@ -21,7 +21,11 @@
   node budget, with a comment, in `config/thresholds.yaml`.
 - Added the owner-facing review note at
   `proposals/opposition-key-squares.proposal.md`.
-- Did not edit `content/legacy/` or `static/courses/`.
+- After explicit owner approval in chat, replaced
+  `static/courses/opposition-key-squares.json` with the proposal, synced
+  `static/tracks.json`, regenerated the legality manifest and differential
+  dataset, and updated the key-square overlay for the exact verified Level 5
+  square. `content/legacy/` remains unchanged.
 
 ## How I verified it (commands run, results)
 
@@ -46,14 +50,36 @@
 
 - 2 test files passed; 10 tests passed.
 
-`npm test`
+`npm test` (proposal stage)
 
 - 32 test files passed; 262 tests passed.
 
+`npm test` (published-course stage, after adding the required course introduction)
+
+- 32 test files passed; 263 tests passed.
+
+`npm exec svelte-check -- --tsconfig ./tsconfig.json`
+
+- Passed with 0 errors and 0 warnings.
+
+`npm run build`
+
+- Production client and server builds passed.
+
+`verify/legality/.venv/bin/python verify/legality/generate_review_flags.py`
+
+- Checked 443 live lines and 6,125 variants across 27 courses.
+- Regenerated `static/course-review-flags.json`; none of the seven new
+  Opposition and Key Squares levels is flagged.
+
+`verify/legality/.venv/bin/python verify/legality/export_differential_dataset.py`
+
+- Regenerated 13,042 unique FEN oracle results.
+
 `shasum -a 256 proposals/opposition-key-squares.proposal.json`
 
-- Before and after regeneration:
-  `d2941883640c80e17211e8e06c9a681570f9bb5721a5489a9bccb5e932210c34`.
+- Proposal and published live course:
+  `28cd076507789a5ff12776b76badeeb26160042efc822d080e199e876539f073`.
 
 `git diff --check`
 
@@ -61,10 +87,9 @@
 
 ## What I did NOT verify
 
-- I did not publish the proposal to `static/courses/` or update track metadata.
 - I did not generate Practice variants.
-- I did not visually test the proposal in the browser because the app reads
-  the unchanged live course, not files under `proposals/`.
+- I did not deploy the branch to Render or visually test the production URL;
+  the new course will appear there only after the branch is merged/deployed.
 - No tech-lead task brief exists at `tasks/T006-*.md`; the owner's chat request
   was the implementation brief. Therefore the repository's task-file portion
   of the formal definition of done cannot be checked yet.
@@ -83,10 +108,7 @@
 
 ## Open questions for tech lead / owner
 
-- Does the owner approve these seven lesson concepts, their order, and the
-  switch to the defending side in Level 6?
-- After approval, should a separate task publish this proposal and generate an
-  independently verified Practice-variant set?
+- Should a later task generate an independently verified Practice-variant set?
 - The tech lead should add or confirm the T006 task brief before this is treated
   as formally complete under the repository definition of done.
 

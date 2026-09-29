@@ -2,7 +2,7 @@
 
 **Artifact:** `proposals/opposition-key-squares.proposal.json`
 
-**Status:** Draft for owner review. Nothing in `content/legacy/` or `static/courses/` was changed.
+**Status:** Approved by the owner in chat and published to `static/courses/` on the T006 branch. `content/legacy/` remains unchanged.
 
 ## Course shape
 
@@ -32,8 +32,8 @@ rejected because the UI accepts only one hard-coded continuation.
   preserves the Syzygy result.
 - The Level 5 statement about c6 was checked with either side to move in the
   exact piece placement described by the lesson.
-- Regeneration is deterministic: the proposal SHA-256 remained
-  `d2941883640c80e17211e8e06c9a681570f9bb5721a5489a9bccb5e932210c34`.
+- Regeneration is deterministic: the proposal and published course both have
+  SHA-256 `28cd076507789a5ff12776b76badeeb26160042efc822d080e199e876539f073`.
 
 ## Deliberate limitations
 
@@ -45,8 +45,8 @@ rejected because the UI accepts only one hard-coded continuation.
   have several equally winning moves and Learn mode would reject those
   alternatives arbitrarily.
 
-## Owner review requested
+## Owner approval
 
-Please approve or reject the level selection, progression, and explanations.
-Approval of this proposal does not itself publish it; shipping to
-`static/courses/` should be a separate task after sign-off.
+The owner explicitly instructed that this proposal replace the old live course.
+The published JSON is byte-for-byte identical to this proposal. Deployment of
+the branch remains subject to the repository's normal merge/deploy process.

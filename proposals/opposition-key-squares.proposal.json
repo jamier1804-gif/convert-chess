@@ -20,7 +20,7 @@
           "moveUci": "e6e7",
           "fenBefore": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
           "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 1",
-          "coachText": "The goal is to promote without letting Black's king take the pawn. Syzygy shows that only e7 keeps the win: the protected push drives the king from e8 while your king stays close to the promotion square. Play e7."
+          "coachText": "Welcome to Opposition and Key Squares. The goal is to promote without letting Black's king take the pawn. Syzygy shows that only e7 keeps the win: the protected push drives the king from e8 while your king stays close to the promotion square. Play e7."
         },
         {
           "ply": 2,
