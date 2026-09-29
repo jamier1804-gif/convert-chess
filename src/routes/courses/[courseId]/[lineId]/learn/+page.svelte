@@ -192,7 +192,14 @@
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
       line = course?.lines.find((l) => l.id === lineId) ?? null;
-      if (!line) { phase = 'not-found'; return; }
+      if (!line) {
+        // A deployed course rewrite can remove old line ids while Safari's
+        // back-forward cache still holds the previous course listing. Recover
+        // stale bookmarked/cached lesson links with a full navigation so the
+        // browser also discards the old in-memory course page.
+        window.location.replace(`/courses/${courseId}?content=latest`);
+        return;
+      }
 
       // Never let an illegal position reach the board (AGENTS.md's whole
       // reason for existing) — two independent checks, both before
@@ -275,8 +282,8 @@
     <div class="wrap">
       <div class="empty">
         <h1>Couldn't load this lesson</h1>
-        <p>It may not be published yet.</p>
-        <a class="empty-cta" href="/">Back to home →</a>
+        <p>It may have moved after a course update.</p>
+        <a class="empty-cta" href="/courses/{courseId}?content=latest">Back to course →</a>
       </div>
     </div>
   {:else if phase === 'premium-locked'}
