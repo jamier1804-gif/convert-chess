@@ -28,6 +28,8 @@
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
+  export let data: { course: Course };
+
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
@@ -49,7 +51,7 @@
   }
   let phase: Phase = 'loading';
 
-  let course: Course | null = null;
+  let course: Course | null = data.course;
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
@@ -188,9 +190,6 @@
         if (user && !get(tierState).loaded) await loadUserTier(user.id);
         if (!get(isPremium)) { phase = 'premium-locked'; return; }
       }
-      const res = await fetch(`/courses/${courseId}.json`);
-      if (!res.ok) { phase = 'not-found'; return; }
-      course = await res.json();
       line = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!line) {
         // A deployed course rewrite can remove old line ids while Safari's
