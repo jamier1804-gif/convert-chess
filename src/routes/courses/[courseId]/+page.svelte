@@ -95,7 +95,7 @@
             </div>
           </div>
         {:else}
-          <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`}>
+          <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`} data-sveltekit-reload>
             <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
             <div class="line-info">
               <div class="line-name-row">
@@ -109,7 +109,7 @@
         {/if}
       {/each}
 
-      <a class="line-row practice-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/practice`}>
+      <a class="line-row practice-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/practice`} data-sveltekit-reload>
         <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
         <div class="line-info">
           <div class="line-name-row">
