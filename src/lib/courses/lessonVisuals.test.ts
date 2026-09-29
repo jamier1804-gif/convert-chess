@@ -45,6 +45,28 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
+  it('marks only the oracle-verified key square in the approved opposition lesson', () => {
+    const keySquare = line({
+      id: 'choose-the-far-side-route',
+      startFen: '8/8/5k2/8/3P4/3K4/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Kc4',
+          moveUci: 'd3c4',
+          fenBefore: '8/8/5k2/8/3P4/3K4/8/8 w - - 0 1',
+          fenAfter: '8/8/5k2/8/2KP4/8/8/8 b - - 1 1',
+        },
+      ],
+    });
+    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 4)).toEqual({
+      arrows: [{ orig: 'd3', dest: 'c4', brush: 'g' }],
+      squares: [{ square: 'c6', brush: 'y', fill: true }],
+      note: 'Gold marks c6, the verified key square for this exact position.',
+    });
+  });
+
   it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
     expect(lessonVisuals('lucena-position', line(), 0, 0)).toBeNull();
   });

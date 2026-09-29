@@ -1,0 +1,4 @@
+# Fixed work budget for Stockfish when ranking tablebase-equivalent replies
+# during course proposal generation. Nodes, rather than time, make runs
+# reproducible as required by AGENTS.md.
+course_proposal_stockfish_nodes: 100000

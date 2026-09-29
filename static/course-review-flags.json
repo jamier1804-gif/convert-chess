@@ -1,6 +1,6 @@
 {
-  "checkedLines": 458,
-  "checkedVariants": 6520,
+  "checkedLines": 443,
+  "checkedVariants": 6125,
   "flagged": {
     "bishop-vs-pawns": [
       {
@@ -306,55 +306,6 @@
         "learnBlocked": false,
         "learnBlockedReasons": [],
         "lineId": "draw-c4-pawn-bishops-b1-a1-kings-a5-c6-draw-10",
-        "practiceBlocked": false,
-        "startFenBlocked": false
-      }
-    ],
-    "opposition-key-squares": [
-      {
-        "blockedVariantIndices": [
-          17
-        ],
-        "learnBlocked": false,
-        "learnBlockedReasons": [],
-        "lineId": "win-e5-pawn-king-d6-vs-king-f8-white-to-move-6",
-        "practiceBlocked": false,
-        "startFenBlocked": false
-      },
-      {
-        "blockedVariantIndices": [
-          7,
-          8,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17,
-          18
-        ],
-        "learnBlocked": false,
-        "learnBlockedReasons": [],
-        "lineId": "draw-e3-pawn-king-e6-vs-king-e4-white-to-move-3",
-        "practiceBlocked": false,
-        "startFenBlocked": false
-      },
-      {
-        "blockedVariantIndices": [
-          7,
-          8,
-          11,
-          12,
-          13,
-          14,
-          15,
-          16,
-          17
-        ],
-        "learnBlocked": false,
-        "learnBlockedReasons": [],
-        "lineId": "draw-c5-pawn-king-c8-vs-king-c6-white-to-move-11",
         "practiceBlocked": false,
         "startFenBlocked": false
       }
@@ -1041,6 +992,6 @@
       }
     ]
   },
-  "flaggedLineCount": 88,
+  "flaggedLineCount": 85,
   "generatedBy": "verify/legality/generate_review_flags.py"
 }

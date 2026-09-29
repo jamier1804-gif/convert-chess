@@ -1,0 +1,11 @@
+# Oracle versions and local data used to generate chess-content proposals.
+stockfish:
+  version: "18"
+  path: /opt/homebrew/bin/stockfish
+  threads: 1
+  hash_mb: 64
+syzygy:
+  path: ~/syzygy/3-4-5-wdl
+python_chess:
+  distribution: chess
+  version: "1.11.2"
