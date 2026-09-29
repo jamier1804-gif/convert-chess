@@ -1,0 +1,4101 @@
+[
+ {
+  "id": "canonical-kp-vs-k-attacker-to-move",
+  "level": 1,
+  "startFen": "5k2/8/8/8/8/8/5P2/4K3 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Ke2",
+    "moveUci": "e1e2",
+    "fenBefore": "5k2/8/8/8/8/8/5P2/4K3 w - - 0 1",
+    "fenAfter": "5k2/8/8/8/8/8/4KP2/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kd2",
+      "uci": "e1d2",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf1",
+      "uci": "e1f1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "e1d1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f3",
+      "uci": "f2f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f4",
+      "uci": "f2f4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Welcome to Opposition and Key Squares. This pawn's key squares are e4, f4 and g4 \u2014 get your king onto one of them and it queens no matter what Black does. Black is much too far away to interfere, so simply walk toward them. Play Ke2."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "f8f7",
+    "fenBefore": "5k2/8/8/8/8/8/4KP2/8 b - - 1 1",
+    "fenAfter": "8/5k2/8/8/8/8/4KP2/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kf3",
+    "moveUci": "e2f3",
+    "fenBefore": "8/5k2/8/8/8/8/4KP2/8 w - - 2 2",
+    "fenAfter": "8/5k2/8/8/8/5K2/5P2/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Ke3",
+      "uci": "e2e3",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "e2d3",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd2",
+      "uci": "e2d2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf1",
+      "uci": "e2f1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "e2e1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "e2d1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f3",
+      "uci": "f2f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f4",
+      "uci": "f2f4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to f7, still far from the action. Kf3 keeps heading straight for the key squares. Play Kf3."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Kf6",
+    "moveUci": "f7f6",
+    "fenBefore": "8/5k2/8/8/8/5K2/5P2/8 b - - 3 2",
+    "fenAfter": "8/8/5k2/8/8/5K2/5P2/8 w - - 4 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "Kf4",
+    "moveUci": "f3f4",
+    "fenBefore": "8/8/5k2/8/8/5K2/5P2/8 w - - 4 3",
+    "fenAfter": "8/8/5k2/8/5K2/8/5P2/8 b - - 5 3",
+    "alternatives": [
+     {
+      "san": "Kg4",
+      "uci": "f3g4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "f3e4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg3",
+      "uci": "f3g3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke3",
+      "uci": "f3e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg2",
+      "uci": "f3g2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke2",
+      "uci": "f3e2",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black shadows you to f6. Kf4 arrives on a key square \u2014 from here the pawn queens with your king's support, however Black defends. Play Kf4."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Ke2",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kf3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 8
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "Kf4",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 6
+   }
+  ]
+ },
+ {
+  "id": "canonical-kp-vs-k-defender-to-move",
+  "level": 1,
+  "startFen": "5k2/8/8/8/8/8/5P2/4K3 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "f8f7",
+    "fenBefore": "5k2/8/8/8/8/8/5P2/4K3 b - - 0 1",
+    "fenAfter": "8/5k2/8/8/8/8/5P2/4K3 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Ke2",
+    "moveUci": "e1e2",
+    "fenBefore": "8/5k2/8/8/8/8/5P2/4K3 w - - 1 2",
+    "fenAfter": "8/5k2/8/8/8/8/4KP2/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kd2",
+      "uci": "e1d2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf1",
+      "uci": "e1f1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "e1d1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f3",
+      "uci": "f2f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f4",
+      "uci": "f2f4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Same board as the last position, but Black moves first \u2014 that single tempo turns the win into a draw. Ke2 still heads for the same key squares (e4, f4, g4), but this time Black reaches them just in time. Play Ke2."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kf6",
+    "moveUci": "f7f6",
+    "fenBefore": "8/5k2/8/8/8/8/4KP2/8 b - - 2 2",
+    "fenAfter": "8/8/5k2/8/8/8/4KP2/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kf3",
+    "moveUci": "e2f3",
+    "fenBefore": "8/8/5k2/8/8/8/4KP2/8 w - - 3 3",
+    "fenAfter": "8/8/5k2/8/8/5K2/5P2/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Ke3",
+      "uci": "e2e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "e2d3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd2",
+      "uci": "e2d2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf1",
+      "uci": "e2f1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "e2e1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "e2d1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f3",
+      "uci": "f2f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "f4",
+      "uci": "f2f4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black keeps exact pace, sliding to f6. Kf3 tries again, but with Black shadowing every step the draw holds no matter which key square you aim for. Play Kf3."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kf5",
+    "moveUci": "f6f5",
+    "fenBefore": "8/8/5k2/8/8/5K2/5P2/8 b - - 4 3",
+    "fenAfter": "8/8/8/5k2/8/5K2/5P2/8 w - - 5 4"
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Ke2",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kf3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 8
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kf5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   }
+  ]
+ },
+ {
+  "id": "make-the-defending-king-yield",
+  "level": 1,
+  "startFen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "e7f7",
+    "fenBefore": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+    "fenAfter": "8/5k2/8/4K3/4P3/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd6",
+    "moveUci": "e5d6",
+    "fenBefore": "8/5k2/8/4K3/4P3/8/8/8 w - - 1 2",
+    "fenAfter": "8/5k2/3K4/8/4P3/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kf5",
+      "uci": "e5f5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "e5d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "e5f4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "e5d4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black steps aside to f7 rather than block the file. Kd6 advances toward the queening square while keeping the king close to the pawn. Play Kd6."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kf6",
+    "moveUci": "f7f6",
+    "fenBefore": "8/5k2/3K4/8/4P3/8/8/8 b - - 2 2",
+    "fenAfter": "8/8/3K1k2/8/4P3/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "e5+",
+    "moveUci": "e4e5",
+    "fenBefore": "8/8/3K1k2/8/4P3/8/8/8 w - - 3 3",
+    "fenAfter": "8/8/3K1k2/4P3/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Kd7",
+      "uci": "d6d7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black shifts to f6, trying to get back in the way. e5+ pushes with check \u2014 your king already covers every square around the pawn, so the advance is completely safe. Play e5+."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "f6f7",
+    "fenBefore": "8/8/3K1k2/4P3/8/8/8/8 b - - 0 3",
+    "fenAfter": "8/5k2/3K4/4P3/8/8/8/8 w - - 1 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "Kd7",
+    "moveUci": "d6d7",
+    "fenBefore": "8/5k2/3K4/4P3/8/8/8/8 w - - 1 4",
+    "fenAfter": "8/3K1k2/8/4P3/8/8/8/8 b - - 2 4",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e6+",
+      "uci": "e5e6",
+      "category": "loss",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black rushes back to f7, still hoping to reach the queening square first. Kd7 escorts the pawn home from in front, the same king-in-front pattern as the full conversion. Play Kd7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "e5+",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   }
+  ]
+ },
+ {
+  "id": "keep-the-king-in-front-before-pushing",
+  "level": 1,
+  "startFen": "8/8/4k3/8/4K3/4P3/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kd6",
+    "moveUci": "e6d6",
+    "fenBefore": "8/8/4k3/8/4K3/4P3/8/8 b - - 0 1",
+    "fenAfter": "8/8/3k4/8/4K3/4P3/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kf5",
+    "moveUci": "e4f5",
+    "fenBefore": "8/8/3k4/8/4K3/4P3/8/8 w - - 1 2",
+    "fenAfter": "8/8/3k4/5K2/8/4P3/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kf4",
+      "uci": "e4f4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "e4d4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf3",
+      "uci": "e4f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "e4d3",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black slides to d6, guarding one side of the board. Kf5 heads for the open side instead of pushing the pawn early, which would only let Black blockade it. Play Kf5."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kd7",
+    "moveUci": "d6d7",
+    "fenBefore": "8/8/3k4/5K2/8/4P3/8/8 b - - 2 2",
+    "fenAfter": "8/3k4/8/5K2/8/4P3/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kf6",
+    "moveUci": "f5f6",
+    "fenBefore": "8/3k4/8/5K2/8/4P3/8/8 w - - 3 3",
+    "fenAfter": "8/3k4/5K2/8/8/4P3/8/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Kg6",
+      "uci": "f5g6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg5",
+      "uci": "f5g5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "f5e5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg4",
+      "uci": "f5g4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "f5f4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "f5e4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e4",
+      "uci": "e3e4",
+      "category": "loss",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries d7, still shadowing the king. Kf6 keeps closing toward the queening square without touching the pawn yet. Play Kf6."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kd8",
+    "moveUci": "d7d8",
+    "fenBefore": "8/3k4/5K2/8/8/4P3/8/8 b - - 4 3",
+    "fenAfter": "3k4/8/5K2/8/8/4P3/8/8 w - - 5 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "e4",
+    "moveUci": "e3e4",
+    "fenBefore": "3k4/8/5K2/8/8/4P3/8/8 w - - 5 4",
+    "fenAfter": "3k4/8/5K2/8/4P3/8/8/8 b - - 0 4",
+    "alternatives": [
+     {
+      "san": "Kg7",
+      "uci": "f6g7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf7",
+      "uci": "f6f7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg6",
+      "uci": "f6g6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "f6e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg5",
+      "uci": "f6g5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "f6f5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "f6e5",
+      "category": "loss",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to d8, out of useful tries. e4 finally advances the pawn now that your king is safely ahead of it. Play e4."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kf5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 7
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kd8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "e4",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 7
+   }
+  ]
+ },
+ {
+  "id": "ideal-setup-sixth-rank-white-to-move",
+  "level": 2,
+  "startFen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kd6",
+    "moveUci": "c6d6",
+    "fenBefore": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+    "fenAfter": "2k5/8/3K4/2P5/8/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kb6",
+      "uci": "c6b6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "c6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c6b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "This pawn's key squares are b6, c6 and d6 \u2014 your king already stands on one of them. Kd6 heads toward the queening square while keeping full control. Play Kd6."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kd8",
+    "moveUci": "c8d8",
+    "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 b - - 1 1",
+    "fenAfter": "3k4/8/3K4/2P5/8/8/8/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "c6",
+    "moveUci": "c5c6",
+    "fenBefore": "3k4/8/3K4/2P5/8/8/8/8 w - - 2 2",
+    "fenAfter": "3k4/8/2PK4/8/8/8/8/8 b - - 0 2",
+    "alternatives": [
+     {
+      "san": "Ke6",
+      "uci": "d6e6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black shuffles to d8, guarding the file. c6 advances the pawn now that your king already controls the squares ahead of it. Play c6."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Kc8",
+    "moveUci": "d8c8",
+    "fenBefore": "3k4/8/2PK4/8/8/8/8/8 b - - 0 2",
+    "fenAfter": "2k5/8/2PK4/8/8/8/8/8 w - - 1 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "c7",
+    "moveUci": "c6c7",
+    "fenBefore": "2k5/8/2PK4/8/8/8/8/8 w - - 1 3",
+    "fenAfter": "2k5/2P5/3K4/8/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Ke7",
+      "uci": "d6e7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "d6e6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries c8, the last resort. c7 is the only move that keeps the win here \u2014 every king move lets Black's king slip back in front of the pawn. Play c7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kd8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "c6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Kc8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "c7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   }
+  ]
+ },
+ {
+  "id": "ideal-setup-sixth-rank-black-to-move",
+  "level": 2,
+  "startFen": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kd8",
+    "moveUci": "c8d8",
+    "fenBefore": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
+    "fenAfter": "3k4/8/2K5/2P5/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kb7",
+    "moveUci": "c6b7",
+    "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 1 2",
+    "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kd6",
+      "uci": "c6d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kb6",
+      "uci": "c6b6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "c6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c6b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Whoever moves first in this exact setup, White wins \u2014 the king already stands on the pawn's ideal square. Kb7 clears the path to promotion. Play Kb7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kd8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kb7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   }
+  ]
+ },
+ {
+  "id": "pawn-on-sixth-push-to-force-key-square",
+  "level": 2,
+  "startFen": "3k4/8/2KP4/8/8/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "d7",
+    "moveUci": "d6d7",
+    "fenBefore": "3k4/8/2KP4/8/8/8/8/8 w - - 0 1",
+    "fenAfter": "3k4/3P4/2K5/8/8/8/8/8 b - - 0 1",
+    "alternatives": [
+     {
+      "san": "Kb7",
+      "uci": "c6b7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb6",
+      "uci": "c6b6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "c6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "c6c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c6b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "With the pawn already on the sixth rank, pushing right now is the only move that wins \u2014 every king move lets Black's king reach the queening square first. Play d7."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Ke7",
+    "moveUci": "d8e7",
+    "fenBefore": "3k4/3P4/2K5/8/8/8/8/8 b - - 0 1",
+    "fenAfter": "8/3Pk3/2K5/8/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kc7",
+    "moveUci": "c6c7",
+    "fenBefore": "8/3Pk3/2K5/8/8/8/8/8 w - - 1 2",
+    "fenAfter": "8/2KPk3/8/8/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kb7",
+      "uci": "c6b7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb6",
+      "uci": "c6b6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "c6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "c6c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c6b5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d8=Q+",
+      "uci": "d7d8q",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d8=R",
+      "uci": "d7d8r",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d8=B+",
+      "uci": "d7d8b",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d8=N",
+      "uci": "d7d8n",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black rushes to e7 to block. Kc7 is again the only winning move, escorting the pawn the rest of the way. Play Kc7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "d7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Ke7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kc7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 9
+   }
+  ]
+ },
+ {
+  "id": "reach-key-square-before-promoting",
+  "level": 2,
+  "startFen": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Ke8",
+    "moveUci": "d8e8",
+    "fenBefore": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
+    "fenAfter": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "e7",
+    "moveUci": "e6e7",
+    "fenBefore": "4k3/8/3KP3/8/8/8/8/8 w - - 1 2",
+    "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to e8, guarding the queening square. e7 is the only move that keeps the win, advancing while your king is still close enough to support it. Play e7."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "e8f7",
+    "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 2",
+    "fenAfter": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kd7",
+    "moveUci": "d6d7",
+    "fenBefore": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 3",
+    "fenAfter": "8/3KPk2/8/8/8/8/8/8 b - - 2 3",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e8=Q+",
+      "uci": "e7e8q",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e8=R",
+      "uci": "e7e8r",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e8=B+",
+      "uci": "e7e8b",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e8=N",
+      "uci": "e7e8n",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries f7, still hoping to catch up. Kd7 is again the only winning move, clearing the way for the pawn to promote. Play Kd7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Ke8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "e7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kd7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 9
+   }
+  ]
+ },
+ {
+  "id": "key-square-first-opposition-second",
+  "level": 2,
+  "startFen": "8/8/4k3/8/2PK4/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kc5",
+    "moveUci": "d4c5",
+    "fenBefore": "8/8/4k3/8/2PK4/8/8/8 w - - 0 1",
+    "fenAfter": "8/8/4k3/2K5/2P5/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Ke4",
+      "uci": "d4e4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke3",
+      "uci": "d4e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "d4d3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc3",
+      "uci": "d4c3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "c5",
+      "uci": "c4c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Don't reach for opposition out of habit \u2014 check for a free key square first. Kc5 is the only move that wins; grabbing the opposition with Ke4 only draws. Play Kc5."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kd7",
+    "moveUci": "e6d7",
+    "fenBefore": "8/8/4k3/2K5/2P5/8/8/8 b - - 1 1",
+    "fenAfter": "8/3k4/8/2K5/2P5/8/8/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kb6",
+    "moveUci": "c5b6",
+    "fenBefore": "8/3k4/8/2K5/2P5/8/8/8 w - - 2 2",
+    "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Kd5",
+      "uci": "c5d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c5b5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "c5d4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb4",
+      "uci": "c5b4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries d7, still hoping to guard the key squares. Kb6 reaches one anyway \u2014 Black couldn't cover everything at once. Play Kb6."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kc5",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kb6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   }
+  ]
+ },
+ {
+  "id": "dont-take-opposition-when-you-can-penetrate",
+  "level": 2,
+  "startFen": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kc7",
+    "moveUci": "d6c7",
+    "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+    "fenAfter": "4k3/2K5/8/3P4/8/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Ke6",
+      "uci": "d6e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Same idea in one move: check for a free key square before reaching for opposition. Kc7 heads straight for the queening square. Play Kc7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kc7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   }
+  ]
+ },
+ {
+  "id": "knight-pawn-choose-the-winning-route",
+  "level": 3,
+  "startFen": "4k3/8/8/6P1/6K1/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kh5",
+    "moveUci": "g4h5",
+    "fenBefore": "4k3/8/8/6P1/6K1/8/8/8 w - - 0 1",
+    "fenAfter": "4k3/8/8/6PK/8/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kf5",
+      "uci": "g4f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kh4",
+      "uci": "g4h4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "g4f4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kh3",
+      "uci": "g4h3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg3",
+      "uci": "g4g3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf3",
+      "uci": "g4f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "g6",
+      "uci": "g5g6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "This pawn's key squares are f6, g6 and h6. Kh5 is the only move that wins \u2014 heading toward the far side keeps the win, while the direct-looking central approach only draws. Play Kh5."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kf7",
+    "moveUci": "e8f7",
+    "fenBefore": "4k3/8/8/6PK/8/8/8/8 b - - 1 1",
+    "fenAfter": "8/5k2/8/6PK/8/8/8/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kh6",
+    "moveUci": "h5h6",
+    "fenBefore": "8/5k2/8/6PK/8/8/8/8 w - - 2 2",
+    "fenAfter": "8/5k2/7K/6P1/8/8/8/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Kh4",
+      "uci": "h5h4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg4",
+      "uci": "h5g4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "g6+",
+      "uci": "g5g6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to f7 to guard the near side. Kh6 is again the only winning move, reaching a key square on the side Black just abandoned. Play Kh6."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Kf8",
+    "moveUci": "f7f8",
+    "fenBefore": "8/5k2/7K/6P1/8/8/8/8 b - - 3 2",
+    "fenAfter": "5k2/8/7K/6P1/8/8/8/8 w - - 4 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "g6",
+    "moveUci": "g5g6",
+    "fenBefore": "5k2/8/7K/6P1/8/8/8/8 w - - 4 3",
+    "fenAfter": "5k2/8/6PK/8/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Kh7",
+      "uci": "h6h7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg6",
+      "uci": "h6g6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kh5",
+      "uci": "h6h5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries f8, out of squares to cover. g6 advances the pawn now that your king already controls the key squares around it. Play g6."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kh5",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 7
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kf7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kh6",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Kf8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "g6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   }
+  ]
+ },
+ {
+  "id": "king-on-sixth-finish-knight-pawn-win",
+  "level": 3,
+  "startFen": "7k/8/6K1/6P1/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kg8",
+    "moveUci": "h8g8",
+    "fenBefore": "7k/8/6K1/6P1/8/8/8/8 b - - 0 1",
+    "fenAfter": "6k1/8/6K1/6P1/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kh6",
+    "moveUci": "g6h6",
+    "fenBefore": "6k1/8/6K1/6P1/8/8/8/8 w - - 1 2",
+    "fenAfter": "6k1/8/7K/6P1/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kf6",
+      "uci": "g6f6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kh5",
+      "uci": "g6h5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "g6f5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Whoever moves first, the king in front of this knight pawn on the sixth rank wins. Kh6 heads toward the queening square. Play Kh6."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kh8",
+    "moveUci": "g8h8",
+    "fenBefore": "6k1/8/7K/6P1/8/8/8/8 b - - 2 2",
+    "fenAfter": "7k/8/7K/6P1/8/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "g6",
+    "moveUci": "g5g6",
+    "fenBefore": "7k/8/7K/6P1/8/8/8/8 w - - 3 3",
+    "fenAfter": "7k/8/6PK/8/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Kg6",
+      "uci": "h6g6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kh5",
+      "uci": "h6h5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries h8, guarding the corner. g6 advances the pawn with the king's support already in place. Play g6."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kg8",
+    "moveUci": "h8g8",
+    "fenBefore": "7k/8/6PK/8/8/8/8/8 b - - 0 3",
+    "fenAfter": "6k1/8/6PK/8/8/8/8/8 w - - 1 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "g7",
+    "moveUci": "g6g7",
+    "fenBefore": "6k1/8/6PK/8/8/8/8/8 w - - 1 4",
+    "fenAfter": "6k1/6P1/7K/8/8/8/8/8 b - - 0 4",
+    "alternatives": [
+     {
+      "san": "Kh5",
+      "uci": "h6h5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg5",
+      "uci": "h6g5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black shuffles back to g8. g7 is the only move that keeps the win, since your king already covers the queening square. Play g7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kg8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kh6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kh8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "g6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 2
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kg8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "g7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 2
+   }
+  ]
+ },
+ {
+  "id": "central-pawn-sixth-rank-white-to-move",
+  "level": 3,
+  "startFen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kf6",
+    "moveUci": "e6f6",
+    "fenBefore": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "fenAfter": "4k3/8/5K2/4P3/8/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kd6",
+      "uci": "e6d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "e6f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "e6d5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "This pawn's key squares are d6, e6 and f6 \u2014 your king already stands on one. Kf6 heads for the queening square while keeping the pawn covered. Play Kf6."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kf8",
+    "moveUci": "e8f8",
+    "fenBefore": "4k3/8/5K2/4P3/8/8/8/8 b - - 1 1",
+    "fenAfter": "5k2/8/5K2/4P3/8/8/8/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "e6",
+    "moveUci": "e5e6",
+    "fenBefore": "5k2/8/5K2/4P3/8/8/8/8 w - - 2 2",
+    "fenAfter": "5k2/8/4PK2/8/8/8/8/8 b - - 0 2",
+    "alternatives": [
+     {
+      "san": "Kg6",
+      "uci": "f6g6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "f6e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kg5",
+      "uci": "f6g5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "f6f5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to f8, out of useful tries. e6 advances the pawn now that your king already controls the key squares ahead of it. Play e6."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Ke8",
+    "moveUci": "f8e8",
+    "fenBefore": "5k2/8/4PK2/8/8/8/8/8 b - - 0 2",
+    "fenAfter": "4k3/8/4PK2/8/8/8/8/8 w - - 1 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "e7",
+    "moveUci": "e6e7",
+    "fenBefore": "4k3/8/4PK2/8/8/8/8/8 w - - 1 3",
+    "fenAfter": "4k3/4P3/5K2/8/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Kg7",
+      "uci": "f6g7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg6",
+      "uci": "f6g6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kg5",
+      "uci": "f6g5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "f6f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "f6e5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries e8, guarding the file. e7 is the only move that keeps the win here \u2014 every king move lets Black's king slip back in front. Play e7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kf8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "e6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Ke8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "e7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   }
+  ]
+ },
+ {
+  "id": "central-pawn-sixth-rank-black-to-move",
+  "level": 3,
+  "startFen": "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kf8",
+    "moveUci": "e8f8",
+    "fenBefore": "4k3/8/4K3/4P3/8/8/8/8 b - - 0 1",
+    "fenAfter": "5k2/8/4K3/4P3/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd7",
+    "moveUci": "e6d7",
+    "fenBefore": "5k2/8/4K3/4P3/8/8/8/8 w - - 1 2",
+    "fenAfter": "5k2/3K4/8/4P3/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kf6",
+      "uci": "e6f6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd6",
+      "uci": "e6d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "e6f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "e6d5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Whoever moves first in this setup wins. Kd7 heads toward the queening square while keeping the pawn covered. Play Kd7."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kg8",
+    "moveUci": "f8g8",
+    "fenBefore": "5k2/3K4/8/4P3/8/8/8/8 b - - 2 2",
+    "fenAfter": "6k1/3K4/8/4P3/8/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "e6",
+    "moveUci": "e5e6",
+    "fenBefore": "6k1/3K4/8/4P3/8/8/8/8 w - - 3 3",
+    "fenAfter": "6k1/3K4/4P3/8/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Ke8",
+      "uci": "d7e8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd8",
+      "uci": "d7d8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc8",
+      "uci": "d7c8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke7",
+      "uci": "d7e7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc7",
+      "uci": "d7c7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "d7e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd6",
+      "uci": "d7d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d7c6",
+      "category": "loss",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries g8, guarding the kingside instead. e6 advances the pawn now that your king already controls the key squares. Play e6."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kh8",
+    "moveUci": "g8h8",
+    "fenBefore": "6k1/3K4/4P3/8/8/8/8/8 b - - 0 3",
+    "fenAfter": "7k/3K4/4P3/8/8/8/8/8 w - - 1 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "e7",
+    "moveUci": "e6e7",
+    "fenBefore": "7k/3K4/4P3/8/8/8/8/8 w - - 1 4",
+    "fenAfter": "7k/3KP3/8/8/8/8/8/8 b - - 0 4",
+    "alternatives": [
+     {
+      "san": "Ke8",
+      "uci": "d7e8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd8",
+      "uci": "d7d8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc8",
+      "uci": "d7c8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke7",
+      "uci": "d7e7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc7",
+      "uci": "d7c7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd6",
+      "uci": "d7d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d7c6",
+      "category": "loss",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries h8, out of squares to cover. e7 pushes the pawn one step from promoting, with the king's support already in place. Play e7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kf8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kg8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "e6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 8
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kh8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "e7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 7
+   }
+  ]
+ },
+ {
+  "id": "drop-straight-back-to-hold-the-draw",
+  "level": 4,
+  "startFen": "8/8/8/8/3pk3/8/4K3/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kd2",
+    "moveUci": "e2d2",
+    "fenBefore": "8/8/8/8/3pk3/8/4K3/8 w - - 0 1",
+    "fenAfter": "8/8/8/8/3pk3/8/3K4/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kf2",
+      "uci": "e2f2",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kf1",
+      "uci": "e2f1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "e2e1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "e2d1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Now you're defending: the kings already face off, one square apart, with Black's pawn one step behind. Kd2 is the only move that draws \u2014 stepping wide loses the draw immediately. Play Kd2."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "d3",
+    "moveUci": "d4d3",
+    "fenBefore": "8/8/8/8/3pk3/8/3K4/8 b - - 1 1",
+    "fenAfter": "8/8/8/8/4k3/3p4/3K4/8 w - - 0 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kd1",
+    "moveUci": "d2d1",
+    "fenBefore": "8/8/8/8/4k3/3p4/3K4/8 w - - 0 2",
+    "fenAfter": "8/8/8/8/4k3/3p4/8/3K4 b - - 1 2",
+    "alternatives": [
+     {
+      "san": "Kc3",
+      "uci": "d2c3",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "d2e1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "d2c1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black pushes to d3, gaining a square. Kd1 retreats straight back again \u2014 still the only drawing move. Play Kd1."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Ke3",
+    "moveUci": "e4e3",
+    "fenBefore": "8/8/8/8/4k3/3p4/8/3K4 b - - 1 2",
+    "fenAfter": "8/8/8/8/8/3pk3/8/3K4 w - - 2 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "Ke1",
+    "moveUci": "d1e1",
+    "fenBefore": "8/8/8/8/8/3pk3/8/3K4 w - - 2 3",
+    "fenAfter": "8/8/8/8/8/3pk3/8/4K3 b - - 3 3",
+    "alternatives": [
+     {
+      "san": "Kc1",
+      "uci": "d1c1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king comes to e3, trying to squeeze past. Ke1 is again the only move that holds; anything else lets Black's king through. Play Ke1."
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "moveSan": "d2+",
+    "moveUci": "d3d2",
+    "fenBefore": "8/8/8/8/8/3pk3/8/4K3 b - - 3 3",
+    "fenAfter": "8/8/8/8/8/4k3/3p4/4K3 w - - 0 4"
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "moveSan": "Kd1",
+    "moveUci": "e1d1",
+    "fenBefore": "8/8/8/8/8/4k3/3p4/4K3 w - - 0 4",
+    "fenAfter": "8/8/8/8/8/4k3/3p4/3K4 b - - 1 4",
+    "alternatives": [
+     {
+      "san": "Kf1",
+      "uci": "e1f1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black checks with d2+. Kd1 is forced and holds the draw \u2014 the defending king never has to leave the queening square's shadow. Play Kd1."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kd2",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "d3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kd1",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Ke3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "Ke1",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 1
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "san": "d2+",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "san": "Kd1",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 1
+   }
+  ]
+ },
+ {
+  "id": "the-only-move-that-holds",
+  "level": 4,
+  "startFen": "8/8/8/1p6/1k6/8/8/1K6 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kb2",
+    "moveUci": "b1b2",
+    "fenBefore": "8/8/8/1p6/1k6/8/8/1K6 w - - 0 1",
+    "fenAfter": "8/8/8/1p6/1k6/8/1K6/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kc2",
+      "uci": "b1c2",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ka2",
+      "uci": "b1a2",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "b1c1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ka1",
+      "uci": "b1a1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king and pawn are advancing together on the queenside. Kb2 is the only move that draws \u2014 it stays close enough to the queening corner to hold everything back. Play Kb2."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kc4",
+    "moveUci": "b4c4",
+    "fenBefore": "8/8/8/1p6/1k6/8/1K6/8 b - - 1 1",
+    "fenAfter": "8/8/8/1p6/2k5/8/1K6/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kc2",
+    "moveUci": "b2c2",
+    "fenBefore": "8/8/8/1p6/2k5/8/1K6/8 w - - 2 2",
+    "fenAfter": "8/8/8/1p6/2k5/8/2K5/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Ka3",
+      "uci": "b2a3",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ka2",
+      "uci": "b2a2",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "b2c1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kb1",
+      "uci": "b2b1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ka1",
+      "uci": "b2a1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king comes to c4, trying to escort the pawn forward. Kc2 is again the only drawing move. Play Kc2."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "b4",
+    "moveUci": "b5b4",
+    "fenBefore": "8/8/8/1p6/2k5/8/2K5/8 b - - 3 2",
+    "fenAfter": "8/8/8/8/1pk5/8/2K5/8 w - - 0 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "Kb2",
+    "moveUci": "c2b2",
+    "fenBefore": "8/8/8/8/1pk5/8/2K5/8 w - - 0 3",
+    "fenAfter": "8/8/8/8/1pk5/8/1K6/8 b - - 1 3",
+    "alternatives": [
+     {
+      "san": "Kd2",
+      "uci": "c2d2",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "c2d1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "c2c1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kb1",
+      "uci": "c2b1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black pushes to b4, gaining ground. Kb2 returns to the only square that still holds the draw. Play Kb2."
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "moveSan": "b3",
+    "moveUci": "b4b3",
+    "fenBefore": "8/8/8/8/1pk5/8/1K6/8 b - - 1 3",
+    "fenAfter": "8/8/8/8/2k5/1p6/1K6/8 w - - 0 4"
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "moveSan": "Kb1",
+    "moveUci": "b2b1",
+    "fenBefore": "8/8/8/8/2k5/1p6/1K6/8 w - - 0 4",
+    "fenAfter": "8/8/8/8/2k5/1p6/8/1K6 b - - 1 4",
+    "alternatives": [
+     {
+      "san": "Ka3",
+      "uci": "b2a3",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "b2c1",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Ka1",
+      "uci": "b2a1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's pawn reaches b3. Kb1 is the only move that survives \u2014 the king has to reach the corner just in time. Play Kb1."
+   },
+   {
+    "ply": 8,
+    "mover": "black",
+    "moveSan": "Kc3",
+    "moveUci": "c4c3",
+    "fenBefore": "8/8/8/8/2k5/1p6/8/1K6 b - - 1 4",
+    "fenAfter": "8/8/8/8/8/1pk5/8/1K6 w - - 2 5"
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kb2",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kc4",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kc2",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "b4",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "Kb2",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "san": "b3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "san": "Kb1",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 8,
+    "mover": "black",
+    "san": "Kc3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   }
+  ]
+ },
+ {
+  "id": "sixth-rank-alone-is-not-enough",
+  "level": 4,
+  "startFen": "8/8/8/8/8/3pk3/8/4K3 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "d2+",
+    "moveUci": "d3d2",
+    "fenBefore": "8/8/8/8/8/3pk3/8/4K3 b - - 0 1",
+    "fenAfter": "8/8/8/8/8/4k3/3p4/4K3 w - - 0 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd1",
+    "moveUci": "e1d1",
+    "fenBefore": "8/8/8/8/8/4k3/3p4/4K3 w - - 0 2",
+    "fenAfter": "8/8/8/8/8/4k3/3p4/3K4 b - - 1 2",
+    "alternatives": [
+     {
+      "san": "Kf1",
+      "uci": "e1f1",
+      "category": "win",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black checks with d2+, reaching the sixth rank relative to White's own side \u2014 but the tempo still favours the defence. Kd1 is forced and holds the draw regardless. Play Kd1."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "d2+",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd1",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 1
+   }
+  ]
+ },
+ {
+  "id": "key-squares-belong-to-the-attacking-pawn",
+  "level": 4,
+  "startFen": "8/8/8/1k6/3PK3/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kc6",
+    "moveUci": "b5c6",
+    "fenBefore": "8/8/8/1k6/3PK3/8/8/8 b - - 0 1",
+    "fenAfter": "8/8/2k5/8/3PK3/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Ke5",
+    "moveUci": "e4e5",
+    "fenBefore": "8/8/2k5/8/3PK3/8/8/8 w - - 1 2",
+    "fenAfter": "8/8/2k5/4K3/3P4/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kf5",
+      "uci": "e4f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "e4f4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf3",
+      "uci": "e4f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke3",
+      "uci": "e4e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "e4d3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d5+",
+      "uci": "d4d5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king has just reached c6, one of the pawn's own key squares from the winning side's perspective. Ke5 is the only move that keeps making progress \u2014 every other try lets the position slip. Play Ke5."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kd7",
+    "moveUci": "c6d7",
+    "fenBefore": "8/8/2k5/4K3/3P4/8/8/8 b - - 2 2",
+    "fenAfter": "8/3k4/8/4K3/3P4/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kd5",
+    "moveUci": "e5d5",
+    "fenBefore": "8/3k4/8/4K3/3P4/8/8/8 w - - 3 3",
+    "fenAfter": "8/3k4/8/3K4/3P4/8/8/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Kf6",
+      "uci": "e5f6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "e5f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "e5f4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "e5e4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "d5",
+      "uci": "d4d5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king tries d7, still hunting for a way back. Kd5 is again the only move that keeps the win in hand. Play Kd5."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kc7",
+    "moveUci": "d7c7",
+    "fenBefore": "8/3k4/8/3K4/3P4/8/8/8 b - - 4 3",
+    "fenAfter": "8/2k5/8/3K4/3P4/8/8/8 w - - 5 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "Ke6",
+    "moveUci": "d5e6",
+    "fenBefore": "8/2k5/8/3K4/3P4/8/8/8 w - - 5 4",
+    "fenAfter": "8/2k5/4K3/8/3P4/8/8/8 b - - 6 4",
+    "alternatives": [
+     {
+      "san": "Ke5",
+      "uci": "d5e5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d5c5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "d5e4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc4",
+      "uci": "d5c4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king retreats to c7, out of ideas. Ke6 finishes clearing the path for the pawn to promote. Play Ke6."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kc6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Ke5",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 6
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kd5",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kc7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "Ke6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   }
+  ]
+ },
+ {
+  "id": "diagonal-opposition-converts-to-direct",
+  "level": 5,
+  "startFen": "8/4k1p1/6P1/4KP2/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kf8",
+    "moveUci": "e7f8",
+    "fenBefore": "8/4k1p1/6P1/4KP2/8/8/8/8 b - - 0 1",
+    "fenAfter": "5k2/6p1/6P1/4KP2/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd6",
+    "moveUci": "e5d6",
+    "fenBefore": "5k2/6p1/6P1/4KP2/8/8/8/8 w - - 1 2",
+    "fenAfter": "5k2/6p1/3K2P1/5P2/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Ke6",
+      "uci": "e5e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "e5d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "e5f4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "e5e4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "e5d4",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "f6",
+      "uci": "f5f6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "The kings stand on a diagonal, one square apart \u2014 the same 'who must move' idea as direct opposition, just on a slant. Kd6 steps off the diagonal toward a key square, and Black must give way. Play Kd6."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Ke8",
+    "moveUci": "f8e8",
+    "fenBefore": "5k2/6p1/3K2P1/5P2/8/8/8/8 b - - 2 2",
+    "fenAfter": "4k3/6p1/3K2P1/5P2/8/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Ke6",
+    "moveUci": "d6e6",
+    "fenBefore": "4k3/6p1/3K2P1/5P2/8/8/8/8 w - - 3 3",
+    "fenAfter": "4k3/6p1/4K1P1/5P2/8/8/8/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "win",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "f6",
+      "uci": "f5f6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries e8, still contesting the centre. Ke6 keeps the pressure on, staying one diagonal step from Black's king. Play Ke6."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kf8",
+    "moveUci": "e8f8",
+    "fenBefore": "4k3/6p1/4K1P1/5P2/8/8/8/8 b - - 4 3",
+    "fenAfter": "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 5 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "Kd7",
+    "moveUci": "e6d7",
+    "fenBefore": "5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 5 4",
+    "fenAfter": "5k2/3K2p1/6P1/5P2/8/8/8/8 b - - 6 4",
+    "alternatives": [
+     {
+      "san": "Kd6",
+      "uci": "e6d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "e6e5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "e6d5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "f6",
+      "uci": "f5f6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black shuffles to f8. Kd7 converts the diagonal edge into more direct pressure on the queening side. Play Kd7."
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "moveSan": "Kg8",
+    "moveUci": "f8g8",
+    "fenBefore": "5k2/3K2p1/6P1/5P2/8/8/8/8 b - - 6 4",
+    "fenAfter": "6k1/3K2p1/6P1/5P2/8/8/8/8 w - - 7 5"
+   },
+   {
+    "ply": 8,
+    "mover": "white",
+    "moveSan": "Ke7",
+    "moveUci": "d7e7",
+    "fenBefore": "6k1/3K2p1/6P1/5P2/8/8/8/8 w - - 7 5",
+    "fenAfter": "6k1/4K1p1/6P1/5P2/8/8/8/8 b - - 8 5",
+    "alternatives": [
+     {
+      "san": "Ke8",
+      "uci": "d7e8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd8",
+      "uci": "d7d8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc8",
+      "uci": "d7c8",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc7",
+      "uci": "d7c7",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "d7e6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kd6",
+      "uci": "d7d6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d7c6",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "f6",
+      "uci": "f5f6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries g8, running out of useful squares. Ke7 closes in further, with the kingside pawns ready to decide the game. Play Ke7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kf8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 6
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Ke8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Ke6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 6
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kf8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "san": "Kg8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 8,
+    "mover": "white",
+    "san": "Ke7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 8
+   }
+  ]
+ },
+ {
+  "id": "distant-opposition-punish-the-wrong-route",
+  "level": 5,
+  "startFen": "4k3/8/8/8/8/8/4P3/3K4 b - - 1 1",
+  "sideToMove": "black",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kd7",
+    "moveUci": "e8d7",
+    "fenBefore": "4k3/8/8/8/8/8/4P3/3K4 b - - 1 1",
+    "fenAfter": "8/3k4/8/8/8/8/4P3/3K4 w - - 2 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd2",
+    "moveUci": "d1d2",
+    "fenBefore": "8/3k4/8/8/8/8/4P3/3K4 w - - 2 2",
+    "fenAfter": "8/3k4/8/8/8/8/3KP3/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Kc2",
+      "uci": "d1c2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "d1e1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "d1c1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e3",
+      "uci": "e2e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e4",
+      "uci": "e2e4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "White's own last move (1.Kd1) let the distant opposition slip. Kd2 counts the squares to Black's king and keeps the parity that would matter if White pressed on. Play Kd2."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kd6",
+    "moveUci": "d7d6",
+    "fenBefore": "8/3k4/8/8/8/8/3KP3/8 b - - 3 2",
+    "fenAfter": "8/8/3k4/8/8/8/3KP3/8 w - - 4 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Ke3",
+    "moveUci": "d2e3",
+    "fenBefore": "8/8/3k4/8/8/8/3KP3/8 w - - 4 3",
+    "fenAfter": "8/8/3k4/8/8/4K3/4P3/8 b - - 5 3",
+    "alternatives": [
+     {
+      "san": "Kd3",
+      "uci": "d2d3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc3",
+      "uci": "d2c3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc2",
+      "uci": "d2c2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke1",
+      "uci": "d2e1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd1",
+      "uci": "d2d1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc1",
+      "uci": "d2c1",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e3",
+      "uci": "e2e3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e4",
+      "uci": "e2e4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black comes to d6, matching files. Ke3 keeps mirroring \u2014 the gap and parity stay the same as the kings close in. Play Ke3."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Ke5",
+    "moveUci": "d6e5",
+    "fenBefore": "8/8/3k4/8/8/4K3/4P3/8 b - - 5 3",
+    "fenAfter": "8/8/8/4k3/8/4K3/4P3/8 w - - 6 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "Kd3",
+    "moveUci": "e3d3",
+    "fenBefore": "8/8/8/4k3/8/4K3/4P3/8 w - - 6 4",
+    "fenAfter": "8/8/8/4k3/8/3K4/4P3/8 b - - 7 4",
+    "alternatives": [
+     {
+      "san": "Kf3",
+      "uci": "e3f3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf2",
+      "uci": "e3f2",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd2",
+      "uci": "e3d2",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black steps to e5, still shadowing. Kd3 continues the same mirroring idea; this exact setup is a known draw once the kings meet like this. Play Kd3."
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "moveSan": "Kd5",
+    "moveUci": "e5d5",
+    "fenBefore": "8/8/8/4k3/8/3K4/4P3/8 b - - 7 4",
+    "fenAfter": "8/8/8/3k4/8/3K4/4P3/8 w - - 8 5"
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kd7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd2",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Ke3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 8
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Ke5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "Kd3",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "san": "Kd5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   }
+  ]
+ },
+ {
+  "id": "maroczy-marshall-1903",
+  "level": 6,
+  "startFen": "8/6k1/8/7K/6P1/8/8/8 w - - 0 1",
+  "sideToMove": "white",
+  "expectedResult": "win",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "moveSan": "Kg5",
+    "moveUci": "h5g5",
+    "fenBefore": "8/6k1/8/7K/6P1/8/8/8 w - - 0 1",
+    "fenAfter": "8/6k1/8/6K1/6P1/8/8/8 b - - 1 1",
+    "alternatives": [
+     {
+      "san": "Kh4",
+      "uci": "h5h4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "g5",
+      "uci": "g4g5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "From this real tournament game, Kg5 is the only move that wins \u2014 it gets the king in front of the pawn with the opposition, the exact idea from the opening levels of this course. Play Kg5."
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "moveSan": "Kh7",
+    "moveUci": "g7h7",
+    "fenBefore": "8/6k1/8/6K1/6P1/8/8/8 b - - 1 1",
+    "fenAfter": "8/7k/8/6K1/6P1/8/8/8 w - - 2 2"
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "moveSan": "Kf6",
+    "moveUci": "g5f6",
+    "fenBefore": "8/7k/8/6K1/6P1/8/8/8 w - - 2 2",
+    "fenAfter": "8/7k/5K2/8/6P1/8/8/8 b - - 3 2",
+    "alternatives": [
+     {
+      "san": "Kh5",
+      "uci": "g5h5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "g5f5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Kh4",
+      "uci": "g5h4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf4",
+      "uci": "g5f4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black retreats to h7. Kf6 keeps closing in, still holding the opposition. Play Kf6."
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "moveSan": "Kh6",
+    "moveUci": "h7h6",
+    "fenBefore": "8/7k/5K2/8/6P1/8/8/8 b - - 3 2",
+    "fenAfter": "8/8/5K1k/8/6P1/8/8/8 w - - 4 3"
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "moveSan": "g5+",
+    "moveUci": "g4g5",
+    "fenBefore": "8/8/5K1k/8/6P1/8/8/8 w - - 4 3",
+    "fenAfter": "8/8/5K1k/6P1/8/8/8/8 b - - 0 3",
+    "alternatives": [
+     {
+      "san": "Kf7",
+      "uci": "f6f7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke7",
+      "uci": "f6e7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "f6e6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "f6f5",
+      "category": "loss",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "f6e5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black tries h6. g5+ advances the pawn with check now that the king supports it fully. Play g5+."
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "moveSan": "Kh7",
+    "moveUci": "h6h7",
+    "fenBefore": "8/8/5K1k/6P1/8/8/8/8 b - - 0 3",
+    "fenAfter": "8/7k/5K2/6P1/8/8/8/8 w - - 1 4"
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "moveSan": "Kf7",
+    "moveUci": "f6f7",
+    "fenBefore": "8/7k/5K2/6P1/8/8/8/8 w - - 1 4",
+    "fenAfter": "8/5K1k/8/6P1/8/8/8/8 b - - 2 4",
+    "alternatives": [
+     {
+      "san": "Ke7",
+      "uci": "f6e7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke6",
+      "uci": "f6e6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kf5",
+      "uci": "f6f5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "f6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "g6+",
+      "uci": "g5g6",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king shuffles back to h7. Kf7 is the only move that keeps the win, since the opposition is still what matters here. Play Kf7."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "white",
+    "san": "Kg5",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 2
+   },
+   {
+    "ply": 2,
+    "mover": "black",
+    "san": "Kh7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 3,
+    "mover": "white",
+    "san": "Kf6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 4,
+    "mover": "black",
+    "san": "Kh6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 5,
+    "mover": "white",
+    "san": "g5+",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 6,
+    "mover": "black",
+    "san": "Kh7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 7,
+    "mover": "white",
+    "san": "Kf7",
+    "onlyMovePreservingResult": true,
+    "alternativeCount": 5
+   }
+  ]
+ },
+ {
+  "id": "gligoric-fischer-1959",
+  "level": 6,
+  "startFen": "2k5/8/8/8/1PK5/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Kb8",
+    "moveUci": "c8b8",
+    "fenBefore": "2k5/8/8/8/1PK5/8/8/8 b - - 0 1",
+    "fenAfter": "1k6/8/8/8/1PK5/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kc5",
+    "moveUci": "c4c5",
+    "fenBefore": "1k6/8/8/8/1PK5/8/8/8 w - - 1 2",
+    "fenAfter": "1k6/8/8/2K5/1P6/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kd5",
+      "uci": "c4d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c4b5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "c4d4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd3",
+      "uci": "c4d3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc3",
+      "uci": "c4c3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb3",
+      "uci": "c4b3",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "b5",
+      "uci": "b4b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "From this real game, Kb8 is the key move: whichever side White approaches from, Black meets it with the direct opposition. Kc5 is White's most natural try. Play Kc5."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Kc7",
+    "moveUci": "b8c7",
+    "fenBefore": "1k6/8/8/2K5/1P6/8/8/8 b - - 2 2",
+    "fenAfter": "8/2k5/8/2K5/1P6/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kb5",
+    "moveUci": "c5b5",
+    "fenBefore": "8/2k5/8/2K5/1P6/8/8/8 w - - 3 3",
+    "fenAfter": "8/2k5/8/1K6/1P6/8/8/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Kd5",
+      "uci": "c5d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "c5d4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc4",
+      "uci": "c5c4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "b5",
+      "uci": "b4b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black meets it with Kc7, taking the opposition exactly as planned. Kb5 tries the other side instead. Play Kb5."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kb7",
+    "moveUci": "c7b7",
+    "fenBefore": "8/2k5/8/1K6/1P6/8/8/8 b - - 4 3",
+    "fenAfter": "8/1k6/8/1K6/1P6/8/8/8 w - - 5 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "Ka5",
+    "moveUci": "b5a5",
+    "fenBefore": "8/1k6/8/1K6/1P6/8/8/8 w - - 5 4",
+    "fenAfter": "8/1k6/8/K7/1P6/8/8/8 b - - 6 4",
+    "alternatives": [
+     {
+      "san": "Kc5",
+      "uci": "b5c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc4",
+      "uci": "b5c4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ka4",
+      "uci": "b5a4",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black meets that with Kb7, the same idea mirrored. Ka5 is White's last try on this side of the board. Play Ka5."
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "moveSan": "Ka7",
+    "moveUci": "b7a7",
+    "fenBefore": "8/1k6/8/K7/1P6/8/8/8 b - - 6 4",
+    "fenAfter": "8/k7/8/K7/1P6/8/8/8 w - - 7 5"
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Kb8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kc5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 7
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Kc7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kb5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kb7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "Ka5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 3
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "san": "Ka7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   }
+  ]
+ },
+ {
+  "id": "kamsky-kramnik-2009",
+  "level": 6,
+  "startFen": "5k2/8/2K1P3/8/8/8/8/8 b - - 0 1",
+  "sideToMove": "black",
+  "expectedResult": "draw",
+  "steps": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "moveSan": "Ke7",
+    "moveUci": "f8e7",
+    "fenBefore": "5k2/8/2K1P3/8/8/8/8/8 b - - 0 1",
+    "fenAfter": "8/4k3/2K1P3/8/8/8/8/8 w - - 1 2"
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "moveSan": "Kd5",
+    "moveUci": "c6d5",
+    "fenBefore": "8/4k3/2K1P3/8/8/8/8/8 w - - 1 2",
+    "fenAfter": "8/4k3/4P3/3K4/8/8/8/8 b - - 2 2",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "c6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb7",
+      "uci": "c6b7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb6",
+      "uci": "c6b6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "c6c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kb5",
+      "uci": "c6b5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black holds the draw here with careful king moves. Kd5 tries to make progress on the queenside. Play Kd5."
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "moveSan": "Ke8",
+    "moveUci": "e7e8",
+    "fenBefore": "8/4k3/4P3/3K4/8/8/8/8 b - - 2 2",
+    "fenAfter": "4k3/8/4P3/3K4/8/8/8/8 w - - 3 3"
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "moveSan": "Kd6",
+    "moveUci": "d5d6",
+    "fenBefore": "4k3/8/4P3/3K4/8/8/8/8 w - - 3 3",
+    "fenAfter": "4k3/8/3KP3/8/8/8/8/8 b - - 4 3",
+    "alternatives": [
+     {
+      "san": "Kc6",
+      "uci": "d5c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d5e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d5c5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke4",
+      "uci": "d5e4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd4",
+      "uci": "d5d4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc4",
+      "uci": "d5c4",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "e7",
+      "uci": "e6e7",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king comes to e8, still guarding the queening square. Kd6 presses further, but the position is a known, tablebase-confirmed draw. Play Kd6."
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "moveSan": "Kd8",
+    "moveUci": "e8d8",
+    "fenBefore": "4k3/8/3KP3/8/8/8/8/8 b - - 4 3",
+    "fenAfter": "3k4/8/3KP3/8/8/8/8/8 w - - 5 4"
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "moveSan": "e7+",
+    "moveUci": "e6e7",
+    "fenBefore": "3k4/8/3KP3/8/8/8/8/8 w - - 5 4",
+    "fenAfter": "3k4/4P3/3K4/8/8/8/8/8 b - - 0 4",
+    "alternatives": [
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black's king retreats to d8, running out of squares. e7+ pushes the pawn to the seventh rank with check. Play e7+."
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "moveSan": "Ke8",
+    "moveUci": "d8e8",
+    "fenBefore": "3k4/4P3/3K4/8/8/8/8/8 b - - 0 4",
+    "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 w - - 1 5"
+   },
+   {
+    "ply": 8,
+    "mover": "white",
+    "moveSan": "Ke6",
+    "moveUci": "d6e6",
+    "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 w - - 1 5",
+    "fenAfter": "4k3/4P3/4K3/8/8/8/8/8 b - - 2 5",
+    "alternatives": [
+     {
+      "san": "Kc7",
+      "uci": "d6c7",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc6",
+      "uci": "d6c6",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Ke5",
+      "uci": "d6e5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kd5",
+      "uci": "d6d5",
+      "category": "draw",
+      "checkmate": false
+     },
+     {
+      "san": "Kc5",
+      "uci": "d6c5",
+      "category": "draw",
+      "checkmate": false
+     }
+    ],
+    "coachText": "Black is forced back to e8. Ke6 walks into the position's stalemate resource rather than making progress. Play Ke6."
+   }
+  ],
+  "evidence": [
+   {
+    "ply": 1,
+    "mover": "black",
+    "san": "Ke7",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 2,
+    "mover": "white",
+    "san": "Kd5",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   },
+   {
+    "ply": 3,
+    "mover": "black",
+    "san": "Ke8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 4,
+    "mover": "white",
+    "san": "Kd6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 7
+   },
+   {
+    "ply": 5,
+    "mover": "black",
+    "san": "Kd8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 6,
+    "mover": "white",
+    "san": "e7+",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 4
+   },
+   {
+    "ply": 7,
+    "mover": "black",
+    "san": "Ke8",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 0
+   },
+   {
+    "ply": 8,
+    "mover": "white",
+    "san": "Ke6",
+    "onlyMovePreservingResult": false,
+    "alternativeCount": 5
+   }
+  ]
+ }
+]

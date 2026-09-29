@@ -5,9 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { buildFacts } from './facts.mjs';
 import { verifyCoachText } from './verify.mjs';
 
+type AlternativeMove = { san: string; uci: string; category: string; checkmate?: boolean };
 type Step = {
   ply: number; mover: 'white' | 'black'; moveSan: string; moveUci: string;
   fenBefore: string; fenAfter: string; coachText?: string; checkpointId?: string;
+  alternatives?: AlternativeMove[];
 };
 type Line = { id: string; startFen: string; expectedResult: 'win' | 'draw'; mainLine: Step[] };
 type Course = { id: string; lines: Line[] };
@@ -27,7 +29,7 @@ function generatorSteps(course: Course, lineIndex: number) {
     fenBefore: step.fenBefore,
     fenAfter: step.fenAfter,
     checkpointId: step.checkpointId,
-    alternatives: [],
+    alternatives: step.alternatives ?? [],
   }));
 }
 

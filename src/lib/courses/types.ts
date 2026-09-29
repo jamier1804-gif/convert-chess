@@ -80,6 +80,21 @@ export interface MainLineStep {
   fenAfter: string;
   coachText?: string;
   checkpointId?: string;
+  // Oracle-derived candidate moves at `fenBefore`, other than the one played.
+  // `category` is the tablebase result (win/draw/loss/cursed-win/blessed-loss)
+  // for the position reached after playing this alternative, from the
+  // perspective of whoever is to move there. Populated only for steps a
+  // generator script actually queried; never hand-invented. Lets coach text
+  // name a specific tempting alternative by SAN while still being
+  // fact-checked (see scripts/courses/facts.mjs / verify.mjs).
+  alternatives?: AlternativeMove[];
+}
+
+export interface AlternativeMove {
+  san: string;
+  uci: string;
+  category: 'win' | 'draw' | 'loss' | 'cursed-win' | 'blessed-loss';
+  checkmate?: boolean;
 }
 
 export interface Variant {
