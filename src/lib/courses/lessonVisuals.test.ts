@@ -45,25 +45,97 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
-  it('marks only the oracle-verified key square in the approved opposition lesson', () => {
+  it('reads key squares back from the coachText itself, never from geometry', () => {
     const keySquare = line({
-      id: 'choose-the-far-side-route',
-      startFen: '8/8/5k2/8/3P4/3K4/8/8 w - - 0 1',
+      id: 'walk-to-the-key-square-direct',
+      startFen: '4k3/8/8/3K4/4P3/8/8/8 w - - 0 1',
       mainLine: [
         {
           ply: 1,
           mover: 'white',
-          moveSan: 'Kc4',
-          moveUci: 'd3c4',
-          fenBefore: '8/8/5k2/8/3P4/3K4/8/8 w - - 0 1',
-          fenAfter: '8/8/5k2/8/2KP4/8/8/8 b - - 1 1',
+          moveSan: 'Kd6',
+          moveUci: 'd5d6',
+          fenBefore: '4k3/8/8/3K4/4P3/8/8/8 w - - 0 1',
+          fenAfter: '4k3/8/3K4/8/4P3/8/8/8 b - - 1 1',
+          coachText: "This pawn's key squares are d6, e6 and f6 — reach one and it queens no matter what Black does. Play Kd6.",
         },
       ],
     });
-    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 4)).toEqual({
-      arrows: [{ orig: 'd3', dest: 'c4', brush: 'g' }],
-      squares: [{ square: 'c6', brush: 'y', fill: true }],
-      note: 'Gold marks c6, the verified key square for this exact position.',
+    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 0)).toEqual({
+      arrows: [{ orig: 'd5', dest: 'd6', brush: 'g' }],
+      squares: [
+        { square: 'd6', brush: 'y', fill: true },
+        { square: 'e6', brush: 'y', fill: true },
+        { square: 'f6', brush: 'y', fill: true },
+      ],
+      note: 'Gold marks the key squares named above: d6, e6, f6.',
+    });
+  });
+
+  it('persists named key squares onto later steps of the same line and still arrows every white move', () => {
+    const persisted = line({
+      id: 'walk-to-the-key-square-dont-push-early',
+      startFen: '8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Ke4',
+          moveUci: 'd4e4',
+          fenBefore: '8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',
+          fenAfter: '8/8/4k3/8/4K3/4P3/8/8 b - - 1 1',
+          coachText: "This pawn's key squares are d5, e5 and f5. Play Ke4.",
+        },
+        {
+          ply: 2,
+          mover: 'black',
+          moveSan: 'Kd6',
+          moveUci: 'e6d6',
+          fenBefore: '8/8/4k3/8/4K3/4P3/8/8 b - - 1 1',
+          fenAfter: '8/8/3k4/8/4K3/4P3/8/8 w - - 2 2',
+        },
+        {
+          ply: 3,
+          mover: 'white',
+          moveSan: 'Kf5',
+          moveUci: 'e4f5',
+          fenBefore: '8/8/3k4/8/4K3/4P3/8/8 w - - 2 2',
+          fenAfter: '8/8/3k4/5K2/4P3/8/8/8 b - - 3 2',
+          coachText: 'Kf5 reaches a key square. Play Kf5.',
+        },
+      ],
+    });
+    expect(lessonVisuals('opposition-key-squares', persisted, 2, 0)).toEqual({
+      arrows: [{ orig: 'e4', dest: 'f5', brush: 'g' }],
+      squares: [
+        { square: 'd5', brush: 'y', fill: true },
+        { square: 'e5', brush: 'y', fill: true },
+        { square: 'f5', brush: 'y', fill: true },
+      ],
+      note: 'Gold marks the key squares named above: d5, e5, f5.',
+    });
+  });
+
+  it('still draws the move arrow when the step names no key square, without inventing a highlight', () => {
+    const noSquares = line({
+      id: 'distant-opposition-even-to-odd',
+      startFen: '8/3k4/8/8/3K4/3P4/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Kd4',
+          moveUci: 'd4d4',
+          fenBefore: '8/3k4/8/8/3K4/3P4/8/8 w - - 0 1',
+          fenAfter: '8/3k4/8/8/3K4/3P4/8/8 b - - 1 1',
+          coachText: 'Count the squares between the kings. Play Kd4.',
+        },
+      ],
+    });
+    expect(lessonVisuals('opposition-key-squares', noSquares, 0, 0)).toEqual({
+      arrows: [{ orig: 'd4', dest: 'd4', brush: 'g' }],
+      squares: [],
+      note: '',
     });
   });
 

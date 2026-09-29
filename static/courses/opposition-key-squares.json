@@ -2,53 +2,14 @@
   "id": "opposition-key-squares",
   "trackId": "pawn-endgame-foundations",
   "title": "Opposition and Key Squares",
-  "description": "Learn how key squares turn king support into promotion, how opposition wins a tempo, and how the same ideas hold a draw from the defending side.",
+  "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
   "lines": [
     {
-      "id": "protect-the-promotion-square",
-      "name": "Level 1 — Protect the Promotion Square",
-      "techniqueSummary": "Use the king's advanced position to push, then protect the promotion square before queening.",
-      "distinctnessNote": "A near-promotion introduction with two forced learner moves: advance, then escort.",
-      "startFen": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "e7",
-          "moveUci": "e6e7",
-          "fenBefore": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
-          "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 1",
-          "coachText": "Welcome to Opposition and Key Squares. The goal is to promote without letting Black's king take the pawn. Syzygy shows that only e7 keeps the win: the protected push drives the king from e8 while your king stays close to the promotion square. Play e7."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "e8f7",
-          "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 b - - 0 1",
-          "fenAfter": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/4Pk2/3K4/8/8/8/8/8 w - - 1 2",
-          "fenAfter": "8/3KPk2/8/8/8/8/8/8 b - - 2 2",
-          "coachText": "Black attacks e8 from f7. Promoting now lets the king take the new queen, so Kd7 is the only move that keeps the win: it protects e8 before the pawn arrives. Play Kd7."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "seal-the-blockade-square",
-      "name": "Level 2 — Seal the Blockade Square",
-      "techniqueSummary": "Move the king beside an advanced pawn so the defending king cannot occupy the square in front of it.",
-      "distinctnessNote": "The pawn is already on c6; the learner must prevent a blockade rather than push immediately.",
-      "startFen": "8/8/1kP5/3K4/8/8/8/8 w - - 0 1",
+      "id": "walk-to-the-key-square-direct",
+      "name": "Level 1 — Walk to the Key Square",
+      "techniqueSummary": "Recognise the pawn's key squares and walk the king onto one of them.",
+      "distinctnessNote": "The defending king is far away; the attacker just needs to recognise and reach a key square, no opposition required.",
+      "startFen": "4k3/8/8/3K4/4P3/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
@@ -57,19 +18,136 @@
           "mover": "white",
           "moveSan": "Kd6",
           "moveUci": "d5d6",
-          "fenBefore": "8/8/1kP5/3K4/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/8/1kPK4/8/8/8/8/8 b - - 1 1",
-          "coachText": "The goal is to stop Black from blockading the c-pawn. Kd6 is the only winning move: it controls c7 and keeps the king beside the pawn. Pushing c7 or moving away gives Black enough time to draw. Play Kd6."
+          "fenBefore": "4k3/8/8/3K4/4P3/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/3K4/8/4P3/8/8/8 b - - 1 1",
+          "coachText": "Welcome to Opposition and Key Squares. Key squares tell you WHERE your king must go; opposition tells you HOW to get there. This pawn's key squares are d6, e6 and f6 — reach one and it queens no matter what Black does. Black is too far away to stop you. Always start by asking: can my king reach a key square? Play Kd6."
         }
       ],
       "planCheckpoints": [],
       "variants": []
     },
     {
-      "id": "take-direct-opposition",
+      "id": "walk-to-the-key-square-dont-push-early",
+      "name": "Level 1 — Don't Push Too Soon",
+      "techniqueSummary": "Walk toward a key square instead of pushing the pawn, which lets the defender blockade.",
+      "distinctnessNote": "A pawn push looks natural here but throws the win away; only the king walk keeps it.",
+      "startFen": "8/8/4k3/8/3K4/4P3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/4k3/8/3K4/4P3/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k3/8/4K3/4P3/8/8 b - - 1 1",
+          "coachText": "This pawn's key squares are d5, e5 and f5. Pushing the pawn to e4 right now only draws — advancing the pawn before your king is in position costs you the tempo you need to reach a key square first. Ke4 is the only move that keeps the win: it heads toward the key squares first. Play Ke4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k3/8/4K3/4P3/8/8 b - - 1 1",
+          "fenAfter": "8/8/3k4/8/4K3/4P3/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/3k4/8/4K3/4P3/8/8 w - - 2 2",
+          "fenAfter": "8/8/3k4/5K2/8/4P3/8/8 b - - 3 2",
+          "coachText": "Black's king slides to d6 to guard the left side, so the right side is now open. Kf5 reaches a key square, and from there the pawn queens with your king's support no matter what Black tries. Play Kf5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "king-leads-pawn-follows-in-front",
+      "name": "Level 2 — Already in Front",
+      "techniqueSummary": "A king already standing directly in front of its own pawn wins regardless of who is to move.",
+      "distinctnessNote": "Demonstrates the classic 'king in front on the 6th rank' pattern that anchors the rest of the level.",
+      "startFen": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/2K5/8/3P4/8/8/8/8 b - - 1 1",
+          "coachText": "Once your king stands directly in front of its own pawn on the 6th rank, the position wins no matter whose move it is — that square is worth more than a tempo. Kc7 steps toward the queening square while keeping that control. Play Kc7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/2K5/8/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/2K1k3/8/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/2K1k3/8/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 b - - 3 2",
+          "coachText": "Black's king tries to get back in front of the pawn from e7. Kc6 keeps clearing the path; the pawn can now walk home with the king escorting it the rest of the way. Play Kc6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "king-leads-pawn-follows-dont-push-early",
+      "name": "Level 2 — Bring the King First",
+      "techniqueSummary": "Send the king to a key square before pushing; pushing first throws the win away.",
+      "distinctnessNote": "The tempting immediate pawn push draws; only walking the king to the key square wins.",
+      "startFen": "4k3/8/8/1K1P4/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b5c6",
+          "fenBefore": "4k3/8/8/1K1P4/8/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/2K5/3P4/8/8/8/8 b - - 1 1",
+          "coachText": "This pawn's key squares are c6, d6, e6 (one rank ahead) and c7, d7, e7 (two ranks ahead). Pushing d6 right now only draws — the pawn gets no support. Kc6 is the only move that wins: the king leads, the pawn follows. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/2K5/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 3 2",
+          "coachText": "Black's king rushes back to d8 to block the file. Kd6 is again the only winning move — it takes the key square directly in front of the pawn, the same pattern from the first Level 2 line. Play Kd6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "take-direct-opposition-and-route",
       "name": "Level 3 — Take Direct Opposition",
-      "techniqueSummary": "Place the kings on one file with one square between them and make the defender move first.",
-      "distinctnessNote": "A clean direct-opposition decision where exactly one king move retains the win.",
+      "techniqueSummary": "Take direct opposition to force the defender aside, then walk the freed route to a key square.",
+      "distinctnessNote": "A textbook direct-opposition decision (only move) followed by the forced march to a key square.",
       "startFen": "8/8/3k4/8/8/2P1K3/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -81,17 +159,324 @@
           "moveUci": "e3d4",
           "fenBefore": "8/8/3k4/8/8/2P1K3/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/8/3K4/2P5/8/8 b - - 1 1",
-          "coachText": "The goal is to make Black surrender ground before the c-pawn advances. Kd4 creates direct opposition: the kings stand on d4 and d6 with one square between them, and Black must move. Every other legal move draws. Play Kd4."
+          "coachText": "This pawn's key squares (b5, c5, d5) are still two moves away, and Black's king sits right in the way. Kd4 takes direct opposition — one square between the kings, Black to move — and every other legal move lets Black take it instead. Play for the opposition first when the direct route is blocked. Play Kd4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/3k4/8/3K4/2P5/8/8 b - - 1 1",
+          "fenAfter": "8/8/2k5/8/3K4/2P5/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/2k5/8/3K4/2P5/8/8 w - - 2 2",
+          "fenAfter": "8/8/2k5/8/2K5/2P5/8/8 b - - 3 2",
+          "coachText": "Black steps sideways to c6 rather than retreat, still trying to guard the key squares. Kc4 keeps pressing forward on the same side, closing off Black's options one at a time. Play Kc4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2k5/8/2K5/2P5/8/8 b - - 3 2",
+          "fenAfter": "8/8/3k4/8/2K5/2P5/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/3k4/8/2K5/2P5/8/8 w - - 4 3",
+          "fenAfter": "8/8/3k4/1K6/8/2P5/8/8 b - - 5 3",
+          "coachText": "Black tries d6 to cover the centre again, but the queenside is now undefended. Kb5 reaches a key square — from here the pawn queens with king support, whatever Black plays. Play Kb5."
         }
       ],
       "planCheckpoints": [],
       "variants": []
     },
     {
-      "id": "spend-the-pawn-tempo",
-      "name": "Level 4 — Spend the Pawn Tempo",
-      "techniqueSummary": "Use a pawn move as a spare tempo so the kings keep their squares while the defender gets the move.",
-      "distinctnessNote": "The learner cannot move the king without losing the opposition; the pawn supplies the only winning tempo.",
+      "id": "take-direct-opposition-immediate-key-square",
+      "name": "Level 3 — Opposition That Lands on the Square",
+      "techniqueSummary": "A single move that both takes direct opposition and lands on a key square at once.",
+      "distinctnessNote": "Short reinforcement: opposition and key-square arrival coincide in one move here.",
+      "startFen": "3k4/8/8/8/2K5/3P4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "3k4/8/8/8/2K5/3P4/8/8 w - - 0 1",
+          "fenAfter": "3k4/8/8/3K4/8/3P4/8/8 b - - 1 1",
+          "coachText": "This pawn's key squares are c5, d5 and e5. Kd5 does two things at once: it lands on a key square, and it takes direct opposition against Black's king on d7 — one square between them, Black to move. Black is lost from here no matter what. Play Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "key-squares-first-the-opposition-trap",
+      "name": "Level 4 — Don't Reach for Opposition Out of Habit",
+      "techniqueSummary": "A direct route to the far-side key square wins outright; the tempting central/opposition-style move only draws.",
+      "distinctnessNote": "Demonstrates that taking the 'obvious' opposition-style move can waste a win that a direct key-square walk keeps.",
+      "startFen": "8/8/4k3/2P5/1K6/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/4k3/2P5/1K6/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k3/1KP5/8/8/8/8 b - - 1 1",
+          "coachText": "Always ask the Level 1 question first: can my king reach a key square directly? This pawn's key squares are b6, c6 and d6. Meeting Black's king head-on right now looks like the natural way to grab the opposition, but it only draws. Kb5 wins — it beelines for the open key square on the far side. Play Kb5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/4k3/1KP5/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/8/1KP5/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/3k4/8/1KP5/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/1K6/2P5/8/8/8/8 b - - 3 2",
+          "coachText": "Black's king rushes back to d7 to defend, but it's too late for the queenside. Kb6 is now the only move that keeps the win — it lands on the key square before Black can cover it. Play Kb6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "key-squares-first-opposition-required",
+      "name": "Level 4 — When Opposition Really Is Needed",
+      "techniqueSummary": "No side route exists here, so the direct-opposition move is the only way to keep the win.",
+      "distinctnessNote": "The counterpart trap: here there is no shortcut, so the Level 3 technique is genuinely required.",
+      "startFen": "8/8/5k2/8/8/4KP2/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e3f4",
+          "fenBefore": "8/8/5k2/8/8/4KP2/8/8 w - - 0 1",
+          "fenAfter": "8/8/5k2/8/5K2/5P2/8/8 b - - 1 1",
+          "coachText": "Check the Level 1 question first: is there a free walk to a key square (e5, f5, g5)? Black's king blocks every direct route, so this time opposition is genuinely required. Kf4 is the only move that keeps the win, taking direct opposition on the f-file. Play Kf4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f6g6",
+          "fenBefore": "8/8/5k2/8/5K2/5P2/8/8 b - - 1 1",
+          "fenAfter": "8/8/6k1/8/5K2/5P2/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "8/8/6k1/8/5K2/5P2/8/8 w - - 2 2",
+          "fenAfter": "8/8/6k1/4K3/8/5P2/8/8 b - - 3 2",
+          "coachText": "Black slides to g6, still trying to hold a key square. Ke5 lands on one anyway — the king had the opposition, so Black couldn't cover everything at once. Play Ke5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-even-to-odd",
+      "name": "Level 5 — Grab the Distant Opposition",
+      "techniqueSummary": "Count the squares between the kings and move to leave an odd number with the defender to move.",
+      "distinctnessNote": "A 4-square gap converted to 3, then mirrored down the file into direct opposition on a key square.",
+      "startFen": "3k4/8/8/8/8/2PK4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "d3d4",
+          "fenBefore": "3k4/8/8/8/8/2PK4/8/8 w - - 0 1",
+          "fenAfter": "3k4/8/8/8/3K4/2P5/8/8 b - - 1 1",
+          "coachText": "Count the squares between the kings: d4, d5, d6, d7 — four, an even number, with you to move. Kd4 leaves three squares between the kings and hands Black the move, so Black lacks the distant opposition. Keep the same file as Black approaches. Play Kd4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/8/8/8/3K4/2P5/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/8/8/3K4/2P5/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/3k4/8/8/3K4/2P5/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/8/3K4/8/2P5/8/8 b - - 3 2",
+          "coachText": "Black closes the distance to d7, keeping the file. Kd5 mirrors that approach and converts the distant opposition into direct opposition — one square between the kings, Black to move — while also landing on this pawn's key square d5. Play Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-long-approach",
+      "name": "Level 5 — Hold It All the Way In",
+      "techniqueSummary": "Keep the distant opposition move after move as the kings close the gap, until it becomes direct.",
+      "distinctnessNote": "A longer approach (starting six squares apart) to show the mirroring technique repeated, not just used once.",
+      "startFen": "4k3/8/8/8/8/8/5P2/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "e1e2",
+          "fenBefore": "4k3/8/8/8/8/8/5P2/4K3 w - - 0 1",
+          "fenAfter": "4k3/8/8/8/8/8/4KP2/8 b - - 1 1",
+          "coachText": "Six squares separate the kings — even, with you to move. Ke2 leaves five, an odd number, with Black to move, so Black lacks the distant opposition. Keep matching Black's file as the kings come together. Play Ke2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/8/8/8/8/8/4KP2/8 b - - 1 1",
+          "fenAfter": "8/4k3/8/8/8/8/4KP2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/4k3/8/8/8/8/4KP2/8 w - - 2 2",
+          "fenAfter": "8/4k3/8/8/8/4K3/5P2/8 b - - 3 2",
+          "coachText": "Black steps in to e7. Ke3 mirrors it, keeping an odd gap (three squares) with Black to move again — same idea, closer in. Play Ke3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "8/4k3/8/8/8/4K3/5P2/8 b - - 3 2",
+          "fenAfter": "8/8/4k3/8/8/4K3/5P2/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "8/8/4k3/8/8/4K3/5P2/8 w - - 4 3",
+          "fenAfter": "8/8/4k3/8/4K3/8/5P2/8 b - - 5 3",
+          "coachText": "Black closes further to e6, gap now even. Ke4 restores the odd gap at the closest range: one square between the kings, Black to move — direct opposition — and it lands on this pawn's key square e4 at the same time. Play Ke4."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "diagonal-opposition-queenside",
+      "name": "Level 6 — Diagonal Opposition",
+      "techniqueSummary": "Convert a diagonal one-square gap into progress toward the pawn, the same 'who must move' logic as Level 3.",
+      "distinctnessNote": "Kings start on a diagonal (b6-c7-d8) with an odd gap; the winning move steps off the diagonal onto a key square.",
+      "startFen": "3k4/8/1K6/3P4/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "3k4/8/1K6/3P4/8/8/8/8 w - - 0 1",
+          "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 b - - 1 1",
+          "coachText": "The kings sit on a diagonal, b6 and d8, with one square (c7) between them — the same 'who must move' idea as direct opposition, just on a slant. Kc6 is the only move that keeps the win: it heads for this pawn's key square (c6, d6 or e6) and Black must give way. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/4k3/2K5/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "d6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/4k3/2K5/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/4k3/2KP4/8/8/8/8/8 b - - 0 2",
+          "coachText": "Black steps to e7 to contest the centre. d6+ pushes with check — your king already covers the squares around the pawn, so the push is safe and decisive now. Play d6+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "diagonal-opposition-kingside",
+      "name": "Level 6 — Diagonal Opposition, Other Side",
+      "techniqueSummary": "The same diagonal idea mirrored to the kingside, so the pattern isn't tied to one part of the board.",
+      "distinctnessNote": "Same mechanism as the first Level 6 line, mirrored to the kingside files to show it isn't file-specific.",
+      "startFen": "4k3/8/6K1/4P3/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "4k3/8/6K1/4P3/8/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/5K2/4P3/8/8/8/8 b - - 1 1",
+          "coachText": "Same idea as the last line, mirrored: the kings are on a diagonal (f6-e7-d8-ish here, g6 and e8) with an odd gap. Kf6 is the only move that keeps the win, heading for this pawn's key squares (e6, f6 or g6). Play Kf6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e8d7",
+          "fenBefore": "4k3/8/5K2/4P3/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/5K2/4P3/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "e6+",
+          "moveUci": "e5e6",
+          "fenBefore": "8/3k4/5K2/4P3/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/4PK2/8/8/8/8/8 b - - 0 2",
+          "coachText": "Black tries Kd7, reaching for the queenside. e6+ pushes with check — your king already controls the squares in front of the pawn, so this is completely safe. Play e6+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "spend-the-pawn-tempo-core",
+      "name": "Level 7 — Spend the Spare Tempo",
+      "techniqueSummary": "A pawn move passes the turn without moving either king, regaining the opposition.",
+      "distinctnessNote": "The core zugzwang case: every king move draws, only the pawn tempo wins.",
       "startFen": "8/8/3K4/8/3kP3/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -103,39 +488,95 @@
           "moveUci": "e4e5",
           "fenBefore": "8/8/3K4/8/3kP3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3K4/4P3/3k4/8/8/8 b - - 0 1",
-          "coachText": "The kings already face each other on the d-file, but moving your king gives up the opposition. e5 is the only winning move: it spends a pawn tempo, leaves both kings where they are, and hands the move to Black. Play e5."
+          "coachText": "The kings already face off on the d-file, but it's your move — normally bad news, since moving the king would hand Black the opposition. e5 is a pass: it changes whose move it is without moving either king. Every king move draws; e5 is the only move that wins. Play e5."
         }
       ],
       "planCheckpoints": [],
       "variants": []
     },
     {
-      "id": "choose-the-far-side-route",
-      "name": "Level 5 — Choose the Far-Side Route",
-      "techniqueSummary": "Approach the relevant key square from the side the defending king cannot reach in time.",
-      "distinctnessNote": "A longer approach: the nearest useful route is away from the defending king, and only one first step wins.",
-      "startFen": "8/8/5k2/8/3P4/3K4/8/8 w - - 0 1",
+      "id": "spend-the-pawn-tempo-too-early",
+      "name": "Level 7 — Don't Spend It All at Once",
+      "techniqueSummary": "Using the full two-square pawn advance now wastes the reserve tempo; a single step (or the king) keeps it in hand.",
+      "distinctnessNote": "The pawn still has its two-square option; using both squares immediately throws the tempo away before it's needed.",
+      "startFen": "3k4/8/8/3K4/8/8/4P3/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "d3c4",
-          "fenBefore": "8/8/5k2/8/3P4/3K4/8/8 w - - 0 1",
-          "fenAfter": "8/8/5k2/8/2KP4/8/8/8 b - - 1 1",
-          "coachText": "The target is c6: with this pawn and defender placement, reaching that key square wins regardless of whose turn it is. Black's king is nearest the right side, so Kc4 is the only winning first step toward c6. Every other legal move draws. Play Kc4."
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "3k4/8/8/3K4/8/8/4P3/8 w - - 0 1",
+          "fenAfter": "3k4/8/3K4/8/8/8/4P3/8 b - - 1 1",
+          "coachText": "e4, the two-square pawn advance, spends your whole reserve tempo right now, before you actually need it — that specific move draws. Kd6 just walks forward instead and keeps winning; save the pawn move for when the kings are deadlocked. Play Kd6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3k4/8/3K4/8/8/8/4P3/8 b - - 1 1",
+          "fenAfter": "2k5/8/3K4/8/8/8/4P3/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "2k5/8/3K4/8/8/8/4P3/8 w - - 2 2",
+          "fenAfter": "2k5/8/2K5/8/8/8/4P3/8 b - - 3 2",
+          "coachText": "Black tries Kc8, the most stubborn retreat. Kc6 keeps closing in — Black is out of useful squares. Play Kc6."
         }
       ],
       "planCheckpoints": [],
       "variants": []
     },
     {
-      "id": "defend-from-in-front",
-      "name": "Level 6 — Defend from In Front",
-      "techniqueSummary": "Hold the draw by staying directly in front of the pawn and answering an outflank with a retreat.",
-      "distinctnessNote": "The learner switches roles and must find two unique drawing moves against a black pawn.",
+      "id": "spend-the-pawn-tempo-check-mistake",
+      "name": "Level 7 — A Check Can Be a Mistake",
+      "techniqueSummary": "Pushing with check looks forcing but drives the defender to the square that blocks; a quiet move to a key square wins instead.",
+      "distinctnessNote": "The check push is legal and tempting but concedes the draw; only the quiet king move to a key square wins.",
+      "startFen": "8/2k5/8/3PK3/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "8/2k5/8/3PK3/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/2k5/4K3/3P4/8/8/8/8 b - - 1 1",
+          "coachText": "Pushing the pawn forward with check looks forcing, but it only draws: Black's king is simply driven to the square that blocks the pawn again. Ke6 is the only move that wins; it's quiet, but it takes this pawn's key square e6 instead of pushing prematurely with check. Play Ke6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c7d8",
+          "fenBefore": "8/2k5/4K3/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "3k4/8/4K3/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "3k4/8/4K3/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 3 2",
+          "coachText": "Black's most stubborn try is Kd8, still guarding the queening square. Kd6 is again the only winning move, taking the key square directly in front of the pawn — Black is out of options. Play Kd6."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "defend-from-in-front-retreat-straight",
+      "name": "Level 8 — Defend From In Front",
+      "techniqueSummary": "Stay directly in front of the pawn and retreat straight back, not sideways, whenever the attacker approaches.",
+      "distinctnessNote": "The core defensive drill: sidestepping loses, only the straight retreat holds the draw.",
       "startFen": "8/8/8/8/4k3/4p3/8/4K3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -147,7 +588,7 @@
           "moveUci": "e1e2",
           "fenBefore": "8/8/8/8/4k3/4p3/8/4K3 w - - 0 1",
           "fenAfter": "8/8/8/8/4k3/4p3/4K3/8 b - - 1 1",
-          "coachText": "Now the goal is to defend. Ke2 is the only move that draws: it keeps your king directly in front of the pawn and blocks Black's king from advancing with it. Either sidestep loses. Play Ke2."
+          "coachText": "Now you're defending: keep Black's king off d6, e6 and f6 — this pawn's key squares — by staying directly in front of it. Ke2 is the only move that draws; stepping wide loses. You want the opposition here just as much as the attacker did in earlier levels. Play Ke2."
         },
         {
           "ply": 2,
@@ -164,46 +605,198 @@
           "moveUci": "e2e1",
           "fenBefore": "8/8/8/8/3k4/4p3/4K3/8 w - - 2 2",
           "fenAfter": "8/8/8/8/3k4/4p3/8/4K3 b - - 3 2",
-          "coachText": "Black's king steps left to try to outflank you. Ke1 is the only drawing reply: retreat directly in front of the pawn and keep access to its promotion file. Every other legal move loses. Play Ke1."
+          "coachText": "Black tries Kd4, stepping sideways to work around you. Ke1 retreats straight back rather than following sideways — the only drawing move. Straight retreats keep the opposition in hand; sidesteps give it away. Play Ke1."
         }
       ],
       "planCheckpoints": [],
       "variants": []
     },
     {
-      "id": "build-the-route",
-      "name": "Level 7 — Build the Route",
-      "techniqueSummary": "Bring the king forward before the pawn, then take opposition when the defender meets it.",
-      "distinctnessNote": "A two-decision final test from a less advanced start, using Stockfish's top defensive reply between the unique winning moves.",
-      "startFen": "8/8/3k4/8/8/8/4PK2/8 w - - 0 1",
+      "id": "defend-from-in-front-stalemate",
+      "name": "Level 8 — The Draw Ends in Stalemate",
+      "techniqueSummary": "Correct defence can end the whole game in stalemate once the attacker runs out of useful tries.",
+      "distinctnessNote": "Same defensive idea, carried through to its natural stalemate finish so the student sees how the draw actually ends.",
+      "startFen": "8/8/8/8/8/1k6/2p5/3K4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/8/8/8/8/1k6/2p5/3K4 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1k6/2p5/2K5 b - - 1 1",
+          "coachText": "Black's pawn is already giving check from c2. Kc1 is the only legal reply that holds the draw — it keeps the king right next to the pawn's queening square, c1 and c2, which Black cannot dislodge you from. Play Kc1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/8/8/1k6/2p5/2K5 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/2k5/2p5/2K5 w - - 2 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "blocked-pawns-race-and-win",
+      "name": "Level 9 — Race for the Key Square",
+      "techniqueSummary": "With blocked pawns, the king that reaches the square next to the opponent's pawn first simply wins it.",
+      "distinctnessNote": "A wide head start: White's king is close enough to capture the blocked pawn outright before Black arrives.",
+      "startFen": "k7/8/8/3p4/2KP4/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kf3",
-          "moveUci": "f2f3",
-          "fenBefore": "8/8/3k4/8/8/8/4PK2/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/8/8/5K2/4P3/8 b - - 1 1",
-          "coachText": "The goal is to bring your king toward the key squares before pushing the e-pawn. Kf3 is the only winning move: it advances the king while keeping it in front of the pawn. Every pawn push or sideways king move draws. Play Kf3."
+          "moveSan": "Kxd5",
+          "moveUci": "c4d5",
+          "fenBefore": "k7/8/8/3p4/2KP4/8/8/8 w - - 0 1",
+          "fenAfter": "k7/8/8/3K4/3P4/8/8/8 b - - 0 1",
+          "coachText": "Both pawns are blocked on the d-file and can't move. To win Black's pawn, the king needs a square that attacks it — c5 or e5 for this one. Your king is already on c4, one step away, and Black's king is all the way on a8. Kxd5 simply takes it; being first matters more than being close. Play Kxd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "blocked-pawns-defend-with-opposition",
+      "name": "Level 9 — Defend the Blocked Pawn",
+      "techniqueSummary": "When the roles reverse, hold the blockade with the same precise, opposition-based retreats from Level 8.",
+      "distinctnessNote": "The defensive mirror of the first Level 9 line: the student must hold, not win, using exact retreats.",
+      "startFen": "8/8/8/3p4/2kP4/4K3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/3p4/2kP4/4K3/8/8 w - - 0 1",
+          "fenAfter": "8/8/8/3p4/2kP4/8/4K3/8 b - - 1 1",
+          "coachText": "Black's king is attacking your blocked d4 pawn from c4. Ke2 is the only move that draws — every other try loses the pawn under worse terms and eventually the game. Play Ke2."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d6e5",
-          "fenBefore": "8/8/3k4/8/8/5K2/4P3/8 b - - 1 1",
-          "fenAfter": "8/8/8/4k3/8/5K2/4P3/8 w - - 2 2"
+          "moveSan": "Kxd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/8/3p4/2kP4/8/4K3/8 b - - 1 1",
+          "fenAfter": "8/8/8/3p4/3k4/8/4K3/8 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ke3",
-          "moveUci": "f3e3",
-          "fenBefore": "8/8/8/4k3/8/5K2/4P3/8 w - - 2 2",
-          "fenAfter": "8/8/8/4k3/8/4K3/4P3/8 b - - 3 2",
-          "coachText": "Stockfish chooses Ke5, its top-ranked defence. Ke3 is the only winning answer: it takes direct opposition on the e-file, so Black must give ground and your king can keep advancing. Play Ke3."
+          "moveSan": "Kd2",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/3p4/3k4/8/4K3/8 w - - 0 2",
+          "fenAfter": "8/8/8/3p4/3k4/8/3K4/8 b - - 1 2",
+          "coachText": "Black just captures on d4. Kd2 is the only drawing move: it takes direct opposition against Black's king and blockades Black's own remaining pawn on d5, the exact idea from Level 3. Play Kd2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "final-test-distant-opposition-win",
+      "name": "Level 10 — Final Test: Win or Draw? (1)",
+      "techniqueSummary": "Verdict-first final test built on Level 5's distant-opposition technique.",
+      "distinctnessNote": "Reuses the Level 5 mechanism on fresh squares as a graded, verdict-first review position.",
+      "startFen": "4k3/8/8/8/8/3PK3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "4k3/8/8/8/8/3PK3/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/8/8/4K3/3P4/8/8 b - - 1 1",
+          "coachText": "White wins. The kings are four squares apart on the e-file — even, with White to move — so White can grab the distant opposition, the Level 5 idea. Ke4 leaves three squares with Black to move. Play Ke4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e8d7",
+          "fenBefore": "4k3/8/8/8/4K3/3P4/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/8/8/4K3/3P4/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/3k4/8/8/4K3/3P4/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/8/3K4/8/3P4/8/8 b - - 3 2",
+          "coachText": "Black tries Kd7. Kd5 mirrors it into direct opposition and lands on this pawn's key square d5 at the same time — Level 3 and Level 5 in one move. Play Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "final-test-defend-in-front-draw",
+      "name": "Level 10 — Final Test: Win or Draw? (2)",
+      "techniqueSummary": "Verdict-first final test built on Level 8's defend-from-in-front technique.",
+      "distinctnessNote": "Reuses the Level 8 mechanism on fresh squares as a graded, verdict-first review position.",
+      "startFen": "8/8/8/8/5k2/5p2/8/5K2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "f1f2",
+          "fenBefore": "8/8/8/8/5k2/5p2/8/5K2 w - - 0 1",
+          "fenAfter": "8/8/8/8/5k2/5p2/5K2/8 b - - 1 1",
+          "coachText": "Draw. White is defending, not attacking: staying in front of the pawn and taking the opposition holds, the Level 8 idea. Kf2 is the only move that draws. Play Kf2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/8/8/5k2/5p2/5K2/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/4k3/5p2/5K2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "f2f1",
+          "fenBefore": "8/8/8/8/4k3/5p2/5K2/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/4k3/5p2/8/5K2 b - - 3 2",
+          "coachText": "Black tries Ke4, stepping sideways to go around. Kf1 retreats straight back rather than following — again the only drawing move, same rule as Level 8: retreat straight, never sideways. Play Kf1."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "final-test-blocked-pawn-win",
+      "name": "Level 10 — Final Test: Win or Draw? (3)",
+      "techniqueSummary": "Verdict-first final test built on Level 9's blocked-pawn race.",
+      "distinctnessNote": "Reuses the Level 9 mechanism on fresh squares as a graded, verdict-first review position.",
+      "startFen": "7k/8/8/2p5/1KP5/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kxc5",
+          "moveUci": "b4c5",
+          "fenBefore": "7k/8/8/2p5/1KP5/8/8/8 w - - 0 1",
+          "fenAfter": "7k/8/8/2K5/2P5/8/8/8 b - - 0 1",
+          "coachText": "White wins. The pawns are blocked on the c-file and Black's king is stuck in the corner on h8, the Level 9 idea: being first to the pawn beats being close to it. Kxc5 just takes it. Play Kxc5."
         }
       ],
       "planCheckpoints": [],

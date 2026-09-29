@@ -2,3 +2,11 @@
 # during course proposal generation. Nodes, rather than time, make runs
 # reproducible as required by AGENTS.md.
 course_proposal_stockfish_nodes: 100000
+
+# Politeness delay (seconds) between uncached live requests to the shared
+# Lichess tablebase HTTP endpoint (https://tablebase.lichess.ovh) when a
+# course proposal script queries it directly instead of using local Syzygy
+# tables. Not a chess-content threshold, but kept here per the "no hidden
+# thresholds" rule so it isn't buried in script code. Used by
+# scripts/courses/verify-opposition-key-squares-v2.py.
+live_tablebase_request_delay_seconds: 0.5

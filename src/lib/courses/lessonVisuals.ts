@@ -91,23 +91,93 @@ function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | nul
   };
 }
 
-function keySquareVisuals(line: Line, step: MainLineStep, lineIndex: number): LessonVisuals | null {
-  // This is deliberately tied to the exact owner-approved lesson and square.
-  // The proposal generator verifies c6 as winning with either side to move for
-  // this precise pawn/defender placement; drawing a generic three-square band
-  // would overstate what the oracle proved.
-  if (line.id !== 'choose-the-far-side-route' || lineIndex !== 4) return null;
+const SQUARE_PATTERN = /\b[a-h][1-8]\b/g;
+
+function squaresIn(text: string): string[] {
+  return text.match(SQUARE_PATTERN) ?? [];
+}
+
+function splitIntoSentences(text: string): string[] {
+  return text.split(/(?<=[.?!])\s+/);
+}
+
+// Extracts only the squares the lesson text itself names as key squares for
+// the pawn in play. This never re-derives key squares from geometry — it
+// reads back exactly what the already oracle-verified coachText already
+// asserts, so the overlay can never contradict the shipped teaching text.
+// Recognised phrasings (all seen verbatim in the published course):
+//   "This pawn's key squares are d6, e6 and f6"
+//   "key squares (b5, c5, d5)" / "key square (c6, d6 or e6)"
+//   "keep Black's king off d6, e6 and f6 — this pawn's key squares —"
+//   "it takes this pawn's key square e6"
+// A sentence that merely mentions "a key square" without naming one (e.g.
+// "Kf5 reaches a key square") yields nothing, by design: guessing which
+// square that is would be inventing a claim the text doesn't make.
+function extractNamedKeySquares(text: string): Set<string> {
+  const found = new Set<string>();
+  for (const sentence of splitIntoSentences(text)) {
+    if (!/key square/i.test(sentence)) continue;
+
+    const listAfterAre = /key squares?\s+are\s+(.*)$/i.exec(sentence);
+    if (listAfterAre) {
+      for (const sq of squaresIn(listAfterAre[1])) found.add(sq);
+      continue;
+    }
+
+    const listInParens = /key squares?\s*\(([^)]*)\)/i.exec(sentence);
+    if (listInParens) {
+      for (const sq of squaresIn(listInParens[1])) found.add(sq);
+      continue;
+    }
+
+    const listBeforeDash = /off\s+([a-h][1-8](?:[,\s]+(?:and|or)?\s*[a-h][1-8])*)\s*[—-]\s*this pawn'?s key squares?\s*[—-]/i.exec(sentence);
+    if (listBeforeDash) {
+      for (const sq of squaresIn(listBeforeDash[1])) found.add(sq);
+      continue;
+    }
+
+    const singleSquare = /key square\s+([a-h][1-8])\b/i.exec(sentence);
+    if (singleSquare) {
+      found.add(singleSquare[1].toLowerCase());
+    }
+  }
+  return found;
+}
+
+function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
+  const step = line.mainLine[stepIndex];
+  if (!step) return null;
+
+  // Squares accumulate across the line: once the coachText names a pawn's
+  // key squares, they stay valid (the pawn hasn't moved) and stay marked on
+  // every later step of the same short line, rather than flashing once.
+  const namedSquares = new Set<string>();
+  for (let i = 0; i <= stepIndex; i += 1) {
+    const text = line.mainLine[i].coachText;
+    if (!text) continue;
+    for (const sq of extractNamedKeySquares(text)) namedSquares.add(sq);
+  }
+
+  const arrow: Arrow = {
+    orig: step.moveUci.slice(0, 2),
+    dest: step.moveUci.slice(2, 4),
+    brush: 'g',
+  };
+
+  if (namedSquares.size === 0) {
+    // The move itself is still worth an arrow even when this particular
+    // step's text doesn't name a key square explicitly.
+    return { arrows: [arrow], squares: [], note: '' };
+  }
+
+  const squares: Square[] = Array.from(namedSquares)
+    .sort()
+    .map((sq) => ({ square: sq, brush: 'y', fill: true }));
 
   return {
-    arrows: [
-      {
-        orig: step.moveUci.slice(0, 2),
-        dest: step.moveUci.slice(2, 4),
-        brush: 'g',
-      },
-    ],
-    squares: [{ square: 'c6', brush: 'y', fill: true }],
-    note: 'Gold marks c6, the verified key square for this exact position.',
+    arrows: [arrow],
+    squares,
+    note: squares.length === 1 ? `Gold marks ${squares[0].square}, the key square named above.` : `Gold marks the key squares named above: ${squares.map((s) => s.square).join(', ')}.`,
   };
 }
 
@@ -225,9 +295,14 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   const skewer = skewerVisuals(step);
   if (skewer) return skewer;
 
+  // Opposition and key squares: every white move gets its arrow, and the
+  // named key squares (never re-derived, only read back from coachText)
+  // persist for as long as they stay true within the line. See
+  // keySquareVisuals for the extraction rules.
+  if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
+
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);
-  if (courseId === 'opposition-key-squares') return keySquareVisuals(line, step, lineIndex);
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
   if (courseId === 'short-side-defense') return shortSideDefenseVisuals(line, step, lineIndex);
 
