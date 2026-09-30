@@ -529,9 +529,10 @@
   .your-rank-note strong { color: #aaa; }
 
   @media (max-width: 640px) {
-    .content { padding: 20px 16px 60px; gap: 14px; }
+    .content { width: 100%; min-width: 0; box-sizing: border-box; padding: 20px 16px 60px; gap: 14px; }
     .lb-title { font-size: 1.4rem; }
     .mode-btn { font-size: 0.74rem; padding: 8px 11px; }
+    .mode-filter, .lb-card { min-width: 0; }
     .podium { gap: 8px; }
     .pod-entry { min-width: 100px; padding: 14px 12px; }
     .pod-score { font-size: 1.5rem; }
@@ -545,5 +546,39 @@
     .pod-avatar { width: 48px; height: 48px; }
     .pod-avatar-1 { width: 58px; height: 58px; }
     .pod-piece { font-size: 1.5rem; }
+
+    /* Desktop column widths add up to more than a phone card. Fix the
+       table's layout and give stat columns explicit compact widths so the
+       final streak/combo column never gets clipped off-screen. */
+    .lb-card { overflow: hidden; }
+    .lb-table { table-layout: fixed; }
+    .lb-table th { padding: 0 4px 10px; font-size: 0.54rem; letter-spacing: 0.65px; line-height: 1.15; overflow-wrap: anywhere; }
+    .lb-table td { padding: 8px 4px; }
+    .col-rank { width: 32px; }
+    .col-score { width: 52px; }
+    .col-accuracy { width: 60px; }
+    .col-combo { width: 62px; }
+    .player-cell { min-width: 0; gap: 6px; }
+    .row-avatar { width: 30px; height: 30px; border-width: 1px; }
+    .row-piece { font-size: 1rem; }
+    .player-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.76rem; }
+    .you-tag { display: none; }
+    .score-val { font-size: 0.88rem; }
+    .stat-val, .stat-empty { font-size: 0.72rem; }
+    .table-medal { width: 21px; height: 21px; }
+  }
+
+  @media (max-width: 420px) {
+    .content { padding-inline: 12px; }
+    .card { padding: 18px 10px; }
+    .lb-title-row { gap: 10px; }
+    .lb-icon { width: 46px; height: 46px; }
+    .you-badge { width: 100%; box-sizing: border-box; }
+    .podium { gap: 5px; }
+    .pod-entry { min-width: 0; flex: 1 1 0; padding-inline: 7px; }
+    .col-rank { width: 29px; }
+    .col-score { width: 48px; }
+    .col-accuracy { width: 56px; }
+    .col-combo { width: 57px; }
   }
 </style>
