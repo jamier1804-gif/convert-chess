@@ -346,7 +346,20 @@
               </div>
               <div class="privacy-control">
                 <span class:public={$leaderboardOptIn} class="privacy-status">
-                  {$leaderboardOptIn ? '◉ Public' : '🔒 Private'}
+                  {#if $leaderboardOptIn}
+                    <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5"></circle>
+                      <path d="M3.8 12h16.4M12 3.5c2.4 2.3 3.7 5.1 3.7 8.5S14.4 18.2 12 20.5M12 3.5C9.6 5.8 8.3 8.6 8.3 12s1.3 6.2 3.7 8.5"></path>
+                    </svg>
+                    <span>Public</span>
+                  {:else}
+                    <svg class="privacy-status-icon privacy-lock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect>
+                      <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path>
+                      <circle cx="12" cy="15" r="1"></circle>
+                    </svg>
+                    <span>Private</span>
+                  {/if}
                 </span>
                 <button
                   class="privacy-action"
@@ -801,10 +814,19 @@
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
   .privacy-control { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
   .privacy-status {
-    color: #aaa79f; background: #11110f; border: 1px solid #2a2926; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #d7d5ce; background: #11110f; border: 1px solid rgba(67,199,106,0.35); border-radius: 999px;
     padding: 4px 9px; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
   }
   .privacy-status.public { color: #66dc84; border-color: rgba(67,199,106,0.4); background: rgba(67,199,106,0.08); }
+  .privacy-status-icon {
+    width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .privacy-lock-icon {
+    color: #55f27a;
+    filter: drop-shadow(0 0 3px rgba(85,242,122,0.95)) drop-shadow(0 0 8px rgba(67,199,106,0.5));
+  }
   .privacy-action {
     border: 1px solid #43c76a; border-radius: 8px; background: rgba(67,199,106,0.08); color: #65db83;
     padding: 8px 11px; font: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
