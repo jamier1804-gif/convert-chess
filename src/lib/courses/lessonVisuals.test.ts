@@ -53,6 +53,54 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
+  it('marks the promotion corner and the defending king\'s real distance to it on Rook Pawn Exception', () => {
+    const racing = line({
+      id: 'the-wrong-corner',
+      startFen: '8/3k4/8/2K5/P7/8/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Kb6',
+          moveUci: 'c5b6',
+          fenBefore: '8/3k4/8/2K5/P7/8/8/8 w - - 0 1',
+          fenAfter: '8/3k4/1K6/8/P7/8/8/8 b - - 1 1',
+        },
+      ],
+    });
+    expect(lessonVisuals('rook-pawn-exception', racing, 0, 0)).toEqual({
+      arrows: [{ orig: 'c5', dest: 'b6', brush: 'g' }],
+      squares: [
+        { square: 'a8', brush: 'y', fill: true },
+        { square: 'd7', brush: 'b', fill: true },
+      ],
+      note: 'Gold marks a8, the promotion corner. Blue is the defending king on d7, 3 king moves away.',
+    });
+  });
+
+  it('reports zero distance when the defending king already stands on the corner', () => {
+    const onCorner = line({
+      id: 'why-rook-pawns-are-different',
+      startFen: 'k7/8/1K6/P7/8/8/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Kc7',
+          moveUci: 'b6c7',
+          fenBefore: 'k7/8/1K6/P7/8/8/8/8 w - - 0 1',
+          fenAfter: 'k7/2K5/8/P7/8/8/8/8 b - - 1 1',
+        },
+      ],
+    });
+    const visual = lessonVisuals('rook-pawn-exception', onCorner, 0, 0);
+    expect(visual?.squares).toEqual([
+      { square: 'a8', brush: 'y', fill: true },
+      { square: 'a8', brush: 'b', fill: true },
+    ]);
+    expect(visual?.note).toBe('Gold marks a8, the promotion corner. Blue is the defending king — already standing on it.');
+  });
+
   it('reads key squares back from the coachText itself, never from geometry', () => {
     const keySquare = line({
       id: 'walk-to-the-key-square-direct',

@@ -101,6 +101,41 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+// Rook Pawn Exception: the promotion corner (gold) plus the defending
+// king's own square (blue), with the note stating the real, mechanically
+// computed king-move distance between them — never an asserted "inside the
+// zone" verdict, since whether that king actually draws also depends on
+// whose move it is (this course's own Level 5/7 point). Recomputed fresh
+// from THIS ply's own fenBefore every White move, not just the line's
+// first — the corner target never moves, but the defending king's distance
+// to it shrinks or grows exactly as the position plays out.
+function rookPawnExceptionVisuals(step: MainLineStep): LessonVisuals | null {
+  const pieces = piecesFromFen(step.fenBefore);
+  const pawn = pieces.find((piece) => piece.piece === 'P');
+  const defendingKing = pieces.find((piece) => piece.piece === 'k');
+  if (!pawn || !defendingKing) return null;
+
+  const pawnFile = fileIndex(pawn.square);
+  // Every position in this course has White's pawn queening on rank 8 —
+  // the corner square this course is actually about is always this file's
+  // 8th-rank square.
+  const corner = square(pawnFile, 8);
+  const kingFile = fileIndex(defendingKing.square);
+  const kingRank = Number(defendingKing.square[1]);
+  const distance = Math.max(Math.abs(kingFile - pawnFile), Math.abs(8 - kingRank));
+
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: [
+      { square: corner, brush: 'y', fill: true },
+      { square: defendingKing.square, brush: 'b', fill: true },
+    ],
+    note: distance === 0
+      ? `Gold marks ${corner}, the promotion corner. Blue is the defending king — already standing on it.`
+      : `Gold marks ${corner}, the promotion corner. Blue is the defending king on ${defendingKing.square}, ${distance} king move${distance === 1 ? '' : 's'} away.`,
+  };
+}
+
 const SQUARE_PATTERN = /\b[a-h][1-8]\b/g;
 
 function squaresIn(text: string): string[] {
@@ -609,6 +644,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // line's first move — the square shrinking (or the king's blue marker
   // creeping toward/away from it) each ply IS the lesson.
   if (courseId === 'square-of-the-pawn') return pawnSquareRuleVisuals(step);
+  if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
