@@ -8,6 +8,8 @@
 // clip once into an AudioBuffer and firing lightweight BufferSourceNodes
 // (near-zero allocation, no decode/network per call) fixes both the dropped
 // sounds and the GC churn from constant `new Audio()` on every move.
+import { Chess } from 'chess.js';
+
 const SOUNDS = {
   move: '/sounds/move.mp3',
   capture: '/sounds/capture.mp3',
@@ -35,13 +37,21 @@ function loadBuffer(src: string): Promise<AudioBuffer | null> {
   const context = getContext();
   if (!context) return Promise.resolve(null);
   const p = fetch(src)
-    .then((r) => r.arrayBuffer())
+    .then((r) => {
+      if (!r.ok) throw new Error(`Could not load sound: ${r.status}`);
+      return r.arrayBuffer();
+    })
     .then((data) => context.decodeAudioData(data))
     .then((buf) => {
       buffers[src] = buf;
       return buf;
     })
-    .catch(() => null);
+    .catch(() => {
+      // A transient network/decode failure should not poison this sound for
+      // the rest of the session. The next request gets one clean retry.
+      delete loading[src];
+      return null;
+    });
   loading[src] = p;
   return p;
 }
@@ -55,21 +65,30 @@ if (typeof window !== 'undefined') {
 
 // Playback is gated behind a resumed AudioContext, which browsers only allow
 // inside a user gesture — call this from a click handler once per session.
-export const unlockAudio = () => {
+export const unlockAudio = async (): Promise<void> => {
   const context = getContext();
   if (!context) return;
-  if (context.state === 'suspended') context.resume().catch(() => {});
+  // Safari also exposes a non-standard `interrupted` state. Treat every
+  // non-running, non-closed context as resumable instead of checking only
+  // the standard `suspended` state.
+  if (context.state !== 'running' && context.state !== 'closed') {
+    await context.resume().catch(() => {});
+  }
 };
 
-export const playSound = (type: keyof typeof SOUNDS) => {
+async function startSound(type: keyof typeof SOUNDS): Promise<void> {
   const context = getContext();
   if (!context) return;
   const src = SOUNDS[type];
-  const buf = buffers[src];
-  if (!buf) {
-    loadBuffer(src); // rare race (played before decode finished) — ready next time
-    return;
+  // Do not silently lose the first sound when it races initial decoding.
+  const buf = buffers[src] ?? await loadBuffer(src);
+  if (!buf) return;
+
+  if (context.state !== 'running' && context.state !== 'closed') {
+    await context.resume().catch(() => {});
   }
+  if (context.state !== 'running') return;
+
   try {
     const source = context.createBufferSource();
     source.buffer = buf;
@@ -80,4 +99,33 @@ export const playSound = (type: keyof typeof SOUNDS) => {
   } catch {
     // Never let sound break a game.
   }
+}
+
+export const playSound = (type: keyof typeof SOUNDS): void => {
+  void startSound(type);
+};
+
+/** Work out whether a legal chess move is a capture before the live game mutates. */
+export function soundForMove(
+  fen: string,
+  from: string,
+  to: string,
+  promotion = 'q',
+): 'move' | 'capture' {
+  try {
+    const move = new Chess(fen).move({ from, to, promotion });
+    return move?.captured ? 'capture' : 'move';
+  } catch {
+    // Sound must never interfere with play if a stale/partial move slips in.
+    return 'move';
+  }
+}
+
+export const playMoveSound = (
+  fen: string,
+  from: string,
+  to: string,
+  promotion?: string,
+): void => {
+  playSound(soundForMove(fen, from, to, promotion));
 };

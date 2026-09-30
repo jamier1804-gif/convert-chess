@@ -9,7 +9,7 @@
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain, userName, avatarPiece } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
@@ -588,7 +588,9 @@
     while (refIdx < refutationLine.length && !refutationLine[refIdx].isUser) {
       const opp = refutationLine[refIdx];
       await new Promise<void>((r) => setTimeout(r, 450));
+      const fenBefore = engine.getFen();
       engine.playStep({ move: opp.san, uci: opp.uci });
+      playMoveSound(fenBefore, opp.uci.slice(0, 2), opp.uci.slice(2, 4), opp.uci[4]);
       refIdx++;
     }
 

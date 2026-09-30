@@ -8,7 +8,7 @@
   import { evalPosition } from '$lib/engine/convertDefense';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
@@ -287,6 +287,7 @@
             const promotion = opening.uci.length >= 5 ? opening.uci[4] : 'q';
             if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
               engine.syncBoard([from as any, to as any]);
+              playMoveSound(preFen, from, to, promotion);
               openingApplied = true;
               await new Promise((resolve) => setTimeout(resolve, 600));
             }
@@ -448,6 +449,7 @@
     const ok = engine.applyMoveToGame(orig, dest, mv.promotion);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBefore, orig, dest, mv.promotion);
     const newFen = engine.getFen();
     analysisFens = [...analysisFens.slice(0, analysisIndex + 1), newFen];
     analysisSans = [...analysisSans.slice(0, analysisIndex), mv.san];
@@ -472,6 +474,7 @@
     const ok = engine.applyMoveToGame(orig, dest);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBeforeMove, orig, dest, promotion);
     moveCount += 1;
     const uci = orig + dest + (promotion ?? '');
     roundHistory = [...roundHistory, { san, uci }];
@@ -563,6 +566,7 @@
       const replySan = playUciOnScratch(fenAfterPlayer, reply.uci)?.san ?? '';
       if (engine.applyMoveToGame(from, to, promotion)) {
         engine.syncBoard([from as any, to as any]);
+        playMoveSound(fenAfterPlayer, from, to, promotion);
         roundHistory = [...roundHistory, { san: replySan, uci: reply.uci }];
         roundHistoryFens = [...roundHistoryFens, engine.getFen()];
         if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis); finishRound('cracked'); return; }

@@ -5,7 +5,7 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
@@ -178,9 +178,11 @@
   function onUserMove(orig: string, dest: string) {
     if (phase !== 'playing' || boardLocked || !currentConfig) return;
 
+    const fenBefore = engine.getFen();
     const ok = engine.applyMoveToGame(orig, dest);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBefore, orig, dest);
     moveCount += 1;
 
     if (engine.isCheckmate()) {
@@ -289,6 +291,7 @@
     }
     const from = uci.slice(0, 2);
     const to = uci.slice(2, 4);
+    const fenBefore = engine.getFen();
     const applied = engine.applyMoveToGame(from, to);
     if (!applied) {
       // A malformed/stale engine reply should never leave the board
@@ -299,6 +302,7 @@
       return;
     }
     engine.syncBoard([from as any, to as any]);
+    playMoveSound(fenBefore, from, to);
 
     // The bot's best defensive move may be to grab an undefended piece —
     // a completely legitimate escape if it kills the forced win. The child

@@ -6,7 +6,7 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getDefenderMove, isEngineTopMove, evalPosition } from '$lib/engine/convertDefense';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
@@ -358,6 +358,7 @@
           const promotion = opening.uci.length >= 5 ? opening.uci[4] : 'q';
           if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
             engine.syncBoard([from as any, to as any]);
+            playMoveSound(preFen, from, to, promotion);
             openingApplied = true;
             await new Promise((resolve) => setTimeout(resolve, 650));
           }
@@ -584,6 +585,7 @@
     const ok = engine.applyMoveToGame(orig, dest, mv.promotion);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBefore, orig, dest, mv.promotion);
     const newFen = engine.getFen();
     analysisFens = [...analysisFens.slice(0, analysisIndex + 1), newFen];
     analysisSans = [...analysisSans.slice(0, analysisIndex), mv.san];
@@ -608,6 +610,7 @@
     const ok = engine.applyMoveToGame(orig, dest);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBeforeMove, orig, dest, promotion);
     moveCount += 1;
     pendingPlayerSan = san;
     pendingPlayerUci = orig + dest + (promotion ?? '');
@@ -691,6 +694,7 @@
     const applied = engine.applyMoveToGame(from, to, promotion);
     if (!applied) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
     engine.syncBoard([from as any, to as any]);
+    playMoveSound(fenAtRequest, from, to, promotion);
     roundHistory = [...roundHistory, { san: defenderSan, uci: result.uci }];
     roundHistoryFens = [...roundHistoryFens, engine.getFen()];
 
