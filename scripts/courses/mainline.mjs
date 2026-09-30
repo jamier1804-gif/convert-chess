@@ -169,6 +169,7 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
   let fen = startFen;
   let ply = 0;
   const seenFens = new Set([startFen.split(' ').slice(0, 4).join(' ')]);
+  let completed = false;
 
   while (ply < maxPlies) {
     const mover = ply % 2 === 0 ? 'white' : 'black';
@@ -185,9 +186,9 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       log(`  ${ply}. ${move.san}${move.newlyAchieved.length ? '  [' + move.newlyAchieved.join(', ') + ']' : ''}`);
       fen = move.fenAfter;
       seenFens.add(fen.split(' ').slice(0, 4).join(' '));
-      if (move.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); break; }
+      if (move.mv.flags.includes('p')) { log('  pawn promoted — main line complete.'); completed = true; break; }
       const position = new Chess(fen);
-      if (position.isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      if (position.isCheckmate()) { log('  checkmate — main line complete.'); completed = true; break; }
       if (position.isGameOver()) throw new Error(`winning line reached a drawn terminal position at ${fen}`);
     } else {
       const move = await pickDefenderMove(fen, ranker, seenFens);
@@ -202,9 +203,20 @@ export async function buildMainLine(startFen, pawnFile, ranker, log = () => {}, 
       fen = move.fenAfter;
       seenFens.add(fen.split(' ').slice(0, 4).join(' '));
       const position = new Chess(fen);
-      if (position.isCheckmate()) { log('  checkmate — main line complete.'); break; }
+      if (position.isCheckmate()) { log('  checkmate — main line complete.'); completed = true; break; }
       if (position.isGameOver()) throw new Error(`winning line reached a drawn terminal position at ${fen}`);
     }
+  }
+
+  // A 'win' line that never actually reaches promotion/checkmate within
+  // maxPlies is not a taught technique, it's a stub — shipping it left the
+  // learner mid-maneuver with no resolution (caught 2026-09-30 in
+  // Triangulation: 10 of 20 lines stopped short this way, silently, because
+  // this function used to just return whatever partial `steps` it had).
+  // Matches buildForcedWinLine's existing "drop rather than ship incomplete"
+  // contract in lib/mateLine.mjs.
+  if (!completed) {
+    throw new Error(`main line did not reach promotion or checkmate within ${maxPlies} plies from ${startFen} — dropping rather than shipping an incomplete line`);
   }
 
   return { steps, checkpointAchievedAtPly, finalFen: fen };
@@ -284,6 +296,7 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
   const positionCounts = new Map([[startKey, 1]]);
   let fen = startFen;
   let ply = 0;
+  let completed = false;
 
   while (ply < maxPlies) {
     const mover = new Chess(fen).turn() === 'w' ? 'white' : 'black';
@@ -307,6 +320,14 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     // For 'win' lines, White prefers the fastest conversion and Black the
     // most stubborn defense (mirrors buildMainLine); for 'draw' lines
     // there's no meaningful "fastest", just avoid repeats.
+    //
+    // Note: Syzygy dtz measures distance to the next zeroing move (the
+    // 50-move-rule counter), not distance to promotion/mate — so "minimize
+    // |dtz| each ply" does not reliably minimize total game length for an
+    // endgame requiring a long king march (verified empirically against
+    // Triangulation: retiering novelty-vs-dtz preference here made no
+    // difference to any generated line's length). A real fix would need a
+    // genuine shortest-path metric (e.g. DTM), which is out of scope here.
     let tier = preserving;
     if (expectedResult === 'win') {
       if (mover === 'white') {
@@ -349,6 +370,7 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     if (occurrence >= 3) {
       if (expectedResult === 'win') throw new Error(`winning line reached a claimable threefold repetition at ${fen}`);
       log('  threefold repetition — demonstration complete.');
+      completed = true;
       break;
     }
 
@@ -362,15 +384,28 @@ export async function buildGenericLine(startFen, expectedResult, ranker, log = (
     // actually winning the newly-created piece, not stop here looking
     // like Black just equalized.
     const promotionCompletes = expectedResult === 'draw' || mover === 'white';
-    if (applied.mv.flags.includes('p') && promotionCompletes) { log('  pawn promoted — main line complete.'); break; }
+    if (applied.mv.flags.includes('p') && promotionCompletes) { log('  pawn promoted — main line complete.'); completed = true; break; }
     const position = new Chess(fen);
     if (position.isGameOver()) {
       if (expectedResult === 'win' && !position.isCheckmate()) {
         throw new Error(`winning line reached a drawn terminal position at ${fen}`);
       }
       log('  terminal position — main line complete.');
+      completed = true;
       break;
     }
+  }
+
+  // A 'win' line that exhausts maxPlies without ever promoting/mating is a
+  // stub, not a taught technique — it leaves the learner mid-maneuver with
+  // no resolution (see mainline.mjs's buildMainLine for the same fix and
+  // why it matters; this is the function Triangulation and most other
+  // report-driven courses actually go through, since their lineSpecs don't
+  // set pawnFile). 'draw' lines are exempt: running out the ply budget
+  // while still holding the draw IS the demonstration, same as
+  // buildDrawLine.
+  if (!completed && expectedResult === 'win') {
+    throw new Error(`main line did not reach promotion, checkmate, or a demonstrable stalemate/repetition within ${maxPlies} plies from ${startFen} — dropping rather than shipping an incomplete line`);
   }
 
   return { steps, checkpointAchievedAtPly: {}, finalFen: fen };
