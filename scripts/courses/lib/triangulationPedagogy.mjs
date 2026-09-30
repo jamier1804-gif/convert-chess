@@ -89,6 +89,16 @@ export function applyTriangulationPedagogy(course) {
         phase = 'escort';
         continue;
       }
+      // A line doesn't have to triangulate to start escorting — once the
+      // pawn is actually moving (not yet promoting, that's its own
+      // checkpoint), the king-only "improve the position" phase is over.
+      // Without this, a line whose tablebase-best defense never forces a
+      // triangulation loop (real, and expected for some lines — see the
+      // module doc) stayed labelled 'approach' through every pawn push
+      // right up to promotion, which is wrong regardless of triangulation.
+      if (move.piece === 'p') {
+        phase = 'escort';
+      }
       step.checkpointId = phase;
     }
   }

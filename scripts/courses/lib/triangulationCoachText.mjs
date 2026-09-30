@@ -132,7 +132,15 @@ const APPROACH_PAWN_TEMPLATES = [
 const ESCORT_KING_TEMPLATES = [
   ({ to, pawn }) => `Escort duty: king to ${to}, shepherding the pawn on ${pawn} the rest of the way home.`,
   ({ to, pawn }) => `King to ${to}, clearing the pawn's path from ${pawn} toward the queening square.`,
-  ({ to }) => `With the tempo won, the king walks to ${to} and there's nothing left for Black to contest.`,
+  // No "tempo won" / "trick's done" phrasing here — this pool is used for
+  // every escort-phase king move, including in lines that never actually
+  // triangulate (real and expected, see the module doc) and for escort
+  // moves that happen BEFORE a later triangulation in this same line. A
+  // template presupposing triangulation already happened was landing on
+  // ply 15 in one line while the real triangulate checkpoint didn't occur
+  // until ply 25 — a flatly false claim, caught by actually reading a full
+  // generated line end-to-end rather than only checking claims mechanically
+  // tied to their own ply.
   ({ to, pawn }) => `Step to ${to} to keep the pawn on ${pawn} protected on its final march.`,
   ({ to }) => `The hard part is over — ${to} just continues the escort, and Black's king can only watch.`,
   ({ to, pawn }) => `King to ${to}, staying a step ahead of Black so the pawn on ${pawn} never needs to worry about the defending king.`,
