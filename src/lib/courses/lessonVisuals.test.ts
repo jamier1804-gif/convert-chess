@@ -234,6 +234,50 @@ describe('lessonVisuals', () => {
     }
   });
 
+  it('marks the return square only on the ply that completes a real triangulation loop', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/triangulation.json'), 'utf8')) as { lines: Line[] };
+    let triangulateStepsSeen = 0;
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('triangulation', lesson, stepIndex, lineIndex);
+
+        if (step.checkpointId !== 'triangulate') {
+          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+          continue;
+        }
+        triangulateStepsSeen += 1;
+
+        const to = step.moveUci.slice(2, 4);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+          { orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' },
+        ]);
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([
+          { square: to, brush: 'y', fill: true },
+        ]);
+
+        // Mechanically re-derive the claim instead of trusting checkpointId:
+        // the king must actually land back on a square it stood on two
+        // White moves earlier, with the pawn on the same square throughout.
+        const whiteSteps = lesson.mainLine.filter((candidate) => candidate.mover === 'white');
+        const index = whiteSteps.indexOf(step);
+        expect(index, `${lesson.id} ply ${step.ply}`).toBeGreaterThanOrEqual(2);
+        const kingSquare = (fen: string, color: 'w' | 'b') =>
+          new Chess(fen).board().flat().find((piece) => piece?.type === 'k' && piece.color === color)?.square;
+        const pawnSquare = (fen: string) =>
+          new Chess(fen).board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w')?.square;
+        const twoAgo = whiteSteps[index - 2];
+        const oneAgo = whiteSteps[index - 1];
+        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} returns home`).toBe(kingSquare(twoAgo.fenAfter, 'w'));
+        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} actually left`).not.toBe(kingSquare(oneAgo.fenAfter, 'w'));
+        expect(pawnSquare(step.fenAfter), `${lesson.id} ply ${step.ply} pawn unchanged`).toBe(pawnSquare(twoAgo.fenAfter));
+      }
+    }
+    // Sanity check the fixture actually exercises the overlay at least once
+    // — a suite that only ever hit the null branch would prove nothing.
+    expect(triangulateStepsSeen).toBeGreaterThan(0);
+  });
+
   it('draws the rook wall on the introductory cutting-off lesson', () => {
     const cutoff = line({
       startFen: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',

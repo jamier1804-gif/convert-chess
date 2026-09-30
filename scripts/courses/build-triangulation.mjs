@@ -8,8 +8,11 @@
  * — see propose-triangulation.mjs's post-hoc detector.
  */
 
+import { readFileSync, writeFileSync } from 'node:fs';
 import { buildFromReport } from './build-from-report.mjs';
 import { setTablebaseBackend } from './lib/tablebase.mjs';
+import { applyTriangulationPedagogy } from './lib/triangulationPedagogy.mjs';
+import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('local');
 
@@ -27,3 +30,15 @@ await buildFromReport({
   techniqueSummary: () => techniqueSummary,
   maxPlies: 30,
 });
+
+// runCourse (inside buildFromReport) writes static/courses/triangulation.json
+// itself and doesn't hand the JSON back, so re-read it here to layer the
+// checkpoint/phase machinery on top — keeps regeneration from silently
+// dropping planCheckpoints/checkpointId the way a plain re-run otherwise
+// would. Note: this intentionally does NOT re-run rewrite-triangulation.mjs
+// (the hand-written coachText patch) — run that separately, in order, when
+// regenerating from scratch.
+const outPath = 'static/courses/triangulation.json';
+const course = JSON.parse(readFileSync(outPath, 'utf8'));
+applyTriangulationPedagogy(course);
+writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

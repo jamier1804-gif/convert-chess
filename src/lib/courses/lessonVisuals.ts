@@ -317,6 +317,22 @@ function queenVsRookVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
+  // Fires only on the ply that actually completes a triangulation loop —
+  // checkpointId is set to 'triangulate' by scripts/courses/lib/
+  // triangulationPedagogy.mjs only when the king mechanically returns to a
+  // square it stood on two White moves earlier with the pawn unchanged in
+  // between. Every other move (including lines that never need the trick)
+  // gets no overlay, matching this file's rule against noise.
+  if (step.checkpointId !== 'triangulate') return null;
+  const to = step.moveUci.slice(2, 4);
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' }],
+    squares: [{ square: to, brush: 'y', fill: true }],
+    note: `Gold marks ${to}: the king returns to the exact square it left two moves ago, handing Black the move.`,
+  };
+}
+
 function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   const startPieces = piecesFromFen(line.startFen);
   const pawn = startPieces.find((piece) => piece.piece === 'P');
@@ -410,6 +426,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // generic skewer arrow when a move contains that verified tactic.
   if (courseId === 'queen-vs-rook') return queenVsRookVisuals(step);
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
+  if (courseId === 'triangulation') return triangulationVisuals(step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);
