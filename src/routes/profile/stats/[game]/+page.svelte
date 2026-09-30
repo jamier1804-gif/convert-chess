@@ -51,6 +51,10 @@
       : [];
 
   const barPct = (c: number, t: number) => (t > 0 ? Math.round((c / t) * 100) : 0);
+  // Same bars for every breakdown row regardless of whether 81% is great or
+  // 32% is bad left every number reading the same — color-code so a weak
+  // spot is visible at a glance, not just a shade of gold you have to read.
+  const tier = (pct: number) => (pct >= 70 ? 'good' : pct >= 40 ? 'mid' : 'weak');
 </script>
 
 <svelte:head>
@@ -127,12 +131,13 @@
             <span class="bd-title">{bd.title}</span>
             <div class="bd-rows">
               {#each bd.rows as r}
+                {@const p = barPct(r.correct, r.total)}
                 <div class="bd-row">
                   <span class="bd-label">{r.label}</span>
                   <div class="bd-bar-bg">
-                    <div class="bd-bar" style="width: {barPct(r.correct, r.total)}%"></div>
+                    <div class="bd-bar tier-{tier(p)}" style="width: {p}%"></div>
                   </div>
-                  <span class="bd-pct">{r.total > 0 ? barPct(r.correct, r.total) + '%' : '—'}</span>
+                  <span class="bd-pct tier-{tier(p)}">{r.total > 0 ? p + '%' : '—'}</span>
                   <span class="bd-frac">{r.correct}/{r.total}</span>
                 </div>
               {/each}
@@ -206,8 +211,14 @@
   .bd-row { display: grid; grid-template-columns: 130px 1fr 42px 54px; align-items: center; gap: 12px; }
   .bd-label { font-size: 0.85rem; color: #cfcfcf; font-weight: 600; }
   .bd-bar-bg { height: 8px; background: #201f1c; border-radius: 5px; overflow: hidden; }
-  .bd-bar { height: 100%; background: var(--accent); border-radius: 5px; transition: width 0.4s; }
-  .bd-pct { font-size: 0.85rem; font-weight: 900; color: #fff; text-align: right; }
+  .bd-bar { height: 100%; border-radius: 5px; transition: width 0.4s; }
+  .bd-bar.tier-good { background: #44cc44; }
+  .bd-bar.tier-mid { background: #f5c542; }
+  .bd-bar.tier-weak { background: #ef4444; }
+  .bd-pct { font-size: 0.85rem; font-weight: 900; text-align: right; }
+  .bd-pct.tier-good { color: #44cc44; }
+  .bd-pct.tier-mid { color: #f5c542; }
+  .bd-pct.tier-weak { color: #ef4444; }
   .bd-frac { font-size: 0.72rem; color: #777; text-align: right; font-variant-numeric: tabular-nums; }
 
   .empty { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 40px 20px; }
@@ -219,7 +230,9 @@
 
   @media (max-width: 560px) {
     .head { flex-wrap: wrap; }
-    .bd-row { grid-template-columns: 100px 1fr 40px; }
-    .bd-frac { display: none; }
+    .bd-row { grid-template-columns: 84px 1fr 34px 46px; gap: 8px; }
+    .bd-label { font-size: 0.78rem; }
+    .bd-pct { font-size: 0.78rem; }
+    .bd-frac { font-size: 0.66rem; }
   }
 </style>
