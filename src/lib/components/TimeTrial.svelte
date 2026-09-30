@@ -1352,12 +1352,12 @@
     }
 
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1; order: 2;
+      width: 100%; height: auto; aspect-ratio: 1; order: 1;
       min-width: 0; touch-action: none; overflow-anchor: none;
     }
     .board-wrapper { padding: 8px; }
     .arena-panel {
-      order: 1;
+      order: 2;
       border-left: none;
       border-top: none;
       border-bottom: 1px solid #1e1e1c;

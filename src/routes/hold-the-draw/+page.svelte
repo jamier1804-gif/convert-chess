@@ -958,7 +958,7 @@
        than the actual viewport ("zoomed in"). Fill the real width instead. */
     .arena-board-container {
       width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
-      order: 2; min-width: 0; touch-action: none; overflow-anchor: none;
+      order: 1; min-width: 0; touch-action: none; overflow-anchor: none;
     }
     .ci-board-row { height: auto; }
     .ci-eval-bar-wrap { display: none; }
@@ -968,7 +968,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       overflow-anchor: none;
-      order: 1;
+      order: 2;
     }
     .arena-panel:not(.round-end-panel) { padding: 10px 12px; gap: 6px; overflow-y: auto; }
     .arena-panel:not(.round-end-panel) .panel-top { padding-bottom: 6px; }
