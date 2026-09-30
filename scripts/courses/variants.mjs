@@ -13,6 +13,7 @@
 
 import { Chess } from 'chess.js';
 import { tablebase } from './lib/tablebase.mjs';
+import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 
 const FILES = 'abcdefgh';
 const sq = (f, r) => FILES[f] + (r + 1); // f,r are 0-indexed
@@ -169,8 +170,12 @@ export async function buildVariants(canonicalFen, canonicalDtz, { target = 24, l
     if (seen.has(placement)) continue;
     seen.add(placement);
 
-    let chess;
-    try { chess = new Chess(fen); } catch { log(`  reject (illegal): ${transform}`); continue; }
+    const legality = validateGeneratedPosition(fen);
+    if (!legality.valid) {
+      log(`  reject (illegal: ${legality.reasons.join('|')}): ${transform}`);
+      continue;
+    }
+    const chess = legality.game;
     if (chess.isCheckmate() || chess.isStalemate() || chess.inCheck()) { log(`  reject (terminal/check at start): ${transform}`); continue; }
 
     const tb = await tablebase(fen);

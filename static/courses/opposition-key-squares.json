@@ -52,7 +52,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Welcome to Opposition and Key Squares. This pawn's key squares are e4, f4 and g4 — get your king onto one of them and it queens no matter what Black does. Black is much too far away to interfere, so simply walk toward them. Play Ke2."
+          "coachText": "Welcome to Opposition and Key Squares. This pawn's key squares are e4, f4 and g4 — get your king onto one of them and it queens no matter what Black does. Black is much too far away to interfere, so simply walk toward them. Play Ke2.",
+          "acceptedMoves": [
+            "e1e2",
+            "e1d2"
+          ]
         },
         {
           "ply": 2,
@@ -119,7 +123,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to f7, still far from the action. Kf3 keeps heading straight for the key squares. Play Kf3."
+          "coachText": "Black retreats to f7, still far from the action. Kf3 keeps heading straight for the key squares. Play Kf3.",
+          "acceptedMoves": [
+            "e2f3",
+            "e2d3",
+            "e2e3"
+          ]
         },
         {
           "ply": 4,
@@ -174,7 +183,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shadows you to f6. Kf4 arrives on a key square — from here the pawn queens with your king's support, however Black defends. Play Kf4."
+          "coachText": "Black shadows you to f6. Kf4 arrives on a key square — from here the pawn queens with your king's support, however Black defends. Play Kf4.",
+          "acceptedMoves": [
+            "f3f4",
+            "f3e4",
+            "f3g4"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -236,7 +250,15 @@
               "checkmate": false
             }
           ],
-          "coachText": "Same board as the last position, but Black moves first — that single tempo turns the win into a draw. Ke2 still heads for the same key squares (e4, f4, g4), but this time Black reaches them just in time. Play Ke2."
+          "coachText": "Same board as the last position, but Black moves first — that single tempo turns the win into a draw. Ke2 still heads for the same key squares (e4, f4, g4), but this time Black reaches them just in time. Play Ke2.",
+          "acceptedMoves": [
+            "e1e2",
+            "e1d1",
+            "e1d2",
+            "e1f1",
+            "f2f3",
+            "f2f4"
+          ]
         },
         {
           "ply": 3,
@@ -303,7 +325,18 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black keeps exact pace, sliding to f6. Kf3 tries again, but with Black shadowing every step the draw holds no matter which key square you aim for. Play Kf3."
+          "coachText": "Black keeps exact pace, sliding to f6. Kf3 tries again, but with Black shadowing every step the draw holds no matter which key square you aim for. Play Kf3.",
+          "acceptedMoves": [
+            "e2f3",
+            "e2d1",
+            "e2d2",
+            "e2d3",
+            "e2e1",
+            "e2e3",
+            "e2f1",
+            "f2f3",
+            "f2f4"
+          ]
         },
         {
           "ply": 5,
@@ -367,7 +400,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black steps aside to f7 rather than block the file. Kd6 advances toward the queening square while keeping the king close to the pawn. Play Kd6."
+          "coachText": "Black steps aside to f7 rather than block the file. Kd6 advances toward the queening square while keeping the king close to the pawn. Play Kd6.",
+          "acceptedMoves": [
+            "e5d6",
+            "e5d5",
+            "e5f5"
+          ]
         },
         {
           "ply": 3,
@@ -416,7 +454,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shifts to f6, trying to get back in the way. e5+ pushes with check — your king already covers every square around the pawn, so the advance is completely safe. Play e5+."
+          "coachText": "Black shifts to f6, trying to get back in the way. e5+ pushes with check — your king already covers every square around the pawn, so the advance is completely safe. Play e5+.",
+          "acceptedMoves": [
+            "e4e5",
+            "d6d5"
+          ]
         },
         {
           "ply": 5,
@@ -465,7 +507,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black rushes back to f7, still hoping to reach the queening square first. Kd7 escorts the pawn home from in front, the same king-in-front pattern as the full conversion. Play Kd7."
+          "coachText": "Black rushes back to f7, still hoping to reach the queening square first. Kd7 escorts the pawn home from in front, the same king-in-front pattern as the full conversion. Play Kd7.",
+          "acceptedMoves": [
+            "d6d7",
+            "e5e6"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -521,7 +567,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black slides to d6, guarding one side of the board. Kf5 heads for the open side instead of pushing the pawn early, which would only let Black blockade it. Play Kf5."
+          "coachText": "Black slides to d6, guarding one side of the board. Kf5 heads for the open side instead of pushing the pawn early, which would only let Black blockade it. Play Kf5.",
+          "acceptedMoves": [
+            "e4f5",
+            "e4d4",
+            "e4f4"
+          ]
         },
         {
           "ply": 3,
@@ -582,7 +633,13 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries d7, still shadowing the king. Kf6 keeps closing toward the queening square without touching the pawn yet. Play Kf6."
+          "coachText": "Black tries d7, still shadowing the king. Kf6 keeps closing toward the queening square without touching the pawn yet. Play Kf6.",
+          "acceptedMoves": [
+            "f5f6",
+            "e3e4",
+            "f5e5",
+            "f5f4"
+          ]
         },
         {
           "ply": 5,
@@ -643,7 +700,16 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to d8, out of useful tries. e4 finally advances the pawn now that your king is safely ahead of it. Play e4."
+          "coachText": "Black retreats to d8, out of useful tries. e4 finally advances the pawn now that your king is safely ahead of it. Play e4.",
+          "acceptedMoves": [
+            "e3e4",
+            "f6e5",
+            "f6e6",
+            "f6f5",
+            "f6f7",
+            "f6g5",
+            "f6g6"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -685,7 +751,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "This pawn's key squares are b6, c6 and d6 — your king already stands on one of them. Kd6 heads toward the queening square while keeping full control. Play Kd6."
+          "coachText": "This pawn's key squares are b6, c6 and d6 — your king already stands on one of them. Kd6 heads toward the queening square while keeping full control. Play Kd6.",
+          "acceptedMoves": [
+            "c6d6",
+            "c6b6"
+          ]
         },
         {
           "ply": 2,
@@ -728,7 +798,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shuffles to d8, guarding the file. c6 advances the pawn now that your king already controls the squares ahead of it. Play c6."
+          "coachText": "Black shuffles to d8, guarding the file. c6 advances the pawn now that your king already controls the squares ahead of it. Play c6.",
+          "acceptedMoves": [
+            "c5c6",
+            "d6c6"
+          ]
         },
         {
           "ply": 4,
@@ -777,7 +851,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries c8, the last resort. c7 is the only move that keeps the win here — every king move lets Black's king slip back in front of the pawn. Play c7."
+          "coachText": "Black tries c8, the last resort. c7 is the only move that keeps the win here — every king move lets Black's king slip back in front of the pawn. Play c7.",
+          "acceptedMoves": [
+            "c6c7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -833,7 +910,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Whoever moves first in this exact setup, White wins — the king already stands on the pawn's ideal square. Kb7 clears the path to promotion. Play Kb7."
+          "coachText": "Whoever moves first in this exact setup, White wins — the king already stands on the pawn's ideal square. Kb7 clears the path to promotion. Play Kb7.",
+          "acceptedMoves": [
+            "c6b7",
+            "c6b6",
+            "c6d6"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -887,7 +969,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "With the pawn already on the sixth rank, pushing right now is the only move that wins — every king move lets Black's king reach the queening square first. Play d7."
+          "coachText": "With the pawn already on the sixth rank, pushing right now is the only move that wins — every king move lets Black's king reach the queening square first. Play d7.",
+          "acceptedMoves": [
+            "d6d7"
+          ]
         },
         {
           "ply": 2,
@@ -960,7 +1045,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black rushes to e7 to block. Kc7 is again the only winning move, escorting the pawn the rest of the way. Play Kc7."
+          "coachText": "Black rushes to e7 to block. Kc7 is again the only winning move, escorting the pawn the rest of the way. Play Kc7.",
+          "acceptedMoves": [
+            "c6c7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1022,7 +1110,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to e8, guarding the queening square. e7 is the only move that keeps the win, advancing while your king is still close enough to support it. Play e7."
+          "coachText": "Black retreats to e8, guarding the queening square. e7 is the only move that keeps the win, advancing while your king is still close enough to support it. Play e7.",
+          "acceptedMoves": [
+            "e6e7"
+          ]
         },
         {
           "ply": 3,
@@ -1095,7 +1186,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries f7, still hoping to catch up. Kd7 is again the only winning move, clearing the way for the pawn to promote. Play Kd7."
+          "coachText": "Black tries f7, still hoping to catch up. Kd7 is again the only winning move, clearing the way for the pawn to promote. Play Kd7.",
+          "acceptedMoves": [
+            "d6d7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1149,7 +1243,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Don't reach for opposition out of habit — check for a free key square first. Kc5 is the only move that wins; grabbing the opposition with Ke4 only draws. Play Kc5."
+          "coachText": "Don't reach for opposition out of habit — check for a free key square first. Kc5 is the only move that wins; grabbing the opposition with Ke4 only draws. Play Kc5.",
+          "acceptedMoves": [
+            "d4c5"
+          ]
         },
         {
           "ply": 2,
@@ -1192,7 +1289,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries d7, still hoping to guard the key squares. Kb6 reaches one anyway — Black couldn't cover everything at once. Play Kb6."
+          "coachText": "Black tries d7, still hoping to guard the key squares. Kb6 reaches one anyway — Black couldn't cover everything at once. Play Kb6.",
+          "acceptedMoves": [
+            "c5b6",
+            "c5b5",
+            "c5d5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1240,7 +1342,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Same idea in one move: check for a free key square before reaching for opposition. Kc7 heads straight for the queening square. Play Kc7."
+          "coachText": "Same idea in one move: check for a free key square before reaching for opposition. Kc7 heads straight for the queening square. Play Kc7.",
+          "acceptedMoves": [
+            "d6c7",
+            "d6c6",
+            "d6e6"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1306,7 +1413,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "This pawn's key squares are f6, g6 and h6. Kh5 is the only move that wins — heading toward the far side keeps the win, while the direct-looking central approach only draws. Play Kh5."
+          "coachText": "This pawn's key squares are f6, g6 and h6. Kh5 is the only move that wins — heading toward the far side keeps the win, while the direct-looking central approach only draws. Play Kh5.",
+          "acceptedMoves": [
+            "g4h5"
+          ]
         },
         {
           "ply": 2,
@@ -1343,7 +1453,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to f7 to guard the near side. Kh6 is again the only winning move, reaching a key square on the side Black just abandoned. Play Kh6."
+          "coachText": "Black retreats to f7 to guard the near side. Kh6 is again the only winning move, reaching a key square on the side Black just abandoned. Play Kh6.",
+          "acceptedMoves": [
+            "h5h6"
+          ]
         },
         {
           "ply": 4,
@@ -1380,7 +1493,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries f8, out of squares to cover. g6 advances the pawn now that your king already controls the key squares around it. Play g6."
+          "coachText": "Black tries f8, out of squares to cover. g6 advances the pawn now that your king already controls the key squares around it. Play g6.",
+          "acceptedMoves": [
+            "g5g6",
+            "h6g6",
+            "h6h7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1430,7 +1548,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Whoever moves first, the king in front of this knight pawn on the sixth rank wins. Kh6 heads toward the queening square. Play Kh6."
+          "coachText": "Whoever moves first, the king in front of this knight pawn on the sixth rank wins. Kh6 heads toward the queening square. Play Kh6.",
+          "acceptedMoves": [
+            "g6h6",
+            "g6f6"
+          ]
         },
         {
           "ply": 3,
@@ -1461,7 +1583,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries h8, guarding the corner. g6 advances the pawn with the king's support already in place. Play g6."
+          "coachText": "Black tries h8, guarding the corner. g6 advances the pawn with the king's support already in place. Play g6.",
+          "acceptedMoves": [
+            "g5g6",
+            "h6g6"
+          ]
         },
         {
           "ply": 5,
@@ -1492,7 +1618,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shuffles back to g8. g7 is the only move that keeps the win, since your king already covers the queening square. Play g7."
+          "coachText": "Black shuffles back to g8. g7 is the only move that keeps the win, since your king already covers the queening square. Play g7.",
+          "acceptedMoves": [
+            "g6g7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1534,7 +1663,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "This pawn's key squares are d6, e6 and f6 — your king already stands on one. Kf6 heads for the queening square while keeping the pawn covered. Play Kf6."
+          "coachText": "This pawn's key squares are d6, e6 and f6 — your king already stands on one. Kf6 heads for the queening square while keeping the pawn covered. Play Kf6.",
+          "acceptedMoves": [
+            "e6f6",
+            "e6d6"
+          ]
         },
         {
           "ply": 2,
@@ -1577,7 +1710,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to f8, out of useful tries. e6 advances the pawn now that your king already controls the key squares ahead of it. Play e6."
+          "coachText": "Black retreats to f8, out of useful tries. e6 advances the pawn now that your king already controls the key squares ahead of it. Play e6.",
+          "acceptedMoves": [
+            "e5e6",
+            "f6e6"
+          ]
         },
         {
           "ply": 4,
@@ -1626,7 +1763,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries e8, guarding the file. e7 is the only move that keeps the win here — every king move lets Black's king slip back in front. Play e7."
+          "coachText": "Black tries e8, guarding the file. e7 is the only move that keeps the win here — every king move lets Black's king slip back in front. Play e7.",
+          "acceptedMoves": [
+            "e6e7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1682,7 +1822,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Whoever moves first in this setup wins. Kd7 heads toward the queening square while keeping the pawn covered. Play Kd7."
+          "coachText": "Whoever moves first in this setup wins. Kd7 heads toward the queening square while keeping the pawn covered. Play Kd7.",
+          "acceptedMoves": [
+            "e6d7",
+            "e6d6",
+            "e6f6"
+          ]
         },
         {
           "ply": 3,
@@ -1749,7 +1894,18 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries g8, guarding the kingside instead. e6 advances the pawn now that your king already controls the key squares. Play e6."
+          "coachText": "Black tries g8, guarding the kingside instead. e6 advances the pawn now that your king already controls the key squares. Play e6.",
+          "acceptedMoves": [
+            "e5e6",
+            "d7c6",
+            "d7c7",
+            "d7c8",
+            "d7d6",
+            "d7d8",
+            "d7e6",
+            "d7e7",
+            "d7e8"
+          ]
         },
         {
           "ply": 5,
@@ -1810,7 +1966,17 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries h8, out of squares to cover. e7 pushes the pawn one step from promoting, with the king's support already in place. Play e7."
+          "coachText": "Black tries h8, out of squares to cover. e7 pushes the pawn one step from promoting, with the king's support already in place. Play e7.",
+          "acceptedMoves": [
+            "e6e7",
+            "d7c6",
+            "d7c7",
+            "d7c8",
+            "d7d6",
+            "d7d8",
+            "d7e7",
+            "d7e8"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1858,7 +2024,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Now you're defending: the kings already face off, one square apart, with Black's pawn one step behind. Kd2 is the only move that draws — stepping wide loses the draw immediately. Play Kd2."
+          "coachText": "Now you're defending: the kings already face off, one square apart, with Black's pawn one step behind. Kd2 is the only move that draws — stepping wide loses the draw immediately. Play Kd2.",
+          "acceptedMoves": [
+            "e2d2"
+          ]
         },
         {
           "ply": 2,
@@ -1895,7 +2064,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black pushes to d3, gaining a square. Kd1 retreats straight back again — still the only drawing move. Play Kd1."
+          "coachText": "Black pushes to d3, gaining a square. Kd1 retreats straight back again — still the only drawing move. Play Kd1.",
+          "acceptedMoves": [
+            "d2d1"
+          ]
         },
         {
           "ply": 4,
@@ -1920,7 +2092,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king comes to e3, trying to squeeze past. Ke1 is again the only move that holds; anything else lets Black's king through. Play Ke1."
+          "coachText": "Black's king comes to e3, trying to squeeze past. Ke1 is again the only move that holds; anything else lets Black's king through. Play Ke1.",
+          "acceptedMoves": [
+            "d1e1"
+          ]
         },
         {
           "ply": 6,
@@ -1945,7 +2120,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black checks with d2+. Kd1 is forced and holds the draw — the defending king never has to leave the queening square's shadow. Play Kd1."
+          "coachText": "Black checks with d2+. Kd1 is forced and holds the draw — the defending king never has to leave the queening square's shadow. Play Kd1.",
+          "acceptedMoves": [
+            "e1d1"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1993,7 +2171,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king and pawn are advancing together on the queenside. Kb2 is the only move that draws — it stays close enough to the queening corner to hold everything back. Play Kb2."
+          "coachText": "Black's king and pawn are advancing together on the queenside. Kb2 is the only move that draws — it stays close enough to the queening corner to hold everything back. Play Kb2.",
+          "acceptedMoves": [
+            "b1b2"
+          ]
         },
         {
           "ply": 2,
@@ -2042,7 +2223,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king comes to c4, trying to escort the pawn forward. Kc2 is again the only drawing move. Play Kc2."
+          "coachText": "Black's king comes to c4, trying to escort the pawn forward. Kc2 is again the only drawing move. Play Kc2.",
+          "acceptedMoves": [
+            "b2c2"
+          ]
         },
         {
           "ply": 4,
@@ -2085,7 +2269,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black pushes to b4, gaining ground. Kb2 returns to the only square that still holds the draw. Play Kb2."
+          "coachText": "Black pushes to b4, gaining ground. Kb2 returns to the only square that still holds the draw. Play Kb2.",
+          "acceptedMoves": [
+            "c2b2"
+          ]
         },
         {
           "ply": 6,
@@ -2122,7 +2309,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's pawn reaches b3. Kb1 is the only move that survives — the king has to reach the corner just in time. Play Kb1."
+          "coachText": "Black's pawn reaches b3. Kb1 is the only move that survives — the king has to reach the corner just in time. Play Kb1.",
+          "acceptedMoves": [
+            "b2b1"
+          ]
         },
         {
           "ply": 8,
@@ -2168,7 +2358,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black checks with d2+, reaching the sixth rank relative to White's own side — but the tempo still favours the defence. Kd1 is forced and holds the draw regardless. Play Kd1."
+          "coachText": "Black checks with d2+, reaching the sixth rank relative to White's own side — but the tempo still favours the defence. Kd1 is forced and holds the draw regardless. Play Kd1.",
+          "acceptedMoves": [
+            "e1d1"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2236,7 +2429,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king has just reached c6, one of the pawn's own key squares from the winning side's perspective. Ke5 is the only move that keeps making progress — every other try lets the position slip. Play Ke5."
+          "coachText": "Black's king has just reached c6, one of the pawn's own key squares from the winning side's perspective. Ke5 is the only move that keeps making progress — every other try lets the position slip. Play Ke5.",
+          "acceptedMoves": [
+            "e4e5"
+          ]
         },
         {
           "ply": 3,
@@ -2285,7 +2481,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king tries d7, still hunting for a way back. Kd5 is again the only move that keeps the win in hand. Play Kd5."
+          "coachText": "Black's king tries d7, still hunting for a way back. Kd5 is again the only move that keeps the win in hand. Play Kd5.",
+          "acceptedMoves": [
+            "e5d5"
+          ]
         },
         {
           "ply": 5,
@@ -2328,7 +2527,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king retreats to c7, out of ideas. Ke6 finishes clearing the path for the pawn to promote. Play Ke6."
+          "coachText": "Black's king retreats to c7, out of ideas. Ke6 finishes clearing the path for the pawn to promote. Play Ke6.",
+          "acceptedMoves": [
+            "d5e6",
+            "d5c5",
+            "d5e5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2396,7 +2600,15 @@
               "checkmate": false
             }
           ],
-          "coachText": "The kings stand on a diagonal, one square apart — the same 'who must move' idea as direct opposition, just on a slant. Kd6 steps off the diagonal toward a key square, and Black must give way. Play Kd6."
+          "coachText": "The kings stand on a diagonal, one square apart — the same 'who must move' idea as direct opposition, just on a slant. Kd6 steps off the diagonal toward a key square, and Black must give way. Play Kd6.",
+          "acceptedMoves": [
+            "e5d6",
+            "e5d4",
+            "e5d5",
+            "e5e4",
+            "e5e6",
+            "e5f4"
+          ]
         },
         {
           "ply": 3,
@@ -2451,7 +2663,14 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries e8, still contesting the centre. Ke6 keeps the pressure on, staying one diagonal step from Black's king. Play Ke6."
+          "coachText": "Black tries e8, still contesting the centre. Ke6 keeps the pressure on, staying one diagonal step from Black's king. Play Ke6.",
+          "acceptedMoves": [
+            "d6e6",
+            "d6c5",
+            "d6c6",
+            "d6d5",
+            "d6e5"
+          ]
         },
         {
           "ply": 5,
@@ -2494,7 +2713,13 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shuffles to f8. Kd7 converts the diagonal edge into more direct pressure on the queening side. Play Kd7."
+          "coachText": "Black shuffles to f8. Kd7 converts the diagonal edge into more direct pressure on the queening side. Play Kd7.",
+          "acceptedMoves": [
+            "e6d7",
+            "e6d5",
+            "e6d6",
+            "e6e5"
+          ]
         },
         {
           "ply": 7,
@@ -2561,7 +2786,17 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries g8, running out of useful squares. Ke7 closes in further, with the kingside pawns ready to decide the game. Play Ke7."
+          "coachText": "Black tries g8, running out of useful squares. Ke7 closes in further, with the kingside pawns ready to decide the game. Play Ke7.",
+          "acceptedMoves": [
+            "d7e7",
+            "d7c6",
+            "d7c7",
+            "d7c8",
+            "d7d6",
+            "d7d8",
+            "d7e6",
+            "d7e8"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2623,7 +2858,15 @@
               "checkmate": false
             }
           ],
-          "coachText": "White's own last move (1.Kd1) let the distant opposition slip. Kd2 counts the squares to Black's king and keeps the parity that would matter if White pressed on. Play Kd2."
+          "coachText": "White's own last move (1.Kd1) let the distant opposition slip. Kd2 counts the squares to Black's king and keeps the parity that would matter if White pressed on. Play Kd2.",
+          "acceptedMoves": [
+            "d1d2",
+            "d1c1",
+            "d1c2",
+            "d1e1",
+            "e2e3",
+            "e2e4"
+          ]
         },
         {
           "ply": 3,
@@ -2690,7 +2933,18 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black comes to d6, matching files. Ke3 keeps mirroring — the gap and parity stay the same as the kings close in. Play Ke3."
+          "coachText": "Black comes to d6, matching files. Ke3 keeps mirroring — the gap and parity stay the same as the kings close in. Play Ke3.",
+          "acceptedMoves": [
+            "d2e3",
+            "d2c1",
+            "d2c2",
+            "d2c3",
+            "d2d1",
+            "d2d3",
+            "d2e1",
+            "e2e3",
+            "e2e4"
+          ]
         },
         {
           "ply": 5,
@@ -2727,7 +2981,13 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black steps to e5, still shadowing. Kd3 continues the same mirroring idea; this exact setup is a known draw once the kings meet like this. Play Kd3."
+          "coachText": "Black steps to e5, still shadowing. Kd3 continues the same mirroring idea; this exact setup is a known draw once the kings meet like this. Play Kd3.",
+          "acceptedMoves": [
+            "e3d3",
+            "e3d2",
+            "e3f2",
+            "e3f3"
+          ]
         },
         {
           "ply": 7,
@@ -2771,7 +3031,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "From this real tournament game, Kg5 is the only move that wins — it gets the king in front of the pawn with the opposition, the exact idea from the opening levels of this course. Play Kg5."
+          "coachText": "From this real tournament game, Kg5 is the only move that wins — it gets the king in front of the pawn with the opposition, the exact idea from the opening levels of this course. Play Kg5.",
+          "acceptedMoves": [
+            "h5g5"
+          ]
         },
         {
           "ply": 2,
@@ -2814,7 +3077,12 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to h7. Kf6 keeps closing in, still holding the opposition. Play Kf6."
+          "coachText": "Black retreats to h7. Kf6 keeps closing in, still holding the opposition. Play Kf6.",
+          "acceptedMoves": [
+            "g5f6",
+            "g5f5",
+            "g5h5"
+          ]
         },
         {
           "ply": 4,
@@ -2863,7 +3131,11 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries h6. g5+ advances the pawn with check now that the king supports it fully. Play g5+."
+          "coachText": "Black tries h6. g5+ advances the pawn with check now that the king supports it fully. Play g5+.",
+          "acceptedMoves": [
+            "g4g5",
+            "f6f5"
+          ]
         },
         {
           "ply": 6,
@@ -2912,7 +3184,10 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king shuffles back to h7. Kf7 is the only move that keeps the win, since the opposition is still what matters here. Play Kf7."
+          "coachText": "Black's king shuffles back to h7. Kf7 is the only move that keeps the win, since the opposition is still what matters here. Play Kf7.",
+          "acceptedMoves": [
+            "f6f7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2986,7 +3261,17 @@
               "checkmate": false
             }
           ],
-          "coachText": "From this real game, Kb8 is the key move: whichever side White approaches from, Black meets it with the direct opposition. Kc5 is White's most natural try. Play Kc5."
+          "coachText": "From this real game, Kb8 is the key move: whichever side White approaches from, Black meets it with the direct opposition. Kc5 is White's most natural try. Play Kc5.",
+          "acceptedMoves": [
+            "c4c5",
+            "b4b5",
+            "c4b3",
+            "c4b5",
+            "c4c3",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 3,
@@ -3029,7 +3314,14 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black meets it with Kc7, taking the opposition exactly as planned. Kb5 tries the other side instead. Play Kb5."
+          "coachText": "Black meets it with Kc7, taking the opposition exactly as planned. Kb5 tries the other side instead. Play Kb5.",
+          "acceptedMoves": [
+            "c5b5",
+            "b4b5",
+            "c5c4",
+            "c5d4",
+            "c5d5"
+          ]
         },
         {
           "ply": 5,
@@ -3066,7 +3358,13 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black meets that with Kb7, the same idea mirrored. Ka5 is White's last try on this side of the board. Play Ka5."
+          "coachText": "Black meets that with Kb7, the same idea mirrored. Ka5 is White's last try on this side of the board. Play Ka5.",
+          "acceptedMoves": [
+            "b5a5",
+            "b5a4",
+            "b5c4",
+            "b5c5"
+          ]
         },
         {
           "ply": 7,
@@ -3136,7 +3434,15 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black holds the draw here with careful king moves. Kd5 tries to make progress on the queenside. Play Kd5."
+          "coachText": "Black holds the draw here with careful king moves. Kd5 tries to make progress on the queenside. Play Kd5.",
+          "acceptedMoves": [
+            "c6d5",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c5",
+            "c6c7"
+          ]
         },
         {
           "ply": 3,
@@ -3197,7 +3503,17 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king comes to e8, still guarding the queening square. Kd6 presses further, but the position is a known, tablebase-confirmed draw. Play Kd6."
+          "coachText": "Black's king comes to e8, still guarding the queening square. Kd6 presses further, but the position is a known, tablebase-confirmed draw. Play Kd6.",
+          "acceptedMoves": [
+            "d5d6",
+            "d5c4",
+            "d5c5",
+            "d5c6",
+            "d5d4",
+            "d5e4",
+            "d5e5",
+            "e6e7"
+          ]
         },
         {
           "ply": 5,
@@ -3240,7 +3556,14 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's king retreats to d8, running out of squares. e7+ pushes the pawn to the seventh rank with check. Play e7+."
+          "coachText": "Black's king retreats to d8, running out of squares. e7+ pushes the pawn to the seventh rank with check. Play e7+.",
+          "acceptedMoves": [
+            "e6e7",
+            "d6c5",
+            "d6c6",
+            "d6d5",
+            "d6e5"
+          ]
         },
         {
           "ply": 7,
@@ -3289,7 +3612,15 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black is forced back to e8. Ke6 walks into the position's stalemate resource rather than making progress. Play Ke6."
+          "coachText": "Black is forced back to e8. Ke6 walks into the position's stalemate resource rather than making progress. Play Ke6.",
+          "acceptedMoves": [
+            "d6e6",
+            "d6c5",
+            "d6c6",
+            "d6c7",
+            "d6d5",
+            "d6e5"
+          ]
         }
       ],
       "planCheckpoints": [],

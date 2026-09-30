@@ -6,9 +6,9 @@
   "lines": [
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a8-dark-squared--1",
-      "name": "Level 1 — The Straight Wrong-Bishop Fortress",
-      "techniqueSummary": "The direct route through this wrong-bishop fortress — execute cleanly and hold the draw.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a8 — dark-squared bishop is draw",
+      "name": "Level 1 \u2014 The Straight Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king a8.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a8 \u2014 dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -20,7 +20,19 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "Welcome to The Wrong-Coloured Bishop. White is up a bishop and a rook pawn, but if the bishop can never control the pawn's queening square, none of that matters — a8 is light, and this bishop is dark-squared, so it can never help there. Play Bg5."
+          "coachText": "Welcome to The Wrong-Coloured Bishop. White is up a bishop and a rook pawn, but if the bishop can never control the pawn's queening square, none of that matters \u2014 a8 is light, and this bishop is dark-squared, so it can never help there. Play Bg5.",
+          "acceptedMoves": [
+            "c1g5",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -37,7 +49,22 @@
           "moveUci": "g5e7",
           "fenBefore": "1k6/8/8/6B1/8/P7/8/K7 w - - 2 2",
           "fenAfter": "1k6/4B3/8/8/8/P7/8/K7 b - - 3 2",
-          "coachText": "Repositioning, but nothing changes the fundamental problem — the bishop simply can't ever guard a8. Play Be7."
+          "coachText": "Repositioning, but nothing changes the fundamental problem \u2014 the bishop simply can't ever guard a8. Play Be7.",
+          "acceptedMoves": [
+            "g5e7",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 4,
@@ -54,7 +81,21 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k2B3/8/8/8/P7/8/K7 w - - 4 3",
           "fenAfter": "8/1k2B3/8/8/8/P7/8/1K6 b - - 5 3",
-          "coachText": "Bringing the king across, though the corner itself stays out of reach either way. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a3a4",
+            "e7b4",
+            "e7c5",
+            "e7d6",
+            "e7d8",
+            "e7f6",
+            "e7f8",
+            "e7g5",
+            "e7h4"
+          ]
         },
         {
           "ply": 6,
@@ -71,7 +112,23 @@
           "moveUci": "b1a2",
           "fenBefore": "8/4B3/k7/8/8/P7/8/1K6 w - - 6 4",
           "fenAfter": "8/4B3/k7/8/8/P7/K7/8 b - - 7 4",
-          "coachText": "One more step. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "b1a2",
+            "a3a4",
+            "b1a1",
+            "b1b2",
+            "b1c1",
+            "b1c2",
+            "e7b4",
+            "e7c5",
+            "e7d6",
+            "e7d8",
+            "e7f6",
+            "e7f8",
+            "e7g5",
+            "e7h4"
+          ]
         },
         {
           "ply": 8,
@@ -88,7 +145,22 @@
           "moveUci": "e7d8",
           "fenBefore": "8/4B3/8/1k6/8/P7/K7/8 w - - 8 5",
           "fenAfter": "3B4/8/8/1k6/8/P7/K7/8 b - - 9 5",
-          "coachText": "Repositioning the bishop again — it's just marking time now. Play Bd8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d8, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the draw; this line uses Bd8 to demonstrate one clear route.\n\nPlay Bd8.",
+          "acceptedMoves": [
+            "e7d8",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "e7b4",
+            "e7c5",
+            "e7d6",
+            "e7f6",
+            "e7f8",
+            "e7g5",
+            "e7h4"
+          ]
         },
         {
           "ply": 10,
@@ -105,7 +177,21 @@
           "moveUci": "a2b2",
           "fenBefore": "3B4/8/k7/8/8/P7/K7/8 w - - 10 6",
           "fenAfter": "3B4/8/k7/8/8/P7/1K6/8 b - - 11 6",
-          "coachText": "Continuing to shuffle the king. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2b1",
+            "a2b3",
+            "a3a4",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 12,
@@ -122,7 +208,24 @@
           "moveUci": "b2c2",
           "fenBefore": "3B4/k7/8/8/8/P7/1K6/8 w - - 12 7",
           "fenAfter": "3B4/k7/8/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "One more step. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b2c2",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 14,
@@ -139,7 +242,25 @@
           "moveUci": "c2b2",
           "fenBefore": "k2B4/8/8/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "k2B4/8/8/8/8/P7/1K6/8 b - - 15 8",
-          "coachText": "Continuing. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 16 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "a3a4",
+            "c2b1",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 16,
@@ -156,7 +277,24 @@
           "moveUci": "b2c1",
           "fenBefore": "3B4/1k6/8/8/8/P7/1K6/8 w - - 16 9",
           "fenAfter": "3B4/1k6/8/8/8/P7/8/2K5 b - - 17 9",
-          "coachText": "One more shuffle. Play Kc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "b2c1",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 18,
@@ -173,7 +311,22 @@
           "moveUci": "c1d2",
           "fenBefore": "3B4/k7/8/8/8/P7/8/2K5 w - - 18 10",
           "fenAfter": "3B4/k7/8/8/8/P7/3K4/8 b - - 19 10",
-          "coachText": "Continuing — however White plays, the black king simply sits in the corner and can never be dislodged. Play Kd2."
+          "coachText": "Continuing \u2014 however White plays, the black king simply sits in the corner and can never be dislodged. Play Kd2.",
+          "acceptedMoves": [
+            "c1d2",
+            "a3a4",
+            "c1b1",
+            "c1b2",
+            "c1c2",
+            "c1d1",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 20,
@@ -232,9 +385,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a7-dark-squared--2",
-      "name": "Level 2 — The Cross-Counter Wrong-Bishop Fortress",
-      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a7 — dark-squared bishop is draw",
+      "name": "Level 2 \u2014 The Cross-Counter Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king a7.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a7 \u2014 dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -246,7 +399,19 @@
           "moveUci": "c1g5",
           "fenBefore": "8/k7/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/k7/8/6B1/8/P7/8/K7 b - - 1 1",
-          "coachText": "Same wrong-coloured bishop, different corner square for Black's king to sit in — the fortress works the same way regardless. Play Bg5."
+          "coachText": "Same wrong-coloured bishop, different corner square for Black's king to sit in \u2014 the fortress works the same way regardless. Play Bg5.",
+          "acceptedMoves": [
+            "c1g5",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -263,7 +428,22 @@
           "moveUci": "g5e3",
           "fenBefore": "1k6/8/8/6B1/8/P7/8/K7 w - - 2 2",
           "fenAfter": "1k6/8/8/8/8/P3B3/8/K7 b - - 3 2",
-          "coachText": "Repositioning. Play Be3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e3, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the draw; this line uses Be3 to demonstrate one clear route.\n\nPlay Be3.",
+          "acceptedMoves": [
+            "g5e3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 4,
@@ -280,7 +460,24 @@
           "moveUci": "a1b2",
           "fenBefore": "8/2k5/8/8/8/P3B3/8/K7 w - - 4 3",
           "fenAfter": "8/2k5/8/8/8/P3B3/1K6/8 b - - 5 3",
-          "coachText": "Bringing the king across. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1a2",
+            "a1b1",
+            "a3a4",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 6,
@@ -297,7 +494,28 @@
           "moveUci": "b2c3",
           "fenBefore": "1k6/8/8/8/8/P3B3/1K6/8 w - - 6 4",
           "fenAfter": "1k6/8/8/8/8/P1K1B3/8/8 b - - 7 4",
-          "coachText": "One more step. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 8,
@@ -314,7 +532,29 @@
           "moveUci": "e3c1",
           "fenBefore": "2k5/8/8/8/8/P1K1B3/8/8 w - - 8 5",
           "fenAfter": "2k5/8/8/8/8/P1K5/8/2B5 b - - 9 5",
-          "coachText": "Repositioning the bishop again. Play Bc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c1, maintaining long-range control of the pawn\u2019s route and key diagonals. 20 moves preserve the draw; this line uses Bc1 to demonstrate one clear route.\n\nPlay Bc1.",
+          "acceptedMoves": [
+            "e3c1",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "e3a7",
+            "e3b6",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 10,
@@ -331,7 +571,24 @@
           "moveUci": "c1h6",
           "fenBefore": "8/1k6/8/8/8/P1K5/8/2B5 w - - 10 6",
           "fenAfter": "8/1k6/7B/8/8/P1K5/8/8 b - - 11 6",
-          "coachText": "One more shift. Play Bh6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h6, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Bh6 to demonstrate one clear route.\n\nPlay Bh6.",
+          "acceptedMoves": [
+            "c1h6",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 12,
@@ -348,7 +605,25 @@
           "moveUci": "c3c2",
           "fenBefore": "1k6/8/7B/8/8/P1K5/8/8 w - - 12 7",
           "fenAfter": "1k6/8/7B/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "Continuing to shuffle the king. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 16 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "c3c2",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "h6c1",
+            "h6d2",
+            "h6e3",
+            "h6f4",
+            "h6f8",
+            "h6g5",
+            "h6g7"
+          ]
         },
         {
           "ply": 14,
@@ -365,7 +640,25 @@
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/7B/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "8/1k6/7B/8/8/PK6/8/8 b - - 15 8",
-          "coachText": "One more step. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 16 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c2b3",
+            "a3a4",
+            "c2b1",
+            "c2b2",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3",
+            "h6c1",
+            "h6d2",
+            "h6e3",
+            "h6f4",
+            "h6f8",
+            "h6g5",
+            "h6g7"
+          ]
         },
         {
           "ply": 16,
@@ -382,7 +675,24 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/1k5B/8/8/PK6/8/8 w - - 16 9",
           "fenAfter": "8/8/1k5B/8/8/P7/1K6/8 b - - 17 9",
-          "coachText": "Continuing. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b3b2",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4",
+            "h6c1",
+            "h6d2",
+            "h6e3",
+            "h6f4",
+            "h6f8",
+            "h6g5",
+            "h6g7"
+          ]
         },
         {
           "ply": 18,
@@ -399,7 +709,24 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/k6B/8/8/P7/1K6/8 w - - 18 10",
           "fenAfter": "8/8/k6B/8/8/P1K5/8/8 b - - 19 10",
-          "coachText": "One more shuffle — nothing breaks the fortress. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "h6c1",
+            "h6d2",
+            "h6e3",
+            "h6f4",
+            "h6f8",
+            "h6g5",
+            "h6g7"
+          ]
         },
         {
           "ply": 20,
@@ -472,9 +799,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b8-dark-squared--3",
-      "name": "Level 3 — The Heavy Wrong-Bishop Fortress",
-      "techniqueSummary": "More material on the board means more ways to go wrong in this wrong-bishop fortress.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b8 — dark-squared bishop is draw",
+      "name": "Level 3 \u2014 The Heavy Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king b8.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b8 \u2014 dark-squared bishop is draw",
       "startFen": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -486,7 +813,19 @@
           "moveUci": "a1b2",
           "fenBefore": "1k6/8/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "1k6/8/8/8/8/P7/1K6/2B5 b - - 1 1",
-          "coachText": "Bringing the king in first this time. Play Kb2."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1a2",
+            "a1b1",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -503,7 +842,21 @@
           "moveUci": "b2a2",
           "fenBefore": "8/k7/8/8/8/P7/1K6/2B5 w - - 2 2",
           "fenAfter": "8/k7/8/8/8/P7/K7/2B5 b - - 3 2",
-          "coachText": "One more step. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "b2a2",
+            "a3a4",
+            "b2a1",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 4,
@@ -520,7 +873,20 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/1k6/8/8/P7/K7/2B5 w - - 4 3",
           "fenAfter": "8/8/1k6/8/8/P7/KB6/8 b - - 5 3",
-          "coachText": "Repositioning the bishop, though it can't actually help reach the corner. Play Bb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b2, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the draw; this line uses Bb2 to demonstrate one clear route.\n\nPlay Bb2.",
+          "acceptedMoves": [
+            "c1b2",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 6,
@@ -537,7 +903,21 @@
           "moveUci": "a2b3",
           "fenBefore": "8/1k6/8/8/8/P7/KB6/8 w - - 6 4",
           "fenAfter": "8/1k6/8/8/8/PK6/1B6/8 b - - 7 4",
-          "coachText": "Continuing to march the king. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "a2b3",
+            "a2a1",
+            "a2b1",
+            "a3a4",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2d4",
+            "b2e5",
+            "b2f6",
+            "b2g7",
+            "b2h8"
+          ]
         },
         {
           "ply": 8,
@@ -554,7 +934,24 @@
           "moveUci": "b3a4",
           "fenBefore": "1k6/8/8/8/8/PK6/1B6/8 w - - 8 5",
           "fenAfter": "1k6/8/8/8/K7/P7/1B6/8 b - - 9 5",
-          "coachText": "One more step. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "b3a4",
+            "a3a4",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2d4",
+            "b2e5",
+            "b2f6",
+            "b2g7",
+            "b2h8",
+            "b3a2",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 10,
@@ -571,7 +968,21 @@
           "moveUci": "a4b5",
           "fenBefore": "8/2k5/8/8/K7/P7/1B6/8 w - - 10 6",
           "fenAfter": "8/2k5/8/1K6/8/P7/1B6/8 b - - 11 6",
-          "coachText": "Continuing. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "a4b5",
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2d4",
+            "b2e5",
+            "b2f6",
+            "b2g7",
+            "b2h8"
+          ]
         },
         {
           "ply": 12,
@@ -588,7 +999,26 @@
           "moveUci": "b5a6",
           "fenBefore": "1k6/8/8/1K6/8/P7/1B6/8 w - - 12 7",
           "fenAfter": "1k6/8/K7/8/8/P7/1B6/8 b - - 13 7",
-          "coachText": "One more step, right up against the corner. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the draw; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "b5a6",
+            "a3a4",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2d4",
+            "b2e5",
+            "b2f6",
+            "b2g7",
+            "b2h8",
+            "b5a4",
+            "b5a5",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c5",
+            "b5c6"
+          ]
         },
         {
           "ply": 14,
@@ -605,7 +1035,21 @@
           "moveUci": "b2g7",
           "fenBefore": "k7/8/K7/8/8/P7/1B6/8 w - - 14 8",
           "fenAfter": "k7/6B1/K7/8/8/P7/8/8 b - - 15 8",
-          "coachText": "Repositioning the bishop — still just marking time regardless of where White's pieces stand. Play Bg7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g7, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the draw; this line uses Bg7 to demonstrate one clear route.\n\nPlay Bg7.",
+          "acceptedMoves": [
+            "b2g7",
+            "a3a4",
+            "a6a5",
+            "a6b5",
+            "a6b6",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2d4",
+            "b2e5",
+            "b2f6",
+            "b2h8"
+          ]
         },
         {
           "ply": 16,
@@ -622,7 +1066,22 @@
           "moveUci": "g7h6",
           "fenBefore": "1k6/6B1/K7/8/8/P7/8/8 w - - 16 9",
           "fenAfter": "1k6/8/K6B/8/8/P7/8/8 b - - 17 9",
-          "coachText": "One more shift. Play Bh6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h6, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the draw; this line uses Bh6 to demonstrate one clear route.\n\nPlay Bh6.",
+          "acceptedMoves": [
+            "g7h6",
+            "a3a4",
+            "a6a5",
+            "a6b5",
+            "a6b6",
+            "g7a1",
+            "g7b2",
+            "g7c3",
+            "g7d4",
+            "g7e5",
+            "g7f6",
+            "g7f8",
+            "g7h8"
+          ]
         },
         {
           "ply": 18,
@@ -639,7 +1098,20 @@
           "moveUci": "h6f8",
           "fenBefore": "k7/8/K6B/8/8/P7/8/8 w - - 18 10",
           "fenAfter": "k4B2/8/K7/8/8/P7/8/8 b - - 19 10",
-          "coachText": "Continuing — the black king can simply shuffle between the corner squares forever. Play Bf8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f8, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the draw; this line uses Bf8 to demonstrate one clear route.\n\nPlay Bf8.",
+          "acceptedMoves": [
+            "h6f8",
+            "a3a4",
+            "a6a5",
+            "a6b5",
+            "a6b6",
+            "h6c1",
+            "h6d2",
+            "h6e3",
+            "h6f4",
+            "h6g5",
+            "h6g7"
+          ]
         },
         {
           "ply": 20,
@@ -712,9 +1184,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b7-dark-squared--4",
-      "name": "Level 4 — The Quiet Wrong-Bishop Fortress",
-      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b7 — dark-squared bishop is draw",
+      "name": "Level 4 \u2014 The Quiet Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king b7.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b7 \u2014 dark-squared bishop is draw",
       "startFen": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -726,7 +1198,19 @@
           "moveUci": "a1b1",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "Bringing the king across first. Play Kb1."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -743,7 +1227,20 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/1k6/8/8/P7/8/1KB5 w - - 2 2",
           "fenAfter": "8/8/1k6/8/8/P7/1K6/2B5 b - - 3 2",
-          "coachText": "One more step. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b1b2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1c2",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 4,
@@ -760,7 +1257,21 @@
           "moveUci": "c1g5",
           "fenBefore": "8/k7/8/8/8/P7/1K6/2B5 w - - 4 3",
           "fenAfter": "8/k7/8/6B1/8/P7/1K6/8 b - - 5 3",
-          "coachText": "Repositioning the bishop, though the fundamental problem never changes. Play Bg5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g5, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the draw; this line uses Bg5 to demonstrate one clear route.\n\nPlay Bg5.",
+          "acceptedMoves": [
+            "c1g5",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1h6"
+          ]
         },
         {
           "ply": 6,
@@ -777,7 +1288,26 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/6B1/8/P7/1K6/8 w - - 6 4",
           "fenAfter": "8/8/1k6/6B1/8/P1K5/8/8 b - - 7 4",
-          "coachText": "Continuing to march the king. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 8,
@@ -794,7 +1324,24 @@
           "moveUci": "c3d3",
           "fenBefore": "8/8/8/2k3B1/8/P1K5/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k3B1/8/P2K4/8/8 b - - 9 5",
-          "coachText": "One more step. Play Kd3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d3, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kd3 to demonstrate one clear route.\n\nPlay Kd3.",
+          "acceptedMoves": [
+            "c3d3",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3d2",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 10,
@@ -811,7 +1358,26 @@
           "moveUci": "g5e7",
           "fenBefore": "8/8/8/1k4B1/8/P2K4/8/8 w - - 10 6",
           "fenAfter": "8/4B3/8/1k6/8/P2K4/8/8 b - - 11 6",
-          "coachText": "Repositioning the bishop again. Play Be7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e7, maintaining long-range control of the pawn\u2019s route and key diagonals. 17 moves preserve the draw; this line uses Be7 to demonstrate one clear route.\n\nPlay Be7.",
+          "acceptedMoves": [
+            "g5e7",
+            "a3a4",
+            "d3c2",
+            "d3c3",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 12,
@@ -828,7 +1394,26 @@
           "moveUci": "e7d8",
           "fenBefore": "8/4B3/1k6/8/8/P2K4/8/8 w - - 12 7",
           "fenAfter": "3B4/8/1k6/8/8/P2K4/8/8 b - - 13 7",
-          "coachText": "Check, just to see if anything's changed — it hasn't. Play Bd8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 17 moves preserve the draw; this line uses Bd8+ to demonstrate one clear route.\n\nPlay Bd8+.",
+          "acceptedMoves": [
+            "e7d8",
+            "a3a4",
+            "d3c2",
+            "d3c3",
+            "d3c4",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "e7b4",
+            "e7c5",
+            "e7d6",
+            "e7f6",
+            "e7f8",
+            "e7g5",
+            "e7h4"
+          ]
         },
         {
           "ply": 14,
@@ -845,7 +1430,24 @@
           "moveUci": "d3c2",
           "fenBefore": "3B4/8/8/1k6/8/P2K4/8/8 w - - 14 8",
           "fenAfter": "3B4/8/8/1k6/8/P7/2K5/8 b - - 15 8",
-          "coachText": "Continuing to shuffle the king. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "d3c2",
+            "a3a4",
+            "d3c3",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 16,
@@ -862,7 +1464,23 @@
           "moveUci": "c2b2",
           "fenBefore": "3B4/8/8/8/k7/P7/2K5/8 w - - 16 9",
           "fenAfter": "3B4/8/8/8/k7/P7/1K6/8 b - - 17 9",
-          "coachText": "One more step. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "c2b1",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 18,
@@ -879,7 +1497,24 @@
           "moveUci": "b2b3",
           "fenBefore": "3B4/8/8/1k6/8/P7/1K6/8 w - - 18 10",
           "fenAfter": "3B4/8/8/1k6/8/PK6/8/8 b - - 19 10",
-          "coachText": "Continuing. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 20,
@@ -973,9 +1608,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-a6-dark-squared--5",
-      "name": "Level 5 — The Patient Wrong-Bishop Fortress",
-      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a6 — dark-squared bishop is draw",
+      "name": "Level 5 \u2014 The Patient Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king a6.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a6 \u2014 dark-squared bishop is draw",
       "startFen": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -987,7 +1622,19 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/K7/2B5 b - - 1 1",
-          "coachText": "Marching the king in. Play Ka2."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -1004,7 +1651,20 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/1k6/8/P7/K7/2B5 w - - 2 2",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/2B5 b - - 3 2",
-          "coachText": "One more step. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2b1",
+            "a2b3",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 4,
@@ -1021,7 +1681,21 @@
           "moveUci": "c1f4",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/2B5 w - - 4 3",
           "fenAfter": "8/8/2k5/8/5B2/P7/1K6/8 b - - 5 3",
-          "coachText": "Repositioning the bishop, still unable to help with the actual corner. Play Bf4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f4, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the draw; this line uses Bf4 to demonstrate one clear route.\n\nPlay Bf4.",
+          "acceptedMoves": [
+            "c1f4",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3",
+            "c1d2",
+            "c1e3",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 6,
@@ -1038,7 +1712,28 @@
           "moveUci": "f4d2",
           "fenBefore": "8/8/8/3k4/5B2/P7/1K6/8 w - - 6 4",
           "fenAfter": "8/8/8/3k4/8/P7/1K1B4/8 b - - 7 4",
-          "coachText": "One more shift. Play Bd2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d2, maintaining long-range control of the pawn\u2019s route and key diagonals. 19 moves preserve the draw; this line uses Bd2 to demonstrate one clear route.\n\nPlay Bd2.",
+          "acceptedMoves": [
+            "f4d2",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "f4b8",
+            "f4c1",
+            "f4c7",
+            "f4d6",
+            "f4e3",
+            "f4e5",
+            "f4g3",
+            "f4g5",
+            "f4h2",
+            "f4h6"
+          ]
         },
         {
           "ply": 8,
@@ -1055,7 +1750,26 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/2k5/8/P7/1K1B4/8 w - - 8 5",
           "fenAfter": "8/8/8/2k5/8/PK6/3B4/8 b - - 9 5",
-          "coachText": "Continuing to bring the king across. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "d2a5",
+            "d2b4",
+            "d2c1",
+            "d2c3",
+            "d2e1",
+            "d2e3",
+            "d2f4",
+            "d2g5",
+            "d2h6"
+          ]
         },
         {
           "ply": 10,
@@ -1072,7 +1786,26 @@
           "moveUci": "d2g5",
           "fenBefore": "8/8/3k4/8/8/PK6/3B4/8 w - - 10 6",
           "fenAfter": "8/8/3k4/6B1/8/PK6/8/8 b - - 11 6",
-          "coachText": "Repositioning again. Play Bg5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g5, maintaining long-range control of the pawn\u2019s route and key diagonals. 17 moves preserve the draw; this line uses Bg5 to demonstrate one clear route.\n\nPlay Bg5.",
+          "acceptedMoves": [
+            "d2g5",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4",
+            "d2a5",
+            "d2b4",
+            "d2c1",
+            "d2c3",
+            "d2e1",
+            "d2e3",
+            "d2f4",
+            "d2h6"
+          ]
         },
         {
           "ply": 12,
@@ -1089,7 +1822,24 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/2k3B1/8/PK6/8/8 w - - 12 7",
           "fenAfter": "8/8/8/2k3B1/K7/P7/8/8 b - - 13 7",
-          "coachText": "One more step for the king. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "b3a4",
+            "a3a4",
+            "b3a2",
+            "b3b2",
+            "b3c2",
+            "b3c3",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 14,
@@ -1106,7 +1856,21 @@
           "moveUci": "g5h4",
           "fenBefore": "8/8/2k5/6B1/K7/P7/8/8 w - - 14 8",
           "fenAfter": "8/8/2k5/8/K6B/P7/8/8 b - - 15 8",
-          "coachText": "Repositioning the bishop. Play Bh4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h4, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the draw; this line uses Bh4 to demonstrate one clear route.\n\nPlay Bh4.",
+          "acceptedMoves": [
+            "g5h4",
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h6"
+          ]
         },
         {
           "ply": 16,
@@ -1123,7 +1887,20 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/K6B/P7/8/8 w - - 16 9",
           "fenAfter": "8/2k5/8/K7/7B/P7/8/8 b - - 17 9",
-          "coachText": "One more step. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "h4d8",
+            "h4e1",
+            "h4e7",
+            "h4f2",
+            "h4f6",
+            "h4g3",
+            "h4g5"
+          ]
         },
         {
           "ply": 18,
@@ -1140,7 +1917,20 @@
           "moveUci": "h4g3",
           "fenBefore": "8/1k6/8/K7/7B/P7/8/8 w - - 18 10",
           "fenAfter": "8/1k6/8/K7/8/P5B1/8/8 b - - 19 10",
-          "coachText": "Continuing to shuffle — the fortress holds regardless. Play Bg3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g3, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the draw; this line uses Bg3 to demonstrate one clear route.\n\nPlay Bg3.",
+          "acceptedMoves": [
+            "h4g3",
+            "a3a4",
+            "a5a4",
+            "a5b4",
+            "a5b5",
+            "h4d8",
+            "h4e1",
+            "h4e7",
+            "h4f2",
+            "h4f6",
+            "h4g5"
+          ]
         },
         {
           "ply": 20,
@@ -1220,9 +2010,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a1-vs-king-b6-dark-squared--6",
-      "name": "Level 6 — The Distant Wrong-Bishop Fortress",
-      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b6 — dark-squared bishop is draw",
+      "name": "Level 6 \u2014 The Distant Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, bishop c1, pawn a3 against king b6.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b6 \u2014 dark-squared bishop is draw",
       "startFen": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -1234,7 +2024,19 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/P7/8/1KB5 b - - 1 1",
-          "coachText": "Bringing the king in. Play Kb1."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -1251,7 +2053,20 @@
           "moveUci": "b1a1",
           "fenBefore": "8/2k5/8/8/8/P7/8/1KB5 w - - 2 2",
           "fenAfter": "8/2k5/8/8/8/P7/8/K1B5 b - - 3 2",
-          "coachText": "One more step. Play Ka1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a1, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the draw; this line uses Ka1 to demonstrate one clear route.\n\nPlay Ka1.",
+          "acceptedMoves": [
+            "b1a1",
+            "a3a4",
+            "b1a2",
+            "b1b2",
+            "b1c2",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 4,
@@ -1268,7 +2083,19 @@
           "moveUci": "a1a2",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 4 3",
           "fenAfter": "8/1k6/8/8/8/P7/K7/2B5 b - - 5 3",
-          "coachText": "Continuing. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 6,
@@ -1285,7 +2112,20 @@
           "moveUci": "c1f4",
           "fenBefore": "8/8/1k6/8/8/P7/K7/2B5 w - - 6 4",
           "fenAfter": "8/8/1k6/8/5B2/P7/K7/8 b - - 7 4",
-          "coachText": "Repositioning the bishop, still the wrong colour for the job. Play Bf4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f4, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the draw; this line uses Bf4 to demonstrate one clear route.\n\nPlay Bf4.",
+          "acceptedMoves": [
+            "c1f4",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 8,
@@ -1302,7 +2142,25 @@
           "moveUci": "f4d2",
           "fenBefore": "8/1k6/8/8/5B2/P7/K7/8 w - - 8 5",
           "fenAfter": "8/1k6/8/8/8/P7/K2B4/8 b - - 9 5",
-          "coachText": "One more shift. Play Bd2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d2, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the draw; this line uses Bd2 to demonstrate one clear route.\n\nPlay Bd2.",
+          "acceptedMoves": [
+            "f4d2",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "f4b8",
+            "f4c1",
+            "f4c7",
+            "f4d6",
+            "f4e3",
+            "f4e5",
+            "f4g3",
+            "f4g5",
+            "f4h2",
+            "f4h6"
+          ]
         },
         {
           "ply": 10,
@@ -1319,7 +2177,23 @@
           "moveUci": "a2b3",
           "fenBefore": "8/8/1k6/8/8/P7/K2B4/8 w - - 10 6",
           "fenAfter": "8/8/1k6/8/8/PK6/3B4/8 b - - 11 6",
-          "coachText": "Continuing to march the king. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "a2b3",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a3a4",
+            "d2a5",
+            "d2b4",
+            "d2c1",
+            "d2c3",
+            "d2e1",
+            "d2e3",
+            "d2f4",
+            "d2g5",
+            "d2h6"
+          ]
         },
         {
           "ply": 12,
@@ -1336,7 +2210,26 @@
           "moveUci": "d2c3",
           "fenBefore": "8/k7/8/8/8/PK6/3B4/8 w - - 12 7",
           "fenAfter": "8/k7/8/8/8/PKB5/8/8 b - - 13 7",
-          "coachText": "Repositioning again. Play Bc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c3, maintaining long-range control of the pawn\u2019s route and key diagonals. 17 moves preserve the draw; this line uses Bc3 to demonstrate one clear route.\n\nPlay Bc3.",
+          "acceptedMoves": [
+            "d2c3",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4",
+            "d2a5",
+            "d2b4",
+            "d2c1",
+            "d2e1",
+            "d2e3",
+            "d2f4",
+            "d2g5",
+            "d2h6"
+          ]
         },
         {
           "ply": 14,
@@ -1353,7 +2246,27 @@
           "moveUci": "c3b2",
           "fenBefore": "8/1k6/8/8/8/PKB5/8/8 w - - 14 8",
           "fenAfter": "8/1k6/8/8/8/PK6/1B6/8 b - - 15 8",
-          "coachText": "One more shift. Play Bb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b2, maintaining long-range control of the pawn\u2019s route and key diagonals. 18 moves preserve the draw; this line uses Bb2 to demonstrate one clear route.\n\nPlay Bb2.",
+          "acceptedMoves": [
+            "c3b2",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c4",
+            "c3a1",
+            "c3a5",
+            "c3b4",
+            "c3d2",
+            "c3d4",
+            "c3e1",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "c3h8"
+          ]
         },
         {
           "ply": 16,
@@ -1370,7 +2283,24 @@
           "moveUci": "b2d4",
           "fenBefore": "2k5/8/8/8/8/PK6/1B6/8 w - - 16 9",
           "fenAfter": "2k5/8/8/8/3B4/PK6/8/8 b - - 17 9",
-          "coachText": "Continuing to shuffle. Play Bd4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d4, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Bd4 to demonstrate one clear route.\n\nPlay Bd4.",
+          "acceptedMoves": [
+            "b2d4",
+            "a3a4",
+            "b2a1",
+            "b2c1",
+            "b2c3",
+            "b2e5",
+            "b2f6",
+            "b2g7",
+            "b2h8",
+            "b3a2",
+            "b3a4",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 18,
@@ -1387,7 +2317,30 @@
           "moveUci": "b3c4",
           "fenBefore": "8/2k5/8/8/3B4/PK6/8/8 w - - 18 10",
           "fenAfter": "8/2k5/8/8/2KB4/P7/8/8 b - - 19 10",
-          "coachText": "One more step for the king. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 21 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b3c4",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "d4a1",
+            "d4a7",
+            "d4b2",
+            "d4b6",
+            "d4c3",
+            "d4c5",
+            "d4e3",
+            "d4e5",
+            "d4f2",
+            "d4f6",
+            "d4g1",
+            "d4g7",
+            "d4h8"
+          ]
         },
         {
           "ply": 20,
@@ -1476,21 +2429,14 @@
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "draw-a3-pawn-king-a1-vs-king-b6-dark-squared--6-variant-12",
-          "fen": "8/8/8/8/1k6/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
         }
       ]
     },
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a8-dark-squared--7",
-      "name": "Level 7 — The Narrow Wrong-Bishop Fortress",
-      "techniqueSummary": "Only one plan actually works in this wrong-bishop fortress — everything else misses.",
-      "distinctnessNote": "a3 pawn, king a2 vs king a8 — dark-squared bishop is draw",
+      "name": "Level 7 \u2014 The Narrow Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a2, bishop c1, pawn a3 against king a8.",
+      "distinctnessNote": "a3 pawn, king a2 vs king a8 \u2014 dark-squared bishop is draw",
       "startFen": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -1502,7 +2448,20 @@
           "moveUci": "c1g5",
           "fenBefore": "k7/8/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "k7/8/8/6B1/8/P7/K7/8 b - - 1 1",
-          "coachText": "Same fortress idea, but this time the pawn itself gets to advance too — it doesn't matter, since the bishop still can never help it queen. Play Bg5."
+          "coachText": "Same fortress idea, but this time the pawn itself gets to advance too \u2014 it doesn't matter, since the bishop still can never help it queen. Play Bg5.",
+          "acceptedMoves": [
+            "c1g5",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -1519,7 +2478,23 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/6B1/8/P7/K7/8 w - - 2 2",
           "fenAfter": "8/1k6/8/6B1/P7/8/K7/8 b - - 0 2",
-          "coachText": "Pushing the pawn forward. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 14 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 4,
@@ -1536,7 +2511,24 @@
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/8/6B1/P7/8/K7/8 w - - 1 3",
           "fenAfter": "2k5/8/8/P5B1/8/8/K7/8 b - - 0 3",
-          "coachText": "One more step. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 15 moves preserve the draw; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 6,
@@ -1553,7 +2545,24 @@
           "moveUci": "a2a3",
           "fenBefore": "8/1k6/8/P5B1/8/8/K7/8 w - - 1 4",
           "fenAfter": "8/1k6/8/P5B1/8/K7/8/8 b - - 2 4",
-          "coachText": "Bringing the king across. Play Ka3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the draw; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a5a6",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 8,
@@ -1570,7 +2579,24 @@
           "moveUci": "g5h4",
           "fenBefore": "8/k7/8/P5B1/8/K7/8/8 w - - 3 5",
           "fenAfter": "8/k7/8/P7/7B/K7/8/8 b - - 4 5",
-          "coachText": "Repositioning the bishop. Play Bh4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h4, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Bh4 to demonstrate one clear route.\n\nPlay Bh4.",
+          "acceptedMoves": [
+            "g5h4",
+            "a3a2",
+            "a3a4",
+            "a3b2",
+            "a3b3",
+            "a3b4",
+            "a5a6",
+            "g5c1",
+            "g5d2",
+            "g5d8",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h6"
+          ]
         },
         {
           "ply": 10,
@@ -1587,7 +2613,21 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/k7/P7/7B/K7/8/8 w - - 5 6",
           "fenAfter": "8/8/k7/P7/1K5B/8/8/8 b - - 6 6",
-          "coachText": "One more step for the king. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "a3b4",
+            "a3a2",
+            "a3a4",
+            "a3b2",
+            "a3b3",
+            "h4d8",
+            "h4e1",
+            "h4e7",
+            "h4f2",
+            "h4f6",
+            "h4g3",
+            "h4g5"
+          ]
         },
         {
           "ply": 12,
@@ -1604,7 +2644,24 @@
           "moveUci": "h4e7",
           "fenBefore": "8/k7/8/P7/1K5B/8/8/8 w - - 7 7",
           "fenAfter": "8/k3B3/8/P7/1K6/8/8/8 b - - 8 7",
-          "coachText": "Repositioning again. Play Be7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e7, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Be7 to demonstrate one clear route.\n\nPlay Be7.",
+          "acceptedMoves": [
+            "h4e7",
+            "a5a6",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c4",
+            "b4c5",
+            "h4d8",
+            "h4e1",
+            "h4f2",
+            "h4f6",
+            "h4g3",
+            "h4g5"
+          ]
         },
         {
           "ply": 14,
@@ -1621,7 +2678,24 @@
           "moveUci": "e7c5",
           "fenBefore": "8/1k2B3/8/P7/1K6/8/8/8 w - - 9 8",
           "fenAfter": "8/1k6/8/P1B5/1K6/8/8/8 b - - 10 8",
-          "coachText": "One more shift. Play Bc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c5, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Bc5 to demonstrate one clear route.\n\nPlay Bc5.",
+          "acceptedMoves": [
+            "e7c5",
+            "a5a6",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c4",
+            "b4c5",
+            "e7d6",
+            "e7d8",
+            "e7f6",
+            "e7f8",
+            "e7g5",
+            "e7h4"
+          ]
         },
         {
           "ply": 16,
@@ -1638,7 +2712,25 @@
           "moveUci": "a5a6",
           "fenBefore": "2k5/8/8/P1B5/1K6/8/8/8 w - - 11 9",
           "fenAfter": "2k5/8/P7/2B5/1K6/8/8/8 b - - 0 9",
-          "coachText": "The pawn advances further still, right up to the 6th rank — and it still doesn't matter. Play a6."
+          "coachText": "The pawn advances further still, right up to the 6th rank \u2014 and it still doesn't matter. Play a6.",
+          "acceptedMoves": [
+            "a5a6",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c4",
+            "c5a7",
+            "c5b6",
+            "c5d4",
+            "c5d6",
+            "c5e3",
+            "c5e7",
+            "c5f2",
+            "c5f8",
+            "c5g1"
+          ]
         },
         {
           "ply": 18,
@@ -1655,7 +2747,26 @@
           "moveUci": "b4c4",
           "fenBefore": "1k6/8/P7/2B5/1K6/8/8/8 w - - 1 10",
           "fenAfter": "1k6/8/P7/2B5/2K5/8/8/8 b - - 2 10",
-          "coachText": "Continuing to march the king. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b4c4",
+            "a6a7",
+            "b4a3",
+            "b4a4",
+            "b4a5",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "c5a7",
+            "c5b6",
+            "c5d4",
+            "c5d6",
+            "c5e3",
+            "c5e7",
+            "c5f2",
+            "c5f8",
+            "c5g1"
+          ]
         },
         {
           "ply": 20,
@@ -1714,9 +2825,9 @@
     },
     {
       "id": "draw-a3-pawn-king-a2-vs-king-a7-dark-squared--8",
-      "name": "Level 8 — The Wide Wrong-Bishop Fortress",
-      "techniqueSummary": "More space to work with than usual — use the extra room.",
-      "distinctnessNote": "a3 pawn, king a2 vs king a7 — dark-squared bishop is draw",
+      "name": "Level 8 \u2014 The Wide Wrong-Bishop Fortress",
+      "techniqueSummary": "White to move: White must hold the draw with king a2, bishop c1, pawn a3 against king a7.",
+      "distinctnessNote": "a3 pawn, king a2 vs king a7 \u2014 dark-squared bishop is draw",
       "startFen": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -1728,7 +2839,20 @@
           "moveUci": "a2a1",
           "fenBefore": "8/k7/8/8/8/P7/K7/2B5 w - - 0 1",
           "fenAfter": "8/k7/8/8/8/P7/8/K1B5 b - - 1 1",
-          "coachText": "Bringing the king in first. Play Ka1."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on a1, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the draw; this line uses Ka1 to demonstrate one clear route.\n\nPlay Ka1.",
+          "acceptedMoves": [
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1e3",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 2,
@@ -1745,7 +2869,19 @@
           "moveUci": "c1e3",
           "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 2 2",
           "fenAfter": "8/1k6/8/8/8/P3B3/8/K7 b - - 3 2",
-          "coachText": "Repositioning the bishop. Play Be3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e3, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the draw; this line uses Be3 to demonstrate one clear route.\n\nPlay Be3.",
+          "acceptedMoves": [
+            "c1e3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c1b2",
+            "c1d2",
+            "c1f4",
+            "c1g5",
+            "c1h6"
+          ]
         },
         {
           "ply": 4,
@@ -1762,7 +2898,24 @@
           "moveUci": "e3c5",
           "fenBefore": "8/8/k7/8/8/P3B3/8/K7 w - - 4 3",
           "fenAfter": "8/8/k7/2B5/8/P7/8/K7 b - - 5 3",
-          "coachText": "One more shift. Play Bc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c5, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the draw; this line uses Bc5 to demonstrate one clear route.\n\nPlay Bc5.",
+          "acceptedMoves": [
+            "e3c5",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 6,
@@ -1779,7 +2932,23 @@
           "moveUci": "c5e3",
           "fenBefore": "8/8/8/1kB5/8/P7/8/K7 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/P3B3/8/K7 b - - 7 4",
-          "coachText": "Repositioning again. Play Be3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e3, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the draw; this line uses Be3 to demonstrate one clear route.\n\nPlay Be3.",
+          "acceptedMoves": [
+            "c5e3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "c5a7",
+            "c5b4",
+            "c5b6",
+            "c5d4",
+            "c5d6",
+            "c5e7",
+            "c5f2",
+            "c5f8",
+            "c5g1"
+          ]
         },
         {
           "ply": 8,
@@ -1796,7 +2965,23 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/P3B3/8/K7 w - - 8 5",
           "fenAfter": "8/8/8/8/k7/P3B3/1K6/8 b - - 9 5",
-          "coachText": "Continuing to march the king. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1a2",
+            "a1b1",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 10,
@@ -1813,7 +2998,28 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/1k6/8/P3B3/1K6/8 w - - 10 6",
           "fenAfter": "8/8/8/1k6/8/P1K1B3/8/8 b - - 11 6",
-          "coachText": "One more step. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3g5",
+            "e3h6"
+          ]
         },
         {
           "ply": 12,
@@ -1830,7 +3036,28 @@
           "moveUci": "e3g5",
           "fenBefore": "8/8/8/k7/8/P1K1B3/8/8 w - - 12 7",
           "fenAfter": "8/8/8/k5B1/8/P1K5/8/8 b - - 13 7",
-          "coachText": "Repositioning the bishop. Play Bg5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g5, maintaining long-range control of the pawn\u2019s route and key diagonals. 19 moves preserve the draw; this line uses Bg5 to demonstrate one clear route.\n\nPlay Bg5.",
+          "acceptedMoves": [
+            "e3g5",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "e3a7",
+            "e3b6",
+            "e3c1",
+            "e3c5",
+            "e3d2",
+            "e3d4",
+            "e3f2",
+            "e3f4",
+            "e3g1",
+            "e3h6"
+          ]
         },
         {
           "ply": 14,
@@ -1847,7 +3074,25 @@
           "moveUci": "g5d8",
           "fenBefore": "8/8/8/1k4B1/8/P1K5/8/8 w - - 14 8",
           "fenAfter": "3B4/8/8/1k6/8/P1K5/8/8 b - - 15 8",
-          "coachText": "One more shift. Play Bd8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d8, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the draw; this line uses Bd8 to demonstrate one clear route.\n\nPlay Bd8.",
+          "acceptedMoves": [
+            "g5d8",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "g5c1",
+            "g5d2",
+            "g5e3",
+            "g5e7",
+            "g5f4",
+            "g5f6",
+            "g5h4",
+            "g5h6"
+          ]
         },
         {
           "ply": 16,
@@ -1864,7 +3109,22 @@
           "moveUci": "a3a4",
           "fenBefore": "3B4/8/8/2k5/8/P1K5/8/8 w - - 16 9",
           "fenAfter": "3B4/8/8/2k5/P7/2K5/8/8 b - - 0 9",
-          "coachText": "Pushing the pawn forward — it still can never actually queen safely. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 13 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3d2",
+            "c3d3",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 18,
@@ -1881,7 +3141,25 @@
           "moveUci": "c3c4",
           "fenBefore": "3B4/8/2k5/8/P7/2K5/8/8 w - - 1 10",
           "fenAfter": "3B4/8/2k5/8/P1K5/8/8/8 b - - 2 10",
-          "coachText": "Continuing to march the king. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 16 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "c3c4",
+            "a4a5",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "d8a5",
+            "d8b6",
+            "d8c7",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4"
+          ]
         },
         {
           "ply": 20,
@@ -1954,9 +3232,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a8-light-squared-1",
-      "name": "Level 9 — The Hidden Corner Conversion",
-      "techniqueSummary": "The idea behind this corner conversion isn't obvious at first glance.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a8 — light-squared bishop is win",
+      "name": "Level 9 \u2014 The Hidden Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king a8.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a8 \u2014 light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -1968,7 +3246,20 @@
           "moveUci": "d1f3",
           "fenBefore": "k7/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P4B2/8/K7 b - - 1 1",
-          "coachText": "Now the bishop is light-squared instead — the right colour for the light a8 corner, so this time the extra material is genuinely winning. Check first. Play Bf3+."
+          "coachText": "Now the bishop is light-squared instead \u2014 the right colour for the light a8 corner, so this time the extra material is genuinely winning. Check first. Play Bf3+.",
+          "acceptedMoves": [
+            "d1f3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -1985,7 +3276,22 @@
           "moveUci": "a1a2",
           "fenBefore": "1k6/8/8/8/8/P4B2/8/K7 w - - 2 2",
           "fenAfter": "1k6/8/8/8/8/P4B2/K7/8 b - - 3 2",
-          "coachText": "Bringing the king across to help finish. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "f3c6",
+            "f3d1",
+            "f3d5",
+            "f3e2",
+            "f3e4",
+            "f3g2",
+            "f3g4",
+            "f3h1",
+            "f3h5"
+          ]
         },
         {
           "ply": 4,
@@ -2002,7 +3308,23 @@
           "moveUci": "f3g4",
           "fenBefore": "8/2k5/8/8/8/P4B2/K7/8 w - - 4 3",
           "fenAfter": "8/2k5/8/8/6B1/P7/K7/8 b - - 5 3",
-          "coachText": "Repositioning the bishop to keep covering the approach to the corner. Play Bg4."
+          "coachText": "Repositioning the bishop to keep covering the approach to the corner. Play Bg4.",
+          "acceptedMoves": [
+            "f3g4",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "f3a8",
+            "f3d1",
+            "f3d5",
+            "f3e2",
+            "f3e4",
+            "f3g2",
+            "f3h1",
+            "f3h5"
+          ]
         },
         {
           "ply": 6,
@@ -2019,7 +3341,21 @@
           "moveUci": "g4h5",
           "fenBefore": "8/8/3k4/8/6B1/P7/K7/8 w - - 6 4",
           "fenAfter": "8/8/3k4/7B/8/P7/K7/8 b - - 7 4",
-          "coachText": "One more shift. Play Bh5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h5, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the win; this line uses Bh5 to demonstrate one clear route.\n\nPlay Bh5.",
+          "acceptedMoves": [
+            "g4h5",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "g4c8",
+            "g4d1",
+            "g4e2",
+            "g4f3",
+            "g4f5",
+            "g4h3"
+          ]
         },
         {
           "ply": 8,
@@ -2036,7 +3372,21 @@
           "moveUci": "a2a1",
           "fenBefore": "8/8/8/3k3B/8/P7/K7/8 w - - 8 5",
           "fenAfter": "8/8/8/3k3B/8/P7/8/K7 b - - 9 5",
-          "coachText": "Continuing to march the king. Play Ka1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a1, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Ka1 to demonstrate one clear route.\n\nPlay Ka1.",
+          "acceptedMoves": [
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "h5d1",
+            "h5e2",
+            "h5e8",
+            "h5f3",
+            "h5f7",
+            "h5g4",
+            "h5g6"
+          ]
         },
         {
           "ply": 10,
@@ -2053,7 +3403,19 @@
           "moveUci": "h5f3",
           "fenBefore": "8/8/4k3/7B/8/P7/8/K7 w - - 10 6",
           "fenAfter": "8/8/4k3/8/8/P4B2/8/K7 b - - 11 6",
-          "coachText": "Repositioning again. Play Bf3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f3, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Bf3 to demonstrate one clear route.\n\nPlay Bf3.",
+          "acceptedMoves": [
+            "h5f3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "h5d1",
+            "h5e2",
+            "h5e8",
+            "h5g4",
+            "h5g6"
+          ]
         },
         {
           "ply": 12,
@@ -2070,7 +3432,23 @@
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/5k2/8/P4B2/8/K7 w - - 12 7",
           "fenAfter": "8/8/8/5k2/8/P7/4B3/K7 b - - 13 7",
-          "coachText": "One more shift. Play Be2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e2, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Be2 to demonstrate one clear route.\n\nPlay Be2.",
+          "acceptedMoves": [
+            "f3e2",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "f3a8",
+            "f3b7",
+            "f3c6",
+            "f3d1",
+            "f3d5",
+            "f3g2",
+            "f3g4",
+            "f3h1",
+            "f3h5"
+          ]
         },
         {
           "ply": 14,
@@ -2087,7 +3465,22 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/4k3/8/8/P7/4B3/K7 w - - 14 8",
           "fenAfter": "8/8/4k3/8/8/P7/K3B3/8 b - - 15 8",
-          "coachText": "Continuing to bring the king in. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "e2a6",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 16,
@@ -2104,7 +3497,23 @@
           "moveUci": "e2a6",
           "fenBefore": "8/8/3k4/8/8/P7/K3B3/8 w - - 16 9",
           "fenAfter": "8/8/B2k4/8/8/P7/K7/8 b - - 17 9",
-          "coachText": "Repositioning the bishop toward the corner. Play Ba6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a6, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Ba6 to demonstrate one clear route.\n\nPlay Ba6.",
+          "acceptedMoves": [
+            "e2a6",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 18,
@@ -2121,7 +3530,19 @@
           "moveUci": "a6e2",
           "fenBefore": "8/2k5/B7/8/8/P7/K7/8 w - - 18 10",
           "fenAfter": "8/2k5/8/8/8/P7/K3B3/8 b - - 19 10",
-          "coachText": "One more shift, closing in on the win. Play Be2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e2, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Be2 to demonstrate one clear route.\n\nPlay Be2.",
+          "acceptedMoves": [
+            "a6e2",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "a6b5",
+            "a6c4",
+            "a6d3",
+            "a6f1"
+          ]
         },
         {
           "ply": 20,
@@ -2271,9 +3692,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a7-light-squared-2",
-      "name": "Level 10 — The Bold Corner Conversion",
-      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a7 — light-squared bishop is win",
+      "name": "Level 10 \u2014 The Bold Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king a7.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a7 \u2014 light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2285,7 +3706,20 @@
           "moveUci": "a3a4",
           "fenBefore": "8/k7/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "Right-coloured bishop again, so the pawn can start marching immediately. Play a4."
+          "coachText": "Right-coloured bishop again, so the pawn can start marching immediately. Play a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -2302,7 +3736,18 @@
           "moveUci": "d1e2",
           "fenBefore": "8/1k6/8/8/P7/8/8/K2B4 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/4B3/K7 b - - 2 2",
-          "coachText": "Repositioning the bishop. Play Be2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e2, maintaining long-range control of the pawn\u2019s route and key diagonals. 9 moves preserve the win; this line uses Be2 to demonstrate one clear route.\n\nPlay Be2.",
+          "acceptedMoves": [
+            "d1e2",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "d1b3",
+            "d1c2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 4,
@@ -2319,7 +3764,22 @@
           "moveUci": "e2c4",
           "fenBefore": "8/2k5/8/8/P7/8/4B3/K7 w - - 3 3",
           "fenAfter": "8/2k5/8/8/P1B5/8/8/K7 b - - 4 3",
-          "coachText": "One more shift. Play Bc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c4, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the win; this line uses Bc4 to demonstrate one clear route.\n\nPlay Bc4.",
+          "acceptedMoves": [
+            "e2c4",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a4a5",
+            "e2a6",
+            "e2b5",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 6,
@@ -2336,7 +3796,24 @@
           "moveUci": "a1a2",
           "fenBefore": "3k4/8/8/8/P1B5/8/8/K7 w - - 5 4",
           "fenAfter": "3k4/8/8/8/P1B5/8/K7/8 b - - 6 4",
-          "coachText": "Bringing the king across. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a4a5",
+            "c4a2",
+            "c4a6",
+            "c4b3",
+            "c4b5",
+            "c4d3",
+            "c4d5",
+            "c4e2",
+            "c4e6",
+            "c4f1",
+            "c4f7",
+            "c4g8"
+          ]
         },
         {
           "ply": 8,
@@ -2353,7 +3830,25 @@
           "moveUci": "c4e6",
           "fenBefore": "4k3/8/8/8/P1B5/8/K7/8 w - - 7 5",
           "fenAfter": "4k3/8/4B3/8/P7/8/K7/8 b - - 8 5",
-          "coachText": "Repositioning again. Play Be6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e6, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the win; this line uses Be6 to demonstrate one clear route.\n\nPlay Be6.",
+          "acceptedMoves": [
+            "c4e6",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a4a5",
+            "c4a6",
+            "c4b3",
+            "c4b5",
+            "c4d3",
+            "c4d5",
+            "c4e2",
+            "c4f1",
+            "c4f7",
+            "c4g8"
+          ]
         },
         {
           "ply": 10,
@@ -2370,7 +3865,23 @@
           "moveUci": "e6h3",
           "fenBefore": "3k4/8/4B3/8/P7/8/K7/8 w - - 9 6",
           "fenAfter": "3k4/8/8/8/P7/7B/K7/8 b - - 10 6",
-          "coachText": "One more shift. Play Bh3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to h3, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Bh3 to demonstrate one clear route.\n\nPlay Bh3.",
+          "acceptedMoves": [
+            "e6h3",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a4a5",
+            "e6b3",
+            "e6c4",
+            "e6d5",
+            "e6f5",
+            "e6f7",
+            "e6g4",
+            "e6g8"
+          ]
         },
         {
           "ply": 12,
@@ -2387,7 +3898,20 @@
           "moveUci": "h3g4",
           "fenBefore": "8/2k5/8/8/P7/7B/K7/8 w - - 11 7",
           "fenAfter": "8/2k5/8/8/P5B1/8/K7/8 b - - 12 7",
-          "coachText": "Continuing to reposition. Play Bg4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g4, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the win; this line uses Bg4 to demonstrate one clear route.\n\nPlay Bg4.",
+          "acceptedMoves": [
+            "h3g4",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a4a5",
+            "h3e6",
+            "h3f1",
+            "h3f5",
+            "h3g2"
+          ]
         },
         {
           "ply": 14,
@@ -2404,7 +3928,22 @@
           "moveUci": "g4f5",
           "fenBefore": "8/1k6/8/8/P5B1/8/K7/8 w - - 13 8",
           "fenAfter": "8/1k6/8/5B2/P7/8/K7/8 b - - 14 8",
-          "coachText": "One more shift. Play Bf5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f5, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the win; this line uses Bf5 to demonstrate one clear route.\n\nPlay Bf5.",
+          "acceptedMoves": [
+            "g4f5",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "g4d1",
+            "g4d7",
+            "g4e2",
+            "g4e6",
+            "g4f3",
+            "g4h3",
+            "g4h5"
+          ]
         },
         {
           "ply": 16,
@@ -2421,7 +3960,24 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/2k5/5B2/P7/8/K7/8 w - - 15 9",
           "fenAfter": "8/8/2k5/5B2/P7/K7/8/8 b - - 16 9",
-          "coachText": "Continuing to march the king. Play Ka3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the win; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "f5b1",
+            "f5c2",
+            "f5c8",
+            "f5d3",
+            "f5e4",
+            "f5e6",
+            "f5g4",
+            "f5g6",
+            "f5h3",
+            "f5h7"
+          ]
         },
         {
           "ply": 18,
@@ -2438,7 +3994,23 @@
           "moveUci": "f5b1",
           "fenBefore": "8/2k5/8/5B2/P7/K7/8/8 w - - 17 10",
           "fenAfter": "8/2k5/8/8/P7/K7/8/1B6 b - - 18 10",
-          "coachText": "Repositioning once more, closing in. Play Bb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b1, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Bb1 to demonstrate one clear route.\n\nPlay Bb1.",
+          "acceptedMoves": [
+            "f5b1",
+            "a3a2",
+            "a3b2",
+            "a3b3",
+            "a3b4",
+            "a4a5",
+            "f5c2",
+            "f5d3",
+            "f5e4",
+            "f5e6",
+            "f5g4",
+            "f5g6",
+            "f5h3",
+            "f5h7"
+          ]
         },
         {
           "ply": 20,
@@ -2616,9 +4188,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b8-light-squared-3",
-      "name": "Level 11 — The Steady Corner Conversion",
-      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b8 — light-squared bishop is win",
+      "name": "Level 11 \u2014 The Steady Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king b8.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b8 \u2014 light-squared bishop is win",
       "startFen": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2630,7 +4202,20 @@
           "moveUci": "a3a4",
           "fenBefore": "1k6/8/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "1k6/8/8/8/P7/8/8/K2B4 b - - 0 1",
-          "coachText": "Pushing the pawn forward right away. Play a4."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Advance the pawn to a4, making progress while the verified result remains intact. 11 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -2647,7 +4232,19 @@
           "moveUci": "d1f3",
           "fenBefore": "2k5/8/8/8/P7/8/8/K2B4 w - - 1 2",
           "fenAfter": "2k5/8/8/8/P7/5B2/8/K7 b - - 2 2",
-          "coachText": "Repositioning the bishop toward the corner. Play Bf3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f3, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Bf3 to demonstrate one clear route.\n\nPlay Bf3.",
+          "acceptedMoves": [
+            "d1f3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a4a5",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 4,
@@ -2664,7 +4261,23 @@
           "moveUci": "f3a8",
           "fenBefore": "8/3k4/8/8/P7/5B2/8/K7 w - - 3 3",
           "fenAfter": "B7/3k4/8/8/P7/8/8/K7 b - - 4 3",
-          "coachText": "One more shift. Play Ba8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a8, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Ba8 to demonstrate one clear route.\n\nPlay Ba8.",
+          "acceptedMoves": [
+            "f3a8",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a4a5",
+            "f3b7",
+            "f3d1",
+            "f3d5",
+            "f3e2",
+            "f3e4",
+            "f3g2",
+            "f3g4",
+            "f3h1",
+            "f3h5"
+          ]
         },
         {
           "ply": 6,
@@ -2681,7 +4294,18 @@
           "moveUci": "a1a2",
           "fenBefore": "B7/2k5/8/8/P7/8/8/K7 w - - 5 4",
           "fenAfter": "B7/2k5/8/8/P7/8/K7/8 b - - 6 4",
-          "coachText": "Bringing the king across. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a4a5",
+            "a8d5",
+            "a8e4",
+            "a8f3",
+            "a8g2",
+            "a8h1"
+          ]
         },
         {
           "ply": 8,
@@ -2698,7 +4322,22 @@
           "moveUci": "a2b2",
           "fenBefore": "B2k4/8/8/8/P7/8/K7/8 w - - 7 5",
           "fenAfter": "B2k4/8/8/8/P7/8/1K6/8 b - - 8 5",
-          "coachText": "One more step. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b3",
+            "a4a5",
+            "a8b7",
+            "a8c6",
+            "a8d5",
+            "a8e4",
+            "a8f3",
+            "a8g2",
+            "a8h1"
+          ]
         },
         {
           "ply": 10,
@@ -2715,7 +4354,25 @@
           "moveUci": "a4a5",
           "fenBefore": "B3k3/8/8/8/P7/8/1K6/8 w - - 9 6",
           "fenAfter": "B3k3/8/8/P7/8/8/1K6/8 b - - 0 6",
-          "coachText": "The pawn advances further. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 16 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a8b7",
+            "a8c6",
+            "a8d5",
+            "a8e4",
+            "a8f3",
+            "a8g2",
+            "a8h1",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 12,
@@ -2732,7 +4389,25 @@
           "moveUci": "a8b7",
           "fenBefore": "B2k4/8/8/P7/8/8/1K6/8 w - - 1 7",
           "fenAfter": "3k4/1B6/8/P7/8/8/1K6/8 b - - 2 7",
-          "coachText": "Repositioning the bishop. Play Bb7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b7, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the win; this line uses Bb7 to demonstrate one clear route.\n\nPlay Bb7.",
+          "acceptedMoves": [
+            "a8b7",
+            "a5a6",
+            "a8c6",
+            "a8d5",
+            "a8e4",
+            "a8f3",
+            "a8g2",
+            "a8h1",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 14,
@@ -2749,7 +4424,25 @@
           "moveUci": "b7g2",
           "fenBefore": "8/1B1k4/8/P7/8/8/1K6/8 w - - 3 8",
           "fenAfter": "8/3k4/8/P7/8/8/1K4B1/8 b - - 4 8",
-          "coachText": "One more shift. Play Bg2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g2, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the win; this line uses Bg2 to demonstrate one clear route.\n\nPlay Bg2.",
+          "acceptedMoves": [
+            "b7g2",
+            "a5a6",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "b7a6",
+            "b7a8",
+            "b7d5",
+            "b7e4",
+            "b7f3",
+            "b7h1"
+          ]
         },
         {
           "ply": 16,
@@ -2766,7 +4459,27 @@
           "moveUci": "b2c3",
           "fenBefore": "4k3/8/8/P7/8/8/1K4B1/8 w - - 5 9",
           "fenAfter": "4k3/8/8/P7/8/2K5/6B1/8 b - - 6 9",
-          "coachText": "Continuing to march the king. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 18 moves preserve the win; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a5a6",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "g2a8",
+            "g2b7",
+            "g2c6",
+            "g2d5",
+            "g2e4",
+            "g2f1",
+            "g2f3",
+            "g2h1",
+            "g2h3"
+          ]
         },
         {
           "ply": 18,
@@ -2783,7 +4496,27 @@
           "moveUci": "a5a6",
           "fenBefore": "3k4/8/8/P7/8/2K5/6B1/8 w - - 7 10",
           "fenAfter": "3k4/8/P7/8/8/2K5/6B1/8 b - - 0 10",
-          "coachText": "The pawn keeps rolling. Play a6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a6, making progress while the verified result remains intact. 18 moves preserve the win; this line uses a6 to demonstrate one clear route.\n\nPlay a6.",
+          "acceptedMoves": [
+            "a5a6",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "g2a8",
+            "g2b7",
+            "g2c6",
+            "g2d5",
+            "g2e4",
+            "g2f1",
+            "g2f3",
+            "g2h1",
+            "g2h3"
+          ]
         },
         {
           "ply": 20,
@@ -2947,9 +4680,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b7-light-squared-4",
-      "name": "Level 12 — The Sharp Corner Conversion",
-      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b7 — light-squared bishop is win",
+      "name": "Level 12 \u2014 The Sharp Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king b7.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b7 \u2014 light-squared bishop is win",
       "startFen": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2961,7 +4694,20 @@
           "moveUci": "d1b3",
           "fenBefore": "8/1k6/8/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "Repositioning the bishop first. Play Bb3."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Shift the bishop to b3, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the win; this line uses Bb3 to demonstrate one clear route.\n\nPlay Bb3.",
+          "acceptedMoves": [
+            "d1b3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "d1a4",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -2978,7 +4724,22 @@
           "moveUci": "a1b1",
           "fenBefore": "2k5/8/8/8/8/PB6/8/K7 w - - 2 2",
           "fenAfter": "2k5/8/8/8/8/PB6/8/1K6 b - - 3 2",
-          "coachText": "Bringing the king across. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3c2",
+            "b3c4",
+            "b3d1",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8"
+          ]
         },
         {
           "ply": 4,
@@ -2995,7 +4756,24 @@
           "moveUci": "b3a4",
           "fenBefore": "3k4/8/8/8/8/PB6/8/1K6 w - - 4 3",
           "fenAfter": "3k4/8/8/8/B7/P7/8/1K6 b - - 5 3",
-          "coachText": "Repositioning again. Play Ba4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a4, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the win; this line uses Ba4 to demonstrate one clear route.\n\nPlay Ba4.",
+          "acceptedMoves": [
+            "b3a4",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "b1c2",
+            "b3a2",
+            "b3c2",
+            "b3c4",
+            "b3d1",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8"
+          ]
         },
         {
           "ply": 6,
@@ -3012,7 +4790,19 @@
           "moveUci": "a4b5",
           "fenBefore": "8/4k3/8/8/B7/P7/8/1K6 w - - 6 4",
           "fenAfter": "8/4k3/8/1B6/8/P7/8/1K6 b - - 7 4",
-          "coachText": "One more shift. Play Bb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b5, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Bb5 to demonstrate one clear route.\n\nPlay Bb5.",
+          "acceptedMoves": [
+            "a4b5",
+            "a4b3",
+            "a4c2",
+            "a4c6",
+            "a4d1",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "b1c2"
+          ]
         },
         {
           "ply": 8,
@@ -3029,7 +4819,23 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/1B6/8/P7/8/1K6 w - - 8 5",
           "fenAfter": "8/8/4k3/1B6/8/P7/2K5/8 b - - 9 5",
-          "coachText": "Continuing to march the king. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the win; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "b5a4",
+            "b5a6",
+            "b5c4",
+            "b5c6",
+            "b5d3",
+            "b5e2",
+            "b5e8",
+            "b5f1"
+          ]
         },
         {
           "ply": 10,
@@ -3046,7 +4852,27 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1B3k2/8/P7/2K5/8 w - - 10 6",
           "fenAfter": "8/8/8/1B3k2/P7/8/2K5/8 b - - 0 6",
-          "coachText": "Pushing the pawn forward. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 18 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "b5a4",
+            "b5a6",
+            "b5c4",
+            "b5c6",
+            "b5d3",
+            "b5d7",
+            "b5e2",
+            "b5e8",
+            "b5f1",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 12,
@@ -3063,7 +4889,26 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/1B2k3/P7/8/2K5/8 w - - 1 7",
           "fenAfter": "8/8/8/1B2k3/P7/3K4/8/8 b - - 2 7",
-          "coachText": "Continuing. Play Kd3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d3, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the win; this line uses Kd3 to demonstrate one clear route.\n\nPlay Kd3.",
+          "acceptedMoves": [
+            "c2d3",
+            "a4a5",
+            "b5a6",
+            "b5c4",
+            "b5c6",
+            "b5d3",
+            "b5d7",
+            "b5e2",
+            "b5e8",
+            "b5f1",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2"
+          ]
         },
         {
           "ply": 14,
@@ -3080,7 +4925,19 @@
           "moveUci": "b5e8",
           "fenBefore": "8/8/8/1B1k4/P7/3K4/8/8 w - - 3 8",
           "fenAfter": "4B3/8/8/3k4/P7/3K4/8/8 b - - 4 8",
-          "coachText": "Repositioning the bishop. Play Be8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e8, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Be8 to demonstrate one clear route.\n\nPlay Be8.",
+          "acceptedMoves": [
+            "b5e8",
+            "a4a5",
+            "b5a6",
+            "b5c4",
+            "b5d7",
+            "d3c2",
+            "d3c3",
+            "d3d2",
+            "d3e2",
+            "d3e3"
+          ]
         },
         {
           "ply": 16,
@@ -3097,7 +4954,22 @@
           "moveUci": "d3e3",
           "fenBefore": "4B3/8/3k4/8/P7/3K4/8/8 w - - 5 9",
           "fenAfter": "4B3/8/3k4/8/P7/4K3/8/8 b - - 6 9",
-          "coachText": "Continuing to march the king. Play Ke3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on e3, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Ke3 to demonstrate one clear route.\n\nPlay Ke3.",
+          "acceptedMoves": [
+            "d3e3",
+            "a4a5",
+            "d3c2",
+            "d3c3",
+            "d3c4",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e4",
+            "e8b5",
+            "e8f7",
+            "e8g6",
+            "e8h5"
+          ]
         },
         {
           "ply": 18,
@@ -3114,7 +4986,21 @@
           "moveUci": "e3e2",
           "fenBefore": "4B3/8/8/3k4/P7/4K3/8/8 w - - 7 10",
           "fenAfter": "4B3/8/8/3k4/P7/8/4K3/8 b - - 8 10",
-          "coachText": "One more step, closing in. Play Ke2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on e2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Ke2 to demonstrate one clear route.\n\nPlay Ke2.",
+          "acceptedMoves": [
+            "e3e2",
+            "a4a5",
+            "e3d2",
+            "e3d3",
+            "e3f2",
+            "e3f3",
+            "e3f4",
+            "e8b5",
+            "e8d7",
+            "e8f7",
+            "e8g6",
+            "e8h5"
+          ]
         },
         {
           "ply": 20,
@@ -3299,9 +5185,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-a6-light-squared-5",
-      "name": "Level 13 — The Long Corner Conversion",
-      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
-      "distinctnessNote": "a3 pawn, king a1 vs king a6 — light-squared bishop is win",
+      "name": "Level 13 \u2014 The Long Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king a6.",
+      "distinctnessNote": "a3 pawn, king a1 vs king a6 \u2014 light-squared bishop is win",
       "startFen": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -3313,7 +5199,20 @@
           "moveUci": "d1e2",
           "fenBefore": "8/8/k7/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/k7/8/8/P7/4B3/K7 b - - 1 1",
-          "coachText": "Check right away. Play Be2+."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Give check, forcing an immediate king response and gaining time for the plan. 11 moves preserve the win; this line uses Be2+ to demonstrate one clear route.\n\nPlay Be2+.",
+          "acceptedMoves": [
+            "d1e2",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -3330,7 +5229,20 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/P7/4B3/K7 w - - 2 2",
           "fenAfter": "8/8/1k6/8/P7/8/4B3/K7 b - - 0 2",
-          "coachText": "Pushing the pawn forward. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 11 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 4,
@@ -3347,7 +5259,21 @@
           "moveUci": "a1b2",
           "fenBefore": "8/k7/8/8/P7/8/4B3/K7 w - - 1 3",
           "fenAfter": "8/k7/8/8/P7/8/1K2B3/8 b - - 2 3",
-          "coachText": "Bringing the king across. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1a2",
+            "a1b1",
+            "a4a5",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 6,
@@ -3364,7 +5290,27 @@
           "moveUci": "a4a5",
           "fenBefore": "1k6/8/8/8/P7/8/1K2B3/8 w - - 3 4",
           "fenAfter": "1k6/8/8/P7/8/8/1K2B3/8 b - - 0 4",
-          "coachText": "The pawn advances further. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 18 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "e2a6",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 8,
@@ -3381,7 +5327,22 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/P7/8/8/1K2B3/8 w - - 1 5",
           "fenAfter": "8/1k6/8/P7/8/K7/4B3/8 b - - 2 5",
-          "coachText": "Continuing to march the king. Play Ka3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "b2a3",
+            "a5a6",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "e2b5",
+            "e2c4",
+            "e2d3",
+            "e2f1"
+          ]
         },
         {
           "ply": 10,
@@ -3398,7 +5359,19 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/P7/8/K7/4B3/8 w - - 3 6",
           "fenAfter": "8/8/2k5/P7/K7/8/4B3/8 b - - 4 6",
-          "coachText": "One more step. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the win; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a3a2",
+            "a3b2",
+            "a3b3",
+            "a3b4",
+            "a5a6",
+            "e2a6",
+            "e2c4",
+            "e2d3",
+            "e2f1"
+          ]
         },
         {
           "ply": 12,
@@ -3415,7 +5388,21 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P1k5/K7/8/4B3/8 w - - 5 7",
           "fenAfter": "8/8/P7/2k5/K7/8/4B3/8 b - - 0 7",
-          "coachText": "The pawn keeps rolling, right up to the 6th. Play a6."
+          "coachText": "The pawn keeps rolling, right up to the 6th. Play a6.",
+          "acceptedMoves": [
+            "a5a6",
+            "a4a3",
+            "a4b3",
+            "e2a6",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 14,
@@ -3432,7 +5419,23 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/8/K2k4/8/4B3/8 w - - 1 8",
           "fenAfter": "8/P7/8/8/K2k4/8/4B3/8 b - - 0 8",
-          "coachText": "And onward to the 7th — one step from queening. Play a7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a7, making progress while the verified result remains intact. 14 moves preserve the win; this line uses a7 to demonstrate one clear route.\n\nPlay a7.",
+          "acceptedMoves": [
+            "a6a7",
+            "a4a3",
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "e2b5",
+            "e2c4",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 16,
@@ -3449,7 +5452,25 @@
           "moveUci": "e2c4",
           "fenBefore": "8/P7/8/8/K7/4k3/4B3/8 w - - 1 9",
           "fenAfter": "8/P7/8/8/K1B5/4k3/8/8 b - - 2 9",
-          "coachText": "Repositioning the bishop to help finish. Play Bc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to c4, maintaining long-range control of the pawn\u2019s route and key diagonals. 16 moves preserve the win; this line uses Bc4 to demonstrate one clear route.\n\nPlay Bc4.",
+          "acceptedMoves": [
+            "e2c4",
+            "a4a3",
+            "a4a5",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "a7a8q",
+            "a7a8r",
+            "e2a6",
+            "e2b5",
+            "e2d1",
+            "e2d3",
+            "e2f1",
+            "e2f3",
+            "e2g4",
+            "e2h5"
+          ]
         },
         {
           "ply": 18,
@@ -3466,7 +5487,27 @@
           "moveUci": "a4b3",
           "fenBefore": "8/P7/8/8/K1Bk4/8/8/8 w - - 3 10",
           "fenAfter": "8/P7/8/8/2Bk4/1K6/8/8 b - - 4 10",
-          "coachText": "One more step for the king, closing in on the win. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 18 moves preserve the win; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "a4b3",
+            "a4a3",
+            "a4a5",
+            "a4b4",
+            "a4b5",
+            "a7a8q",
+            "a7a8r",
+            "c4a2",
+            "c4a6",
+            "c4b3",
+            "c4b5",
+            "c4d3",
+            "c4d5",
+            "c4e2",
+            "c4e6",
+            "c4f1",
+            "c4f7",
+            "c4g8"
+          ]
         },
         {
           "ply": 20,
@@ -3644,9 +5685,9 @@
     },
     {
       "id": "win-a3-pawn-king-a1-vs-king-b6-light-squared-6",
-      "name": "Level 14 — The Short Corner Conversion",
-      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
-      "distinctnessNote": "a3 pawn, king a1 vs king b6 — light-squared bishop is win",
+      "name": "Level 14 \u2014 The Short Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a1, bishop d1, pawn a3 against king b6.",
+      "distinctnessNote": "a3 pawn, king a1 vs king b6 \u2014 light-squared bishop is win",
       "startFen": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -3658,7 +5699,20 @@
           "moveUci": "d1b3",
           "fenBefore": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
           "fenAfter": "8/8/1k6/8/8/PB6/8/K7 b - - 1 1",
-          "coachText": "Repositioning the bishop first. Play Bb3."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Shift the bishop to b3, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the win; this line uses Bb3 to demonstrate one clear route.\n\nPlay Bb3.",
+          "acceptedMoves": [
+            "d1b3",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a3a4",
+            "d1a4",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -3675,7 +5729,21 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/k7/8/PB6/8/K7 w - - 2 2",
           "fenAfter": "8/8/8/k7/P7/1B6/8/K7 b - - 0 2",
-          "coachText": "Pushing the pawn forward. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 12 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "b3a2",
+            "b3c2",
+            "b3c4",
+            "b3d1",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8"
+          ]
         },
         {
           "ply": 4,
@@ -3692,7 +5760,20 @@
           "moveUci": "b3d1",
           "fenBefore": "8/8/1k6/8/P7/1B6/8/K7 w - - 1 3",
           "fenAfter": "8/8/1k6/8/P7/8/8/K2B4 b - - 2 3",
-          "coachText": "Repositioning again. Play Bd1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d1, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the win; this line uses Bd1 to demonstrate one clear route.\n\nPlay Bd1.",
+          "acceptedMoves": [
+            "b3d1",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "b3a2",
+            "b3c2",
+            "b3c4",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8"
+          ]
         },
         {
           "ply": 6,
@@ -3709,7 +5790,18 @@
           "moveUci": "a1a2",
           "fenBefore": "8/1k6/8/8/P7/8/8/K2B4 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/8/K7/3B4 b - - 4 4",
-          "coachText": "Bringing the king across. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 8,
@@ -3726,7 +5818,21 @@
           "moveUci": "a4a5",
           "fenBefore": "k7/8/8/8/P7/8/K7/3B4 w - - 5 5",
           "fenAfter": "k7/8/8/P7/8/8/K7/3B4 b - - 0 5",
-          "coachText": "The pawn advances further. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 12 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a2a1",
+            "a2a3",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 10,
@@ -3743,7 +5849,12 @@
           "moveUci": "a2a3",
           "fenBefore": "8/1k6/8/P7/8/8/K7/3B4 w - - 1 6",
           "fenAfter": "8/1k6/8/P7/8/K7/8/3B4 b - - 2 6",
-          "coachText": "Continuing to march the king. Play Ka3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 3 moves preserve the win; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2b3",
+            "d1e2"
+          ]
         },
         {
           "ply": 12,
@@ -3760,7 +5871,22 @@
           "moveUci": "d1a4",
           "fenBefore": "1k6/8/8/P7/8/K7/8/3B4 w - - 3 7",
           "fenAfter": "1k6/8/8/P7/B7/K7/8/8 b - - 4 7",
-          "coachText": "Repositioning the bishop. Play Ba4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a4, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the win; this line uses Ba4 to demonstrate one clear route.\n\nPlay Ba4.",
+          "acceptedMoves": [
+            "d1a4",
+            "a3a2",
+            "a3a4",
+            "a3b2",
+            "a3b3",
+            "a3b4",
+            "a5a6",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 14,
@@ -3777,7 +5903,19 @@
           "moveUci": "a4d1",
           "fenBefore": "8/2k5/8/P7/B7/K7/8/8 w - - 5 8",
           "fenAfter": "8/2k5/8/P7/8/K7/8/3B4 b - - 6 8",
-          "coachText": "One more shift. Play Bd1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d1, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Bd1 to demonstrate one clear route.\n\nPlay Bd1.",
+          "acceptedMoves": [
+            "a4d1",
+            "a3a2",
+            "a3b2",
+            "a3b3",
+            "a3b4",
+            "a4b3",
+            "a4b5",
+            "a4c2",
+            "a4e8",
+            "a5a6"
+          ]
         },
         {
           "ply": 16,
@@ -3794,7 +5932,22 @@
           "moveUci": "a3b2",
           "fenBefore": "8/8/3k4/P7/8/K7/8/3B4 w - - 7 9",
           "fenAfter": "8/8/3k4/P7/8/8/1K6/3B4 b - - 8 9",
-          "coachText": "Continuing to march the king. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 13 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a3b2",
+            "a3a2",
+            "a3a4",
+            "a3b3",
+            "a3b4",
+            "a5a6",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 18,
@@ -3811,7 +5964,25 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/4k3/P7/8/8/1K6/3B4 w - - 9 10",
           "fenAfter": "8/8/4k3/P7/8/8/K7/3B4 b - - 10 10",
-          "coachText": "One more step, closing in. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 16 moves preserve the win; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "b2a2",
+            "a5a6",
+            "b2a1",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 20,
@@ -3996,9 +6167,9 @@
     },
     {
       "id": "win-a3-pawn-king-a2-vs-king-a8-light-squared-7",
-      "name": "Level 15 — The Central Corner Conversion",
-      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
-      "distinctnessNote": "a3 pawn, king a2 vs king a8 — light-squared bishop is win",
+      "name": "Level 15 \u2014 The Central Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a2, bishop d1, pawn a3 against king a8.",
+      "distinctnessNote": "a3 pawn, king a2 vs king a8 \u2014 light-squared bishop is win",
       "startFen": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -4010,7 +6181,21 @@
           "moveUci": "a2b2",
           "fenBefore": "k7/8/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "k7/8/8/8/8/P7/1K6/3B4 b - - 1 1",
-          "coachText": "Bringing the king in first. Play Kb2."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2b1",
+            "a2b3",
+            "a3a4",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -4027,7 +6212,24 @@
           "moveUci": "b2c2",
           "fenBefore": "8/1k6/8/8/8/P7/1K6/3B4 w - - 2 2",
           "fenAfter": "8/1k6/8/8/8/P7/2K5/3B4 b - - 3 2",
-          "coachText": "One more step. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the win; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b2c2",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c3",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 4,
@@ -4044,7 +6246,21 @@
           "moveUci": "c2b2",
           "fenBefore": "8/k7/8/8/8/P7/2K5/3B4 w - - 4 3",
           "fenAfter": "8/k7/8/8/8/P7/1K6/3B4 b - - 5 3",
-          "coachText": "Continuing. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "a3a4",
+            "c2b1",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d2",
+            "c2d3",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 6,
@@ -4061,7 +6277,24 @@
           "moveUci": "a3a4",
           "fenBefore": "1k6/8/8/8/8/P7/1K6/3B4 w - - 6 4",
           "fenAfter": "1k6/8/8/8/P7/8/1K6/3B4 b - - 0 4",
-          "coachText": "Pushing the pawn forward. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 15 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3",
+            "d1a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 8,
@@ -4078,7 +6311,24 @@
           "moveUci": "b2c1",
           "fenBefore": "k7/8/8/8/P7/8/1K6/3B4 w - - 1 5",
           "fenAfter": "k7/8/8/8/P7/8/8/2KB4 b - - 2 5",
-          "coachText": "Continuing to march the king. Play Kc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 15 moves preserve the win; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "b2c1",
+            "a4a5",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 10,
@@ -4095,7 +6345,20 @@
           "moveUci": "d1g4",
           "fenBefore": "1k6/8/8/8/P7/8/8/2KB4 w - - 3 6",
           "fenAfter": "1k6/8/8/8/P5B1/8/8/2K5 b - - 4 6",
-          "coachText": "Repositioning the bishop to help. Play Bg4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to g4, maintaining long-range control of the pawn\u2019s route and key diagonals. 11 moves preserve the win; this line uses Bg4 to demonstrate one clear route.\n\nPlay Bg4.",
+          "acceptedMoves": [
+            "d1g4",
+            "a4a5",
+            "c1b1",
+            "c1b2",
+            "c1c2",
+            "c1d2",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1h5"
+          ]
         },
         {
           "ply": 12,
@@ -4112,7 +6375,22 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/P5B1/8/8/2K5 w - - 5 7",
           "fenAfter": "8/2k5/8/P7/6B1/8/8/2K5 b - - 0 7",
-          "coachText": "The pawn advances further. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 13 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "c1b1",
+            "c1b2",
+            "c1c2",
+            "c1d1",
+            "c1d2",
+            "g4d1",
+            "g4e2",
+            "g4e6",
+            "g4f3",
+            "g4f5",
+            "g4h3",
+            "g4h5"
+          ]
         },
         {
           "ply": 14,
@@ -4129,7 +6407,23 @@
           "moveUci": "c1d2",
           "fenBefore": "1k6/8/8/P7/6B1/8/8/2K5 w - - 1 8",
           "fenAfter": "1k6/8/8/P7/6B1/8/3K4/8 b - - 2 8",
-          "coachText": "Continuing to march the king. Play Kd2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d2, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the win; this line uses Kd2 to demonstrate one clear route.\n\nPlay Kd2.",
+          "acceptedMoves": [
+            "c1d2",
+            "a5a6",
+            "c1b1",
+            "c1b2",
+            "c1c2",
+            "c1d1",
+            "g4d1",
+            "g4d7",
+            "g4e2",
+            "g4e6",
+            "g4f3",
+            "g4f5",
+            "g4h3",
+            "g4h5"
+          ]
         },
         {
           "ply": 16,
@@ -4146,7 +6440,24 @@
           "moveUci": "g4f5",
           "fenBefore": "8/2k5/8/P7/6B1/8/3K4/8 w - - 3 9",
           "fenAfter": "8/2k5/8/P4B2/8/8/3K4/8 b - - 4 9",
-          "coachText": "Repositioning the bishop again. Play Bf5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to f5, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the win; this line uses Bf5 to demonstrate one clear route.\n\nPlay Bf5.",
+          "acceptedMoves": [
+            "g4f5",
+            "a5a6",
+            "d2c1",
+            "d2c2",
+            "d2c3",
+            "d2d1",
+            "d2d3",
+            "d2e1",
+            "d2e3",
+            "g4d1",
+            "g4e2",
+            "g4e6",
+            "g4f3",
+            "g4h3",
+            "g4h5"
+          ]
         },
         {
           "ply": 18,
@@ -4163,7 +6474,28 @@
           "moveUci": "f5e6",
           "fenBefore": "1k6/8/8/P4B2/8/8/3K4/8 w - - 5 10",
           "fenAfter": "1k6/8/4B3/P7/8/8/3K4/8 b - - 6 10",
-          "coachText": "One more shift, closing in on the win. Play Be6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e6, maintaining long-range control of the pawn\u2019s route and key diagonals. 19 moves preserve the win; this line uses Be6 to demonstrate one clear route.\n\nPlay Be6.",
+          "acceptedMoves": [
+            "f5e6",
+            "a5a6",
+            "d2c1",
+            "d2c2",
+            "d2c3",
+            "d2d1",
+            "d2d3",
+            "d2e1",
+            "d2e2",
+            "d2e3",
+            "f5b1",
+            "f5c2",
+            "f5d3",
+            "f5d7",
+            "f5e4",
+            "f5g4",
+            "f5g6",
+            "f5h3",
+            "f5h7"
+          ]
         },
         {
           "ply": 20,
@@ -4313,9 +6645,9 @@
     },
     {
       "id": "win-a3-pawn-king-a2-vs-king-a7-light-squared-8",
-      "name": "Level 16 — The Flanking Corner Conversion",
-      "techniqueSummary": "Go around the side instead of straight through the middle.",
-      "distinctnessNote": "a3 pawn, king a2 vs king a7 — light-squared bishop is win",
+      "name": "Level 16 \u2014 The Flanking Corner Conversion",
+      "techniqueSummary": "White to move: White must force the win with king a2, bishop d1, pawn a3 against king a7.",
+      "distinctnessNote": "a3 pawn, king a2 vs king a7 \u2014 light-squared bishop is win",
       "startFen": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -4327,7 +6659,21 @@
           "moveUci": "d1a4",
           "fenBefore": "8/k7/8/8/8/P7/K7/3B4 w - - 0 1",
           "fenAfter": "8/k7/8/8/B7/P7/K7/8 b - - 1 1",
-          "coachText": "Repositioning the bishop first. Play Ba4."
+          "coachText": "Judge the ending by whether the bishop controls the rook pawn\u2019s promotion corner. Shift the bishop to a4, maintaining long-range control of the pawn\u2019s route and key diagonals. 12 moves preserve the win; this line uses Ba4 to demonstrate one clear route.\n\nPlay Ba4.",
+          "acceptedMoves": [
+            "d1a4",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "d1b3",
+            "d1c2",
+            "d1e2",
+            "d1f3",
+            "d1g4",
+            "d1h5"
+          ]
         },
         {
           "ply": 2,
@@ -4344,7 +6690,19 @@
           "moveUci": "a4e8",
           "fenBefore": "8/1k6/8/8/B7/P7/K7/8 w - - 2 2",
           "fenAfter": "4B3/1k6/8/8/8/P7/K7/8 b - - 3 2",
-          "coachText": "One more shift. Play Be8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e8, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Be8 to demonstrate one clear route.\n\nPlay Be8.",
+          "acceptedMoves": [
+            "a4e8",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a4b3",
+            "a4b5",
+            "a4c2",
+            "a4d1",
+            "a4d7"
+          ]
         },
         {
           "ply": 4,
@@ -4361,7 +6719,19 @@
           "moveUci": "e8a4",
           "fenBefore": "4B3/2k5/8/8/8/P7/K7/8 w - - 4 3",
           "fenAfter": "8/2k5/8/8/B7/P7/K7/8 b - - 5 3",
-          "coachText": "Repositioning again. Play Ba4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a4, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Ba4 to demonstrate one clear route.\n\nPlay Ba4.",
+          "acceptedMoves": [
+            "e8a4",
+            "a2a1",
+            "a2b1",
+            "a2b2",
+            "a2b3",
+            "a3a4",
+            "e8b5",
+            "e8f7",
+            "e8g6",
+            "e8h5"
+          ]
         },
         {
           "ply": 6,
@@ -4378,7 +6748,18 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/1k6/8/B7/P7/K7/8 w - - 6 4",
           "fenAfter": "8/8/1k6/8/B7/P7/8/1K6 b - - 7 4",
-          "coachText": "Bringing the king across. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a2b1",
+            "a2a1",
+            "a2b2",
+            "a2b3",
+            "a4b3",
+            "a4c2",
+            "a4d1",
+            "a4d7",
+            "a4e8"
+          ]
         },
         {
           "ply": 8,
@@ -4395,7 +6776,19 @@
           "moveUci": "a4d7",
           "fenBefore": "8/8/8/2k5/B7/P7/8/1K6 w - - 8 5",
           "fenAfter": "8/3B4/8/2k5/8/P7/8/1K6 b - - 9 5",
-          "coachText": "Repositioning the bishop once more. Play Bd7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to d7, maintaining long-range control of the pawn\u2019s route and key diagonals. 10 moves preserve the win; this line uses Bd7 to demonstrate one clear route.\n\nPlay Bd7.",
+          "acceptedMoves": [
+            "a4d7",
+            "a4b3",
+            "a4c2",
+            "a4d1",
+            "a4e8",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "b1c2"
+          ]
         },
         {
           "ply": 10,
@@ -4412,7 +6805,22 @@
           "moveUci": "d7e8",
           "fenBefore": "8/3B4/1k6/8/8/P7/8/1K6 w - - 10 6",
           "fenAfter": "4B3/8/1k6/8/8/P7/8/1K6 b - - 11 6",
-          "coachText": "One more shift. Play Be8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to e8, maintaining long-range control of the pawn\u2019s route and key diagonals. 13 moves preserve the win; this line uses Be8 to demonstrate one clear route.\n\nPlay Be8.",
+          "acceptedMoves": [
+            "d7e8",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "b1c2",
+            "d7a4",
+            "d7c8",
+            "d7e6",
+            "d7f5",
+            "d7g4",
+            "d7h3"
+          ]
         },
         {
           "ply": 12,
@@ -4429,7 +6837,21 @@
           "moveUci": "b1c2",
           "fenBefore": "4B3/8/k7/8/8/P7/8/1K6 w - - 12 7",
           "fenAfter": "4B3/8/k7/8/8/P7/2K5/8 b - - 13 7",
-          "coachText": "Continuing to march the king. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 12 moves preserve the win; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1",
+            "e8a4",
+            "e8c6",
+            "e8d7",
+            "e8f7",
+            "e8g6",
+            "e8h5"
+          ]
         },
         {
           "ply": 14,
@@ -4446,7 +6868,24 @@
           "moveUci": "e8a4",
           "fenBefore": "4B3/1k6/8/8/8/P7/2K5/8 w - - 14 8",
           "fenAfter": "8/1k6/8/8/B7/P7/2K5/8 b - - 15 8",
-          "coachText": "Repositioning again. Play Ba4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to a4, maintaining long-range control of the pawn\u2019s route and key diagonals. 15 moves preserve the win; this line uses Ba4 to demonstrate one clear route.\n\nPlay Ba4.",
+          "acceptedMoves": [
+            "e8a4",
+            "a3a4",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3",
+            "e8b5",
+            "e8d7",
+            "e8f7",
+            "e8g6",
+            "e8h5"
+          ]
         },
         {
           "ply": 16,
@@ -4463,7 +6902,20 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/1k6/8/B7/P7/2K5/8 w - - 16 9",
           "fenAfter": "8/8/1k6/8/B7/P7/1K6/8 b - - 17 9",
-          "coachText": "Continuing to march the king. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 11 moves preserve the win; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "a4b3",
+            "a4d7",
+            "a4e8",
+            "c2b1",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 18,
@@ -4480,7 +6932,23 @@
           "moveUci": "a4b5",
           "fenBefore": "8/k7/8/8/B7/P7/1K6/8 w - - 18 10",
           "fenAfter": "8/k7/8/1B6/8/P7/1K6/8 b - - 19 10",
-          "coachText": "One more shift, closing in on the win. Play Bb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Shift the bishop to b5, maintaining long-range control of the pawn\u2019s route and key diagonals. 14 moves preserve the win; this line uses Bb5 to demonstrate one clear route.\n\nPlay Bb5.",
+          "acceptedMoves": [
+            "a4b5",
+            "a4b3",
+            "a4c2",
+            "a4c6",
+            "a4d1",
+            "a4d7",
+            "a4e8",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 20,

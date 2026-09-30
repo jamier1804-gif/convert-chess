@@ -2,13 +2,13 @@
   "id": "queen-vs-rook",
   "trackId": "queen-and-fortress-endgames",
   "title": "Queen vs Rook",
-  "description": "Winning the rook against a lone king and rook — one of the longest basic techniques in chess.",
+  "description": "Winning the rook against a lone king and rook \u2014 one of the longest basic techniques in chess.",
   "lines": [
     {
       "id": "rook-cut-off-from-its-king",
-      "name": "Level 1 — Rook Cut Off From Its King",
-      "techniqueSummary": "The rook is cut off from its own king — the fastest of the winning setups.",
-      "distinctnessNote": "Rook Cut Off From Its King — the rook is won in 2 moves (3 plies), verified safely under the 50-move rule.",
+      "name": "Level 1 \u2014 Rook Cut Off From Its King",
+      "techniqueSummary": "The rook is cut off from its own king \u2014 the fastest of the winning setups.",
+      "distinctnessNote": "Rook Cut Off From Its King \u2014 the rook is won in 2 moves (3 plies), verified safely under the 50-move rule.",
       "startFen": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -20,7 +20,25 @@
           "moveUci": "h8e8",
           "fenBefore": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
           "fenAfter": "4Q3/8/6k1/3K4/r7/8/8/8 b - - 1 1",
-          "coachText": "Welcome to Queen vs Rook — one of the longest, trickiest basic techniques in chess: winning a lone rook with just a lone queen by using checks to separate the rook from its own king until it can no longer be defended. Here the rook's already stranded, so it's simple. Play Qe8+."
+          "coachText": "Welcome to Queen vs Rook. Give check, forcing an immediate king response and gaining time for the plan. 16 moves preserve the win; this line uses Qe8+ to demonstrate one clear route.\n\nPlay Qe8+.",
+          "acceptedMoves": [
+            "h8e8",
+            "d5c5",
+            "d5c6",
+            "d5d6",
+            "d5e5",
+            "d5e6",
+            "h8b2",
+            "h8b8",
+            "h8c3",
+            "h8c8",
+            "h8d8",
+            "h8f8",
+            "h8g8",
+            "h8h1",
+            "h8h2",
+            "h8h3"
+          ]
         },
         {
           "ply": 2,
@@ -37,7 +55,30 @@
           "moveUci": "e8a4",
           "fenBefore": "4Q3/8/8/3K1k2/r7/8/8/8 w - - 2 2",
           "fenAfter": "8/8/8/3K1k2/Q7/8/8/8 b - - 0 2",
-          "coachText": "With the king pushed away, the undefended rook is just there for the taking. Play Qxa4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the rook; this eliminates a concrete defensive resource. 21 moves preserve the win; this line uses Qxa4 to demonstrate one clear route.\n\nPlay Qxa4.",
+          "acceptedMoves": [
+            "e8a4",
+            "d5c5",
+            "d5c6",
+            "d5d6",
+            "e8b5",
+            "e8b8",
+            "e8c6",
+            "e8c8",
+            "e8d7",
+            "e8d8",
+            "e8e1",
+            "e8e2",
+            "e8e3",
+            "e8e5",
+            "e8e6",
+            "e8e7",
+            "e8f7",
+            "e8f8",
+            "e8g8",
+            "e8h5",
+            "e8h8"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -45,9 +86,9 @@
     },
     {
       "id": "rook-shielding-on-a-central-file",
-      "name": "Level 2 — Rook Shielding on a Central File",
-      "techniqueSummary": "The rook hides behind its king on a central file — force it into the open.",
-      "distinctnessNote": "Rook Shielding on a Central File — the rook is won in 12 moves (23 plies), verified safely under the 50-move rule.",
+      "name": "Level 2 \u2014 Rook Shielding on a Central File",
+      "techniqueSummary": "The rook hides behind its king on a central file \u2014 force it into the open.",
+      "distinctnessNote": "Rook Shielding on a Central File \u2014 the rook is won in 12 moves (23 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -59,7 +100,33 @@
           "moveUci": "c3d4",
           "fenBefore": "8/8/4k3/4r3/8/2K5/8/7Q w - - 0 1",
           "fenAfter": "8/8/4k3/4r3/3K4/8/8/7Q b - - 1 1",
-          "coachText": "Bringing the king in to help restrict the rook's options. Play Kd4."
+          "coachText": "Reduce the rook\u2019s checking room while coordinating the queen with the king. Improve the king on d4, where it controls new neighbouring squares and supports the next stage of the plan. 24 moves preserve the win; this line uses Kd4 to demonstrate one clear route.\n\nPlay Kd4.",
+          "acceptedMoves": [
+            "c3d4",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "h1a1",
+            "h1a8",
+            "h1b1",
+            "h1b7",
+            "h1c6",
+            "h1d1",
+            "h1f1",
+            "h1f3",
+            "h1g1",
+            "h1g2",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ]
         },
         {
           "ply": 2,
@@ -76,7 +143,30 @@
           "moveUci": "h1h6",
           "fenBefore": "8/8/4k3/6r1/3K4/8/8/7Q w - - 2 2",
           "fenAfter": "8/8/4k2Q/6r1/3K4/8/8/8 b - - 3 2",
-          "coachText": "Check, forcing the king to move and probing for a way to attack the rook next. Play Qh6+."
+          "coachText": "Check, forcing the king to move and probing for a way to attack the rook next. Play Qh6+.",
+          "acceptedMoves": [
+            "h1h6",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "h1a1",
+            "h1a8",
+            "h1b1",
+            "h1b7",
+            "h1c1",
+            "h1c6",
+            "h1e1",
+            "h1e4",
+            "h1f1",
+            "h1f3",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h7",
+            "h1h8"
+          ]
         },
         {
           "ply": 4,
@@ -93,7 +183,25 @@
           "moveUci": "h6f8",
           "fenBefore": "8/8/7Q/5kr1/3K4/8/8/8 w - - 4 3",
           "fenAfter": "5Q2/8/8/5kr1/3K4/8/8/8 b - - 5 3",
-          "coachText": "Another check, still hunting for the moment the rook loses its shield. Play Qf8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 16 moves preserve the win; this line uses Qf8+ to demonstrate one clear route.\n\nPlay Qf8+.",
+          "acceptedMoves": [
+            "h6f8",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d3",
+            "d4d5",
+            "d4e3",
+            "h6a6",
+            "h6b6",
+            "h6c6",
+            "h6d6",
+            "h6h1",
+            "h6h2",
+            "h6h3",
+            "h6h7",
+            "h6h8"
+          ]
         },
         {
           "ply": 6,
@@ -110,7 +218,28 @@
           "moveUci": "d4e4",
           "fenBefore": "5Q2/8/6k1/6r1/3K4/8/8/8 w - - 6 4",
           "fenAfter": "5Q2/8/6k1/6r1/4K3/8/8/8 b - - 7 4",
-          "coachText": "Continuing to march the king closer. Play Ke4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on e4, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the win; this line uses Ke4 to demonstrate one clear route.\n\nPlay Ke4.",
+          "acceptedMoves": [
+            "d4e4",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "d4e3",
+            "f8a3",
+            "f8a8",
+            "f8b8",
+            "f8c8",
+            "f8d6",
+            "f8d8",
+            "f8e7",
+            "f8e8",
+            "f8f1",
+            "f8f2",
+            "f8f3",
+            "f8f4",
+            "f8g8",
+            "f8h8"
+          ]
         },
         {
           "ply": 8,
@@ -127,7 +256,28 @@
           "moveUci": "e4f4",
           "fenBefore": "5Q2/7k/8/6r1/4K3/8/8/8 w - - 8 5",
           "fenAfter": "5Q2/7k/8/6r1/5K2/8/8/8 b - - 9 5",
-          "coachText": "One more step. Play Kf4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on f4, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the win; this line uses Kf4 to demonstrate one clear route.\n\nPlay Kf4.",
+          "acceptedMoves": [
+            "e4f4",
+            "e4d3",
+            "e4d4",
+            "e4e3",
+            "e4f3",
+            "f8a3",
+            "f8a8",
+            "f8b8",
+            "f8c8",
+            "f8d6",
+            "f8d8",
+            "f8e7",
+            "f8e8",
+            "f8f1",
+            "f8f2",
+            "f8f3",
+            "f8f4",
+            "f8f6",
+            "f8f7"
+          ]
         },
         {
           "ply": 10,
@@ -144,7 +294,17 @@
           "moveUci": "f8f7",
           "fenBefore": "5Qr1/7k/8/8/5K2/8/8/8 w - - 10 6",
           "fenAfter": "6r1/5Q1k/8/8/5K2/8/8/8 b - - 11 6",
-          "coachText": "Check, restricting the king's escape squares further. Play Qf7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 8 moves preserve the win; this line uses Qf7+ to demonstrate one clear route.\n\nPlay Qf7+.",
+          "acceptedMoves": [
+            "f8f7",
+            "f8a3",
+            "f8b4",
+            "f8c5",
+            "f8d6",
+            "f8e7",
+            "f8f5",
+            "f8f6"
+          ]
         },
         {
           "ply": 12,
@@ -161,7 +321,22 @@
           "moveUci": "f7h5",
           "fenBefore": "6rk/5Q2/8/8/5K2/8/8/8 w - - 12 7",
           "fenAfter": "6rk/8/8/7Q/5K2/8/8/8 b - - 13 7",
-          "coachText": "Another check. Play Qh5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 13 moves preserve the win; this line uses Qh5+ to demonstrate one clear route.\n\nPlay Qh5+.",
+          "acceptedMoves": [
+            "f7h5",
+            "f7a2",
+            "f7a7",
+            "f7b3",
+            "f7b7",
+            "f7c4",
+            "f7c7",
+            "f7d5",
+            "f7d7",
+            "f7e6",
+            "f7e7",
+            "f7f5",
+            "f7f6"
+          ]
         },
         {
           "ply": 14,
@@ -178,7 +353,30 @@
           "moveUci": "f4g5",
           "fenBefore": "6r1/6k1/8/7Q/5K2/8/8/8 w - - 14 8",
           "fenAfter": "6r1/6k1/8/6KQ/8/8/8/8 b - - 15 8",
-          "coachText": "Continuing to close in with the king. Play Kg5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g5, where it controls new neighbouring squares and supports the next stage of the plan. 21 moves preserve the win; this line uses Kg5 to demonstrate one clear route.\n\nPlay Kg5.",
+          "acceptedMoves": [
+            "f4g5",
+            "f4e3",
+            "f4e4",
+            "f4e5",
+            "f4f3",
+            "f4f5",
+            "f4g3",
+            "f4g4",
+            "h5a5",
+            "h5b5",
+            "h5c5",
+            "h5d1",
+            "h5d5",
+            "h5e2",
+            "h5e5",
+            "h5g4",
+            "h5g5",
+            "h5h1",
+            "h5h2",
+            "h5h3",
+            "h5h4"
+          ]
         },
         {
           "ply": 16,
@@ -195,7 +393,20 @@
           "moveUci": "h5g6",
           "fenBefore": "r7/6k1/8/6KQ/8/8/8/8 w - - 16 9",
           "fenAfter": "r7/6k1/6Q1/6K1/8/8/8/8 b - - 17 9",
-          "coachText": "Check, tightening the net around the rook's protector. Play Qg6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 11 moves preserve the win; this line uses Qg6+ to demonstrate one clear route.\n\nPlay Qg6+.",
+          "acceptedMoves": [
+            "h5g6",
+            "g5f4",
+            "g5g4",
+            "h5d1",
+            "h5e2",
+            "h5f3",
+            "h5g4",
+            "h5h1",
+            "h5h2",
+            "h5h3",
+            "h5h6"
+          ]
         },
         {
           "ply": 18,
@@ -212,7 +423,27 @@
           "moveUci": "g6f6",
           "fenBefore": "r4k2/8/6Q1/6K1/8/8/8/8 w - - 18 10",
           "fenAfter": "r4k2/8/5Q2/6K1/8/8/8/8 b - - 19 10",
-          "coachText": "One more check. Play Qf6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 18 moves preserve the win; this line uses Qf6+ to demonstrate one clear route.\n\nPlay Qf6+.",
+          "acceptedMoves": [
+            "g6f6",
+            "g5f4",
+            "g5f5",
+            "g5g4",
+            "g5h4",
+            "g5h5",
+            "g5h6",
+            "g6b1",
+            "g6b6",
+            "g6c2",
+            "g6c6",
+            "g6d3",
+            "g6d6",
+            "g6e4",
+            "g6e6",
+            "g6f5",
+            "g6h6",
+            "g6h7"
+          ]
         },
         {
           "ply": 20,
@@ -229,7 +460,33 @@
           "moveUci": "f6c6",
           "fenBefore": "r3k3/8/5Q2/6K1/8/8/8/8 w - - 20 11",
           "fenAfter": "r3k3/8/2Q5/6K1/8/8/8/8 b - - 21 11",
-          "coachText": "Check, and now the rook's finally exposed. Play Qc6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 24 moves preserve the win; this line uses Qc6+ to demonstrate one clear route.\n\nPlay Qc6+.",
+          "acceptedMoves": [
+            "f6c6",
+            "f6b2",
+            "f6b6",
+            "f6c3",
+            "f6d4",
+            "f6d6",
+            "f6e5",
+            "f6e6",
+            "f6f1",
+            "f6f2",
+            "f6f3",
+            "f6f4",
+            "f6f5",
+            "f6g6",
+            "f6g7",
+            "f6h6",
+            "f6h8",
+            "g5f4",
+            "g5f5",
+            "g5g4",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 22,
@@ -246,7 +503,36 @@
           "moveUci": "c6a8",
           "fenBefore": "r2k4/8/2Q5/6K1/8/8/8/8 w - - 22 12",
           "fenAfter": "Q2k4/8/8/6K1/8/8/8/8 b - - 0 12",
-          "coachText": "With the king forced away, the rook simply falls. Play Qxa8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the rook; this eliminates a concrete defensive resource. 27 moves preserve the win; this line uses Qxa8+ to demonstrate one clear route.\n\nPlay Qxa8+.",
+          "acceptedMoves": [
+            "c6a8",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c1",
+            "c6c2",
+            "c6c3",
+            "c6c4",
+            "c6c5",
+            "c6d5",
+            "c6d6",
+            "c6e4",
+            "c6e6",
+            "c6f3",
+            "c6f6",
+            "c6g2",
+            "c6g6",
+            "c6h1",
+            "c6h6",
+            "g5f4",
+            "g5f5",
+            "g5f6",
+            "g5g4",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -254,9 +540,9 @@
     },
     {
       "id": "rook-far-from-both-kings",
-      "name": "Level 3 — Rook Far From Both Kings",
-      "techniqueSummary": "The rook sits far from both kings — the longest version of the technique.",
-      "distinctnessNote": "Rook Far From Both Kings — the rook is won in 21 moves (41 plies), verified safely under the 50-move rule.",
+      "name": "Level 3 \u2014 Rook Far From Both Kings",
+      "techniqueSummary": "The rook sits far from both kings \u2014 the longest version of the technique.",
+      "distinctnessNote": "Rook Far From Both Kings \u2014 the rook is won in 21 moves (41 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -268,7 +554,32 @@
           "moveUci": "a1g7",
           "fenBefore": "8/8/8/1r4k1/8/8/5K2/Q7 w - - 0 1",
           "fenAfter": "8/6Q1/8/1r4k1/8/8/5K2/8 b - - 1 1",
-          "coachText": "Check, starting the long process of separating the rook from its king. Play Qg7+."
+          "coachText": "Reduce the rook\u2019s checking room while coordinating the queen with the king. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qg7+ to demonstrate one clear route.\n\nPlay Qg7+.",
+          "acceptedMoves": [
+            "a1g7",
+            "a1a2",
+            "a1a3",
+            "a1a4",
+            "a1a6",
+            "a1a7",
+            "a1a8",
+            "a1c1",
+            "a1c3",
+            "a1d1",
+            "a1d4",
+            "a1e1",
+            "a1g1",
+            "a1h1",
+            "a1h8",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 2,
@@ -285,7 +596,28 @@
           "moveUci": "g7d4",
           "fenBefore": "8/6Q1/8/1r6/5k2/8/5K2/8 w - - 2 2",
           "fenAfter": "8/8/8/1r6/3Q1k2/8/5K2/8 b - - 3 2",
-          "coachText": "Another check, probing the king's position. Play Qd4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 19 moves preserve the win; this line uses Qd4+ to demonstrate one clear route.\n\nPlay Qd4+.",
+          "acceptedMoves": [
+            "g7d4",
+            "f2e1",
+            "f2e2",
+            "f2f1",
+            "g7a1",
+            "g7a7",
+            "g7c3",
+            "g7c7",
+            "g7d7",
+            "g7e7",
+            "g7f6",
+            "g7f7",
+            "g7f8",
+            "g7g3",
+            "g7g6",
+            "g7g8",
+            "g7h6",
+            "g7h7",
+            "g7h8"
+          ]
         },
         {
           "ply": 4,
@@ -302,7 +634,32 @@
           "moveUci": "d4d2",
           "fenBefore": "8/8/8/1r4k1/3Q4/8/5K2/8 w - - 4 3",
           "fenAfter": "8/8/8/1r4k1/8/8/3Q1K2/8 b - - 5 3",
-          "coachText": "One more check. Play Qd2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qd2+ to demonstrate one clear route.\n\nPlay Qd2+.",
+          "acceptedMoves": [
+            "d4d2",
+            "d4a1",
+            "d4a4",
+            "d4a7",
+            "d4c3",
+            "d4c4",
+            "d4d1",
+            "d4d3",
+            "d4d6",
+            "d4d7",
+            "d4d8",
+            "d4e3",
+            "d4e4",
+            "d4g7",
+            "d4h8",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 6,
@@ -319,7 +676,30 @@
           "moveUci": "d2d6",
           "fenBefore": "8/8/6k1/1r6/8/8/3Q1K2/8 w - - 6 4",
           "fenAfter": "8/8/3Q2k1/1r6/8/8/5K2/8 b - - 7 4",
-          "coachText": "Continuing to check, gradually restricting the king's safe squares. Play Qd6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 21 moves preserve the win; this line uses Qd6+ to demonstrate one clear route.\n\nPlay Qd6+.",
+          "acceptedMoves": [
+            "d2d6",
+            "d2a2",
+            "d2c1",
+            "d2c2",
+            "d2c3",
+            "d2d1",
+            "d2d3",
+            "d2d4",
+            "d2d7",
+            "d2d8",
+            "d2e1",
+            "d2e2",
+            "d2e3",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 8,
@@ -336,7 +716,34 @@
           "moveUci": "d6c7",
           "fenBefore": "8/8/3Q4/1r5k/8/8/5K2/8 w - - 8 5",
           "fenAfter": "8/2Q5/8/1r5k/8/8/5K2/8 b - - 9 5",
-          "coachText": "Repositioning without a check this time, cutting off a key escape square. Play Qc7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on c7, preserving checks and restrictions while the king or pawn improves. 25 moves preserve the win; this line uses Qc7 to demonstrate one clear route.\n\nPlay Qc7.",
+          "acceptedMoves": [
+            "d6c7",
+            "d6a3",
+            "d6a6",
+            "d6c6",
+            "d6d1",
+            "d6d2",
+            "d6d3",
+            "d6d4",
+            "d6d7",
+            "d6d8",
+            "d6e6",
+            "d6e7",
+            "d6f4",
+            "d6f6",
+            "d6f8",
+            "d6g3",
+            "d6h2",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 10,
@@ -353,7 +760,15 @@
           "moveUci": "f2g3",
           "fenBefore": "8/2Q5/8/5r1k/8/8/5K2/8 w - - 10 6",
           "fenAfter": "8/2Q5/8/5r1k/8/6K1/8/8 b - - 11 6",
-          "coachText": "Bringing the king in to help. Play Kg3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g3, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Kg3 to demonstrate one clear route.\n\nPlay Kg3.",
+          "acceptedMoves": [
+            "f2g3",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2g1",
+            "f2g2"
+          ]
         },
         {
           "ply": 12,
@@ -370,7 +785,28 @@
           "moveUci": "c7d8",
           "fenBefore": "8/2Q5/6k1/5r2/8/6K1/8/8 w - - 12 7",
           "fenAfter": "3Q4/8/6k1/5r2/8/6K1/8/8 b - - 13 7",
-          "coachText": "Repositioning the queen again. Play Qd8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on d8, preserving checks and restrictions while the king or pawn improves. 19 moves preserve the win; this line uses Qd8 to demonstrate one clear route.\n\nPlay Qd8.",
+          "acceptedMoves": [
+            "c7d8",
+            "c7a7",
+            "c7b6",
+            "c7b7",
+            "c7b8",
+            "c7c1",
+            "c7c2",
+            "c7c3",
+            "c7c4",
+            "c7c6",
+            "c7c8",
+            "c7d6",
+            "c7d7",
+            "c7e7",
+            "g3g2",
+            "g3g4",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ]
         },
         {
           "ply": 14,
@@ -387,7 +823,27 @@
           "moveUci": "g3g4",
           "fenBefore": "3Q4/5k2/8/5r2/8/6K1/8/8 w - - 14 8",
           "fenAfter": "3Q4/5k2/8/5r2/6K1/8/8/8 b - - 15 8",
-          "coachText": "One more step for the king. Play Kg4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g4, where it controls new neighbouring squares and supports the next stage of the plan. 18 moves preserve the win; this line uses Kg4 to demonstrate one clear route.\n\nPlay Kg4.",
+          "acceptedMoves": [
+            "g3g4",
+            "d8a8",
+            "d8b6",
+            "d8b8",
+            "d8c7",
+            "d8c8",
+            "d8d1",
+            "d8d2",
+            "d8d3",
+            "d8d4",
+            "d8d6",
+            "d8d7",
+            "d8h4",
+            "d8h8",
+            "g3g2",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ]
         },
         {
           "ply": 16,
@@ -404,7 +860,26 @@
           "moveUci": "g4f4",
           "fenBefore": "3Q4/5k2/8/4r3/6K1/8/8/8 w - - 16 9",
           "fenAfter": "3Q4/5k2/8/4r3/5K2/8/8/8 b - - 17 9",
-          "coachText": "Continuing to march the king closer. Play Kf4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on f4, where it controls new neighbouring squares and supports the next stage of the plan. 17 moves preserve the win; this line uses Kf4 to demonstrate one clear route.\n\nPlay Kf4.",
+          "acceptedMoves": [
+            "g4f4",
+            "d8a8",
+            "d8b6",
+            "d8b8",
+            "d8c7",
+            "d8c8",
+            "d8d1",
+            "d8d2",
+            "d8d3",
+            "d8d4",
+            "d8d6",
+            "d8d7",
+            "d8h8",
+            "g4f3",
+            "g4g3",
+            "g4h3",
+            "g4h4"
+          ]
         },
         {
           "ply": 18,
@@ -421,7 +896,29 @@
           "moveUci": "d8d7",
           "fenBefore": "3Q4/5k2/8/8/5K2/8/8/4r3 w - - 18 10",
           "fenAfter": "8/3Q1k2/8/8/5K2/8/8/4r3 b - - 19 10",
-          "coachText": "Check, tightening the net further. Play Qd7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qd7+ to demonstrate one clear route.\n\nPlay Qd7+.",
+          "acceptedMoves": [
+            "d8d7",
+            "d8a5",
+            "d8a8",
+            "d8b6",
+            "d8b8",
+            "d8c7",
+            "d8c8",
+            "d8d2",
+            "d8d3",
+            "d8d4",
+            "d8d5",
+            "d8d6",
+            "d8g5",
+            "d8h4",
+            "d8h8",
+            "f4f3",
+            "f4f5",
+            "f4g3",
+            "f4g4",
+            "f4g5"
+          ]
         },
         {
           "ply": 20,
@@ -438,7 +935,31 @@
           "moveUci": "d7d4",
           "fenBefore": "5k2/3Q4/8/8/5K2/8/8/4r3 w - - 20 11",
           "fenAfter": "5k2/8/8/8/3Q1K2/8/8/4r3 b - - 21 11",
-          "coachText": "Repositioning, restricting the rook's safe squares. Play Qd4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on d4, preserving checks and restrictions while the king or pawn improves. 22 moves preserve the win; this line uses Qd4 to demonstrate one clear route.\n\nPlay Qd4.",
+          "acceptedMoves": [
+            "d7d4",
+            "d7a4",
+            "d7a7",
+            "d7b5",
+            "d7b7",
+            "d7c6",
+            "d7c7",
+            "d7c8",
+            "d7d2",
+            "d7d3",
+            "d7d5",
+            "d7d6",
+            "d7d8",
+            "d7f5",
+            "d7g4",
+            "d7h3",
+            "d7h7",
+            "f4f3",
+            "f4f5",
+            "f4g3",
+            "f4g4",
+            "f4g5"
+          ]
         },
         {
           "ply": 22,
@@ -455,7 +976,15 @@
           "moveUci": "f4g5",
           "fenBefore": "5k2/8/8/8/3Q1K2/8/8/5r2 w - - 22 12",
           "fenAfter": "5k2/8/8/6K1/3Q4/8/8/5r2 b - - 23 12",
-          "coachText": "One more step for the king. Play Kg5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Kg5 to demonstrate one clear route.\n\nPlay Kg5.",
+          "acceptedMoves": [
+            "f4g5",
+            "f4e3",
+            "f4e4",
+            "f4e5",
+            "f4g3",
+            "f4g4"
+          ]
         },
         {
           "ply": 24,
@@ -472,7 +1001,32 @@
           "moveUci": "d4e3",
           "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 24 13",
           "fenAfter": "4k3/8/8/6K1/8/4Q3/8/5r2 b - - 25 13",
-          "coachText": "Check, continuing the long process. Play Qe3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qe3+ to demonstrate one clear route.\n\nPlay Qe3+.",
+          "acceptedMoves": [
+            "d4e3",
+            "d4a4",
+            "d4a7",
+            "d4b2",
+            "d4b4",
+            "d4b6",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4e4",
+            "d4e5",
+            "d4g4",
+            "d4h4",
+            "d4h8",
+            "g5g4",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 26,
@@ -489,7 +1043,27 @@
           "moveUci": "e3d4",
           "fenBefore": "8/5k2/8/6K1/8/4Q3/8/5r2 w - - 26 14",
           "fenAfter": "8/5k2/8/6K1/3Q4/8/8/5r2 b - - 27 14",
-          "coachText": "Repositioning again. Play Qd4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on d4, preserving checks and restrictions while the king or pawn improves. 18 moves preserve the win; this line uses Qd4 to demonstrate one clear route.\n\nPlay Qd4.",
+          "acceptedMoves": [
+            "e3d4",
+            "e3a3",
+            "e3a7",
+            "e3b3",
+            "e3b6",
+            "e3c3",
+            "e3c5",
+            "e3d2",
+            "e3d3",
+            "e3e2",
+            "e3e4",
+            "e3e5",
+            "e3g3",
+            "e3h3",
+            "g5g4",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 28,
@@ -506,7 +1080,32 @@
           "moveUci": "d4e4",
           "fenBefore": "4k3/8/8/6K1/3Q4/8/8/5r2 w - - 28 15",
           "fenAfter": "4k3/8/8/6K1/4Q3/8/8/5r2 b - - 29 15",
-          "coachText": "Check. Play Qe4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qe4+ to demonstrate one clear route.\n\nPlay Qe4+.",
+          "acceptedMoves": [
+            "d4e4",
+            "d4a4",
+            "d4a7",
+            "d4b2",
+            "d4b4",
+            "d4b6",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4e3",
+            "d4e5",
+            "d4g4",
+            "d4h4",
+            "d4h8",
+            "g5g4",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 30,
@@ -523,7 +1122,32 @@
           "moveUci": "e4b4",
           "fenBefore": "5k2/8/8/6K1/4Q3/8/8/5r2 w - - 30 16",
           "fenAfter": "5k2/8/8/6K1/1Q6/8/8/5r2 b - - 31 16",
-          "coachText": "Another check. Play Qb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qb4+ to demonstrate one clear route.\n\nPlay Qb4+.",
+          "acceptedMoves": [
+            "e4b4",
+            "e4a4",
+            "e4a8",
+            "e4b7",
+            "e4c2",
+            "e4c4",
+            "e4c6",
+            "e4d3",
+            "e4d4",
+            "e4d5",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4g2",
+            "e4g4",
+            "e4h4",
+            "e4h7",
+            "g5g4",
+            "g5g6",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 32,
@@ -540,7 +1164,31 @@
           "moveUci": "b4d4",
           "fenBefore": "8/6k1/8/6K1/1Q6/8/8/5r2 w - - 32 17",
           "fenAfter": "8/6k1/8/6K1/3Q4/8/8/5r2 b - - 33 17",
-          "coachText": "One more check, still closing in. Play Qd4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 22 moves preserve the win; this line uses Qd4+ to demonstrate one clear route.\n\nPlay Qd4+.",
+          "acceptedMoves": [
+            "b4d4",
+            "b4a3",
+            "b4a4",
+            "b4a5",
+            "b4b2",
+            "b4b3",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4b8",
+            "b4c3",
+            "b4c4",
+            "b4c5",
+            "b4d2",
+            "b4d6",
+            "b4e4",
+            "b4e7",
+            "b4g4",
+            "b4h4",
+            "g5g4",
+            "g5h4",
+            "g5h5"
+          ]
         },
         {
           "ply": 34,
@@ -557,7 +1205,34 @@
           "moveUci": "g5g6",
           "fenBefore": "5k2/8/8/6K1/3Q4/8/8/5r2 w - - 34 18",
           "fenAfter": "5k2/8/6K1/8/3Q4/8/8/5r2 b - - 35 18",
-          "coachText": "Continuing to march the king. Play Kg6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g6, where it controls new neighbouring squares and supports the next stage of the plan. 25 moves preserve the win; this line uses Kg6 to demonstrate one clear route.\n\nPlay Kg6.",
+          "acceptedMoves": [
+            "g5g6",
+            "d4a4",
+            "d4a7",
+            "d4b2",
+            "d4b4",
+            "d4b6",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4d7",
+            "d4d8",
+            "d4e3",
+            "d4e4",
+            "d4e5",
+            "d4g4",
+            "d4h4",
+            "d4h8",
+            "g5g4",
+            "g5h4",
+            "g5h5",
+            "g5h6"
+          ]
         },
         {
           "ply": 36,
@@ -574,7 +1249,32 @@
           "moveUci": "d4e4",
           "fenBefore": "4k3/8/6K1/8/3Q4/8/8/5r2 w - - 36 19",
           "fenAfter": "4k3/8/6K1/8/4Q3/8/8/5r2 b - - 37 19",
-          "coachText": "Check. Play Qe4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qe4+ to demonstrate one clear route.\n\nPlay Qe4+.",
+          "acceptedMoves": [
+            "d4e4",
+            "d4a4",
+            "d4a7",
+            "d4b2",
+            "d4b4",
+            "d4b6",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4d6",
+            "d4e3",
+            "d4e5",
+            "d4g4",
+            "d4h4",
+            "d4h8",
+            "g6g5",
+            "g6g7",
+            "g6h5",
+            "g6h6",
+            "g6h7"
+          ]
         },
         {
           "ply": 38,
@@ -591,7 +1291,29 @@
           "moveUci": "e4d3",
           "fenBefore": "8/3k4/6K1/8/4Q3/8/8/5r2 w - - 38 20",
           "fenAfter": "8/3k4/6K1/8/8/3Q4/8/5r2 b - - 39 20",
-          "coachText": "One more check, and now the rook's finally cornered. Play Qd3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qd3+ to demonstrate one clear route.\n\nPlay Qd3+.",
+          "acceptedMoves": [
+            "e4d3",
+            "e4a4",
+            "e4a8",
+            "e4b4",
+            "e4b7",
+            "e4c2",
+            "e4c4",
+            "e4d4",
+            "e4d5",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4g2",
+            "e4g4",
+            "e4h4",
+            "g6g5",
+            "g6g7",
+            "g6h5",
+            "g6h6",
+            "g6h7"
+          ]
         },
         {
           "ply": 40,
@@ -608,7 +1330,29 @@
           "moveUci": "d3f1",
           "fenBefore": "8/8/2k3K1/8/8/3Q4/8/5r2 w - - 40 21",
           "fenAfter": "8/8/2k3K1/8/8/8/8/5Q2 b - - 0 21",
-          "coachText": "With nowhere left to hide, the rook simply falls. Play Qxf1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the rook; this eliminates a concrete defensive resource. 20 moves preserve the win; this line uses Qxf1 to demonstrate one clear route.\n\nPlay Qxf1.",
+          "acceptedMoves": [
+            "d3f1",
+            "d3a3",
+            "d3a6",
+            "d3b3",
+            "d3c2",
+            "d3c3",
+            "d3c4",
+            "d3d2",
+            "d3d4",
+            "d3d8",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "d3g3",
+            "d3h3",
+            "g6g5",
+            "g6g7",
+            "g6h5",
+            "g6h6",
+            "g6h7"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -616,9 +1360,9 @@
     },
     {
       "id": "rook-defended-by-king-near-an-edge",
-      "name": "Level 4 — Rook Defended by King, Near an Edge",
-      "techniqueSummary": "The king defends its rook near the edge — drive them both toward the corner.",
-      "distinctnessNote": "Rook Defended by King, Near an Edge — the rook is won in 22 moves (43 plies), verified safely under the 50-move rule.",
+      "name": "Level 4 \u2014 Rook Defended by King, Near an Edge",
+      "techniqueSummary": "The king defends its rook near the edge \u2014 drive them both toward the corner.",
+      "distinctnessNote": "Rook Defended by King, Near an Edge \u2014 the rook is won in 22 moves (43 plies), verified safely under the 50-move rule.",
       "startFen": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -630,7 +1374,35 @@
           "moveUci": "g2g7",
           "fenBefore": "8/4k3/4r3/8/8/2K5/6Q1/8 w - - 0 1",
           "fenAfter": "8/4k1Q1/4r3/8/8/2K5/8/8 b - - 1 1",
-          "coachText": "Check, beginning the long process of separating this rook from its own king. Play Qg7+."
+          "coachText": "Reduce the rook\u2019s checking room while coordinating the queen with the king. Give check, forcing an immediate king response and gaining time for the plan. 26 moves preserve the win; this line uses Qg7+ to demonstrate one clear route.\n\nPlay Qg7+.",
+          "acceptedMoves": [
+            "g2g7",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4",
+            "g2a2",
+            "g2a8",
+            "g2b2",
+            "g2b7",
+            "g2d2",
+            "g2d5",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2g4",
+            "g2g5",
+            "g2g8",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 2,
@@ -647,7 +1419,30 @@
           "moveUci": "c3d4",
           "fenBefore": "8/6Q1/3kr3/8/8/2K5/8/8 w - - 2 2",
           "fenAfter": "8/6Q1/3kr3/8/3K4/8/8/8 b - - 3 2",
-          "coachText": "Bringing the king in to help restrict things. Play Kd4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d4, where it controls new neighbouring squares and supports the next stage of the plan. 21 moves preserve the win; this line uses Kd4 to demonstrate one clear route.\n\nPlay Kd4.",
+          "acceptedMoves": [
+            "c3d4",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "g7a7",
+            "g7b7",
+            "g7d4",
+            "g7f7",
+            "g7f8",
+            "g7g1",
+            "g7g2",
+            "g7g3",
+            "g7g4",
+            "g7g5",
+            "g7g8",
+            "g7h7",
+            "g7h8"
+          ]
         },
         {
           "ply": 4,
@@ -664,7 +1459,23 @@
           "moveUci": "g7g2",
           "fenBefore": "8/6Q1/2k1r3/8/3K4/8/8/8 w - - 4 3",
           "fenAfter": "8/8/2k1r3/8/3K4/8/6Q1/8 b - - 5 3",
-          "coachText": "Another check. Play Qg2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 14 moves preserve the win; this line uses Qg2+ to demonstrate one clear route.\n\nPlay Qg2+.",
+          "acceptedMoves": [
+            "g7g2",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "g7a7",
+            "g7f7",
+            "g7f8",
+            "g7g1",
+            "g7g3",
+            "g7g4",
+            "g7g5",
+            "g7g8",
+            "g7h7",
+            "g7h8"
+          ]
         },
         {
           "ply": 6,
@@ -681,7 +1492,31 @@
           "moveUci": "g2g4",
           "fenBefore": "8/3k4/4r3/8/3K4/8/6Q1/8 w - - 6 4",
           "fenAfter": "8/3k4/4r3/8/3K2Q1/8/8/8 b - - 7 4",
-          "coachText": "Repositioning, cutting off more of the rook's safe squares. Play Qg4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on g4, preserving checks and restrictions while the king or pawn improves. 22 moves preserve the win; this line uses Qg4 to demonstrate one clear route.\n\nPlay Qg4.",
+          "acceptedMoves": [
+            "g2g4",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d3",
+            "d4d5",
+            "g2a2",
+            "g2a8",
+            "g2b2",
+            "g2b7",
+            "g2c2",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2g5",
+            "g2g7",
+            "g2g8",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 8,
@@ -698,7 +1533,25 @@
           "moveUci": "g4g3",
           "fenBefore": "8/8/3kr3/8/3K2Q1/8/8/8 w - - 8 5",
           "fenAfter": "8/8/3kr3/8/3K4/6Q1/8/8 b - - 9 5",
-          "coachText": "Check again. Play Qg3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 16 moves preserve the win; this line uses Qg3+ to demonstrate one clear route.\n\nPlay Qg3+.",
+          "acceptedMoves": [
+            "g4g3",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "g4d1",
+            "g4f3",
+            "g4f4",
+            "g4f5",
+            "g4g1",
+            "g4g2",
+            "g4g5",
+            "g4g7",
+            "g4g8",
+            "g4h3",
+            "g4h4",
+            "g4h5"
+          ]
         },
         {
           "ply": 10,
@@ -715,7 +1568,28 @@
           "moveUci": "g3f3",
           "fenBefore": "8/8/2k1r3/8/3K4/6Q1/8/8 w - - 10 6",
           "fenAfter": "8/8/2k1r3/8/3K4/5Q2/8/8 b - - 11 6",
-          "coachText": "One more check. Play Qf3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 19 moves preserve the win; this line uses Qf3+ to demonstrate one clear route.\n\nPlay Qf3+.",
+          "acceptedMoves": [
+            "g3f3",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "g3a3",
+            "g3b3",
+            "g3b8",
+            "g3c3",
+            "g3f2",
+            "g3f4",
+            "g3g1",
+            "g3g2",
+            "g3g4",
+            "g3g5",
+            "g3g7",
+            "g3g8",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ]
         },
         {
           "ply": 12,
@@ -732,7 +1606,31 @@
           "moveUci": "f3f7",
           "fenBefore": "8/3k4/4r3/8/3K4/5Q2/8/8 w - - 12 7",
           "fenAfter": "8/3k1Q2/4r3/8/3K4/8/8/8 b - - 13 7",
-          "coachText": "Continuing to check, still hunting for the right moment. Play Qf7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 22 moves preserve the win; this line uses Qf7+ to demonstrate one clear route.\n\nPlay Qf7+.",
+          "acceptedMoves": [
+            "f3f7",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d3",
+            "d4d5",
+            "f3a3",
+            "f3a8",
+            "f3b3",
+            "f3b7",
+            "f3c3",
+            "f3f1",
+            "f3f2",
+            "f3f4",
+            "f3f5",
+            "f3f8",
+            "f3g2",
+            "f3g3",
+            "f3g4",
+            "f3h1",
+            "f3h3",
+            "f3h5"
+          ]
         },
         {
           "ply": 14,
@@ -749,7 +1647,23 @@
           "moveUci": "f7f5",
           "fenBefore": "8/3krQ2/8/8/3K4/8/8/8 w - - 14 8",
           "fenAfter": "8/3kr3/8/5Q2/3K4/8/8/8 b - - 15 8",
-          "coachText": "Another check. Play Qf5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 14 moves preserve the win; this line uses Qf5+ to demonstrate one clear route.\n\nPlay Qf5+.",
+          "acceptedMoves": [
+            "f7f5",
+            "f7a2",
+            "f7b3",
+            "f7c4",
+            "f7d5",
+            "f7f1",
+            "f7f2",
+            "f7f3",
+            "f7f4",
+            "f7f6",
+            "f7f8",
+            "f7g6",
+            "f7g8",
+            "f7h5"
+          ]
         },
         {
           "ply": 16,
@@ -766,7 +1680,30 @@
           "moveUci": "d4c5",
           "fenBefore": "8/2k1r3/8/5Q2/3K4/8/8/8 w - - 16 9",
           "fenAfter": "8/2k1r3/8/2K2Q2/8/8/8/8 b - - 17 9",
-          "coachText": "Bringing the king closer. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 21 moves preserve the win; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "d4c5",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "d4d5",
+            "f5a5",
+            "f5b1",
+            "f5b5",
+            "f5c2",
+            "f5c5",
+            "f5f1",
+            "f5f2",
+            "f5f3",
+            "f5f4",
+            "f5f6",
+            "f5f8",
+            "f5g4",
+            "f5g5",
+            "f5g6",
+            "f5h3",
+            "f5h5"
+          ]
         },
         {
           "ply": 18,
@@ -783,7 +1720,28 @@
           "moveUci": "f5f4",
           "fenBefore": "8/2kr4/8/2K2Q2/8/8/8/8 w - - 18 10",
           "fenAfter": "8/2kr4/8/2K5/5Q2/8/8/8 b - - 19 10",
-          "coachText": "Check, tightening the net. Play Qf4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 19 moves preserve the win; this line uses Qf4+ to demonstrate one clear route.\n\nPlay Qf4+.",
+          "acceptedMoves": [
+            "f5f4",
+            "c5b4",
+            "c5b5",
+            "c5c4",
+            "f5b1",
+            "f5c2",
+            "f5e4",
+            "f5e5",
+            "f5e6",
+            "f5f1",
+            "f5f2",
+            "f5f3",
+            "f5f6",
+            "f5f8",
+            "f5g4",
+            "f5g5",
+            "f5g6",
+            "f5h3",
+            "f5h5"
+          ]
         },
         {
           "ply": 20,
@@ -800,7 +1758,29 @@
           "moveUci": "f4e4",
           "fenBefore": "8/1k1r4/8/2K5/5Q2/8/8/8 w - - 20 11",
           "fenAfter": "8/1k1r4/8/2K5/4Q3/8/8/8 b - - 21 11",
-          "coachText": "One more check. Play Qe4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qe4+ to demonstrate one clear route.\n\nPlay Qe4+.",
+          "acceptedMoves": [
+            "f4e4",
+            "c5b4",
+            "c5b5",
+            "c5c4",
+            "f4a4",
+            "f4b4",
+            "f4e3",
+            "f4e5",
+            "f4f1",
+            "f4f2",
+            "f4f3",
+            "f4f5",
+            "f4f6",
+            "f4f8",
+            "f4g3",
+            "f4g4",
+            "f4g5",
+            "f4h2",
+            "f4h4",
+            "f4h6"
+          ]
         },
         {
           "ply": 22,
@@ -817,7 +1797,32 @@
           "moveUci": "e4a8",
           "fenBefore": "2k5/3r4/8/2K5/4Q3/8/8/8 w - - 22 12",
           "fenAfter": "Q1k5/3r4/8/2K5/8/8/8/8 b - - 23 12",
-          "coachText": "Check from a fresh angle. Play Qa8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qa8+ to demonstrate one clear route.\n\nPlay Qa8+.",
+          "acceptedMoves": [
+            "e4a8",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "c5c6",
+            "e4a4",
+            "e4b1",
+            "e4b4",
+            "e4e1",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4e8",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g2",
+            "e4g4",
+            "e4g6",
+            "e4h1",
+            "e4h4"
+          ]
         },
         {
           "ply": 24,
@@ -834,7 +1839,28 @@
           "moveUci": "a8e8",
           "fenBefore": "Q7/2kr4/8/2K5/8/8/8/8 w - - 24 13",
           "fenAfter": "4Q3/2kr4/8/2K5/8/8/8/8 b - - 25 13",
-          "coachText": "Repositioning without check, restricting the rook further. Play Qe8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on e8, preserving checks and restrictions while the king or pawn improves. 19 moves preserve the win; this line uses Qe8 to demonstrate one clear route.\n\nPlay Qe8.",
+          "acceptedMoves": [
+            "a8e8",
+            "a8a1",
+            "a8a2",
+            "a8a3",
+            "a8a4",
+            "a8a5",
+            "a8a6",
+            "a8a7",
+            "a8c6",
+            "a8e4",
+            "a8f3",
+            "a8f8",
+            "a8g2",
+            "a8g8",
+            "a8h1",
+            "a8h8",
+            "c5b4",
+            "c5b5",
+            "c5c4"
+          ]
         },
         {
           "ply": 26,
@@ -851,7 +1877,28 @@
           "moveUci": "e8e5",
           "fenBefore": "4Q3/2k5/8/2K5/8/8/8/3r4 w - - 26 14",
           "fenAfter": "8/2k5/8/2K1Q3/8/8/8/3r4 b - - 27 14",
-          "coachText": "Check again. Play Qe5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 19 moves preserve the win; this line uses Qe5+ to demonstrate one clear route.\n\nPlay Qe5+.",
+          "acceptedMoves": [
+            "e8e5",
+            "c5b4",
+            "c5b5",
+            "c5c4",
+            "e8a4",
+            "e8a8",
+            "e8b5",
+            "e8c6",
+            "e8e2",
+            "e8e3",
+            "e8e4",
+            "e8e6",
+            "e8e7",
+            "e8f7",
+            "e8f8",
+            "e8g6",
+            "e8g8",
+            "e8h5",
+            "e8h8"
+          ]
         },
         {
           "ply": 28,
@@ -868,7 +1915,28 @@
           "moveUci": "e5f5",
           "fenBefore": "8/3k4/8/2K1Q3/8/8/8/3r4 w - - 28 15",
           "fenAfter": "8/3k4/8/2K2Q2/8/8/8/3r4 b - - 29 15",
-          "coachText": "One more check. Play Qf5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 19 moves preserve the win; this line uses Qf5+ to demonstrate one clear route.\n\nPlay Qf5+.",
+          "acceptedMoves": [
+            "e5f5",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "e5b2",
+            "e5b8",
+            "e5c3",
+            "e5e2",
+            "e5e3",
+            "e5e4",
+            "e5f4",
+            "e5f6",
+            "e5g3",
+            "e5g5",
+            "e5g7",
+            "e5h2",
+            "e5h5",
+            "e5h8"
+          ]
         },
         {
           "ply": 30,
@@ -885,7 +1953,26 @@
           "moveUci": "f5e4",
           "fenBefore": "8/4k3/8/2K2Q2/8/8/8/3r4 w - - 30 16",
           "fenAfter": "8/4k3/8/2K5/4Q3/8/8/3r4 b - - 31 16",
-          "coachText": "Continuing to check. Play Qe4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 17 moves preserve the win; this line uses Qe4+ to demonstrate one clear route.\n\nPlay Qe4+.",
+          "acceptedMoves": [
+            "f5e4",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "c5c6",
+            "f5c2",
+            "f5e5",
+            "f5f2",
+            "f5f3",
+            "f5f4",
+            "f5g4",
+            "f5g5",
+            "f5g6",
+            "f5h3",
+            "f5h5",
+            "f5h7"
+          ]
         },
         {
           "ply": 32,
@@ -902,7 +1989,32 @@
           "moveUci": "e4h4",
           "fenBefore": "3k4/8/8/2K5/4Q3/8/8/3r4 w - - 32 17",
           "fenAfter": "3k4/8/8/2K5/7Q/8/8/3r4 b - - 33 17",
-          "coachText": "Another check. Play Qh4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qh4+ to demonstrate one clear route.\n\nPlay Qh4+.",
+          "acceptedMoves": [
+            "e4h4",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "c5c6",
+            "e4a4",
+            "e4a8",
+            "e4b4",
+            "e4b7",
+            "e4c2",
+            "e4c4",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g2",
+            "e4g4",
+            "e4g6",
+            "e4h7"
+          ]
         },
         {
           "ply": 34,
@@ -919,7 +2031,29 @@
           "moveUci": "h4f4",
           "fenBefore": "8/2k5/8/2K5/7Q/8/8/3r4 w - - 34 18",
           "fenAfter": "8/2k5/8/2K5/5Q2/8/8/3r4 b - - 35 18",
-          "coachText": "One more check, closing in. Play Qf4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qf4+ to demonstrate one clear route.\n\nPlay Qf4+.",
+          "acceptedMoves": [
+            "h4f4",
+            "c5b4",
+            "c5b5",
+            "c5c4",
+            "h4a4",
+            "h4b4",
+            "h4c4",
+            "h4e4",
+            "h4e7",
+            "h4f2",
+            "h4f6",
+            "h4g3",
+            "h4g4",
+            "h4g5",
+            "h4h2",
+            "h4h3",
+            "h4h5",
+            "h4h6",
+            "h4h7",
+            "h4h8"
+          ]
         },
         {
           "ply": 36,
@@ -936,7 +2070,33 @@
           "moveUci": "c5c6",
           "fenBefore": "3k4/8/8/2K5/5Q2/8/8/3r4 w - - 36 19",
           "fenAfter": "3k4/8/2K5/8/5Q2/8/8/3r4 b - - 37 19",
-          "coachText": "Continuing to march the king. Play Kc6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c6, where it controls new neighbouring squares and supports the next stage of the plan. 24 moves preserve the win; this line uses Kc6 to demonstrate one clear route.\n\nPlay Kc6.",
+          "acceptedMoves": [
+            "c5c6",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "f4a4",
+            "f4b4",
+            "f4b8",
+            "f4c4",
+            "f4e3",
+            "f4e4",
+            "f4e5",
+            "f4f2",
+            "f4f3",
+            "f4f5",
+            "f4f6",
+            "f4f7",
+            "f4f8",
+            "f4g3",
+            "f4g4",
+            "f4g5",
+            "f4h2",
+            "f4h4",
+            "f4h6"
+          ]
         },
         {
           "ply": 38,
@@ -953,7 +2113,31 @@
           "moveUci": "f4e3",
           "fenBefore": "8/4k3/2K5/8/5Q2/8/8/3r4 w - - 38 20",
           "fenAfter": "8/4k3/2K5/8/8/4Q3/8/3r4 b - - 39 20",
-          "coachText": "Check. Play Qe3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 22 moves preserve the win; this line uses Qe3+ to demonstrate one clear route.\n\nPlay Qe3+.",
+          "acceptedMoves": [
+            "f4e3",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c5",
+            "c6c7",
+            "f4a4",
+            "f4b4",
+            "f4b8",
+            "f4c4",
+            "f4c7",
+            "f4e4",
+            "f4e5",
+            "f4f2",
+            "f4f3",
+            "f4f5",
+            "f4g3",
+            "f4g4",
+            "f4g5",
+            "f4h2",
+            "f4h4",
+            "f4h6"
+          ]
         },
         {
           "ply": 40,
@@ -970,7 +2154,29 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/2K2k2/8/8/4Q3/8/3r4 w - - 40 21",
           "fenAfter": "8/8/2K2k2/8/8/5Q2/8/3r4 b - - 41 21",
-          "coachText": "One more check, and the rook's finally exposed. Play Qf3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qf3+ to demonstrate one clear route.\n\nPlay Qf3+.",
+          "acceptedMoves": [
+            "e3f3",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c5",
+            "c6c7",
+            "e3a3",
+            "e3a7",
+            "e3b3",
+            "e3b6",
+            "e3c3",
+            "e3c5",
+            "e3e2",
+            "e3e4",
+            "e3e8",
+            "e3f2",
+            "e3f4",
+            "e3g3",
+            "e3h3",
+            "e3h6"
+          ]
         },
         {
           "ply": 42,
@@ -987,7 +2193,28 @@
           "moveUci": "f3d1",
           "fenBefore": "8/8/2K5/4k3/8/5Q2/8/3r4 w - - 42 22",
           "fenAfter": "8/8/2K5/4k3/8/8/8/3Q4 b - - 0 22",
-          "coachText": "With nowhere left to hide, the rook falls. Play Qxd1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the rook; this eliminates a concrete defensive resource. 19 moves preserve the win; this line uses Qxd1 to demonstrate one clear route.\n\nPlay Qxd1.",
+          "acceptedMoves": [
+            "f3d1",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c5",
+            "c6c7",
+            "f3a3",
+            "f3b3",
+            "f3c3",
+            "f3e2",
+            "f3e3",
+            "f3f2",
+            "f3f7",
+            "f3f8",
+            "f3g2",
+            "f3g3",
+            "f3g4",
+            "f3h3",
+            "f3h5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -995,9 +2222,9 @@
     },
     {
       "id": "rook-defended-by-king-centre-board",
-      "name": "Level 5 — Rook Defended by King, Centre Board",
-      "techniqueSummary": "The defence sets up in the centre this time — no corner to hide the rook in.",
-      "distinctnessNote": "Rook Defended by King, Centre Board — the rook is won in 28 moves (55 plies), verified safely under the 50-move rule.",
+      "name": "Level 5 \u2014 Rook Defended by King, Centre Board",
+      "techniqueSummary": "The defence sets up in the centre this time \u2014 no corner to hide the rook in.",
+      "distinctnessNote": "Rook Defended by King, Centre Board \u2014 the rook is won in 28 moves (55 plies), verified safely under the 50-move rule.",
       "startFen": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -1009,7 +2236,28 @@
           "moveUci": "g1e3",
           "fenBefore": "8/8/8/3k4/3r4/8/2K5/6Q1 w - - 0 1",
           "fenAfter": "8/8/8/3k4/3r4/4Q3/2K5/8 b - - 1 1",
-          "coachText": "Repositioning the queen first, restricting the rook's central squares. Play Qe3."
+          "coachText": "Reduce the rook\u2019s checking room while coordinating the queen with the king. Reposition the queen on e3, preserving checks and restrictions while the king or pawn improves. 19 moves preserve the win; this line uses Qe3 to demonstrate one clear route.\n\nPlay Qe3.",
+          "acceptedMoves": [
+            "g1e3",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "g1a1",
+            "g1b1",
+            "g1e1",
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1g3",
+            "g1g5",
+            "g1g6",
+            "g1g7",
+            "g1g8",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 2,
@@ -1026,7 +2274,22 @@
           "moveUci": "e3f3",
           "fenBefore": "8/8/8/3k4/4r3/4Q3/2K5/8 w - - 2 2",
           "fenAfter": "8/8/8/3k4/4r3/5Q2/2K5/8 b - - 3 2",
-          "coachText": "One more shift. Play Qf3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on f3, preserving checks and restrictions while the king or pawn improves. 13 moves preserve the win; this line uses Qf3 to demonstrate one clear route.\n\nPlay Qf3.",
+          "acceptedMoves": [
+            "e3f3",
+            "e3a3",
+            "e3a7",
+            "e3b3",
+            "e3b6",
+            "e3d2",
+            "e3d3",
+            "e3f2",
+            "e3g1",
+            "e3g3",
+            "e3g5",
+            "e3h3",
+            "e3h6"
+          ]
         },
         {
           "ply": 4,
@@ -1043,7 +2306,31 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/4k3/4r3/5Q2/2K5/8 w - - 4 3",
           "fenAfter": "8/8/8/4k3/4r3/3K1Q2/8/8 b - - 5 3",
-          "coachText": "Bringing the king in to help. Play Kd3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d3, where it controls new neighbouring squares and supports the next stage of the plan. 22 moves preserve the win; this line uses Kd3 to demonstrate one clear route.\n\nPlay Kd3.",
+          "acceptedMoves": [
+            "c2d3",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "f3a3",
+            "f3b3",
+            "f3c3",
+            "f3d1",
+            "f3d3",
+            "f3f1",
+            "f3f2",
+            "f3f7",
+            "f3f8",
+            "f3g2",
+            "f3g3",
+            "f3h1",
+            "f3h3",
+            "f3h5"
+          ]
         },
         {
           "ply": 6,
@@ -1060,7 +2347,13 @@
           "moveUci": "d3e3",
           "fenBefore": "8/8/8/4k3/3r4/3K1Q2/8/8 w - - 6 4",
           "fenAfter": "8/8/8/4k3/3r4/4KQ2/8/8 b - - 7 4",
-          "coachText": "One more step. Play Ke3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on e3, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the win; this line uses Ke3 to demonstrate one clear route.\n\nPlay Ke3.",
+          "acceptedMoves": [
+            "d3e3",
+            "d3c2",
+            "d3c3",
+            "d3e2"
+          ]
         },
         {
           "ply": 8,
@@ -1077,7 +2370,23 @@
           "moveUci": "f3h5",
           "fenBefore": "8/8/8/4k3/2r5/4KQ2/8/8 w - - 8 5",
           "fenAfter": "8/8/8/4k2Q/2r5/4K3/8/8 b - - 9 5",
-          "coachText": "Check, starting to press. Play Qh5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 14 moves preserve the win; this line uses Qh5+ to demonstrate one clear route.\n\nPlay Qh5+.",
+          "acceptedMoves": [
+            "f3h5",
+            "e3d2",
+            "e3d3",
+            "e3e2",
+            "f3a8",
+            "f3b7",
+            "f3d1",
+            "f3f1",
+            "f3f2",
+            "f3f7",
+            "f3f8",
+            "f3g2",
+            "f3g3",
+            "f3h1"
+          ]
         },
         {
           "ply": 10,
@@ -1094,7 +2403,28 @@
           "moveUci": "e3d3",
           "fenBefore": "8/8/3k4/7Q/2r5/4K3/8/8 w - - 10 6",
           "fenAfter": "8/8/3k4/7Q/2r5/3K4/8/8 b - - 11 6",
-          "coachText": "Continuing to march the king. Play Kd3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d3, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the win; this line uses Kd3 to demonstrate one clear route.\n\nPlay Kd3.",
+          "acceptedMoves": [
+            "e3d3",
+            "e3d2",
+            "e3e2",
+            "e3f2",
+            "e3f3",
+            "h5a5",
+            "h5b5",
+            "h5d1",
+            "h5e2",
+            "h5e8",
+            "h5f5",
+            "h5f7",
+            "h5g5",
+            "h5g6",
+            "h5h1",
+            "h5h2",
+            "h5h6",
+            "h5h7",
+            "h5h8"
+          ]
         },
         {
           "ply": 12,
@@ -1111,7 +2441,27 @@
           "moveUci": "h5g6",
           "fenBefore": "8/8/3k4/7Q/1r6/3K4/8/8 w - - 12 7",
           "fenAfter": "8/8/3k2Q1/8/1r6/3K4/8/8 b - - 13 7",
-          "coachText": "Check again. Play Qg6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 18 moves preserve the win; this line uses Qg6+ to demonstrate one clear route.\n\nPlay Qg6+.",
+          "acceptedMoves": [
+            "h5g6",
+            "d3c2",
+            "d3c3",
+            "d3d2",
+            "d3e2",
+            "d3e3",
+            "h5a5",
+            "h5d1",
+            "h5e2",
+            "h5e8",
+            "h5f5",
+            "h5f7",
+            "h5g5",
+            "h5h1",
+            "h5h2",
+            "h5h6",
+            "h5h7",
+            "h5h8"
+          ]
         },
         {
           "ply": 14,
@@ -1128,7 +2478,25 @@
           "moveUci": "g6f5",
           "fenBefore": "8/4k3/6Q1/8/1r6/3K4/8/8 w - - 14 8",
           "fenAfter": "8/4k3/8/5Q2/1r6/3K4/8/8 b - - 15 8",
-          "coachText": "Repositioning. Play Qf5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Reposition the queen on f5, preserving checks and restrictions while the king or pawn improves. 16 moves preserve the win; this line uses Qf5 to demonstrate one clear route.\n\nPlay Qf5.",
+          "acceptedMoves": [
+            "g6f5",
+            "d3c2",
+            "d3c3",
+            "d3d2",
+            "d3e2",
+            "d3e3",
+            "g6a6",
+            "g6c6",
+            "g6g1",
+            "g6g2",
+            "g6g5",
+            "g6g7",
+            "g6g8",
+            "g6h5",
+            "g6h6",
+            "g6h7"
+          ]
         },
         {
           "ply": 16,
@@ -1145,7 +2513,29 @@
           "moveUci": "f5h7",
           "fenBefore": "8/4k3/1r6/5Q2/8/3K4/8/8 w - - 16 9",
           "fenAfter": "8/4k2Q/1r6/8/8/3K4/8/8 b - - 17 9",
-          "coachText": "Check. Play Qh7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 20 moves preserve the win; this line uses Qh7+ to demonstrate one clear route.\n\nPlay Qh7+.",
+          "acceptedMoves": [
+            "f5h7",
+            "d3c2",
+            "d3c3",
+            "d3c4",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "f5a5",
+            "f5c5",
+            "f5c8",
+            "f5e4",
+            "f5e5",
+            "f5f1",
+            "f5f2",
+            "f5f4",
+            "f5g4",
+            "f5g5",
+            "f5h5"
+          ]
         },
         {
           "ply": 18,
@@ -1162,7 +2552,30 @@
           "moveUci": "d3c4",
           "fenBefore": "8/7Q/1r1k4/8/8/3K4/8/8 w - - 18 10",
           "fenAfter": "8/7Q/1r1k4/8/2K5/8/8/8 b - - 19 10",
-          "coachText": "One more step for the king. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 21 moves preserve the win; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "d3c4",
+            "d3c2",
+            "d3c3",
+            "d3d2",
+            "d3d4",
+            "d3e2",
+            "d3e3",
+            "d3e4",
+            "h7a7",
+            "h7e4",
+            "h7f5",
+            "h7f7",
+            "h7g6",
+            "h7g7",
+            "h7g8",
+            "h7h1",
+            "h7h2",
+            "h7h4",
+            "h7h5",
+            "h7h6",
+            "h7h8"
+          ]
         },
         {
           "ply": 20,
@@ -1179,7 +2592,14 @@
           "moveUci": "c4d4",
           "fenBefore": "8/7Q/2rk4/8/2K5/8/8/8 w - - 20 11",
           "fenAfter": "8/7Q/2rk4/8/3K4/8/8/8 b - - 21 11",
-          "coachText": "Continuing. Play Kd4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d4, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the win; this line uses Kd4 to demonstrate one clear route.\n\nPlay Kd4.",
+          "acceptedMoves": [
+            "c4d4",
+            "c4b3",
+            "c4b4",
+            "c4b5",
+            "c4d3"
+          ]
         },
         {
           "ply": 22,
@@ -1196,7 +2616,26 @@
           "moveUci": "h7g6",
           "fenBefore": "8/7Q/2r1k3/8/3K4/8/8/8 w - - 22 12",
           "fenAfter": "8/8/2r1k1Q1/8/3K4/8/8/8 b - - 23 12",
-          "coachText": "Check. Play Qg6+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 17 moves preserve the win; this line uses Qg6+ to demonstrate one clear route.\n\nPlay Qg6+.",
+          "acceptedMoves": [
+            "h7g6",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "h7a7",
+            "h7b1",
+            "h7b7",
+            "h7e4",
+            "h7g7",
+            "h7g8",
+            "h7h1",
+            "h7h2",
+            "h7h3",
+            "h7h4",
+            "h7h5",
+            "h7h6",
+            "h7h8"
+          ]
         },
         {
           "ply": 24,
@@ -1213,7 +2652,22 @@
           "moveUci": "g6f7",
           "fenBefore": "8/3k4/2r3Q1/8/3K4/8/8/8 w - - 24 13",
           "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 25 13",
-          "coachText": "One more check. Play Qf7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 13 moves preserve the win; this line uses Qf7+ to demonstrate one clear route.\n\nPlay Qf7+.",
+          "acceptedMoves": [
+            "g6f7",
+            "g6b1",
+            "g6e4",
+            "g6f5",
+            "g6g1",
+            "g6g2",
+            "g6g3",
+            "g6g4",
+            "g6g5",
+            "g6g7",
+            "g6g8",
+            "g6h5",
+            "g6h7"
+          ]
         },
         {
           "ply": 26,
@@ -1230,7 +2684,30 @@
           "moveUci": "f7f8",
           "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 26 14",
           "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 27 14",
-          "coachText": "Continuing to check. Play Qf8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 21 moves preserve the win; this line uses Qf8+ to demonstrate one clear route.\n\nPlay Qf8+.",
+          "acceptedMoves": [
+            "f7f8",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "f7a2",
+            "f7a7",
+            "f7b3",
+            "f7b7",
+            "f7d5",
+            "f7e8",
+            "f7f1",
+            "f7f2",
+            "f7f3",
+            "f7f4",
+            "f7f5",
+            "f7f6",
+            "f7g6",
+            "f7g7",
+            "f7g8",
+            "f7h5",
+            "f7h7"
+          ]
         },
         {
           "ply": 28,
@@ -1247,7 +2724,27 @@
           "moveUci": "f8f7",
           "fenBefore": "5Q2/3k4/2r5/8/3K4/8/8/8 w - - 28 15",
           "fenAfter": "8/3k1Q2/2r5/8/3K4/8/8/8 b - - 29 15",
-          "coachText": "Repeating a check — the position hasn't quite cracked yet. Play Qf7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 18 moves preserve the win; this line uses Qf7+ to demonstrate one clear route.\n\nPlay Qf7+.",
+          "acceptedMoves": [
+            "f8f7",
+            "d4d3",
+            "d4d5",
+            "d4e3",
+            "d4e4",
+            "d4e5",
+            "f8a3",
+            "f8a8",
+            "f8b4",
+            "f8b8",
+            "f8f1",
+            "f8f2",
+            "f8f3",
+            "f8f4",
+            "f8f5",
+            "f8g7",
+            "f8g8",
+            "f8h8"
+          ]
         },
         {
           "ply": 30,
@@ -1264,7 +2761,30 @@
           "moveUci": "f7f8",
           "fenBefore": "8/5Q2/2rk4/8/3K4/8/8/8 w - - 30 16",
           "fenAfter": "5Q2/8/2rk4/8/3K4/8/8/8 b - - 31 16",
-          "coachText": "Same idea once more. Play Qf8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 21 moves preserve the win; this line uses Qf8+ to demonstrate one clear route.\n\nPlay Qf8+.",
+          "acceptedMoves": [
+            "f7f8",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "f7a2",
+            "f7a7",
+            "f7b3",
+            "f7b7",
+            "f7d5",
+            "f7e8",
+            "f7f1",
+            "f7f2",
+            "f7f3",
+            "f7f4",
+            "f7f5",
+            "f7f6",
+            "f7g6",
+            "f7g7",
+            "f7g8",
+            "f7h5",
+            "f7h7"
+          ]
         },
         {
           "ply": 32,
@@ -1281,7 +2801,28 @@
           "moveUci": "d4d5",
           "fenBefore": "5Q2/2k5/2r5/8/3K4/8/8/8 w - - 32 17",
           "fenAfter": "5Q2/2k5/2r5/3K4/8/8/8/8 b - - 33 17",
-          "coachText": "One more step for the king. Play Kd5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d5, where it controls new neighbouring squares and supports the next stage of the plan. 19 moves preserve the win; this line uses Kd5 to demonstrate one clear route.\n\nPlay Kd5.",
+          "acceptedMoves": [
+            "d4d5",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "d4e5",
+            "f8a3",
+            "f8a8",
+            "f8b4",
+            "f8e7",
+            "f8e8",
+            "f8f1",
+            "f8f2",
+            "f8f3",
+            "f8f4",
+            "f8f5",
+            "f8f7",
+            "f8g7",
+            "f8g8",
+            "f8h8"
+          ]
         },
         {
           "ply": 34,
@@ -1298,7 +2839,26 @@
           "moveUci": "f8e7",
           "fenBefore": "5Q2/2k5/r7/3K4/8/8/8/8 w - - 34 18",
           "fenAfter": "8/2k1Q3/r7/3K4/8/8/8/8 b - - 35 18",
-          "coachText": "Check, finally making real progress. Play Qe7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 17 moves preserve the win; this line uses Qe7+ to demonstrate one clear route.\n\nPlay Qe7+.",
+          "acceptedMoves": [
+            "f8e7",
+            "d5c4",
+            "d5c5",
+            "d5d4",
+            "d5e4",
+            "d5e5",
+            "f8b4",
+            "f8c5",
+            "f8e8",
+            "f8f1",
+            "f8f2",
+            "f8f3",
+            "f8f4",
+            "f8f7",
+            "f8g7",
+            "f8g8",
+            "f8h8"
+          ]
         },
         {
           "ply": 36,
@@ -1315,7 +2875,32 @@
           "moveUci": "e7c5",
           "fenBefore": "8/4Q3/rk6/3K4/8/8/8/8 w - - 36 19",
           "fenAfter": "8/8/rk6/2QK4/8/8/8/8 b - - 37 19",
-          "coachText": "Another check. Play Qc5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 23 moves preserve the win; this line uses Qc5+ to demonstrate one clear route.\n\nPlay Qc5+.",
+          "acceptedMoves": [
+            "e7c5",
+            "d5c4",
+            "d5d4",
+            "d5d6",
+            "d5e4",
+            "d5e5",
+            "d5e6",
+            "e7b4",
+            "e7d6",
+            "e7d7",
+            "e7d8",
+            "e7e1",
+            "e7e2",
+            "e7e3",
+            "e7e4",
+            "e7e6",
+            "e7e8",
+            "e7f6",
+            "e7f7",
+            "e7f8",
+            "e7g7",
+            "e7h4",
+            "e7h7"
+          ]
         },
         {
           "ply": 38,
@@ -1332,7 +2917,24 @@
           "moveUci": "c5b5",
           "fenBefore": "8/1k6/r7/2QK4/8/8/8/8 w - - 38 20",
           "fenAfter": "8/1k6/r7/1Q1K4/8/8/8/8 b - - 39 20",
-          "coachText": "One more check. Play Qb5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 15 moves preserve the win; this line uses Qb5+ to demonstrate one clear route.\n\nPlay Qb5+.",
+          "acceptedMoves": [
+            "c5b5",
+            "c5b4",
+            "c5c1",
+            "c5c2",
+            "c5c3",
+            "c5c4",
+            "c5d4",
+            "c5e3",
+            "c5e7",
+            "c5f2",
+            "c5f8",
+            "c5g1",
+            "d5d4",
+            "d5e4",
+            "d5e5"
+          ]
         },
         {
           "ply": 40,
@@ -1349,7 +2951,18 @@
           "moveUci": "b5d7",
           "fenBefore": "8/1k6/1r6/1Q1K4/8/8/8/8 w - - 40 21",
           "fenAfter": "8/1k1Q4/1r6/3K4/8/8/8/8 b - - 41 21",
-          "coachText": "Continuing to check. Play Qd7+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 9 moves preserve the win; this line uses Qd7+ to demonstrate one clear route.\n\nPlay Qd7+.",
+          "acceptedMoves": [
+            "b5d7",
+            "b5a4",
+            "b5a5",
+            "b5c4",
+            "b5c5",
+            "b5d3",
+            "b5e2",
+            "b5e8",
+            "b5f1"
+          ]
         },
         {
           "ply": 42,
@@ -1366,7 +2979,23 @@
           "moveUci": "d5c5",
           "fenBefore": "1k6/3Q4/1r6/3K4/8/8/8/8 w - - 42 22",
           "fenAfter": "1k6/3Q4/1r6/2K5/8/8/8/8 b - - 43 22",
-          "coachText": "One more step for the king. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 14 moves preserve the win; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "d5c5",
+            "d5c4",
+            "d5d4",
+            "d5e4",
+            "d5e5",
+            "d7a4",
+            "d7d8",
+            "d7e7",
+            "d7e8",
+            "d7f7",
+            "d7g4",
+            "d7g7",
+            "d7h3",
+            "d7h7"
+          ]
         },
         {
           "ply": 44,
@@ -1383,7 +3012,27 @@
           "moveUci": "c5b5",
           "fenBefore": "1k6/3Q4/r7/2K5/8/8/8/8 w - - 44 23",
           "fenAfter": "1k6/3Q4/r7/1K6/8/8/8/8 b - - 45 23",
-          "coachText": "Continuing. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 18 moves preserve the win; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "c5b5",
+            "c5b4",
+            "c5c4",
+            "c5d4",
+            "c5d5",
+            "d7b5",
+            "d7d1",
+            "d7d2",
+            "d7d3",
+            "d7d4",
+            "d7d8",
+            "d7e7",
+            "d7e8",
+            "d7f7",
+            "d7g4",
+            "d7g7",
+            "d7h3",
+            "d7h7"
+          ]
         },
         {
           "ply": 46,
@@ -1400,7 +3049,30 @@
           "moveUci": "d7e8",
           "fenBefore": "1k6/3Q4/8/1K6/8/8/8/r7 w - - 46 24",
           "fenAfter": "1k2Q3/8/8/1K6/8/8/8/r7 b - - 47 24",
-          "coachText": "Check, tightening the net. Play Qe8+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 21 moves preserve the win; this line uses Qe8+ to demonstrate one clear route.\n\nPlay Qe8+.",
+          "acceptedMoves": [
+            "d7e8",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c5",
+            "b5c6",
+            "d7c6",
+            "d7d2",
+            "d7d3",
+            "d7d4",
+            "d7d5",
+            "d7d6",
+            "d7d8",
+            "d7e6",
+            "d7e7",
+            "d7f5",
+            "d7f7",
+            "d7g4",
+            "d7g7",
+            "d7h3",
+            "d7h7"
+          ]
         },
         {
           "ply": 48,
@@ -1417,7 +3089,27 @@
           "moveUci": "e8e4",
           "fenBefore": "4Q3/1k6/8/1K6/8/8/8/r7 w - - 48 25",
           "fenAfter": "8/1k6/8/1K6/4Q3/8/8/r7 b - - 49 25",
-          "coachText": "One more check. Play Qe4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 18 moves preserve the win; this line uses Qe4+ to demonstrate one clear route.\n\nPlay Qe4+.",
+          "acceptedMoves": [
+            "e8e4",
+            "b5b4",
+            "b5c4",
+            "b5c5",
+            "e8c6",
+            "e8d7",
+            "e8d8",
+            "e8e2",
+            "e8e3",
+            "e8e5",
+            "e8e6",
+            "e8e7",
+            "e8f7",
+            "e8f8",
+            "e8g6",
+            "e8g8",
+            "e8h5",
+            "e8h8"
+          ]
         },
         {
           "ply": 50,
@@ -1434,7 +3126,34 @@
           "moveUci": "b5b6",
           "fenBefore": "2k5/8/8/1K6/4Q3/8/8/r7 w - - 50 26",
           "fenAfter": "2k5/8/1K6/8/4Q3/8/8/r7 b - - 51 26",
-          "coachText": "Continuing to march the king. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 25 moves preserve the win; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "b5b6",
+            "b5b4",
+            "b5c5",
+            "b5c6",
+            "e4b4",
+            "e4c2",
+            "e4c4",
+            "e4c6",
+            "e4d3",
+            "e4d4",
+            "e4d5",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e6",
+            "e4e7",
+            "e4e8",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g2",
+            "e4g4",
+            "e4g6",
+            "e4h4",
+            "e4h7"
+          ]
         },
         {
           "ply": 52,
@@ -1451,7 +3170,31 @@
           "moveUci": "e4d4",
           "fenBefore": "8/3k4/1K6/8/4Q3/8/8/r7 w - - 52 27",
           "fenAfter": "8/3k4/1K6/8/3Q4/8/8/r7 b - - 53 27",
-          "coachText": "Check, and now the rook's finally exposed. Play Qd4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 22 moves preserve the win; this line uses Qd4+ to demonstrate one clear route.\n\nPlay Qd4+.",
+          "acceptedMoves": [
+            "e4d4",
+            "b6b5",
+            "b6b7",
+            "b6c5",
+            "e4b4",
+            "e4b7",
+            "e4c2",
+            "e4c4",
+            "e4c6",
+            "e4d3",
+            "e4d5",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4f3",
+            "e4f4",
+            "e4f5",
+            "e4g2",
+            "e4g4",
+            "e4g6",
+            "e4h4",
+            "e4h7"
+          ]
         },
         {
           "ply": 54,
@@ -1468,7 +3211,32 @@
           "moveUci": "d4a1",
           "fenBefore": "8/4k3/1K6/8/3Q4/8/8/r7 w - - 54 28",
           "fenAfter": "8/4k3/1K6/8/8/8/8/Q7 b - - 0 28",
-          "coachText": "With nowhere left to hide, the rook falls. Play Qxa1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the rook; this eliminates a concrete defensive resource. 23 moves preserve the win; this line uses Qxa1 to demonstrate one clear route.\n\nPlay Qxa1.",
+          "acceptedMoves": [
+            "d4a1",
+            "b6b5",
+            "b6b7",
+            "b6c5",
+            "b6c6",
+            "b6c7",
+            "d4b2",
+            "d4b4",
+            "d4c3",
+            "d4c4",
+            "d4c5",
+            "d4d2",
+            "d4d3",
+            "d4d5",
+            "d4e3",
+            "d4e4",
+            "d4e5",
+            "d4f2",
+            "d4f4",
+            "d4g4",
+            "d4g7",
+            "d4h4",
+            "d4h8"
+          ]
         }
       ],
       "planCheckpoints": [],

@@ -24,7 +24,7 @@ await buildFromReport({
     id: 'bishop-vs-knight',
     trackId: 'minor-piece-endgames',
     title: 'Bishop vs Knight',
-    description: 'The one thing that IS tablebase-verifiable here: structures where the piece type itself decides the result.',
+    description: 'Compare matched pawn endings to see when a bishop or knight changes the result — and when an exposed piece simply gets captured.',
   },
   techniqueSummary: () => techniqueSummary,
   maxPlies: 20,

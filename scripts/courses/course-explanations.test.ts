@@ -10,6 +10,7 @@ type Step = {
   ply: number; mover: 'white' | 'black'; moveSan: string; moveUci: string;
   fenBefore: string; fenAfter: string; coachText?: string; checkpointId?: string;
   alternatives?: AlternativeMove[];
+  acceptedMoves?: string[];
 };
 type Line = { id: string; startFen: string; expectedResult: 'win' | 'draw'; mainLine: Step[] };
 type Course = { id: string; lines: Line[] };
@@ -71,6 +72,26 @@ describe('course explanation facts', () => {
       }
     }
   });
+
+  it('stores a legal, duplicate-free solution set containing every teaching move', () => {
+    for (const course of courses) {
+      for (const line of course.lines) {
+        for (const step of line.mainLine) {
+          if (step.mover !== 'white') continue;
+          const accepted = step.acceptedMoves ?? [];
+          expect(accepted.length, `${course.id}/${line.id} ply ${step.ply} has no accepted moves`).toBeGreaterThan(0);
+          expect(new Set(accepted).size, `${course.id}/${line.id} ply ${step.ply} repeats an accepted move`).toBe(accepted.length);
+          expect(accepted.includes(step.moveUci), `${course.id}/${line.id} ply ${step.ply} omits its teaching move`).toBe(true);
+
+          const game = new Chess(step.fenBefore);
+          const legalMoves = new Set(game.moves({ verbose: true }).map((move) => move.from + move.to + (move.promotion ?? '')));
+          for (const acceptedMove of accepted) {
+            expect(legalMoves.has(acceptedMove), `${course.id}/${line.id} ply ${step.ply} has illegal accepted move ${acceptedMove}`).toBe(true);
+          }
+        }
+      }
+    }
+  }, 15_000);
 
   it('introduces every course in its first level', () => {
     for (const course of courses) {

@@ -19,8 +19,10 @@
  */
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { Chess } from 'chess.js';
 
 const COURSE_DIR = 'static/courses';
+const PRESERVE_AUTHORED = new Set(['opposition-key-squares', 'short-side-defense', 'square-of-the-pawn']);
 
 // ── Hand-written overrides for the 3 custom-named courses ──────────────────
 const SPECIAL = {
@@ -95,21 +97,27 @@ function outcomeWords(result) {
     : { verb: 'force the win', noun: 'the win' };
 }
 
-function describeLine(courseId, line) {
-  const special = SPECIAL[courseId]?.[line.id];
+const PIECE_NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+const PIECE_ORDER = { k: 0, q: 1, r: 2, b: 3, n: 4, p: 5 };
+
+function materialAt(fen, color) {
+  const game = new Chess(fen);
+  return game.board()
+    .flat()
+    .filter((piece) => piece?.color === color)
+    .sort((a, b) => PIECE_ORDER[a.type] - PIECE_ORDER[b.type] || a.square.localeCompare(b.square))
+    .map((piece) => `${PIECE_NAME[piece.type]} ${piece.square}`)
+    .join(', ');
+}
+
+function describeLine(course, line) {
+  if (PRESERVE_AUTHORED.has(course.id)) return line.techniqueSummary;
+  const special = SPECIAL[course.id]?.[line.id];
   if (special) return special;
 
-  const m = /^Level \d+ — The ([A-Za-z-]+) (.+)$/.exec(line.name);
-  if (!m) {
-    throw new Error(`No description rule for ${courseId}/${line.id} ("${line.name}") — add one.`);
-  }
-  const [, adjective, nounPhraseRaw] = m;
-  const template = ADJ_FLAVOR[adjective];
-  if (!template) {
-    throw new Error(`Unknown adjective "${adjective}" in ${courseId}/${line.id} — add it to ADJ_FLAVOR.`);
-  }
-  const noun = lowerNoun(nounPhraseRaw.replace(/\s*—.*$/, '')); // trailing " — Just Enough Room" etc.
-  return template(noun, outcomeWords(line.expectedResult));
+  const turn = line.startFen.split(/\s+/)[1] === 'b' ? 'Black' : 'White';
+  const goal = line.expectedResult === 'draw' ? 'hold the draw' : 'force the win';
+  return `${turn} to move: White must ${goal} with ${materialAt(line.startFen, 'w')} against ${materialAt(line.startFen, 'b')}.`;
 }
 
 let courses = 0;
@@ -118,7 +126,7 @@ for (const filename of readdirSync(COURSE_DIR).filter((n) => n.endsWith('.json')
   const path = `${COURSE_DIR}/${filename}`;
   const course = JSON.parse(readFileSync(path, 'utf8'));
   for (const line of course.lines) {
-    line.techniqueSummary = describeLine(course.id, line);
+    line.techniqueSummary = describeLine(course, line);
     lines++;
   }
   writeFileSync(path, JSON.stringify(course, null, 2) + '\n');

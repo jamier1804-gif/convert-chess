@@ -93,7 +93,7 @@ const LESSON = {
     ],
   },
   'vancura-position': {
-    joke: "The rook pawn looks terrifying, but Vancura has a deeply irritating answer: sideways checks forever.",
+    joke: "The passed pawn looks terrifying, but sideways checks keep denying its king a safe shelter.",
     plans: [
       'Check from the side while preventing the attacking rook from providing shelter.',
       'Keep enough distance for repeated checks and watch the back-rank mating ideas.',
@@ -121,7 +121,7 @@ const LESSON = {
     plans: [
       'Blockade the most dangerous pawn before hunting the others.',
       'Keep the knight close to the promotion squares and watch every pawn tempo.',
-      'Use forks and rerouting squares to make one knight cover several threats.',
+      'Use rerouting squares to make one knight cover several threats.',
     ],
   },
   'bishop-vs-pawns': {
@@ -319,7 +319,7 @@ for (const filename of readdirSync(COURSE_DIR).filter((name) => name.endsWith('.
       if (step.coachText) continue;
       const seed = lineIndex * 37 + moveIndex * 11 + step.ply;
       const parts = [];
-      if (moveIndex === 0) parts.push(`Alright, ${course.title}. ${lesson.joke}`);
+      if (moveIndex === 0) parts.push(`Welcome to ${course.title}. ${lesson.joke}`);
       parts.push(pick(lesson.plans, lineIndex + moveIndex));
       parts.push(actionFor(step, seed));
       step.coachText = `${parts.join(' ')}\n\nPlay ${step.moveSan}.`;

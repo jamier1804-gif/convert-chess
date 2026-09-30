@@ -23,6 +23,7 @@
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
+  import { acceptedMoveSan, classifyLearnMove } from '$lib/courses/acceptedMoves';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -33,7 +34,7 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -62,6 +63,7 @@
   const engine = createTrainerEngine();
   let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
   let wrongAttempts = 0;
+  let correctAlternativeSan: string | null = null;
   let visualNote: string | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -125,6 +127,7 @@
     }
     hintLevel = 0;
     wrongAttempts = 0;
+    correctAlternativeSan = null;
     const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
     engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
@@ -139,16 +142,23 @@
     unlockAudio();
     const step = currentStep();
     if (!step || step.mover !== 'white') return;
-    const want = step.moveUci.slice(0, 4);
-    if (orig + dest !== want) {
+    const verdict = classifyLearnMove(step, orig, dest);
+    if (verdict.kind !== 'teaching-line') {
       engine.revertToCurrent();
       engine.disableUserMoves();
-      wrongAttempts++;
-      phase = 'wrong';
+      if (verdict.kind === 'correct-alternative') {
+        correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
+        phase = 'alternative';
+        playSound('move');
+      } else {
+        wrongAttempts++;
+        phase = 'wrong';
+        playSound('fail');
+      }
       void resetPanelScroll();
-      playSound('fail');
-      await delay(700);
+      await delay(verdict.kind === 'correct-alternative' ? 1600 : 700);
       if (currentStep() === step) {
+        correctAlternativeSan = null;
         phase = 'prompt';
         engine.enableUserMoves();
       }
@@ -351,6 +361,8 @@
               {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
               {#if phase === 'wrong'}
                 <p>Not quite — try again.</p>
+              {:else if phase === 'alternative'}
+                <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}
                 <p>Watching the defense…</p>
               {:else if coachText}

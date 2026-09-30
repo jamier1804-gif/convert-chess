@@ -80,6 +80,11 @@ export interface MainLineStep {
   fenAfter: string;
   coachText?: string;
   checkpointId?: string;
+  // Complete Syzygy-derived set of learner moves that preserve this line's
+  // target result. Learn follows moveUci as its teaching line, but uses this
+  // list to acknowledge other objectively correct moves instead of marking
+  // them wrong.
+  acceptedMoves?: string[];
   // Oracle-derived candidate moves at `fenBefore`, other than the one played.
   // `category` is the tablebase result (win/draw/loss/cursed-win/blessed-loss)
   // for the position reached after playing this alternative, from the
