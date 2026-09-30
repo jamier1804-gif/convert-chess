@@ -1,5 +1,3 @@
-@AGENTS.md
-
 ## Claude Code specifics
 
 - You are Claude Code. Your default ownership is the `verify/` pipeline and `schema/`. It excludes `verify/fixtures/known_bad/` and `verify/fixtures/known_good/`, which belong to Codex.
