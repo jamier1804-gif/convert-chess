@@ -4,6 +4,9 @@
 
 import { browser } from '$app/environment';
 import { readModeHistory, type HistoryPoint } from './history';
+import { ENDGAME_CONFIGS } from '$lib/endgame/generate';
+import { CONVERT_CONFIGS } from '$lib/endgame/convertIt';
+import { HOLD_CONFIGS } from '$lib/endgame/holdTheDraw';
 
 export interface StatTile { label: string; value: string; }
 export interface BreakdownRow { label: string; correct: number; total: number; }
@@ -56,6 +59,20 @@ const PATTERN_LABELS: Record<string, string> = {
 };
 const prettyPattern = (t: string) => PATTERN_LABELS[t] ?? t;
 
+// Turns a `{ [type]: { <correctField>: n, total: n } }` blob into breakdown
+// rows labeled from a config map, best-accuracy first — same shape as the
+// safe-or-blunder pattern/category breakdowns below.
+function byTypeBreakdown(
+  byType: Record<string, Record<string, number>> | undefined,
+  labels: Record<string, { label: string }>,
+  correctField: string,
+): BreakdownRow[] {
+  return Object.entries(byType ?? {})
+    .map(([type, v]) => ({ label: labels[type]?.label ?? type, correct: v[correctField] ?? 0, total: v.total ?? 0 }))
+    .filter((r) => r.total > 0)
+    .sort((a, b) => b.correct / b.total - a.correct / a.total);
+}
+
 const CATEGORY_LABELS: Record<string, string> = {
   pawn: 'Pawn endings', rook: 'Rook endings', minor: 'Minor-piece endings',
   queen: 'Queen endings', other: 'Other endings',
@@ -104,27 +121,73 @@ export function readGameStats(gameKey: string): GameStatDetail {
 
   if (gameKey === 'countdown') {
     const best = bestCountdown();
-    if (best <= 0) return base;
+    const s = readBlob('countdown-stats');
+    if (best <= 0 && !(s?.runsPlayed > 0)) return base;
     return {
       ...base, played: true, metric: 'score',
-      tiles: [{ label: 'Best score', value: String(best) }],
-      extraTiles: [],
+      tiles: [
+        { label: 'Best score', value: String(Math.max(best, s?.bestScore ?? 0)) },
+        { label: 'Runs played', value: String(s?.runsPlayed ?? 0) },
+      ],
+      extraTiles: s ? [
+        { label: 'Accuracy', value: pct(s.totalCorrect ?? 0, s.totalAttempts ?? 0) },
+        { label: 'Best streak', value: String(s.bestStreakEver ?? 0) },
+      ] : [],
       breakdowns: [],
     };
   }
 
-  // Mate Rush / Convert It both write the same { runsPlayed, bestScore } shape.
-  if (gameKey === 'mate-rush' || gameKey === 'convert-it') {
-    const s = readBlob(`${gameKey}-stats`);
+  if (gameKey === 'mate-rush') {
+    const s = readBlob('mate-rush-stats');
     if (!s || !((s.runsPlayed ?? 0) > 0)) return base;
+    const rows = byTypeBreakdown(s.byType, ENDGAME_CONFIGS, 'mated');
     return {
       ...base, played: true, metric: 'score',
       tiles: [
         { label: 'Best run', value: String(s.bestScore ?? 0) },
         { label: 'Runs played', value: String(s.runsPlayed ?? 0) },
       ],
-      extraTiles: [],
-      breakdowns: [],
+      extraTiles: [
+        { label: 'Rounds played', value: String(s.roundsPlayed ?? 0) },
+        { label: 'Mate rate', value: pct(s.matedCount ?? 0, s.roundsPlayed ?? 0) },
+      ],
+      breakdowns: rows.length ? [{ title: 'Mate rate by endgame', rows }] : [],
+    };
+  }
+
+  if (gameKey === 'convert-it') {
+    const s = readBlob('convert-it-stats');
+    if (!s || !((s.runsPlayed ?? 0) > 0)) return base;
+    const rows = byTypeBreakdown(s.byType, CONVERT_CONFIGS, 'converted');
+    return {
+      ...base, played: true, metric: 'score',
+      tiles: [
+        { label: 'Best run', value: String(s.bestScore ?? 0) },
+        { label: 'Runs played', value: String(s.runsPlayed ?? 0) },
+      ],
+      extraTiles: [
+        { label: 'Rounds played', value: String(s.roundsPlayed ?? 0) },
+        { label: 'Conversion rate', value: pct(s.convertedCount ?? 0, s.roundsPlayed ?? 0) },
+      ],
+      breakdowns: rows.length ? [{ title: 'Conversion rate by position', rows }] : [],
+    };
+  }
+
+  if (gameKey === 'hold-the-draw') {
+    const s = readBlob('hold-the-draw-stats');
+    if (!s || !((s.runsPlayed ?? 0) > 0)) return base;
+    const rows = byTypeBreakdown(s.byType, HOLD_CONFIGS, 'held');
+    return {
+      ...base, played: true, metric: 'score',
+      tiles: [
+        { label: 'Best run', value: String(s.bestScore ?? 0) },
+        { label: 'Runs played', value: String(s.runsPlayed ?? 0) },
+      ],
+      extraTiles: [
+        { label: 'Hold rate', value: pct(s.heldCount ?? 0, s.roundsPlayed ?? 0) },
+        { label: 'Inaccuracies leaked', value: String(s.totalInaccuracies ?? 0) },
+      ],
+      breakdowns: rows.length ? [{ title: 'Hold rate by archetype', rows }] : [],
     };
   }
 

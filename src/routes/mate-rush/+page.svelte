@@ -394,11 +394,25 @@
   function saveStat() {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('mate-rush-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0 };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, matedCount: 0, byType: {} };
     st.runsPlayed = (st.runsPlayed ?? 0) + 1;
     const isBest = totalScore > (st.bestScore ?? 0);
     isNewBest = isBest && totalScore > 0;
     if (isBest) st.bestScore = totalScore;
+
+    // Per-archetype mate rate, so the stats page can show which endgame
+    // (K+Q, K+R, K+2R, K+R+Q) is actually giving the player trouble, not
+    // just an aggregate best-run number.
+    st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
+    st.matedCount = (st.matedCount ?? 0) + roundResults.filter((r) => r.outcome === 'mated').length;
+    st.byType = st.byType ?? {};
+    for (const r of roundResults) {
+      const bucket = st.byType[r.type] ?? { mated: 0, total: 0 };
+      bucket.total += 1;
+      if (r.outcome === 'mated') bucket.mated += 1;
+      st.byType[r.type] = bucket;
+    }
+
     localStorage.setItem('mate-rush-stats', JSON.stringify(st));
     bestScore = st.bestScore;
     recordModeScore('mate-rush', totalScore);

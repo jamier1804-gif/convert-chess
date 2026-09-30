@@ -650,17 +650,33 @@
   function saveStat() {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('hold-the-draw-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0 };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, heldCount: 0, totalInaccuracies: 0, byType: {} };
     st.runsPlayed = (st.runsPlayed ?? 0) + 1;
     const isBest = totalScore > (st.bestScore ?? 0);
     isNewBest = isBest && totalScore > 0;
     if (isBest) st.bestScore = totalScore;
+
+    const heldRounds = roundResults.filter((r) => r.outcome !== 'cracked').length;
+    const totalInacc = roundResults.reduce((a, r) => a + r.inaccuracies, 0);
+
+    // Per-archetype hold rate, so the stats page can show which defensive
+    // archetype (fortress, wrong bishop, opposition...) actually cracks the
+    // player, not just an aggregate best-run number.
+    st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
+    st.heldCount = (st.heldCount ?? 0) + heldRounds;
+    st.totalInaccuracies = (st.totalInaccuracies ?? 0) + totalInacc;
+    st.byType = st.byType ?? {};
+    for (const r of roundResults) {
+      const bucket = st.byType[r.type] ?? { held: 0, total: 0 };
+      bucket.total += 1;
+      if (r.outcome !== 'cracked') bucket.held += 1;
+      st.byType[r.type] = bucket;
+    }
+
     localStorage.setItem('hold-the-draw-stats', JSON.stringify(st));
     bestScore = st.bestScore;
     recordModeScore('hold-the-draw', totalScore);
 
-    const heldRounds = roundResults.filter((r) => r.outcome !== 'cracked').length;
-    const totalInacc = roundResults.reduce((a, r) => a + r.inaccuracies, 0);
     const delta = computeRatingDelta(heldRounds, totalInacc);
     if (delta !== 0) addRatingGain(delta);
     if (isBest && totalScore > 0) celebratePersonalBest();
