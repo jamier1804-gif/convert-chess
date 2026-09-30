@@ -282,6 +282,41 @@ function bishopKnightMateVisuals(line: Line, step: MainLineStep): LessonVisuals 
   };
 }
 
+function queenVsRookVisuals(step: MainLineStep): LessonVisuals | null {
+  const rook = piecesFromFen(step.fenBefore).find((piece) => piece.piece === 'r')?.square;
+  const defendingKing = piecesFromFen(step.fenAfter).find((piece) => piece.piece === 'k')?.square;
+  if (!rook || !defendingKing) return null;
+
+  const game = new Chess(step.fenAfter);
+  const kingFile = fileIndex(defendingKing);
+  const kingRank = Number(defendingKing[1]);
+  const controlledEscapes: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) {
+    for (let dr = -1; dr <= 1; dr += 1) {
+      if (df === 0 && dr === 0) continue;
+      const nextFile = kingFile + df;
+      const nextRank = kingRank + dr;
+      if (nextFile < 0 || nextFile > 7 || nextRank < 1 || nextRank > 8) continue;
+      const candidate = square(nextFile, nextRank);
+      if (candidate !== rook && game.isAttacked(candidate as Parameters<Chess['isAttacked']>[0], 'w')) {
+        controlledEscapes.push({ square: candidate, brush: 'b', fill: true });
+      }
+    }
+  }
+
+  const tactic = skewerVisuals(step);
+  return {
+    arrows: tactic?.arrows ?? [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: [
+      { square: rook, brush: 'y', fill: true },
+      ...controlledEscapes.sort((a, b) => a.square.localeCompare(b.square)),
+    ],
+    note: tactic
+      ? `Gold tracks the rook on ${rook}. Red shows the verified skewer, and blue marks nearby squares your pieces control.`
+      : `Gold tracks the rook on ${rook}, your target. Blue marks nearby squares your queen and king control after this move.`,
+  };
+}
+
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
@@ -334,6 +369,10 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   const firstUserStep = line.mainLine.findIndex((step) => step.mover === 'white');
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== 'white') return null;
+
+  // Queen vs Rook combines its persistent target/control overlay with the
+  // generic skewer arrow when a move contains that verified tactic.
+  if (courseId === 'queen-vs-rook') return queenVsRookVisuals(step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);

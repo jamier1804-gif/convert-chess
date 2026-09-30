@@ -171,6 +171,30 @@ describe('lessonVisuals', () => {
     }
   });
 
+  it('tracks the rook and verified controlled squares throughout queen-versus-rook lessons', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/queen-vs-rook.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const rook = new Chess(step.fenBefore).board().flat().find((piece) => piece?.type === 'r' && piece.color === 'b');
+        const visual = lessonVisuals('queen-vs-rook', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toContainEqual(
+          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+        );
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          square: rook?.square,
+          brush: 'y',
+          fill: true,
+        });
+
+        const after = new Chess(step.fenAfter);
+        for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
+          expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
+        }
+      }
+    }
+  });
+
   it('draws the rook wall on the introductory cutting-off lesson', () => {
     const cutoff = line({
       startFen: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',

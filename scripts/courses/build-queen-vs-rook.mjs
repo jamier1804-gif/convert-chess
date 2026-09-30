@@ -22,6 +22,7 @@ import { makeMateRanker, buildForcedWinLine } from './lib/mateLine.mjs';
 import { buildFacts } from './facts.mjs';
 import { buildLineJson, buildCourseJson, writeCourseJson, writeCourseReviewReport } from './output.mjs';
 import { Chess } from 'chess.js';
+import { applyQueenRookPedagogy } from './lib/queenRookPedagogy.mjs';
 
 setTablebaseBackend('local');
 
@@ -118,13 +119,13 @@ async function main() {
   const shipped = lineReports.filter((r) => !r.droppedReason);
   const dropped = lineReports.filter((r) => r.droppedReason);
 
-  const courseJson = buildCourseJson({
+  const courseJson = applyQueenRookPedagogy(buildCourseJson({
     id: 'queen-vs-rook',
     trackId: 'queen-and-fortress-endgames',
     title: 'Queen vs Rook',
     description: 'Winning the rook against a lone king and rook — one of the longest basic techniques in chess.',
     lines: shipped.map((r) => buildLineJson(r)),
-  });
+  }));
   writeCourseJson('static/courses/queen-vs-rook.json', courseJson);
   writeCourseReviewReport('scripts/courses/reports/queen-vs-rook-review.md', { title: 'Queen vs Rook', lineReports });
 

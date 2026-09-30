@@ -13,6 +13,7 @@ const KEEP_AS_AUTHORED = new Set([
   'basic-checkmates',
   'bishop-knight-mate',
   'opposition-key-squares',
+  'queen-vs-rook',
   'short-side-defense',
   'square-of-the-pawn',
 ]);

@@ -19,6 +19,7 @@
  * actual test.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { applyQueenRookPedagogy } from './lib/queenRookPedagogy.mjs';
 
 const PATH = 'static/courses/queen-vs-rook.json';
 
@@ -161,5 +162,8 @@ for (const line of course.lines) {
     }
   }
 }
+// Keep this historical entry point safe: the phase-aware, board-derived
+// pedagogy is now authoritative and must be the final transformation.
+applyQueenRookPedagogy(course);
 writeFileSync(PATH, JSON.stringify(course, null, 2) + '\n');
-process.stdout.write(`Applied ${applied} rewritten coachText entries across ${Object.keys(REWRITES).length} levels.\n`);
+process.stdout.write(`Applied ${applied} rewritten coachText entries across ${course.lines.length} live levels.\n`);
