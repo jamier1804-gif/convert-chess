@@ -23,7 +23,7 @@
           "acceptedMoves": [
             "h5h6"
           ],
-          "coachText": "Welcome to The Square of the Pawn. Draw a box from the pawn to its promotion square, same width as height \u2014 if the enemy king can step inside it, the pawn gets caught; if not, it just runs. h5 to h8 is a 3-square box, and Black's king on a8 is 7 away \u2014 too far to get in. Play h6."
+          "coachText": "Welcome to The Square of the Pawn. A simple trick: picture a square drawn from the pawn up to the last rank, as wide as it is tall. If the enemy king can step inside it, the pawn is caught \u2014 if not, it just runs home. This pawn needs 3 moves to queen, and the king is 7 moves away \u2014 too far. Play h6."
         },
         {
           "ply": 2,
@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "h6h7"
           ],
-          "coachText": "Pawn to h7. The king's still 6 squares away with 1 push left to go \u2014 it never closes the gap. Play h7."
+          "coachText": "The pawn pushes forward. The king is still 6 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play h7."
         },
         {
           "ply": 4,
@@ -63,7 +63,7 @@
           "acceptedMoves": [
             "h7h8q"
           ],
-          "coachText": "Queens on h8 \u2014 the box called it before a single move was played. Play h8=Q."
+          "coachText": "It queens \u2014 this was decided from the very first move. Play h8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -131,7 +131,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "Same box as Level 1: pawn on b4 to b8, 4 squares a side. This time Black's king on d6 is only 2 squares out \u2014 already inside, so there's no escaping it. Play b5."
+          "coachText": "Same check as Level 1: this pawn needs 4 moves to queen. This time the king is only 2 moves away \u2014 that puts it inside the square, so it catches the pawn no matter what. Play b5."
         },
         {
           "ply": 2,
@@ -151,7 +151,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Pawn to b6. The king's still 3 squares away with 2 pushes left to go \u2014 it never closes the gap. Play b6."
+          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play b6."
         },
         {
           "ply": 4,
@@ -171,7 +171,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Pawn to b7. The king's still 2 squares away with 1 push left to go \u2014 it never closes the gap. Play b7."
+          "coachText": "The pawn pushes forward. The king is still 2 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play b7."
         },
         {
           "ply": 6,
@@ -191,7 +191,7 @@
           "acceptedMoves": [
             "b7b8q"
           ],
-          "coachText": "Queens on b8, with check \u2014 but the queen is undefended and Black's king on c7 is right there to take it next move. The square rule already said this couldn't be more than a draw. Play b8=Q+."
+          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play b8=Q+."
         },
         {
           "ply": 8,
@@ -281,7 +281,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Watch the tempo: flip whose move it is in this exact spot, and the king gets in just in time and it's only a draw. But it's White to move, and that one tempo is everything \u2014 e5 keeps the pawn a step out of reach. Play e5."
+          "coachText": "Whose move it is really matters here. If it were Black's move instead of White's, the king would just make it in time and hold a draw. But it is White's move, and that one extra move changes everything \u2014 it keeps the pawn just out of reach. Play e5."
         },
         {
           "ply": 2,
@@ -301,7 +301,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "Pawn to e6. The king's still 4 squares away with 2 pushes left to go \u2014 it never closes the gap. Play e6."
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play e6."
         },
         {
           "ply": 4,
@@ -321,7 +321,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Pawn to e7. The king's still 5 squares away with 1 push left to go \u2014 it never closes the gap. Play e7."
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
         },
         {
           "ply": 6,
@@ -341,7 +341,7 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Queens on e8 \u2014 the box called it before a single move was played. Play e8=Q."
+          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -423,7 +423,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Same rule, new geometry: pawn on c6 to c8, 2 squares a side. Black's king on g1 is 7 squares out \u2014 still outside the box, same verdict on a completely different file and rank. Play c7."
+          "coachText": "Same rule, a different spot on the board: this pawn needs 2 moves to queen, and the king is 7 moves away \u2014 still too far. Same answer, even though nothing else here looks the same. Play c7."
         },
         {
           "ply": 2,
@@ -443,7 +443,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "Queens on c8 \u2014 the box called it before a single move was played. Play c8=Q."
+          "coachText": "It queens \u2014 this was decided from the very first move. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -525,7 +525,7 @@
           "acceptedMoves": [
             "g2g4"
           ],
-          "coachText": "g2 hasn't moved yet, so it can jump two squares here \u2014 that pulls the box's near edge a full rank closer. Treat it as an ordinary one-square pawn and Black's king on a4 gets there in time; it's the double-step alone that wins back the tempo. Play g4."
+          "coachText": "This pawn hasn't moved yet, so its very first move can jump two squares instead of one \u2014 like getting a free extra move. If it could only move one square at a time, the king would catch it. That jump is the only reason it wins. Play g4."
         },
         {
           "ply": 2,
@@ -545,7 +545,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "Pawn to g5. The king's still 5 squares away with 3 pushes left to go \u2014 it never closes the gap. Play g5."
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 3 more moves to become a queen \u2014 the king never catches up. Play g5."
         },
         {
           "ply": 4,
@@ -565,7 +565,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Pawn to g6. The king's still 4 squares away with 2 pushes left to go \u2014 it never closes the gap. Play g6."
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play g6."
         },
         {
           "ply": 6,
@@ -585,7 +585,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Pawn to g7. The king's still 4 squares away with 1 push left to go \u2014 it never closes the gap. Play g7."
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play g7."
         },
         {
           "ply": 8,
@@ -605,7 +605,7 @@
           "acceptedMoves": [
             "g7g8q"
           ],
-          "coachText": "Queens on g8 \u2014 the box called it before a single move was played. Play g8=Q."
+          "coachText": "It queens \u2014 this was decided from the very first move. Play g8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -687,7 +687,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "Don't just add up files and ranks here \u2014 a king covers one of each in a single diagonal step. Black's king on d7 looks 3 squares away by straight-line counting, more than the 2-square box allows, but the real distance is only 2 diagonal steps \u2014 just enough to get in. Play f7."
+          "coachText": "Careful here \u2014 a king moving diagonally covers a row and a column at the same time, so it is faster than it looks. Counting sideways-then-down separately makes the king look 3 moves away, more than this pawn's square allows. But moving diagonally, it only needs 2 moves \u2014 just enough to get in. Play f7."
         },
         {
           "ply": 2,
@@ -707,7 +707,7 @@
           "acceptedMoves": [
             "f7f8q"
           ],
-          "coachText": "Queens on f8, with check \u2014 but the queen is undefended and Black's king on e7 is right there to take it next move. The square rule already said this couldn't be more than a draw. Play f8=Q+."
+          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play f8=Q+."
         },
         {
           "ply": 4,
@@ -797,7 +797,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "One more pawn on the board, but the question's the same: box from e5 to e8, 3 squares a side, and Black's king on a7 is 4 squares out \u2014 outside it. The pawn sitting on a2 isn't part of this race, it's just there. Play e6."
+          "coachText": "There's an extra pawn sitting on the board now, but ignore it \u2014 it never moves and has nothing to do with this race. This pawn still needs 3 moves to queen, and the king is 4 moves away \u2014 too far to catch it. Play e6."
         },
         {
           "ply": 2,
@@ -817,7 +817,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Pawn to e7. The king's still 3 squares away with 1 push left to go \u2014 it never closes the gap. Play e7."
+          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
         },
         {
           "ply": 4,
@@ -837,7 +837,7 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Queens on e8 \u2014 the box called it before a single move was played. Play e8=Q."
+          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -919,7 +919,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Final level, no hints. Pawn on d5, Black's king on e4. Work out the box yourself first \u2014 is the king inside it, and whose move is it? Play d6."
+          "coachText": "Last level, no hints. Before you move, work it out yourself: how many moves does this pawn need to queen, how many does the king need to catch it, and whose move is it right now? Play d6."
         },
         {
           "ply": 2,
@@ -939,7 +939,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "Pawn to d7. The king's still 5 squares away with 1 push left to go \u2014 it never closes the gap. Play d7."
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play d7."
         },
         {
           "ply": 4,
@@ -959,7 +959,7 @@
           "acceptedMoves": [
             "d7d8q"
           ],
-          "coachText": "Queens on d8. The box had it right \u2014 with White to move the king was one tempo short. Flip whose move it is in this same spot and it's only a draw; that's how close this one is. Play d8=Q."
+          "coachText": "It queens! The count was right \u2014 with White to move, the king was one move too slow. Swap whose move it is in this exact spot and the king catches it instead. That's how close this one was. Play d8=Q."
         }
       ],
       "planCheckpoints": [],
