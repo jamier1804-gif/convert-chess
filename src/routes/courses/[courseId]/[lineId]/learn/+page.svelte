@@ -23,6 +23,8 @@
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
+  import { acceptedMoveSan, classifyLearnMove } from '$lib/courses/acceptedMoves';
+  import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -33,7 +35,7 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'wrong' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'stage-break' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -56,12 +58,14 @@
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
+  let lastStageBreakAt = 0;
 
   let boardEl: HTMLDivElement | null = null;
   let panelEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
   let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
   let wrongAttempts = 0;
+  let correctAlternativeSan: string | null = null;
   let visualNote: string | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -123,8 +127,22 @@
       }
       return;
     }
+    if (shouldPauseForStage(userStepNumber, userSteps.length, lastStageBreakAt)) {
+      lastStageBreakAt = userStepNumber;
+      engine.disableUserMoves();
+      phase = 'stage-break';
+      void resetPanelScroll();
+      track('course_learn_stage_completed', {
+        courseId,
+        lineId,
+        completedMoves: userStepNumber,
+        totalMoves: userSteps.length,
+      });
+      return;
+    }
     hintLevel = 0;
     wrongAttempts = 0;
+    correctAlternativeSan = null;
     const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
     engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
@@ -139,16 +157,23 @@
     unlockAudio();
     const step = currentStep();
     if (!step || step.mover !== 'white') return;
-    const want = step.moveUci.slice(0, 4);
-    if (orig + dest !== want) {
+    const verdict = classifyLearnMove(step, orig, dest);
+    if (verdict.kind !== 'teaching-line') {
       engine.revertToCurrent();
       engine.disableUserMoves();
-      wrongAttempts++;
-      phase = 'wrong';
+      if (verdict.kind === 'correct-alternative') {
+        correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
+        phase = 'alternative';
+        playSound('move');
+      } else {
+        wrongAttempts++;
+        phase = 'wrong';
+        playSound('fail');
+      }
       void resetPanelScroll();
-      playSound('fail');
-      await delay(700);
+      await delay(verdict.kind === 'correct-alternative' ? 1600 : 700);
       if (currentStep() === step) {
+        correctAlternativeSan = null;
         phase = 'prompt';
         engine.enableUserMoves();
       }
@@ -175,6 +200,12 @@
     const to = step.moveUci.slice(2, 4);
     engine.setAutoArrowsAndSquares([{ orig: from, dest: to, brush: 'g' }], []);
     engine.syncBoard();
+  }
+
+  async function continueStage() {
+    if (phase !== 'stage-break') return;
+    phase = 'auto';
+    await playAutoSteps();
   }
 
   function promptSaveProgress() {
@@ -262,6 +293,7 @@
     ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
+  $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
 </script>
 
 <svelte:head>
@@ -325,7 +357,9 @@
       <div class="arena-panel" class:arena-panel-active={phase !== 'complete'} bind:this={panelEl}>
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
-          <span class="lesson-progress">{userStepNumber} / {userSteps.length}</span>
+          <span class="lesson-progress">
+            {#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
+          </span>
         </div>
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
 
@@ -344,6 +378,15 @@
                fresh mount so its captured line id and chess engine reset. -->
             <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
           {/if}
+        {:else if phase === 'stage-break'}
+          <div class="bubble bubble-stage-break">
+            <img class="bubble-avatar" src="/logo1.png" alt="" />
+            <div class="bubble-text">
+              <span class="bubble-checkpoint">Stage {stageProgress.currentStage - 1} complete</span>
+              <p>You kept the result through {userStepNumber} moves. Take a breath, then continue from this exact position.</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
             <img class="bubble-avatar" src="/logo1.png" alt="" />
@@ -351,6 +394,8 @@
               {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
               {#if phase === 'wrong'}
                 <p>Not quite — try again.</p>
+              {:else if phase === 'alternative'}
+                <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}
                 <p>Watching the defense…</p>
               {:else if coachText}
@@ -425,6 +470,7 @@
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
+  .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
   .bubble-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
   .bubble-text { min-width: 0; }
   .bubble-checkpoint {

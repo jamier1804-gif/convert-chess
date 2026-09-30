@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Chess } from 'chess.js';
 import { lessonVisuals } from './lessonVisuals';
 import type { Line } from './types';
 
@@ -140,7 +143,139 @@ describe('lessonVisuals', () => {
   });
 
   it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
-    expect(lessonVisuals('lucena-position', line(), 0, 0)).toBeNull();
+    expect(lessonVisuals('triangulation', line(), 0, 0)).toBeNull();
+  });
+
+  it('shows the verified mating corner and controlled king-neighbour squares throughout bishop-and-knight lessons', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/bishop-knight-mate.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('bishop-knight-mate', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+        ]);
+        const target = visual?.squares.find((item) => item.brush === 'y');
+        expect(['a1', 'a8', 'h1', 'h8'], `${lesson.id} target corner`).toContain(target?.square);
+
+        const start = new Chess(lesson.startFen);
+        const bishop = start.board().flat().find((piece) => piece?.type === 'b' && piece.color === 'w');
+        const squareColour = (value: string) => ((value.charCodeAt(0) - 97) + Number(value[1])) % 2;
+        expect(squareColour(target!.square), `${lesson.id} bishop-coloured corner`).toBe(squareColour(bishop!.square));
+
+        const after = new Chess(step.fenAfter);
+        for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
+          expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('tracks the rook and verified controlled squares throughout queen-versus-rook lessons', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/queen-vs-rook.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const rook = new Chess(step.fenBefore).board().flat().find((piece) => piece?.type === 'r' && piece.color === 'b');
+        const visual = lessonVisuals('queen-vs-rook', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toContainEqual(
+          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+        );
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          square: rook?.square,
+          brush: 'y',
+          fill: true,
+        });
+
+        const after = new Chess(step.fenAfter);
+        for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
+          expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('shows the promotion square, bridge rank, and incoming checks throughout Lucena', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/lucena-position.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      const start = new Chess(lesson.startFen);
+      const pawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w');
+      const promotionSquare = `${pawn!.square[0]}8`;
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('lucena-position', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          orig: step.moveUci.slice(0, 2),
+          dest: step.moveUci.slice(2, 4),
+          brush: 'g',
+        });
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          square: promotionSquare,
+          brush: 'y',
+          fill: true,
+        });
+
+        if (step.checkpointId === 'build-bridge') {
+          expect(visual?.squares.filter((item) => item.brush === 'b')).toHaveLength(8);
+        }
+
+        const before = new Chess(step.fenBefore);
+        if (before.inCheck()) {
+          const pieces = before.board().flat();
+          const rook = pieces.find((piece) => piece?.type === 'r' && piece.color === 'b');
+          const king = pieces.find((piece) => piece?.type === 'k' && piece.color === 'w');
+          expect(visual?.arrows, `${lesson.id} incoming check`).toContainEqual({
+            orig: rook?.square,
+            dest: king?.square,
+            brush: 'r',
+          });
+        }
+      }
+    }
+  });
+
+  it('marks the return square only on the ply that completes a real triangulation loop', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/triangulation.json'), 'utf8')) as { lines: Line[] };
+    let triangulateStepsSeen = 0;
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('triangulation', lesson, stepIndex, lineIndex);
+
+        if (step.checkpointId !== 'triangulate') {
+          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+          continue;
+        }
+        triangulateStepsSeen += 1;
+
+        const to = step.moveUci.slice(2, 4);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+          { orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' },
+        ]);
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([
+          { square: to, brush: 'y', fill: true },
+        ]);
+
+        // Mechanically re-derive the claim instead of trusting checkpointId:
+        // the king must actually land back on a square it stood on two
+        // White moves earlier, with the pawn on the same square throughout.
+        const whiteSteps = lesson.mainLine.filter((candidate) => candidate.mover === 'white');
+        const index = whiteSteps.indexOf(step);
+        expect(index, `${lesson.id} ply ${step.ply}`).toBeGreaterThanOrEqual(2);
+        const kingSquare = (fen: string, color: 'w' | 'b') =>
+          new Chess(fen).board().flat().find((piece) => piece?.type === 'k' && piece.color === color)?.square;
+        const pawnSquare = (fen: string) =>
+          new Chess(fen).board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w')?.square;
+        const twoAgo = whiteSteps[index - 2];
+        const oneAgo = whiteSteps[index - 1];
+        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} returns home`).toBe(kingSquare(twoAgo.fenAfter, 'w'));
+        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} actually left`).not.toBe(kingSquare(oneAgo.fenAfter, 'w'));
+        expect(pawnSquare(step.fenAfter), `${lesson.id} ply ${step.ply} pawn unchanged`).toBe(pawnSquare(twoAgo.fenAfter));
+      }
+    }
+    // Sanity check the fixture actually exercises the overlay at least once
+    // — a suite that only ever hit the null branch would prove nothing.
+    expect(triangulateStepsSeen).toBeGreaterThan(0);
   });
 
   it('draws the rook wall on the introductory cutting-off lesson', () => {
@@ -220,5 +355,108 @@ describe('lessonVisuals', () => {
     });
     expect(visual?.squares).toEqual([]);
     expect(visual?.note).toContain('skewer');
+  });
+
+  it('marks the destination square only on the ply that actually widens the king away from the pawn\'s own file', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/outflanking.json'), 'utf8')) as { lines: Line[] };
+    let outflankStepsSeen = 0;
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      const pawnFile = new Chess(lesson.startFen)
+        .board()
+        .flat()
+        .find((piece) => piece?.type === 'p' && piece.color === 'w')?.square[0];
+      expect(pawnFile, lesson.id).toBeDefined();
+      const fileIndex = (square: string) => square.charCodeAt(0) - 97;
+
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('outflanking', lesson, stepIndex, lineIndex);
+
+        if (step.checkpointId !== 'outflank') {
+          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+          continue;
+        }
+        outflankStepsSeen += 1;
+
+        const to = step.moveUci.slice(2, 4);
+        const from = step.moveUci.slice(0, 2);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+
+        // Independently re-derive the widening claim the note makes: the
+        // king's file-distance from the pawn's own file must genuinely be
+        // greater after this move than before it.
+        const offsetBefore = Math.abs(fileIndex(from) - fileIndex(pawnFile as string));
+        const offsetAfter = Math.abs(fileIndex(to) - fileIndex(pawnFile as string));
+        expect(offsetAfter, `${lesson.id} ply ${step.ply} must widen`).toBeGreaterThan(offsetBefore);
+        expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(to);
+      }
+    }
+    // The course is supposed to actually teach this trick somewhere.
+    expect(outflankStepsSeen).toBeGreaterThan(0);
+  });
+
+  it('Minor Piece and Pawn vs Minor Piece: marks the capture square on every capture ply, the promotion square on every promote ply, and the blockade square only when the defending piece genuinely stands ahead of the pawn on its own file', () => {
+    const course = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'static/courses/minor-piece-pawn-vs-minor.json'), 'utf8'),
+    ) as { lines: Line[] };
+    const fileIndex = (square: string) => square.charCodeAt(0) - 97;
+    let captureSeen = 0;
+    let promoteSeen = 0;
+    let blockadeSeen = 0;
+
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('minor-piece-pawn-vs-minor', lesson, stepIndex, lineIndex);
+        const to = step.moveUci.slice(2, 4);
+        const from = step.moveUci.slice(0, 2);
+
+        if (step.checkpointId === 'capture') {
+          captureSeen += 1;
+          // Independently re-verify the capture: the destination square
+          // must have held an enemy piece the move before.
+          const beforePieces = new Chess(step.fenBefore).board().flat().filter(Boolean);
+          const captured = beforePieces.find((piece) => piece && piece.square === to && piece.color === 'b');
+          expect(captured, `${lesson.id} ply ${step.ply} 'capture' checkpoint must be a real capture`).toBeDefined();
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+          continue;
+        }
+
+        if (step.checkpointId === 'promote') {
+          promoteSeen += 1;
+          expect(step.moveUci.length, `${lesson.id} ply ${step.ply} 'promote' checkpoint must be a real promotion`).toBe(5);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+          continue;
+        }
+
+        // 'coordinate' or 'hold': only expect an overlay when the defending
+        // piece genuinely blocks the pawn's own file in the resulting
+        // position — re-derived fresh from fenAfter, not from checkpointId.
+        const afterPieces = new Chess(step.fenAfter).board().flat().filter(Boolean);
+        const pawn = afterPieces.find((piece) => piece?.type === 'p' && piece.color === 'w');
+        const defender = afterPieces.find((piece) => piece && (piece.type === 'n' || piece.type === 'b') && piece.color === 'b');
+        const isBlockaded =
+          pawn &&
+          defender &&
+          fileIndex(defender.square) === fileIndex(pawn.square) &&
+          Number(defender.square[1]) > Number(pawn.square[1]);
+
+        if (!isBlockaded) {
+          expect(visual, `${lesson.id} ply ${step.ply} should get no overlay without a genuine blockade`).toBeNull();
+          continue;
+        }
+        blockadeSeen += 1;
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([
+          { square: defender!.square, brush: 'b', fill: true },
+        ]);
+        expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(defender!.square);
+      }
+    }
+    // The course is supposed to actually demonstrate all three moments somewhere.
+    expect(captureSeen).toBeGreaterThan(0);
+    expect(promoteSeen).toBeGreaterThan(0);
+    expect(blockadeSeen).toBeGreaterThan(0);
   });
 });

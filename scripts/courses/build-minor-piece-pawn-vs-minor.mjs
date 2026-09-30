@@ -7,8 +7,12 @@
  * vs when the weaker side's blockade holds.
  */
 
+import { readFileSync, writeFileSync } from 'node:fs';
 import { buildFromReport } from './build-from-report.mjs';
 import { setTablebaseBackend } from './lib/tablebase.mjs';
+import { applyMinorPieceVsMinorPedagogy } from './lib/minorPieceVsMinorPedagogy.mjs';
+import { generateMinorPieceVsMinorCoachText } from './lib/minorPieceVsMinorCoachText.mjs';
+import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('local');
 
@@ -30,3 +34,14 @@ await buildFromReport({
   techniqueSummary: () => techniqueSummary,
   maxPlies: 24,
 });
+
+// buildFromReport writes static/courses/minor-piece-pawn-vs-minor.json
+// itself and doesn't hand the JSON back, so re-read it here to layer the
+// checkpoint/phase machinery and patched coachText on top — keeps a full
+// regeneration from silently reverting to the flat, repetitive filler this
+// course shipped with before the phase-aware rewrite.
+const outPath = 'static/courses/minor-piece-pawn-vs-minor.json';
+const course = JSON.parse(readFileSync(outPath, 'utf8'));
+applyMinorPieceVsMinorPedagogy(course);
+generateMinorPieceVsMinorCoachText(course, course.lines.map((line) => line.id));
+writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

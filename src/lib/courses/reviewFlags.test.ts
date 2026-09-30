@@ -15,6 +15,32 @@ const manifest = JSON.parse(
   readFileSync(resolve(root, 'static/course-review-flags.json'), 'utf8'),
 ) as ReviewFlagsManifest;
 
+const syntheticManifest: ReviewFlagsManifest = {
+  checkedLines: 2,
+  checkedVariants: 2,
+  flaggedLineCount: 2,
+  flagged: {
+    synthetic: [
+      {
+        lineId: 'bad-start',
+        learnBlocked: true,
+        learnBlockedReasons: ['OPPOSITE_SIDE_IN_CHECK'],
+        startFenBlocked: true,
+        blockedVariantIndices: [0],
+        practiceBlocked: false,
+      },
+      {
+        lineId: 'bad-variant-only',
+        learnBlocked: false,
+        learnBlockedReasons: [],
+        startFenBlocked: false,
+        blockedVariantIndices: [1],
+        practiceBlocked: false,
+      },
+    ],
+  },
+};
+
 describe('reviewFlags', () => {
   it('every flagged lineId actually exists in its course JSON', () => {
     for (const [courseId, lines] of Object.entries(manifest.flagged)) {
@@ -48,25 +74,9 @@ describe('reviewFlags', () => {
   });
 
   it('isLineUnderReview (Learn) only reflects startFen/mainLine, never a variant-only problem', () => {
-    // bishop-vs-pawns#holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8: startFen itself is illegal.
-    expect(isLineUnderReview(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8')).toBe(
-      true,
-    );
-    expect(isLineUnderReview(manifest, 'short-side-defense', 'choosing-your-side')).toBe(false);
-    expect(isLineUnderReview(manifest, 'basic-checkmates', 'anything')).toBe(false);
-
-    // Find a line flagged ONLY via a variant (learnBlocked: false) and
-    // confirm Learn does NOT hide it.
-    let foundVariantOnlyCase = false;
-    for (const [courseId, lines] of Object.entries(manifest.flagged)) {
-      for (const l of lines) {
-        if (!l.learnBlocked && l.blockedVariantIndices.length > 0) {
-          foundVariantOnlyCase = true;
-          expect(isLineUnderReview(manifest, courseId, l.lineId), `${courseId}#${l.lineId}`).toBe(false);
-        }
-      }
-    }
-    expect(foundVariantOnlyCase, 'expected at least one variant-only flagged line in the fixture data').toBe(true);
+    expect(isLineUnderReview(syntheticManifest, 'synthetic', 'bad-start')).toBe(true);
+    expect(isLineUnderReview(syntheticManifest, 'synthetic', 'bad-variant-only')).toBe(false);
+    expect(isLineUnderReview(syntheticManifest, 'synthetic', 'not-flagged')).toBe(false);
   });
 
   it('fails closed when the manifest failed to load', () => {
@@ -92,12 +102,8 @@ describe('reviewFlags', () => {
   });
 
   it('isVariantBlocked/isStartFenBlockedForPractice agree with the manifest for a known case', () => {
-    // holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8: startFen blocked, its first variant also blocked.
-    expect(
-      isStartFenBlockedForPractice(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8'),
-    ).toBe(true);
-    expect(
-      isVariantBlocked(manifest, 'bishop-vs-pawns', 'holds-black-a2-pawn-white-bishop-on-b4-draw-fo-8', 0),
-    ).toBe(true);
+    expect(isStartFenBlockedForPractice(syntheticManifest, 'synthetic', 'bad-start')).toBe(true);
+    expect(isVariantBlocked(syntheticManifest, 'synthetic', 'bad-start', 0)).toBe(true);
+    expect(isVariantBlocked(syntheticManifest, 'synthetic', 'bad-variant-only', 1)).toBe(true);
   });
 });

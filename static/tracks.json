@@ -74,7 +74,7 @@
           "title": "Triangulation",
           "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
           "available": true,
-          "startFen": "2k5/1K6/8/8/2P5/8/8/8 w - - 0 1",
+          "startFen": "3k4/1K6/8/8/2P5/8/8/8 w - - 0 1",
           "lineIds": [
             "c4-pawn-king-b7-vs-king-c8-triangulation-11",
             "c4-pawn-king-d5-vs-king-b7-triangulation-20",
@@ -327,8 +327,8 @@
         },
         {
           "id": "vancura-position",
-          "title": "The Vancura Defense",
-          "description": "Drawing a rook-pawn-down endgame by attacking the pawn from the side.",
+          "title": "Side-Check Defence",
+          "description": "Draw rook endings by attacking the passed pawn from the side and checking before the king finds shelter.",
           "available": true,
           "startFen": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
           "lineIds": [
@@ -515,7 +515,7 @@
         {
           "id": "bishop-vs-knight",
           "title": "Bishop vs Knight",
-          "description": "The one thing that IS tablebase-verifiable here: structures where the piece type itself decides the result.",
+          "description": "Compare matched pawn endings to see when a bishop or knight changes the result — and when an exposed piece simply gets captured.",
           "available": true,
           "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
           "lineIds": [

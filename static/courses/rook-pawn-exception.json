@@ -6,8 +6,8 @@
   "lines": [
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1",
-      "name": "Level 1 — The Straight Corner Hold",
-      "techniqueSummary": "The direct route through this corner hold — execute cleanly and hold the draw.",
+      "name": "Level 1 \u2014 The Straight Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, pawn a2 against king a3.",
       "distinctnessNote": "a2 pawn, king a1 vs king a3, White to move (draw)",
       "startFen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -20,7 +20,10 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/k7/P7/1K6 b - - 1 1",
-          "coachText": "Welcome to The Rook Pawn Exception — everything you've learned about key squares and opposition breaks down here, because a rook pawn queens in the corner, and the corner is a stalemate trap. If the defending king reaches it in time, there's no far side to outflank to and no way to force it out. Play Kb1."
+          "coachText": "Welcome to The Rook Pawn Exception \u2014 everything you've learned about key squares and opposition breaks down here, because a rook pawn queens in the corner, and the corner is a stalemate trap. If the defending king reaches it in time, there's no far side to outflank to and no way to force it out. Play Kb1.",
+          "acceptedMoves": [
+            "a1b1"
+          ]
         },
         {
           "ply": 2,
@@ -37,7 +40,15 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/8/1k6/8/P7/1K6 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Testing whether Black's king can really hold the corner from out here. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a2a3",
+            "a2a4",
+            "b1a1",
+            "b1b2",
+            "b1c1"
+          ]
         },
         {
           "ply": 4,
@@ -54,7 +65,16 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/P7/2K5/8 b - - 0 3",
-          "coachText": "Pushing the pawn on regardless — it costs nothing to try. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 7 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "c2b1",
+            "c2b2",
+            "c2c1",
+            "c2d1",
+            "c2d2"
+          ]
         },
         {
           "ply": 6,
@@ -71,7 +91,16 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/3k4/P7/2K5/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/P7/1K6/8 b - - 2 4",
-          "coachText": "Repositioning; Black's king is comfortably shadowing everything. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "a3a4",
+            "c2b1",
+            "c2b3",
+            "c2c1",
+            "c2d1",
+            "c2d2"
+          ]
         },
         {
           "ply": 8,
@@ -88,7 +117,17 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/2k5/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/2k5/8/P7/K7/8 b - - 4 5",
-          "coachText": "Guarding the pawn directly, though there's nowhere further to actually go. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "b2a2",
+            "a3a4",
+            "b2a1",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 10,
@@ -105,7 +144,14 @@
           "moveUci": "a2b1",
           "fenBefore": "8/8/8/3k4/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/3k4/8/P7/8/1K6 b - - 6 6",
-          "coachText": "Trying a different route in, more out of thoroughness than real hope. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a2b1",
+            "a2a1",
+            "a2b2",
+            "a2b3",
+            "a3a4"
+          ]
         },
         {
           "ply": 12,
@@ -122,7 +168,15 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/4k3/8/8/P7/8/1K6 w - - 7 7",
           "fenAfter": "8/8/4k3/8/8/P7/2K5/8 b - - 8 7",
-          "coachText": "Black's stopped shadowing at close range, confident the draw's already secure. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1"
+          ]
         },
         {
           "ply": 14,
@@ -139,7 +193,18 @@
           "moveUci": "c2d3",
           "fenBefore": "8/8/8/3k4/8/P7/2K5/8 w - - 9 8",
           "fenAfter": "8/8/8/3k4/8/P2K4/8/8 b - - 10 8",
-          "coachText": "Wandering further afield changes nothing about the result. Play Kd3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on d3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kd3 to demonstrate one clear route.\n\nPlay Kd3.",
+          "acceptedMoves": [
+            "c2d3",
+            "a3a4",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2"
+          ]
         },
         {
           "ply": 16,
@@ -156,7 +221,16 @@
           "moveUci": "d3c3",
           "fenBefore": "8/8/8/2k5/8/P2K4/8/8 w - - 11 9",
           "fenAfter": "8/8/8/2k5/8/P1K5/8/8 b - - 12 9",
-          "coachText": "Still nothing to be gained from any particular square. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "d3c3",
+            "a3a4",
+            "d3c2",
+            "d3d2",
+            "d3e2",
+            "d3e3",
+            "d3e4"
+          ]
         },
         {
           "ply": 18,
@@ -173,7 +247,16 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/3k4/8/P1K5/8/8 w - - 13 10",
           "fenAfter": "8/8/8/3k4/8/PK6/8/8 b - - 14 10",
-          "coachText": "Last few moves of a position that settled itself a long time ago. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c3b3",
+            "a3a4",
+            "c3b2",
+            "c3b4",
+            "c3c2",
+            "c3d2",
+            "c3d3"
+          ]
         },
         {
           "ply": 20,
@@ -237,87 +320,52 @@
         },
         {
           "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-8",
-          "fen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-9",
           "fen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-10",
+          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-9",
           "fen": "8/8/8/8/1k6/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-11",
+          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-10",
           "fen": "8/8/8/8/8/2k5/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-12",
+          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-11",
           "fen": "8/8/8/k7/8/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-13",
+          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-12",
           "fen": "8/8/8/8/1k6/8/1P6/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+1+nudge-bk-0,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-14",
-          "fen": "8/8/8/8/8/2k5/1P6/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-15",
-          "fen": "8/8/8/8/8/k7/1P6/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-16",
+          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-13",
           "fen": "8/8/8/8/2k5/8/2P5/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-17",
-          "fen": "8/8/8/8/8/3k4/2P5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1-variant-18",
-          "fen": "8/8/8/8/8/1k6/2P5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk--1,0"
         }
       ]
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2",
-      "name": "Level 2 — The Cross-Counter Corner Hold",
-      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
+      "name": "Level 2 \u2014 The Cross-Counter Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, pawn a2 against king a4.",
       "distinctnessNote": "a2 pawn, king a1 vs king a4, White to move (draw)",
       "startFen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -330,7 +378,12 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/PK6/8 b - - 1 1",
-          "coachText": "Same story, different starting square — Black's king just needs to reach the corner zone once, and it's a draw no matter how the position looks along the way. Play Kb2."
+          "coachText": "Same story, different starting square \u2014 Black's king just needs to reach the corner zone once, and it's a draw no matter how the position looks along the way. Play Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1b1",
+            "a2a3"
+          ]
         },
         {
           "ply": 2,
@@ -347,7 +400,15 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 3 2",
-          "coachText": "Testing the approach. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b2c2",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2b1",
+            "b2c1"
+          ]
         },
         {
           "ply": 4,
@@ -364,7 +425,19 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/8/2k5/8/8/P1K5/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/1K6/P7/8 b - - 5 3",
-          "coachText": "Following Black's king toward the corner. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c2b3",
+            "a2a3",
+            "a2a4",
+            "c2b1",
+            "c2b2",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 6,
@@ -381,7 +454,18 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/3k4/8/8/1K6/P7/8 w - - 6 4",
           "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 7 4",
-          "coachText": "Black's taking a longer route in, but there's no rush needed either way. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "b3b4",
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3a4",
+            "b3b2",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 8,
@@ -398,7 +482,19 @@
           "moveUci": "b4b5",
           "fenBefore": "8/2k5/8/8/1K6/8/P7/8 w - - 8 5",
           "fenAfter": "8/2k5/8/1K6/8/8/P7/8 b - - 9 5",
-          "coachText": "Closing in, mostly to see if Black slips. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "b4b5",
+            "a2a3",
+            "a2a4",
+            "b4a3",
+            "b4a4",
+            "b4a5",
+            "b4b3",
+            "b4c3",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 10,
@@ -415,7 +511,19 @@
           "moveUci": "b5b6",
           "fenBefore": "1k6/8/8/1K6/8/8/P7/8 w - - 10 6",
           "fenAfter": "1k6/8/1K6/8/8/8/P7/8 b - - 11 6",
-          "coachText": "Right up against the defence now. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 10 moves preserve the draw; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "b5b6",
+            "a2a3",
+            "a2a4",
+            "b5a4",
+            "b5a5",
+            "b5a6",
+            "b5b4",
+            "b5c4",
+            "b5c5",
+            "b5c6"
+          ]
         },
         {
           "ply": 12,
@@ -432,7 +540,17 @@
           "moveUci": "b6a6",
           "fenBefore": "k7/8/1K6/8/8/8/P7/8 w - - 12 7",
           "fenAfter": "k7/8/K7/8/8/8/P7/8 b - - 13 7",
-          "coachText": "Trying the corner square itself, but Black has the tempo to hold it. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "b6a6",
+            "a2a3",
+            "a2a4",
+            "b6a5",
+            "b6b5",
+            "b6c5",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 14,
@@ -449,7 +567,14 @@
           "moveUci": "a2a4",
           "fenBefore": "1k6/8/K7/8/8/8/P7/8 w - - 14 8",
           "fenAfter": "1k6/8/K7/8/P7/8/8/8 b - - 0 8",
-          "coachText": "Pushing the pawn on anyway. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 5 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a2a3",
+            "a6a5",
+            "a6b5",
+            "a6b6"
+          ]
         },
         {
           "ply": 16,
@@ -466,7 +591,13 @@
           "moveUci": "a6b5",
           "fenBefore": "k7/8/K7/8/P7/8/8/8 w - - 1 9",
           "fenAfter": "k7/8/8/1K6/P7/8/8/8 b - - 2 9",
-          "coachText": "One more approach. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "a6b5",
+            "a4a5",
+            "a6a5",
+            "a6b6"
+          ]
         },
         {
           "ply": 18,
@@ -483,7 +614,14 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 3 10",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 4 10",
-          "coachText": "Last try before settling for the draw the position always was. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "b5a5",
+            "a4a5",
+            "b5b4",
+            "b5c4",
+            "b5c5"
+          ]
         },
         {
           "ply": 20,
@@ -575,76 +713,69 @@
         },
         {
           "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-12",
-          "fen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-13",
           "fen": "8/8/8/8/2k5/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-14",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-13",
           "fen": "8/8/k7/8/8/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-15",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-14",
           "fen": "8/8/8/1k6/8/8/1P6/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+1+nudge-bk-0,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-16",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-15",
           "fen": "8/8/8/8/8/1k6/1P6/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+1+nudge-bk-0,-1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-17",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-16",
           "fen": "8/8/8/8/2k5/8/1P6/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+1+nudge-bk-1,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-18",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-17",
           "fen": "8/8/8/8/k7/8/1P6/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+1+nudge-bk--1,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-19",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-18",
           "fen": "8/8/8/2k5/8/8/2P5/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk-0,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-20",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-19",
           "fen": "8/8/8/8/8/2k5/2P5/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk-0,-1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-21",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-20",
           "fen": "8/8/8/8/3k4/8/2P5/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift-+2+nudge-bk-1,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-22",
+          "id": "draw-a2-pawn-king-a1-vs-king-a4-white-to-move-2-variant-21",
           "fen": "8/8/8/8/1k6/8/2P5/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -654,11 +785,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a6-black-to-move-3",
-      "name": "Level 3 — The Heavy Corner Hold",
-      "techniqueSummary": "More material on the board means more ways to go wrong in this corner hold.",
+      "name": "Level 3 \u2014 The Heavy Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a1, pawn a2 against king a6.",
       "distinctnessNote": "a2 pawn, king a1 vs king a6, Black to move (draw)",
       "startFen": "8/8/k7/8/8/8/P7/K7 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -676,7 +807,13 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 2",
-          "coachText": "Black's already heading for the corner before you've even moved — the pawn advances anyway, since there's nothing to lose by trying. Play a3."
+          "coachText": "Black's already heading for the corner before you've even moved \u2014 the pawn advances anyway, since there's nothing to lose by trying. Play a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a1b1",
+            "a1b2",
+            "a2a4"
+          ]
         },
         {
           "ply": 3,
@@ -693,7 +830,13 @@
           "moveUci": "a1b1",
           "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 3",
           "fenAfter": "8/8/8/1k6/8/P7/8/1K6 b - - 2 3",
-          "coachText": "Bringing the king into the game. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a3a4"
+          ]
         },
         {
           "ply": 5,
@@ -710,7 +853,15 @@
           "moveUci": "b1b2",
           "fenBefore": "8/8/8/2k5/8/P7/8/1K6 w - - 3 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 4 4",
-          "coachText": "Testing the defence up close. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b1b2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1c1",
+            "b1c2"
+          ]
         },
         {
           "ply": 7,
@@ -727,7 +878,17 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/8/PK6/8/8 b - - 6 5",
-          "coachText": "Black shuffles between the safe squares without much difficulty. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 9,
@@ -744,7 +905,14 @@
           "moveUci": "b3c3",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/1k6/8/P1K5/8/8 b - - 8 6",
-          "coachText": "Trying a different angle. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b3c3",
+            "a3a4",
+            "b3a2",
+            "b3b2",
+            "b3c2"
+          ]
         },
         {
           "ply": 11,
@@ -761,7 +929,18 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/8/P1K5/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/1K6/P7/8/8 b - - 10 7",
-          "coachText": "Right up against the corner zone now. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c3b4",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 13,
@@ -778,7 +957,14 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/1K6/P7/8/8 w - - 11 8",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 8",
-          "coachText": "Pushing the pawn on regardless. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 5 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "b4a4",
+            "b4b3",
+            "b4c3",
+            "b4c4"
+          ]
         },
         {
           "ply": 15,
@@ -795,7 +981,17 @@
           "moveUci": "a4a5",
           "fenBefore": "8/2k5/8/8/PK6/8/8/8 w - - 1 9",
           "fenAfter": "8/2k5/8/P7/1K6/8/8/8 b - - 0 9",
-          "coachText": "One more square, for what it's worth. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 8 moves preserve the draw; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 17,
@@ -812,7 +1008,15 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/P7/1K6/8/8/8 w - - 1 10",
           "fenAfter": "8/8/2k5/P7/2K5/8/8/8 b - - 2 10",
-          "coachText": "Still nothing forcing a way through. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b4c4",
+            "a5a6",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4c3"
+          ]
         },
         {
           "ply": 19,
@@ -829,7 +1033,16 @@
           "moveUci": "c4b5",
           "fenBefore": "8/8/3k4/P7/2K5/8/8/8 w - - 3 11",
           "fenAfter": "8/8/3k4/PK6/8/8/8/8 b - - 4 11",
-          "coachText": "Last move of a position that was a draw from the outset. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "c4b5",
+            "a5a6",
+            "c4b3",
+            "c4b4",
+            "c4c3",
+            "c4d3",
+            "c4d4"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -999,11 +1212,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a7-black-to-move-4",
-      "name": "Level 4 — The Quiet Corner Hold",
-      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
+      "name": "Level 4 \u2014 The Quiet Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a1, pawn a2 against king a7.",
       "distinctnessNote": "a2 pawn, king a1 vs king a7, Black to move (draw)",
       "startFen": "8/k7/8/8/8/8/P7/K7 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -1021,7 +1234,13 @@
           "moveUci": "a2a4",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/1k6/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Black's king starts right in the corner zone already — about as safe a defensive setup as this ending has. Play a4."
+          "coachText": "Black's king starts right in the corner zone already \u2014 about as safe a defensive setup as this ending has. Play a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a1b1",
+            "a1b2",
+            "a2a3"
+          ]
         },
         {
           "ply": 3,
@@ -1038,7 +1257,13 @@
           "moveUci": "a1b1",
           "fenBefore": "8/2k5/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "8/2k5/8/8/P7/8/8/1K6 b - - 2 3",
-          "coachText": "Testing anyway, since it costs nothing. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a1a2",
+            "a1b2",
+            "a4a5"
+          ]
         },
         {
           "ply": 5,
@@ -1055,7 +1280,15 @@
           "moveUci": "b1c1",
           "fenBefore": "8/3k4/8/8/P7/8/8/1K6 w - - 3 4",
           "fenAfter": "8/3k4/8/8/P7/8/8/2K5 b - - 4 4",
-          "coachText": "Bringing the king across. Play Kc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "b1c1",
+            "a4a5",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c2"
+          ]
         },
         {
           "ply": 7,
@@ -1072,7 +1305,15 @@
           "moveUci": "c1c2",
           "fenBefore": "8/8/2k5/8/P7/8/8/2K5 w - - 5 5",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 6 5",
-          "coachText": "Circling to see if Black's attention wavers. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "c1c2",
+            "a4a5",
+            "c1b1",
+            "c1b2",
+            "c1d1",
+            "c1d2"
+          ]
         },
         {
           "ply": 9,
@@ -1089,7 +1330,18 @@
           "moveUci": "c2c3",
           "fenBefore": "8/3k4/8/8/P7/8/2K5/8 w - - 7 6",
           "fenAfter": "8/3k4/8/8/P7/2K5/8/8 b - - 8 6",
-          "coachText": "It doesn't. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "c2c3",
+            "a4a5",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 11,
@@ -1106,7 +1358,18 @@
           "moveUci": "c3c2",
           "fenBefore": "8/2k5/8/8/P7/2K5/8/8 w - - 9 7",
           "fenAfter": "8/2k5/8/8/P7/8/2K5/8 b - - 10 7",
-          "coachText": "Back the other way. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "c3c2",
+            "a4a5",
+            "c3b2",
+            "c3b3",
+            "c3b4",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 13,
@@ -1123,7 +1386,18 @@
           "moveUci": "c2c3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 11 8",
           "fenAfter": "8/1k6/8/8/P7/2K5/8/8 b - - 12 8",
-          "coachText": "One more probe. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "c2c3",
+            "a4a5",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 15,
@@ -1140,7 +1414,18 @@
           "moveUci": "c3b4",
           "fenBefore": "8/k7/8/8/P7/2K5/8/8 w - - 13 9",
           "fenAfter": "8/k7/8/8/PK6/8/8/8 b - - 14 9",
-          "coachText": "Trying the direct approach. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c3b4",
+            "a4a5",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 17,
@@ -1157,7 +1442,17 @@
           "moveUci": "b4c4",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 16 10",
-          "coachText": "Still nothing. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b4c4",
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c5"
+          ]
         },
         {
           "ply": 19,
@@ -1174,7 +1469,16 @@
           "moveUci": "c4c3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 17 11",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 18 11",
-          "coachText": "Last few moves of an already-settled draw. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "c4c3",
+            "a4a5",
+            "c4b3",
+            "c4b4",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1323,11 +1627,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-a8-black-to-move-5",
-      "name": "Level 5 — The Patient Corner Hold",
-      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
+      "name": "Level 5 \u2014 The Patient Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a1, pawn a2 against king a8.",
       "distinctnessNote": "a2 pawn, king a1 vs king a8, Black to move (draw)",
       "startFen": "k7/8/8/8/8/8/P7/K7 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -1345,7 +1649,13 @@
           "moveUci": "a2a4",
           "fenBefore": "8/k7/8/8/8/8/P7/K7 w - - 1 2",
           "fenAfter": "8/k7/8/8/P7/8/8/K7 b - - 0 2",
-          "coachText": "Black's king starts on the corner square itself — the single safest square on the whole board for this ending. Play a4."
+          "coachText": "Black's king starts on the corner square itself \u2014 the single safest square on the whole board for this ending. Play a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a1b1",
+            "a1b2",
+            "a2a3"
+          ]
         },
         {
           "ply": 3,
@@ -1362,7 +1672,13 @@
           "moveUci": "a1b2",
           "fenBefore": "k7/8/8/8/P7/8/8/K7 w - - 1 3",
           "fenAfter": "k7/8/8/8/P7/8/1K6/8 b - - 2 3",
-          "coachText": "Testing regardless. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1a2",
+            "a1b1",
+            "a4a5"
+          ]
         },
         {
           "ply": 5,
@@ -1379,7 +1695,18 @@
           "moveUci": "b2a3",
           "fenBefore": "8/1k6/8/8/P7/8/1K6/8 w - - 3 4",
           "fenAfter": "8/1k6/8/8/P7/K7/8/8 b - - 4 4",
-          "coachText": "Approaching from a different angle. Play Ka3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "b2a3",
+            "a4a5",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 7,
@@ -1396,7 +1723,14 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/1k6/8/P7/K7/8/8 w - - 5 5",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 6 5",
-          "coachText": "Circling closer. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "a3b3",
+            "a3a2",
+            "a3b2",
+            "a3b4",
+            "a4a5"
+          ]
         },
         {
           "ply": 9,
@@ -1413,7 +1747,15 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/k7/P7/1K6/8/8 w - - 7 6",
           "fenAfter": "8/8/8/k7/P7/K7/8/8 b - - 8 6",
-          "coachText": "Black's king can shuffle between just two or three squares and never be caught out. Play Ka3."
+          "coachText": "Black's king can shuffle between just two or three squares and never be caught out. Play Ka3.",
+          "acceptedMoves": [
+            "b3a3",
+            "b3a2",
+            "b3b2",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 11,
@@ -1430,7 +1772,14 @@
           "moveUci": "a3b2",
           "fenBefore": "8/8/k7/8/P7/K7/8/8 w - - 9 7",
           "fenAfter": "8/8/k7/8/P7/8/1K6/8 b - - 10 7",
-          "coachText": "One more probe. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a3b2",
+            "a3a2",
+            "a3b3",
+            "a3b4",
+            "a4a5"
+          ]
         },
         {
           "ply": 13,
@@ -1447,7 +1796,18 @@
           "moveUci": "b2b1",
           "fenBefore": "8/k7/8/8/P7/8/1K6/8 w - - 11 8",
           "fenAfter": "8/k7/8/8/P7/8/8/1K6 b - - 12 8",
-          "coachText": "Trying yet another route. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "b2b1",
+            "a4a5",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 15,
@@ -1464,7 +1824,15 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/1k6/8/P7/8/8/1K6 w - - 13 9",
           "fenAfter": "8/8/1k6/8/P7/8/2K5/8 b - - 14 9",
-          "coachText": "Still nothing to show for it. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a4a5",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1"
+          ]
         },
         {
           "ply": 17,
@@ -1481,7 +1849,18 @@
           "moveUci": "c2b3",
           "fenBefore": "8/1k6/8/8/P7/8/2K5/8 w - - 15 10",
           "fenAfter": "8/1k6/8/8/P7/1K6/8/8 b - - 16 10",
-          "coachText": "Last real attempt. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c2b3",
+            "a4a5",
+            "c2b1",
+            "c2b2",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 19,
@@ -1498,7 +1877,17 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 17 11",
           "fenAfter": "8/8/2k5/8/P7/8/2K5/8 b - - 18 11",
-          "coachText": "The draw was locked in from the very first move. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b3c2",
+            "a4a5",
+            "b3a2",
+            "b3a3",
+            "b3b2",
+            "b3b4",
+            "b3c3",
+            "b3c4"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -1563,240 +1952,204 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6",
-      "name": "Level 6 — The Distant Corner Hold",
-      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
+      "name": "Level 6 \u2014 The Distant Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, pawn a2 against king c3.",
       "distinctnessNote": "a2 pawn, king a1 vs king b3, White to move (draw)",
-      "startFen": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
+      "startFen": "8/8/8/8/8/2k5/P7/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kb1+",
+          "moveSan": "Kb1",
           "moveUci": "a1b1",
-          "fenBefore": "8/8/8/8/8/1k6/P7/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "coachText": "Black's king starts close enough to grab the pawn outright if it wants to — worth remembering that a rook pawn ending can be a draw two different ways: reaching the corner, or just eating the pawn. Play Kb1+."
+          "fenBefore": "8/8/8/8/8/2k5/P7/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/2k5/P7/1K6 b - - 1 1",
+          "coachText": "Alright, The Rook Pawn Exception. Rook pawns are the weird cousins of pawn endings: normal rules arrive, look around, and quietly leave. Do not assume opposition alone wins when the pawn lives on the outside file. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "a1b1",
+            "a2a3",
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "b3a4",
-          "fenBefore": "8/8/8/8/8/1k6/P7/1K6 b - - 1 1",
-          "fenAfter": "8/8/8/8/k7/8/P7/1K6 w - - 2 2"
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/8/8/8/2k5/P7/1K6 b - - 1 1",
+          "fenAfter": "8/8/8/8/3k4/8/P7/1K6 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ka1",
-          "moveUci": "b1a1",
-          "fenBefore": "8/8/8/8/k7/8/P7/1K6 w - - 2 2",
-          "fenAfter": "8/8/8/8/k7/8/P7/K7 b - - 3 2",
-          "coachText": "Repositioning after the check. Play Ka1."
+          "moveSan": "Kb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/8/8/8/3k4/8/P7/1K6 w - - 2 2",
+          "fenAfter": "8/8/8/8/3k4/8/PK6/8 b - - 3 2",
+          "coachText": "Watch the corner \u2014 the defending king\u2019s access to it changes the whole result. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b1b2",
+            "a2a3",
+            "a2a4",
+            "b1a1",
+            "b1c1",
+            "b1c2"
+          ]
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Ka5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/8/8/8/k7/8/P7/K7 b - - 3 2",
-          "fenAfter": "8/8/8/k7/8/8/P7/K7 w - - 4 3"
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/8/8/8/3k4/8/PK6/8 b - - 3 2",
+          "fenAfter": "8/8/8/2k5/8/8/PK6/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "a3",
-          "moveUci": "a2a3",
-          "fenBefore": "8/8/8/k7/8/8/P7/K7 w - - 4 3",
-          "fenAfter": "8/8/8/k7/8/P7/8/K7 b - - 0 3",
-          "coachText": "Pushing the pawn on. Play a3."
+          "moveSan": "Kb1",
+          "moveUci": "b2b1",
+          "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
+          "fenAfter": "8/8/8/2k5/8/8/P7/1K6 b - - 5 3",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step to b1, guarding the corner the a-pawn needs for the draw.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "b2b1",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2a3",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "a5b5",
-          "fenBefore": "8/8/8/k7/8/P7/8/K7 b - - 0 3",
-          "fenAfter": "8/8/8/1k6/8/P7/8/K7 w - - 1 4"
+          "moveSan": "Kc4",
+          "moveUci": "c5c4",
+          "fenBefore": "8/8/8/2k5/8/8/P7/1K6 b - - 5 3",
+          "fenAfter": "8/8/8/8/2k5/8/P7/1K6 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "a1b2",
-          "fenBefore": "8/8/8/1k6/8/P7/8/K7 w - - 1 4",
-          "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Guarding it, for now. Play Kb2."
+          "moveSan": "Kc1",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/8/8/2k5/8/P7/1K6 w - - 6 4",
+          "fenAfter": "8/8/8/8/2k5/8/P7/2K5 b - - 7 4",
+          "coachText": "Do not assume opposition alone wins when the pawn lives on the outside file. Improve the king and tighten the position one square at a time.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "b1c1",
+            "a2a3",
+            "a2a4",
+            "b1a1",
+            "b1b2",
+            "b1c2"
+          ]
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "b5a4",
-          "fenBefore": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "fenAfter": "8/8/8/8/k7/P7/1K6/8 w - - 3 5"
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/8/8/2k5/8/P7/2K5 b - - 7 4",
+          "fenAfter": "8/8/8/2k5/8/8/P7/2K5 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "b2c2",
-          "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
-          "fenAfter": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
-          "coachText": "Trying to protect the pawn's advance. Play Kc2."
+          "moveSan": "Kb2",
+          "moveUci": "c1b2",
+          "fenBefore": "8/8/8/2k5/8/8/P7/2K5 w - - 8 5",
+          "fenAfter": "8/8/8/2k5/8/8/PK6/8 b - - 9 5",
+          "coachText": "Watch the corner \u2014 the defending king\u2019s access to it changes the whole result. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c1b2",
+            "a2a3",
+            "a2a4",
+            "c1b1",
+            "c1c2",
+            "c1d1",
+            "c1d2"
+          ]
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kxa3",
-          "moveUci": "a4a3",
-          "fenBefore": "8/8/8/8/k7/P7/2K5/8 b - - 4 5",
-          "fenAfter": "8/8/8/8/8/k7/2K5/8 w - - 0 6"
+          "moveSan": "Kd6",
+          "moveUci": "c5d6",
+          "fenBefore": "8/8/8/2k5/8/8/PK6/8 b - - 9 5",
+          "fenAfter": "8/8/3k4/8/8/8/PK6/8 w - - 10 6"
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-1",
-          "fen": "8/8/8/8/8/2k5/1P6/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-2",
-          "fen": "8/8/8/8/8/3k4/2P5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-3",
-          "fen": "8/8/8/8/8/4k3/3P4/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-4",
-          "fen": "8/8/8/8/8/5k2/4P3/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-5",
-          "fen": "8/8/8/8/8/6k1/7P/7K w - - 0 1",
+          "fen": "8/8/8/8/8/5k2/7P/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-6",
-          "fen": "8/8/8/8/8/3k4/4P3/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-7",
-          "fen": "8/8/8/8/8/4k3/5P2/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-8",
-          "fen": "8/8/8/8/8/5k2/6P1/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-9",
-          "fen": "8/8/8/8/8/2k5/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-2",
+          "fen": "8/8/8/8/8/3k4/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-10",
-          "fen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-11",
-          "fen": "8/8/8/8/1k6/8/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-3",
+          "fen": "8/8/8/8/2k5/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-12",
-          "fen": "8/8/8/8/2k5/8/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-4",
+          "fen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-13",
-          "fen": "8/8/8/8/k7/8/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-5",
+          "fen": "8/8/8/8/1k6/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk--1,1"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-14",
-          "fen": "8/8/8/8/8/3k4/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-6",
+          "fen": "8/8/8/8/8/4k3/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-15",
-          "fen": "8/8/8/1k6/8/8/P7/K7 w - - 0 1",
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-7",
+          "fen": "8/8/8/8/8/k7/P7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-8",
+          "fen": "8/8/8/2k5/8/8/P7/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-16",
-          "fen": "8/8/8/8/2k5/8/1P6/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk-0,1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-17",
-          "fen": "8/8/8/8/8/1k6/1P6/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-18",
-          "fen": "8/8/8/8/3k4/8/2P5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-0,1"
-        },
-        {
-          "id": "draw-a2-pawn-king-a1-vs-king-b3-white-to-move-6-variant-19",
-          "fen": "8/8/8/8/8/2k5/2P5/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk--1,0"
         }
       ]
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-b7-white-to-move-7",
-      "name": "Level 7 — The Narrow Corner Hold",
-      "techniqueSummary": "Only one plan actually works in this corner hold — everything else misses.",
+      "name": "Level 7 \u2014 The Narrow Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, pawn a2 against king b7.",
       "distinctnessNote": "a2 pawn, king a1 vs king b7, White to move (draw)",
       "startFen": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -1809,7 +2162,13 @@
           "moveUci": "a1b2",
           "fenBefore": "8/1k6/8/8/8/8/P7/K7 w - - 0 1",
           "fenAfter": "8/1k6/8/8/8/8/PK6/8 b - - 1 1",
-          "coachText": "Black's king is already tucked into the corner zone here — about as comfortable a defensive setup as this course shows. Play Kb2."
+          "coachText": "Black's king is already tucked into the corner zone here \u2014 about as comfortable a defensive setup as this course shows. Play Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1b1",
+            "a2a3",
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
@@ -1826,7 +2185,18 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/k7/8/8/8/PK6/8 w - - 2 2",
           "fenAfter": "8/8/k7/8/8/1K6/P7/8 b - - 3 2",
-          "coachText": "Testing the approach regardless. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2a3",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 4,
@@ -1843,7 +2213,16 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/k7/8/1K6/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/k7/8/PK6/8/8 b - - 0 3",
-          "coachText": "Pushing the pawn on. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 7 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3b2",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 6,
@@ -1860,7 +2239,14 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/1k6/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Black shuffles between the safe squares without difficulty. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b3b2",
+            "a3a4",
+            "b3a2",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 8,
@@ -1877,7 +2263,15 @@
           "moveUci": "b2a2",
           "fenBefore": "8/8/8/8/k7/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/8/8/k7/P7/K7/8 b - - 4 5",
-          "coachText": "Trying a different route. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "b2a2",
+            "b2a1",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 10,
@@ -1894,7 +2288,14 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/k7/8/P7/K7/8 w - - 5 6",
           "fenAfter": "8/8/8/k7/8/P7/1K6/8 b - - 6 6",
-          "coachText": "Still nothing forcing a way through. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2b1",
+            "a2b3",
+            "a3a4"
+          ]
         },
         {
           "ply": 12,
@@ -1911,7 +2312,17 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/1k6/8/8/P7/1K6/8 w - - 7 7",
           "fenAfter": "8/8/1k6/8/8/P1K5/8/8 b - - 8 7",
-          "coachText": "One more probe. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2"
+          ]
         },
         {
           "ply": 14,
@@ -1928,7 +2339,17 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/k7/8/P1K5/8/8 w - - 9 8",
           "fenAfter": "8/8/8/k7/8/P7/2K5/8 b - - 10 8",
-          "coachText": "Circling back. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "c3c2",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 16,
@@ -1945,7 +2366,18 @@
           "moveUci": "c2c1",
           "fenBefore": "8/8/1k6/8/8/P7/2K5/8 w - - 11 9",
           "fenAfter": "8/8/1k6/8/8/P7/8/2K5 b - - 12 9",
-          "coachText": "Last real attempt at a way in. Play Kc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "c2c1",
+            "a3a4",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 18,
@@ -1962,7 +2394,15 @@
           "moveUci": "c1b1",
           "fenBefore": "8/8/8/k7/8/P7/8/2K5 w - - 13 10",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 14 10",
-          "coachText": "Nothing left to try that hasn't already failed. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "c1b1",
+            "a3a4",
+            "c1b2",
+            "c1c2",
+            "c1d1",
+            "c1d2"
+          ]
         },
         {
           "ply": 20,
@@ -2133,8 +2573,8 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-d4-white-to-move-8",
-      "name": "Level 8 — The Wide Corner Hold",
-      "techniqueSummary": "More space to work with than usual — use the extra room.",
+      "name": "Level 8 \u2014 The Wide Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, pawn a2 against king d4.",
       "distinctnessNote": "a2 pawn, king a1 vs king d4, White to move (draw)",
       "startFen": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -2147,7 +2587,13 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/3k4/8/P7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/3k4/P7/8/K7 b - - 0 1",
-          "coachText": "Black's king starts a long way out this time — worth seeing whether that extra distance actually matters for a rook pawn (it doesn't, as long as the corner's reachable in time). Play a3."
+          "coachText": "Black's king starts a long way out this time \u2014 worth seeing whether that extra distance actually matters for a rook pawn (it doesn't, as long as the corner's reachable in time). Play a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a1b1",
+            "a1b2",
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
@@ -2164,7 +2610,12 @@
           "moveUci": "a1a2",
           "fenBefore": "8/8/8/8/8/P1k5/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/P1k5/K7/8 b - - 2 2",
-          "coachText": "Bringing the king up to support. Play Ka2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a2, where it controls new neighbouring squares and supports the next stage of the plan. 3 moves preserve the draw; this line uses Ka2 to demonstrate one clear route.\n\nPlay Ka2.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1b1",
+            "a3a4"
+          ]
         },
         {
           "ply": 4,
@@ -2181,7 +2632,13 @@
           "moveUci": "a2b2",
           "fenBefore": "8/8/8/8/2k5/P7/K7/8 w - - 3 3",
           "fenAfter": "8/8/8/8/2k5/P7/1K6/8 b - - 4 3",
-          "coachText": "Testing Black's route toward the corner. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "a2b2",
+            "a2a1",
+            "a2b1",
+            "a3a4"
+          ]
         },
         {
           "ply": 6,
@@ -2198,7 +2655,17 @@
           "moveUci": "b2c1",
           "fenBefore": "8/8/8/1k6/8/P7/1K6/8 w - - 5 4",
           "fenAfter": "8/8/8/1k6/8/P7/8/2K5 b - - 6 4",
-          "coachText": "Circling round. Play Kc1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
+          "acceptedMoves": [
+            "b2c1",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 8,
@@ -2215,7 +2682,15 @@
           "moveUci": "c1b2",
           "fenBefore": "8/8/k7/8/8/P7/8/2K5 w - - 7 5",
           "fenAfter": "8/8/k7/8/8/P7/1K6/8 b - - 8 5",
-          "coachText": "Black's making good time regardless of the head start White had. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c1b2",
+            "a3a4",
+            "c1b1",
+            "c1c2",
+            "c1d1",
+            "c1d2"
+          ]
         },
         {
           "ply": 10,
@@ -2232,7 +2707,17 @@
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/k7/8/P7/1K6/8 w - - 9 6",
           "fenAfter": "8/8/8/k7/8/P7/8/1K6 b - - 10 6",
-          "coachText": "One more approach. Play Kb1."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b1, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb1 to demonstrate one clear route.\n\nPlay Kb1.",
+          "acceptedMoves": [
+            "b2b1",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b3",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 12,
@@ -2249,7 +2734,15 @@
           "moveUci": "b1c2",
           "fenBefore": "8/8/8/1k6/8/P7/8/1K6 w - - 11 7",
           "fenAfter": "8/8/8/1k6/8/P7/2K5/8 b - - 12 7",
-          "coachText": "Trying a different angle. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "b1c2",
+            "a3a4",
+            "b1a1",
+            "b1a2",
+            "b1b2",
+            "b1c1"
+          ]
         },
         {
           "ply": 14,
@@ -2266,7 +2759,18 @@
           "moveUci": "c2b3",
           "fenBefore": "8/8/k7/8/8/P7/2K5/8 w - - 13 8",
           "fenAfter": "8/8/k7/8/8/PK6/8/8 b - - 14 8",
-          "coachText": "Still nothing giving way. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c2b3",
+            "a3a4",
+            "c2b1",
+            "c2b2",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 16,
@@ -2283,7 +2787,14 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/1k6/8/PK6/8/8 w - - 15 9",
           "fenAfter": "8/8/8/1k6/P7/1K6/8/8 b - - 0 9",
-          "coachText": "Pushing the pawn on with check, more out of thoroughness. Play a4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 5 moves preserve the draw; this line uses a4+ to demonstrate one clear route.\n\nPlay a4+.",
+          "acceptedMoves": [
+            "a3a4",
+            "b3a2",
+            "b3b2",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 18,
@@ -2300,7 +2811,17 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/1k6/8/P7/1K6/8/8 w - - 1 10",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 2 10",
-          "coachText": "Last real try before the draw's confirmed. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "b3b4",
+            "a4a5",
+            "b3a2",
+            "b3a3",
+            "b3b2",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 20,
@@ -2401,11 +2922,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a1-vs-king-e2-black-to-move-9",
-      "name": "Level 9 — The Hidden Corner Hold",
-      "techniqueSummary": "The idea behind this corner hold isn't obvious at first glance.",
+      "name": "Level 9 \u2014 The Hidden Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a1, pawn a2 against king e2.",
       "distinctnessNote": "a2 pawn, king a1 vs king e2, Black to move (draw)",
       "startFen": "8/8/8/8/8/8/P3k3/K7 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2423,7 +2944,13 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/3k4/P7/K7 w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/PK6/8 b - - 2 2",
-          "coachText": "Black's king starts about as far away as this course gets — a genuine test of whether the corner is reachable from anywhere on the board (it is). Play Kb2."
+          "coachText": "Black's king starts about as far away as this course gets \u2014 a genuine test of whether the corner is reachable from anywhere on the board (it is). Play Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a1b1",
+            "a2a3",
+            "a2a4"
+          ]
         },
         {
           "ply": 3,
@@ -2440,7 +2967,18 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/4k3/8/PK6/8 w - - 3 3",
           "fenAfter": "8/8/8/8/4k3/1K6/P7/8 b - - 4 3",
-          "coachText": "Cutting off the direct route. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2a3",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 5,
@@ -2457,7 +2995,17 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/8/3k4/8/1K6/P7/8 w - - 5 4",
           "fenAfter": "8/8/8/3k4/K7/8/P7/8 b - - 6 4",
-          "coachText": "Black finds a way around regardless. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "b3a4",
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 7,
@@ -2474,7 +3022,15 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/4k3/8/K7/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/4k3/K7/8/8/P7/8 b - - 8 5",
-          "coachText": "Continuing to shadow the journey. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a2a3",
+            "a4a3",
+            "a4b3",
+            "a4b4",
+            "a4b5"
+          ]
         },
         {
           "ply": 9,
@@ -2491,7 +3047,16 @@
           "moveUci": "a5b6",
           "fenBefore": "8/3k4/8/K7/8/8/P7/8 w - - 9 6",
           "fenAfter": "8/3k4/1K6/8/8/8/P7/8 b - - 10 6",
-          "coachText": "Nearly there for Black, whatever White tries. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "a5b6",
+            "a2a3",
+            "a2a4",
+            "a5a4",
+            "a5a6",
+            "a5b4",
+            "a5b5"
+          ]
         },
         {
           "ply": 11,
@@ -2508,7 +3073,17 @@
           "moveUci": "b6a7",
           "fenBefore": "2k5/8/1K6/8/8/8/P7/8 w - - 11 7",
           "fenAfter": "2k5/K7/8/8/8/8/P7/8 b - - 12 7",
-          "coachText": "One more attempt to interfere. Play Ka7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a7, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Ka7 to demonstrate one clear route.\n\nPlay Ka7.",
+          "acceptedMoves": [
+            "b6a7",
+            "a2a3",
+            "a2a4",
+            "b6a5",
+            "b6a6",
+            "b6b5",
+            "b6c5",
+            "b6c6"
+          ]
         },
         {
           "ply": 13,
@@ -2525,7 +3100,13 @@
           "moveUci": "a7a6",
           "fenBefore": "8/K1k5/8/8/8/8/P7/8 w - - 13 8",
           "fenAfter": "8/2k5/K7/8/8/8/P7/8 b - - 14 8",
-          "coachText": "Still no way to cut the path off completely. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "a7a6",
+            "a2a3",
+            "a2a4",
+            "a7a8"
+          ]
         },
         {
           "ply": 15,
@@ -2542,7 +3123,13 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K1k5/8/8/8/P7/8 w - - 15 9",
           "fenAfter": "8/8/K1k5/8/8/P7/8/8 b - - 0 9",
-          "coachText": "Pushing the pawn on regardless. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 4 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "a6a5",
+            "a6a7"
+          ]
         },
         {
           "ply": 17,
@@ -2559,7 +3146,13 @@
           "moveUci": "a6b5",
           "fenBefore": "8/2k5/K7/8/8/P7/8/8 w - - 1 10",
           "fenAfter": "8/2k5/8/1K6/8/P7/8/8 b - - 2 10",
-          "coachText": "Last real approach. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "a6b5",
+            "a3a4",
+            "a6a5",
+            "a6a7"
+          ]
         },
         {
           "ply": 19,
@@ -2576,7 +3169,15 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/8/P7/8/8 w - - 3 11",
           "fenAfter": "8/1k6/8/K7/8/P7/8/8 b - - 4 11",
-          "coachText": "The long journey pays off for Black; the draw was always the ceiling here. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "b5a5",
+            "a3a4",
+            "b5a4",
+            "b5b4",
+            "b5c4",
+            "b5c5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2613,11 +3214,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-b5-black-to-move-10",
-      "name": "Level 10 — The Bold Corner Hold",
-      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
+      "name": "Level 10 \u2014 The Bold Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a3, pawn a2 against king b5.",
       "distinctnessNote": "a2 pawn, king a3 vs king b5, Black to move (draw)",
       "startFen": "8/8/8/1k6/8/K7/P7/8 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2635,7 +3236,11 @@
           "moveUci": "a3b3",
           "fenBefore": "8/8/8/k7/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/8/k7/8/1K6/P7/8 b - - 2 2",
-          "coachText": "Testing the direct approach. Play Kb3."
+          "coachText": "Check whether the defending king can reach the corner before relying on ordinary opposition rules. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 2 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "a3b3",
+            "a3b2"
+          ]
         },
         {
           "ply": 3,
@@ -2652,7 +3257,15 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/1k6/8/1K6/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/1k6/8/PK6/8/8 b - - 0 3",
-          "coachText": "Pushing the pawn on. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 6 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3b2",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 5,
@@ -2669,7 +3282,15 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/8/2k5/8/PK6/8/8 w - - 1 4",
           "fenAfter": "8/8/8/2k5/8/P7/1K6/8 b - - 2 4",
-          "coachText": "Circling toward the corner zone. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b3b2",
+            "a3a4",
+            "b3a2",
+            "b3a4",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 7,
@@ -2686,7 +3307,17 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/2k5/8/8/P7/1K6/8 w - - 3 5",
           "fenAfter": "8/8/2k5/8/8/P1K5/8/8 b - - 4 5",
-          "coachText": "Black's already comfortably shadowing the position. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a3a4",
+            "b2a1",
+            "b2a2",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2"
+          ]
         },
         {
           "ply": 9,
@@ -2703,7 +3334,18 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/1k6/8/8/P1K5/8/8 w - - 5 6",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 6 6",
-          "coachText": "One more approach. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c3b4",
+            "a3a4",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 11,
@@ -2720,7 +3362,15 @@
           "moveUci": "b4c4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 7 7",
           "fenAfter": "8/8/2k5/8/2K5/P7/8/8 b - - 8 7",
-          "coachText": "Trying a different angle. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b4c4",
+            "a3a4",
+            "b4a4",
+            "b4a5",
+            "b4b3",
+            "b4c3"
+          ]
         },
         {
           "ply": 13,
@@ -2737,7 +3387,18 @@
           "moveUci": "a3a4",
           "fenBefore": "8/1k6/8/8/2K5/P7/8/8 w - - 9 8",
           "fenAfter": "8/1k6/8/8/P1K5/8/8/8 b - - 0 8",
-          "coachText": "Pushing on regardless. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 9 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "c4b3",
+            "c4b4",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 15,
@@ -2754,7 +3415,18 @@
           "moveUci": "c4b4",
           "fenBefore": "1k6/8/8/8/P1K5/8/8/8 w - - 1 9",
           "fenAfter": "1k6/8/8/8/PK6/8/8/8 b - - 2 9",
-          "coachText": "Still nothing giving way. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c4b4",
+            "a4a5",
+            "c4b3",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 17,
@@ -2771,7 +3443,17 @@
           "moveUci": "b4b5",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 3 10",
           "fenAfter": "8/k7/8/1K6/P7/8/8/8 b - - 4 10",
-          "coachText": "Last real attempt. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "b4b5",
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4c3",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 19,
@@ -2788,7 +3470,14 @@
           "moveUci": "b5a5",
           "fenBefore": "8/1k6/8/1K6/P7/8/8/8 w - - 5 11",
           "fenAfter": "8/1k6/8/K7/P7/8/8/8 b - - 6 11",
-          "coachText": "The draw was never really in doubt from here. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "b5a5",
+            "a4a5",
+            "b5b4",
+            "b5c4",
+            "b5c5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -2874,11 +3563,11 @@
     },
     {
       "id": "draw-a2-pawn-king-a3-vs-king-e5-black-to-move-11",
-      "name": "Level 11 — The Steady Corner Hold",
-      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
+      "name": "Level 11 \u2014 The Steady Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king a3, pawn a2 against king e5.",
       "distinctnessNote": "a2 pawn, king a3 vs king e5, Black to move (draw)",
       "startFen": "8/8/8/4k3/8/K7/P7/8 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2896,7 +3585,13 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/3k4/8/8/K7/P7/8 w - - 1 2",
           "fenAfter": "8/8/3k4/8/K7/8/P7/8 b - - 2 2",
-          "coachText": "A long way out for Black again, but the corner's still reachable in time — that's really the whole lesson of this course. Play Ka4."
+          "coachText": "A long way out for Black again, but the corner's still reachable in time \u2014 that's really the whole lesson of this course. Play Ka4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a3b2",
+            "a3b3",
+            "a3b4"
+          ]
         },
         {
           "ply": 3,
@@ -2913,7 +3608,13 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/2k5/K7/8/P7/8 w - - 3 3",
           "fenAfter": "8/8/8/K1k5/8/8/P7/8 b - - 4 3",
-          "coachText": "Testing the route. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a2a3",
+            "a4a3",
+            "a4b3"
+          ]
         },
         {
           "ply": 5,
@@ -2930,7 +3631,14 @@
           "moveUci": "a5b6",
           "fenBefore": "8/8/8/K7/2k5/8/P7/8 w - - 5 4",
           "fenAfter": "8/8/1K6/8/2k5/8/P7/8 b - - 6 4",
-          "coachText": "Circling to intercept. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "a5b6",
+            "a2a3",
+            "a2a4",
+            "a5a4",
+            "a5a6"
+          ]
         },
         {
           "ply": 7,
@@ -2947,7 +3655,16 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/1k6/8/P7/8 w - - 7 5",
           "fenAfter": "8/8/K7/8/1k6/8/P7/8 b - - 8 5",
-          "coachText": "Still no way to cut the path off. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "b6a6",
+            "a2a3",
+            "a2a4",
+            "b6a7",
+            "b6b7",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 9,
@@ -2964,7 +3681,13 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/K7/8/k7/8/P7/8 w - - 9 6",
           "fenAfter": "8/8/K7/8/k7/P7/8/8 b - - 0 6",
-          "coachText": "Pushing the pawn on, though it won't survive long. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 4 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a6a7",
+            "a6b6",
+            "a6b7"
+          ]
         },
         {
           "ply": 11,
@@ -3037,8 +3760,8 @@
     },
     {
       "id": "draw-a2-pawn-king-b2-vs-king-b4-white-to-move-13",
-      "name": "Level 12 — The Long Corner Hold",
-      "techniqueSummary": "A longer grind than it looks — stay accurate all the way to the finish.",
+      "name": "Level 12 \u2014 The Long Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king b2, pawn a2 against king b4.",
       "distinctnessNote": "a2 pawn, king b2 vs king b4, White to move (draw)",
       "startFen": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
       "sideToMove": "white",
@@ -3051,7 +3774,15 @@
           "moveUci": "b2c2",
           "fenBefore": "8/8/8/8/1k6/8/PK6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1k6/8/P1K5/8 b - - 1 1",
-          "coachText": "Black's king starts adjacent to White's own king here, which makes the corner an easy walk — worth noticing how little distance the defender actually needs. Play Kc2."
+          "coachText": "Black's king starts adjacent to White's own king here, which makes the corner an easy walk \u2014 worth noticing how little distance the defender actually needs. Play Kc2.",
+          "acceptedMoves": [
+            "b2c2",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2b1",
+            "b2c1"
+          ]
         },
         {
           "ply": 2,
@@ -3068,7 +3799,16 @@
           "moveUci": "c2b2",
           "fenBefore": "8/8/8/8/2k5/8/P1K5/8 w - - 2 2",
           "fenAfter": "8/8/8/8/2k5/8/PK6/8 b - - 3 2",
-          "coachText": "Testing the approach. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "c2b2",
+            "a2a3",
+            "a2a4",
+            "c2b1",
+            "c2c1",
+            "c2d1",
+            "c2d2"
+          ]
         },
         {
           "ply": 4,
@@ -3085,7 +3825,18 @@
           "moveUci": "b2c3",
           "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/2K5/P7/8 b - - 5 3",
-          "coachText": "Circling round. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b2c3",
+            "a2a3",
+            "a2a4",
+            "b2a1",
+            "b2a3",
+            "b2b1",
+            "b2b3",
+            "b2c1",
+            "b2c2"
+          ]
         },
         {
           "ply": 6,
@@ -3102,7 +3853,17 @@
           "moveUci": "c3c2",
           "fenBefore": "8/8/8/1k6/8/2K5/P7/8 w - - 6 4",
           "fenAfter": "8/8/8/1k6/8/8/P1K5/8 b - - 7 4",
-          "coachText": "Black shuffles comfortably between the safe squares. Play Kc2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c2, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc2 to demonstrate one clear route.\n\nPlay Kc2.",
+          "acceptedMoves": [
+            "c3c2",
+            "a2a3",
+            "a2a4",
+            "c3b2",
+            "c3b3",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 8,
@@ -3119,7 +3880,19 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/k7/8/8/8/P1K5/8 w - - 8 5",
           "fenAfter": "8/8/k7/8/P7/8/2K5/8 b - - 0 5",
-          "coachText": "Pushing the pawn on regardless. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 10 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a2a3",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2c3",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 10,
@@ -3136,7 +3909,18 @@
           "moveUci": "c2c3",
           "fenBefore": "8/8/1k6/8/P7/8/2K5/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "One more attempt. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "c2c3",
+            "a4a5",
+            "c2b1",
+            "c2b2",
+            "c2b3",
+            "c2c1",
+            "c2d1",
+            "c2d2",
+            "c2d3"
+          ]
         },
         {
           "ply": 12,
@@ -3153,7 +3937,15 @@
           "moveUci": "c3b3",
           "fenBefore": "8/8/8/2k5/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/8/2k5/P7/1K6/8/8 b - - 4 7",
-          "coachText": "Trying a different angle. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c3b3",
+            "a4a5",
+            "c3b2",
+            "c3c2",
+            "c3d2",
+            "c3d3"
+          ]
         },
         {
           "ply": 14,
@@ -3170,7 +3962,17 @@
           "moveUci": "b3b2",
           "fenBefore": "8/8/2k5/8/P7/1K6/8/8 w - - 5 8",
           "fenAfter": "8/8/2k5/8/P7/8/1K6/8 b - - 6 8",
-          "coachText": "Still nothing giving way. Play Kb2."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b2, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb2 to demonstrate one clear route.\n\nPlay Kb2.",
+          "acceptedMoves": [
+            "b3b2",
+            "a4a5",
+            "b3a2",
+            "b3a3",
+            "b3b4",
+            "b3c2",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 16,
@@ -3187,7 +3989,18 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/1k6/8/P7/8/1K6/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Last real approach. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3",
+            "a4a5",
+            "b2a1",
+            "b2a2",
+            "b2a3",
+            "b2b1",
+            "b2c1",
+            "b2c2",
+            "b2c3"
+          ]
         },
         {
           "ply": 18,
@@ -3204,7 +4017,17 @@
           "moveUci": "b3c3",
           "fenBefore": "8/k7/8/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/k7/8/8/P7/2K5/8/8 b - - 10 10",
-          "coachText": "Nothing left to try that hasn't already failed. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b3c3",
+            "a4a5",
+            "b3a2",
+            "b3a3",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c4"
+          ]
         },
         {
           "ply": 20,
@@ -3340,8 +4163,8 @@
     },
     {
       "id": "draw-a2-pawn-king-b3-vs-king-c5-white-to-move-14",
-      "name": "Level 13 — The Short Corner Hold",
-      "techniqueSummary": "Over in a handful of moves, once you know the idea.",
+      "name": "Level 13 \u2014 The Short Corner Hold",
+      "techniqueSummary": "White to move: White must hold the draw with king b3, pawn a2 against king c5.",
       "distinctnessNote": "a2 pawn, king b3 vs king c5, White to move (draw)",
       "startFen": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
       "sideToMove": "white",
@@ -3354,7 +4177,16 @@
           "moveUci": "b3a3",
           "fenBefore": "8/8/8/2k5/8/1K6/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/2k5/8/K7/P7/8 b - - 1 1",
-          "coachText": "Another close start for Black — the corner's well within reach from here. Play Ka3."
+          "coachText": "Check whether the defending king can reach the corner before relying on ordinary opposition rules. Improve the king on a3, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Ka3 to demonstrate one clear route.\n\nPlay Ka3.",
+          "acceptedMoves": [
+            "b3a3",
+            "a2a3",
+            "a2a4",
+            "b3a4",
+            "b3b2",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 2,
@@ -3371,7 +4203,13 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1k6/8/8/K7/P7/8 w - - 2 2",
           "fenAfter": "8/8/1k6/8/K7/8/P7/8 b - - 3 2",
-          "coachText": "Testing the route regardless. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a3b2",
+            "a3b3",
+            "a3b4"
+          ]
         },
         {
           "ply": 4,
@@ -3388,7 +4226,13 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/k7/8/K7/8/P7/8 w - - 4 3",
           "fenAfter": "8/8/k7/8/1K6/8/P7/8 b - - 5 3",
-          "coachText": "Circling closer. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "a4b4",
+            "a2a3",
+            "a4a3",
+            "a4b3"
+          ]
         },
         {
           "ply": 6,
@@ -3405,7 +4249,16 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 6 4",
           "fenAfter": "8/8/1k6/8/1K6/P7/8/8 b - - 0 4",
-          "coachText": "Pushing the pawn on. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 7 moves preserve the draw; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4c3",
+            "b4c4"
+          ]
         },
         {
           "ply": 8,
@@ -3422,7 +4275,15 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/2k5/8/1K6/P7/8/8 w - - 1 5",
           "fenAfter": "8/8/2k5/8/PK6/8/8/8 b - - 0 5",
-          "coachText": "One more push. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 6 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "b4a4",
+            "b4a5",
+            "b4b3",
+            "b4c3",
+            "b4c4"
+          ]
         },
         {
           "ply": 10,
@@ -3439,7 +4300,14 @@
           "moveUci": "b4c3",
           "fenBefore": "8/8/1k6/8/PK6/8/8/8 w - - 1 6",
           "fenAfter": "8/8/1k6/8/P7/2K5/8/8 b - - 2 6",
-          "coachText": "Trying a different angle. Play Kc3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c3, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the draw; this line uses Kc3 to demonstrate one clear route.\n\nPlay Kc3.",
+          "acceptedMoves": [
+            "b4c3",
+            "a4a5",
+            "b4a3",
+            "b4b3",
+            "b4c4"
+          ]
         },
         {
           "ply": 12,
@@ -3456,7 +4324,18 @@
           "moveUci": "c3b4",
           "fenBefore": "8/8/k7/8/P7/2K5/8/8 w - - 3 7",
           "fenAfter": "8/8/k7/8/PK6/8/8/8 b - - 4 7",
-          "coachText": "Still nothing giving way. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c3b4",
+            "a4a5",
+            "c3b2",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3d2",
+            "c3d3",
+            "c3d4"
+          ]
         },
         {
           "ply": 14,
@@ -3473,7 +4352,17 @@
           "moveUci": "b4c4",
           "fenBefore": "8/k7/8/8/PK6/8/8/8 w - - 5 8",
           "fenAfter": "8/k7/8/8/P1K5/8/8/8 b - - 6 8",
-          "coachText": "Last real attempt. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b4c4",
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4b5",
+            "b4c3",
+            "b4c5"
+          ]
         },
         {
           "ply": 16,
@@ -3490,7 +4379,16 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/1k6/8/P1K5/8/8/8 w - - 7 9",
           "fenAfter": "8/8/1k6/8/P7/1K6/8/8 b - - 8 9",
-          "coachText": "Circling back. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c4b3",
+            "a4a5",
+            "c4b4",
+            "c4c3",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 18,
@@ -3507,7 +4405,17 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/k7/8/P7/1K6/8/8 w - - 9 10",
           "fenAfter": "8/8/k7/8/P1K5/8/8/8 b - - 10 10",
-          "coachText": "Nothing left to try that hasn't already failed. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b3c4",
+            "a4a5",
+            "b3a2",
+            "b3a3",
+            "b3b2",
+            "b3b4",
+            "b3c2",
+            "b3c3"
+          ]
         },
         {
           "ply": 20,
@@ -3601,11 +4509,11 @@
     },
     {
       "id": "draw-a2-pawn-king-b4-vs-king-c6-black-to-move-15",
-      "name": "Level 14 — The Central Corner Hold",
-      "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
+      "name": "Level 14 \u2014 The Central Corner Hold",
+      "techniqueSummary": "Black to move: White must hold the draw with king b4, pawn a2 against king c6.",
       "distinctnessNote": "a2 pawn, king b4 vs king c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/1K6/8/P7/8 b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -3623,7 +4531,16 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/1k6/8/1K6/8/P7/8 w - - 1 2",
           "fenAfter": "8/8/1k6/8/PK6/8/8/8 b - - 0 2",
-          "coachText": "Pushing the pawn on early, since there's nothing to lose. Play a4."
+          "coachText": "Check whether the defending king can reach the corner before relying on ordinary opposition rules. Advance the pawn to a4, making progress while the verified result remains intact. 7 moves preserve the draw; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a2a3",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4c3",
+            "b4c4"
+          ]
         },
         {
           "ply": 3,
@@ -3640,7 +4557,17 @@
           "moveUci": "b4b5",
           "fenBefore": "8/1k6/8/8/PK6/8/8/8 w - - 1 3",
           "fenAfter": "8/1k6/8/1K6/P7/8/8/8 b - - 2 3",
-          "coachText": "Closing in on the corner zone. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "b4b5",
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4c3",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 5,
@@ -3657,7 +4584,17 @@
           "moveUci": "b5c6",
           "fenBefore": "2k5/8/8/1K6/P7/8/8/8 w - - 3 4",
           "fenAfter": "2k5/8/2K5/8/P7/8/8/8 b - - 4 4",
-          "coachText": "Right up against the defence now. Play Kc6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c6, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Kc6 to demonstrate one clear route.\n\nPlay Kc6.",
+          "acceptedMoves": [
+            "b5c6",
+            "a4a5",
+            "b5a5",
+            "b5a6",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c5"
+          ]
         },
         {
           "ply": 7,
@@ -3674,7 +4611,16 @@
           "moveUci": "c6b6",
           "fenBefore": "1k6/8/2K5/8/P7/8/8/8 w - - 5 5",
           "fenAfter": "1k6/8/1K6/8/P7/8/8/8 b - - 6 5",
-          "coachText": "Black's still comfortably holding the key squares. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "c6b6",
+            "a4a5",
+            "c6b5",
+            "c6c5",
+            "c6d5",
+            "c6d6",
+            "c6d7"
+          ]
         },
         {
           "ply": 9,
@@ -3691,7 +4637,16 @@
           "moveUci": "a4a5",
           "fenBefore": "2k5/8/1K6/8/P7/8/8/8 w - - 7 6",
           "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 6",
-          "coachText": "Pushing further. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 7 moves preserve the draw; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "b6a5",
+            "b6a6",
+            "b6a7",
+            "b6b5",
+            "b6c5",
+            "b6c6"
+          ]
         },
         {
           "ply": 11,
@@ -3708,7 +4663,14 @@
           "moveUci": "a5a6",
           "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 1 7",
           "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 7",
-          "coachText": "One more square. Play a6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a6, making progress while the verified result remains intact. 5 moves preserve the draw; this line uses a6 to demonstrate one clear route.\n\nPlay a6.",
+          "acceptedMoves": [
+            "a5a6",
+            "b6a6",
+            "b6b5",
+            "b6c5",
+            "b6c6"
+          ]
         },
         {
           "ply": 13,
@@ -3725,7 +4687,15 @@
           "moveUci": "b6c5",
           "fenBefore": "k7/8/PK6/8/8/8/8/8 w - - 1 8",
           "fenAfter": "k7/8/P7/2K5/8/8/8/8 b - - 2 8",
-          "coachText": "Trying to squeeze in from a different angle. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the draw; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "b6c5",
+            "a6a7",
+            "b6a5",
+            "b6b5",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 15,
@@ -3742,7 +4712,16 @@
           "moveUci": "c5b5",
           "fenBefore": "8/k7/P7/2K5/8/8/8/8 w - - 3 9",
           "fenAfter": "8/k7/P7/1K6/8/8/8/8 b - - 4 9",
-          "coachText": "Still nothing giving way. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the draw; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "c5b5",
+            "c5b4",
+            "c5c4",
+            "c5c6",
+            "c5d4",
+            "c5d5",
+            "c5d6"
+          ]
         },
         {
           "ply": 17,
@@ -3759,7 +4738,17 @@
           "moveUci": "b5a5",
           "fenBefore": "k7/8/P7/1K6/8/8/8/8 w - - 5 10",
           "fenAfter": "k7/8/P7/K7/8/8/8/8 b - - 6 10",
-          "coachText": "Last real approach. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the draw; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "b5a5",
+            "a6a7",
+            "b5a4",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c5",
+            "b5c6"
+          ]
         },
         {
           "ply": 19,
@@ -3776,7 +4765,12 @@
           "moveUci": "a5b4",
           "fenBefore": "8/k7/P7/K7/8/8/8/8 w - - 7 11",
           "fenAfter": "8/k7/P7/8/1K6/8/8/8 b - - 8 11",
-          "coachText": "Nothing left to try — the corner held the whole way through. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 3 moves preserve the draw; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "a5b4",
+            "a5a4",
+            "a5b5"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -3848,8 +4842,8 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-c2-white-to-move-1",
-      "name": "Level 15 — The Flanking Rook-Pawn Break",
-      "techniqueSummary": "Go around the side instead of straight through the middle.",
+      "name": "Level 15 \u2014 The Flanking Rook-Pawn Break",
+      "techniqueSummary": "White to move: White must force the win with king a1, pawn a2 against king c2.",
       "distinctnessNote": "a2 pawn, king a1 vs king c2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
       "sideToMove": "white",
@@ -3862,7 +4856,10 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/8/8/P1k5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/P7/8/2k5/K7 b - - 0 1",
-          "coachText": "This time the exception doesn't apply — Black's king starts too far from the corner to ever set up the fortress, so this rook pawn just wins normally, like any other pawn would. Play a4."
+          "coachText": "This time the exception doesn't apply \u2014 Black's king starts too far from the corner to ever set up the fortress, so this rook pawn just wins normally, like any other pawn would. Play a4.",
+          "acceptedMoves": [
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
@@ -3879,7 +4876,10 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P7/1k6/8/K7 w - - 1 2",
           "fenAfter": "8/8/8/P7/8/1k6/8/K7 b - - 0 2",
-          "coachText": "Pushing straight on; Black can't get back in time. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5"
+          ]
         },
         {
           "ply": 4,
@@ -3896,7 +4896,10 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/k7/8/8/K7 w - - 1 3",
           "fenAfter": "8/8/P7/8/k7/8/8/K7 b - - 0 3",
-          "coachText": "One more square. Play a6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a6, making progress while the verified result remains intact.\n\nPlay a6.",
+          "acceptedMoves": [
+            "a5a6"
+          ]
         },
         {
           "ply": 6,
@@ -3913,7 +4916,10 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/1k6/8/8/8/K7 w - - 1 4",
           "fenAfter": "8/P7/8/1k6/8/8/8/K7 b - - 0 4",
-          "coachText": "Nearly home, and Black's king is nowhere close. Play a7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a7, making progress while the verified result remains intact.\n\nPlay a7.",
+          "acceptedMoves": [
+            "a6a7"
+          ]
         },
         {
           "ply": 8,
@@ -3930,7 +4936,14 @@
           "moveUci": "a7a8q",
           "fenBefore": "8/P7/8/8/2k5/8/8/K7 w - - 1 5",
           "fenAfter": "Q7/8/8/8/2k5/8/8/K7 b - - 0 5",
-          "coachText": "Queens — no corner trick was ever available to Black from that far away. Play a8=Q."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on a8; the passed pawn has reached its target before the defender can stop it. 5 moves preserve the win; this line uses a8=Q to demonstrate one clear route.\n\nPlay a8=Q.",
+          "acceptedMoves": [
+            "a7a8q",
+            "a1a2",
+            "a1b1",
+            "a1b2",
+            "a7a8r"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -4065,8 +5078,8 @@
     },
     {
       "id": "win-a2-pawn-king-a1-vs-king-d2-white-to-move-2",
-      "name": "Level 16 — The Timely Rook-Pawn Break",
-      "techniqueSummary": "The very last move decides whether you force the win.",
+      "name": "Level 16 \u2014 The Timely Rook-Pawn Break",
+      "techniqueSummary": "White to move: White must force the win with king a1, pawn a2 against king d2.",
       "distinctnessNote": "a2 pawn, king a1 vs king d2, White to move (win)",
       "startFen": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -4079,7 +5092,11 @@
           "moveUci": "a1b2",
           "fenBefore": "8/8/8/8/8/8/P2k4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/PK1k4/8 b - - 1 1",
-          "coachText": "Another case where Black starts too far out — the corner fortress needs to be reached in time, and it won't be here. Play Kb2."
+          "coachText": "Another case where Black starts too far out \u2014 the corner fortress needs to be reached in time, and it won't be here. Play Kb2.",
+          "acceptedMoves": [
+            "a1b2",
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
@@ -4096,7 +5113,10 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/8/8/3k4/PK6/8 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1K1k4/P7/8 b - - 3 2",
-          "coachText": "Cutting off the direct route toward the queenside. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "b2b3"
+          ]
         },
         {
           "ply": 4,
@@ -4113,7 +5133,16 @@
           "moveUci": "b3c4",
           "fenBefore": "8/8/8/8/8/1K2k3/P7/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2K5/4k3/P7/8 b - - 5 3",
-          "coachText": "Continuing to block the path. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the win; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b3c4",
+            "a2a3",
+            "a2a4",
+            "b3a3",
+            "b3a4",
+            "b3b4",
+            "b3c3"
+          ]
         },
         {
           "ply": 6,
@@ -4130,7 +5159,18 @@
           "moveUci": "a2a4",
           "fenBefore": "8/8/8/8/2K5/8/P3k3/8 w - - 6 4",
           "fenAfter": "8/8/8/8/P1K5/8/4k3/8 b - - 0 4",
-          "coachText": "Pushing the pawn on now that the route's secure. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 9 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a2a4",
+            "a2a3",
+            "c4b3",
+            "c4b4",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 8,
@@ -4147,7 +5187,18 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/P1K5/8/8/3k4 w - - 1 5",
           "fenAfter": "8/8/8/P7/2K5/8/8/3k4 b - - 0 5",
-          "coachText": "One more square. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 9 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "c4b3",
+            "c4b4",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 10,
@@ -4164,7 +5215,18 @@
           "moveUci": "c4b3",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/P7/8/1K6/8/2k5 b - - 2 6",
-          "coachText": "Repositioning to guard the pawn's path home. Play Kb3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b3, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kb3 to demonstrate one clear route.\n\nPlay Kb3.",
+          "acceptedMoves": [
+            "c4b3",
+            "a5a6",
+            "c4b4",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 12,
@@ -4181,7 +5243,16 @@
           "moveUci": "a5a6",
           "fenBefore": "8/8/8/P7/8/1K6/3k4/8 w - - 3 7",
           "fenAfter": "8/8/P7/8/8/1K6/3k4/8 b - - 0 7",
-          "coachText": "Pushing on. Play a6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a6, making progress while the verified result remains intact. 7 moves preserve the win; this line uses a6 to demonstrate one clear route.\n\nPlay a6.",
+          "acceptedMoves": [
+            "a5a6",
+            "b3a2",
+            "b3a3",
+            "b3a4",
+            "b3b2",
+            "b3b4",
+            "b3c4"
+          ]
         },
         {
           "ply": 14,
@@ -4198,7 +5269,17 @@
           "moveUci": "b3a4",
           "fenBefore": "8/8/P7/8/8/1K6/8/3k4 w - - 1 8",
           "fenAfter": "8/8/P7/8/K7/8/8/3k4 b - - 2 8",
-          "coachText": "Escorting further. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the win; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "b3a4",
+            "a6a7",
+            "b3a2",
+            "b3a3",
+            "b3b2",
+            "b3b4",
+            "b3c3",
+            "b3c4"
+          ]
         },
         {
           "ply": 16,
@@ -4215,7 +5296,15 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/P7/8/K7/8/3k4/8 w - - 3 9",
           "fenAfter": "8/8/P7/K7/8/8/3k4/8 b - - 4 9",
-          "coachText": "Nearly there. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a4a3",
+            "a4b3",
+            "a4b4",
+            "a4b5",
+            "a6a7"
+          ]
         },
         {
           "ply": 18,
@@ -4232,7 +5321,14 @@
           "moveUci": "a6a7",
           "fenBefore": "8/8/P7/K7/8/8/2k5/8 w - - 5 10",
           "fenAfter": "8/P7/8/K7/8/8/2k5/8 b - - 0 10",
-          "coachText": "Last square before queening — Black never got close enough to matter. Play a7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a7, making progress while the verified result remains intact. 5 moves preserve the win; this line uses a7 to demonstrate one clear route.\n\nPlay a7.",
+          "acceptedMoves": [
+            "a6a7",
+            "a5a4",
+            "a5b4",
+            "a5b5",
+            "a5b6"
+          ]
         },
         {
           "ply": 20,
@@ -4403,8 +5499,8 @@
     },
     {
       "id": "win-a2-pawn-king-a3-vs-king-e3-white-to-move-3",
-      "name": "Level 17 — The Forcing Rook-Pawn Break",
-      "techniqueSummary": "Almost every move is forced — find the only try that works.",
+      "name": "Level 17 \u2014 The Forcing Rook-Pawn Break",
+      "techniqueSummary": "White to move: White must force the win with king a3, pawn a2 against king e3.",
       "distinctnessNote": "a2 pawn, king a3 vs king e3, White to move (win)",
       "startFen": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
       "sideToMove": "white",
@@ -4417,7 +5513,12 @@
           "moveUci": "a3b4",
           "fenBefore": "8/8/8/8/8/K3k3/P7/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/4k3/P7/8 b - - 1 1",
-          "coachText": "Black starts on the far side of the board entirely — no chance of reaching the corner zone in time, so this plays out like a normal winning pawn ending. Play Kb4."
+          "coachText": "Black starts on the far side of the board entirely \u2014 no chance of reaching the corner zone in time, so this plays out like a normal winning pawn ending. Play Kb4.",
+          "acceptedMoves": [
+            "a3b4",
+            "a3a4",
+            "a3b3"
+          ]
         },
         {
           "ply": 2,
@@ -4434,7 +5535,12 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K1k4/8/P7/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1K1k4/P7/8/8 b - - 0 2",
-          "coachText": "Pushing the pawn on. Play a3."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a3, making progress while the verified result remains intact. 3 moves preserve the win; this line uses a3 to demonstrate one clear route.\n\nPlay a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4",
+            "b4b5"
+          ]
         },
         {
           "ply": 4,
@@ -4451,7 +5557,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/3k4/1K6/P7/8/8 w - - 1 3",
           "fenAfter": "8/8/8/1K1k4/8/P7/8/8 b - - 2 3",
-          "coachText": "Escorting its path. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 6,
@@ -4468,7 +5577,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/3k4/1K6/8/P7/8/8 w - - 3 4",
           "fenAfter": "8/8/1K1k4/8/8/P7/8/8 b - - 4 4",
-          "coachText": "One more step. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 8,
@@ -4485,7 +5597,15 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/1K2k3/8/8/P7/8/8 w - - 5 5",
           "fenAfter": "8/8/1K2k3/8/P7/8/8/8 b - - 0 5",
-          "coachText": "Continuing to push. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 6 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "b6a6",
+            "b6a7",
+            "b6b7",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 10,
@@ -4502,7 +5622,18 @@
           "moveUci": "b6a7",
           "fenBefore": "8/5k2/1K6/8/P7/8/8/8 w - - 1 6",
           "fenAfter": "8/K4k2/8/8/P7/8/8/8 b - - 2 6",
-          "coachText": "Cutting off any last hope of Black catching up. Play Ka7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a7, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Ka7 to demonstrate one clear route.\n\nPlay Ka7.",
+          "acceptedMoves": [
+            "b6a7",
+            "a4a5",
+            "b6a5",
+            "b6a6",
+            "b6b5",
+            "b6b7",
+            "b6c5",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 12,
@@ -4519,7 +5650,15 @@
           "moveUci": "a7a8",
           "fenBefore": "8/K7/6k1/8/P7/8/8/8 w - - 3 7",
           "fenAfter": "K7/8/6k1/8/P7/8/8/8 b - - 4 7",
-          "coachText": "Guarding the queening square in advance. Play Ka8."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a8, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Ka8 to demonstrate one clear route.\n\nPlay Ka8.",
+          "acceptedMoves": [
+            "a7a8",
+            "a4a5",
+            "a7a6",
+            "a7b6",
+            "a7b7",
+            "a7b8"
+          ]
         },
         {
           "ply": 14,
@@ -4536,7 +5675,13 @@
           "moveUci": "a8b7",
           "fenBefore": "K7/8/5k2/8/P7/8/8/8 w - - 5 8",
           "fenAfter": "8/1K6/5k2/8/P7/8/8/8 b - - 6 8",
-          "coachText": "Heading back to shepherd the pawn home. Play Kb7."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b7, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the win; this line uses Kb7 to demonstrate one clear route.\n\nPlay Kb7.",
+          "acceptedMoves": [
+            "a8b7",
+            "a4a5",
+            "a8a7",
+            "a8b8"
+          ]
         },
         {
           "ply": 16,
@@ -4553,7 +5698,18 @@
           "moveUci": "b7c6",
           "fenBefore": "8/1K6/8/6k1/P7/8/8/8 w - - 7 9",
           "fenAfter": "8/8/2K5/6k1/P7/8/8/8 b - - 8 9",
-          "coachText": "One more step. Play Kc6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c6, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kc6 to demonstrate one clear route.\n\nPlay Kc6.",
+          "acceptedMoves": [
+            "b7c6",
+            "a4a5",
+            "b7a6",
+            "b7a7",
+            "b7a8",
+            "b7b6",
+            "b7b8",
+            "b7c7",
+            "b7c8"
+          ]
         },
         {
           "ply": 18,
@@ -4570,7 +5726,18 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K4k/8/P7/8/8/8 w - - 9 10",
           "fenAfter": "8/8/7k/2K5/P7/8/8/8 b - - 10 10",
-          "coachText": "Last king move before the pawn's route is finally clear. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "c6c5",
+            "a4a5",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c7",
+            "c6d5",
+            "c6d6",
+            "c6d7"
+          ]
         },
         {
           "ply": 20,
@@ -4755,8 +5922,8 @@
     },
     {
       "id": "win-a2-pawn-king-a4-vs-king-b2-white-to-move-4",
-      "name": "Level 18 — The Deep Rook-Pawn Break",
-      "techniqueSummary": "The real test doesn't arrive until several moves in.",
+      "name": "Level 18 \u2014 The Deep Rook-Pawn Break",
+      "techniqueSummary": "White to move: White must force the win with king a4, pawn a2 against king b2.",
       "distinctnessNote": "a2 pawn, king a4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
       "sideToMove": "white",
@@ -4769,7 +5936,10 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/K7/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/K7/P7/1k6/8 b - - 0 1",
-          "coachText": "Black's king starts right next to the pawn, but it's White to move — that one tempo of difference from the drawn levels is the whole reason this one wins instead. Play a3."
+          "coachText": "Black's king starts right next to the pawn, but it's White to move \u2014 that one tempo of difference from the drawn levels is the whole reason this one wins instead. Play a3.",
+          "acceptedMoves": [
+            "a2a3"
+          ]
         },
         {
           "ply": 2,
@@ -4786,7 +5956,12 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/K7/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Racing the king toward the corner ahead of Black. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 3 moves preserve the win; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "a4a5",
+            "a4b4",
+            "a4b5"
+          ]
         },
         {
           "ply": 4,
@@ -4803,7 +5978,15 @@
           "moveUci": "a5b5",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/1K6/8/P7/8/2k5 b - - 4 3",
-          "coachText": "One more step. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "a5b5",
+            "a3a4",
+            "a5a4",
+            "a5a6",
+            "a5b4",
+            "a5b6"
+          ]
         },
         {
           "ply": 6,
@@ -4820,7 +6003,18 @@
           "moveUci": "b5c5",
           "fenBefore": "8/8/8/1K6/8/P7/8/3k4 w - - 5 4",
           "fenAfter": "8/8/8/2K5/8/P7/8/3k4 b - - 6 4",
-          "coachText": "Continuing to build a lead. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "b5c5",
+            "a3a4",
+            "b5a4",
+            "b5a5",
+            "b5a6",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c6"
+          ]
         },
         {
           "ply": 8,
@@ -4837,7 +6031,18 @@
           "moveUci": "c5c6",
           "fenBefore": "8/8/8/2K5/8/P7/4k3/8 w - - 7 5",
           "fenAfter": "8/8/2K5/8/8/P7/4k3/8 b - - 8 5",
-          "coachText": "Cutting off the path back toward the pawn entirely. Play Kc6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c6, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kc6 to demonstrate one clear route.\n\nPlay Kc6.",
+          "acceptedMoves": [
+            "c5c6",
+            "a3a4",
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5c4",
+            "c5d4",
+            "c5d5",
+            "c5d6"
+          ]
         },
         {
           "ply": 10,
@@ -4854,7 +6059,18 @@
           "moveUci": "c6c5",
           "fenBefore": "8/8/2K5/8/8/P7/5k2/8 w - - 9 6",
           "fenAfter": "8/8/8/2K5/8/P7/5k2/8 b - - 10 6",
-          "coachText": "Repositioning slightly, margin intact. Play Kc5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c5, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kc5 to demonstrate one clear route.\n\nPlay Kc5.",
+          "acceptedMoves": [
+            "c6c5",
+            "a3a4",
+            "c6b5",
+            "c6b6",
+            "c6b7",
+            "c6c7",
+            "c6d5",
+            "c6d6",
+            "c6d7"
+          ]
         },
         {
           "ply": 12,
@@ -4871,7 +6087,18 @@
           "moveUci": "c5b5",
           "fenBefore": "8/8/8/2K5/8/P7/8/4k3 w - - 11 7",
           "fenAfter": "8/8/8/1K6/8/P7/8/4k3 b - - 12 7",
-          "coachText": "One more step. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "c5b5",
+            "a3a4",
+            "c5b4",
+            "c5b6",
+            "c5c4",
+            "c5c6",
+            "c5d4",
+            "c5d5",
+            "c5d6"
+          ]
         },
         {
           "ply": 14,
@@ -4888,7 +6115,18 @@
           "moveUci": "b5a6",
           "fenBefore": "8/8/8/1K6/8/P7/3k4/8 w - - 13 8",
           "fenAfter": "8/8/K7/8/8/P7/3k4/8 b - - 14 8",
-          "coachText": "Guarding the pawn's route home. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "b5a6",
+            "a3a4",
+            "b5a4",
+            "b5a5",
+            "b5b4",
+            "b5b6",
+            "b5c4",
+            "b5c5",
+            "b5c6"
+          ]
         },
         {
           "ply": 16,
@@ -4905,7 +6143,15 @@
           "moveUci": "a6b6",
           "fenBefore": "8/8/K7/8/8/P7/4k3/8 w - - 15 9",
           "fenAfter": "8/8/1K6/8/8/P7/4k3/8 b - - 16 9",
-          "coachText": "Nearly there. Play Kb6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b6, where it controls new neighbouring squares and supports the next stage of the plan. 6 moves preserve the win; this line uses Kb6 to demonstrate one clear route.\n\nPlay Kb6.",
+          "acceptedMoves": [
+            "a6b6",
+            "a3a4",
+            "a6a5",
+            "a6a7",
+            "a6b5",
+            "a6b7"
+          ]
         },
         {
           "ply": 18,
@@ -4922,7 +6168,18 @@
           "moveUci": "b6a6",
           "fenBefore": "8/8/1K6/8/8/P7/8/5k2 w - - 17 10",
           "fenAfter": "8/8/K7/8/8/P7/8/5k2 b - - 18 10",
-          "coachText": "Last king move before the position resolves in White's favour. Play Ka6."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a6, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Ka6 to demonstrate one clear route.\n\nPlay Ka6.",
+          "acceptedMoves": [
+            "b6a6",
+            "a3a4",
+            "b6a5",
+            "b6a7",
+            "b6b5",
+            "b6b7",
+            "b6c5",
+            "b6c6",
+            "b6c7"
+          ]
         },
         {
           "ply": 20,
@@ -5065,8 +6322,8 @@
     },
     {
       "id": "win-a2-pawn-king-b4-vs-king-b2-white-to-move-5",
-      "name": "Level 19 — The Clean Rook-Pawn Break",
-      "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
+      "name": "Level 19 \u2014 The Clean Rook-Pawn Break",
+      "techniqueSummary": "White to move: White must force the win with king b4, pawn a2 against king b2.",
       "distinctnessNote": "a2 pawn, king b4 vs king b2, White to move (win)",
       "startFen": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
       "sideToMove": "white",
@@ -5079,7 +6336,11 @@
           "moveUci": "a2a3",
           "fenBefore": "8/8/8/8/1K6/8/Pk6/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/P7/1k6/8 b - - 0 1",
-          "coachText": "White to move again, and that single tempo is enough to turn what would otherwise be a draw into a win. Play a3."
+          "coachText": "White to move again, and that single tempo is enough to turn what would otherwise be a draw into a win. Play a3.",
+          "acceptedMoves": [
+            "a2a3",
+            "a2a4"
+          ]
         },
         {
           "ply": 2,
@@ -5096,7 +6357,14 @@
           "moveUci": "b4a5",
           "fenBefore": "8/8/8/8/1K6/P7/2k5/8 w - - 1 2",
           "fenAfter": "8/8/8/K7/8/P7/2k5/8 b - - 2 2",
-          "coachText": "Racing to secure the corner zone first. Play Ka5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a5, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the win; this line uses Ka5 to demonstrate one clear route.\n\nPlay Ka5.",
+          "acceptedMoves": [
+            "b4a5",
+            "a3a4",
+            "b4a4",
+            "b4b5",
+            "b4c4"
+          ]
         },
         {
           "ply": 4,
@@ -5113,7 +6381,15 @@
           "moveUci": "a3a4",
           "fenBefore": "8/8/8/K7/8/P7/8/2k5 w - - 3 3",
           "fenAfter": "8/8/8/K7/P7/8/8/2k5 b - - 0 3",
-          "coachText": "Pushing the pawn on. Play a4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a4, making progress while the verified result remains intact. 6 moves preserve the win; this line uses a4 to demonstrate one clear route.\n\nPlay a4.",
+          "acceptedMoves": [
+            "a3a4",
+            "a5a4",
+            "a5a6",
+            "a5b4",
+            "a5b5",
+            "a5b6"
+          ]
         },
         {
           "ply": 6,
@@ -5130,7 +6406,13 @@
           "moveUci": "a5b4",
           "fenBefore": "8/8/8/K7/P7/8/8/3k4 w - - 1 4",
           "fenAfter": "8/8/8/8/PK6/8/8/3k4 b - - 2 4",
-          "coachText": "Repositioning to guard its path. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 4 moves preserve the win; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "a5b4",
+            "a5a6",
+            "a5b5",
+            "a5b6"
+          ]
         },
         {
           "ply": 8,
@@ -5147,7 +6429,16 @@
           "moveUci": "a4a5",
           "fenBefore": "8/8/8/8/PK6/8/3k4/8 w - - 3 5",
           "fenAfter": "8/8/8/P7/1K6/8/3k4/8 b - - 0 5",
-          "coachText": "One more push. Play a5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to a5, making progress while the verified result remains intact. 7 moves preserve the win; this line uses a5 to demonstrate one clear route.\n\nPlay a5.",
+          "acceptedMoves": [
+            "a4a5",
+            "b4a3",
+            "b4a5",
+            "b4b3",
+            "b4b5",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 10,
@@ -5164,7 +6455,17 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/P7/1K6/8/8/2k5 w - - 1 6",
           "fenAfter": "8/8/8/PK6/8/8/8/2k5 b - - 2 6",
-          "coachText": "Continuing to shepherd it home. Play Kb5."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b5, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the win; this line uses Kb5 to demonstrate one clear route.\n\nPlay Kb5.",
+          "acceptedMoves": [
+            "b4b5",
+            "a5a6",
+            "b4a3",
+            "b4a4",
+            "b4b3",
+            "b4c3",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 12,
@@ -5181,7 +6482,17 @@
           "moveUci": "b5c4",
           "fenBefore": "8/8/8/PK6/8/8/3k4/8 w - - 3 7",
           "fenAfter": "8/8/8/P7/2K5/8/3k4/8 b - - 4 7",
-          "coachText": "One more step. Play Kc4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c4, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the win; this line uses Kc4 to demonstrate one clear route.\n\nPlay Kc4.",
+          "acceptedMoves": [
+            "b5c4",
+            "a5a6",
+            "b5a4",
+            "b5a6",
+            "b5b4",
+            "b5b6",
+            "b5c5",
+            "b5c6"
+          ]
         },
         {
           "ply": 14,
@@ -5198,7 +6509,18 @@
           "moveUci": "c4b4",
           "fenBefore": "8/8/8/P7/2K5/8/8/2k5 w - - 5 8",
           "fenAfter": "8/8/8/P7/1K6/8/8/2k5 b - - 6 8",
-          "coachText": "Back toward the pawn's file. Play Kb4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on b4, where it controls new neighbouring squares and supports the next stage of the plan. 9 moves preserve the win; this line uses Kb4 to demonstrate one clear route.\n\nPlay Kb4.",
+          "acceptedMoves": [
+            "c4b4",
+            "a5a6",
+            "c4b3",
+            "c4b5",
+            "c4c3",
+            "c4c5",
+            "c4d3",
+            "c4d4",
+            "c4d5"
+          ]
         },
         {
           "ply": 16,
@@ -5215,7 +6537,16 @@
           "moveUci": "b4a4",
           "fenBefore": "8/8/8/P7/1K6/8/3k4/8 w - - 7 9",
           "fenAfter": "8/8/8/P7/K7/8/3k4/8 b - - 8 9",
-          "coachText": "Cutting off the last practical try. Play Ka4."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on a4, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the win; this line uses Ka4 to demonstrate one clear route.\n\nPlay Ka4.",
+          "acceptedMoves": [
+            "b4a4",
+            "a5a6",
+            "b4a3",
+            "b4b3",
+            "b4b5",
+            "b4c4",
+            "b4c5"
+          ]
         },
         {
           "ply": 18,
@@ -5232,7 +6563,13 @@
           "moveUci": "a4b4",
           "fenBefore": "8/8/8/P7/K7/8/2k5/8 w - - 9 10",
           "fenAfter": "8/8/8/P7/1K6/8/2k5/8 b - - 10 10",
-          "coachText": "Last king move before the pawn's path is finally clear — a clean, tempo-perfect finish to close the course. Play Kb4."
+          "coachText": "Last king move before the pawn's path is finally clear \u2014 a clean, tempo-perfect finish to close the course. Play Kb4.",
+          "acceptedMoves": [
+            "a4b4",
+            "a4a3",
+            "a4b5",
+            "a5a6"
+          ]
         },
         {
           "ply": 20,

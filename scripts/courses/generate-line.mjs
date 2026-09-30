@@ -22,6 +22,7 @@ import { buildVariants } from './variants.mjs';
 import { buildFacts } from './facts.mjs';
 import { selectKeyMoments, generateCoachText } from './coachText.mjs';
 import { verifyCoachText } from './verify.mjs';
+import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 
 export async function generateLine(spec, ctx) {
   // `pawnFile` set => Lucena's checkpoint-steered builder (cut-off-king /
@@ -34,6 +35,11 @@ export async function generateLine(spec, ctx) {
   const { ranker, coachCache, model, maxAttempts, skipCoachText, apiBroken, log, variantTarget = 24 } = ctx;
 
   log(`\n--- line: ${name} ---`);
+
+  const legality = validateGeneratedPosition(startFen);
+  if (!legality.valid) {
+    return { name, id, droppedReason: `illegal start position: ${legality.reasons.join('|')}` };
+  }
 
   const tb = await tablebase(startFen);
   if (!tb) return { name, id, droppedReason: 'tablebase lookup failed for the start position' };

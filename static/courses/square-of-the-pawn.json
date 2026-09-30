@@ -20,7 +20,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/8/7K w - - 0 1",
           "fenAfter": "8/8/1P6/8/k7/8/8/7K b - - 0 1",
-          "coachText": "Welcome to The Square of the Pawn — a simple way to tell if a lone king can catch a running pawn without calculating every line. Picture a square drawn from the pawn to its queening square, as wide as it is tall: if the defending king can't step inside it, the pawn simply outruns it. Here it's three squares to go against a king four away. Play b6."
+          "coachText": "Welcome to The Square of the Pawn — a simple way to tell if a lone king can catch a running pawn without calculating every line. Picture a square drawn from the pawn to its queening square, as wide as it is tall: if the defending king can't step inside it, the pawn simply outruns it. Here it's three squares to go against a king four away. Play b6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 2,
@@ -37,7 +40,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 2",
           "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 2",
-          "coachText": "Black's king gets one square closer each move, but so does the pawn — the gap the square measured never actually closes. Play b7."
+          "coachText": "Black's king gets one square closer each move, but so does the pawn — the gap the square measured never actually closes. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 4,
@@ -54,7 +60,14 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/1k6/8/8/7K w - - 1 3",
           "fenAfter": "1Q6/8/8/8/1k6/8/8/7K b - - 0 3",
-          "coachText": "Queens with check, right on schedule. The square rule called this outcome before a single move was played. Play b8=Q+."
+          "coachText": "Queens with check, right on schedule. The square rule called this outcome before a single move was played. Play b8=Q+.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -119,7 +132,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/8/7K w - - 0 1",
           "fenAfter": "8/8/8/1P6/8/1k6/8/7K b - - 0 1",
-          "coachText": "Same idea, wider gap this time — four moves for the pawn to queen, five for Black's king even cutting the corner. The square says win, so let's watch it happen. Play b5."
+          "coachText": "Same idea, wider gap this time — four moves for the pawn to queen, five for Black's king even cutting the corner. The square says win, so let's watch it happen. Play b5.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 2,
@@ -136,7 +152,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k5/8/8/7K w - - 1 2",
           "fenAfter": "8/8/1P6/8/2k5/8/8/7K b - - 0 2",
-          "coachText": "Angling in doesn't help Black close a gap that was never closeable. Play b6."
+          "coachText": "Angling in doesn't help Black close a gap that was never closeable. Play b6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 4,
@@ -153,7 +172,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/8/7K w - - 1 3",
           "fenAfter": "8/1P6/8/1k6/8/8/8/7K b - - 0 3",
-          "coachText": "One square from home, and Black's king is still a full move short. Play b7."
+          "coachText": "One square from home, and Black's king is still a full move short. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 6,
@@ -170,7 +192,14 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/8/7K w - - 1 4",
           "fenAfter": "1Q6/8/8/8/2k5/8/8/7K b - - 0 4",
-          "coachText": "Home free — no check needed this time, the king was never close enough to matter. Play b8=Q."
+          "coachText": "Home free — no check needed this time, the king was never close enough to matter. Play b8=Q.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -277,7 +306,11 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/1k5K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/1k5K b - - 0 1",
-          "coachText": "Biggest head start yet — five moves to queen (the double-step from b2 counts as one) against a king that needs seven just to reach the corner. Play b4."
+          "coachText": "Biggest head start yet — five moves to queen (the double-step from b2 counts as one) against a king that needs seven just to reach the corner. Play b4.",
+          "acceptedMoves": [
+            "b2b4",
+            "b2b3"
+          ]
         },
         {
           "ply": 2,
@@ -294,7 +327,13 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/2k5/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/8/2k5/7K b - - 0 2",
-          "coachText": "Black's king trudges across while the pawn just keeps going. Play b5."
+          "coachText": "Black's king trudges across while the pawn just keeps going. Play b5.",
+          "acceptedMoves": [
+            "b4b5",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 4,
@@ -311,7 +350,13 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
-          "coachText": "Getting there — the gap the square measured at move one hasn't budged an inch. Play b6."
+          "coachText": "Getting there — the gap the square measured at move one hasn't budged an inch. Play b6.",
+          "acceptedMoves": [
+            "b5b6",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 6,
@@ -328,7 +373,13 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/8/8/1k6/7K w - - 1 4",
           "fenAfter": "8/1P6/8/8/8/8/1k6/7K b - - 0 4",
-          "coachText": "One step left, and Black's king is still two whole moves away. Play b7."
+          "coachText": "One step left, and Black's king is still two whole moves away. Play b7.",
+          "acceptedMoves": [
+            "b6b7",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 8,
@@ -345,7 +396,14 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/8/1k6/8/7K w - - 1 5",
           "fenAfter": "1Q6/8/8/8/8/1k6/8/7K b - - 0 5",
-          "coachText": "Queens with check — the widest margin in this whole set, and it shows. Play b8=Q+."
+          "coachText": "Queens with check — the widest margin in this whole set, and it shows. Play b8=Q+.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -431,7 +489,13 @@
           "moveUci": "b5b6",
           "fenBefore": "8/6k1/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/6k1/1P6/8/8/8/8/7K b - - 0 1",
-          "coachText": "Comfortable win here — three moves to go against a king that needs five just to reach the queening corner. There's room to spare, so don't feel rushed. Play b6."
+          "coachText": "Comfortable win here — three moves to go against a king that needs five just to reach the queening corner. There's room to spare, so don't feel rushed. Play b6.",
+          "acceptedMoves": [
+            "b5b6",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 2,
@@ -448,7 +512,13 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/1P3k2/8/8/8/8/7K w - - 1 2",
           "fenAfter": "8/8/1P3k2/8/8/8/8/6K1 b - - 2 2",
-          "coachText": "With this big a cushion, the king can just tuck away safely while the pawn does the work alone. Play Kg1."
+          "coachText": "With this big a cushion, the king can just tuck away safely while the pawn does the work alone. Play Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "b6b7",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 4,
@@ -465,7 +535,15 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P4k1/8/8/8/8/6K1 w - - 3 3",
           "fenAfter": "8/1P6/6k1/8/8/8/8/6K1 b - - 0 3",
-          "coachText": "Pawn keeps marching; the margin from move one hasn't been touched. Play b7."
+          "coachText": "Pawn keeps marching; the margin from move one hasn't been touched. Play b7.",
+          "acceptedMoves": [
+            "b6b7",
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 6,
@@ -482,7 +560,16 @@
           "moveUci": "g1h1",
           "fenBefore": "8/1P5k/8/8/8/8/8/6K1 w - - 1 4",
           "fenAfter": "8/1P5k/8/8/8/8/8/7K b - - 2 4",
-          "coachText": "Another quiet king move — there's still no need to hurry. Play Kh1."
+          "coachText": "Another quiet king move — there's still no need to hurry. Play Kh1.",
+          "acceptedMoves": [
+            "g1h1",
+            "b7b8q",
+            "b7b8r",
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1h2"
+          ]
         },
         {
           "ply": 8,
@@ -499,7 +586,14 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/6k1/8/8/8/8/7K w - - 3 5",
           "fenAfter": "1Q6/8/6k1/8/8/8/8/7K b - - 0 5",
-          "coachText": "Queens at leisure. Sometimes winning technique just means not rushing a position that's already yours. Play b8=Q."
+          "coachText": "Queens at leisure. Sometimes winning technique just means not rushing a position that's already yours. Play b8=Q.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -634,7 +728,10 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/kP6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/k7/7K b - - 0 1",
-          "coachText": "Five moves to queen against a king needing six — a narrower margin than the last couple of levels, so every tempo matters a bit more here. Play b4."
+          "coachText": "Five moves to queen against a king needing six — a narrower margin than the last couple of levels, so every tempo matters a bit more here. Play b4.",
+          "acceptedMoves": [
+            "b2b4"
+          ]
         },
         {
           "ply": 2,
@@ -651,7 +748,13 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/8/1P6/8/1k6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/1P6/8/1k4K1/8 b - - 2 2",
-          "coachText": "Even with a smaller cushion there's a spare tempo to spend — tuck the king away and keep the plan simple. Play Kg2."
+          "coachText": "Even with a smaller cushion there's a spare tempo to spend — tuck the king away and keep the plan simple. Play Kg2.",
+          "acceptedMoves": [
+            "h1g2",
+            "b4b5",
+            "h1g1",
+            "h1h2"
+          ]
         },
         {
           "ply": 4,
@@ -668,7 +771,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/1k6/6K1/8 w - - 3 3",
           "fenAfter": "8/8/8/1P6/8/1k6/6K1/8 b - - 0 3",
-          "coachText": "Back to business — the pawn keeps its lead. Play b5."
+          "coachText": "Back to business — the pawn keeps its lead. Play b5.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 6,
@@ -685,7 +791,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/k7/8/6K1/8 w - - 1 4",
           "fenAfter": "8/8/1P6/8/k7/8/6K1/8 b - - 0 4",
-          "coachText": "Black's king is chasing the wrong side of the board entirely now. Play b6."
+          "coachText": "Black's king is chasing the wrong side of the board entirely now. Play b6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 8,
@@ -702,7 +811,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/1k6/8/8/6K1/8 w - - 1 5",
           "fenAfter": "8/1P6/8/1k6/8/8/6K1/8 b - - 0 5",
-          "coachText": "One step from queening, margin intact. Play b7."
+          "coachText": "One step from queening, margin intact. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 10,
@@ -719,7 +831,19 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/8/8/2k5/8/6K1/8 w - - 1 6",
           "fenAfter": "1Q6/8/8/8/2k5/8/6K1/8 b - - 0 6",
-          "coachText": "Home, exactly as the square predicted from move one. Play b8=Q."
+          "coachText": "Home, exactly as the square predicted from move one. Play b8=Q.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -770,7 +894,11 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P6/k6K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/8/k6K b - - 0 1",
-          "coachText": "King starts in the far corner, about as far from this pawn as it gets — five moves to queen against a king needing seven. Play b4."
+          "coachText": "King starts in the far corner, about as far from this pawn as it gets — five moves to queen against a king needing seven. Play b4.",
+          "acceptedMoves": [
+            "b2b4",
+            "b2b3"
+          ]
         },
         {
           "ply": 2,
@@ -787,7 +915,13 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/k7/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/8/k7/7K b - - 0 2",
-          "coachText": "Black's king is barely any closer relative to the race. Play b5."
+          "coachText": "Black's king is barely any closer relative to the race. Play b5.",
+          "acceptedMoves": [
+            "b4b5",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 4,
@@ -804,7 +938,13 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/1k6/8/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/1k6/8/7K b - - 0 3",
-          "coachText": "Two squares to go, margin as wide as ever. Play b6."
+          "coachText": "Two squares to go, margin as wide as ever. Play b6.",
+          "acceptedMoves": [
+            "b5b6",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 6,
@@ -821,7 +961,13 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/2k5/8/7K w - - 1 4",
           "fenAfter": "8/8/1P6/8/8/2k5/7K/8 b - - 2 4",
-          "coachText": "Winning by this much means the king can wander off and do its own thing entirely. Play Kh2."
+          "coachText": "Winning by this much means the king can wander off and do its own thing entirely. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b6b7",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 8,
@@ -838,7 +984,15 @@
           "moveUci": "h2g3",
           "fenBefore": "8/8/1P6/8/3k4/8/7K/8 w - - 3 5",
           "fenAfter": "8/8/1P6/8/3k4/6K1/8/8 b - - 4 5",
-          "coachText": "Another free move — the pawn doesn't need any help right now. Play Kg3."
+          "coachText": "Another free move — the pawn doesn't need any help right now. Play Kg3.",
+          "acceptedMoves": [
+            "h2g3",
+            "b6b7",
+            "h2g1",
+            "h2g2",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 10,
@@ -855,7 +1009,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/2k5/8/6K1/8/8 w - - 5 6",
           "fenAfter": "8/1P6/8/2k5/8/6K1/8/8 b - - 0 6",
-          "coachText": "Back to the point. One square left. Play b7."
+          "coachText": "Back to the point. One square left. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 12,
@@ -872,7 +1029,11 @@
           "moveUci": "b7b8q",
           "fenBefore": "8/1P6/3k4/8/8/6K1/8/8 w - - 1 7",
           "fenAfter": "1Q6/8/3k4/8/8/6K1/8/8 b - - 0 7",
-          "coachText": "Queens with check, comfortably inside the margin the square predicted from the start. Play b8=Q+."
+          "coachText": "Queens with check, comfortably inside the margin the square predicted from the start. Play b8=Q+.",
+          "acceptedMoves": [
+            "b7b8q",
+            "b7b8r"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -923,7 +1084,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/8/1P6/3k3K w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/1P5K/3k4 b - - 1 1",
-          "coachText": "Another comfortable one — five moves to queen against a king needing seven, so there's a whole spare move to spend before the pawn even has to think about moving. Play Kh2."
+          "coachText": "Another comfortable one — five moves to queen against a king needing seven, so there's a whole spare move to spend before the pawn even has to think about moving. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -940,7 +1108,10 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1Pk4K/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1P6/8/2k4K/8 b - - 0 2",
-          "coachText": "Now the pawn gets going, margin untouched. Play b4."
+          "coachText": "Now the pawn gets going, margin untouched. Play b4.",
+          "acceptedMoves": [
+            "b2b4"
+          ]
         },
         {
           "ply": 4,
@@ -957,7 +1128,15 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/8/1k5K/8 w - - 1 3",
           "fenAfter": "8/8/8/1P6/8/8/1k5K/8 b - - 0 3",
-          "coachText": "Getting there — Black's king still can't make up the difference. Play b5."
+          "coachText": "Getting there — Black's king still can't make up the difference. Play b5.",
+          "acceptedMoves": [
+            "b4b5",
+            "h2g1",
+            "h2g2",
+            "h2g3",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 6,
@@ -974,7 +1153,15 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/1P6/8/8/7K/k7 w - - 1 4",
           "fenAfter": "8/8/8/1P6/8/7K/8/k7 b - - 2 4",
-          "coachText": "Black ran into the corner rather than toward the pawn — another free tempo to spend. Play Kh3."
+          "coachText": "Black ran into the corner rather than toward the pawn — another free tempo to spend. Play Kh3.",
+          "acceptedMoves": [
+            "h2h3",
+            "b5b6",
+            "h2g1",
+            "h2g2",
+            "h2g3",
+            "h2h1"
+          ]
         },
         {
           "ply": 8,
@@ -991,7 +1178,15 @@
           "moveUci": "h3g3",
           "fenBefore": "8/8/8/1P6/8/7K/1k6/8 w - - 3 5",
           "fenAfter": "8/8/8/1P6/8/6K1/1k6/8 b - - 4 5",
-          "coachText": "Still no rush required. Play Kg3."
+          "coachText": "Still no rush required. Play Kg3.",
+          "acceptedMoves": [
+            "h3g3",
+            "b5b6",
+            "h3g2",
+            "h3g4",
+            "h3h2",
+            "h3h4"
+          ]
         },
         {
           "ply": 10,
@@ -1008,7 +1203,18 @@
           "moveUci": "g3f4",
           "fenBefore": "8/8/8/1P6/8/1k4K1/8/8 w - - 5 6",
           "fenAfter": "8/8/8/1P6/5K2/1k6/8/8 b - - 6 6",
-          "coachText": "One more king move before the final push — the margin's been comfortable the whole way through. Play Kf4."
+          "coachText": "One more king move before the final push — the margin's been comfortable the whole way through. Play Kf4.",
+          "acceptedMoves": [
+            "g3f4",
+            "b5b6",
+            "g3f2",
+            "g3f3",
+            "g3g2",
+            "g3g4",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ]
         },
         {
           "ply": 12,
@@ -1025,7 +1231,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/2k2K2/8/8/8 w - - 7 7",
           "fenAfter": "8/8/1P6/8/2k2K2/8/8/8 b - - 0 7",
-          "coachText": "Back to the pawn — two squares left, still well ahead of schedule. Play b6."
+          "coachText": "Back to the pawn — two squares left, still well ahead of schedule. Play b6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 14,
@@ -1042,7 +1251,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/3k4/5K2/8/8/8 w - - 1 8",
           "fenAfter": "8/1P6/8/3k4/5K2/8/8/8 b - - 0 8",
-          "coachText": "One square from queening, and Black's king isn't nearly close enough to stop it. Play b7."
+          "coachText": "One square from queening, and Black's king isn't nearly close enough to stop it. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 16,
@@ -1164,7 +1376,10 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/8/8/8/8/1P1k4/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P6/8/3k4/7K b - - 0 1",
-          "coachText": "Tighter margin this time — five moves to queen against a king that only needs six, so every tempo counts more than usual. Play b4."
+          "coachText": "Tighter margin this time — five moves to queen against a king that only needs six, so every tempo counts more than usual. Play b4.",
+          "acceptedMoves": [
+            "b2b4"
+          ]
         },
         {
           "ply": 2,
@@ -1181,7 +1396,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P6/4k3/8/7K w - - 1 2",
           "fenAfter": "8/8/8/1P6/8/4k3/8/7K b - - 0 2",
-          "coachText": "Half the margin from a couple of levels ago, but still just enough. Play b5."
+          "coachText": "Half the margin from a couple of levels ago, but still just enough. Play b5.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 4,
@@ -1198,7 +1416,13 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P6/8/8/3k4/7K w - - 1 3",
           "fenAfter": "8/8/1P6/8/8/8/3k4/7K b - - 0 3",
-          "coachText": "One square closer, margin intact by the skin of its teeth. Play b6."
+          "coachText": "One square closer, margin intact by the skin of its teeth. Play b6.",
+          "acceptedMoves": [
+            "b5b6",
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 6,
@@ -1215,7 +1439,13 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/1P6/8/8/4k3/8/7K w - - 1 4",
           "fenAfter": "8/8/1P6/8/8/4k3/7K/8 b - - 2 4",
-          "coachText": "With the race this close, the king plays it safe out of the way rather than risk anything. Play Kh2."
+          "coachText": "With the race this close, the king plays it safe out of the way rather than risk anything. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b6b7",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 8,
@@ -1232,7 +1462,14 @@
           "moveUci": "h2h1",
           "fenBefore": "8/8/1P6/8/5k2/8/7K/8 w - - 3 5",
           "fenAfter": "8/8/1P6/8/5k2/8/8/7K b - - 4 5",
-          "coachText": "Another careful waiting move — no need to test a narrow margin unnecessarily. Play Kh1."
+          "coachText": "Another careful waiting move — no need to test a narrow margin unnecessarily. Play Kh1.",
+          "acceptedMoves": [
+            "h2h1",
+            "b6b7",
+            "h2g1",
+            "h2g2",
+            "h2h3"
+          ]
         },
         {
           "ply": 10,
@@ -1249,7 +1486,10 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/4k3/8/8/8/7K w - - 5 6",
           "fenAfter": "8/1P6/8/4k3/8/8/8/7K b - - 0 6",
-          "coachText": "One step from home, and the margin's held all the way. Play b7."
+          "coachText": "One step from home, and the margin's held all the way. Play b7.",
+          "acceptedMoves": [
+            "b6b7"
+          ]
         },
         {
           "ply": 12,
@@ -1266,7 +1506,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/1P6/8/5k2/8/8/8/7K w - - 1 7",
           "fenAfter": "8/1P6/8/5k2/8/8/7K/8 b - - 2 7",
-          "coachText": "Still nothing for the king to do but wait its turn. Play Kh2."
+          "coachText": "Still nothing for the king to do but wait its turn. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b7b8q",
+            "b7b8r",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 14,
@@ -1283,7 +1530,16 @@
           "moveUci": "h2h3",
           "fenBefore": "8/1P6/8/4k3/8/8/7K/8 w - - 3 8",
           "fenAfter": "8/1P6/8/4k3/8/7K/8/8 b - - 4 8",
-          "coachText": "Last waiting move before the point's proven for good. Play Kh3."
+          "coachText": "Last waiting move before the point's proven for good. Play Kh3.",
+          "acceptedMoves": [
+            "h2h3",
+            "b7b8q",
+            "b7b8r",
+            "h2g1",
+            "h2g2",
+            "h2g3",
+            "h2h1"
+          ]
         },
         {
           "ply": 16,
@@ -1398,7 +1654,10 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "6k1/8/8/8/8/8/1P4K1/8 b - - 1 1",
-          "coachText": "Count the squares here and it's dead even — five moves for the pawn to queen, five for Black's king to reach the corner. When it's this close, race arithmetic alone isn't enough: bring the king up to help before trusting the pawn on its own. Play Kg2."
+          "coachText": "Count the squares here and it's dead even — five moves for the pawn to queen, five for Black's king to reach the corner. When it's this close, race arithmetic alone isn't enough: bring the king up to help before trusting the pawn on its own. Play Kg2.",
+          "acceptedMoves": [
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -1415,7 +1674,11 @@
           "moveUci": "g2g3",
           "fenBefore": "8/6k1/8/8/8/8/1P4K1/8 w - - 2 2",
           "fenAfter": "8/6k1/8/8/8/6K1/1P6/8 b - - 3 2",
-          "coachText": "Centralising further — with a race this tight, every extra helper matters. Play Kg3."
+          "coachText": "Centralising further — with a race this tight, every extra helper matters. Play Kg3.",
+          "acceptedMoves": [
+            "g2g3",
+            "g2f3"
+          ]
         },
         {
           "ply": 4,
@@ -1432,7 +1695,12 @@
           "moveUci": "g3f4",
           "fenBefore": "5k2/8/8/8/8/6K1/1P6/8 w - - 4 3",
           "fenAfter": "5k2/8/8/8/5K2/8/1P6/8 b - - 5 3",
-          "coachText": "The king heads toward the action instead of just watching from the sideline. Play Kf4."
+          "coachText": "The king heads toward the action instead of just watching from the sideline. Play Kf4.",
+          "acceptedMoves": [
+            "g3f4",
+            "g3f2",
+            "g3f3"
+          ]
         },
         {
           "ply": 6,
@@ -1449,7 +1717,12 @@
           "moveUci": "f4e5",
           "fenBefore": "8/4k3/8/8/5K2/8/1P6/8 w - - 6 4",
           "fenAfter": "8/4k3/8/4K3/8/8/1P6/8 b - - 7 4",
-          "coachText": "Almost in position to actually make a difference, not just spectate. Play Ke5."
+          "coachText": "Almost in position to actually make a difference, not just spectate. Play Ke5.",
+          "acceptedMoves": [
+            "f4e5",
+            "f4e3",
+            "f4e4"
+          ]
         },
         {
           "ply": 8,
@@ -1466,7 +1739,16 @@
           "moveUci": "e5d6",
           "fenBefore": "8/5k2/8/4K3/8/8/1P6/8 w - - 8 5",
           "fenAfter": "8/5k2/3K4/8/8/8/1P6/8 b - - 9 5",
-          "coachText": "Now the king's close enough to cut across Black's path if it needs to. Play Kd6."
+          "coachText": "Now the king's close enough to cut across Black's path if it needs to. Play Kd6.",
+          "acceptedMoves": [
+            "e5d6",
+            "b2b3",
+            "e5d4",
+            "e5d5",
+            "e5e4",
+            "e5f4",
+            "e5f5"
+          ]
         },
         {
           "ply": 10,
@@ -1483,7 +1765,16 @@
           "moveUci": "b2b4",
           "fenBefore": "8/8/3K1k2/8/8/8/1P6/8 w - - 10 6",
           "fenAfter": "8/8/3K1k2/8/1P6/8/8/8 b - - 0 6",
-          "coachText": "Only now does the pawn actually move — the groundwork's done, so it's safe to get going. Play b4."
+          "coachText": "Only now does the pawn actually move — the groundwork's done, so it's safe to get going. Play b4.",
+          "acceptedMoves": [
+            "b2b4",
+            "b2b3",
+            "d6c5",
+            "d6c6",
+            "d6c7",
+            "d6d5",
+            "d6d7"
+          ]
         },
         {
           "ply": 12,
@@ -1500,7 +1791,15 @@
           "moveUci": "d6d5",
           "fenBefore": "8/5k2/3K4/8/1P6/8/8/8 w - - 1 7",
           "fenAfter": "8/5k2/8/3K4/1P6/8/8/8 b - - 2 7",
-          "coachText": "King and pawn working together now, which is exactly what a race this close needed. Play Kd5."
+          "coachText": "King and pawn working together now, which is exactly what a race this close needed. Play Kd5.",
+          "acceptedMoves": [
+            "d6d5",
+            "b4b5",
+            "d6c5",
+            "d6c6",
+            "d6c7",
+            "d6d7"
+          ]
         },
         {
           "ply": 14,
@@ -1517,7 +1816,18 @@
           "moveUci": "d5c4",
           "fenBefore": "6k1/8/8/3K4/1P6/8/8/8 w - - 3 8",
           "fenAfter": "6k1/8/8/8/1PK5/8/8/8 b - - 4 8",
-          "coachText": "Escorting the pawn's path rather than leaving it to fend for itself. Play Kc4."
+          "coachText": "Escorting the pawn's path rather than leaving it to fend for itself. Play Kc4.",
+          "acceptedMoves": [
+            "d5c4",
+            "b4b5",
+            "d5c5",
+            "d5c6",
+            "d5d4",
+            "d5d6",
+            "d5e4",
+            "d5e5",
+            "d5e6"
+          ]
         },
         {
           "ply": 16,
@@ -1576,7 +1886,13 @@
           "moveUci": "h1g2",
           "fenBefore": "6k1/8/8/1P6/8/8/8/7K w - - 0 1",
           "fenAfter": "6k1/8/8/1P6/8/8/6K1/8 b - - 1 1",
-          "coachText": "Clear win here — three moves for the pawn, five for Black's king, so there's a two-move cushion to play with. Play Kg2."
+          "coachText": "Clear win here — three moves for the pawn, five for Black's king, so there's a two-move cushion to play with. Play Kg2.",
+          "acceptedMoves": [
+            "h1g2",
+            "b5b6",
+            "h1g1",
+            "h1h2"
+          ]
         },
         {
           "ply": 2,
@@ -1593,7 +1909,10 @@
           "moveUci": "b5b6",
           "fenBefore": "8/5k2/8/1P6/8/8/6K1/8 w - - 2 2",
           "fenAfter": "8/5k2/1P6/8/8/8/6K1/8 b - - 0 2",
-          "coachText": "Using some of that cushion to get the pawn moving. Play b6."
+          "coachText": "Using some of that cushion to get the pawn moving. Play b6.",
+          "acceptedMoves": [
+            "b5b6"
+          ]
         },
         {
           "ply": 4,
@@ -1610,7 +1929,18 @@
           "moveUci": "g2h3",
           "fenBefore": "8/8/1P3k2/8/8/8/6K1/8 w - - 1 3",
           "fenAfter": "8/8/1P3k2/8/8/7K/8/8 b - - 2 3",
-          "coachText": "Plenty of margin left, so the king can afford to wander wherever it likes. Play Kh3."
+          "coachText": "Plenty of margin left, so the king can afford to wander wherever it likes. Play Kh3.",
+          "acceptedMoves": [
+            "g2h3",
+            "b6b7",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2"
+          ]
         },
         {
           "ply": 6,
@@ -1627,7 +1957,13 @@
           "moveUci": "h3g2",
           "fenBefore": "8/8/1P6/6k1/8/7K/8/8 w - - 3 4",
           "fenAfter": "8/8/1P6/6k1/8/8/6K1/8 b - - 4 4",
-          "coachText": "Bold, aimless-looking king moves are perfectly fine when the result was never in question. Play Kg2."
+          "coachText": "Bold, aimless-looking king moves are perfectly fine when the result was never in question. Play Kg2.",
+          "acceptedMoves": [
+            "h3g2",
+            "b6b7",
+            "h3g3",
+            "h3h2"
+          ]
         },
         {
           "ply": 8,
@@ -1644,7 +1980,18 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/1P6/5k2/8/8/6K1/8 w - - 5 5",
           "fenAfter": "8/8/1P6/5k2/8/8/5K2/8 b - - 6 5",
-          "coachText": "Still coasting on the margin banked from move one. Play Kf2."
+          "coachText": "Still coasting on the margin banked from move one. Play Kf2.",
+          "acceptedMoves": [
+            "g2f2",
+            "b6b7",
+            "g2f1",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 10,
@@ -1661,7 +2008,15 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1P6/8/5k2/8/5K2/8 w - - 7 6",
           "fenAfter": "8/1P6/8/8/5k2/8/5K2/8 b - - 0 6",
-          "coachText": "One step from queening, cushion untouched. Play b7."
+          "coachText": "One step from queening, cushion untouched. Play b7.",
+          "acceptedMoves": [
+            "b6b7",
+            "f2e1",
+            "f2e2",
+            "f2f1",
+            "f2g1",
+            "f2g2"
+          ]
         },
         {
           "ply": 12,
@@ -1678,7 +2033,17 @@
           "moveUci": "f2f1",
           "fenBefore": "8/1P6/8/8/4k3/8/5K2/8 w - - 1 7",
           "fenAfter": "8/1P6/8/8/4k3/8/8/5K2 b - - 2 7",
-          "coachText": "The king keeps drifting — it genuinely doesn't matter where. Play Kf1."
+          "coachText": "The king keeps drifting — it genuinely doesn't matter where. Play Kf1.",
+          "acceptedMoves": [
+            "f2f1",
+            "b7b8q",
+            "b7b8r",
+            "f2e1",
+            "f2e2",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 14,
@@ -1695,7 +2060,15 @@
           "moveUci": "f1g2",
           "fenBefore": "8/1P6/8/8/8/3k4/8/5K2 w - - 3 8",
           "fenAfter": "8/1P6/8/8/8/3k4/6K1/8 b - - 4 8",
-          "coachText": "Last bit of wandering before the point's proven. Play Kg2."
+          "coachText": "Last bit of wandering before the point's proven. Play Kg2.",
+          "acceptedMoves": [
+            "f1g2",
+            "b7b8q",
+            "b7b8r",
+            "f1e1",
+            "f1f2",
+            "f1g1"
+          ]
         },
         {
           "ply": 16,
@@ -1799,105 +2172,125 @@
       "name": "Level 11 — The Sharp King Chase",
       "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
       "distinctnessNote": "b2 pawn, defending king on a3, White to move (draw)",
-      "startFen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
+      "startFen": "8/8/8/8/8/1k6/1P6/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kg2+",
-          "moveUci": "h1g2",
-          "fenBefore": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
-          "coachText": "This time Black's king is close enough to make the race genuinely dangerous — count the squares and it's razor thin, and razor thin favours the defender. Play Kg2+."
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/8/8/8/8/1k6/1P6/7K w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1k6/1P6/6K1 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Keep checking whether the king can enter the pawn’s square in time. Step into the action while keeping the important pieces and pawns supported.\n\nPlay Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
           "moveSan": "Ka4",
-          "moveUci": "a3a4",
-          "fenBefore": "8/8/8/8/8/k7/1P4K1/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/k7/8/1P4K1/8 w - - 2 2"
+          "moveUci": "b3a4",
+          "fenBefore": "8/8/8/8/8/1k6/1P6/6K1 b - - 1 1",
+          "fenAfter": "8/8/8/8/k7/8/1P6/6K1 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kf2",
-          "moveUci": "g2f2",
-          "fenBefore": "8/8/8/8/k7/8/1P4K1/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/k7/8/1P3K2/8 b - - 3 2",
-          "coachText": "Repositioning rather than committing the pawn just yet. Play Kf2."
+          "moveSan": "Kh1",
+          "moveUci": "g1h1",
+          "fenBefore": "8/8/8/8/k7/8/1P6/6K1 w - - 2 2",
+          "fenAfter": "8/8/8/8/k7/8/1P6/7K b - - 3 2",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Tuck to h1 \u2014 a quiet waiting move while the position resolves.\n\nPlay Kh1.",
+          "acceptedMoves": [
+            "g1h1",
+            "b2b3",
+            "b2b4",
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1h2"
+          ]
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "a4b3",
-          "fenBefore": "8/8/8/8/k7/8/1P3K2/8 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/1k6/1P3K2/8 w - - 4 3"
+          "moveSan": "Kb4",
+          "moveUci": "a4b4",
+          "fenBefore": "8/8/8/8/k7/8/1P6/7K b - - 3 2",
+          "fenAfter": "8/8/8/8/1k6/8/1P6/7K w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Ke1",
-          "moveUci": "f2e1",
-          "fenBefore": "8/8/8/8/8/1k6/1P3K2/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/8/1k6/1P6/4K3 b - - 5 3",
-          "coachText": "Black's king keeps closing the gap no matter which way White's king goes. Play Ke1."
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/8/8/8/1k6/8/1P6/7K w - - 4 3",
+          "fenAfter": "8/8/8/8/1k6/8/1P6/6K1 b - - 5 3",
+          "coachText": "Judge the pawn race before committing the king. Improve the king and tighten the position one square at a time.\n\nPlay Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "b2b3",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kxb2",
-          "moveUci": "b3b2",
-          "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 b - - 5 3",
-          "fenAfter": "8/8/8/8/8/8/1k6/4K3 w - - 0 4"
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/8/1k6/8/1P6/6K1 b - - 5 3",
+          "fenAfter": "8/8/8/1k6/8/8/1P6/6K1 w - - 6 4"
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-1",
-          "fen": "8/8/8/8/8/7k/6P1/K7 w - - 0 1",
+          "fen": "8/8/8/8/8/k7/P7/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-2",
+          "fen": "8/8/8/8/8/6k1/6P1/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-2",
-          "fen": "8/8/8/8/8/1k6/1P6/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
           "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-3",
-          "fen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
+          "fen": "8/8/8/8/8/7k/7P/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
+          "transform": "mirror-files+shift-+1"
         },
         {
           "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-4",
           "fen": "8/8/8/8/1k6/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
+          "transform": "nudge-bk-0,1"
         },
         {
           "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-5",
-          "fen": "8/8/8/8/8/2k5/1P6/7K w - - 0 1",
+          "fen": "8/8/8/8/2k5/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
+          "transform": "nudge-bk-1,1"
         },
         {
           "id": "draw-b2-pawn-defending-king-on-a3-white-to-mo-2-variant-6",
-          "fen": "8/8/8/k7/8/8/1P6/7K w - - 0 1",
+          "fen": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-0,2"
+          "transform": "nudge-bk--1,1"
         }
       ]
     },
@@ -1917,7 +2310,14 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/k7/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/8/k7/8/1P6/6K1 b - - 1 1",
-          "coachText": "Another close one, and Black's king already has a head start toward the pawn — thin enough margin that the result takes a while to become obvious. Play Kg1."
+          "coachText": "Another close one, and Black's king already has a head start toward the pawn — thin enough margin that the result takes a while to become obvious. Play Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "b2b3",
+            "b2b4",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 2,
@@ -1934,7 +2334,16 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/k7/8/8/1P6/6K1 w - - 2 2",
           "fenAfter": "8/8/8/k7/8/8/1P3K2/8 b - - 3 2",
-          "coachText": "No rush to commit the pawn while the race is still developing. Play Kf2."
+          "coachText": "No rush to commit the pawn while the race is still developing. Play Kf2.",
+          "acceptedMoves": [
+            "g1f2",
+            "b2b3",
+            "b2b4",
+            "g1f1",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 4,
@@ -1951,7 +2360,19 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/k7/8/1P3K2/8 w - - 4 3",
           "fenAfter": "8/8/8/8/k7/8/1P6/4K3 b - - 5 3",
-          "coachText": "Black's king keeps pace no matter which corner White's own king drifts toward. Play Ke1."
+          "coachText": "Black's king keeps pace no matter which corner White's own king drifts toward. Play Ke1.",
+          "acceptedMoves": [
+            "f2e1",
+            "b2b3",
+            "b2b4",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 6,
@@ -1968,7 +2389,14 @@
           "moveUci": "e1d2",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 6 4",
           "fenAfter": "8/8/8/8/8/1k6/1P1K4/8 b - - 7 4",
-          "coachText": "Getting close to the moment where the pawn's fate is decided. Play Kd2."
+          "coachText": "Getting close to the moment where the pawn's fate is decided. Play Kd2.",
+          "acceptedMoves": [
+            "e1d2",
+            "e1d1",
+            "e1e2",
+            "e1f1",
+            "e1f2"
+          ]
         },
         {
           "ply": 8,
@@ -2004,34 +2432,27 @@
         },
         {
           "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-4",
-          "fen": "8/8/8/8/8/k7/1P6/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-5",
           "fen": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-6",
+          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-5",
           "fen": "8/8/8/8/8/1k6/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-7",
+          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-6",
           "fen": "8/8/8/8/2k5/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-8",
+          "id": "draw-b2-pawn-defending-king-on-a4-white-to-mo-3-variant-7",
           "fen": "8/8/k7/8/8/8/1P6/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -2055,7 +2476,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/1k6/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/8/1k6/8/8/1P5K/8 b - - 1 1",
-          "coachText": "Black's king starts a bit further out this time, which is why White gets to actually try advancing the pawn before it's caught. Play Kh2."
+          "coachText": "Black's king starts a bit further out this time, which is why White gets to actually try advancing the pawn before it's caught. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -2072,7 +2500,16 @@
           "moveUci": "h2g2",
           "fenBefore": "8/8/2k5/8/8/8/1P5K/8 w - - 2 2",
           "fenAfter": "8/8/2k5/8/8/8/1P4K1/8 b - - 3 2",
-          "coachText": "Still just circling — no rush yet. Play Kg2."
+          "coachText": "Still just circling — no rush yet. Play Kg2.",
+          "acceptedMoves": [
+            "h2g2",
+            "b2b3",
+            "b2b4",
+            "h2g1",
+            "h2g3",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 4,
@@ -2089,7 +2526,19 @@
           "moveUci": "b2b3",
           "fenBefore": "8/8/8/3k4/8/8/1P4K1/8 w - - 4 3",
           "fenAfter": "8/8/8/3k4/8/1P6/6K1/8 b - - 0 3",
-          "coachText": "Here's the pawn finally moving, testing whether Black's king can really make up the ground. Play b3."
+          "coachText": "Here's the pawn finally moving, testing whether Black's king can really make up the ground. Play b3.",
+          "acceptedMoves": [
+            "b2b3",
+            "b2b4",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 6,
@@ -2106,7 +2555,18 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/8/3k4/1P6/6K1/8 w - - 1 4",
           "fenAfter": "8/8/8/8/3k4/1P6/5K2/8 b - - 2 4",
-          "coachText": "Black's king adjusts course immediately — it hasn't lost any real time. Play Kf2."
+          "coachText": "Black's king adjusts course immediately — it hasn't lost any real time. Play Kf2.",
+          "acceptedMoves": [
+            "g2f2",
+            "b3b4",
+            "g2f1",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 8,
@@ -2123,7 +2583,18 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/2k5/8/1P6/5K2/8 w - - 3 5",
           "fenAfter": "8/8/8/2k5/8/1P6/4K3/8 b - - 4 5",
-          "coachText": "Heading back toward the action rather than helping the pawn directly. Play Ke2."
+          "coachText": "Heading back toward the action rather than helping the pawn directly. Play Ke2.",
+          "acceptedMoves": [
+            "f2e2",
+            "b3b4",
+            "f2e1",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 10,
@@ -2140,7 +2611,17 @@
           "moveUci": "e2e3",
           "fenBefore": "8/8/8/8/1k6/1P6/4K3/8 w - - 5 6",
           "fenAfter": "8/8/8/8/1k6/1P2K3/8/8 b - - 6 6",
-          "coachText": "Black's getting close enough now that the outcome's becoming clear. Play Ke3."
+          "coachText": "Black's getting close enough now that the outcome's becoming clear. Play Ke3.",
+          "acceptedMoves": [
+            "e2e3",
+            "e2d1",
+            "e2d2",
+            "e2d3",
+            "e2e1",
+            "e2f1",
+            "e2f2",
+            "e2f3"
+          ]
         },
         {
           "ply": 12,
@@ -2157,7 +2638,18 @@
           "moveUci": "e3e4",
           "fenBefore": "8/8/8/8/8/kP2K3/8/8 w - - 7 7",
           "fenAfter": "8/8/8/8/4K3/kP6/8/8 b - - 8 7",
-          "coachText": "One more step, mostly academic at this point. Play Ke4."
+          "coachText": "One more step, mostly academic at this point. Play Ke4.",
+          "acceptedMoves": [
+            "e3e4",
+            "b3b4",
+            "e3d2",
+            "e3d3",
+            "e3d4",
+            "e3e2",
+            "e3f2",
+            "e3f3",
+            "e3f4"
+          ]
         },
         {
           "ply": 14,
@@ -2297,7 +2789,7 @@
       "techniqueSummary": "Right through the middle of the board, with both kings drawn in.",
       "distinctnessNote": "b2 pawn, defending king on c5, Black to move (draw)",
       "startFen": "8/8/8/2k5/8/8/1P6/7K b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2316,7 +2808,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/2k5/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/2k5/8/1P5K/8 b - - 2 2",
-          "coachText": "The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2."
+          "coachText": "The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kh2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 3,
@@ -2334,7 +2833,14 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/8/8/8/1k6/1P5K/8 w - - 3 3",
           "fenAfter": "8/8/8/8/8/1k6/1P6/6K1 b - - 4 3",
-          "coachText": "Kg1 brings the king over to g1 while the real story stays with the pawn and the square that already decided this. Play Kg1."
+          "coachText": "Kg1 brings the king over to g1 while the real story stays with the pawn and the square that already decided this. Play Kg1.",
+          "acceptedMoves": [
+            "h2g1",
+            "h2g2",
+            "h2g3",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 5,
@@ -2448,34 +2954,27 @@
         },
         {
           "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-15",
-          "fen": "8/8/8/8/8/2k5/1P6/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-16",
           "fen": "8/8/1k6/8/8/8/P7/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,1"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-17",
+          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-16",
           "fen": "8/8/8/8/1k6/8/P7/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,-1"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-18",
+          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-17",
           "fen": "8/8/8/2k5/8/8/P7/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-1,0"
         },
         {
-          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-19",
+          "id": "draw-b2-pawn-defending-king-on-c5-black-to-mo-5-variant-18",
           "fen": "8/8/8/k7/8/8/P7/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -2489,7 +2988,7 @@
       "techniqueSummary": "Go around the side instead of straight through the middle.",
       "distinctnessNote": "b2 pawn, defending king on c6, Black to move (draw)",
       "startFen": "8/8/2k5/8/8/8/1P6/7K b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2508,7 +3007,14 @@
           "moveUci": "h1g2",
           "fenBefore": "8/8/8/3k4/8/8/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/8/1P4K1/8 b - - 2 2",
-          "coachText": "The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kg2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg2."
+          "coachText": "The honest plan is to accept the draw the position gives: any king shuffle holds it, while nothing changes the fact that Black's king already covers the pawn's path. Kg2 just repositions the king; the pawn's fate here was decided by the square, not by anything White's own king can do. Play Kg2.",
+          "acceptedMoves": [
+            "h1g2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1h2"
+          ]
         },
         {
           "ply": 3,
@@ -2526,7 +3032,19 @@
           "moveUci": "g2f1",
           "fenBefore": "8/8/8/2k5/8/8/1P4K1/8 w - - 3 3",
           "fenAfter": "8/8/8/2k5/8/8/1P6/5K2 b - - 4 3",
-          "coachText": "Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1."
+          "coachText": "Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1.",
+          "acceptedMoves": [
+            "g2f1",
+            "b2b3",
+            "b2b4",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2g3",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 5,
@@ -2544,7 +3062,16 @@
           "moveUci": "f1e1",
           "fenBefore": "8/8/8/8/2k5/8/1P6/5K2 w - - 5 4",
           "fenAfter": "8/8/8/8/2k5/8/1P6/4K3 b - - 6 4",
-          "coachText": "Ke1 shifts the king to e1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke1."
+          "coachText": "Ke1 shifts the king to e1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Ke1.",
+          "acceptedMoves": [
+            "f1e1",
+            "b2b3",
+            "b2b4",
+            "f1e2",
+            "f1f2",
+            "f1g1",
+            "f1g2"
+          ]
         },
         {
           "ply": 7,
@@ -2562,7 +3089,14 @@
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/8/8/1k6/1P6/4K3 w - - 7 5",
           "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 8 5",
-          "coachText": "Kd1 shifts the king to d1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd1."
+          "coachText": "Kd1 shifts the king to d1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kd1.",
+          "acceptedMoves": [
+            "e1d1",
+            "e1d2",
+            "e1e2",
+            "e1f1",
+            "e1f2"
+          ]
         },
         {
           "ply": 9,
@@ -2717,7 +3251,7 @@
       "techniqueSummary": "The very last move decides whether you hold the draw.",
       "distinctnessNote": "b2 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/8/1P6/7K b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -2736,7 +3270,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/8/8/3k4/1P6/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/3k4/1P5K/8 b - - 2 2",
-          "coachText": "Draw the pawn's square from b2 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kh2."
+          "coachText": "Draw the pawn's square from b2 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 3,
@@ -2754,7 +3295,16 @@
           "moveUci": "h2h3",
           "fenBefore": "8/8/8/8/2k5/8/1P5K/8 w - - 3 3",
           "fenAfter": "8/8/8/8/2k5/7K/1P6/8 b - - 4 3",
-          "coachText": "Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3."
+          "coachText": "Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3.",
+          "acceptedMoves": [
+            "h2h3",
+            "b2b3",
+            "b2b4",
+            "h2g1",
+            "h2g2",
+            "h2g3",
+            "h2h1"
+          ]
         },
         {
           "ply": 5,
@@ -2772,7 +3322,14 @@
           "moveUci": "h3h4",
           "fenBefore": "8/8/8/8/8/1k5K/1P6/8 w - - 5 4",
           "fenAfter": "8/8/8/8/7K/1k6/1P6/8 b - - 6 4",
-          "coachText": "Kh4 brings the king over to h4 while the real story stays with the pawn and the square that already decided this. Play Kh4."
+          "coachText": "Kh4 brings the king over to h4 while the real story stays with the pawn and the square that already decided this. Play Kh4.",
+          "acceptedMoves": [
+            "h3h4",
+            "h3g2",
+            "h3g3",
+            "h3g4",
+            "h3h2"
+          ]
         },
         {
           "ply": 7,
@@ -2930,7 +3487,14 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/4k3/8/8/8/1P6/7K w - - 0 1",
           "fenAfter": "8/8/4k3/8/8/8/1P5K/8 b - - 1 1",
-          "coachText": "White to move this time, but Black's king is still close enough to force the same result. Play Kh2."
+          "coachText": "White to move this time, but Black's king is still close enough to force the same result. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b2b3",
+            "b2b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -2947,7 +3511,16 @@
           "moveUci": "h2g3",
           "fenBefore": "8/8/8/3k4/8/8/1P5K/8 w - - 2 2",
           "fenAfter": "8/8/8/3k4/8/6K1/1P6/8 b - - 3 2",
-          "coachText": "Every White try gets met with equal precision from Black. Play Kg3."
+          "coachText": "Every White try gets met with equal precision from Black. Play Kg3.",
+          "acceptedMoves": [
+            "h2g3",
+            "b2b3",
+            "b2b4",
+            "h2g1",
+            "h2g2",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 4,
@@ -2964,7 +3537,19 @@
           "moveUci": "g3f3",
           "fenBefore": "8/8/8/8/2k5/6K1/1P6/8 w - - 4 3",
           "fenAfter": "8/8/8/8/2k5/5K2/1P6/8 b - - 5 3",
-          "coachText": "The pawn's fate is being forced shut move by move. Play Kf3."
+          "coachText": "The pawn's fate is being forced shut move by move. Play Kf3.",
+          "acceptedMoves": [
+            "g3f3",
+            "b2b3",
+            "b2b4",
+            "g3f2",
+            "g3f4",
+            "g3g2",
+            "g3g4",
+            "g3h2",
+            "g3h3",
+            "g3h4"
+          ]
         },
         {
           "ply": 6,
@@ -2981,7 +3566,18 @@
           "moveUci": "f3e2",
           "fenBefore": "8/8/8/8/1k6/5K2/1P6/8 w - - 6 4",
           "fenAfter": "8/8/8/8/1k6/8/1P2K3/8 b - - 7 4",
-          "coachText": "Nearly there — Black's forcing the issue with every step. Play Ke2."
+          "coachText": "Nearly there — Black's forcing the issue with every step. Play Ke2.",
+          "acceptedMoves": [
+            "f3e2",
+            "b2b3",
+            "f3e3",
+            "f3e4",
+            "f3f2",
+            "f3f4",
+            "f3g2",
+            "f3g3",
+            "f3g4"
+          ]
         },
         {
           "ply": 8,
@@ -2998,7 +3594,17 @@
           "moveUci": "e2d1",
           "fenBefore": "8/8/8/8/8/1k6/1P2K3/8 w - - 8 5",
           "fenAfter": "8/8/8/8/8/1k6/1P6/3K4 b - - 9 5",
-          "coachText": "Last chance for the pawn before it's simply taken. Play Kd1."
+          "coachText": "Last chance for the pawn before it's simply taken. Play Kd1.",
+          "acceptedMoves": [
+            "e2d1",
+            "e2d2",
+            "e2d3",
+            "e2e1",
+            "e2e3",
+            "e2f1",
+            "e2f2",
+            "e2f3"
+          ]
         },
         {
           "ply": 10,
@@ -3151,78 +3757,83 @@
       "name": "Level 18 — The Deep King Chase",
       "techniqueSummary": "The real test doesn't arrive until several moves in.",
       "distinctnessNote": "b3 pawn, defending king on a4, White to move (draw)",
-      "startFen": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
+      "startFen": "8/8/8/8/1k6/1P6/8/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "b4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/8/k7/1P6/8/7K w - - 0 1",
-          "fenAfter": "8/8/8/8/kP6/8/8/7K b - - 0 1",
-          "coachText": "Pushing is really the only try here, even though Black's king is already close enough to snuff it out immediately. Play b4."
+          "moveSan": "Kh2",
+          "moveUci": "h1h2",
+          "fenBefore": "8/8/8/8/1k6/1P6/8/7K w - - 0 1",
+          "fenAfter": "8/8/8/8/1k6/1P6/7K/8 b - - 1 1",
+          "coachText": "Alright, The Square of the Pawn. Good news: no ten-move calculation required. We're drawing an imaginary square instead — chess finally discovered geometry. Tempo matters here: one move decides whether the pawn is caught or gone forever. Use the king to take away space before asking the other pieces to finish the job.\n\nPlay Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kxb4",
-          "moveUci": "a4b4",
-          "fenBefore": "8/8/8/8/kP6/8/8/7K b - - 0 1",
-          "fenAfter": "8/8/8/8/1k6/8/8/7K w - - 0 2"
+          "moveSan": "Kxb3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1k6/1P6/7K/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1k6/7K/8 w - - 0 2"
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-1",
-          "fen": "8/8/8/8/7k/6P1/8/K7 w - - 0 1",
+          "fen": "8/8/8/8/k7/P7/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-2",
+          "fen": "8/8/8/8/6k1/6P1/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-2",
-          "fen": "8/8/8/8/1k6/1P6/8/7K w - - 0 1",
+          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-3",
+          "fen": "8/8/8/8/7k/7P/8/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
+          "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-3",
-          "fen": "8/8/8/k7/8/1P6/8/7K w - - 0 1",
+          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-4",
+          "fen": "8/8/8/1k6/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-4",
-          "fen": "8/8/8/8/8/kP6/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
           "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-5",
-          "fen": "8/8/8/1k6/8/1P6/8/7K w - - 0 1",
+          "fen": "8/8/8/2k5/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
           "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-6",
-          "fen": "8/8/8/8/2k5/1P6/8/7K w - - 0 1",
+          "fen": "8/8/8/8/8/kP6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
+          "transform": "nudge-bk--1,-1"
         },
         {
           "id": "draw-b3-pawn-defending-king-on-a4-white-to-mo-9-variant-7",
-          "fen": "8/8/k7/8/8/1P6/8/7K w - - 0 1",
+          "fen": "8/8/8/8/8/1Pk5/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
-          "transform": "nudge-bk-0,2"
+          "transform": "nudge-bk-1,-1"
         }
       ]
     },
@@ -3232,7 +3843,7 @@
       "techniqueSummary": "A tidy finish, once the pieces land on the right squares.",
       "distinctnessNote": "b3 pawn, defending king on d4, Black to move (draw)",
       "startFen": "8/8/8/8/3k4/1P6/8/7K b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -3251,7 +3862,13 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/8/1P1k4/8/7K w - - 1 2",
           "fenAfter": "8/8/8/8/8/1P1k4/8/6K1 b - - 2 2",
-          "coachText": "Draw the pawn's square from b3 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kg1."
+          "coachText": "Draw the pawn's square from b3 and Black's king on d3 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "b3b4",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 3,
@@ -3269,7 +3886,15 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/8/4k3/1P6/8/6K1 w - - 3 3",
           "fenAfter": "8/8/8/8/4k3/1P6/5K2/8 b - - 4 3",
-          "coachText": "Kf2 brings the king over to f2 while the real story stays with the pawn and the square that already decided this. Play Kf2."
+          "coachText": "Kf2 brings the king over to f2 while the real story stays with the pawn and the square that already decided this. Play Kf2.",
+          "acceptedMoves": [
+            "g1f2",
+            "b3b4",
+            "g1f1",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 5,
@@ -3287,7 +3912,17 @@
           "moveUci": "f2e1",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 5 4",
           "fenAfter": "8/8/8/8/3k4/1P6/8/4K3 b - - 6 4",
-          "coachText": "Ke1 brings the king over to e1 while the real story stays with the pawn and the square that already decided this. Play Ke1."
+          "coachText": "Ke1 brings the king over to e1 while the real story stays with the pawn and the square that already decided this. Play Ke1.",
+          "acceptedMoves": [
+            "f2e1",
+            "b3b4",
+            "f2e2",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 7,
@@ -3305,7 +3940,12 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/8/1P2k3/8/4K3 w - - 7 5",
           "fenAfter": "8/8/8/8/1P6/4k3/8/4K3 b - - 0 5",
-          "coachText": "b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4."
+          "coachText": "b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4.",
+          "acceptedMoves": [
+            "b3b4",
+            "e1d1",
+            "e1f1"
+          ]
         },
         {
           "ply": 9,
@@ -3323,7 +3963,15 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P1k4/8/8/4K3 w - - 1 6",
           "fenAfter": "8/8/8/1P6/3k4/8/8/4K3 b - - 0 6",
-          "coachText": "b5 pushes to b5 anyway — it costs nothing to try, since Black's king already covers the pawn's path regardless. Play b5."
+          "coachText": "b5 pushes to b5 anyway — it costs nothing to try, since Black's king already covers the pawn's path regardless. Play b5.",
+          "acceptedMoves": [
+            "b4b5",
+            "e1d1",
+            "e1d2",
+            "e1e2",
+            "e1f1",
+            "e1f2"
+          ]
         },
         {
           "ply": 11,
@@ -3341,7 +3989,15 @@
           "moveUci": "e1d1",
           "fenBefore": "8/8/8/1Pk5/8/8/8/4K3 w - - 1 7",
           "fenAfter": "8/8/8/1Pk5/8/8/8/3K4 b - - 2 7",
-          "coachText": "Kd1 brings the king over to d1 while the real story stays with the pawn and the square that already decided this. Play Kd1."
+          "coachText": "Kd1 brings the king over to d1 while the real story stays with the pawn and the square that already decided this. Play Kd1.",
+          "acceptedMoves": [
+            "e1d1",
+            "b5b6",
+            "e1d2",
+            "e1e2",
+            "e1f1",
+            "e1f2"
+          ]
         },
         {
           "ply": 13,
@@ -3385,101 +4041,87 @@
         },
         {
           "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-5",
-          "fen": "8/8/8/8/2k5/1P6/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-6",
           "fen": "8/8/8/3k4/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-7",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-6",
           "fen": "8/8/8/8/8/1P1k4/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-8",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-7",
           "fen": "8/8/8/4k3/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-9",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-8",
           "fen": "8/8/8/8/8/1Pk5/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk--1,-1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-10",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-9",
           "fen": "8/8/8/8/8/1P2k3/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-11",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-10",
           "fen": "8/8/8/2k5/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk--1,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-12",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-11",
           "fen": "8/8/8/8/5k2/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-13",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-12",
           "fen": "8/8/8/8/1k6/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk--2,0"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-14",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-13",
           "fen": "8/8/3k4/8/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-15",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-14",
           "fen": "8/8/8/2k5/8/P7/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-16",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-15",
           "fen": "8/8/8/8/8/P1k5/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,-1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-17",
+          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-16",
           "fen": "8/8/8/8/3k4/P7/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "draw-b3-pawn-defending-king-on-d4-black-to-mo-10-variant-18",
-          "fen": "8/8/8/8/1k6/P7/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift--1+nudge-bk--1,0"
         }
       ]
     },
@@ -3489,7 +4131,7 @@
       "techniqueSummary": "A concrete calculation here, not a general plan.",
       "distinctnessNote": "b3 pawn, defending king on e4, Black to move (draw)",
       "startFen": "8/8/8/8/4k3/1P6/8/7K b - - 0 1",
-      "sideToMove": "white",
+      "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
@@ -3508,7 +4150,13 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/3k4/8/1P6/8/7K w - - 1 2",
           "fenAfter": "8/8/8/3k4/8/1P6/7K/8 b - - 2 2",
-          "coachText": "Draw the pawn's square from b3 and Black's king on d5 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kh2."
+          "coachText": "Draw the pawn's square from b3 and Black's king on d5 is already standing inside it — the king is close enough to reach the pawn's path before it can queen, so this is a draw, not a race White can win outright. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b3b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 3,
@@ -3526,7 +4174,15 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/3k4/8/8/1P6/7K/8 w - - 3 3",
           "fenAfter": "8/8/3k4/8/8/1P6/8/6K1 b - - 4 3",
-          "coachText": "Kg1 just repositions the king to g1 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg1."
+          "coachText": "Kg1 just repositions the king to g1 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg1.",
+          "acceptedMoves": [
+            "h2g1",
+            "b3b4",
+            "h2g2",
+            "h2g3",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 5,
@@ -3544,7 +4200,15 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/3k4/8/1P6/8/6K1 w - - 5 4",
           "fenAfter": "8/8/8/3k4/1P6/8/8/6K1 b - - 0 4",
-          "coachText": "b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4."
+          "coachText": "b4 advances to b4; it doesn't rescue the pawn, but there's no safer alternative that changes the result either. Play b4.",
+          "acceptedMoves": [
+            "b3b4",
+            "g1f1",
+            "g1f2",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 7,
@@ -3562,7 +4226,15 @@
           "moveUci": "g1f1",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 1 5",
           "fenAfter": "8/8/8/4k3/1P6/8/8/5K2 b - - 2 5",
-          "coachText": "Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1."
+          "coachText": "Kf1 shifts the king to f1; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kf1.",
+          "acceptedMoves": [
+            "g1f1",
+            "b4b5",
+            "g1f2",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 9,
@@ -3580,7 +4252,15 @@
           "moveUci": "f1g2",
           "fenBefore": "8/8/8/3k4/1P6/8/8/5K2 w - - 3 6",
           "fenAfter": "8/8/8/3k4/1P6/8/6K1/8 b - - 4 6",
-          "coachText": "Kg2 shifts the king to g2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg2."
+          "coachText": "Kg2 shifts the king to g2; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kg2.",
+          "acceptedMoves": [
+            "f1g2",
+            "b4b5",
+            "f1e1",
+            "f1e2",
+            "f1f2",
+            "f1g1"
+          ]
         },
         {
           "ply": 11,
@@ -3598,7 +4278,18 @@
           "moveUci": "g2g3",
           "fenBefore": "8/8/8/8/1Pk5/8/6K1/8 w - - 5 7",
           "fenAfter": "8/8/8/8/1Pk5/6K1/8/8 b - - 6 7",
-          "coachText": "Kg3 just repositions the king to g3 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg3."
+          "coachText": "Kg3 just repositions the king to g3 — the pawn is winning or drawing entirely on its own here, so this move has no real effect on the race. Play Kg3.",
+          "acceptedMoves": [
+            "g2g3",
+            "b4b5",
+            "g2f1",
+            "g2f2",
+            "g2f3",
+            "g2g1",
+            "g2h1",
+            "g2h2",
+            "g2h3"
+          ]
         },
         {
           "ply": 13,
@@ -3616,7 +4307,18 @@
           "moveUci": "g3h3",
           "fenBefore": "8/8/8/8/1P1k4/6K1/8/8 w - - 7 8",
           "fenAfter": "8/8/8/8/1P1k4/7K/8/8 b - - 8 8",
-          "coachText": "Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3."
+          "coachText": "Kh3 shifts the king to h3; it's a spare move, since the pawn's fate was already fixed by the square, not by anything the king does. Play Kh3.",
+          "acceptedMoves": [
+            "g3h3",
+            "b4b5",
+            "g3f2",
+            "g3f3",
+            "g3f4",
+            "g3g2",
+            "g3g4",
+            "g3h2",
+            "g3h4"
+          ]
         },
         {
           "ply": 15,
@@ -3634,7 +4336,15 @@
           "moveUci": "h3h2",
           "fenBefore": "8/8/8/8/1Pk5/7K/8/8 w - - 9 9",
           "fenAfter": "8/8/8/8/1Pk5/8/7K/8 b - - 10 9",
-          "coachText": "Kh2 brings the king over to h2 while the real story stays with the pawn and the square that already decided this. Play Kh2."
+          "coachText": "Kh2 brings the king over to h2 while the real story stays with the pawn and the square that already decided this. Play Kh2.",
+          "acceptedMoves": [
+            "h3h2",
+            "b4b5",
+            "h3g2",
+            "h3g3",
+            "h3g4",
+            "h3h4"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -3725,41 +4435,34 @@
         },
         {
           "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-13",
-          "fen": "8/8/8/8/2k5/1P6/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-14",
           "fen": "8/8/4k3/8/8/1P6/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-15",
+          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-14",
           "fen": "8/8/8/3k4/8/P7/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-16",
+          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-15",
           "fen": "8/8/8/8/8/P2k4/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,-1"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-17",
+          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-16",
           "fen": "8/8/8/8/4k3/P7/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-1,0"
         },
         {
-          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-18",
+          "id": "draw-b3-pawn-defending-king-on-e4-black-to-mo-11-variant-17",
           "fen": "8/8/8/8/2k5/P7/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -3783,7 +4486,13 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/5k2/8/8/1P6/8/7K w - - 0 1",
           "fenAfter": "8/8/5k2/8/8/1P6/7K/8 b - - 1 1",
-          "coachText": "White's own king heads toward the centre here rather than anywhere near the pawn — sometimes accepting the pawn's fate and improving the king elsewhere is the more useful plan. Play Kh2."
+          "coachText": "White's own king heads toward the centre here rather than anywhere near the pawn — sometimes accepting the pawn's fate and improving the king elsewhere is the more useful plan. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b3b4",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -3800,7 +4509,15 @@
           "moveUci": "h2g1",
           "fenBefore": "8/8/4k3/8/8/1P6/7K/8 w - - 2 2",
           "fenAfter": "8/8/4k3/8/8/1P6/8/6K1 b - - 3 2",
-          "coachText": "Still no attempt to guard the pawn directly. Play Kg1."
+          "coachText": "Still no attempt to guard the pawn directly. Play Kg1.",
+          "acceptedMoves": [
+            "h2g1",
+            "b3b4",
+            "h2g2",
+            "h2g3",
+            "h2h1",
+            "h2h3"
+          ]
         },
         {
           "ply": 4,
@@ -3817,7 +4534,15 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/8/1P6/8/6K1 w - - 4 3",
           "fenAfter": "8/8/8/4k3/8/1P6/5K2/8 b - - 5 3",
-          "coachText": "Centralising instead, since the pawn was always going to need Black's full attention anyway. Play Kf2."
+          "coachText": "Centralising instead, since the pawn was always going to need Black's full attention anyway. Play Kf2.",
+          "acceptedMoves": [
+            "g1f2",
+            "b3b4",
+            "g1f1",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 6,
@@ -3834,7 +4559,17 @@
           "moveUci": "f2f3",
           "fenBefore": "8/8/8/8/3k4/1P6/5K2/8 w - - 6 4",
           "fenAfter": "8/8/8/8/3k4/1P3K2/8/8 b - - 7 4",
-          "coachText": "One more step toward the middle of the board. Play Kf3."
+          "coachText": "One more step toward the middle of the board. Play Kf3.",
+          "acceptedMoves": [
+            "f2f3",
+            "b3b4",
+            "f2e1",
+            "f2e2",
+            "f2f1",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 8,
@@ -3851,7 +4586,18 @@
           "moveUci": "f3e3",
           "fenBefore": "8/8/8/2k5/8/1P3K2/8/8 w - - 8 5",
           "fenAfter": "8/8/8/2k5/8/1P2K3/8/8 b - - 9 5",
-          "coachText": "Black's committed fully to the queenside chase now. Play Ke3."
+          "coachText": "Black's committed fully to the queenside chase now. Play Ke3.",
+          "acceptedMoves": [
+            "f3e3",
+            "b3b4",
+            "f3e2",
+            "f3e4",
+            "f3f2",
+            "f3f4",
+            "f3g2",
+            "f3g3",
+            "f3g4"
+          ]
         },
         {
           "ply": 10,
@@ -3868,7 +4614,17 @@
           "moveUci": "e3d4",
           "fenBefore": "8/8/8/8/1k6/1P2K3/8/8 w - - 10 6",
           "fenAfter": "8/8/8/8/1k1K4/1P6/8/8 b - - 11 6",
-          "coachText": "Right into the heart of the position, just as Black's about to cash in the pawn. Play Kd4."
+          "coachText": "Right into the heart of the position, just as Black's about to cash in the pawn. Play Kd4.",
+          "acceptedMoves": [
+            "e3d4",
+            "e3d2",
+            "e3d3",
+            "e3e2",
+            "e3e4",
+            "e3f2",
+            "e3f3",
+            "e3f4"
+          ]
         },
         {
           "ply": 12,
@@ -4025,7 +4781,13 @@
           "moveUci": "h1g1",
           "fenBefore": "8/8/8/8/1P1k4/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/8/1P1k4/8/8/6K1 b - - 1 1",
-          "coachText": "This one's close enough to be genuinely uncertain from the diagram alone — worth playing all the way through rather than trusting a quick glance. Play Kg1."
+          "coachText": "This one's close enough to be genuinely uncertain from the diagram alone — worth playing all the way through rather than trusting a quick glance. Play Kg1.",
+          "acceptedMoves": [
+            "h1g1",
+            "b4b5",
+            "h1g2",
+            "h1h2"
+          ]
         },
         {
           "ply": 2,
@@ -4042,7 +4804,15 @@
           "moveUci": "g1f2",
           "fenBefore": "8/8/8/4k3/1P6/8/8/6K1 w - - 2 2",
           "fenAfter": "8/8/8/4k3/1P6/8/5K2/8 b - - 3 2",
-          "coachText": "Repositioning before deciding whether to commit the pawn. Play Kf2."
+          "coachText": "Repositioning before deciding whether to commit the pawn. Play Kf2.",
+          "acceptedMoves": [
+            "g1f2",
+            "b4b5",
+            "g1f1",
+            "g1g2",
+            "g1h1",
+            "g1h2"
+          ]
         },
         {
           "ply": 4,
@@ -4059,7 +4829,16 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/8/1P2k3/8/5K2/8 w - - 4 3",
           "fenAfter": "8/8/8/1P6/4k3/8/5K2/8 b - - 0 3",
-          "coachText": "Here it goes — worth trying, since a draw is the worst case either way. Play b5."
+          "coachText": "Here it goes — worth trying, since a draw is the worst case either way. Play b5.",
+          "acceptedMoves": [
+            "b4b5",
+            "f2e1",
+            "f2e2",
+            "f2f1",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 6,
@@ -4076,7 +4855,18 @@
           "moveUci": "b5b6",
           "fenBefore": "8/8/8/1P1k4/8/8/5K2/8 w - - 1 4",
           "fenAfter": "8/8/1P6/3k4/8/8/5K2/8 b - - 0 4",
-          "coachText": "Pushing on. This pawn gets further than most of the ones in this course's draw levels. Play b6."
+          "coachText": "Pushing on. This pawn gets further than most of the ones in this course's draw levels. Play b6.",
+          "acceptedMoves": [
+            "b5b6",
+            "f2e1",
+            "f2e2",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 8,
@@ -4093,7 +4883,18 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/1P1k4/8/8/8/5K2/8 w - - 1 5",
           "fenAfter": "8/8/1P1k4/8/8/8/4K3/8 b - - 2 5",
-          "coachText": "Bringing the king back into the game rather than trusting the pawn alone. Play Ke2."
+          "coachText": "Bringing the king back into the game rather than trusting the pawn alone. Play Ke2.",
+          "acceptedMoves": [
+            "f2e2",
+            "b6b7",
+            "f2e1",
+            "f2e3",
+            "f2f1",
+            "f2f3",
+            "f2g1",
+            "f2g2",
+            "f2g3"
+          ]
         },
         {
           "ply": 10,
@@ -4110,7 +4911,18 @@
           "moveUci": "e2d3",
           "fenBefore": "8/3k4/1P6/8/8/8/4K3/8 w - - 3 6",
           "fenAfter": "8/3k4/1P6/8/8/3K4/8/8 b - - 4 6",
-          "coachText": "Shepherding what progress there is. Play Kd3."
+          "coachText": "Shepherding what progress there is. Play Kd3.",
+          "acceptedMoves": [
+            "e2d3",
+            "b6b7",
+            "e2d1",
+            "e2d2",
+            "e2e1",
+            "e2e3",
+            "e2f1",
+            "e2f2",
+            "e2f3"
+          ]
         },
         {
           "ply": 12,
@@ -4127,7 +4939,18 @@
           "moveUci": "d3d4",
           "fenBefore": "8/8/1P1k4/8/8/3K4/8/8 w - - 5 7",
           "fenAfter": "8/8/1P1k4/8/3K4/8/8/8 b - - 6 7",
-          "coachText": "One more step, right up near the corner where this level gets its name. Play Kd4."
+          "coachText": "One more step, right up near the corner where this level gets its name. Play Kd4.",
+          "acceptedMoves": [
+            "d3d4",
+            "b6b7",
+            "d3c2",
+            "d3c3",
+            "d3c4",
+            "d3d2",
+            "d3e2",
+            "d3e3",
+            "d3e4"
+          ]
         },
         {
           "ply": 14,
@@ -4144,7 +4967,16 @@
           "moveUci": "b6b7",
           "fenBefore": "8/8/1Pk5/8/3K4/8/8/8 w - - 7 8",
           "fenAfter": "8/1P6/2k5/8/3K4/8/8/8 b - - 0 8",
-          "coachText": "One square from queening — the deepest this pawn gets before Black's king finally closes the door. Play b7."
+          "coachText": "One square from queening — the deepest this pawn gets before Black's king finally closes the door. Play b7.",
+          "acceptedMoves": [
+            "b6b7",
+            "d4c3",
+            "d4c4",
+            "d4d3",
+            "d4e3",
+            "d4e4",
+            "d4e5"
+          ]
         },
         {
           "ply": 16,
@@ -4208,41 +5040,34 @@
         },
         {
           "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-8",
-          "fen": "8/8/8/2k5/1P6/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,1"
-        },
-        {
-          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-9",
           "fen": "8/8/8/8/1P3k2/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-10",
+          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-9",
           "fen": "8/8/3k4/8/1P6/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-11",
+          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-10",
           "fen": "8/8/8/2k5/P7/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-0,1"
         },
         {
-          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-12",
+          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-11",
           "fen": "8/8/8/8/P2k4/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "shift--1+nudge-bk-1,0"
         },
         {
-          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-13",
+          "id": "draw-b4-pawn-defending-king-on-d4-white-to-mo-14-variant-12",
           "fen": "8/8/8/8/Pk6/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -4266,7 +5091,13 @@
           "moveUci": "h1h2",
           "fenBefore": "8/8/8/kP6/8/8/8/7K w - - 0 1",
           "fenAfter": "8/8/8/kP6/8/8/7K/8 b - - 1 1",
-          "coachText": "The tightest margin in the whole set — Black's king is just one tempo from taking the pawn outright, and here, one tempo is exactly enough. Play Kh2."
+          "coachText": "The tightest margin in the whole set — Black's king is just one tempo from taking the pawn outright, and here, one tempo is exactly enough. Play Kh2.",
+          "acceptedMoves": [
+            "h1h2",
+            "b5b6",
+            "h1g1",
+            "h1g2"
+          ]
         },
         {
           "ply": 2,
@@ -4288,27 +5119,20 @@
         },
         {
           "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-2",
-          "fen": "8/8/k7/1P6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-3",
           "fen": "8/8/1k6/1P6/8/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-1,1"
         },
         {
-          "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-4",
+          "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-3",
           "fen": "8/8/8/1Pk5/8/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-5",
+          "id": "draw-b5-pawn-defending-king-on-a5-white-to-mo-15-variant-4",
           "fen": "8/k7/8/1P6/8/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",

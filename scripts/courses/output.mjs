@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { CHECKPOINTS } from './lib/checkpoints.mjs';
 import { uniqueLevelNamesFor } from './copy.mjs';
+import { sideToMoveFromFen } from './lib/positionLegality.mjs';
 
 const LICHESS_ANALYSIS = (fen) => `https://lichess.org/analysis/standard/${encodeURIComponent(fen.replace(/\s/g, '_'))}`;
 
@@ -24,6 +25,15 @@ export function buildLineJson({ id, name, techniqueSummary, distinctnessNote, st
     moveUci: f.uci,
     fenBefore: f.fenBefore,
     fenAfter: f.fenAfter,
+    ...(f.mover === 'white' ? {
+      acceptedMoves: [
+        f.uci,
+        ...f.alternatives
+          .filter((move) => expectedResult === 'draw' ? move.category === 'draw' : move.category === 'loss' || move.checkmate)
+          .filter((move) => move.uci !== f.uci)
+          .map((move) => move.uci),
+      ],
+    } : {}),
     ...(coachTextByPly.has(f.ply) ? { coachText: coachTextByPly.get(f.ply) } : {}),
     ...(f.checkpointId ? { checkpointId: f.checkpointId } : {}),
   }));
@@ -32,12 +42,12 @@ export function buildLineJson({ id, name, techniqueSummary, distinctnessNote, st
 
   return {
     id, name, techniqueSummary, distinctnessNote,
-    startFen, sideToMove: 'white', expectedResult,
+    startFen, sideToMove: sideToMoveFromFen(startFen), expectedResult,
     mainLine, planCheckpoints,
     variants: variants.map((v, i) => ({
       id: `${id}-variant-${i + 1}`,
       fen: v.fen,
-      sideToMove: 'white',
+      sideToMove: sideToMoveFromFen(v.fen),
       expectedResult,
       transform: v.transform,
     })),

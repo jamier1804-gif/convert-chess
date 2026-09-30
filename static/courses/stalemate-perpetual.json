@@ -2,12 +2,12 @@
   "id": "stalemate-perpetual",
   "trackId": "queen-and-fortress-endgames",
   "title": "Stalemate and Perpetual Resources",
-  "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
+  "description": "When hopeless material still draws \u2014 real perpetual-check and fortress resources.",
   "lines": [
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-c-2",
-      "name": "Level 1 — The Straight Saving Trick",
-      "techniqueSummary": "The direct route through this saving trick — execute cleanly and hold the draw.",
+      "name": "Level 1 \u2014 The Straight Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a2 against king c3, queen c2.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
       "sideToMove": "white",
@@ -20,7 +20,10 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
-          "coachText": "Welcome to Stalemate and Perpetual Resources — real saving tricks when the material looks hopeless. Down a rook against a queen, the simplest fix is to trade right now: two bare kings can never checkmate each other, so once all the material is off, it's an automatic draw. Play Rxc2+."
+          "coachText": "Welcome to Stalemate and Perpetual Resources \u2014 real saving tricks when the material looks hopeless. Down a rook against a queen, the simplest fix is to trade right now: two bare kings can never checkmate each other, so once all the material is off, it's an automatic draw. Play Rxc2+.",
+          "acceptedMoves": [
+            "a2c2"
+          ]
         },
         {
           "ply": 2,
@@ -36,8 +39,8 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-d-4",
-      "name": "Level 2 — The Cross-Counter Saving Trick",
-      "techniqueSummary": "The defender counters from an unexpected angle — stay precise and hold the draw.",
+      "name": "Level 2 \u2014 The Cross-Counter Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a2 against king d2, queen c2.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
       "sideToMove": "white",
@@ -50,7 +53,11 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/2Rk4/K7 b - - 0 1",
-          "coachText": "Same saving trick — trade the rook for the queen right away. Play Rxc2+."
+          "coachText": "Look for forcing checks or a position with no legal moves instead of defending material directly. Remove the queen; this eliminates a concrete defensive resource. 2 moves preserve the draw; this line uses Rxc2+ to demonstrate one clear route.\n\nPlay Rxc2+.",
+          "acceptedMoves": [
+            "a2c2",
+            "a2b2"
+          ]
         },
         {
           "ply": 2,
@@ -66,8 +73,8 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-c-7",
-      "name": "Level 3 — The Heavy Saving Trick",
-      "techniqueSummary": "More material on the board means more ways to go wrong in this saving trick.",
+      "name": "Level 3 \u2014 The Heavy Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook b1 against king c3, queen b3.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
       "sideToMove": "white",
@@ -80,7 +87,10 @@
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "coachText": "Same idea, different square — trade the rook for the queen immediately. Play Rxb3+."
+          "coachText": "Look for forcing checks or a position with no legal moves instead of defending material directly. Remove the queen; this eliminates a concrete defensive resource.\n\nPlay Rxb3+.",
+          "acceptedMoves": [
+            "b1b3"
+          ]
         },
         {
           "ply": 2,
@@ -96,8 +106,8 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c1-king-d-9",
-      "name": "Level 4 — The Quiet Saving Trick",
-      "techniqueSummary": "No fireworks — just patient, exact moves to hold the draw.",
+      "name": "Level 4 \u2014 The Quiet Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook b1 against king d2, queen c1.",
       "distinctnessNote": "White king a1, rook b1 vs queen c1, king d2 (draw for White)",
       "startFen": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
       "sideToMove": "white",
@@ -110,7 +120,10 @@
           "moveUci": "b1c1",
           "fenBefore": "8/8/8/8/8/8/3k4/KRq5 w - - 0 1",
           "fenAfter": "8/8/8/8/8/8/3k4/K1R5 b - - 0 1",
-          "coachText": "This time no check is needed — just take the queen. Play Rxc1."
+          "coachText": "Look for forcing checks or a position with no legal moves instead of defending material directly. Remove the queen; this eliminates a concrete defensive resource.\n\nPlay Rxc1.",
+          "acceptedMoves": [
+            "b1c1"
+          ]
         },
         {
           "ply": 2,
@@ -126,8 +139,8 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-c-1",
-      "name": "Level 5 — The Patient Saving Trick",
-      "techniqueSummary": "Rush it and you lose it. Take the extra move to hold the draw.",
+      "name": "Level 5 \u2014 The Patient Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a2 against king c3, queen b3.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
       "sideToMove": "white",
@@ -140,7 +153,10 @@
           "moveUci": "a2c2",
           "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
-          "coachText": "Different resource this time: instead of trading material, the rook just checks forever along the rank — the king can never trap it. Play Rc2+."
+          "coachText": "Different resource this time: instead of trading material, the rook just checks forever along the rank \u2014 the king can never trap it. Play Rc2+.",
+          "acceptedMoves": [
+            "a2c2"
+          ]
         },
         {
           "ply": 2,
@@ -157,7 +173,10 @@
           "moveUci": "c2d2",
           "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2",
           "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
-          "coachText": "Another check, sliding along. Play Rd2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "c2d2"
+          ]
         },
         {
           "ply": 4,
@@ -174,7 +193,10 @@
           "moveUci": "d2e2",
           "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3",
           "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
-          "coachText": "Continuing the perpetual. Play Re2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "d2e2"
+          ]
         },
         {
           "ply": 6,
@@ -191,7 +213,10 @@
           "moveUci": "e2f2",
           "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4",
           "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
-          "coachText": "One more check. Play Rf2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "e2f2"
+          ]
         },
         {
           "ply": 8,
@@ -208,7 +233,10 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5",
           "fenAfter": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
-          "coachText": "Sliding back. Play Re2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "f2e2"
+          ]
         },
         {
           "ply": 10,
@@ -225,7 +253,10 @@
           "moveUci": "e2f2",
           "fenBefore": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6",
           "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
-          "coachText": "One more check. Play Rf2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "e2f2"
+          ]
         },
         {
           "ply": 12,
@@ -242,7 +273,10 @@
           "moveUci": "f2g2",
           "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7",
           "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
-          "coachText": "Continuing the chase along the rank. Play Rg2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rg2+.",
+          "acceptedMoves": [
+            "f2g2"
+          ]
         },
         {
           "ply": 14,
@@ -259,7 +293,10 @@
           "moveUci": "g2f2",
           "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8",
           "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
-          "coachText": "Sliding back again. Play Rf2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "g2f2"
+          ]
         },
         {
           "ply": 16,
@@ -276,7 +313,10 @@
           "moveUci": "f2e2",
           "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9",
           "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
-          "coachText": "One more check. Play Re2+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "f2e2"
+          ]
         },
         {
           "ply": 18,
@@ -293,7 +333,10 @@
           "moveUci": "e2d2",
           "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
           "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "coachText": "The rook can keep this up forever — a genuine perpetual check draw. Play Rd2+."
+          "coachText": "The rook can keep this up forever \u2014 a genuine perpetual check draw. Play Rd2+.",
+          "acceptedMoves": [
+            "e2d2"
+          ]
         },
         {
           "ply": 20,
@@ -310,55 +353,66 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-b3-king-d-3",
-      "name": "Level 6 — The Distant Saving Trick",
-      "techniqueSummary": "The pieces start far apart here — the setup matters as much as the finish.",
+      "name": "Level 6 \u2014 The Distant Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a4 against king d2, queen b3.",
       "distinctnessNote": "White king a1, rook a2 vs queen b3, king d2 (draw for White)",
-      "startFen": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
+      "startFen": "8/8/8/8/R7/1q6/3k4/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rb2+",
-          "moveUci": "a2b2",
-          "fenBefore": "8/8/8/8/8/1q6/R2k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
-          "coachText": "Check first, pushing the queen to a square it can be lured onto. Play Rb2+."
+          "moveSan": "Rd4+",
+          "moveUci": "a4d4",
+          "fenBefore": "8/8/8/8/R7/1q6/3k4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/3R4/1q6/3k4/K7 b - - 1 1",
+          "coachText": "Alright, Stalemate and Perpetual Resources. Material says you should lose. The position says you can be incredibly annoying instead. We\u2019re listening to the position. When direct defence fails, aim for a position where the opponent cannot actually finish the win. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd4+.",
+          "acceptedMoves": [
+            "a4d4",
+            "a4a2"
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Qc2",
-          "moveUci": "b3c2",
-          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2"
+          "moveSan": "Kc1",
+          "moveUci": "d2c1",
+          "fenBefore": "8/8/8/8/3R4/1q6/3k4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3R4/1q6/8/K1k5 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ra2",
-          "moveUci": "b2a2",
-          "fenBefore": "8/8/8/8/8/8/1Rqk4/K7 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
-          "coachText": "Now offer the rook — if Black takes it, the king recaptures the queen instead, trading down to a dead draw. Play Ra2."
+          "moveSan": "Rc4+",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3R4/1q6/8/K1k5 w - - 2 2",
+          "fenAfter": "8/8/8/8/2R5/1q6/8/K1k5 b - - 3 2",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rc4+.",
+          "acceptedMoves": [
+            "d4c4"
+          ]
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Qxa2+",
-          "moveUci": "c2a2",
-          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 3"
+          "moveSan": "Kd2",
+          "moveUci": "c1d2",
+          "fenBefore": "8/8/8/8/2R5/1q6/8/K1k5 b - - 3 2",
+          "fenAfter": "8/8/8/8/2R5/1q6/3k4/K7 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kxa2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 3",
-          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 3",
-          "coachText": "With the queen gone, this really is just two bare kings shuffling. Play Kxa2."
+          "moveSan": "Rc2+",
+          "moveUci": "c4c2",
+          "fenBefore": "8/8/8/8/2R5/1q6/3k4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 5 3",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc2+.",
+          "acceptedMoves": [
+            "c4c2",
+            "c4d4"
+          ]
         }
       ],
       "planCheckpoints": [],
@@ -366,183 +420,217 @@
     },
     {
       "id": "white-king-a1-rook-a2-vs-queen-c2-king-a-6",
-      "name": "Level 7 — The Narrow Saving Trick",
-      "techniqueSummary": "Only one plan actually works in this saving trick — everything else misses.",
+      "name": "Level 7 \u2014 The Narrow Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook b1 against king a5, queen c2.",
       "distinctnessNote": "White king a1, rook a2 vs queen c2, king a5 (draw for White)",
-      "startFen": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
+      "startFen": "8/8/8/k7/8/8/2q5/KR6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Ra3+",
-          "moveUci": "a2a3",
-          "fenBefore": "8/8/8/k7/8/8/R1q5/K7 w - - 0 1",
-          "fenAfter": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
-          "coachText": "This time, instead of trading material, the rook just keeps checking forever — it can never be trapped or caught. Play Ra3+."
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "8/8/8/k7/8/8/2q5/KR6 w - - 0 1",
+          "fenAfter": "8/8/8/kR6/8/8/2q5/K7 b - - 1 1",
+          "coachText": "Alright, Stalemate and Perpetual Resources. Material says you should lose. The position says you can be incredibly annoying instead. We\u2019re listening to the position. Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rb5+.",
+          "acceptedMoves": [
+            "b1b5"
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "a5b4",
-          "fenBefore": "8/8/8/k7/8/R7/2q5/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/1k6/R7/2q5/K7 w - - 2 2"
+          "moveSan": "Ka6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/8/kR6/8/8/2q5/K7 b - - 1 1",
+          "fenAfter": "8/8/k7/1R6/8/8/2q5/K7 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Rb3+",
-          "moveUci": "a3b3",
-          "fenBefore": "8/8/8/8/1k6/R7/2q5/K7 w - - 2 2",
-          "fenAfter": "8/8/8/8/1k6/1R6/2q5/K7 b - - 3 2",
-          "coachText": "Another check, sliding along. Play Rb3+."
+          "moveSan": "Rb6+",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/k7/1R6/8/8/2q5/K7 w - - 2 2",
+          "fenAfter": "8/8/kR6/8/8/8/2q5/K7 b - - 3 2",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Give check and make the king move before it can organise any counterplay.\n\nPlay Rb6+.",
+          "acceptedMoves": [
+            "b5b6",
+            "b5a5"
+          ]
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "b4c4",
-          "fenBefore": "8/8/8/8/1k6/1R6/2q5/K7 b - - 3 2",
-          "fenAfter": "8/8/8/8/2k5/1R6/2q5/K7 w - - 4 3"
+          "moveSan": "Ka5",
+          "moveUci": "a6a5",
+          "fenBefore": "8/8/kR6/8/8/8/2q5/K7 b - - 3 2",
+          "fenAfter": "8/8/1R6/k7/8/8/2q5/K7 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rb4+",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/8/2k5/1R6/2q5/K7 w - - 4 3",
-          "fenAfter": "8/8/8/8/1Rk5/8/2q5/K7 b - - 5 3",
-          "coachText": "Continuing the chase. Play Rb4+."
+          "moveSan": "Ra6+",
+          "moveUci": "b6a6",
+          "fenBefore": "8/8/1R6/k7/8/8/2q5/K7 w - - 4 3",
+          "fenAfter": "8/8/R7/k7/8/8/2q5/K7 b - - 5 3",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Use the check to gain a tempo and tighten the net.\n\nPlay Ra6+.",
+          "acceptedMoves": [
+            "b6a6",
+            "b6b5"
+          ]
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c4d5",
-          "fenBefore": "8/8/8/8/1Rk5/8/2q5/K7 b - - 5 3",
-          "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 6 4"
+          "moveSan": "Kb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/8/R7/k7/8/8/2q5/K7 b - - 5 3",
+          "fenAfter": "8/8/R7/8/1k6/8/2q5/K7 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Rb5+",
-          "moveUci": "b4b5",
-          "fenBefore": "8/8/8/3k4/1R6/8/2q5/K7 w - - 6 4",
-          "fenAfter": "8/8/8/1R1k4/8/8/2q5/K7 b - - 7 4",
-          "coachText": "One more check. Play Rb5+."
+          "moveSan": "Rb6+",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/R7/8/1k6/8/2q5/K7 w - - 6 4",
+          "fenAfter": "8/8/1R6/8/1k6/8/2q5/K7 b - - 7 4",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rb6+.",
+          "acceptedMoves": [
+            "a6b6"
+          ]
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "d5d4",
-          "fenBefore": "8/8/8/1R1k4/8/8/2q5/K7 b - - 7 4",
-          "fenAfter": "8/8/8/1R6/3k4/8/2q5/K7 w - - 8 5"
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/1R6/8/1k6/8/2q5/K7 b - - 7 4",
+          "fenAfter": "8/8/1R6/8/8/k7/2q5/K7 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Rb4+",
-          "moveUci": "b5b4",
-          "fenBefore": "8/8/8/1R6/3k4/8/2q5/K7 w - - 8 5",
-          "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 9 5",
-          "coachText": "Sliding back. Play Rb4+."
+          "moveSan": "Ra6+",
+          "moveUci": "b6a6",
+          "fenBefore": "8/8/1R6/8/8/k7/2q5/K7 w - - 8 5",
+          "fenAfter": "8/8/R7/8/8/k7/2q5/K7 b - - 9 5",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra6+.",
+          "acceptedMoves": [
+            "b6a6",
+            "b6b3"
+          ]
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d4c5",
-          "fenBefore": "8/8/8/8/1R1k4/8/2q5/K7 b - - 9 5",
-          "fenAfter": "8/8/8/2k5/1R6/8/2q5/K7 w - - 10 6"
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/R7/8/8/k7/2q5/K7 b - - 9 5",
+          "fenAfter": "8/8/R7/8/8/1k6/2q5/K7 w - - 10 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Rb5+",
-          "moveUci": "b4b5",
-          "fenBefore": "8/8/8/2k5/1R6/8/2q5/K7 w - - 10 6",
-          "fenAfter": "8/8/8/1Rk5/8/8/2q5/K7 b - - 11 6",
-          "coachText": "One more check. Play Rb5+."
+          "moveSan": "Rb6+",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/R7/8/8/1k6/2q5/K7 w - - 10 6",
+          "fenAfter": "8/8/1R6/8/8/1k6/2q5/K7 b - - 11 6",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Give check and make the king move before it can organise any counterplay.\n\nPlay Rb6+.",
+          "acceptedMoves": [
+            "a6b6"
+          ]
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/8/1Rk5/8/8/2q5/K7 b - - 11 6",
-          "fenAfter": "8/8/2k5/1R6/8/8/2q5/K7 w - - 12 7"
+          "moveSan": "Ka4",
+          "moveUci": "b3a4",
+          "fenBefore": "8/8/1R6/8/8/1k6/2q5/K7 b - - 11 6",
+          "fenAfter": "8/8/1R6/8/k7/8/2q5/K7 w - - 12 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Rb6+",
-          "moveUci": "b5b6",
-          "fenBefore": "8/8/2k5/1R6/8/8/2q5/K7 w - - 12 7",
-          "fenAfter": "8/8/1Rk5/8/8/8/2q5/K7 b - - 13 7",
-          "coachText": "Continuing up the file. Play Rb6+."
+          "moveSan": "Rb4+",
+          "moveUci": "b6b4",
+          "fenBefore": "8/8/1R6/8/k7/8/2q5/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/kR6/8/2q5/K7 b - - 13 7",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Use the check to gain a tempo and tighten the net.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b6b4",
+            "b6a6"
+          ]
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "c6d7",
-          "fenBefore": "8/8/1Rk5/8/8/8/2q5/K7 b - - 13 7",
-          "fenAfter": "8/3k4/1R6/8/8/8/2q5/K7 w - - 14 8"
+          "moveSan": "Ka3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/8/8/8/kR6/8/2q5/K7 b - - 13 7",
+          "fenAfter": "8/8/8/8/1R6/k7/2q5/K7 w - - 14 8"
         },
         {
           "ply": 15,
           "mover": "white",
-          "moveSan": "Rb7+",
-          "moveUci": "b6b7",
-          "fenBefore": "8/3k4/1R6/8/8/8/2q5/K7 w - - 14 8",
-          "fenAfter": "8/1R1k4/8/8/8/8/2q5/K7 b - - 15 8",
-          "coachText": "One more. Play Rb7+."
+          "moveSan": "Rb3+",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1R6/k7/2q5/K7 w - - 14 8",
+          "fenAfter": "8/8/8/8/8/kR6/2q5/K7 b - - 15 8",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rb3+.",
+          "acceptedMoves": [
+            "b4b3"
+          ]
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "d7d8",
-          "fenBefore": "8/1R1k4/8/8/8/8/2q5/K7 b - - 15 8",
-          "fenAfter": "3k4/1R6/8/8/8/8/2q5/K7 w - - 16 9"
+          "moveSan": "Ka4",
+          "moveUci": "a3a4",
+          "fenBefore": "8/8/8/8/8/kR6/2q5/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/k7/1R6/2q5/K7 w - - 16 9"
         },
         {
           "ply": 17,
           "mover": "white",
-          "moveSan": "Rb8+",
-          "moveUci": "b7b8",
-          "fenBefore": "3k4/1R6/8/8/8/8/2q5/K7 w - - 16 9",
-          "fenAfter": "1R1k4/8/8/8/8/8/2q5/K7 b - - 17 9",
-          "coachText": "Continuing. Play Rb8+."
+          "moveSan": "Ra3+",
+          "moveUci": "b3a3",
+          "fenBefore": "8/8/8/8/k7/1R6/2q5/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/k7/R7/2q5/K7 b - - 17 9",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Ra3+.",
+          "acceptedMoves": [
+            "b3a3",
+            "b3b4"
+          ]
         },
         {
           "ply": 18,
           "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "d8e7",
-          "fenBefore": "1R1k4/8/8/8/8/8/2q5/K7 b - - 17 9",
-          "fenAfter": "1R6/4k3/8/8/8/8/2q5/K7 w - - 18 10"
+          "moveSan": "Kb4",
+          "moveUci": "a4b4",
+          "fenBefore": "8/8/8/8/k7/R7/2q5/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/1k6/R7/2q5/K7 w - - 18 10"
         },
         {
           "ply": 19,
           "mover": "white",
-          "moveSan": "Rb7+",
-          "moveUci": "b8b7",
-          "fenBefore": "1R6/4k3/8/8/8/8/2q5/K7 w - - 18 10",
-          "fenAfter": "8/1R2k3/8/8/8/8/2q5/K7 b - - 19 10",
-          "coachText": "The rook can keep this up forever — a genuine perpetual check. Play Rb7+."
+          "moveSan": "Rb3+",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/1k6/R7/2q5/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/1k6/1R6/2q5/K7 b - - 19 10",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Give check and make the king move before it can organise any counterplay.\n\nPlay Rb3+.",
+          "acceptedMoves": [
+            "a3b3"
+          ]
         },
         {
           "ply": 20,
           "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "e7e8",
-          "fenBefore": "8/1R2k3/8/8/8/8/2q5/K7 b - - 19 10",
-          "fenAfter": "4k3/1R6/8/8/8/8/2q5/K7 w - - 20 11",
-          "coachText": "Another fresh checking square for the rook — the queen still can't pin the king down. Play Ke8."
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/8/8/1k6/1R6/2q5/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1R6/2q5/K7 w - - 20 11"
         }
       ],
       "planCheckpoints": [],
@@ -550,8 +638,8 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-c2-king-c-8",
-      "name": "Level 8 — The Wide Saving Trick",
-      "techniqueSummary": "More space to work with than usual — use the extra room.",
+      "name": "Level 8 \u2014 The Wide Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook b1 against king c3, queen c2.",
       "distinctnessNote": "White king a1, rook b1 vs queen c2, king c3 (draw for White)",
       "startFen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
       "sideToMove": "white",
@@ -564,7 +652,10 @@
           "moveUci": "b1b3",
           "fenBefore": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1Rk5/2q5/K7 b - - 1 1",
-          "coachText": "Same idea — the rook just checks back and forth forever. Play Rb3+."
+          "coachText": "Look for forcing checks or a position with no legal moves instead of defending material directly. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb3+.",
+          "acceptedMoves": [
+            "b1b3"
+          ]
         },
         {
           "ply": 2,
@@ -581,7 +672,10 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/3k4/1R6/2q5/K7 w - - 2 2",
           "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 3 2",
-          "coachText": "Another check. Play Rb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b3b4"
+          ]
         },
         {
           "ply": 4,
@@ -598,7 +692,10 @@
           "moveUci": "b4b3",
           "fenBefore": "8/8/8/8/1R6/3k4/2q5/K7 w - - 4 3",
           "fenAfter": "8/8/8/8/8/1R1k4/2q5/K7 b - - 5 3",
-          "coachText": "Sliding back. Play Rb3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb3+.",
+          "acceptedMoves": [
+            "b4b3"
+          ]
         },
         {
           "ply": 6,
@@ -615,7 +712,10 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/2k5/1R6/2q5/K7 w - - 6 4",
           "fenAfter": "8/8/8/8/1Rk5/8/2q5/K7 b - - 7 4",
-          "coachText": "One more check. Play Rb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b3b4"
+          ]
         },
         {
           "ply": 8,
@@ -632,7 +732,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/2k5/1R6/8/2q5/K7 w - - 8 5",
           "fenAfter": "8/8/8/1Rk5/8/8/2q5/K7 b - - 9 5",
-          "coachText": "Continuing. Play Rb5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb5+.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 10,
@@ -649,7 +752,10 @@
           "moveUci": "b5b4",
           "fenBefore": "8/8/8/1R6/3k4/8/2q5/K7 w - - 10 6",
           "fenAfter": "8/8/8/8/1R1k4/8/2q5/K7 b - - 11 6",
-          "coachText": "Sliding back again. Play Rb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b5b4"
+          ]
         },
         {
           "ply": 12,
@@ -666,7 +772,10 @@
           "moveUci": "b4b5",
           "fenBefore": "8/8/8/4k3/1R6/8/2q5/K7 w - - 12 7",
           "fenAfter": "8/8/8/1R2k3/8/8/2q5/K7 b - - 13 7",
-          "coachText": "One more check. Play Rb5+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb5+.",
+          "acceptedMoves": [
+            "b4b5"
+          ]
         },
         {
           "ply": 14,
@@ -683,7 +792,10 @@
           "moveUci": "b5b4",
           "fenBefore": "8/8/8/1R6/5k2/8/2q5/K7 w - - 14 8",
           "fenAfter": "8/8/8/8/1R3k2/8/2q5/K7 b - - 15 8",
-          "coachText": "Continuing the shuffle. Play Rb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b5b4"
+          ]
         },
         {
           "ply": 16,
@@ -700,7 +812,10 @@
           "moveUci": "b4b3",
           "fenBefore": "8/8/8/8/1R6/4k3/2q5/K7 w - - 16 9",
           "fenAfter": "8/8/8/8/8/1R2k3/2q5/K7 b - - 17 9",
-          "coachText": "Back again. Play Rb3+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb3+.",
+          "acceptedMoves": [
+            "b4b3"
+          ]
         },
         {
           "ply": 18,
@@ -717,7 +832,10 @@
           "moveUci": "b3b4",
           "fenBefore": "8/8/8/8/4k3/1R6/2q5/K7 w - - 18 10",
           "fenAfter": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
-          "coachText": "This can repeat forever — a genuine perpetual check draw. Play Rb4+."
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan.\n\nPlay Rb4+.",
+          "acceptedMoves": [
+            "b3b4"
+          ]
         },
         {
           "ply": 20,
@@ -726,7 +844,7 @@
           "moveUci": "e4d5",
           "fenBefore": "8/8/8/8/1R2k3/8/2q5/K7 b - - 19 10",
           "fenAfter": "8/8/8/3k4/1R6/8/2q5/K7 w - - 20 11",
-          "coachText": "Same idea — the rook always has another check in hand. Play Kd5."
+          "coachText": "Same idea \u2014 the rook always has another check in hand. Play Kd5."
         }
       ],
       "planCheckpoints": [],
@@ -734,416 +852,9 @@
     },
     {
       "id": "white-king-a1-rook-b1-vs-queen-b3-king-e-10",
-      "name": "Level 9 — The Hidden Saving Trick",
-      "techniqueSummary": "The idea behind this saving trick isn't obvious at first glance.",
+      "name": "Level 9 \u2014 The Hidden Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a2 against king e1, queen b3.",
       "distinctnessNote": "White king a1, rook b1 vs queen b3, king e1 (draw for White)",
-      "startFen": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rc1+",
-          "moveUci": "b1c1",
-          "fenBefore": "8/8/8/8/8/1q6/8/KR2k3 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
-          "coachText": "Check, starting the perpetual. Play Rc1+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd2",
-          "moveUci": "e1d2",
-          "fenBefore": "8/8/8/8/8/1q6/8/K1R1k3 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/1q6/3k4/K1R5 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rc2+",
-          "moveUci": "c1c2",
-          "fenBefore": "8/8/8/8/8/1q6/3k4/K1R5 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 3 2",
-          "coachText": "Another check. Play Rc2+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke3",
-          "moveUci": "d2e3",
-          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/1q2k3/2R5/K7 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "c2e2",
-          "fenBefore": "8/8/8/8/8/1q2k3/2R5/K7 w - - 4 3",
-          "fenAfter": "8/8/8/8/8/1q2k3/4R3/K7 b - - 5 3",
-          "coachText": "Sliding along the rank. Play Re2+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "e3f4",
-          "fenBefore": "8/8/8/8/8/1q2k3/4R3/K7 b - - 5 3",
-          "fenAfter": "8/8/8/8/5k2/1q6/4R3/K7 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "e2f2",
-          "fenBefore": "8/8/8/8/5k2/1q6/4R3/K7 w - - 6 4",
-          "fenAfter": "8/8/8/8/5k2/1q6/5R2/K7 b - - 7 4",
-          "coachText": "One more check. Play Rf2+."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "f4e4",
-          "fenBefore": "8/8/8/8/5k2/1q6/5R2/K7 b - - 7 4",
-          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "f2e2",
-          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 8 5",
-          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 9 5",
-          "coachText": "Sliding back. Play Re2+."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "e4d5",
-          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 9 5",
-          "fenAfter": "8/8/8/3k4/8/1q6/4R3/K7 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "e2d2",
-          "fenBefore": "8/8/8/3k4/8/1q6/4R3/K7 w - - 10 6",
-          "fenAfter": "8/8/8/3k4/8/1q6/3R4/K7 b - - 11 6",
-          "coachText": "Continuing. Play Rd2+."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d5c5",
-          "fenBefore": "8/8/8/3k4/8/1q6/3R4/K7 b - - 11 6",
-          "fenAfter": "8/8/8/2k5/8/1q6/3R4/K7 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rc2+",
-          "moveUci": "d2c2",
-          "fenBefore": "8/8/8/2k5/8/1q6/3R4/K7 w - - 12 7",
-          "fenAfter": "8/8/8/2k5/8/1q6/2R5/K7 b - - 13 7",
-          "coachText": "One more check. Play Rc2+."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c5d4",
-          "fenBefore": "8/8/8/2k5/8/1q6/2R5/K7 b - - 13 7",
-          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "c2d2",
-          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 14 8",
-          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 15 8",
-          "coachText": "Sliding back again. Play Rd2+."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "d4e5",
-          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 15 8",
-          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 16 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "d2e2",
-          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 16 9",
-          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
-          "coachText": "One more. Play Re2+."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e5d4",
-          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
-          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "e2d2",
-          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
-          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "coachText": "The rook can keep this up forever. Play Rd2+."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d4c4",
-          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11",
-          "coachText": "The rook keeps the perpetual going from a new angle each time. Play Kc4."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
-      "name": "Level 10 — The Bold Saving Trick",
-      "techniqueSummary": "The engine's best try looks reckless here. Play it anyway.",
-      "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
-      "startFen": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rc2+",
-          "moveUci": "b2c2",
-          "fenBefore": "8/8/8/8/8/1q6/1R1k4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
-          "coachText": "Check, starting the perpetual chase along the rank. Play Rc2+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd3",
-          "moveUci": "d2d3",
-          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "c2d2",
-          "fenBefore": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
-          "coachText": "Another check. Play Rd2+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke4",
-          "moveUci": "d3e4",
-          "fenBefore": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
-          "fenAfter": "8/8/8/8/4k3/1q6/3R4/K7 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "d2e2",
-          "fenBefore": "8/8/8/8/4k3/1q6/3R4/K7 w - - 4 3",
-          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 5 3",
-          "coachText": "Continuing. Play Re2+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kf3",
-          "moveUci": "e4f3",
-          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 5 3",
-          "fenAfter": "8/8/8/8/8/1q3k2/4R3/K7 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "e2f2",
-          "fenBefore": "8/8/8/8/8/1q3k2/4R3/K7 w - - 6 4",
-          "fenAfter": "8/8/8/8/8/1q3k2/5R2/K7 b - - 7 4",
-          "coachText": "One more check. Play Rf2+."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "f3g4",
-          "fenBefore": "8/8/8/8/8/1q3k2/5R2/K7 b - - 7 4",
-          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rg2+",
-          "moveUci": "f2g2",
-          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 8 5",
-          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 9 5",
-          "coachText": "Continuing along the rank. Play Rg2+."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g4f5",
-          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 9 5",
-          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "g2f2",
-          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 10 6",
-          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
-          "coachText": "Sliding back. Play Rf2+."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "f5g6",
-          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
-          "fenAfter": "8/8/6k1/8/8/1q6/5R2/K7 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rg2+",
-          "moveUci": "f2g2",
-          "fenBefore": "8/8/6k1/8/8/1q6/5R2/K7 w - - 12 7",
-          "fenAfter": "8/8/6k1/8/8/1q6/6R1/K7 b - - 13 7",
-          "coachText": "One more check. Play Rg2+."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "g6f6",
-          "fenBefore": "8/8/6k1/8/8/1q6/6R1/K7 b - - 13 7",
-          "fenAfter": "8/8/5k2/8/8/1q6/6R1/K7 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rf2+",
-          "moveUci": "g2f2",
-          "fenBefore": "8/8/5k2/8/8/1q6/6R1/K7 w - - 14 8",
-          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 15 8",
-          "coachText": "Sliding back again. Play Rf2+."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 15 8",
-          "fenAfter": "8/8/8/4k3/8/1q6/5R2/K7 w - - 16 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Re2+",
-          "moveUci": "f2e2",
-          "fenBefore": "8/8/8/4k3/8/1q6/5R2/K7 w - - 16 9",
-          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
-          "coachText": "Continuing. Play Re2+."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "e5d5",
-          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 17 9",
-          "fenAfter": "8/8/8/3k4/8/1q6/4R3/K7 w - - 18 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Rd2+",
-          "moveUci": "e2d2",
-          "fenBefore": "8/8/8/3k4/8/1q6/4R3/K7 w - - 18 10",
-          "fenAfter": "8/8/8/3k4/8/1q6/3R4/K7 b - - 19 10",
-          "coachText": "This can repeat forever — a genuine perpetual check draw. Play Rd2+."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "d5e6",
-          "fenBefore": "8/8/8/3k4/8/1q6/3R4/K7 b - - 19 10",
-          "fenAfter": "8/8/4k3/8/8/1q6/3R4/K7 w - - 20 11",
-          "coachText": "Still no way to pin the king down for good. Play Ke6."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
-      "name": "Level 11 — The Steady Saving Trick",
-      "techniqueSummary": "No shortcuts — just solid technique, move after move.",
-      "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
-      "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ra2",
-          "moveUci": "a3a2",
-          "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
-          "coachText": "Offering the rook right away — if the queen takes it, the king recaptures the queen and it's a dead draw. Play Ra2."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Qxa2+",
-          "moveUci": "c2a2",
-          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kxa2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 2",
-          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 2",
-          "coachText": "Recapturing the queen. Play Kxa2."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
-      "name": "Level 12 — The Sharp Saving Trick",
-      "techniqueSummary": "One inaccurate move and it's gone. Full concentration required.",
-      "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
       "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -1155,7 +866,10 @@
           "moveUci": "a2e2",
           "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
           "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
-          "coachText": "Same perpetual-check idea, shown in miniature here — the rook just keeps checking along the rank forever. Play Re2+."
+          "coachText": "Alright, Stalemate and Perpetual Resources. Material says you should lose. The position says you can be incredibly annoying instead. We\u2019re listening to the position. When direct defence fails, aim for a position where the opponent cannot actually finish the win. Use the check to gain a tempo and tighten the net.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "a2e2"
+          ]
         },
         {
           "ply": 2,
@@ -1172,7 +886,11 @@
           "moveUci": "e2d2",
           "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
           "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
-          "coachText": "Another check. Play Rd2+."
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "e2d2",
+            "e2e1"
+          ]
         },
         {
           "ply": 4,
@@ -1189,7 +907,485 @@
           "moveUci": "d2c2",
           "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
           "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
-          "coachText": "One more — and this can continue indefinitely, so it's a draw. Play Rc2+."
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rc2+.",
+          "acceptedMoves": [
+            "d2c2"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "c1d1",
+          "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/1q6/2R5/K2k4 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "c2c1",
+          "fenBefore": "8/8/8/8/8/1q6/2R5/K2k4 w - - 6 4",
+          "fenAfter": "8/8/8/8/8/1q6/8/K1Rk4 b - - 7 4",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc1+.",
+          "acceptedMoves": [
+            "c2c1",
+            "c2d2"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/8/8/8/1q6/8/K1Rk4 b - - 7 4",
+          "fenAfter": "8/8/8/8/8/1q6/3k4/K1R5 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "c1c2",
+          "fenBefore": "8/8/8/8/8/1q6/3k4/K1R5 w - - 8 5",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 9 5",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Use the check to gain a tempo and tighten the net.\n\nPlay Rc2+.",
+          "acceptedMoves": [
+            "c1c2"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 9 5",
+          "fenAfter": "8/8/8/8/8/1q2k3/2R5/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "c2e2",
+          "fenBefore": "8/8/8/8/8/1q2k3/2R5/K7 w - - 10 6",
+          "fenAfter": "8/8/8/8/8/1q2k3/4R3/K7 b - - 11 6",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "c2e2"
+          ]
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/8/8/8/1q2k3/4R3/K7 b - - 11 6",
+          "fenAfter": "8/8/8/8/8/1q3k2/4R3/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/8/8/1q3k2/4R3/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/8/1q3k2/5R2/K7 b - - 13 7",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "e2f2"
+          ]
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f3g4",
+          "fenBefore": "8/8/8/8/8/1q3k2/5R2/K7 b - - 13 7",
+          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 14 8",
+          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 15 8",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Give check and make the king move before it can organise any counterplay.\n\nPlay Rg2+.",
+          "acceptedMoves": [
+            "f2g2"
+          ]
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kh4",
+          "moveUci": "g4h4",
+          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/7k/1q6/6R1/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rh2+",
+          "moveUci": "g2h2",
+          "fenBefore": "8/8/8/8/7k/1q6/6R1/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/7k/1q6/7R/K7 b - - 17 9",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Use the check to gain a tempo and tighten the net.\n\nPlay Rh2+.",
+          "acceptedMoves": [
+            "g2h2",
+            "g2g4"
+          ]
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "h4g4",
+          "fenBefore": "8/8/8/8/7k/1q6/7R/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/6k1/1q6/7R/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rh4+",
+          "moveUci": "h2h4",
+          "fenBefore": "8/8/8/8/6k1/1q6/7R/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/6kR/1q6/8/K7 b - - 19 10",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rh4+.",
+          "acceptedMoves": [
+            "h2h4",
+            "h2g2"
+          ]
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/6kR/1q6/8/K7 b - - 19 10",
+          "fenAfter": "8/8/8/5k2/7R/1q6/8/K7 w - - 20 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
+      "name": "Level 10 \u2014 The Bold Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook c1 against king d2, queen b3.",
+      "distinctnessNote": "White king a1, rook b2 vs queen b3, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/3k4/K1R5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "c1c2",
+          "fenBefore": "8/8/8/8/8/1q6/3k4/K1R5 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "coachText": "Alright, Stalemate and Perpetual Resources. Material says you should lose. The position says you can be incredibly annoying instead. We\u2019re listening to the position. Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rc2+.",
+          "acceptedMoves": [
+            "c1c2"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "c2d2"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/2k5/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/2k5/1q6/2R5/K7 b - - 5 3",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Give check and make the king move before it can organise any counterplay.\n\nPlay Rc2+.",
+          "acceptedMoves": [
+            "d2c2"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/8/8/2k5/1q6/2R5/K7 b - - 5 3",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 6 4",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 7 4",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Use the check to gain a tempo and tighten the net.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "c2d2"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 7 4",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 8 5",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 9 5",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "d2e2"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 11 6",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "e2f2"
+          ]
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f6e7",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/4k3/8/8/8/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/4k3/8/8/8/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/4k3/8/8/8/1q6/4R3/K7 b - - 13 7",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Give check and make the king move before it can organise any counterplay.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "f2e2"
+          ]
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e7d8",
+          "fenBefore": "8/4k3/8/8/8/1q6/4R3/K7 b - - 13 7",
+          "fenAfter": "3k4/8/8/8/8/1q6/4R3/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "3k4/8/8/8/8/1q6/4R3/K7 w - - 14 8",
+          "fenAfter": "3k4/8/8/8/8/1q6/3R4/K7 b - - 15 8",
+          "coachText": "Keep the enemy king exposed enough that the checks cannot be escaped safely. Use the check to gain a tempo and tighten the net.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "e2d2"
+          ]
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/8/8/8/1q6/3R4/K7 b - - 15 8",
+          "fenAfter": "8/4k3/8/8/8/1q6/3R4/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/4k3/8/8/8/1q6/3R4/K7 w - - 16 9",
+          "fenAfter": "8/4k3/8/8/8/1q6/4R3/K7 b - - 17 9",
+          "coachText": "When direct defence fails, aim for a position where the opponent cannot actually finish the win. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Re2+.",
+          "acceptedMoves": [
+            "d2e2"
+          ]
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e7f7",
+          "fenBefore": "8/4k3/8/8/8/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/5k2/8/8/8/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/5k2/8/8/8/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/5k2/8/8/8/1q6/5R2/K7 b - - 19 10",
+          "coachText": "Look for perpetual checks, stalemate nets, and ways to remove your own legal moves. Check first. When the king has to respond, the defender does not get a useful move of their own.\n\nPlay Rf2+.",
+          "acceptedMoves": [
+            "e2f2"
+          ]
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k2/8/8/8/1q6/5R2/K7 b - - 19 10",
+          "fenAfter": "8/6k1/8/8/8/1q6/5R2/K7 w - - 20 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
+      "name": "Level 11 \u2014 The Steady Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a3 against king d2, queen c2.",
+      "distinctnessNote": "White king a1, rook a3 vs queen c2, king d2 (draw for White)",
+      "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "coachText": "Offering the rook right away \u2014 if the queen takes it, the king recaptures the queen and it's a dead draw. Play Ra2.",
+          "acceptedMoves": [
+            "a3a2"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Qxa2+",
+          "moveUci": "c2a2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxa2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 2",
+          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 2",
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Remove the queen; this eliminates a concrete defensive resource.\n\nPlay Kxa2.",
+          "acceptedMoves": [
+            "a1a2"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "white-king-a1-rook-a2-vs-queen-b3-king-e-5",
+      "name": "Level 12 \u2014 The Sharp Saving Trick",
+      "techniqueSummary": "White to move: White must hold the draw with king a1, rook a2 against king e1, queen b3.",
+      "distinctnessNote": "White king a1, rook a2 vs queen b3, king e1 (draw for White)",
+      "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "a2e2",
+          "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "coachText": "Same perpetual-check idea, shown in miniature here \u2014 the rook just keeps checking along the rank forever. Play Re2+.",
+          "acceptedMoves": [
+            "a2e2"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "e1d1",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Give check, forcing an immediate king response and gaining time for the plan. 2 moves preserve the draw; this line uses Rd2+ to demonstrate one clear route.\n\nPlay Rd2+.",
+          "acceptedMoves": [
+            "e2d2",
+            "e2e1"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "coachText": "One more \u2014 and this can continue indefinitely, so it's a draw. Play Rc2+.",
+          "acceptedMoves": [
+            "d2c2"
+          ]
         },
         {
           "ply": 6,
@@ -1198,7 +1394,7 @@
           "moveUci": "b3c2",
           "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
           "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4",
-          "coachText": "And there's the resource in full: White has no legal move at all here — stalemate, dead draw. Play Qxc2."
+          "coachText": "And there's the resource in full: White has no legal move at all here \u2014 stalemate, dead draw. Play Qxc2."
         }
       ],
       "planCheckpoints": [],

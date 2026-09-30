@@ -2,7 +2,7 @@
 /**
  * scripts/courses/build-vancura.mjs
  *
- * The Vancura Defense: rook down a pawn but the pawn isn't a rook pawn,
+ * Side-Check Defence: rook down a pawn, with the pawn on several files,
  * draws by attacking the pawn from the side (cutting the attacking king
  * off the queening file) and giving checks from a distance once the
  * attacking rook steps in front to shield the pawn. White is the
@@ -24,8 +24,8 @@ await buildFromReport({
   courseSpec: {
     id: 'vancura-position',
     trackId: 'rook-endgames',
-    title: 'The Vancura Defense',
-    description: 'Drawing a rook-pawn-down endgame by attacking the pawn from the side.',
+    title: 'Side-Check Defence',
+    description: 'Draw rook endings by attacking the passed pawn from the side and checking before the king finds shelter.',
   },
   techniqueSummary: () => techniqueSummary,
 });
