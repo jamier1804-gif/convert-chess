@@ -5,1496 +5,374 @@
   "description": "Forcing a passed pawn through a blockade by giving up material on purpose.",
   "lines": [
     {
-      "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3",
-      "name": "Level 1 \u2014 The Straight Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn b6, pawn c6 against king h8, pawn c7.",
-      "distinctnessNote": "b+c6 pawns vs c7 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
+      "id": "level-1-what-a-breakthrough-is",
+      "name": "Level 1 \u2014 What a Breakthrough Is",
+      "techniqueSummary": "Two pawns that are locked against two of the opponent's pawns can still break through \u2014 give one pawn up and the other runs free.",
+      "distinctnessNote": "The course opener. Both White pawns are directly blocked (b4 by b5, c4 by c5) \u2014 there is no legal push for either one at all, only the two captures (cxb5/bxc5) and king moves. Root category is win (dtz 1) via either capture; confirmed a king move (Kc3) squanders it into a draw, proving precision is already required even here. No non-capturing pawn move exists to \"fail\" \u2014 the position itself makes the point: locked pawns cannot make progress without a capture.",
+      "startFen": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "bxc7",
-          "moveUci": "b6c7",
-          "fenBefore": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "Welcome to Breakthrough \u2014 two connected pawns against one blocker always win, because the pawn that ISN'T blocked simply captures it, leaving a passed pawn one move from queening. Black's king is miles away in the corner, so there's no way back in time. Play bxc7.",
+          "moveSan": "cxb5",
+          "moveUci": "c4b5",
+          "fenBefore": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
+          "fenAfter": "7k/8/8/1Pp5/1P6/3K4/8/8 b - - 0 1",
           "acceptedMoves": [
-            "b6c7",
-            "b6b7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/2P4k/2P5/8/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2P4k/2P5/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "2Q5/7k/2P5/8/8/8/8/7K b - - 0 2",
-          "coachText": "Nothing can stop it now \u2014 queens next move, no matter what Black tries. Play c8=Q.",
-          "acceptedMoves": [
-            "c7c8q",
-            "c7c8b",
-            "c7c8n",
-            "c7c8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-1",
-          "fen": "6k1/1p6/PP6/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-2",
-          "fen": "k7/5p2/5PP1/8/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-3",
-          "fen": "1k6/6p1/6PP/8/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-4",
-          "fen": "6k1/2p5/1PP5/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-5",
-          "fen": "8/2p4k/1PP5/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-6",
-          "fen": "8/2p3k1/1PP5/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-7",
-          "fen": "5k2/2p5/1PP5/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-8",
-          "fen": "8/2p5/1PP4k/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-9",
-          "fen": "8/1p4k1/PP6/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-10",
-          "fen": "7k/1p6/PP6/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3-variant-11",
-          "fen": "5k2/1p6/PP6/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7",
-      "name": "Level 2 \u2014 The Cross-Counter Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn c6, pawn d6 against king h8, pawn c7.",
-      "distinctnessNote": "c+d6 pawns vs c7 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "dxc7",
-          "moveUci": "d6c7",
-          "fenBefore": "7k/2p5/2PP4/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "coachText": "Same recipe, other pawn doing the capturing this time \u2014 the blocker falls, and what's left is unstoppable. Play dxc7.",
-          "acceptedMoves": [
-            "d6c7",
-            "d6d7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "c4b5"
+          ],
+          "coachText": "Welcome to Breakthrough. White's two pawns are jammed against Black's two pawns: b4 is blocked by b5, and c4 is blocked by c5. Neither pawn can simply push forward. The only way through is to give one up: capture with the other, and the remaining pawn runs free to the queening square with nothing left to stop it. Play cxb5."
         },
         {
           "ply": 2,
           "mover": "black",
           "moveSan": "Kg7",
           "moveUci": "h8g7",
-          "fenBefore": "7k/2P5/2P5/8/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/2P3k1/2P5/8/8/8/8/7K w - - 1 2"
+          "fenBefore": "7k/8/8/1Pp5/1P6/3K4/8/8 b - - 0 1",
+          "fenAfter": "8/6k1/8/1Pp5/1P6/3K4/8/8 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2P3k1/2P5/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "2Q5/6k1/2P5/8/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on c8; the passed pawn has reached its target before the defender can stop it. 7 moves preserve the win; this line uses c8=Q to demonstrate one clear route.\n\nPlay c8=Q.",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/6k1/8/1Pp5/1P6/3K4/8/8 w - - 1 2",
+          "fenAfter": "8/6k1/1P6/2p5/1P6/3K4/8/8 b - - 0 2",
           "acceptedMoves": [
-            "c7c8q",
-            "c7c8b",
-            "c7c8n",
-            "c7c8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-1",
-          "fen": "5k2/p7/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
+            "b5b6"
+          ],
+          "coachText": "Black's king had no good square and stepped back to g7. The pawn now has two open ranks ahead of it and nothing on the board can reach the b-file to stop it. Play b6."
         },
         {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-2",
-          "fen": "6k1/1p6/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-3",
-          "fen": "k7/5p2/4PP2/8/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-4",
-          "fen": "1k6/6p1/5PP1/8/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-5",
-          "fen": "2k5/7p/6PP/8/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-6",
-          "fen": "6k1/2p5/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-7",
-          "fen": "8/2p4k/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-8",
-          "fen": "8/2p3k1/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-9",
-          "fen": "5k2/2p5/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-10",
-          "fen": "8/2p5/2PP3k/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-11",
-          "fen": "8/p4k2/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-12",
-          "fen": "6k1/p7/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-13",
-          "fen": "4k3/p7/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-14",
-          "fen": "8/1p4k1/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-15",
-          "fen": "7k/1p6/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7-variant-16",
-          "fen": "5k2/1p6/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8",
-      "name": "Level 3 \u2014 The Heavy Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn c6, pawn d6 against king h8, pawn d7.",
-      "distinctnessNote": "c+d6 pawns vs d7 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "cxd7",
-          "moveUci": "c6d7",
-          "fenBefore": "7k/3p4/2PP4/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "The blocker sits in front of the other pawn this time, but the idea's identical: capture with the free pawn, and the new passed pawn does the rest. Play cxd7.",
-          "acceptedMoves": [
-            "c6d7",
-            "c6c7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
+          "ply": 4,
           "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2"
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/6k1/1P6/2p5/1P6/3K4/8/8 b - - 0 2",
+          "fenAfter": "8/8/1P3k2/2p5/1P6/3K4/8/8 w - - 1 3"
         },
         {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on d8; the passed pawn has reached its target before the defender can stop it. 7 moves preserve the win; this line uses d8=Q to demonstrate one clear route.\n\nPlay d8=Q.",
-          "acceptedMoves": [
-            "d7d8q",
-            "d7d8b",
-            "d7d8n",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-1",
-          "fen": "5k2/1p6/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-2",
-          "fen": "6k1/2p5/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-3",
-          "fen": "k7/4p3/4PP2/8/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-4",
-          "fen": "1k6/5p2/5PP1/8/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-5",
-          "fen": "2k5/6p1/6PP/8/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-6",
-          "fen": "6k1/3p4/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-7",
-          "fen": "8/3p3k/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-8",
-          "fen": "8/3p2k1/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-9",
-          "fen": "5k2/3p4/2PP4/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-10",
-          "fen": "8/3p4/2PP3k/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-11",
-          "fen": "8/1p3k2/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-12",
-          "fen": "6k1/1p6/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-13",
-          "fen": "4k3/1p6/PP6/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-14",
-          "fen": "8/2p3k1/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-15",
-          "fen": "7k/2p5/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8-variant-16",
-          "fen": "5k2/2p5/1PP5/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12",
-      "name": "Level 4 \u2014 The Quiet Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn d6, pawn e6 against king h8, pawn d7.",
-      "distinctnessNote": "d+e6 pawns vs d7 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "exd7",
-          "moveUci": "e6d7",
-          "fenBefore": "7k/3p4/3PP3/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "coachText": "Create a passed pawn by using one pawn to deflect or remove the blocker in front of the other. Remove the pawn; this eliminates a concrete defensive resource. 5 moves preserve the win; this line uses exd7 to demonstrate one clear route.\n\nPlay exd7.",
-          "acceptedMoves": [
-            "e6d7",
-            "e6e7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/3P4/3P4/8/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P2k1/3P4/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "3Q4/6k1/3P4/8/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on d8; the passed pawn has reached its target before the defender can stop it. 7 moves preserve the win; this line uses d8=Q to demonstrate one clear route.\n\nPlay d8=Q.",
-          "acceptedMoves": [
-            "d7d8q",
-            "d7d8b",
-            "d7d8n",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-1",
-          "fen": "4k3/p7/PP6/8/8/8/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-2",
-          "fen": "5k2/1p6/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-3",
-          "fen": "6k1/2p5/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-4",
-          "fen": "k7/4p3/3PP3/8/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-5",
-          "fen": "1k6/5p2/4PP2/8/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-6",
-          "fen": "2k5/6p1/5PP1/8/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-7",
-          "fen": "3k4/7p/6PP/8/8/8/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-8",
-          "fen": "6k1/3p4/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-9",
-          "fen": "8/3p3k/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-10",
-          "fen": "8/3p2k1/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-11",
-          "fen": "5k2/3p4/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-12",
-          "fen": "8/3p4/3PP2k/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-13",
-          "fen": "8/1p3k2/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-14",
-          "fen": "6k1/1p6/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-15",
-          "fen": "4k3/1p6/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-16",
-          "fen": "8/2p3k1/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-17",
-          "fen": "7k/2p5/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12-variant-18",
-          "fen": "5k2/2p5/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1",
-      "name": "Level 5 \u2014 The Patient Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn a5, pawn b5 against king h8, pawn b6.",
-      "distinctnessNote": "a+b5 pawns vs b6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "axb6",
-          "moveUci": "a5b6",
-          "fenBefore": "7k/8/1p6/PP6/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1",
-          "coachText": "This time the new pawn needs two moves instead of one to queen \u2014 worth checking the king really can't make it back in that extra tempo (it can't, from all the way over there). Play axb6.",
-          "acceptedMoves": [
-            "a5b6",
-            "a5a6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/8/1P6/1P6/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/6k1/1P6/1P6/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
+          "ply": 5,
           "mover": "white",
           "moveSan": "b7",
           "moveUci": "b6b7",
-          "fenBefore": "8/6k1/1P6/1P6/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/1P4k1/8/1P6/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to b7, making progress while the verified result remains intact. 4 moves preserve the win; this line uses b7 to demonstrate one clear route.\n\nPlay b7.",
+          "fenBefore": "8/8/1P3k2/2p5/1P6/3K4/8/8 w - - 1 3",
+          "fenAfter": "8/1P6/5k2/2p5/1P6/3K4/8/8 b - - 0 3",
           "acceptedMoves": [
-            "b6b7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "b6b7"
+          ],
+          "coachText": "Black's king rushed over to f6, but it is far too late \u2014 the pawn is already two squares from the queening square with a clear road in front of it. Play b7."
         },
         {
-          "ply": 4,
+          "ply": 6,
           "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "g7g6",
-          "fenBefore": "8/1P4k1/8/1P6/8/8/8/7K b - - 0 2",
-          "fenAfter": "8/1P6/6k1/1P6/8/8/8/7K w - - 1 3"
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/1P6/5k2/2p5/1P6/3K4/8/8 b - - 0 3",
+          "fenAfter": "8/1P6/4k3/2p5/1P6/3K4/8/8 w - - 1 4"
         },
         {
-          "ply": 5,
+          "ply": 7,
           "mover": "white",
           "moveSan": "b8=Q",
           "moveUci": "b7b8q",
-          "fenBefore": "8/1P6/6k1/1P6/8/8/8/7K w - - 1 3",
-          "fenAfter": "1Q6/8/6k1/1P6/8/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on b8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses b8=Q to demonstrate one clear route.\n\nPlay b8=Q.",
+          "fenBefore": "8/1P6/4k3/2p5/1P6/3K4/8/8 w - - 1 4",
+          "fenAfter": "1Q6/8/4k3/2p5/1P6/3K4/8/8 b - - 0 4",
           "acceptedMoves": [
-            "b7b8q",
-            "b5b6",
-            "b7b8b",
-            "b7b8n",
-            "b7b8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "b7b8q"
+          ],
+          "coachText": "One more step and it queens \u2014 nothing Black has done has come anywhere near stopping it. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-1",
-          "fen": "k7/8/6p1/6PP/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-2",
-          "fen": "6k1/8/1p6/PP6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-3",
-          "fen": "8/7k/1p6/PP6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-4",
-          "fen": "8/6k1/1p6/PP6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-5",
-          "fen": "5k2/8/1p6/PP6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1-variant-6",
-          "fen": "8/8/1p5k/PP6/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        }
-      ]
-    },
-    {
-      "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2",
-      "name": "Level 6 \u2014 The Distant Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn b5, pawn c5 against king h8, pawn c6.",
-      "distinctnessNote": "b+c5 pawns vs c6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "bxc6",
-          "moveUci": "b5c6",
-          "fenBefore": "7k/8/2p5/1PP5/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1",
-          "coachText": "Capturing the blocker as always \u2014 this one's a touch further back, so there's a genuine two-move race to watch play out. Play bxc6.",
-          "acceptedMoves": [
-            "b5c6",
-            "b5b6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/8/2P5/2P5/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/7k/2P5/2P5/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/7k/2P5/2P5/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/2P4k/8/2P5/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to c7, making progress while the verified result remains intact. 4 moves preserve the win; this line uses c7 to demonstrate one clear route.\n\nPlay c7.",
-          "acceptedMoves": [
-            "c6c7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "h7g6",
-          "fenBefore": "8/2P4k/8/2P5/8/8/8/7K b - - 0 2",
-          "fenAfter": "8/2P5/6k1/2P5/8/8/8/7K w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2P5/6k1/2P5/8/8/8/7K w - - 1 3",
-          "fenAfter": "2Q5/8/6k1/2P5/8/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on c8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses c8=Q to demonstrate one clear route.\n\nPlay c8=Q.",
-          "acceptedMoves": [
-            "c7c8q",
-            "c5c6",
-            "c7c8b",
-            "c7c8n",
-            "c7c8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-1",
-          "fen": "6k1/8/1p6/PP6/8/8/8/6K1 w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-1",
+          "fen": "6k1/8/8/pp6/PP6/2K5/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-2",
-          "fen": "k7/8/5p2/5PP1/8/8/8/K7 w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-2",
+          "fen": "k7/8/8/5pp1/5PP1/4K3/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-3",
-          "fen": "1k6/8/6p1/6PP/8/8/8/1K6 w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-3",
+          "fen": "1k6/8/8/6pp/6PP/5K2/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-4",
-          "fen": "6k1/8/2p5/1PP5/8/8/8/7K w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-4",
+          "fen": "6k1/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,0"
         },
         {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-5",
-          "fen": "8/7k/2p5/1PP5/8/8/8/7K w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-5",
+          "fen": "8/7k/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-6",
-          "fen": "8/6k1/2p5/1PP5/8/8/8/7K w - - 0 1",
+          "id": "level-1-what-a-breakthrough-is-variant-6",
+          "fen": "8/6k1/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-7",
-          "fen": "5k2/8/2p5/1PP5/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-8",
-          "fen": "8/8/2p4k/1PP5/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-9",
-          "fen": "8/6k1/1p6/PP6/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-10",
-          "fen": "7k/8/1p6/PP6/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2-variant-11",
-          "fen": "5k2/8/1p6/PP6/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
         }
       ]
     },
     {
-      "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6",
-      "name": "Level 7 \u2014 The Narrow Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn c5, pawn d5 against king h8, pawn d6.",
-      "distinctnessNote": "c+d5 pawns vs d6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
+      "id": "level-2-the-classic-3-vs-3-breakthrough",
+      "name": "Level 2 \u2014 The Classic 3-vs-3 Breakthrough",
+      "techniqueSummary": "Three pawns against three, all locked file against file \u2014 one capture opens a lane and a passed pawn walks through.",
+      "distinctnessNote": "The standard textbook shape: a4/b4/c4 vs a5/b5/c5, fully locked (no legal push for any of the six pawns \u2014 direct file blocks everywhere), kings in the far corners so only the pawn mechanics matter. Root category win (dtz 1); ALL FOUR captures (bxa5, cxb5, axb5, bxc5) preserve the win here, deliberately robust so the pattern reads clearly before Level 3 tightens it to one correct choice. 8 men total (2 kings + 6 pawns) \u2014 verified exact via the remote endpoint (real dtz, no \"maybe\" categories) because every capture immediately reduces to 7 men, within guaranteed Syzygy coverage.",
+      "startFen": "7k/8/8/ppp5/PPP5/8/8/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "cxd6",
-          "moveUci": "c5d6",
-          "fenBefore": "7k/8/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "Create a passed pawn by using one pawn to deflect or remove the blocker in front of the other. Remove the pawn; this eliminates a concrete defensive resource. 5 moves preserve the win; this line uses cxd6 to demonstrate one clear route.\n\nPlay cxd6.",
+          "moveSan": "bxa5",
+          "moveUci": "b4a5",
+          "fenBefore": "7k/8/8/ppp5/PPP5/8/8/7K w - - 0 1",
+          "fenAfter": "7k/8/8/Ppp5/P1P5/8/8/7K b - - 0 1",
           "acceptedMoves": [
-            "c5d6",
-            "c5c6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "b4a5"
+          ],
+          "coachText": "Three pawns face three, locked file against file \u2014 none of the six can push forward. With three against three in a row like this, a capture on either edge clears a lane straight through. Taking on a5 removes Black's outside pawn, and White's own a-pawn is free to run down that file with nothing left to oppose it. Play bxa5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2"
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7k/8/8/Ppp5/P1P5/8/8/7K b - - 0 1",
+          "fenAfter": "8/6k1/8/Ppp5/P1P5/8/8/7K w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to d7, making progress while the verified result remains intact. 4 moves preserve the win; this line uses d7 to demonstrate one clear route.\n\nPlay d7.",
+          "moveSan": "axb5",
+          "moveUci": "a4b5",
+          "fenBefore": "8/6k1/8/Ppp5/P1P5/8/8/7K w - - 1 2",
+          "fenAfter": "8/6k1/8/PPp5/2P5/8/8/7K b - - 0 2",
           "acceptedMoves": [
-            "d6d7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "a4b5"
+          ],
+          "coachText": "Black's king ran to g7, hoping to help, but the queenside is three moves away at least. Now the a-pawn captures too, clearing Black's last defender on that side and leaving a single healthy passed pawn. Play axb5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "h7g6",
-          "fenBefore": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "fenAfter": "8/3P4/6k1/3P4/8/8/8/7K w - - 1 3"
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/6k1/8/PPp5/2P5/8/8/7K b - - 0 2",
+          "fenAfter": "8/8/5k2/PPp5/2P5/8/8/7K w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P4/6k1/3P4/8/8/8/7K w - - 1 3",
-          "fenAfter": "3Q4/8/6k1/3P4/8/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on d8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses d8=Q to demonstrate one clear route.\n\nPlay d8=Q.",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/5k2/PPp5/2P5/8/8/7K w - - 1 3",
+          "fenAfter": "8/8/P4k2/1Pp5/2P5/8/8/7K b - - 0 3",
           "acceptedMoves": [
-            "d7d8q",
-            "d5d6",
-            "d7d8b",
-            "d7d8n",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "a5a6"
+          ],
+          "coachText": "Black's king keeps chasing toward f6, but there is nothing left on the queenside to challenge this pawn. Every square ahead of it is clear. Play a6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/P4k2/1Pp5/2P5/8/8/7K b - - 0 3",
+          "fenAfter": "8/8/P7/1Pp1k3/2P5/8/8/7K w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/P7/1Pp1k3/2P5/8/8/7K w - - 1 4",
+          "fenAfter": "8/P7/8/1Pp1k3/2P5/8/8/7K b - - 0 4",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "One step from the queening square now, with Black's king still two moves away on e5. Play a7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/P7/8/1Pp1k3/2P5/8/8/7K b - - 0 4",
+          "fenAfter": "8/P7/8/1Pp5/2Pk4/8/8/7K w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P7/8/1Pp5/2Pk4/8/8/7K w - - 1 5",
+          "fenAfter": "Q7/8/8/1Pp5/2Pk4/8/8/7K b - - 0 5",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "Nothing can reach it in time \u2014 the pawn queens. Play a8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-1",
-          "fen": "5k2/8/1p6/PP6/8/8/8/5K2 w - - 0 1",
+          "id": "level-2-the-classic-3-vs-3-breakthrough-variant-1",
+          "fen": "k7/8/8/5ppp/5PPP/8/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "shift-files--2"
+          "transform": "mirror-files"
         },
         {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-2",
-          "fen": "6k1/8/2p5/1PP5/8/8/8/6K1 w - - 0 1",
+          "id": "level-2-the-classic-3-vs-3-breakthrough-variant-2",
+          "fen": "6k1/8/8/ppp5/PPP5/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-2-the-classic-3-vs-3-breakthrough-variant-3",
+          "fen": "5k2/8/8/ppp5/PPP5/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        }
+      ]
+    },
+    {
+      "id": "level-3-which-pawn-should-sacrifice",
+      "name": "Level 3 \u2014 Which Pawn Should Sacrifice?",
+      "techniqueSummary": "Several captures are on offer, but only one of them actually clears a path the defending king can't reach in time.",
+      "distinctnessNote": "b4/c4/d4 vs c5/d5, Black king already active on c6 (not decorative \u2014 close enough to matter). Four legal captures exist; the tablebase confirms only cxd5+ preserves the win (dtz -2 for Black), while bxc5, dxc5 and b5+ all only draw \u2014 the resulting passed pawn lands on a file the c6 king CAN reach in time unless it's specifically the d-pawn that's given up. The tempting part: bxc5+ also gives check, same as the correct move, so \"it gives check\" is not the deciding factor.",
+      "startFen": "8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "cxd5+",
+          "moveUci": "c4d5",
+          "fenBefore": "8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1",
+          "fenAfter": "8/8/2k5/2pP4/1P1P4/8/8/7K b - - 0 1",
+          "acceptedMoves": [
+            "c4d5"
+          ],
+          "coachText": "Three pawns are in contact with Black's two, so several captures look possible. The king on c6 is close enough to gobble up whichever pawn ends up passed on the queenside \u2014 unless the capture sends it toward the kingside instead, out of the king's reach. That means the direction of the capture matters more than which pawn makes it. Play cxd5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/8/2k5/2pP4/1P1P4/8/8/7K b - - 0 1",
+          "fenAfter": "8/8/8/2pk4/1P1P4/8/8/7K w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "bxc5",
+          "moveUci": "b4c5",
+          "fenBefore": "8/8/8/2pk4/1P1P4/8/8/7K w - - 0 2",
+          "fenAfter": "8/8/8/2Pk4/3P4/8/8/7K b - - 0 2",
+          "acceptedMoves": [
+            "b4c5"
+          ],
+          "coachText": "Black's king grabbed the pawn on d5, but now it's stranded in the center. Capturing again on c5 removes Black's last pawn entirely, leaving one healthy passed pawn and a king that's much closer to the action than Black's. Play bxc5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/8/8/2Pk4/3P4/8/8/7K b - - 0 2",
+          "fenAfter": "8/8/2k5/2P5/3P4/8/8/7K w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "h1g2",
+          "fenBefore": "8/8/2k5/2P5/3P4/8/8/7K w - - 1 3",
+          "fenAfter": "8/8/2k5/2P5/3P4/8/6K1/8 b - - 2 3",
+          "acceptedMoves": [
+            "h1g2"
+          ],
+          "coachText": "Black's king now attacks the c-pawn directly, and rushing the other pawn forward right now would only draw \u2014 the White king is still too far away to help. Bringing it closer first keeps the win in hand; the pawns can wait one more move. Play Kg2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-3-which-pawn-should-sacrifice-variant-1",
+          "fen": "8/8/1k6/1pp5/PPP5/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-3",
-          "fen": "k7/8/4p3/4PP2/8/8/8/K7 w - - 0 1",
+          "id": "level-3-which-pawn-should-sacrifice-variant-2",
+          "fen": "8/8/5k2/4pp2/4PPP1/8/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-4",
-          "fen": "1k6/8/5p2/5PP1/8/8/8/1K6 w - - 0 1",
+          "id": "level-3-which-pawn-should-sacrifice-variant-3",
+          "fen": "8/8/6k1/5pp1/5PPP/8/8/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-5",
-          "fen": "2k5/8/6p1/6PP/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-6",
-          "fen": "6k1/8/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-7",
-          "fen": "8/7k/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-8",
-          "fen": "8/6k1/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-9",
-          "fen": "5k2/8/3p4/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-10",
-          "fen": "8/8/3p3k/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-11",
-          "fen": "8/5k2/1p6/PP6/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-12",
-          "fen": "6k1/8/1p6/PP6/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-13",
-          "fen": "4k3/8/1p6/PP6/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-14",
-          "fen": "8/6k1/2p5/1PP5/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-15",
-          "fen": "7k/8/2p5/1PP5/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6-variant-16",
-          "fen": "5k2/8/2p5/1PP5/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11",
-      "name": "Level 8 \u2014 The Wide Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn d5, pawn e5 against king h8, pawn d6.",
-      "distinctnessNote": "d+e5 pawns vs d6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "exd6",
-          "moveUci": "e5d6",
-          "fenBefore": "7k/8/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "coachText": "Capturing as usual \u2014 watch how Black's king tries the direct route back and still can't make it. Play exd6.",
-          "acceptedMoves": [
-            "e5d6",
-            "e5e6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/8/3P4/3P4/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/7k/3P4/3P4/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to d7, making progress while the verified result remains intact. 4 moves preserve the win; this line uses d7 to demonstrate one clear route.\n\nPlay d7.",
-          "acceptedMoves": [
-            "d6d7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "h7g8",
-          "fenBefore": "8/3P3k/8/3P4/8/8/8/7K b - - 0 2",
-          "fenAfter": "6k1/3P4/8/3P4/8/8/8/7K w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "d8=Q+",
-          "moveUci": "d7d8q",
-          "fenBefore": "6k1/3P4/8/3P4/8/8/8/7K w - - 1 3",
-          "fenAfter": "3Q2k1/8/8/3P4/8/8/8/7K b - - 0 3",
-          "coachText": "Queens with check \u2014 Black's king ends up right next to the action but a move too late to matter. Play d8=Q+.",
-          "acceptedMoves": [
-            "d7d8q",
-            "d5d6",
-            "d7d8b",
-            "d7d8n",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-1",
-          "fen": "4k3/8/p7/PP6/8/8/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-2",
-          "fen": "5k2/8/1p6/1PP5/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-3",
-          "fen": "6k1/8/2p5/2PP4/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-4",
-          "fen": "k7/8/4p3/3PP3/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-5",
-          "fen": "1k6/8/5p2/4PP2/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-6",
-          "fen": "2k5/8/6p1/5PP1/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-7",
-          "fen": "3k4/8/7p/6PP/8/8/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-8",
-          "fen": "6k1/8/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-9",
-          "fen": "8/7k/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-10",
-          "fen": "8/6k1/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-11",
-          "fen": "5k2/8/3p4/3PP3/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-12",
-          "fen": "8/8/3p3k/3PP3/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-13",
-          "fen": "8/5k2/1p6/1PP5/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-14",
-          "fen": "6k1/8/1p6/1PP5/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-15",
-          "fen": "4k3/8/1p6/1PP5/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-16",
-          "fen": "8/6k1/2p5/2PP4/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-17",
-          "fen": "7k/8/2p5/2PP4/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11-variant-18",
-          "fen": "5k2/8/2p5/2PP4/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16",
-      "name": "Level 9 \u2014 The Hidden Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king a1, pawn f5, pawn g5 against king a8, pawn g6.",
-      "distinctnessNote": "f+g5 pawns vs g6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "fxg6",
-          "moveUci": "f5g6",
-          "fenBefore": "k7/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1",
-          "coachText": "Kingside version of the same recipe \u2014 the geometry doesn't care which side of the board it happens on. Play fxg6.",
-          "acceptedMoves": [
-            "f5g6",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "f5f6"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "a8a7",
-          "fenBefore": "k7/8/6P1/6P1/8/8/8/K7 b - - 0 1",
-          "fenAfter": "8/k7/6P1/6P1/8/8/8/K7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "g7",
-          "moveUci": "g6g7",
-          "fenBefore": "8/k7/6P1/6P1/8/8/8/K7 w - - 1 2",
-          "fenAfter": "8/k5P1/8/6P1/8/8/8/K7 b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to g7, making progress while the verified result remains intact. 4 moves preserve the win; this line uses g7 to demonstrate one clear route.\n\nPlay g7.",
-          "acceptedMoves": [
-            "g6g7",
-            "a1a2",
-            "a1b1",
-            "a1b2"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "a7b6",
-          "fenBefore": "8/k5P1/8/6P1/8/8/8/K7 b - - 0 2",
-          "fenAfter": "8/6P1/1k6/6P1/8/8/8/K7 w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "g8=Q",
-          "moveUci": "g7g8q",
-          "fenBefore": "8/6P1/1k6/6P1/8/8/8/K7 w - - 1 3",
-          "fenAfter": "6Q1/8/1k6/6P1/8/8/8/K7 b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on g8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses g8=Q to demonstrate one clear route.\n\nPlay g8=Q.",
-          "acceptedMoves": [
-            "g7g8q",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "g5g6",
-            "g7g8b",
-            "g7g8n",
-            "g7g8r"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-1",
-          "fen": "1k6/8/7p/6PP/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-2",
-          "fen": "7k/8/1p6/1PP5/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-3",
-          "fen": "6k1/8/p7/PP6/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-4",
-          "fen": "1k6/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
+          "id": "level-3-which-pawn-should-sacrifice-variant-4",
+          "fen": "8/8/3k4/2pp4/1PPP4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,0"
         },
         {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-5",
-          "fen": "8/k7/6p1/5PP1/8/8/8/K7 w - - 0 1",
+          "id": "level-3-which-pawn-should-sacrifice-variant-5",
+          "fen": "8/8/1k6/2pp4/1PPP4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
+          "transform": "nudge-bk--1,0"
         },
         {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-6",
-          "fen": "8/1k6/6p1/5PP1/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-7",
-          "fen": "2k5/8/6p1/5PP1/8/8/8/K7 w - - 0 1",
+          "id": "level-3-which-pawn-should-sacrifice-variant-6",
+          "fen": "8/8/4k3/2pp4/1PPP4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-8",
-          "fen": "8/8/k5p1/5PP1/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-9",
-          "fen": "8/1k6/7p/6PP/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-10",
-          "fen": "2k5/8/7p/6PP/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16-variant-11",
-          "fen": "k7/8/7p/6PP/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
         }
       ]
     },
     {
-      "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4",
-      "name": "Level 10 \u2014 The Bold Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn c4, pawn d4 against king h8, pawn c5.",
-      "distinctnessNote": "c+d4 pawns vs c5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
+      "id": "level-4-calculate-the-recapture",
+      "name": "Level 4 \u2014 Calculate the Recapture",
+      "techniqueSummary": "Before giving up a pawn, work out exactly which of your own pawns recapturing sets free.",
+      "distinctnessNote": "b4/d4 vs c5/b6 \u2014 Black's b6 pawn can genuinely recapture on c5 (unlike Levels 1-3's positions, where nothing was left to retake with). White plays dxc5, Black's only good reply is bxc5, and then White's OTHER capture (bxc5, taking back with the remaining pawn) removes Black's last pawn entirely, leaving a clean passer. Confirmed the alternative push b5 (grabbing at the race without capturing first) only draws \u2014 you have to calculate the recapture chain, not just run a pawn.",
+      "startFen": "7k/8/1p6/2p5/1P1P4/8/8/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
@@ -1503,865 +381,146 @@
           "mover": "white",
           "moveSan": "dxc5",
           "moveUci": "d4c5",
-          "fenBefore": "7k/8/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1",
-          "coachText": "The pawns start a rank further back here, so the race takes a little longer \u2014 good chance to actually watch Black's king fail to catch up rather than just trust that it will. Play dxc5.",
+          "fenBefore": "7k/8/1p6/2p5/1P1P4/8/8/7K w - - 0 1",
+          "fenAfter": "7k/8/1p6/2P5/1P6/8/8/7K b - - 0 1",
           "acceptedMoves": [
-            "d4c5",
-            "d4d5",
-            "h1g1",
-            "h1g2"
-          ]
+            "d4c5"
+          ],
+          "coachText": "White has two pawns eyeing the same pawn on c5, and Black has support behind it on b6 that can recapture. Capturing now forces the issue: whichever way Black retakes, calculate which of White's other pawns ends up with nothing left to stop it. Play dxc5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/8/8/2P5/2P5/8/8/7K b - - 0 1",
-          "fenAfter": "8/6k1/8/2P5/2P5/8/8/7K w - - 1 2"
+          "moveSan": "bxc5",
+          "moveUci": "b6c5",
+          "fenBefore": "7k/8/1p6/2P5/1P6/8/8/7K b - - 0 1",
+          "fenAfter": "7k/8/8/2p5/1P6/8/8/7K w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/6k1/8/2P5/2P5/8/8/7K w - - 1 2",
-          "fenAfter": "8/6k1/2P5/8/2P5/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to c6, making progress while the verified result remains intact. 4 moves preserve the win; this line uses c6 to demonstrate one clear route.\n\nPlay c6.",
+          "moveSan": "bxc5",
+          "moveUci": "b4c5",
+          "fenBefore": "7k/8/8/2p5/1P6/8/8/7K w - - 0 2",
+          "fenAfter": "7k/8/8/2P5/8/8/8/7K b - - 0 2",
           "acceptedMoves": [
-            "c5c6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "b4c5"
+          ],
+          "coachText": "Black recaptured with the b-pawn, exactly as expected \u2014 and now White's remaining pawn takes it right back. That clears Black's very last pawn off the board, leaving one clean passed pawn with nothing left to challenge it. Play bxc5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "g7f7",
-          "fenBefore": "8/6k1/2P5/8/2P5/8/8/7K b - - 0 2",
-          "fenAfter": "8/5k2/2P5/8/2P5/8/8/7K w - - 1 3"
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7k/8/8/2P5/8/8/8/7K b - - 0 2",
+          "fenAfter": "8/6k1/8/2P5/8/8/8/7K w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/5k2/2P5/8/2P5/8/8/7K w - - 1 3",
-          "fenAfter": "8/2P2k2/8/8/2P5/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to c7, making progress while the verified result remains intact.\n\nPlay c7.",
-          "acceptedMoves": [
-            "c6c7"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg6",
-          "moveUci": "f7g6",
-          "fenBefore": "8/2P2k2/8/8/2P5/8/8/7K b - - 0 3",
-          "fenAfter": "8/2P5/6k1/8/2P5/8/8/7K w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2P5/6k1/8/2P5/8/8/7K w - - 1 4",
-          "fenAfter": "2Q5/8/6k1/8/2P5/8/8/7K b - - 0 4",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on c8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses c8=Q to demonstrate one clear route.\n\nPlay c8=Q.",
-          "acceptedMoves": [
-            "c7c8q",
-            "c4c5",
-            "c7c8b",
-            "c7c8n",
-            "c7c8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-1",
-          "fen": "5k2/8/8/p7/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-2",
-          "fen": "6k1/8/8/1p6/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-3",
-          "fen": "k7/8/8/5p2/4PP2/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-4",
-          "fen": "1k6/8/8/6p1/5PP1/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-5",
-          "fen": "2k5/8/8/7p/6PP/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-6",
-          "fen": "6k1/8/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-7",
-          "fen": "8/7k/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-8",
-          "fen": "8/6k1/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-9",
-          "fen": "5k2/8/8/2p5/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-10",
-          "fen": "8/8/7k/2p5/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-11",
-          "fen": "8/5k2/8/p7/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-12",
-          "fen": "6k1/8/8/p7/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-13",
-          "fen": "4k3/8/8/p7/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-14",
-          "fen": "8/6k1/8/1p6/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-15",
-          "fen": "7k/8/8/1p6/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4-variant-16",
-          "fen": "5k2/8/8/1p6/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5",
-      "name": "Level 11 \u2014 The Steady Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn c4, pawn d4 against king h8, pawn d5.",
-      "distinctnessNote": "c+d4 pawns vs d5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "c5",
-          "moveUci": "c4c5",
-          "fenBefore": "7k/8/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1",
-          "coachText": "No capture needed to start this one \u2014 the blocker's pawn is simply in the way of a push, not directly in front of either attacker, so the pawn just advances. Play c5.",
-          "acceptedMoves": [
-            "c4c5",
-            "c4d5"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "h8g8",
-          "fenBefore": "7k/8/8/2Pp4/3P4/8/8/7K b - - 0 1",
-          "fenAfter": "6k1/8/8/2Pp4/3P4/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
           "moveSan": "c6",
           "moveUci": "c5c6",
-          "fenBefore": "6k1/8/8/2Pp4/3P4/8/8/7K w - - 1 2",
-          "fenAfter": "6k1/8/2P5/3p4/3P4/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to c6, making progress while the verified result remains intact. 4 moves preserve the win; this line uses c6 to demonstrate one clear route.\n\nPlay c6.",
+          "fenBefore": "8/6k1/8/2P5/8/8/8/7K w - - 1 3",
+          "fenAfter": "8/6k1/2P5/8/8/8/8/7K b - - 0 3",
           "acceptedMoves": [
-            "c5c6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "g8f7",
-          "fenBefore": "6k1/8/2P5/3p4/3P4/8/8/7K b - - 0 2",
-          "fenAfter": "8/5k2/2P5/3p4/3P4/8/8/7K w - - 1 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/5k2/2P5/3p4/3P4/8/8/7K w - - 1 3",
-          "fenAfter": "8/2P2k2/8/3p4/3P4/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to c7, making progress while the verified result remains intact.\n\nPlay c7.",
-          "acceptedMoves": [
-            "c6c7"
-          ]
+            "c5c6"
+          ],
+          "coachText": "Black's king has nothing left to capture and starts chasing from g7, hopelessly out of position. Every square ahead of this pawn is empty. Play c6."
         },
         {
           "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "f7e8",
-          "fenBefore": "8/2P2k2/8/3p4/3P4/8/8/7K b - - 0 3",
-          "fenAfter": "4k3/2P5/8/3p4/3P4/8/8/7K w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "c8=Q+",
-          "moveUci": "c7c8q",
-          "fenBefore": "4k3/2P5/8/3p4/3P4/8/8/7K w - - 1 4",
-          "fenAfter": "2Q1k3/8/8/3p4/3P4/8/8/7K b - - 0 4",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on c8; the passed pawn has reached its target before the defender can stop it. 4 moves preserve the win; this line uses c8=Q+ to demonstrate one clear route.\n\nPlay c8=Q+.",
-          "acceptedMoves": [
-            "c7c8q",
-            "c7c8b",
-            "c7c8n",
-            "c7c8r"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-1",
-          "fen": "5k2/8/8/1p6/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-2",
-          "fen": "6k1/8/8/2p5/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-3",
-          "fen": "k7/8/8/4p3/4PP2/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-4",
-          "fen": "1k6/8/8/5p2/5PP1/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-5",
-          "fen": "2k5/8/8/6p1/6PP/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-6",
-          "fen": "6k1/8/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-7",
-          "fen": "8/7k/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-8",
-          "fen": "8/6k1/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-9",
-          "fen": "5k2/8/8/3p4/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-10",
-          "fen": "8/8/7k/3p4/2PP4/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-11",
-          "fen": "8/5k2/8/1p6/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-12",
-          "fen": "6k1/8/8/1p6/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-13",
-          "fen": "4k3/8/8/1p6/PP6/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-14",
-          "fen": "8/6k1/8/2p5/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-15",
-          "fen": "7k/8/8/2p5/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5-variant-16",
-          "fen": "5k2/8/8/2p5/1PP5/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13",
-      "name": "Level 12 \u2014 The Sharp Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn d6, pawn e6 against king h8, pawn e7.",
-      "distinctnessNote": "d+e6 pawns vs e7 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "7k/4p3/3PP3/8/8/8/8/7K w - - 0 1",
-          "fenAfter": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1",
-          "coachText": "This one's already winning outright once the pawn reaches d7 \u2014 so comfortably, in fact, that the king can spend its remaining moves elsewhere entirely. Play d7.",
-          "acceptedMoves": [
-            "d6d7",
-            "d6e7",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/3Pp3/4P3/8/8/8/8/7K b - - 0 1",
-          "fenAfter": "8/3Pp1k1/4P3/8/8/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kh2",
-          "moveUci": "h1h2",
-          "fenBefore": "8/3Pp1k1/4P3/8/8/8/8/7K w - - 1 2",
-          "fenAfter": "8/3Pp1k1/4P3/8/8/8/7K/8 b - - 2 2",
-          "coachText": "No rush at all; using the spare tempo to reposition the king instead. Play Kh2.",
-          "acceptedMoves": [
-            "h1h2",
-            "d7d8n",
-            "d7d8q",
-            "d7d8r",
-            "h1g1",
-            "h1g2"
-          ]
-        },
-        {
-          "ply": 4,
           "mover": "black",
           "moveSan": "Kf6",
           "moveUci": "g7f6",
-          "fenBefore": "8/3Pp1k1/4P3/8/8/8/7K/8 b - - 2 2",
-          "fenAfter": "8/3Pp3/4Pk2/8/8/8/7K/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg3",
-          "moveUci": "h2g3",
-          "fenBefore": "8/3Pp3/4Pk2/8/8/8/7K/8 w - - 3 3",
-          "fenAfter": "8/3Pp3/4Pk2/8/8/6K1/8/8 b - - 4 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g3, where it controls new neighbouring squares and supports the next stage of the plan. 8 moves preserve the win; this line uses Kg3 to demonstrate one clear route.\n\nPlay Kg3.",
-          "acceptedMoves": [
-            "h2g3",
-            "d7d8n",
-            "d7d8q",
-            "d7d8r",
-            "h2g1",
-            "h2g2",
-            "h2h1",
-            "h2h3"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "8/3Pp3/4Pk2/8/8/6K1/8/8 b - - 4 3",
-          "fenAfter": "8/3Pp3/4P3/4k3/8/6K1/8/8 w - - 5 4"
+          "fenBefore": "8/6k1/2P5/8/8/8/8/7K b - - 0 3",
+          "fenAfter": "8/8/2P2k2/8/8/8/8/7K w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3Pp3/4P3/4k3/8/6K1/8/8 w - - 5 4",
-          "fenAfter": "3Q4/4p3/4P3/4k3/8/6K1/8/8 b - - 0 4",
-          "coachText": "Queens whenever it's convenient, since Black could never actually stop it. Play d8=Q.",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2P2k2/8/8/8/8/7K w - - 1 4",
+          "fenAfter": "8/2P5/5k2/8/8/8/8/7K b - - 0 4",
           "acceptedMoves": [
-            "d7d8q",
-            "d7d8n",
-            "d7d8r",
-            "g3f2",
-            "g3f3",
-            "g3g2",
-            "g3g4",
-            "g3h2",
-            "g3h3",
-            "g3h4"
-          ]
+            "c6c7"
+          ],
+          "coachText": "Two ranks from promoting, with Black's king still two moves short of catching it from f6. Play c7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/2P5/5k2/8/8/8/8/7K b - - 0 4",
+          "fenAfter": "8/2P5/8/4k3/8/8/8/7K w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/8/4k3/8/8/8/7K w - - 1 5",
+          "fenAfter": "2Q5/8/8/4k3/8/8/8/7K b - - 0 5",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "coachText": "The board has no black pawns left on it at all \u2014 this one simply walks home. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-1",
-          "fen": "4k3/1p6/PP6/8/8/8/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-2",
-          "fen": "5k2/2p5/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-3",
-          "fen": "6k1/3p4/2PP4/8/8/8/8/6K1 w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-1",
+          "fen": "6k1/8/p7/1p6/P1P5/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-4",
-          "fen": "k7/3p4/3PP3/8/8/8/8/K7 w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-2",
+          "fen": "k7/8/6p1/5p2/4P1P1/8/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-5",
-          "fen": "1k6/4p3/4PP2/8/8/8/8/1K6 w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-3",
+          "fen": "1k6/8/7p/6p1/5P1P/8/8/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-6",
-          "fen": "2k5/5p2/5PP1/8/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-7",
-          "fen": "3k4/6p1/6PP/8/8/8/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-8",
-          "fen": "6k1/4p3/3PP3/8/8/8/8/7K w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-4",
+          "fen": "6k1/8/1p6/2p5/1P1P4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,0"
         },
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-9",
-          "fen": "8/4p2k/3PP3/8/8/8/8/7K w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-5",
+          "fen": "8/7k/1p6/2p5/1P1P4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-10",
-          "fen": "8/4p1k1/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-11",
-          "fen": "5k2/4p3/3PP3/8/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-12",
-          "fen": "8/4p3/3PP2k/8/8/8/8/7K w - - 0 1",
+          "id": "level-4-calculate-the-recapture-variant-6",
+          "fen": "8/8/1p5k/2p5/1P1P4/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-13",
-          "fen": "8/2p2k2/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-14",
-          "fen": "6k1/2p5/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-15",
-          "fen": "4k3/2p5/1PP5/8/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-16",
-          "fen": "8/3p2k1/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-17",
-          "fen": "7k/3p4/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13-variant-18",
-          "fen": "5k2/3p4/2PP4/8/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
         }
       ]
     },
     {
-      "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14",
-      "name": "Level 13 \u2014 The Long Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king a1, pawn e5, pawn f5 against king a8, pawn f6.",
-      "distinctnessNote": "e+f5 pawns vs f6 blocker \u2014 breakthrough sacrifice",
-      "startFen": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "exf6",
-          "moveUci": "e5f6",
-          "fenBefore": "k7/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1",
-          "coachText": "Capture the blocker as usual \u2014 and notice how far ahead this one is, since the king can afford a genuinely leisurely detour afterward. Play exf6.",
-          "acceptedMoves": [
-            "e5f6",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "e5e6"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/5P2/5P2/8/8/8/K7 b - - 0 1",
-          "fenAfter": "1k6/8/5P2/5P2/8/8/8/K7 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "1k6/8/5P2/5P2/8/8/8/K7 w - - 1 2",
-          "fenAfter": "1k6/8/5P2/5P2/8/8/K7/8 b - - 2 2",
-          "coachText": "Plenty of spare time, so the king wanders off to improve its own position. Play Ka2.",
-          "acceptedMoves": [
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "f6f7"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "b8c8",
-          "fenBefore": "1k6/8/5P2/5P2/8/8/K7/8 b - - 2 2",
-          "fenAfter": "2k5/8/5P2/5P2/8/8/K7/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "f7",
-          "moveUci": "f6f7",
-          "fenBefore": "2k5/8/5P2/5P2/8/8/K7/8 w - - 3 3",
-          "fenAfter": "2k5/5P2/8/5P2/8/8/K7/8 b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to f7, making progress while the verified result remains intact.\n\nPlay f7.",
-          "acceptedMoves": [
-            "f6f7"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "c8c7",
-          "fenBefore": "2k5/5P2/8/5P2/8/8/K7/8 b - - 0 3",
-          "fenAfter": "8/2k2P2/8/5P2/8/8/K7/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "f8=Q",
-          "moveUci": "f7f8q",
-          "fenBefore": "8/2k2P2/8/5P2/8/8/K7/8 w - - 1 4",
-          "fenAfter": "5Q2/2k5/8/5P2/8/8/K7/8 b - - 0 4",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on f8; the passed pawn has reached its target before the defender can stop it. 10 moves preserve the win; this line uses f8=Q to demonstrate one clear route.\n\nPlay f8=Q.",
-          "acceptedMoves": [
-            "f7f8q",
-            "a2a1",
-            "a2a3",
-            "a2b1",
-            "a2b2",
-            "a2b3",
-            "f5f6",
-            "f7f8b",
-            "f7f8n",
-            "f7f8r"
-          ]
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-1",
-          "fen": "1k6/8/6p1/5PP1/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-2",
-          "fen": "2k5/8/7p/6PP/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-3",
-          "fen": "7k/8/2p5/2PP4/8/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-4",
-          "fen": "5k2/8/p7/PP6/8/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-5",
-          "fen": "6k1/8/1p6/1PP5/8/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-6",
-          "fen": "1k6/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-7",
-          "fen": "8/k7/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-8",
-          "fen": "8/1k6/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-9",
-          "fen": "2k5/8/5p2/4PP2/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-10",
-          "fen": "8/8/k4p2/4PP2/8/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-11",
-          "fen": "8/1k6/6p1/5PP1/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-12",
-          "fen": "2k5/8/6p1/5PP1/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-13",
-          "fen": "k7/8/6p1/5PP1/8/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-14",
-          "fen": "8/2k5/7p/6PP/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-0,-1"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-15",
-          "fen": "3k4/8/7p/6PP/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk-1,0"
-        },
-        {
-          "id": "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14-variant-16",
-          "fen": "1k6/8/7p/6PP/8/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+2+nudge-bk--1,0"
-        }
-      ]
-    },
-    {
-      "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9",
-      "name": "Level 14 \u2014 The Short Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn d4, pawn e4 against king h8, pawn d5.",
-      "distinctnessNote": "d+e4 pawns vs d5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
+      "id": "level-5-dont-push-the-passed-pawn-too-early",
+      "name": "Level 5 \u2014 Don't Push the Passed Pawn Too Early",
+      "techniqueSummary": "The pawn that is going to run still needs the blockade cleared first \u2014 push it before that and the whole point is lost.",
+      "distinctnessNote": "c4/e4 vs c6/d5 \u2014 e4 looks like the pawn that's about to become passed, and pushing it immediately (e5) is available and tempting, but the tablebase shows it actually LOSES outright (not just draws). The only move that preserves the win is exd5 \u2014 capturing to clear the blockade FIRST \u2014 after which the remaining c-pawn runs home. Distinct from Level 3's position (different files, different geometry: two pawns split by a gap rather than three in a row) and from Level 4's (here the failure is an immediate loss, not a mere draw, making the \"prepare first\" point unmistakable).",
+      "startFen": "7k/8/2p5/3p4/2P1P3/8/8/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
@@ -2370,248 +529,146 @@
           "mover": "white",
           "moveSan": "exd5",
           "moveUci": "e4d5",
-          "fenBefore": "7k/8/8/3p4/3PP3/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1",
-          "coachText": "Capturing as always, though this one takes a genuinely long road to the queening square \u2014 worth following the whole way rather than assuming it's automatic. Play exd5.",
+          "fenBefore": "7k/8/2p5/3p4/2P1P3/8/8/7K w - - 0 1",
+          "fenAfter": "7k/8/2p5/3P4/2P5/8/8/7K b - - 0 1",
           "acceptedMoves": [
-            "e4d5",
-            "e4e5"
-          ]
+            "e4d5"
+          ],
+          "coachText": "White has two pawns aimed at Black's two, split by a gap on the d-file. Pushing the e-pawn straight to e5 looks like the natural way to create a passed pawn, but it actually throws the whole game away \u2014 the blockade has to be cleared with a capture first, not by running the future passer ahead of schedule. Play exd5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/8/8/3P4/3P4/8/8/7K b - - 0 1",
-          "fenAfter": "8/7k/8/3P4/3P4/8/8/7K w - - 1 2"
+          "moveSan": "cxd5",
+          "moveUci": "c6d5",
+          "fenBefore": "7k/8/2p5/3P4/2P5/8/8/7K b - - 0 1",
+          "fenAfter": "7k/8/8/3p4/2P5/8/8/7K w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "d6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/7k/8/3P4/3P4/8/8/7K w - - 1 2",
-          "fenAfter": "8/7k/3P4/8/3P4/8/8/7K b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to d6, making progress while the verified result remains intact. 4 moves preserve the win; this line uses d6 to demonstrate one clear route.\n\nPlay d6.",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "7k/8/8/3p4/2P5/8/8/7K w - - 0 2",
+          "fenAfter": "7k/8/8/2Pp4/8/8/8/7K b - - 0 2",
           "acceptedMoves": [
-            "d5d6",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "c4c5"
+          ],
+          "coachText": "Black recaptured on d5 with the other pawn, but that pawn is now gone from its own file. Pushing the remaining pawn onward is completely safe \u2014 nothing is left to stop it. Play c5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "h7g8",
-          "fenBefore": "8/7k/3P4/8/3P4/8/8/7K b - - 0 2",
-          "fenAfter": "6k1/8/3P4/8/3P4/8/8/7K w - - 1 3"
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7k/8/8/2Pp4/8/8/8/7K b - - 0 2",
+          "fenAfter": "8/6k1/8/2Pp4/8/8/8/7K w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "d7",
-          "moveUci": "d6d7",
-          "fenBefore": "6k1/8/3P4/8/3P4/8/8/7K w - - 1 3",
-          "fenAfter": "6k1/3P4/8/8/3P4/8/8/7K b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to d7, making progress while the verified result remains intact.\n\nPlay d7.",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/6k1/8/2Pp4/8/8/8/7K w - - 1 3",
+          "fenAfter": "8/6k1/2P5/3p4/8/8/8/7K b - - 0 3",
           "acceptedMoves": [
-            "d6d7"
-          ]
+            "c5c6"
+          ],
+          "coachText": "Black's king runs over to help from g7, but it's still two files away from this pawn's path. Keep advancing. Play c6."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6k1/3P4/8/8/3P4/8/8/7K b - - 0 3",
-          "fenAfter": "8/3P2k1/8/8/3P4/8/8/7K w - - 1 4"
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/6k1/2P5/3p4/8/8/8/7K b - - 0 3",
+          "fenAfter": "8/8/2P2k2/3p4/8/8/8/7K w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "d5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/3P2k1/8/8/3P4/8/8/7K w - - 1 4",
-          "fenAfter": "8/3P2k1/8/3P4/8/8/8/7K b - - 0 4",
-          "coachText": "An unusual retreat \u2014 sometimes the technique calls for stepping back before going forward again. Play d5.",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2P2k2/3p4/8/8/8/7K w - - 1 4",
+          "fenAfter": "8/2P5/5k2/3p4/8/8/8/7K b - - 0 4",
           "acceptedMoves": [
-            "d4d5",
-            "d7d8b",
-            "d7d8n",
-            "d7d8q",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "c6c7"
+          ],
+          "coachText": "One step from queening, and Black's king on f6 is still too far to intervene. Play c7."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kh6",
-          "moveUci": "g7h6",
-          "fenBefore": "8/3P2k1/8/3P4/8/8/8/7K b - - 0 4",
-          "fenAfter": "8/3P4/7k/3P4/8/8/8/7K w - - 1 5"
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/2P5/5k2/3p4/8/8/8/7K b - - 0 4",
+          "fenAfter": "8/2P5/8/3pk3/8/8/8/7K w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "d8=Q",
-          "moveUci": "d7d8q",
-          "fenBefore": "8/3P4/7k/3P4/8/8/8/7K w - - 1 5",
-          "fenAfter": "3Q4/8/7k/3P4/8/8/8/7K b - - 0 5",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on d8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses d8=Q to demonstrate one clear route.\n\nPlay d8=Q.",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/8/3pk3/8/8/8/7K w - - 1 5",
+          "fenAfter": "2Q5/8/8/3pk3/8/8/8/7K b - - 0 5",
           "acceptedMoves": [
-            "d7d8q",
-            "d5d6",
-            "d7d8b",
-            "d7d8n",
-            "d7d8r",
-            "h1g1",
-            "h1g2",
-            "h1h2"
-          ]
+            "c7c8q"
+          ],
+          "coachText": "The pawn queens \u2014 there was never anything Black could do once the right pawn led the way. Play c8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-1",
-          "fen": "4k3/8/8/p7/PP6/8/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-2",
-          "fen": "5k2/8/8/1p6/1PP5/8/8/5K2 w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-1",
+          "fen": "5k2/8/p7/1p6/P1P5/8/8/5K2 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--2"
         },
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-3",
-          "fen": "6k1/8/8/2p5/2PP4/8/8/6K1 w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-2",
+          "fen": "6k1/8/1p6/2p5/1P1P4/8/8/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-4",
-          "fen": "k7/8/8/4p3/3PP3/8/8/K7 w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-3",
+          "fen": "k7/8/5p2/4p3/3P1P2/8/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-5",
-          "fen": "1k6/8/8/5p2/4PP2/8/8/1K6 w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-4",
+          "fen": "1k6/8/6p1/5p2/4P1P1/8/8/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-6",
-          "fen": "2k5/8/8/6p1/5PP1/8/8/2K5 w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-5",
+          "fen": "2k5/8/7p/6p1/5P1P/8/8/2K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+2"
         },
         {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-7",
-          "fen": "3k4/8/8/7p/6PP/8/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-8",
-          "fen": "6k1/8/8/3p4/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-9",
-          "fen": "8/7k/8/3p4/3PP3/8/8/7K w - - 0 1",
+          "id": "level-5-dont-push-the-passed-pawn-too-early-variant-6",
+          "fen": "8/7k/2p5/3p4/2P1P3/8/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-10",
-          "fen": "8/6k1/8/3p4/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-11",
-          "fen": "5k2/8/8/3p4/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-12",
-          "fen": "8/8/7k/3p4/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-13",
-          "fen": "8/5k2/8/1p6/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-14",
-          "fen": "6k1/8/8/1p6/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-15",
-          "fen": "4k3/8/8/1p6/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-16",
-          "fen": "8/6k1/8/2p5/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-17",
-          "fen": "7k/8/8/2p5/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9-variant-18",
-          "fen": "5k2/8/8/2p5/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
         }
       ]
     },
     {
-      "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
-      "name": "Level 15 \u2014 The Central Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king a1, pawn f4, pawn g4 against king a8, pawn f5.",
-      "distinctnessNote": "f+g4 pawns vs f5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
+      "id": "level-6-breakthrough-on-the-other-wing",
+      "name": "Level 6 \u2014 Breakthrough on the Other Wing",
+      "techniqueSummary": "The exact same pattern works on any three adjacent files \u2014 here it's the kingside pawns that force the passer through.",
+      "distinctnessNote": "f4/g4/h4 vs f5/g5/h5 \u2014 the Level 2 pattern translated (not mirrored: a translation keeps the same handedness, so this is not a reflection of Level 2's diagram) three files over to the kingside, right up against the h-file edge instead of the a-file edge, with the kings starting on the OTHER wing (queenside corners) so the position genuinely reads differently at a glance. Root win (dtz 1), all four captures preserve it, same robustness as Level 2 \u2014 the point of this level is recognising the pattern on unfamiliar files, not a new mechanism.",
+      "startFen": "k7/8/8/5ppp/5PPP/8/8/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
@@ -2620,711 +677,452 @@
           "mover": "white",
           "moveSan": "gxf5",
           "moveUci": "g4f5",
-          "fenBefore": "k7/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1",
-          "coachText": "Create a passed pawn by using one pawn to deflect or remove the blocker in front of the other. Remove the pawn; this eliminates a concrete defensive resource. 2 moves preserve the win; this line uses gxf5 to demonstrate one clear route.\n\nPlay gxf5.",
+          "fenBefore": "k7/8/8/5ppp/5PPP/8/8/K7 w - - 0 1",
+          "fenAfter": "k7/8/8/5Ppp/5P1P/8/8/K7 b - - 0 1",
           "acceptedMoves": [
-            "g4f5",
-            "g4g5"
-          ]
+            "g4f5"
+          ],
+          "coachText": "The same pattern from before, just moved three files over to the kingside: f4, g4 and h4 are jammed head-on against Black's f5, g5 and h5, and none of the six pawns can push forward. Just like before, a capture on either edge clears a lane through \u2014 here, taking on f5 opens the g-file and starts two connected pawns running together. Play gxf5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a8b7",
-          "fenBefore": "k7/8/8/5P2/5P2/8/8/K7 b - - 0 1",
-          "fenAfter": "8/1k6/8/5P2/5P2/8/8/K7 w - - 1 2"
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/8/8/5Ppp/5P1P/8/8/K7 b - - 0 1",
+          "fenAfter": "8/k7/8/5Ppp/5P1P/8/8/K7 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "f6",
-          "moveUci": "f5f6",
-          "fenBefore": "8/1k6/8/5P2/5P2/8/8/K7 w - - 1 2",
-          "fenAfter": "8/1k6/5P2/8/5P2/8/8/K7 b - - 0 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to f6, making progress while the verified result remains intact. 4 moves preserve the win; this line uses f6 to demonstrate one clear route.\n\nPlay f6.",
+          "moveSan": "fxg5",
+          "moveUci": "f4g5",
+          "fenBefore": "8/k7/8/5Ppp/5P1P/8/8/K7 w - - 1 2",
+          "fenAfter": "8/k7/8/5PPp/7P/8/8/K7 b - - 0 2",
           "acceptedMoves": [
-            "f5f6",
-            "a1a2",
-            "a1b1",
-            "a1b2"
-          ]
+            "f4g5"
+          ],
+          "coachText": "Black's king heads for the queenside, nowhere near this side of the board. Capturing again leaves two connected passed pawns marching together with nothing in front of them. Play fxg5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b7a7",
-          "fenBefore": "8/1k6/5P2/8/5P2/8/8/K7 b - - 0 2",
-          "fenAfter": "8/k7/5P2/8/5P2/8/8/K7 w - - 1 3"
+          "moveSan": "Ka6",
+          "moveUci": "a7a6",
+          "fenBefore": "8/k7/8/5PPp/7P/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/k7/5PPp/7P/8/8/K7 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "f7",
-          "moveUci": "f6f7",
-          "fenBefore": "8/k7/5P2/8/5P2/8/8/K7 w - - 1 3",
-          "fenAfter": "8/k4P2/8/8/5P2/8/8/K7 b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to f7, making progress while the verified result remains intact. 5 moves preserve the win; this line uses f7 to demonstrate one clear route.\n\nPlay f7.",
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/8/k7/5PPp/7P/8/8/K7 w - - 1 3",
+          "fenAfter": "8/8/k4P2/6Pp/7P/8/8/K7 b - - 0 3",
           "acceptedMoves": [
-            "f6f7",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "f4f5"
-          ]
+            "f5f6"
+          ],
+          "coachText": "The king keeps retreating toward a6, completely out of the picture. Both pawns roll forward together. Play f6."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "a7b6",
-          "fenBefore": "8/k4P2/8/8/5P2/8/8/K7 b - - 0 3",
-          "fenAfter": "8/5P2/1k6/8/5P2/8/8/K7 w - - 1 4"
+          "moveSan": "Ka5",
+          "moveUci": "a6a5",
+          "fenBefore": "8/8/k4P2/6Pp/7P/8/8/K7 b - - 0 3",
+          "fenAfter": "8/8/5P2/k5Pp/7P/8/8/K7 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "f5",
-          "moveUci": "f4f5",
-          "fenBefore": "8/5P2/1k6/8/5P2/8/8/K7 w - - 1 4",
-          "fenAfter": "8/5P2/1k6/5P2/8/8/8/K7 b - - 0 4",
-          "coachText": "Another retreat, same idea as before \u2014 the technique isn't always a straight line forward. Play f5.",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/8/5P2/k5Pp/7P/8/8/K7 w - - 1 4",
+          "fenAfter": "8/8/5PP1/k6p/7P/8/8/K7 b - - 0 4",
           "acceptedMoves": [
-            "f4f5",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "f7f8b",
-            "f7f8n",
-            "f7f8q",
-            "f7f8r"
-          ]
+            "g5g6"
+          ],
+          "coachText": "One pawn is about to reach the seventh rank, with its partner one step behind to guard it. Play g6."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b6b5",
-          "fenBefore": "8/5P2/1k6/5P2/8/8/8/K7 b - - 0 4",
-          "fenAfter": "8/5P2/8/1k3P2/8/8/8/K7 w - - 1 5"
+          "moveSan": "Ka4",
+          "moveUci": "a5a4",
+          "fenBefore": "8/8/5PP1/k6p/7P/8/8/K7 b - - 0 4",
+          "fenAfter": "8/8/5PP1/7p/k6P/8/8/K7 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
+          "moveSan": "f7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/8/5PP1/7p/k6P/8/8/K7 w - - 1 5",
+          "fenAfter": "8/5P2/6P1/7p/k6P/8/8/K7 b - - 0 5",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "The lead pawn is one step from queening, and Black's king still has the entire board left to cross. Play f7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a4b3",
+          "fenBefore": "8/5P2/6P1/7p/k6P/8/8/K7 b - - 0 5",
+          "fenAfter": "8/5P2/6P1/7p/7P/1k6/8/K7 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
           "moveSan": "f8=Q",
           "moveUci": "f7f8q",
-          "fenBefore": "8/5P2/8/1k3P2/8/8/8/K7 w - - 1 5",
-          "fenAfter": "5Q2/8/8/1k3P2/8/8/8/K7 b - - 0 5",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on f8; the passed pawn has reached its target before the defender can stop it. 8 moves preserve the win; this line uses f8=Q to demonstrate one clear route.\n\nPlay f8=Q.",
+          "fenBefore": "8/5P2/6P1/7p/7P/1k6/8/K7 w - - 1 6",
+          "fenAfter": "5Q2/8/6P1/7p/7P/1k6/8/K7 b - - 0 6",
           "acceptedMoves": [
-            "f7f8q",
-            "a1a2",
-            "a1b1",
-            "a1b2",
-            "f5f6",
-            "f7f8b",
-            "f7f8n",
-            "f7f8r"
-          ]
+            "f7f8q"
+          ],
+          "coachText": "Nothing was ever close enough to stop it \u2014 the pawn queens. Play f8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-1",
-          "fen": "1k6/8/8/6p1/6PP/8/8/1K6 w - - 0 1",
+          "id": "level-6-breakthrough-on-the-other-wing-variant-1",
+          "fen": "7k/8/8/ppp5/PPP5/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-6-breakthrough-on-the-other-wing-variant-2",
+          "fen": "1k6/8/8/5ppp/5PPP/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-6-breakthrough-on-the-other-wing-variant-3",
+          "fen": "2k5/8/8/5ppp/5PPP/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        }
+      ]
+    },
+    {
+      "id": "level-7-hidden-breakthrough-in-a-practical-ending",
+      "name": "Level 7 \u2014 Hidden Breakthrough in a Practical Ending",
+      "techniqueSummary": "Even with both kings already marching and fighting for squares, the result still hinges on finding the one correct sacrifice.",
+      "distinctnessNote": "Same a4/b4/c4 vs a5/b5/c5 skeleton as Level 2, but with both kings already centralised and active (Kd3 vs Kd6, not corner decorations) \u2014 this is meant to feel like an ordinary king-and-pawn ending in progress, not an obvious puzzle. Despite that, only ONE of the four captures (bxc5+) preserves the win; bxa5, cxb5 and axb5 all only draw \u2014 confirming the king activity is not what decides this position, the sacrifice choice still is. Runs a little longer than the earlier levels (5 White decisions) since the kings need real technique to shepherd the resulting passer home.",
+      "startFen": "8/8/3k4/ppp5/PPP5/3K4/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "bxc5+",
+          "moveUci": "b4c5",
+          "fenBefore": "8/8/3k4/ppp5/PPP5/3K4/8/8 w - - 0 1",
+          "fenAfter": "8/8/3k4/ppP5/P1P5/3K4/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "b4c5"
+          ],
+          "coachText": "This looks like an ordinary king-and-pawn ending already underway, both kings active in the center. But it still comes down to one sacrifice: four different captures are available, and only one of them \u2014 toward c5, with check \u2014 sends the resulting pawn away from Black's king. The other three all only draw. Play bxc5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/8/3k4/ppP5/P1P5/3K4/8/8 b - - 0 1",
+          "fenAfter": "8/8/8/ppP1k3/P1P5/3K4/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "cxb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/8/ppP1k3/P1P5/3K4/8/8 w - - 1 2",
+          "fenAfter": "8/8/8/pPP1k3/P7/3K4/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "c4b5"
+          ],
+          "coachText": "Black's king rushes to e5, but capturing again removes the last defender on that side, leaving White's pawns swarming toward promotion while Black has only one pawn left anywhere on the board. Play cxb5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "8/8/8/pPP1k3/P7/3K4/8/8 b - - 0 2",
+          "fenAfter": "8/8/8/pPPk4/P7/3K4/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/8/pPPk4/P7/3K4/8/8 w - - 1 3",
+          "fenAfter": "8/8/2P5/pP1k4/P7/3K4/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Black's king chases back toward d5, but the c-pawn is already past the point where anything can catch it from that side. Play c6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/2P5/pP1k4/P7/3K4/8/8 b - - 0 3",
+          "fenAfter": "8/8/2Pk4/pP6/P7/3K4/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/2Pk4/pP6/P7/3K4/8/8 w - - 1 4",
+          "fenAfter": "8/8/2Pk4/pP6/P1K5/8/8/8 b - - 2 4",
+          "acceptedMoves": [
+            "d3c4"
+          ],
+          "coachText": "Black's king can't be in two places at once. White's king steps up to shepherd the pawns home while Black tries to hold everything together. Play Kc4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/2Pk4/pP6/P1K5/8/8/8 b - - 2 4",
+          "fenAfter": "8/2k5/2P5/pP6/P1K5/8/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/2k5/2P5/pP6/P1K5/8/8/8 w - - 3 5",
+          "fenAfter": "8/2k5/2P5/pPK5/P7/8/8/8 b - - 4 5",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "Black's king reaches c7, but there's nothing left to actually challenge with. One more step secures the promotion square completely. Play Kc5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-1",
+          "fen": "8/8/4k3/1ppp4/1PPP4/4K3/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+1"
         },
         {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-2",
-          "fen": "7k/8/8/2p5/1PP5/8/8/7K w - - 0 1",
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-2",
+          "fen": "8/8/5k2/2ppp3/2PPP3/5K2/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-3",
+          "fen": "8/8/6k1/3ppp2/3PPP2/6K1/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-4",
+          "fen": "8/8/7k/4ppp1/4PPP1/7K/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-5",
+          "fen": "8/8/4k3/5ppp/5PPP/4K3/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-3",
-          "fen": "6k1/8/8/1p6/PP6/8/8/6K1 w - - 0 1",
+          "id": "level-7-hidden-breakthrough-in-a-practical-ending-variant-6",
+          "fen": "8/8/1k6/2ppp3/2PPP3/1K6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-4",
-          "fen": "1k6/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-5",
-          "fen": "8/k7/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-6",
-          "fen": "8/1k6/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-7",
-          "fen": "2k5/8/8/5p2/5PP1/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-8",
-          "fen": "8/8/k7/5p2/5PP1/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-9",
-          "fen": "8/1k6/8/6p1/6PP/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-0,-1"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-10",
-          "fen": "2k5/8/8/6p1/6PP/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk-1,0"
-        },
-        {
-          "id": "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15-variant-11",
-          "fen": "k7/8/8/6p1/6PP/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-+1+nudge-bk--1,0"
+          "transform": "mirror-files+shift--3"
         }
       ]
     },
     {
-      "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
-      "name": "Level 16 \u2014 The Flanking Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king a1, pawn g4, pawn h4 against king a8, pawn h5.",
-      "distinctnessNote": "g+h4 pawns vs h5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
+      "id": "level-8-final-test-find-the-winning-breakthrough",
+      "name": "Level 8 \u2014 Final Test: Find the Winning Breakthrough",
+      "techniqueSummary": "White to move and win.",
+      "distinctnessNote": "The capstone: no verdict or hint anywhere in the coachText before the fact, per the brief. Reuses the course's core a4/b4/c4 vs a5/b5/c5 shape one final time (Kd2 vs Ke7) deliberately \u2014 a genuine test of whether the pattern from Level 2 was actually learned, not just watched: of the four legal captures only bxa5 preserves the win (cxb5, axb5 and bxc5 all only draw), and the student has to find it, then convert the resulting a-pawn past an active defending king with no more hand-holding. Longest level in the course (6 White decisions), matching the brief's allowance for the final couple of levels to run longer.",
+      "startFen": "8/4k3/8/ppp5/PPP5/8/3K4/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "gxh5",
-          "moveUci": "g4h5",
-          "fenBefore": "k7/8/8/7p/6PP/8/8/K7 w - - 0 1",
-          "fenAfter": "k7/8/8/7P/7P/8/8/K7 b - - 0 1",
-          "coachText": "The longest version of the recipe in this course \u2014 capture first, then expect a genuine back-and-forth before it's over. Play gxh5.",
+          "moveSan": "bxa5",
+          "moveUci": "b4a5",
+          "fenBefore": "8/4k3/8/ppp5/PPP5/8/3K4/8 w - - 0 1",
+          "fenAfter": "8/4k3/8/Ppp5/P1P5/8/3K4/8 b - - 0 1",
           "acceptedMoves": [
-            "g4h5",
-            "g4g5"
-          ]
+            "b4a5"
+          ],
+          "coachText": "White to move and win. Four different captures are on offer among these six locked pawns \u2014 work out which one sends the resulting pawn to a file Black's king cannot reach, then calculate the whole promotion race before committing to it. Play bxa5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a8b7",
-          "fenBefore": "k7/8/8/7P/7P/8/8/K7 b - - 0 1",
-          "fenAfter": "8/1k6/8/7P/7P/8/8/K7 w - - 1 2"
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/4k3/8/Ppp5/P1P5/8/3K4/8 b - - 0 1",
+          "fenAfter": "8/8/3k4/Ppp5/P1P5/8/3K4/8 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kb1",
-          "moveUci": "a1b1",
-          "fenBefore": "8/1k6/8/7P/7P/8/8/K7 w - - 1 2",
-          "fenAfter": "8/1k6/8/7P/7P/8/8/1K6 b - - 2 2",
-          "coachText": "Plenty of margin to spare, so the king gets a free move first. Play Kb1.",
+          "moveSan": "cxb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/3k4/Ppp5/P1P5/8/3K4/8 w - - 1 2",
+          "fenAfter": "8/8/3k4/PPp5/P7/8/3K4/8 b - - 0 2",
           "acceptedMoves": [
-            "a1b1",
-            "a1a2",
-            "a1b2",
-            "h5h6"
-          ]
+            "c4b5"
+          ],
+          "coachText": "Black's king came back to d6, too late to matter. Capturing again clears Black's last pawn on that side completely. Play cxb5."
         },
         {
           "ply": 4,
           "mover": "black",
           "moveSan": "Kc7",
-          "moveUci": "b7c7",
-          "fenBefore": "8/1k6/8/7P/7P/8/8/1K6 b - - 2 2",
-          "fenAfter": "8/2k5/8/7P/7P/8/8/1K6 w - - 3 3"
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/3k4/PPp5/P7/8/3K4/8 b - - 0 2",
+          "fenAfter": "8/2k5/8/PPp5/P7/8/3K4/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "h6",
-          "moveUci": "h5h6",
-          "fenBefore": "8/2k5/8/7P/7P/8/8/1K6 w - - 3 3",
-          "fenAfter": "8/2k5/7P/8/7P/8/8/1K6 b - - 0 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to h6, making progress while the verified result remains intact. 6 moves preserve the win; this line uses h6 to demonstrate one clear route.\n\nPlay h6.",
+          "moveSan": "Kc3",
+          "moveUci": "d2c3",
+          "fenBefore": "8/2k5/8/PPp5/P7/8/3K4/8 w - - 1 3",
+          "fenAfter": "8/2k5/8/PPp5/P7/2K5/8/8 b - - 2 3",
           "acceptedMoves": [
-            "h5h6",
-            "b1a1",
-            "b1a2",
-            "b1b2",
-            "b1c1",
-            "b1c2"
-          ]
+            "d2c3"
+          ],
+          "coachText": "Black's king reaches c7, but there's still a pawn in the way blocking any real counterplay. White's king steps up to guard the pawns' path before pushing on. Play Kc3."
         },
         {
           "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "8/2k5/8/PPp5/P7/2K5/8/8 b - - 2 3",
+          "fenAfter": "8/8/3k4/PPp5/P7/2K5/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/3k4/PPp5/P7/2K5/8/8 w - - 3 4",
+          "fenAfter": "8/8/P2k4/1Pp5/P7/2K5/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Black's king shuffles back to d6, unable to get back in front of this pawn. One more step forward. Play a6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/P2k4/1Pp5/P7/2K5/8/8 b - - 0 4",
+          "fenAfter": "8/2k5/P7/1Pp5/P7/2K5/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/2k5/P7/1Pp5/P7/2K5/8/8 w - - 1 5",
+          "fenAfter": "8/P1k5/8/1Pp5/P7/2K5/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "One step from queening, and Black's king on c7 still can't get there in time. Play a7."
+        },
+        {
+          "ply": 10,
           "mover": "black",
           "moveSan": "Kb7",
           "moveUci": "c7b7",
-          "fenBefore": "8/2k5/7P/8/7P/8/8/1K6 b - - 0 3",
-          "fenAfter": "8/1k6/7P/8/7P/8/8/1K6 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kc1",
-          "moveUci": "b1c1",
-          "fenBefore": "8/1k6/7P/8/7P/8/8/1K6 w - - 1 4",
-          "fenAfter": "8/1k6/7P/8/7P/8/8/2K5 b - - 2 4",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on c1, where it controls new neighbouring squares and supports the next stage of the plan. 7 moves preserve the win; this line uses Kc1 to demonstrate one clear route.\n\nPlay Kc1.",
-          "acceptedMoves": [
-            "b1c1",
-            "b1a1",
-            "b1a2",
-            "b1b2",
-            "b1c2",
-            "h4h5",
-            "h6h7"
-          ]
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "8/1k6/7P/8/7P/8/8/2K5 b - - 2 4",
-          "fenAfter": "8/8/2k4P/8/7P/8/8/2K5 w - - 3 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "h5",
-          "moveUci": "h4h5",
-          "fenBefore": "8/8/2k4P/8/7P/8/8/2K5 w - - 3 5",
-          "fenAfter": "8/8/2k4P/7P/8/8/8/2K5 b - - 0 5",
-          "coachText": "An unusual retreat, same idea as the longer levels before this one \u2014 the path isn't always straight. Play h5.",
-          "acceptedMoves": [
-            "h4h5",
-            "c1b1",
-            "c1b2",
-            "c1c2",
-            "c1d1",
-            "c1d2",
-            "h6h7"
-          ]
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "c6d6",
-          "fenBefore": "8/8/2k4P/7P/8/8/8/2K5 b - - 0 5",
-          "fenAfter": "8/8/3k3P/7P/8/8/8/2K5 w - - 1 6"
+          "fenBefore": "8/P1k5/8/1Pp5/P7/2K5/8/8 b - - 0 5",
+          "fenAfter": "8/Pk6/8/1Pp5/P7/2K5/8/8 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "h7",
-          "moveUci": "h6h7",
-          "fenBefore": "8/8/3k3P/7P/8/8/8/2K5 w - - 1 6",
-          "fenAfter": "8/7P/3k4/7P/8/8/8/2K5 b - - 0 6",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Advance the pawn to h7, making progress while the verified result remains intact. 6 moves preserve the win; this line uses h7 to demonstrate one clear route.\n\nPlay h7.",
+          "moveSan": "a8=Q+",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/Pk6/8/1Pp5/P7/2K5/8/8 w - - 1 6",
+          "fenAfter": "Q7/1k6/8/1Pp5/P7/2K5/8/8 b - - 0 6",
           "acceptedMoves": [
-            "h6h7",
-            "c1b1",
-            "c1b2",
-            "c1c2",
-            "c1d1",
-            "c1d2"
-          ]
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "8/7P/3k4/7P/8/8/8/2K5 b - - 0 6",
-          "fenAfter": "8/7P/4k3/7P/8/8/8/2K5 w - - 1 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "h8=Q",
-          "moveUci": "h7h8q",
-          "fenBefore": "8/7P/4k3/7P/8/8/8/2K5 w - - 1 7",
-          "fenAfter": "7Q/8/4k3/7P/8/8/8/2K5 b - - 0 7",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Promote on h8; the passed pawn has reached its target before the defender can stop it. 10 moves preserve the win; this line uses h8=Q to demonstrate one clear route.\n\nPlay h8=Q.",
-          "acceptedMoves": [
-            "h7h8q",
-            "c1b1",
-            "c1b2",
-            "c1c2",
-            "c1d1",
-            "c1d2",
-            "h5h6",
-            "h7h8b",
-            "h7h8n",
-            "h7h8r"
-          ]
+            "a7a8q"
+          ],
+          "coachText": "Nothing is left to stop it \u2014 the pawn queens with check. Play a8=Q+."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-1",
-          "fen": "7k/8/8/p7/PP6/8/8/7K w - - 0 1",
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-1",
+          "fen": "8/5k2/8/1ppp4/1PPP4/8/4K3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-2",
+          "fen": "8/6k1/8/2ppp3/2PPP3/8/5K2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-3",
+          "fen": "8/7k/8/3ppp2/3PPP2/8/6K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-4",
+          "fen": "8/3k4/8/5ppp/5PPP/8/4K3/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-2",
-          "fen": "1k6/8/8/7p/6PP/8/8/K7 w - - 0 1",
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-5",
+          "fen": "8/k7/8/2ppp3/2PPP3/8/1K6/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
+          "transform": "mirror-files+shift--3"
         },
         {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-3",
-          "fen": "8/k7/8/7p/6PP/8/8/K7 w - - 0 1",
+          "id": "level-8-final-test-find-the-winning-breakthrough-variant-6",
+          "fen": "8/1k6/8/3ppp2/3PPP2/8/2K5/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-4",
-          "fen": "8/1k6/8/7p/6PP/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-5",
-          "fen": "2k5/8/8/7p/6PP/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17-variant-6",
-          "fen": "8/8/k7/7p/6PP/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        }
-      ]
-    },
-    {
-      "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10",
-      "name": "Level 17 \u2014 The Timely Pawn Sacrifice",
-      "techniqueSummary": "White to move: White must force the win with king h1, pawn d4, pawn e4 against king h8, pawn e5.",
-      "distinctnessNote": "d+e4 pawns vs e5 blocker \u2014 breakthrough sacrifice",
-      "startFen": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "dxe5",
-          "moveUci": "d4e5",
-          "fenBefore": "7k/8/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "fenAfter": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1",
-          "coachText": "Last level, and it's won so comfortably after the capture that the entire rest of the shown line is just the king wandering \u2014 a good note to finish on: sometimes the hard part is already over after move one. Play dxe5.",
-          "acceptedMoves": [
-            "d4e5",
-            "d4d5"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h8g7",
-          "fenBefore": "7k/8/8/4P3/4P3/8/8/7K b - - 0 1",
-          "fenAfter": "8/6k1/8/4P3/4P3/8/8/7K w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kg2",
-          "moveUci": "h1g2",
-          "fenBefore": "8/6k1/8/4P3/4P3/8/8/7K w - - 1 2",
-          "fenAfter": "8/6k1/8/4P3/4P3/8/6K1/8 b - - 2 2",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g2, where it controls new neighbouring squares and supports the next stage of the plan. 2 moves preserve the win; this line uses Kg2 to demonstrate one clear route.\n\nPlay Kg2.",
-          "acceptedMoves": [
-            "h1g2",
-            "h1h2"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "g7f8",
-          "fenBefore": "8/6k1/8/4P3/4P3/8/6K1/8 b - - 2 2",
-          "fenAfter": "5k2/8/8/4P3/4P3/8/6K1/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kf2",
-          "moveUci": "g2f2",
-          "fenBefore": "5k2/8/8/4P3/4P3/8/6K1/8 w - - 3 3",
-          "fenAfter": "5k2/8/8/4P3/4P3/8/5K2/8 b - - 4 3",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on f2, where it controls new neighbouring squares and supports the next stage of the plan. 5 moves preserve the win; this line uses Kf2 to demonstrate one clear route.\n\nPlay Kf2.",
-          "acceptedMoves": [
-            "g2f2",
-            "g2f3",
-            "g2g3",
-            "g2h2",
-            "g2h3"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "f8e7",
-          "fenBefore": "5k2/8/8/4P3/4P3/8/5K2/8 b - - 4 3",
-          "fenAfter": "8/4k3/8/4P3/4P3/8/5K2/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kg3",
-          "moveUci": "f2g3",
-          "fenBefore": "8/4k3/8/4P3/4P3/8/5K2/8 w - - 5 4",
-          "fenAfter": "8/4k3/8/4P3/4P3/6K1/8/8 b - - 6 4",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g3, where it controls new neighbouring squares and supports the next stage of the plan. 3 moves preserve the win; this line uses Kg3 to demonstrate one clear route.\n\nPlay Kg3.",
-          "acceptedMoves": [
-            "f2g3",
-            "f2e3",
-            "f2f3"
-          ]
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "e7f7",
-          "fenBefore": "8/4k3/8/4P3/4P3/6K1/8/8 b - - 6 4",
-          "fenAfter": "8/5k2/8/4P3/4P3/6K1/8/8 w - - 7 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kg4",
-          "moveUci": "g3g4",
-          "fenBefore": "8/5k2/8/4P3/4P3/6K1/8/8 w - - 7 5",
-          "fenAfter": "8/5k2/8/4P3/4P1K1/8/8/8 b - - 8 5",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on g4, where it controls new neighbouring squares and supports the next stage of the plan. 2 moves preserve the win; this line uses Kg4 to demonstrate one clear route.\n\nPlay Kg4.",
-          "acceptedMoves": [
-            "g3g4",
-            "g3f3"
-          ]
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "f7e6",
-          "fenBefore": "8/5k2/8/4P3/4P1K1/8/8/8 b - - 8 5",
-          "fenAfter": "8/8/4k3/4P3/4P1K1/8/8/8 w - - 9 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "g4f4",
-          "fenBefore": "8/8/4k3/4P3/4P1K1/8/8/8 w - - 9 6",
-          "fenAfter": "8/8/4k3/4P3/4PK2/8/8/8 b - - 10 6",
-          "coachText": "After Black\u2019s reply, reassess the same plan before moving. Improve the king on f4, where it controls new neighbouring squares and supports the next stage of the plan.\n\nPlay Kf4.",
-          "acceptedMoves": [
-            "g4f4"
-          ]
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e6d7",
-          "fenBefore": "8/8/4k3/4P3/4PK2/8/8/8 b - - 10 6",
-          "fenAfter": "8/3k4/8/4P3/4PK2/8/8/8 w - - 11 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kg5",
-          "moveUci": "f4g5",
-          "fenBefore": "8/3k4/8/4P3/4PK2/8/8/8 w - - 11 7",
-          "fenAfter": "8/3k4/8/4P1K1/4P3/8/8/8 b - - 12 7",
-          "coachText": "Last king move of the course \u2014 the pawn was always going to queen whenever it felt like it. Play Kg5.",
-          "acceptedMoves": [
-            "f4g5",
-            "f4e3",
-            "f4f3",
-            "f4f5",
-            "f4g3",
-            "f4g4"
-          ]
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "d7e7",
-          "fenBefore": "8/3k4/8/4P1K1/4P3/8/8/8 b - - 12 7",
-          "fenAfter": "8/4k3/8/4P1K1/4P3/8/8/8 w - - 13 8"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-1",
-          "fen": "4k3/8/8/1p6/PP6/8/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-2",
-          "fen": "5k2/8/8/2p5/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-3",
-          "fen": "6k1/8/8/3p4/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-4",
-          "fen": "k7/8/8/3p4/3PP3/8/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-5",
-          "fen": "1k6/8/8/4p3/4PP2/8/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-6",
-          "fen": "2k5/8/8/5p2/5PP1/8/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-7",
-          "fen": "3k4/8/8/6p1/6PP/8/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift-+3"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-8",
-          "fen": "6k1/8/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-9",
-          "fen": "8/7k/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-10",
-          "fen": "8/6k1/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-11",
-          "fen": "5k2/8/8/4p3/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-12",
-          "fen": "8/8/7k/4p3/3PP3/8/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-13",
-          "fen": "8/5k2/8/2p5/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-14",
-          "fen": "6k1/8/8/2p5/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-15",
-          "fen": "4k3/8/8/2p5/1PP5/8/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--2+nudge-bk--1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-16",
-          "fen": "8/6k1/8/3p4/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-0,-1"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-17",
-          "fen": "7k/8/8/3p4/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk-1,0"
-        },
-        {
-          "id": "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10-variant-18",
-          "fen": "5k2/8/8/3p4/2PP4/8/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift--1+nudge-bk--1,0"
+          "transform": "mirror-files+shift--2"
         }
       ]
     }

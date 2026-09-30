@@ -136,6 +136,71 @@ function rookPawnExceptionVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+// Breakthrough: every White move is a pawn move, and the course is about
+// one thing — sacrificing a pawn to clear a path for another. For a
+// capturing move, red marks the square the sacrificed/capturing pawn left
+// and blue marks the square it lands on (the square given up or won).
+// Gold always marks the file of whichever White pawn is passed (no Black
+// pawn left on its file or the two adjacent files, ahead of it) right
+// after this move — the running pawn the whole sacrifice was for.
+// Recomputed fresh from THIS ply's own fenBefore/fenAfter every White
+// move, never cached from the line's start, so the gold file only appears
+// once a pawn actually IS passed (never before the sacrifice that creates
+// it) and tracks whichever pawn holds that status as the position changes.
+function isPawnPassed(pieces: BoardPiece[], pawnSquare: string, isWhite: boolean): boolean {
+  const file = fileIndex(pawnSquare);
+  const rank = Number(pawnSquare[1]);
+  const enemyPawn = isWhite ? 'p' : 'P';
+  return !pieces.some((piece) => {
+    if (piece.piece !== enemyPawn) return false;
+    const otherFile = fileIndex(piece.square);
+    if (Math.abs(otherFile - file) > 1) return false;
+    const otherRank = Number(piece.square[1]);
+    return isWhite ? otherRank > rank : otherRank < rank;
+  });
+}
+
+function breakthroughVisuals(step: MainLineStep): LessonVisuals | null {
+  const game = new Chess(step.fenBefore);
+  const from = step.moveUci.slice(0, 2);
+  const to = step.moveUci.slice(2, 4);
+  const move = game.move({ from, to, promotion: step.moveUci[4] });
+  if (!move || move.piece !== 'p') return null;
+
+  const after = piecesFromFen(step.fenAfter);
+  const isWhite = move.color === 'w';
+  const ownPawn = isWhite ? 'P' : 'p';
+  const passedPawn = after
+    .filter((piece) => piece.piece === ownPawn)
+    .find((piece) => isPawnPassed(after, piece.square, isWhite));
+
+  const squares: Square[] = [];
+  if (move.captured) {
+    squares.push({ square: from, brush: 'r', fill: true });
+    squares.push({ square: to, brush: 'b', fill: true });
+  }
+  let note: string;
+  if (passedPawn) {
+    const passedFile = fileIndex(passedPawn.square);
+    for (let rank = 1; rank <= 8; rank += 1) {
+      squares.push({ square: square(passedFile, rank), brush: 'y', fill: true });
+    }
+    note = move.captured
+      ? `Red is the pawn that gave itself up on ${to}; gold marks the ${passedPawn.square[0]}-file, now clear for White's pawn on ${passedPawn.square} to run.`
+      : `Gold marks the ${passedPawn.square[0]}-file, clear for White's pawn on ${passedPawn.square} to run all the way to promotion.`;
+  } else if (move.captured) {
+    note = `Red is the pawn that gave itself up on ${to} — blue is where it fell, clearing the way for another pawn.`;
+  } else {
+    return null;
+  }
+
+  return {
+    arrows: [{ orig: from, dest: to, brush: 'g' }],
+    squares,
+    note,
+  };
+}
+
 const SQUARE_PATTERN = /\b[a-h][1-8]\b/g;
 
 function squaresIn(text: string): string[] {
@@ -450,6 +515,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // creeping toward/away from it) each ply IS the lesson.
   if (courseId === 'square-of-the-pawn') return pawnSquareRuleVisuals(step);
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
+  if (courseId === 'breakthrough') return breakthroughVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);

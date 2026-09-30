@@ -94,25 +94,16 @@
           "title": "Breakthrough",
           "description": "Forcing a passed pawn through a blockade by giving up material on purpose.",
           "available": true,
-          "startFen": "7k/2p5/1PP5/8/8/8/8/7K w - - 0 1",
+          "startFen": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
           "lineIds": [
-            "b-c6-pawns-vs-c7-blocker-breakthrough-sa-3",
-            "c-d6-pawns-vs-c7-blocker-breakthrough-sa-7",
-            "c-d6-pawns-vs-d7-blocker-breakthrough-sa-8",
-            "d-e6-pawns-vs-d7-blocker-breakthrough-sa-12",
-            "a-b5-pawns-vs-b6-blocker-breakthrough-sa-1",
-            "b-c5-pawns-vs-c6-blocker-breakthrough-sa-2",
-            "c-d5-pawns-vs-d6-blocker-breakthrough-sa-6",
-            "d-e5-pawns-vs-d6-blocker-breakthrough-sa-11",
-            "f-g5-pawns-vs-g6-blocker-breakthrough-sa-16",
-            "c-d4-pawns-vs-c5-blocker-breakthrough-sa-4",
-            "c-d4-pawns-vs-d5-blocker-breakthrough-sa-5",
-            "d-e6-pawns-vs-e7-blocker-breakthrough-sa-13",
-            "e-f5-pawns-vs-f6-blocker-breakthrough-sa-14",
-            "d-e4-pawns-vs-d5-blocker-breakthrough-sa-9",
-            "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
-            "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
-            "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10"
+            "level-1-what-a-breakthrough-is",
+            "level-2-the-classic-3-vs-3-breakthrough",
+            "level-3-which-pawn-should-sacrifice",
+            "level-4-calculate-the-recapture",
+            "level-5-dont-push-the-passed-pawn-too-early",
+            "level-6-breakthrough-on-the-other-wing",
+            "level-7-hidden-breakthrough-in-a-practical-ending",
+            "level-8-final-test-find-the-winning-breakthrough"
           ]
         }
       ]

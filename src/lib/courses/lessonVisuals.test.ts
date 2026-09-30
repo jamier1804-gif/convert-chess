@@ -101,6 +101,51 @@ describe('lessonVisuals', () => {
     expect(visual?.note).toBe('Gold marks a8, the promotion corner. Blue is the defending king — already standing on it.');
   });
 
+  it('marks the sacrificed pawn and the file it clears on Breakthrough', () => {
+    const sac = line({
+      id: 'what-a-breakthrough-is',
+      startFen: '7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'cxb5',
+          moveUci: 'c4b5',
+          fenBefore: '7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1',
+          fenAfter: '7k/8/8/1Pp5/1P6/3K4/8/8 b - - 0 1',
+        },
+      ],
+    });
+    const visual = lessonVisuals('breakthrough', sac, 0, 0);
+    expect(visual?.arrows).toEqual([{ orig: 'c4', dest: 'b5', brush: 'g' }]);
+    expect(visual?.squares).toContainEqual({ square: 'c4', brush: 'r', fill: true });
+    expect(visual?.squares).toContainEqual({ square: 'b5', brush: 'b', fill: true });
+    // b4 is the resulting passed pawn (Black has nothing left on the a, b
+    // or c files ahead of it) — its whole file should be gold.
+    for (let rank = 1; rank <= 8; rank += 1) {
+      expect(visual?.squares).toContainEqual({ square: `b${rank}`, brush: 'y', fill: true });
+    }
+    expect(visual?.note).toContain('gave itself up on b5');
+  });
+
+  it('returns no overlay for a Breakthrough king move that does not touch a pawn', () => {
+    const kingMove = line({
+      id: 'no-pawn-move',
+      startFen: '8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Kg2',
+          moveUci: 'h1g2',
+          fenBefore: '8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1',
+          fenAfter: '8/8/2k5/2pp4/1PPP4/6K1/8/8 b - - 1 1',
+        },
+      ],
+    });
+    expect(lessonVisuals('breakthrough', kingMove, 0, 0)).toBeNull();
+  });
+
   it('reads key squares back from the coachText itself, never from geometry', () => {
     const keySquare = line({
       id: 'walk-to-the-key-square-direct',
