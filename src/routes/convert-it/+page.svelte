@@ -769,11 +769,25 @@
   function saveStat() {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('convert-it-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0 };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
     st.runsPlayed = (st.runsPlayed ?? 0) + 1;
     const isBest = totalScore > (st.bestScore ?? 0);
     isNewBest = isBest && totalScore > 0;
     if (isBest) st.bestScore = totalScore;
+
+    // Per-archetype conversion rate, so the stats page can show which
+    // winning-position type (queen vs rook, rook endings, the exchange...)
+    // the player actually converts, not just an aggregate best-run number.
+    st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
+    st.convertedCount = (st.convertedCount ?? 0) + roundResults.filter((r) => r.outcome === 'converted').length;
+    st.byType = st.byType ?? {};
+    for (const r of roundResults) {
+      const bucket = st.byType[r.type] ?? { converted: 0, total: 0 };
+      bucket.total += 1;
+      if (r.outcome === 'converted') bucket.converted += 1;
+      st.byType[r.type] = bucket;
+    }
+
     localStorage.setItem('convert-it-stats', JSON.stringify(st));
     bestScore = st.bestScore;
     recordModeScore('convert-it', totalScore);

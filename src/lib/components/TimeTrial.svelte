@@ -373,6 +373,7 @@
     if (courseId === 'mixed') {
       recordModeScore('countdown', score);
       track('activation_completed', { kind: 'arcade', mode: 'countdown', score, manual });
+      saveCountdownStat();
     }
     // Record the current drill (not yet recorded by loadNextPuzzle)
     if (currentDrill !== null) {
@@ -380,6 +381,22 @@
     }
     phase = 'results';
     if (score > 0) submitScore(score);
+  }
+
+  // Cumulative lifetime accuracy + runs, separate from the per-time-limit
+  // personal-best keys (bestKey()) — those only ever hold a single number,
+  // nothing the stats page can build a breakdown from.
+  function saveCountdownStat() {
+    if (typeof localStorage === 'undefined') return;
+    const key = `${game?.key ?? 'countdown'}-stats`;
+    const raw = localStorage.getItem(key);
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, totalAttempts: 0, totalCorrect: 0, bestStreakEver: 0 };
+    st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+    if (score > (st.bestScore ?? 0)) st.bestScore = score;
+    st.totalAttempts = (st.totalAttempts ?? 0) + totalAttempts;
+    st.totalCorrect = (st.totalCorrect ?? 0) + correctMoves;
+    st.bestStreakEver = Math.max(st.bestStreakEver ?? 0, bestStreak);
+    localStorage.setItem(key, JSON.stringify(st));
   }
 
   async function submitScore(s: number) {
