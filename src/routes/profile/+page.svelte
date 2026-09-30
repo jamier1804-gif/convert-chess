@@ -804,14 +804,15 @@
   .eg-callout-v strong { color: #fff; }
   .eg-course-cta {
     text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
-    background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 900;
+    background: #fb923c; color: #1a0f00; font-size: 0.82rem; font-weight: 900;
   }
-  .eg-course-cta:hover { background: #56d67d; }
-  .eg-course-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .eg-course-cta:hover { background: #ffab63; }
+  .eg-course-links { display: flex; flex-wrap: wrap; gap: 8px; }
   .eg-course-links a {
-    font-size: 0.78rem; font-weight: 700; color: #9a978f; text-decoration: none;
+    text-align: center; padding: 9px 13px; border-radius: 9px; text-decoration: none;
+    background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
   }
-  .eg-course-links a:hover { color: #d8d4cb; text-decoration: underline; }
+  .eg-course-links a:hover { background: #56d67d; }
 
   .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
   .eg-summary-muted { color: #8a8a92; }
