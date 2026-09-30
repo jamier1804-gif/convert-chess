@@ -54,11 +54,13 @@ function allSquaresOnRank(rank: number): Square[] {
   }));
 }
 
-function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | null {
-  // Teach the diagram on the first level. Repeating a large overlay on every
-  // position would turn a useful diagram into wallpaper.
-  if (lineIndex !== 0) return null;
-  const pieces = piecesFromFen(line.startFen);
+// Draws the actual geometric square (gold) plus the defending king's square
+// (blue) fresh from THIS ply's own fenBefore — every level, every White
+// move, not just the course's first position. Recomputed per ply (never
+// cached from the line's startFen) so the box visibly shrinks as the pawn
+// advances and the king's blue marker tracks its real square each move.
+function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
+  const pieces = piecesFromFen(step.fenBefore);
   const pawn = pieces.find((piece) => piece.piece === 'P');
   const enemyKing = pieces.find((piece) => piece.piece === 'k');
   if (!pawn || !enemyKing) return null;
@@ -66,7 +68,11 @@ function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | nul
   const pawnFile = fileIndex(pawn.square);
   const pawnRank = Number(pawn.square[1]);
   const kingFile = fileIndex(enemyKing.square);
-  const movesToPromote = 8 - pawnRank;
+  const kingRank = Number(enemyKing.square[1]);
+  // A pawn still on its own 2nd rank can double-step, pulling the box's
+  // near edge a full rank closer — mirrors squareOfThePawnCoachText.mjs's
+  // movesToQueen so this overlay never contradicts what the text claims.
+  const movesToPromote = pawnRank === 2 ? 8 - pawnRank - 1 : 8 - pawnRank;
   const candidateEdges = [pawnFile - movesToPromote, pawnFile + movesToPromote].filter((file) => file >= 0 && file <= 7);
   if (!candidateEdges.length) return null;
   // Near an edge, only one full square fits on the board. When both fit,
@@ -74,20 +80,24 @@ function ruleOfSquareVisuals(line: Line, lineIndex: number): LessonVisuals | nul
   const edgeFile = candidateEdges.length === 1 ? candidateEdges[0] : candidateEdges.reduce((best, candidate) => (Math.abs(candidate - kingFile) < Math.abs(best - kingFile) ? candidate : best));
   const fromFile = Math.min(pawnFile, edgeFile);
   const toFile = Math.max(pawnFile, edgeFile);
-  const squares: Square[] = [];
 
-  // Fill the complete geometric square, not merely its outline. The zone is
+  // Fill the complete geometric zone, not merely its outline — the zone is
   // the concept being taught, so every highlighted cell earns its place.
+  const squares: Square[] = [];
   for (let rank = pawnRank; rank <= 8; rank += 1) {
     for (let file = fromFile; file <= toFile; file += 1) {
       squares.push({ square: square(file, rank), brush: 'y', fill: true });
     }
   }
+  const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= pawnRank;
+  squares.push({ square: enemyKing.square, brush: 'b', fill: true });
 
   return {
-    arrows: [{ orig: pawn.square, dest: `${pawn.square[0]}8`, brush: 'g' }],
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
     squares,
-    note: 'Gold shows the complete square. If the king cannot enter that zone, it cannot catch the pawn.',
+    note: kingInside
+      ? `Gold marks the square; blue is the defending king on ${enemyKing.square} — already inside, so the pawn can't escape it.`
+      : `Gold marks the square; blue is the defending king on ${enemyKing.square} — still outside, so the pawn runs it down.`,
   };
 }
 
@@ -537,9 +547,12 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
   if (courseId === 'bishop-knight-mate') return bishopKnightMateVisuals(line, step);
   if (courseId === 'minor-piece-pawn-vs-minor') return minorPieceVsMinorVisuals(step);
+  // Every White move gets the box + defending-king overlay, not just the
+  // line's first move — the square shrinking (or the king's blue marker
+  // creeping toward/away from it) each ply IS the lesson.
+  if (courseId === 'square-of-the-pawn') return pawnSquareRuleVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
-  if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
   if (courseId === 'short-side-defense') return shortSideDefenseVisuals(line, step, lineIndex);
 

@@ -152,6 +152,21 @@
     void resetPanelScroll();
   }
 
+  // A wrong move resets the whole level back to its start position rather
+  // than just re-prompting the same ply — the learner gets a clean rerun of
+  // the line they were shown, not a retry parked mid-sequence.
+  function resetLineToStart() {
+    if (!line) return;
+    stepIndex = 0;
+    userStepNumber = 0;
+    hintLevel = 0;
+    correctAlternativeSan = null;
+    lastStageBreakAt = 0;
+    engine.loadFen(line.startFen);
+    engine.setOrientation('white');
+    engine.syncBoard();
+  }
+
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'prompt') return;
     unlockAudio();
@@ -165,18 +180,26 @@
         correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
         phase = 'alternative';
         playSound('move');
-      } else {
-        wrongAttempts++;
-        phase = 'wrong';
-        playSound('fail');
+        void resetPanelScroll();
+        await delay(1600);
+        if (currentStep() === step) {
+          correctAlternativeSan = null;
+          phase = 'prompt';
+          engine.enableUserMoves();
+        }
+        return;
       }
+      // A genuine wrong move: show the explanation for what should have been
+      // played (the same coachText the prompt was already displaying, so the
+      // learner sees why, not just that), then restart the level from move 1.
+      wrongAttempts++;
+      phase = 'wrong';
+      playSound('fail');
       void resetPanelScroll();
-      await delay(verdict.kind === 'correct-alternative' ? 1600 : 700);
-      if (currentStep() === step) {
-        correctAlternativeSan = null;
-        phase = 'prompt';
-        engine.enableUserMoves();
-      }
+      await delay(2400);
+      resetLineToStart();
+      phase = 'auto';
+      await playAutoSteps();
       return;
     }
     engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
@@ -393,7 +416,8 @@
             <div class="bubble-text">
               {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
               {#if phase === 'wrong'}
-                <p>Not quite — try again.</p>
+                <p><strong>Not quite.</strong> {coachText ?? 'Restarting this level…'}</p>
+                <p class="bubble-hint">Restarting the level from the top.</p>
               {:else if phase === 'alternative'}
                 <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}

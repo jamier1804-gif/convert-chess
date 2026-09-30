@@ -98,75 +98,75 @@ function progressText(move, facts) {
   const remaining = 8 - rankOf(move.to);
   if (remaining === 0) {
     const check = move.san.includes('+') ? ', with check' : '';
-    return `The pawn queens on ${move.to}${check} — exactly what the square rule predicted before a single move was played. Play ${move.san}.`;
+    return `Queens on ${move.to}${check} — the box called it before a single move was played. Play ${move.san}.`;
   }
-  return `Pawn to ${move.to}. Black's king is at ${facts.blackKing}, still ${facts.kingChebyshev} square${facts.kingChebyshev === 1 ? '' : 's'} from ${facts.promoSquare} with ${remaining} push${remaining === 1 ? '' : 'es'} left to go — the gap the square measured at move one hasn't closed. Play ${move.san}.`;
+  return `Pawn to ${move.to}. The king's still ${facts.kingChebyshev} square${facts.kingChebyshev === 1 ? '' : 's'} away with ${remaining} push${remaining === 1 ? '' : 'es'} left to go — it never closes the gap. Play ${move.san}.`;
 }
 
 function drawFinaleText(move, facts) {
-  return `Black's king on ${facts.blackKing} is ${facts.kingChebyshev} square${facts.kingChebyshev === 1 ? '' : 's'} from ${facts.promoSquare} — inside the square, close enough to stop this pawn for good from here. The square rule called this draw from the very first move. Play ${move.san}.`;
+  return `Black's king on ${facts.blackKing} is ${facts.kingChebyshev} square${facts.kingChebyshev === 1 ? '' : 's'} from ${facts.promoSquare} — inside the box, close enough to stop this pawn for good. That was true from the first move. Play ${move.san}.`;
 }
 
 // --- Level-specific opening explanations -------------------------------
 
 async function level1Text(facts, move, courseFirstLine) {
   return (
-    "Welcome to The Square of the Pawn — a fast way to see if a lone king can catch a running pawn without calculating every move. " +
-    `Picture a square from pawn to promotion square, as wide as it is tall: pawn ${facts.pawnSquare}, promoting ${facts.promoSquare}, ${facts.n} squares per side. ` +
-    `Black's king on ${facts.blackKing} is ${facts.kingChebyshev} away — outside it, so it can't get in before the pawn queens. Play ${move.san}.`
+    "Welcome to The Square of the Pawn. Draw a box from the pawn to its promotion square, same width as height — " +
+    "if the enemy king can step inside it, the pawn gets caught; if not, it just runs. " +
+    `${facts.pawnSquare} to ${facts.promoSquare} is a ${facts.n}-square box, and Black's king on ${facts.blackKing} is ${facts.kingChebyshev} away — too far to get in. Play ${move.san}.`
   );
 }
 
 function level2Text(facts, move) {
   const inside = facts.kingChebyshev <= facts.n;
   return (
-    `Same check as Level 1: draw the square from the pawn on ${facts.pawnSquare} to ${facts.promoSquare} — ${facts.n} squares on a side. ` +
-    `This time Black's king on ${facts.blackKing} is only ${facts.kingChebyshev} squares from ${facts.promoSquare} — ${inside ? 'already inside the square' : 'outside the square'}, so ${inside ? 'the pawn cannot outrun it, no matter how this is played out' : 'the pawn should win the race'}. Play ${move.san}.`
+    `Same box as Level 1: pawn on ${facts.pawnSquare} to ${facts.promoSquare}, ${facts.n} squares a side. ` +
+    `This time Black's king on ${facts.blackKing} is only ${facts.kingChebyshev} squares out — ${inside ? "already inside, so there's no escaping it" : "still outside, so the pawn wins the race"}. Play ${move.san}.`
   );
 }
 
 async function level3Text(facts, move, startFen) {
   const otherCategory = await flippedResultCategory(startFen);
+  const flipLine = otherCategory === 'draw'
+    ? "the king gets in just in time and it's only a draw"
+    : `the result is still a ${otherCategory}`;
   return (
-    `Here's the catch: this exact position — pawn on ${facts.pawnSquare}, White king out of the picture, Black's king on ${facts.blackKing} — is tablebase-verified as a ${otherCategory} if it were Black's move instead. ` +
-    `The defending king is exactly one tempo short of entering the square in time. But it's White's move, and that tempo is the whole game: ${move.san} keeps the pawn just out of reach. Play ${move.san}.`
+    `Watch the tempo: flip whose move it is in this exact spot, and ${flipLine}. ` +
+    `But it's White to move, and that one tempo is everything — ${move.san} keeps the pawn a step out of reach. Play ${move.san}.`
   );
 }
 
 function level4Text(facts, move) {
   return (
-    `New geometry, same check: pawn on ${facts.pawnSquare} promotes on ${facts.promoSquare}, ${facts.n} squares away — draw the square and check Black's king on ${facts.blackKing}, which is ${facts.kingChebyshev} squares out. ` +
-    `Outside the square again, so the same rule gives the same verdict here as it did on a completely different file and rank. Play ${move.san}.`
+    `Same rule, new geometry: pawn on ${facts.pawnSquare} to ${facts.promoSquare}, ${facts.n} squares a side. ` +
+    `Black's king on ${facts.blackKing} is ${facts.kingChebyshev} squares out — still outside the box, same verdict on a completely different file and rank. Play ${move.san}.`
   );
 }
 
 function level5Text(facts, move) {
   return (
-    `${facts.pawnSquare} is still on its own 2nd rank, so it can jump two squares on this first move — that shrinks the square's near edge by a full rank. ` +
-    `Treated as an ordinary one-square pawn, Black's king on ${facts.blackKing} would already catch it — the tablebase confirms the single-step try alone only draws. ` +
-    `The double-step wins it: ${move.san} banks the tempo the king can't make up. Play ${move.san}.`
+    `${facts.pawnSquare} hasn't moved yet, so it can jump two squares here — that pulls the box's near edge a full rank closer. ` +
+    `Treat it as an ordinary one-square pawn and Black's king on ${facts.blackKing} gets there in time; it's the double-step alone that wins back the tempo. Play ${move.san}.`
   );
 }
 
 function level6Text(facts, move) {
   return (
-    `Don't just add file-distance and rank-distance here — a king moves diagonally at the same speed as it moves straight, covering both in one step. ` +
-    `Black's king on ${facts.blackKing} looks ${facts.kingManhattan} squares away by simple addition (further than the pawn's ${facts.n}-move square allows), but the real diagonal distance is only ${facts.kingChebyshev} — just enough. ` +
-    `Tablebase-confirmed: this one's a draw. Play ${move.san}.`
+    `Don't just add up files and ranks here — a king covers one of each in a single diagonal step. ` +
+    `Black's king on ${facts.blackKing} looks ${facts.kingManhattan} squares away by straight-line counting, more than the ${facts.n}-square box allows, but the real distance is only ${facts.kingChebyshev} diagonal steps — just enough to get in. Play ${move.san}.`
   );
 }
 
 function level7Text(facts, move) {
   return (
-    `One more piece on the board this time, but the question doesn't change: draw the square from ${facts.pawnSquare} to ${facts.promoSquare} (${facts.n} squares) and check Black's king on ${facts.blackKing}, which is ${facts.kingChebyshev} squares out — outside the square. ` +
-    `The extra pawn tucked away on a2 never enters this race at all; it's confirmed not to change the result, so it's just board furniture. Play ${move.san}.`
+    `One more pawn on the board, but the question's the same: box from ${facts.pawnSquare} to ${facts.promoSquare}, ${facts.n} squares a side, and Black's king on ${facts.blackKing} is ${facts.kingChebyshev} squares out — outside it. ` +
+    `The pawn sitting on a2 isn't part of this race, it's just there. Play ${move.san}.`
   );
 }
 
 function level8OpeningText(facts, move) {
   return (
-    `Final test — no hints this time. Pawn on ${facts.pawnSquare}, Black's king on ${facts.blackKing}. Work out the square yourself before reading further: is the king inside it or outside it, and whose move is it anyway? ` +
-    `Play ${move.san}.`
+    `Final level, no hints. Pawn on ${facts.pawnSquare}, Black's king on ${facts.blackKing}. Work out the box yourself first — is the king inside it, and whose move is it? Play ${move.san}.`
   );
 }
 
@@ -174,7 +174,7 @@ function level8ConfirmText(facts, move) {
   const remaining = 8 - rankOf(move.to);
   if (remaining === 0) {
     const check = move.san.includes('+') ? ', with check' : '';
-    return `Queens on ${move.to}${check}. The square rule had it: with White to move, the king's one tempo short. (Swap whose move it was in the exact same position and the tablebase verdict flips to a draw — that's how tight this one is.) Play ${move.san}.`;
+    return `Queens on ${move.to}${check}. The box had it right — with White to move the king was one tempo short. Flip whose move it is in this same spot and it's only a draw; that's how close this one is. Play ${move.san}.`;
   }
   return progressText(move, facts);
 }

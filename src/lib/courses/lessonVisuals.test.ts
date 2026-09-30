@@ -31,20 +31,25 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
-  it('fills the complete rule-of-the-square zone on the introductory lesson', () => {
+  it('fills the complete rule-of-the-square zone plus the defending king on the introductory lesson', () => {
     const visual = lessonVisuals('square-of-the-pawn', line(), 0, 0);
-    expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b8', brush: 'g' }]);
-    expect(visual?.squares).toHaveLength(16);
+    expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b6', brush: 'g' }]);
+    expect(visual?.squares).toHaveLength(17); // 16-cell square + the defending king's own square
     expect(visual?.squares).toContainEqual({
       square: 'e7',
       brush: 'y',
       fill: true,
     });
-    expect(visual?.note).toContain('complete square');
+    expect(visual?.squares).toContainEqual({
+      square: 'a4',
+      brush: 'b',
+      fill: true,
+    });
+    expect(visual?.note).toContain('defending king');
   });
 
-  it('keeps overlays off ordinary later moves and unselected lessons', () => {
-    expect(lessonVisuals('square-of-the-pawn', line(), 0, 1)).toBeNull();
+  it('draws the box overlay on every square-of-the-pawn level, not just the first', () => {
+    expect(lessonVisuals('square-of-the-pawn', line(), 0, 1)).not.toBeNull();
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
