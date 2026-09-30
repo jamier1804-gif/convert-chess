@@ -9,8 +9,12 @@
  * wins are excluded (they're that course's material, not this one's).
  */
 
+import { readFileSync, writeFileSync } from 'node:fs';
 import { buildFromReport } from './build-from-report.mjs';
 import { setTablebaseBackend } from './lib/tablebase.mjs';
+import { applyOutflankingPedagogy } from './lib/outflankingPedagogy.mjs';
+import { generateOutflankingCoachText } from './lib/outflankingCoachText.mjs';
+import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('local');
 
@@ -28,3 +32,14 @@ await buildFromReport({
   techniqueSummary: () => techniqueSummary,
   maxPlies: 30,
 });
+
+// runCourse (inside buildFromReport) writes static/courses/outflanking.json
+// itself and doesn't hand the JSON back, so re-read it here to layer the
+// checkpoint/phase machinery and generated coachText on top — keeps a full
+// regeneration from silently reverting to the flat, repetitive filler this
+// course shipped with before the phase-aware rewrite.
+const outPath = 'static/courses/outflanking.json';
+const course = JSON.parse(readFileSync(outPath, 'utf8'));
+applyOutflankingPedagogy(course);
+generateOutflankingCoachText(course, course.lines.map((line) => line.id));
+writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

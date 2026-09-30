@@ -333,6 +333,37 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+function outflankingVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  // Fires only on the ply that actually widens the king's file-distance
+  // from the pawn's own file — checkpointId is set to 'outflank' by
+  // scripts/courses/lib/outflankingPedagogy.mjs only when that happened.
+  // Independently re-verified here from the FENs before drawing anything
+  // (never trusts the label alone), matching this file's rule against
+  // decoration: a mislabeled checkpoint can never make this draw an
+  // overlay for a move that didn't actually go around anything.
+  if (step.checkpointId !== 'outflank') return null;
+  const pawn = piecesFromFen(line.startFen).find((piece) => piece.piece === 'P');
+  if (!pawn) return null;
+  const pawnFile = fileIndex(pawn.square);
+
+  const beforePieces = piecesFromFen(step.fenBefore);
+  const afterPieces = piecesFromFen(step.fenAfter);
+  const kingBefore = beforePieces.find((piece) => piece.piece === 'K')?.square;
+  const kingAfter = afterPieces.find((piece) => piece.piece === 'K')?.square;
+  const blackKing = beforePieces.find((piece) => piece.piece === 'k')?.square;
+  if (!kingBefore || !kingAfter || !blackKing) return null;
+
+  const offsetBefore = Math.abs(fileIndex(kingBefore) - pawnFile);
+  const offsetAfter = Math.abs(fileIndex(kingAfter) - pawnFile);
+  if (offsetAfter <= offsetBefore) return null;
+
+  return {
+    arrows: [{ orig: kingBefore, dest: kingAfter, brush: 'g' }],
+    squares: [{ square: kingAfter, brush: 'y', fill: true }],
+    note: `Gold marks ${kingAfter}: the king is now ${offsetAfter} file${offsetAfter === 1 ? '' : 's'} wide of the pawn's own file, going around Black's king on ${blackKing} instead of straight through it.`,
+  };
+}
+
 function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   const startPieces = piecesFromFen(line.startFen);
   const pawn = startPieces.find((piece) => piece.piece === 'P');
@@ -427,6 +458,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   if (courseId === 'queen-vs-rook') return queenVsRookVisuals(step);
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
   if (courseId === 'triangulation') return triangulationVisuals(step);
+  if (courseId === 'outflanking') return outflankingVisuals(line, step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);

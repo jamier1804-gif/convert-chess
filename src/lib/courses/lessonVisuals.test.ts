@@ -356,4 +356,43 @@ describe('lessonVisuals', () => {
     expect(visual?.squares).toEqual([]);
     expect(visual?.note).toContain('skewer');
   });
+
+  it('marks the destination square only on the ply that actually widens the king away from the pawn\'s own file', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/outflanking.json'), 'utf8')) as { lines: Line[] };
+    let outflankStepsSeen = 0;
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      const pawnFile = new Chess(lesson.startFen)
+        .board()
+        .flat()
+        .find((piece) => piece?.type === 'p' && piece.color === 'w')?.square[0];
+      expect(pawnFile, lesson.id).toBeDefined();
+      const fileIndex = (square: string) => square.charCodeAt(0) - 97;
+
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('outflanking', lesson, stepIndex, lineIndex);
+
+        if (step.checkpointId !== 'outflank') {
+          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+          continue;
+        }
+        outflankStepsSeen += 1;
+
+        const to = step.moveUci.slice(2, 4);
+        const from = step.moveUci.slice(0, 2);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+
+        // Independently re-derive the widening claim the note makes: the
+        // king's file-distance from the pawn's own file must genuinely be
+        // greater after this move than before it.
+        const offsetBefore = Math.abs(fileIndex(from) - fileIndex(pawnFile as string));
+        const offsetAfter = Math.abs(fileIndex(to) - fileIndex(pawnFile as string));
+        expect(offsetAfter, `${lesson.id} ply ${step.ply} must widen`).toBeGreaterThan(offsetBefore);
+        expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(to);
+      }
+    }
+    // The course is supposed to actually teach this trick somewhere.
+    expect(outflankStepsSeen).toBeGreaterThan(0);
+  });
 });
