@@ -292,9 +292,11 @@ function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
 }
 
 function cutoffWallVisuals(step: MainLineStep, lineIndex: number): LessonVisuals | null {
-  // Level 1 introduces a file wall. Level 17 is the first rotated example,
-  // where the same idea becomes a rank wall.
-  if (lineIndex !== 0 && lineIndex !== 16) return null;
+  // Level 1 (index 0) introduces a file wall. Level 3 (index 2) is the
+  // rotated example, where the same idea becomes a rank wall — see
+  // build-cutting-off-the-king.mjs's LEVEL_SPECS for the curriculum this
+  // indexing tracks.
+  if (lineIndex !== 0 && lineIndex !== 2) return null;
   const game = new Chess(step.fenBefore);
   const from = step.moveUci.slice(0, 2);
   const to = step.moveUci.slice(2, 4);
