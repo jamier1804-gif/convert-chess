@@ -343,7 +343,44 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+// The classic key-square rule, recomputed fresh from THIS ply's own
+// fenBefore (never cached from the line's startFen, so it tracks the
+// pawn's actual rank as it advances mid-line): two ranks ahead of the
+// pawn while it hasn't crossed the board's halfway line (ranks 2-4), one
+// rank ahead once it has (ranks 5-7) — the three squares (one file either
+// side plus directly ahead, clipped to the board) that, once the
+// attacking king holds one, the defending king can never contest again.
+function keySquaresFor(pawnSquare: string): Set<string> {
+  const pawnFile = fileIndex(pawnSquare);
+  const pawnRank = Number(pawnSquare[1]);
+  const keyRank = Math.min(8, pawnRank + (pawnRank <= 4 ? 2 : 1));
+  const squares = new Set<string>();
+  for (const file of [pawnFile - 1, pawnFile, pawnFile + 1]) {
+    if (file >= 0 && file <= 7) squares.add(square(file, keyRank));
+  }
+  return squares;
+}
+
 function outflankingVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  const beforePieces = piecesFromFen(step.fenBefore);
+  const pawnBefore = beforePieces.find((piece) => piece.piece === 'P');
+
+  // The queening ply: mark the promotion square itself, independently of
+  // any file-distance widening (the outflank already happened earlier in
+  // the line) — this is the payoff the whole manoeuvre was for.
+  if (step.checkpointId === 'promote') {
+    const to = step.moveUci.slice(2, 4) as Square['square'];
+    return {
+      arrows: [{ orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' }],
+      squares: [{ square: to, brush: 'y', fill: true }],
+      note: `Gold marks ${to}: the pawn queens here — the payoff for going around the defending king.`,
+    };
+  }
+
+  const startPawn = piecesFromFen(line.startFen).find((piece) => piece.piece === 'P');
+  if (!startPawn) return null;
+  const pawnFile = fileIndex(startPawn.square);
+
   // Fires only on the ply that actually widens the king's file-distance
   // from the pawn's own file — checkpointId is set to 'outflank' by
   // scripts/courses/lib/outflankingPedagogy.mjs only when that happened.
@@ -351,26 +388,47 @@ function outflankingVisuals(line: Line, step: MainLineStep): LessonVisuals | nul
   // (never trusts the label alone), matching this file's rule against
   // decoration: a mislabeled checkpoint can never make this draw an
   // overlay for a move that didn't actually go around anything.
-  if (step.checkpointId !== 'outflank') return null;
-  const pawn = piecesFromFen(line.startFen).find((piece) => piece.piece === 'P');
-  if (!pawn) return null;
-  const pawnFile = fileIndex(pawn.square);
+  if (step.checkpointId === 'outflank') {
+    const afterPieces = piecesFromFen(step.fenAfter);
+    const kingBefore = beforePieces.find((piece) => piece.piece === 'K')?.square;
+    const kingAfter = afterPieces.find((piece) => piece.piece === 'K')?.square;
+    const blackKing = beforePieces.find((piece) => piece.piece === 'k')?.square;
+    if (!kingBefore || !kingAfter || !blackKing) return null;
 
-  const beforePieces = piecesFromFen(step.fenBefore);
-  const afterPieces = piecesFromFen(step.fenAfter);
+    const offsetBefore = Math.abs(fileIndex(kingBefore) - pawnFile);
+    const offsetAfter = Math.abs(fileIndex(kingAfter) - pawnFile);
+    if (offsetAfter <= offsetBefore) return null;
+
+    const landsOnKeySquare = pawnBefore && keySquaresFor(pawnBefore.square).has(kingAfter);
+    const note = landsOnKeySquare
+      ? `Gold marks ${kingAfter}: a key square the defending king can no longer reach, gained by going around Black's king on ${blackKing} instead of straight through it.`
+      : `Gold marks ${kingAfter}: the king is now ${offsetAfter} file${offsetAfter === 1 ? '' : 's'} wide of the pawn's own file, going around Black's king on ${blackKing} instead of straight through it.`;
+
+    return {
+      arrows: [{ orig: kingBefore, dest: kingAfter, brush: 'g' }],
+      squares: [{ square: kingAfter, brush: 'y', fill: true }],
+      note,
+    };
+  }
+
+  // Not the outflanking ply itself and not the promotion — still worth an
+  // overlay when this White king move lands on a genuine key square (the
+  // manoeuvre's actual destination, per the key-square rule above),
+  // mechanically re-verified from this ply's own pawn position rather
+  // than assumed. Every other move (plain approach shuffles, pawn
+  // pushes with no key-square arrival) gets no overlay, by design.
+  if (!pawnBefore) return null;
   const kingBefore = beforePieces.find((piece) => piece.piece === 'K')?.square;
+  const afterPieces = piecesFromFen(step.fenAfter);
   const kingAfter = afterPieces.find((piece) => piece.piece === 'K')?.square;
-  const blackKing = beforePieces.find((piece) => piece.piece === 'k')?.square;
-  if (!kingBefore || !kingAfter || !blackKing) return null;
-
-  const offsetBefore = Math.abs(fileIndex(kingBefore) - pawnFile);
-  const offsetAfter = Math.abs(fileIndex(kingAfter) - pawnFile);
-  if (offsetAfter <= offsetBefore) return null;
+  if (!kingBefore || !kingAfter || kingBefore === kingAfter) return null;
+  const keySquares = keySquaresFor(pawnBefore.square);
+  if (!keySquares.has(kingAfter)) return null;
 
   return {
     arrows: [{ orig: kingBefore, dest: kingAfter, brush: 'g' }],
-    squares: [{ square: kingAfter, brush: 'y', fill: true }],
-    note: `Gold marks ${kingAfter}: the king is now ${offsetAfter} file${offsetAfter === 1 ? '' : 's'} wide of the pawn's own file, going around Black's king on ${blackKing} instead of straight through it.`,
+    squares: [{ square: kingAfter, brush: 'b', fill: true }],
+    note: `Blue marks ${kingAfter}: a key square for this pawn — the defending king can never push the White king off it again.`,
   };
 }
 

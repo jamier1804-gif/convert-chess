@@ -362,43 +362,89 @@ describe('lessonVisuals', () => {
     expect(visual?.note).toContain('skewer');
   });
 
-  it('marks the destination square only on the ply that actually widens the king away from the pawn\'s own file', () => {
+  it('Outflanking: marks the widening square on outflank plies, the queening square on promote plies, and the key square whenever a king move genuinely lands on one — never otherwise', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/outflanking.json'), 'utf8')) as { lines: Line[] };
+    const fileIndex = (square: string) => square.charCodeAt(0) - 97;
+
+    // Mirrors lessonVisuals.ts's own keySquaresFor: two ranks ahead of the
+    // pawn while it's still on ranks 2-4, one rank ahead once it's on
+    // ranks 5-7 — recomputed independently here, not imported, so the
+    // test can never just be checking the implementation against itself.
+    function keySquaresFor(pawnSquare: string): Set<string> {
+      const pawnFile = fileIndex(pawnSquare);
+      const pawnRank = Number(pawnSquare[1]);
+      const keyRank = Math.min(8, pawnRank + (pawnRank <= 4 ? 2 : 1));
+      const squares = new Set<string>();
+      for (const file of [pawnFile - 1, pawnFile, pawnFile + 1]) {
+        if (file >= 0 && file <= 7) squares.add(`${'abcdefgh'[file]}${keyRank}`);
+      }
+      return squares;
+    }
+
     let outflankStepsSeen = 0;
+    let promoteStepsSeen = 0;
+    let keySquareStepsSeen = 0;
+
     for (const [lineIndex, lesson] of course.lines.entries()) {
       const pawnFile = new Chess(lesson.startFen)
         .board()
         .flat()
         .find((piece) => piece?.type === 'p' && piece.color === 'w')?.square[0];
       expect(pawnFile, lesson.id).toBeDefined();
-      const fileIndex = (square: string) => square.charCodeAt(0) - 97;
 
       for (const [stepIndex, step] of lesson.mainLine.entries()) {
         if (step.mover !== 'white') continue;
         const visual = lessonVisuals('outflanking', lesson, stepIndex, lineIndex);
-
-        if (step.checkpointId !== 'outflank') {
-          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
-          continue;
-        }
-        outflankStepsSeen += 1;
-
         const to = step.moveUci.slice(2, 4);
         const from = step.moveUci.slice(0, 2);
-        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
-        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
 
-        // Independently re-derive the widening claim the note makes: the
-        // king's file-distance from the pawn's own file must genuinely be
-        // greater after this move than before it.
-        const offsetBefore = Math.abs(fileIndex(from) - fileIndex(pawnFile as string));
-        const offsetAfter = Math.abs(fileIndex(to) - fileIndex(pawnFile as string));
-        expect(offsetAfter, `${lesson.id} ply ${step.ply} must widen`).toBeGreaterThan(offsetBefore);
-        expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(to);
+        if (step.checkpointId === 'promote') {
+          promoteStepsSeen += 1;
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+          expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain('queens');
+          continue;
+        }
+
+        if (step.checkpointId === 'outflank') {
+          outflankStepsSeen += 1;
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+
+          // Independently re-derive the widening claim the note makes: the
+          // king's file-distance from the pawn's own file must genuinely be
+          // greater after this move than before it.
+          const offsetBefore = Math.abs(fileIndex(from) - fileIndex(pawnFile as string));
+          const offsetAfter = Math.abs(fileIndex(to) - fileIndex(pawnFile as string));
+          expect(offsetAfter, `${lesson.id} ply ${step.ply} must widen`).toBeGreaterThan(offsetBefore);
+          expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(to);
+          continue;
+        }
+
+        // Not outflank, not promote: a king move that genuinely lands on a
+        // key square (recomputed from this ply's own pawn square) gets a
+        // blue key-square overlay; every other move (pawn pushes, plain
+        // approach shuffles, a king move that misses every key square)
+        // gets no overlay at all.
+        const beforeBoard = new Chess(step.fenBefore).board().flat();
+        const pawnBefore = beforeBoard.find((piece) => piece?.type === 'p' && piece.color === 'w')?.square;
+        const isKingMove = from !== to && new Chess(step.fenBefore).get(from as never)?.type === 'k';
+        const landsOnKeySquare = isKingMove && pawnBefore && keySquaresFor(pawnBefore).has(to);
+
+        if (landsOnKeySquare) {
+          keySquareStepsSeen += 1;
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'b', fill: true }]);
+          expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(to);
+        } else {
+          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+        }
       }
     }
-    // The course is supposed to actually teach this trick somewhere.
+    // The course is supposed to actually teach these tricks somewhere.
     expect(outflankStepsSeen).toBeGreaterThan(0);
+    expect(promoteStepsSeen).toBeGreaterThan(0);
+    expect(keySquareStepsSeen).toBeGreaterThan(0);
   });
 
   it('Minor Piece and Pawn vs Minor Piece: marks the capture square on every capture ply, the promotion square on every promote ply, and the blockade square only when the defending piece genuinely stands ahead of the pawn on its own file', () => {
