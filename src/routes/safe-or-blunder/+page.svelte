@@ -984,7 +984,7 @@
           <span class="hud-lbl">lives</span>
         </div>
         <div class="hud-cell">
-          <span class="hud-val hud-combo" class:on={comboMult > 1}>x{comboMult}</span>
+          <span class="hud-val hud-combo" class:on={comboMult > 1}>{streak}{#if comboMult > 1}<span class="hud-combo-mult"> ×{comboMult}</span>{/if}</span>
           <span class="hud-lbl">streak</span>
         </div>
       </div>
@@ -1208,8 +1208,9 @@
   .hud-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
   .hud-val { font-size: 1.5rem; font-weight: 900; line-height: 1; letter-spacing: -0.5px; }
   .hud-score { color: #fff; }
-  .hud-combo { color: #555; transition: color 0.2s; }
+  .hud-combo { color: #999; transition: color 0.2s; }
   .hud-combo.on { color: #f5c542; text-shadow: 0 0 14px rgba(245, 197, 66, 0.5); }
+  .hud-combo-mult { font-size: 0.85rem; font-weight: 800; }
   .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
   .hud-lives { display: flex; gap: 4px; height: 24px; align-items: center; }
   .heart { width: 20px; height: 20px; fill: #ef4444; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); transition: fill 0.2s, opacity 0.2s; }
