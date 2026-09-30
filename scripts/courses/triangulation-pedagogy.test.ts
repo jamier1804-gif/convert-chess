@@ -84,4 +84,42 @@ describe('Triangulation pedagogy', () => {
     // The course is supposed to actually teach this trick somewhere.
     expect(triangulateCount).toBeGreaterThan(0);
   });
+
+  it('never reuses the old rotating filler templates anywhere in the course', () => {
+    const bannedTemplates = [
+      'Preserve the pawn structure while forcing the opposing king to commit first',
+      'The destination matters less than arriving there with the correct side to move',
+      'Use the triangle to lose a tempo and return with the move handed to the opponent',
+      'The goal is wonderfully strange: take three moves to reach a square you could reach in one',
+    ];
+    for (const line of course.lines) {
+      for (const step of line.mainLine.filter((candidate) => candidate.mover === 'white')) {
+        for (const banned of bannedTemplates) {
+          expect(step.coachText ?? '', `${line.id} ply ${step.ply}`).not.toContain(banned);
+        }
+      }
+    }
+  });
+
+  it("every 'triangulate' ply's coachText names the return square re-derived independently from the board", () => {
+    let triangulateCount = 0;
+    for (const line of course.lines) {
+      const whiteSteps = line.mainLine.filter((step) => step.mover === 'white');
+      whiteSteps.forEach((step, index) => {
+        if (step.checkpointId !== 'triangulate') return;
+        triangulateCount += 1;
+        // Independently recompute the home square the same way
+        // triangulationPedagogy.mjs's detector does, without trusting
+        // checkpointId's label or the prose itself.
+        const twoAgo = whiteSteps[index - 2];
+        const home = pieceSquare(step.fenAfter, 'k', 'w');
+        const homeBefore = pieceSquare(twoAgo.fenAfter, 'k', 'w');
+        expect(home, `${line.id} ply ${step.ply} return square sanity`).toBe(homeBefore);
+        expect(step.coachText ?? '', `${line.id} ply ${step.ply} coachText must name ${home}`).toContain(
+          home as string,
+        );
+      });
+    }
+    expect(triangulateCount).toBeGreaterThan(0);
+  });
 });
