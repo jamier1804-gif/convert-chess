@@ -52,9 +52,19 @@ export const GET: RequestHandler = async ({ url }) => {
   // old rows disappear immediately when someone turns sharing off.
   const userIds = [...new Set((data ?? []).map((row) => row.user_id))];
   const { data: visibleProfiles } = userIds.length
-    ? await supabase.from('profiles').select('user_id').in('user_id', userIds).eq('leaderboard_opt_in', true)
-    : { data: [] as { user_id: string }[] };
+    ? await supabase
+        .from('profiles')
+        .select('user_id, username, avatar_piece')
+        .in('user_id', userIds)
+        .eq('leaderboard_opt_in', true)
+    : { data: [] as { user_id: string; username: string | null; avatar_piece: string | null }[] };
   const visibleIds = new Set((visibleProfiles ?? []).map((row) => row.user_id));
+  // arcade_scores.username/avatar_piece are a snapshot taken at submission
+  // time — a since-changed profile (new avatar piece, renamed) would
+  // otherwise keep showing the old value on the leaderboard until the user
+  // beats their own high score again. Overlay the live profile values so
+  // the leaderboard always reflects what's on the user's profile now.
+  const liveProfileById = new Map((visibleProfiles ?? []).map((row) => [row.user_id, row]));
 
   // Best score per opted-in user (prefer newer rows on ties so fresh accuracy shows).
   const bestPerUser = new Map<string, typeof data[0]>();
@@ -67,7 +77,15 @@ export const GET: RequestHandler = async ({ url }) => {
   const ranked = Array.from(bestPerUser.values())
     .sort((a, b) => b.score - a.score)
     .slice(0, 50)
-    .map((entry, i) => ({ ...entry, rank: i + 1 }));
+    .map((entry, i) => {
+      const live = liveProfileById.get(entry.user_id);
+      return {
+        ...entry,
+        username: live?.username ?? entry.username,
+        avatar_piece: live?.avatar_piece ?? entry.avatar_piece,
+        rank: i + 1,
+      };
+    });
 
   // Requesting user's rank + best, even if outside the top 50.
   let userRank: number | null = null;
