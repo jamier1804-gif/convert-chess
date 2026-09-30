@@ -156,27 +156,6 @@ export const GAMES: GameDef[] = [
     statKey: 'convert-it-stats',
   },
   {
-    key: 'hold-the-draw',
-    name: 'Hold the Draw',
-    route: '/hold-the-draw',
-    objective: "It looks lost. It's a draw. Hold it.",
-    format: '5 rounds · defensive',
-    rules: [
-      'Every position is objectively drawn — verified against the endgame tablebase — but a shallow engine eval reads it as clearly losing for you.',
-      "You defend against full-strength Stockfish playing the attacking side — it steers toward the line where you're most likely to go wrong.",
-      'Only 1–3 moves hold each turn; every other legal move loses. Play a losing move and the round ends there, with the saving move shown.',
-      'Survive the move and time budget with the draw intact to bank the round. Five endgame archetypes, scored on rounds held and inaccuracies leaked.',
-    ],
-    accent: ACCENT.blue,
-    icon: ICONS.shield,
-    description:
-      "The eval says lost; the tablebase says draw. Hold it against the engine.",
-    available: true,
-    producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
-    gameType: 'competitive',
-    statKey: 'hold-the-draw-stats',
-  },
-  {
     key: 'safe-or-blunder',
     name: 'Safe or Blunder?',
     route: '/safe-or-blunder',
@@ -196,6 +175,27 @@ export const GAMES: GameDef[] = [
     producesReliableEvidence: true,
     gameType: 'training',
     statKey: 'sob-stats',
+  },
+  {
+    key: 'hold-the-draw',
+    name: 'Hold the Draw',
+    route: '/hold-the-draw',
+    objective: "It looks lost. It's a draw. Hold it.",
+    format: '5 rounds · defensive',
+    rules: [
+      'Every position is objectively drawn — verified against the endgame tablebase — but a shallow engine eval reads it as clearly losing for you.',
+      "You defend against full-strength Stockfish playing the attacking side — it steers toward the line where you're most likely to go wrong.",
+      'Only 1–3 moves hold each turn; every other legal move loses. Play a losing move and the round ends there, with the saving move shown.',
+      'Survive the move and time budget with the draw intact to bank the round. Five endgame archetypes, scored on rounds held and inaccuracies leaked.',
+    ],
+    accent: ACCENT.blue,
+    icon: ICONS.shield,
+    description:
+      "The eval says lost; the tablebase says draw. Hold it against the engine.",
+    available: true,
+    producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
+    gameType: 'competitive',
+    statKey: 'hold-the-draw-stats',
   },
 ];
 
