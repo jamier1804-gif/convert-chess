@@ -400,6 +400,72 @@ function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   };
 }
 
+// True when Black's defending minor piece sits directly ahead of White's
+// pawn on the pawn's own file after this move — the literal, checkable "in
+// the way" blockade relationship that Minor Piece and Pawn vs Minor Piece's
+// drawn lines are built around. Recomputed fresh from fenAfter every call,
+// never trusted from checkpointId alone: checkpointId only says the ply is
+// in the course's 'hold' phase, not that this specific move is the one that
+// plants the piece on the block square (most 'hold' moves are king shuffles
+// or off-file repositioning, and get no overlay at all).
+function minorPieceBlockadeSquare(fenAfter: string): string | null {
+  const pieces = piecesFromFen(fenAfter);
+  const pawn = pieces.find((piece) => piece.piece === 'P');
+  const defender = pieces.find((piece) => piece.piece === 'n' || piece.piece === 'b');
+  if (!pawn || !defender) return null;
+  if (fileIndex(defender.square) !== fileIndex(pawn.square)) return null;
+  if (Number(defender.square[1]) <= Number(pawn.square[1])) return null;
+  return defender.square;
+}
+
+function minorPieceVsMinorVisuals(step: MainLineStep): LessonVisuals | null {
+  const arrow: Arrow = { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' };
+
+  // Win lines always open by capturing Black's undefended defending piece —
+  // verified per-line by minorPieceVsMinorPedagogy.mjs and re-checked here
+  // from the move itself before drawing anything. Mark the square the
+  // piece vanished from: from this point it is a bare king-and-pawn escort.
+  if (step.checkpointId === 'capture') {
+    const before = new Chess(step.fenBefore);
+    const move = before.move({
+      from: step.moveUci.slice(0, 2),
+      to: step.moveUci.slice(2, 4),
+      promotion: step.moveUci[4],
+    });
+    if (!move?.captured) return null;
+    return {
+      arrows: [arrow],
+      squares: [{ square: move.to, brush: 'y', fill: true }],
+      note: `Gold marks ${move.to}: the defending piece is captured, so this is now a plain king-and-pawn escort.`,
+    };
+  }
+
+  if (step.checkpointId === 'promote') {
+    const to = step.moveUci.slice(2, 4);
+    return {
+      arrows: [arrow],
+      squares: [{ square: to, brush: 'y', fill: true }],
+      note: `Gold marks ${to}: the pawn queens here.`,
+    };
+  }
+
+  // Draw lines: only draw when the defending piece has actually planted
+  // itself directly ahead of the pawn on the pawn's own file after this
+  // specific move — the mechanical blockade, not decoration for every
+  // shuffling king or piece move in the 'hold' phase.
+  if (step.checkpointId === 'hold' || step.checkpointId === 'coordinate') {
+    const blockSquare = minorPieceBlockadeSquare(step.fenAfter);
+    if (!blockSquare) return null;
+    return {
+      arrows: [arrow],
+      squares: [{ square: blockSquare, brush: 'b', fill: true }],
+      note: `Blue marks ${blockSquare}: Black's piece sits directly in front of the pawn, blocking its only path to promotion.`,
+    };
+  }
+
+  return null;
+}
+
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
@@ -470,6 +536,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // keySquareVisuals for the extraction rules.
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
   if (courseId === 'bishop-knight-mate') return bishopKnightMateVisuals(line, step);
+  if (courseId === 'minor-piece-pawn-vs-minor') return minorPieceVsMinorVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);

@@ -395,4 +395,68 @@ describe('lessonVisuals', () => {
     // The course is supposed to actually teach this trick somewhere.
     expect(outflankStepsSeen).toBeGreaterThan(0);
   });
+
+  it('Minor Piece and Pawn vs Minor Piece: marks the capture square on every capture ply, the promotion square on every promote ply, and the blockade square only when the defending piece genuinely stands ahead of the pawn on its own file', () => {
+    const course = JSON.parse(
+      readFileSync(resolve(process.cwd(), 'static/courses/minor-piece-pawn-vs-minor.json'), 'utf8'),
+    ) as { lines: Line[] };
+    const fileIndex = (square: string) => square.charCodeAt(0) - 97;
+    let captureSeen = 0;
+    let promoteSeen = 0;
+    let blockadeSeen = 0;
+
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('minor-piece-pawn-vs-minor', lesson, stepIndex, lineIndex);
+        const to = step.moveUci.slice(2, 4);
+        const from = step.moveUci.slice(0, 2);
+
+        if (step.checkpointId === 'capture') {
+          captureSeen += 1;
+          // Independently re-verify the capture: the destination square
+          // must have held an enemy piece the move before.
+          const beforePieces = new Chess(step.fenBefore).board().flat().filter(Boolean);
+          const captured = beforePieces.find((piece) => piece && piece.square === to && piece.color === 'b');
+          expect(captured, `${lesson.id} ply ${step.ply} 'capture' checkpoint must be a real capture`).toBeDefined();
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([{ orig: from, dest: to, brush: 'g' }]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+          continue;
+        }
+
+        if (step.checkpointId === 'promote') {
+          promoteSeen += 1;
+          expect(step.moveUci.length, `${lesson.id} ply ${step.ply} 'promote' checkpoint must be a real promotion`).toBe(5);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([{ square: to, brush: 'y', fill: true }]);
+          continue;
+        }
+
+        // 'coordinate' or 'hold': only expect an overlay when the defending
+        // piece genuinely blocks the pawn's own file in the resulting
+        // position — re-derived fresh from fenAfter, not from checkpointId.
+        const afterPieces = new Chess(step.fenAfter).board().flat().filter(Boolean);
+        const pawn = afterPieces.find((piece) => piece?.type === 'p' && piece.color === 'w');
+        const defender = afterPieces.find((piece) => piece && (piece.type === 'n' || piece.type === 'b') && piece.color === 'b');
+        const isBlockaded =
+          pawn &&
+          defender &&
+          fileIndex(defender.square) === fileIndex(pawn.square) &&
+          Number(defender.square[1]) > Number(pawn.square[1]);
+
+        if (!isBlockaded) {
+          expect(visual, `${lesson.id} ply ${step.ply} should get no overlay without a genuine blockade`).toBeNull();
+          continue;
+        }
+        blockadeSeen += 1;
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([
+          { square: defender!.square, brush: 'b', fill: true },
+        ]);
+        expect(visual?.note, `${lesson.id} ply ${step.ply}`).toContain(defender!.square);
+      }
+    }
+    // The course is supposed to actually demonstrate all three moments somewhere.
+    expect(captureSeen).toBeGreaterThan(0);
+    expect(promoteSeen).toBeGreaterThan(0);
+    expect(blockadeSeen).toBeGreaterThan(0);
+  });
 });
