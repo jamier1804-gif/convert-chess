@@ -1095,11 +1095,11 @@
   @media (max-width: 900px) {
     .page-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
-      --mobile-board-lift: 8px;
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
-      --mobile-panel-height: max(230px, min(270px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 270px)));
-      --mobile-panel-height: max(230px, min(270px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-board-lift: 26px;
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 58px);
       min-height: calc(100dvh - 58px);
       align-items: flex-start;
@@ -1135,7 +1135,7 @@
       overflow-anchor: none;
       order: 1;
     }
-    .arena-panel:not(.round-end-panel) { padding: 10px 12px; gap: 6px; overflow-y: hidden; }
+    .arena-panel:not(.round-end-panel) { padding: 10px 12px; gap: 6px; overflow-y: auto; }
     .arena-panel:not(.round-end-panel) .panel-top { padding-bottom: 6px; }
     .arena-panel:not(.round-end-panel) .ci-clock-hero { gap: 8px; }
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 32px; height: 32px; }
@@ -1163,10 +1163,10 @@
 
   @media (max-width: 640px) {
     .page-container {
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
-      --mobile-panel-height: max(230px, min(270px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 270px)));
-      --mobile-panel-height: max(230px, min(270px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
     }
