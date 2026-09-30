@@ -36,13 +36,17 @@ await buildFromReport({
     description: 'When the direct approach draws, losing a tempo on purpose is what wins.',
   },
   techniqueSummary: () => techniqueSummary,
-  // Was 30 — too tight and silently truncated 10 of 20 lines before ever
-  // reaching promotion (caught 2026-09-30: buildGenericLine now throws
-  // rather than ship an incomplete 'win' line, see mainline.mjs). 70 is a
-  // verified-sufficient ceiling for every line in this course's report;
-  // anything still failing at this bound would be a real bug worth seeing
-  // fail loudly rather than raising further.
-  maxPlies: 70,
+  // A hard ceiling on lesson length, not just a safety margin: a level
+  // that takes 30+ moves is a bad lesson regardless of whether it's
+  // "correct" (caught 2026-09-30 — some report candidates genuinely
+  // needed up to 33 White moves against maximally stubborn defense).
+  // propose-triangulation.mjs's own search now uses this exact same cap
+  // to pre-filter candidates (its probe throws and rejects anything that
+  // doesn't complete within it, now that buildGenericLine no longer
+  // silently ships a truncated line) — so every accepted candidate in
+  // the report is already verified to fit, and this should never throw
+  // in practice. Keep the two in sync if this changes.
+  maxPlies: 30,
 });
 
 // runCourse (inside buildFromReport) writes static/courses/triangulation.json
