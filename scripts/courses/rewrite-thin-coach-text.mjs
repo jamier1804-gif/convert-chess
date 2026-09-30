@@ -11,6 +11,7 @@ import { Chess } from 'chess.js';
 const COURSE_DIR = 'static/courses';
 const KEEP_AS_AUTHORED = new Set([
   'basic-checkmates',
+  'bishop-knight-mate',
   'opposition-key-squares',
   'short-side-defense',
   'square-of-the-pawn',

@@ -23,6 +23,7 @@ import { setTablebaseBackend, tablebase, quitTablebase } from './lib/tablebase.m
 import { makeMateRanker, buildMateLine } from './lib/mateLine.mjs';
 import { buildFacts } from './facts.mjs';
 import { buildLineJson, buildCourseJson, writeCourseJson, writeCourseReviewReport } from './output.mjs';
+import { applyBishopKnightPedagogy } from './lib/bishopKnightPedagogy.mjs';
 
 setTablebaseBackend('local');
 
@@ -118,13 +119,13 @@ async function main() {
   const shipped = lineReports.filter((r) => !r.droppedReason);
   const dropped = lineReports.filter((r) => r.droppedReason);
 
-  const courseJson = buildCourseJson({
+  const courseJson = applyBishopKnightPedagogy(buildCourseJson({
     id: 'bishop-knight-mate',
     trackId: 'minor-piece-endgames',
     title: 'Bishop and Knight Mate',
     description: 'The classic hardest-to-learn basic checkmate — driving the lone king to the corner the bishop controls.',
     lines: shipped.map((r) => buildLineJson(r)),
-  });
+  }));
   writeCourseJson('static/courses/bishop-knight-mate.json', courseJson);
   writeCourseReviewReport('scripts/courses/reports/bishop-knight-mate-review.md', { title: 'Bishop and Knight Mate', lineReports });
 

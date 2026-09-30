@@ -238,6 +238,50 @@ function shortSideDefenseVisuals(line: Line, step: MainLineStep, lineIndex: numb
   };
 }
 
+function bishopKnightMateVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  const finalPosition = line.mainLine.at(-1)?.fenAfter;
+  if (!finalPosition) return null;
+  const finalKing = piecesFromFen(finalPosition).find((piece) => piece.piece === 'k')?.square;
+  const bishop = piecesFromFen(line.startFen).find((piece) => piece.piece === 'B')?.square;
+  if (!finalKing || !bishop) return null;
+  const bishopIsLight = (fileIndex(bishop) + Number(bishop[1])) % 2 === 0;
+  const eligibleCorners = bishopIsLight ? ['a8', 'h1'] : ['a1', 'h8'];
+  const targetCorner = eligibleCorners.reduce((best, candidate) => {
+    const distance = Math.max(Math.abs(fileIndex(finalKing) - fileIndex(candidate)), Math.abs(Number(finalKing[1]) - Number(candidate[1])));
+    const bestDistance = Math.max(Math.abs(fileIndex(finalKing) - fileIndex(best)), Math.abs(Number(finalKing[1]) - Number(best[1])));
+    return distance < bestDistance ? candidate : best;
+  });
+
+  const game = new Chess(step.fenAfter);
+  const defendingKing = piecesFromFen(step.fenAfter).find((piece) => piece.piece === 'k')?.square;
+  if (!defendingKing) return null;
+
+  const kingFile = fileIndex(defendingKing);
+  const kingRank = Number(defendingKing[1]);
+  const controlledEscapes: Square[] = [];
+  for (let df = -1; df <= 1; df += 1) {
+    for (let dr = -1; dr <= 1; dr += 1) {
+      if (df === 0 && dr === 0) continue;
+      const nextFile = kingFile + df;
+      const nextRank = kingRank + dr;
+      if (nextFile < 0 || nextFile > 7 || nextRank < 1 || nextRank > 8) continue;
+      const candidate = square(nextFile, nextRank);
+      if (candidate !== targetCorner && game.isAttacked(candidate as Parameters<Chess['isAttacked']>[0], 'w')) {
+        controlledEscapes.push({ square: candidate, brush: 'b', fill: true });
+      }
+    }
+  }
+
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: [
+      { square: targetCorner, brush: 'y', fill: true },
+      ...controlledEscapes.sort((a, b) => a.square.localeCompare(b.square)),
+    ],
+    note: `Gold marks ${targetCorner}, the bishop-coloured mating corner. Blue marks nearby squares your pieces control after this move.`,
+  };
+}
+
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
@@ -300,6 +344,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // persist for as long as they stay true within the line. See
   // keySquareVisuals for the extraction rules.
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
+  if (courseId === 'bishop-knight-mate') return bishopKnightMateVisuals(line, step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'square-of-the-pawn') return ruleOfSquareVisuals(line, lineIndex);

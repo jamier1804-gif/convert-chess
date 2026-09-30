@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { Chess } from 'chess.js';
 import { lessonVisuals } from './lessonVisuals';
 import type { Line } from './types';
 
@@ -141,6 +144,31 @@ describe('lessonVisuals', () => {
 
   it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
     expect(lessonVisuals('lucena-position', line(), 0, 0)).toBeNull();
+  });
+
+  it('shows the verified mating corner and controlled king-neighbour squares throughout bishop-and-knight lessons', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/bishop-knight-mate.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('bishop-knight-mate', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+        ]);
+        const target = visual?.squares.find((item) => item.brush === 'y');
+        expect(['a1', 'a8', 'h1', 'h8'], `${lesson.id} target corner`).toContain(target?.square);
+
+        const start = new Chess(lesson.startFen);
+        const bishop = start.board().flat().find((piece) => piece?.type === 'b' && piece.color === 'w');
+        const squareColour = (value: string) => ((value.charCodeAt(0) - 97) + Number(value[1])) % 2;
+        expect(squareColour(target!.square), `${lesson.id} bishop-coloured corner`).toBe(squareColour(bishop!.square));
+
+        const after = new Chess(step.fenAfter);
+        for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
+          expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
+        }
+      }
+    }
   });
 
   it('draws the rook wall on the introductory cutting-off lesson', () => {
