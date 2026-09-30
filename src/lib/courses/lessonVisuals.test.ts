@@ -143,7 +143,7 @@ describe('lessonVisuals', () => {
   });
 
   it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
-    expect(lessonVisuals('lucena-position', line(), 0, 0)).toBeNull();
+    expect(lessonVisuals('triangulation', line(), 0, 0)).toBeNull();
   });
 
   it('shows the verified mating corner and controlled king-neighbour squares throughout bishop-and-knight lessons', () => {
@@ -190,6 +190,45 @@ describe('lessonVisuals', () => {
         const after = new Chess(step.fenAfter);
         for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
           expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it('shows the promotion square, bridge rank, and incoming checks throughout Lucena', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/lucena-position.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      const start = new Chess(lesson.startFen);
+      const pawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w');
+      const promotionSquare = `${pawn!.square[0]}8`;
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('lucena-position', lesson, stepIndex, lineIndex);
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          orig: step.moveUci.slice(0, 2),
+          dest: step.moveUci.slice(2, 4),
+          brush: 'g',
+        });
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toContainEqual({
+          square: promotionSquare,
+          brush: 'y',
+          fill: true,
+        });
+
+        if (step.checkpointId === 'build-bridge') {
+          expect(visual?.squares.filter((item) => item.brush === 'b')).toHaveLength(8);
+        }
+
+        const before = new Chess(step.fenBefore);
+        if (before.inCheck()) {
+          const pieces = before.board().flat();
+          const rook = pieces.find((piece) => piece?.type === 'r' && piece.color === 'b');
+          const king = pieces.find((piece) => piece?.type === 'k' && piece.color === 'w');
+          expect(visual?.arrows, `${lesson.id} incoming check`).toContainEqual({
+            orig: rook?.square,
+            dest: king?.square,
+            brush: 'r',
+          });
         }
       }
     }

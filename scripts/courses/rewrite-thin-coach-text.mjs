@@ -12,6 +12,7 @@ const COURSE_DIR = 'static/courses';
 const KEEP_AS_AUTHORED = new Set([
   'basic-checkmates',
   'bishop-knight-mate',
+  'lucena-position',
   'opposition-key-squares',
   'queen-vs-rook',
   'short-side-defense',

@@ -317,6 +317,42 @@ function queenVsRookVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  const startPieces = piecesFromFen(line.startFen);
+  const pawn = startPieces.find((piece) => piece.piece === 'P');
+  if (!pawn) return null;
+  const promotionSquare = `${pawn.square[0]}8`;
+  const before = new Chess(step.fenBefore);
+  const beforePieces = piecesFromFen(step.fenBefore);
+  const defendingRook = beforePieces.find((piece) => piece.piece === 'r')?.square;
+  const whiteKing = beforePieces.find((piece) => piece.piece === 'K')?.square;
+  const tactic = skewerVisuals(step);
+  const arrows: Arrow[] = tactic?.arrows ?? [
+    { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+  ];
+
+  if (before.inCheck() && defendingRook && whiteKing) {
+    arrows.push({ orig: defendingRook, dest: whiteKing, brush: 'r' });
+  }
+
+  const bridgeSquares = step.checkpointId === 'build-bridge'
+    ? allSquaresOnRank(4).filter((item) => item.square !== promotionSquare)
+    : [];
+  const noteParts = [`Gold marks ${promotionSquare}, the promotion square.`];
+  if (bridgeSquares.length) noteParts.push('Blue marks the fourth-rank bridge.');
+  if (before.inCheck()) noteParts.push('Red shows the incoming rook check.');
+  else if (tactic) noteParts.push('Red shows the verified skewer behind the checked king.');
+
+  return {
+    arrows,
+    squares: [
+      { square: promotionSquare, brush: 'y', fill: true },
+      ...bridgeSquares,
+    ],
+    note: noteParts.join(' '),
+  };
+}
+
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
@@ -373,6 +409,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // Queen vs Rook combines its persistent target/control overlay with the
   // generic skewer arrow when a move contains that verified tactic.
   if (courseId === 'queen-vs-rook') return queenVsRookVisuals(step);
+  if (courseId === 'lucena-position') return lucenaVisuals(line, step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);
