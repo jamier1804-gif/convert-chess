@@ -572,7 +572,7 @@
           "moveUci": "d6c6",
           "fenBefore": "3k4/8/3K4/8/8/3P4/8/8 w - - 4 3",
           "fenAfter": "3k4/8/2K5/8/8/3P4/8/8 b - - 5 3",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6.",
+          "coachText": "Approach from an angle and force the defending king away from one key square. Shift to c6, aiming past Black's king rather than straight at it.\n\nPlay Kc6.",
           "acceptedMoves": [
             "d6c6",
             "d3d4",
@@ -762,7 +762,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/3Pk3/2K5/8/8/8/8/8 w - - 1 11",
           "fenAfter": "8/2KPk3/8/8/8/8/8/8 b - - 2 11",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7.",
+          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step to c7, shepherding the pawn the rest of the way home.\n\nPlay Kc7.",
           "acceptedMoves": [
             "c6c7"
           ]
@@ -1385,7 +1385,7 @@
           "moveUci": "c5c4",
           "fenBefore": "8/8/4k3/2K5/8/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/4k3/8/2K5/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We\u2019re going around the side. Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc4.",
+          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We\u2019re going around the side. Approach from an angle and force the defending king away from one key square. Dip to c4, keeping the route open to outflank on either side.\n\nPlay Kc4.",
           "acceptedMoves": [
             "c5c4",
             "c5c6",
@@ -1487,7 +1487,7 @@
           "moveUci": "d6c6",
           "fenBefore": "8/5k2/3K4/8/8/3P4/8/8 w - - 8 5",
           "fenAfter": "8/5k2/2K5/8/8/3P4/8/8 b - - 9 5",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc6.",
+          "coachText": "Keep the king active while changing the direction of the opposition battle. Slide to c6, switching the angle of approach again.\n\nPlay Kc6.",
           "acceptedMoves": [
             "d6c6",
             "d3d4",
@@ -1689,7 +1689,7 @@
           "moveUci": "c6c7",
           "fenBefore": "8/8/2KP4/8/3k4/8/8/8 w - - 1 13",
           "fenAfter": "8/2K5/3P4/8/3k4/8/8/8 b - - 2 13",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc7.",
+          "coachText": "Approach from an angle and force the defending king away from one key square. Step to c7, escorting the pawn through its last stretch.\n\nPlay Kc7.",
           "acceptedMoves": [
             "c6c7",
             "c6b5",
@@ -7083,7 +7083,7 @@
           "moveUci": "d5e4",
           "fenBefore": "8/8/8/3K4/1k6/3P4/8/8 w - - 2 2",
           "fenAfter": "8/8/8/8/1k2K3/3P4/8/8 b - - 3 2",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke4.",
+          "coachText": "Approach from an angle and force the defending king away from one key square. Swing to e4, opening a second route toward the pawn's path.\n\nPlay Ke4.",
           "acceptedMoves": [
             "d5e4",
             "d3d4",
@@ -7173,7 +7173,7 @@
           "moveUci": "e6f6",
           "fenBefore": "8/8/1k2K3/8/3P4/8/8/8 w - - 5 6",
           "fenAfter": "8/8/1k3K2/8/3P4/8/8/8 b - - 6 6",
-          "coachText": "Keep the king active while changing the direction of the opposition battle. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kf6.",
+          "coachText": "Keep the king active while changing the direction of the opposition battle. Step to f6 \u2014 with Black's king stuck on the queenside, there's no rush.\n\nPlay Kf6.",
           "acceptedMoves": [
             "e6f6",
             "d4d5",
@@ -7285,7 +7285,7 @@
           "moveUci": "e7e8",
           "fenBefore": "8/4K3/k2P4/8/8/8/8/8 w - - 1 10",
           "fenAfter": "4K3/8/k2P4/8/8/8/8/8 b - - 2 10",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke8.",
+          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Step to e8, clearing the way for the pawn to queen.\n\nPlay Ke8.",
           "acceptedMoves": [
             "e7e8",
             "d6d7",
@@ -7459,7 +7459,7 @@
           "moveUci": "d4d5",
           "fenBefore": "8/8/8/5k2/3K4/3P4/8/8 w - - 0 1",
           "fenAfter": "8/8/8/3K1k2/8/3P4/8/8 b - - 1 1",
-          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We\u2019re going around the side. Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd5.",
+          "coachText": "Alright, Outflanking. If the front door is guarded, stop headbutting it. We\u2019re going around the side. Approach from an angle and force the defending king away from one key square. Step to d5, meeting Black's king before it can block the pawn's path.\n\nPlay Kd5.",
           "acceptedMoves": [
             "d4d5",
             "d4c3",
@@ -7966,7 +7966,7 @@
           "moveUci": "f6e6",
           "fenBefore": "8/8/5K2/2kP4/8/8/8/8 w - - 7 8",
           "fenAfter": "8/8/4K3/2kP4/8/8/8/8 b - - 8 8",
-          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke6.",
+          "coachText": "Use the extra space to slip around the defending king instead of meeting it head-on. Circle to e6, guarding the pawn's advance from the far side.\n\nPlay Ke6.",
           "acceptedMoves": [
             "f6e6",
             "f6e5"
@@ -8061,7 +8061,7 @@
           "moveUci": "f6g5",
           "fenBefore": "8/8/3P1K2/8/8/2k5/8/8 w - - 5 12",
           "fenAfter": "8/8/3P4/6K1/8/2k5/8/8 b - - 6 12",
-          "coachText": "Approach from an angle and force the defending king away from one key square. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kg5.",
+          "coachText": "Approach from an angle and force the defending king away from one key square. Head to g5 \u2014 with the pawn already safe, tidy the king's position up.\n\nPlay Kg5.",
           "acceptedMoves": [
             "f6g5",
             "d6d7",

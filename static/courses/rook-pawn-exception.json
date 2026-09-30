@@ -2013,7 +2013,7 @@
           "moveUci": "b2b1",
           "fenBefore": "8/8/8/2k5/8/8/PK6/8 w - - 4 3",
           "fenAfter": "8/8/8/2k5/8/8/P7/1K6 b - - 5 3",
-          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kb1.",
+          "coachText": "Keep enough room for the attacking king; the edge of the board steals half its routes. Step to b1, guarding the corner the a-pawn needs for the draw.\n\nPlay Kb1.",
           "acceptedMoves": [
             "b2b1",
             "a2a3",

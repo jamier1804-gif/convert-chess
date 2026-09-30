@@ -2205,7 +2205,7 @@
           "moveUci": "g1h1",
           "fenBefore": "8/8/8/8/k7/8/1P6/6K1 w - - 2 2",
           "fenAfter": "8/8/8/8/k7/8/1P6/7K b - - 3 2",
-          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kh1.",
+          "coachText": "Tempo matters here: one move decides whether the pawn is caught or gone forever. Tuck to h1 \u2014 a quiet waiting move while the position resolves.\n\nPlay Kh1.",
           "acceptedMoves": [
             "g1h1",
             "b2b3",

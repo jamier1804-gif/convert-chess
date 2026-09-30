@@ -2695,7 +2695,7 @@
           "moveUci": "c3d4",
           "fenBefore": "8/4k3/8/2P5/8/2K5/8/8 w - - 0 7",
           "fenAfter": "8/4k3/8/2P5/3K4/8/8/8 b - - 1 7",
-          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kd4.",
+          "coachText": "Use forcing checks to improve the king or escort the pawn without losing control. Step to d4, staying close enough to shield the pawn from checks.\n\nPlay Kd4.",
           "acceptedMoves": [
             "c3d4",
             "c3b2",
@@ -2800,7 +2800,7 @@
           "moveUci": "b5a4",
           "fenBefore": "2k5/8/2P5/1K6/8/8/8/8 w - - 1 11",
           "fenAfter": "2k5/8/2P5/8/K7/8/8/8 b - - 2 11",
-          "coachText": "Shield the king from checks while keeping the pawn\u2019s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4.",
+          "coachText": "Shield the king from checks while keeping the pawn\u2019s promotion threat alive. Tuck to a4, out of checking range while the pawn pushes on.\n\nPlay Ka4.",
           "acceptedMoves": [
             "b5a4",
             "b5a5",
@@ -2904,7 +2904,7 @@
           "moveUci": "d6e5",
           "fenBefore": "3k4/8/2PK4/8/8/8/8/8 w - - 9 15",
           "fenAfter": "3k4/8/2P5/4K3/8/8/8/8 b - - 10 15",
-          "coachText": "Trade queens only after checking the resulting pawn ending. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ke5.",
+          "coachText": "Trade queens only after checking the resulting pawn ending. Step to e5, keeping the king active while the position settles.\n\nPlay Ke5.",
           "acceptedMoves": [
             "d6e5",
             "c6c7",
@@ -3560,7 +3560,7 @@
           "moveUci": "d2c3",
           "fenBefore": "2q1k3/8/8/Q1P5/8/8/3K4/8 w - - 0 1",
           "fenAfter": "2q1k3/8/8/Q1P5/8/2K5/8/8 b - - 1 1",
-          "coachText": "Alright, Queen and Pawn vs Queen. Two queens and one extra pawn: otherwise known as checking season, with a small chance of promotion somewhere in the distance. Trade queens only after checking the resulting pawn ending. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Kc3.",
+          "coachText": "Alright, Queen and Pawn vs Queen. Two queens and one extra pawn: otherwise known as checking season, with a small chance of promotion somewhere in the distance. Trade queens only after checking the resulting pawn ending. Step to c3, tucking the king away from queen checks before anything else happens.\n\nPlay Kc3.",
           "acceptedMoves": [
             "d2c3",
             "a5a1",
@@ -3847,7 +3847,7 @@
           "moveUci": "b4a4",
           "fenBefore": "8/3k4/8/2P5/1K6/8/8/8 w - - 0 9",
           "fenAfter": "8/3k4/8/2P5/K7/8/8/8 b - - 1 9",
-          "coachText": "Shield the king from checks while keeping the pawn\u2019s promotion threat alive. Bring the king closer; endgames are much easier when the strongest short-range piece actually joins in.\n\nPlay Ka4.",
+          "coachText": "Shield the king from checks while keeping the pawn\u2019s promotion threat alive. Slip to a4, out of range of a check along the fourth rank.\n\nPlay Ka4.",
           "acceptedMoves": [
             "b4a4",
             "b4a3",
