@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { LEARN_MOVES_PER_STAGE, lessonStageBreakMoves } from './lessonStages';
 import type { Course } from './types';
 
 const courseDir = resolve(process.cwd(), 'static/courses');
@@ -18,6 +19,17 @@ const BANNED_FILLER = [
 ];
 
 describe('course coach text', () => {
+  it('keeps every long lesson in manageable Learn stages', () => {
+    for (const course of courses) {
+      for (const line of course.lines) {
+        const learnerMoves = line.mainLine.filter((step) => step.mover === 'white').length;
+        const boundaries = [0, ...lessonStageBreakMoves(learnerMoves), learnerMoves];
+        const stageLengths = boundaries.slice(1).map((end, index) => end - boundaries[index]);
+        expect(Math.max(...stageLengths), `${course.id}/${line.id}`).toBeLessThanOrEqual(LEARN_MOVES_PER_STAGE);
+      }
+    }
+  });
+
   it('introduces every lesson with a concise, position-specific plan', () => {
     for (const course of courses) {
       for (const line of course.lines) {
