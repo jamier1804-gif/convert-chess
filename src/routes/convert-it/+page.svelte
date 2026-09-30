@@ -1125,8 +1125,9 @@
       width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
       order: 1; min-width: 0; touch-action: none; overflow-anchor: none;
     }
-    .ci-board-row { height: auto; }
-    .ci-eval-bar-wrap { display: none; }
+    .ci-board-row { height: auto; gap: 8px; }
+    .ci-eval-bar-wrap { width: 26px; gap: 4px; }
+    .ci-eval-bar-cp { font-size: 0.62rem; }
     .arena-panel {
       height: var(--mobile-panel-height);
       max-height: var(--mobile-panel-height);
