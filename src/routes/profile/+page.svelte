@@ -420,10 +420,23 @@
         {#if due.length}
           <div class="eg-callout">
             <span class="eg-callout-v">
-              Your biggest endgame {due.length === 1 ? 'weakness is' : 'weaknesses are'}
+              From your ConvertChess play history, your biggest endgame {due.length === 1 ? 'weakness is' : 'weaknesses are'}
               <strong>{joinWithAnd(due.map((c) => CONCEPT_INFO[c].label))}</strong>.
               Play this personalised training pack to improve {due.length === 1 ? 'it' : 'them'}.
             </span>
+            <div class="eg-weak-stats">
+              {#each due as c (c)}
+                {@const s = endgameStats.find((x) => x.concept === c)}
+                <div class="eg-weak-stat-row">
+                  <span class="eg-weak-stat-label">{CONCEPT_INFO[c].label}</span>
+                  {#if s && s.enoughData && s.accuracy !== null}
+                    <span class="eg-weak-stat-val">{s.accuracy}% correct <span class="eg-weak-stat-n">· {s.attempts} attempts</span></span>
+                  {:else}
+                    <span class="eg-weak-stat-val eg-weak-stat-pending">gathering data…</span>
+                  {/if}
+                </div>
+              {/each}
+            </div>
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
             <div class="eg-course-links">
               {#each due as c (c)}
@@ -436,7 +449,8 @@
         {:else if $isPremium}
           <div class="eg-callout">
             <span class="eg-callout-v">
-              Your biggest endgame weakness is <strong>{endgameWeakestStat.label}</strong> ({endgameWeakestStat.accuracy}%).
+              From your ConvertChess play history, your biggest endgame weakness is <strong>{endgameWeakestStat.label}</strong>
+              — {endgameWeakestStat.accuracy}% correct over {endgameWeakestStat.attempts} attempts.
               Play this personalised training pack to improve it.
             </span>
             <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
@@ -802,6 +816,16 @@
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; line-height: 1.55; }
   .eg-callout-v strong { color: #fff; }
+  .eg-weak-stats {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 10px 12px; border-radius: 9px;
+    background: #100f0d; border: 1px solid #232220;
+  }
+  .eg-weak-stat-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .eg-weak-stat-label { font-size: 0.8rem; font-weight: 700; color: #cfcfcf; }
+  .eg-weak-stat-val { font-size: 0.8rem; font-weight: 800; color: #fb923c; white-space: nowrap; }
+  .eg-weak-stat-n { font-size: 0.72rem; font-weight: 600; color: #7a776f; }
+  .eg-weak-stat-pending { color: #7a776f; font-weight: 600; font-style: italic; }
   .eg-course-cta {
     text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
     background: #fb923c; color: #1a0f00; font-size: 0.82rem; font-weight: 900;
