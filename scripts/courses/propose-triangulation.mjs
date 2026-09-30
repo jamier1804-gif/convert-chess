@@ -18,6 +18,7 @@ import { setTablebaseBackend, tablebase, saveTbCache, tbStats, quitTablebase } f
 import { makeRanker } from './lib/stockfish.mjs';
 import { buildGenericLine } from './mainline.mjs';
 import { placementOf, mirrorPlacement } from './lib/lineSearch.mjs';
+import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 
 setTablebaseBackend('local');
 
