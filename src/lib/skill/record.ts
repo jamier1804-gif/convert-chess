@@ -35,10 +35,13 @@ export interface SkillAttemptInput {
   /** Specific course technique represented by this position, when known. */
   concept?: EndgameConcept | null;
   responseMs?: number | null;
+  /** Review packs update their cadence once at pack completion, not once per drill. */
+  updateReviewSchedule?: boolean;
 }
 
 export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void> {
   if (!browser) return;
+  const { updateReviewSchedule = true, ...payload } = input;
   const correct = input.correct ?? (typeof input.answer === 'boolean' ? input.answer : undefined);
   recordLocalDiagnosticAttempt({
     gameKey: input.gameKey,
@@ -47,7 +50,7 @@ export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void
     concept: input.concept,
     correct,
   });
-  if (input.concept && typeof correct === 'boolean') {
+  if (updateReviewSchedule && input.concept && typeof correct === 'boolean') {
     recordReviewOutcome(input.concept, correct);
   }
   try {
@@ -59,7 +62,7 @@ export async function recordSkillAttempt(input: SkillAttemptInput): Promise<void
     await fetch('/api/skill-attempts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify(input),
+      body: JSON.stringify(payload),
       keepalive: true,
     });
   } catch {

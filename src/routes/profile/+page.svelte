@@ -2,8 +2,8 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
-  import { reviewSchedule, dueConcepts } from '$lib/training/spacedRepetition';
-  import { CONCEPT_INFO } from '$lib/endgame/concepts';
+  import { reviewSchedule, dueConcepts, isDue } from '$lib/training/spacedRepetition';
+  import { CONCEPT_INFO, asEndgameConcept } from '$lib/endgame/concepts';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium } from '$lib/stores/tier';
@@ -37,7 +37,6 @@
   }
   let endgameStats: TechniqueStat[] = [];
   let endgameWeakest: string | null = null;
-  let endgameMinAttempts = 5;
   let endgameLoaded = false;
 
   $: endgameWeakestStat = endgameStats.find((c) => c.concept === endgameWeakest) ?? null;
@@ -49,11 +48,17 @@
     return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
   }
 
+  function reviewPackCompleted(concept: string): boolean {
+    const key = asEndgameConcept(concept);
+    if (!key) return false;
+    const schedule = $reviewSchedule[key];
+    return !!schedule?.lastPackCompletedAt && !isDue(schedule);
+  }
+
   function loadLocalEndgameStats() {
     const d = readLocalDiagnostics();
     endgameStats = d.concepts;
     endgameWeakest = d.weakestConcept;
-    endgameMinAttempts = d.conceptMinAttempts;
     endgameLoaded = true;
   }
 
@@ -64,7 +69,6 @@
       const d = await res.json();
       endgameStats = Array.isArray(d?.concepts) ? d.concepts : [];
       endgameWeakest = d?.weakestConcept ?? null;
-      endgameMinAttempts = d?.conceptMinAttempts ?? 5;
     } catch { /* offline — leave empty */ }
     endgameLoaded = true;
   }
@@ -331,17 +335,27 @@
           {#if $currentUser}
             <div class="privacy-setting">
               <div>
-                <strong>Public leaderboard profile</strong>
-                <p>Off by default. Turn this on to publish your display name, chess-piece avatar and arcade scores. Never use your real name if you want to stay private.</p>
+                <strong>Leaderboard privacy</strong>
+                <p>
+                  {#if $leaderboardOptIn}
+                    Your display name, avatar and arcade scores are currently visible to everyone.
+                  {:else}
+                    Your profile is private. Your display name, avatar and scores are not published.
+                  {/if}
+                </p>
               </div>
-              <label class="privacy-switch">
-                <input
-                  type="checkbox"
-                  checked={$leaderboardOptIn}
-                  on:change={(e) => leaderboardOptIn.set((e.currentTarget as HTMLInputElement).checked)}
-                />
-                <span>{$leaderboardOptIn ? 'Public' : 'Private'}</span>
-              </label>
+              <div class="privacy-control">
+                <span class:public={$leaderboardOptIn} class="privacy-status">
+                  {$leaderboardOptIn ? '◉ Public' : '🔒 Private'}
+                </span>
+                <button
+                  class="privacy-action"
+                  class:make-private={$leaderboardOptIn}
+                  on:click={() => leaderboardOptIn.set(!$leaderboardOptIn)}
+                >
+                  {$leaderboardOptIn ? 'Make profile private' : 'Publish leaderboard profile'}
+                </button>
+              </div>
             </div>
           {/if}
           <div class="preferences-heading">
@@ -420,23 +434,9 @@
         {#if due.length}
           <div class="eg-callout">
             <span class="eg-callout-v">
-              From your ConvertChess play history, your biggest endgame {due.length === 1 ? 'weakness is' : 'weaknesses are'}
-              <strong>{joinWithAnd(due.map((c) => CONCEPT_INFO[c].label))}</strong>.
-              Play this personalised training pack to improve {due.length === 1 ? 'it' : 'them'}.
+              Practise <strong>{joinWithAnd(due.map((c) => CONCEPT_INFO[c].label))}</strong>
+              with a personalised training pack.
             </span>
-            <div class="eg-weak-stats">
-              {#each due as c (c)}
-                {@const s = endgameStats.find((x) => x.concept === c)}
-                <div class="eg-weak-stat-row">
-                  <span class="eg-weak-stat-label">{CONCEPT_INFO[c].label}</span>
-                  {#if s && s.enoughData && s.accuracy !== null}
-                    <span class="eg-weak-stat-val">{s.accuracy}% correct <span class="eg-weak-stat-n">· {s.attempts} attempts</span></span>
-                  {:else}
-                    <span class="eg-weak-stat-val eg-weak-stat-pending">gathering data…</span>
-                  {/if}
-                </div>
-              {/each}
-            </div>
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
             <div class="eg-course-links">
               {#each due as c (c)}
@@ -448,12 +448,17 @@
           <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
         {:else if $isPremium}
           <div class="eg-callout">
-            <span class="eg-callout-v">
-              From your ConvertChess play history, your biggest endgame weakness is <strong>{endgameWeakestStat.label}</strong>
-              — {endgameWeakestStat.accuracy}% correct over {endgameWeakestStat.attempts} attempts.
-              Play this personalised training pack to improve it.
-            </span>
-            <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
+            {#if reviewPackCompleted(endgameWeakestStat.concept)}
+              <div class="eg-completed">
+                <span class="eg-completed-check" aria-hidden="true">✓</span>
+                <span><strong>{endgameWeakestStat.label}</strong> training pack completed</span>
+              </div>
+            {:else}
+              <span class="eg-callout-v">
+                Practise <strong>{endgameWeakestStat.label}</strong> with a personalised training pack.
+              </span>
+              <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
+            {/if}
             <div class="eg-course-links">
               <a href="/courses/{endgameWeakestStat.courseId}">{endgameWeakestStat.courseTitle} course →</a>
             </div>
@@ -794,8 +799,19 @@
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
-  .privacy-switch { display: flex; align-items: center; gap: 7px; color: #aaa79f; font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-  .privacy-switch input { accent-color: #44cc44; width: 17px; height: 17px; }
+  .privacy-control { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+  .privacy-status {
+    color: #aaa79f; background: #11110f; border: 1px solid #2a2926; border-radius: 999px;
+    padding: 4px 9px; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+  }
+  .privacy-status.public { color: #66dc84; border-color: rgba(67,199,106,0.4); background: rgba(67,199,106,0.08); }
+  .privacy-action {
+    border: 1px solid #43c76a; border-radius: 8px; background: rgba(67,199,106,0.08); color: #65db83;
+    padding: 8px 11px; font: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .privacy-action:hover { background: rgba(67,199,106,0.15); }
+  .privacy-action.make-private { border-color: #3a3935; background: #151513; color: #c7c4bc; }
+  .privacy-action.make-private:hover { border-color: #5a5750; background: #1b1a17; }
   .preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #d2cfc7; font-size: 0.8rem; font-weight: 800; }
   .preferences-heading small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
   .appearance-inline { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }
@@ -816,16 +832,16 @@
   }
   .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; line-height: 1.55; }
   .eg-callout-v strong { color: #fff; }
-  .eg-weak-stats {
-    display: flex; flex-direction: column; gap: 6px;
-    padding: 10px 12px; border-radius: 9px;
-    background: #100f0d; border: 1px solid #232220;
+  .eg-completed {
+    display: flex; align-items: center; gap: 10px; color: #dff8e5;
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(67,199,106,0.09); border: 1px solid rgba(67,199,106,0.32);
+    font-size: 0.86rem;
   }
-  .eg-weak-stat-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .eg-weak-stat-label { font-size: 0.8rem; font-weight: 700; color: #cfcfcf; }
-  .eg-weak-stat-val { font-size: 0.8rem; font-weight: 800; color: #fb923c; white-space: nowrap; }
-  .eg-weak-stat-n { font-size: 0.72rem; font-weight: 600; color: #7a776f; }
-  .eg-weak-stat-pending { color: #7a776f; font-weight: 600; font-style: italic; }
+  .eg-completed-check {
+    display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px;
+    border-radius: 50%; background: #43c76a; color: #06140a; font-weight: 950;
+  }
   .eg-course-cta {
     text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
     background: #fb923c; color: #1a0f00; font-size: 0.82rem; font-weight: 900;
@@ -965,6 +981,9 @@
     .streak-big { font-size: 2.4rem; letter-spacing: -1px; }
     .id-name { font-size: 1.4rem; }
     .piece-toggle { flex-wrap: wrap; }
+    .privacy-setting { flex-direction: column; }
+    .privacy-control { align-items: flex-start; width: 100%; }
+    .privacy-action { white-space: normal; text-align: left; }
   }
 
 </style>

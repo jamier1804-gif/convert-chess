@@ -23,6 +23,7 @@ const SCHEMA_VERSION = 1;
 /** Box intervals in days: how long until the next review after landing on
  *  this box. Index 0 = just enrolled / just got it wrong. */
 export const BOX_INTERVALS_DAYS = [1, 3, 7, 16, 35, 90] as const;
+export const REVIEW_PACK_SIZE = 4;
 const MAX_BOX = BOX_INTERVALS_DAYS.length - 1;
 
 /** Box a concept must reach, with a correct rep there, before it's eligible
@@ -33,6 +34,7 @@ export interface ConceptSchedule {
   box: number;
   dueAt: string;
   lastReviewedAt: string | null;
+  lastPackCompletedAt?: string | null;
   enrolledAt: string;
 }
 
@@ -125,6 +127,41 @@ export function recordReviewOutcome(concept: EndgameConcept, correct: boolean): 
     return { ...map, [concept]: next };
   });
   return result;
+}
+
+/**
+ * A review pack is one scheduling event, even though it contains several
+ * drills. Advancing after every drill lets a single sitting skip several
+ * intervals, so the box changes only once when the finite pack is finished.
+ */
+export function reviewPackBox(box: number, correct: number, attempts: number): number {
+  if (attempts <= 0) return Math.max(0, Math.min(MAX_BOX, box));
+  return correct / attempts >= 0.75 ? Math.min(MAX_BOX, box + 1) : 0;
+}
+
+export function recordReviewPackOutcome(
+  concepts: readonly EndgameConcept[],
+  correct: number,
+  attempts: number,
+): void {
+  if (!concepts.length || attempts <= 0) return;
+  const now = new Date().toISOString();
+  store.update((map) => {
+    const next = { ...map };
+    for (const concept of concepts) {
+      const cur = next[concept];
+      if (!cur) continue;
+      const box = reviewPackBox(cur.box, correct, attempts);
+      next[concept] = {
+        ...cur,
+        box,
+        dueAt: dueAtForBox(box),
+        lastReviewedAt: now,
+        lastPackCompletedAt: now,
+      };
+    }
+    return next;
+  });
 }
 
 export function isDue(schedule: ConceptSchedule, now = new Date()): boolean {

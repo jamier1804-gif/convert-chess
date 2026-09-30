@@ -12,6 +12,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
   import { Chess } from 'chess.js';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
@@ -28,10 +29,9 @@
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { recordSkillAttempt } from '$lib/skill/record';
-  import { readLocalDiagnostics } from '$lib/skill/diagnostics';
   import { loadPools, loadPoolsForConcepts, createStream, KIND_LABEL, KIND_PROMPT, type Drill } from '$lib/training/drills';
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
-  import { reviewSchedule, BOX_INTERVALS_DAYS } from '$lib/training/spacedRepetition';
+  import { REVIEW_PACK_SIZE, recordReviewPackOutcome } from '$lib/training/spacedRepetition';
   import { celebratePersonalBest } from '$lib/confetti';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -42,7 +42,7 @@
   const STILL_WINNING_CP = 150;
   const ACCENT = '#43c76a';
 
-  type Phase = 'lobby' | 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
+  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
 
   const category: EndgameCategory =
     asEndgameCategory(get(page).url.searchParams.get('category')) ?? 'rook';
@@ -57,35 +57,7 @@
   const isReview = reviewConcepts.length > 0;
   const reviewLabel = reviewConcepts.map((c) => CONCEPT_INFO[c].label).join(', ');
 
-  let phase: Phase = isReview ? 'lobby' : 'loading';
-
-  interface LobbyConceptInfo {
-    concept: EndgameConcept;
-    label: string;
-    accuracy: number | null;
-    attempts: number;
-    intervalDays: number;
-    nextIntervalDays: number;
-  }
-
-  function buildLobbyInfo(): LobbyConceptInfo[] {
-    const diagnostics = readLocalDiagnostics();
-    const schedule = get(reviewSchedule);
-    return reviewConcepts.map((concept) => {
-      const stat = diagnostics.concepts.find((c) => c.concept === concept);
-      const box = schedule[concept]?.box ?? 0;
-      return {
-        concept,
-        label: CONCEPT_INFO[concept].label,
-        accuracy: stat?.accuracy ?? null,
-        attempts: stat?.attempts ?? 0,
-        intervalDays: BOX_INTERVALS_DAYS[box],
-        nextIntervalDays: BOX_INTERVALS_DAYS[Math.min(BOX_INTERVALS_DAYS.length - 1, box + 1)],
-      };
-    });
-  }
-
-  const lobbyInfo = isReview ? buildLobbyInfo() : [];
+  let phase: Phase = 'loading';
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -114,6 +86,7 @@
   let sessionCorrect = 0;
   let streak = 0;
   let bestStreak = 0;
+  let reviewPackSaved = false;
 
   const since = 'anon';
   $: bar = masteryFor($mastery, category, since);
@@ -124,7 +97,23 @@
 
   /* ───────────────────────────── drill lifecycle ────────────────────────── */
 
+  async function finishReviewPack() {
+    if (!isReview || reviewPackSaved) return;
+    reviewPackSaved = true;
+    recordReviewPackOutcome(reviewConcepts, sessionCorrect, sessionAttempts);
+    track('train_review_pack_completed', {
+      reviewConcepts,
+      correct: sessionCorrect,
+      attempts: sessionAttempts,
+    });
+    await goto('/profile?review=complete');
+  }
+
   function nextDrill() {
+    if (isReview && sessionAttempts >= REVIEW_PACK_SIZE) {
+      void finishReviewPack();
+      return;
+    }
     const s = ++seq;
     const d = stream?.next() ?? null;
     if (!d) { phase = 'empty'; return; }
@@ -273,6 +262,7 @@
         correct,
         category: classifyEndgame(drill.fen),
         concept: drill.concept,
+        updateReviewSchedule: !isReview,
       });
     }
 
@@ -550,9 +540,7 @@
 
   /* ───────────────────────────── mount ──────────────────────────────────── */
 
-  // Mounts the board (which only renders once we're past the lobby) and
-  // loads the drill pool. Called straight from onMount for a normal
-  // category session; for a review session it waits for "Start review".
+  // Mount the board and load the requested drill pool immediately.
   async function beginSession() {
     phase = 'loading';
     await tick();
@@ -572,9 +560,7 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineReady = false; });
 
-    if (!isReview) await beginSession();
-    // Review sessions stay on the 'lobby' phase until the player clicks
-    // through — see the lobby markup below.
+    await beginSession();
   });
 
   onDestroy(() => { seq++; engine.destroy(); });
@@ -613,36 +599,6 @@
         <a class="empty-cta" href="/">Back to training →</a>
       </div>
     </div>
-  {:else if phase === 'lobby'}
-    <div class="wrap">
-      <div class="lobby">
-        <span class="lobby-eyebrow">Review session</span>
-        <h1>Time to revisit {reviewLabel}</h1>
-        <p class="lobby-intro">
-          You've been missing these — a short set of reps, not a full session.
-        </p>
-
-        <div class="lobby-concepts">
-          {#each lobbyInfo as c (c.concept)}
-            <div class="lobby-concept">
-              <div class="lobby-concept-head">
-                <span class="lobby-concept-label">{c.label}</span>
-                {#if c.accuracy != null}
-                  <span class="lobby-concept-stat">{c.accuracy}% ({c.attempts} attempts)</span>
-                {/if}
-              </div>
-              <p class="lobby-concept-cadence">
-                Due every {c.intervalDays === 1 ? 'day' : `${c.intervalDays}d`} right now — get it right and that
-                stretches to {c.nextIntervalDays}d, miss it and it resets to daily. Tapers off once mastered.
-              </p>
-            </div>
-          {/each}
-        </div>
-
-        <button class="btn btn-primary lobby-start" on:click={beginSession}>Start review →</button>
-        <a class="lobby-skip" href="/">Not now — back to training</a>
-      </div>
-    </div>
   {:else}
     <div class="arena-grid">
       <div class="arena-board-container">
@@ -662,7 +618,7 @@
           <div class="mastery">
             <div class="m-top">
               <span class="m-label">Review: {reviewLabel}</span>
-              <span class="m-count">{sessionCorrect} / {sessionAttempts}</span>
+              <span class="m-count">{sessionAttempts} / {REVIEW_PACK_SIZE}</span>
             </div>
           </div>
         {:else}
@@ -713,7 +669,9 @@
             <a class="btn btn-primary" href="/">Back to training →</a>
             <button class="btn btn-ghost" on:click={nextDrill}>Keep drilling</button>
           {:else}
-            <button class="btn btn-primary" on:click={nextDrill}>Next drill →</button>
+            <button class="btn btn-primary" on:click={nextDrill}>
+              {isReview && sessionAttempts >= REVIEW_PACK_SIZE ? 'Finish review →' : 'Next drill →'}
+            </button>
             <p class="kbd-hint">or press Enter</p>
           {/if}
 
@@ -763,33 +721,6 @@
     display: inline-block; background: #43c76a; color: #06140a; font-weight: 800;
     text-decoration: none; padding: 11px 20px; border-radius: 12px;
   }
-
-  .lobby {
-    max-width: 56ch; margin: 8vh auto 0; display: flex; flex-direction: column; gap: 18px;
-  }
-  .lobby-eyebrow {
-    font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
-    color: #43c76a;
-  }
-  .lobby h1 { font-size: 1.7rem; font-weight: 900; color: #f2f0ec; margin: 0; }
-  .lobby-intro { color: #9a978f; line-height: 1.6; margin: 0; font-size: 0.92rem; }
-
-  .lobby-concepts { display: flex; flex-direction: column; gap: 12px; }
-  .lobby-concept {
-    padding: 14px 16px; border-radius: 12px; background: #161512; border: 1px solid #262421;
-  }
-  .lobby-concept-head {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  }
-  .lobby-concept-label { font-size: 0.95rem; font-weight: 800; color: #f2f0ec; }
-  .lobby-concept-stat { font-size: 0.78rem; font-weight: 700; color: #ff8f7b; white-space: nowrap; }
-  .lobby-concept-cadence { margin: 8px 0 0; font-size: 0.82rem; color: #9a978f; line-height: 1.55; }
-
-  .lobby-start { margin-top: 4px; }
-  .lobby-skip {
-    display: block; text-align: center; color: #6f6c66; font-size: 0.85rem; text-decoration: none;
-  }
-  .lobby-skip:hover { color: #9a978f; }
 
   /* Same arena shell as every other mode. */
   .arena-grid {
