@@ -3,9 +3,9 @@
  *
  * Builds static/pools/hold-the-draw-pool.json for the Hold the Draw arcade
  * mode — the mirror image of Convert It's pool. Convert It mines positions
- * you're winning and must finish; this mines positions that LOOK lost but
- * are objectively a draw, and that only stay drawn if the defender finds a
- * narrow sequence of accurate moves.
+ * you're winning and must finish; this mines materially or visually difficult
+ * positions that are objectively drawn, and that only stay drawn if the
+ * defender finds a narrow sequence of accurate moves.
  *
  * DESIGN (why this is cheap enough to run overnight, not for a week):
  *   Every accepted position is verified against a tablebase, so "is this
@@ -20,16 +20,15 @@
  *   1. Objectively drawn for the side to move (tablebase verdict "draw").
  *      Also verified for the attacker-to-move position one ply earlier,
  *      when the source provides one.
- *   2. It has to LOOK lost: either the shallow eval reads worse than
- *      -1.0 for the defender, OR the defender is down at least a clean
- *      pawn of material. (A modern NNUE already evaluates a bare KPK /
- *      Philidor draw as 0.00 even at low depth, so a pure shallow-eval
- *      gate would reject every simple ending — but a human down a pawn
- *      still reads it as lost, which is the instructional point.)
- *   3. Narrow draw: 1-3 legal defender moves hold and every other move
- *      loses.
+ *   2. It has to present a real defensive burden: either the shallow eval
+ *      reads worse than -1.0 for the defender, OR the defender is down at
+ *      least a clean pawn of material. The stored signal must not be
+ *      presented to users as a literal engine evaluation when it came from
+ *      material deficit.
+ *   3. Narrow draw: only a handful of legal defender moves hold and every
+ *      other move loses (up to five in selected rook endings).
  *   4. Non-trivial: walking the optimal line, the defender must make at
- *      least MIN_ACCURATE (6) moves that are each still "1-3 moves hold"
+ *      least MIN_ACCURATE (6) moves that each still require narrow defence
  *      before the position settles into an easy draw.
  *   5. Material total in [MIN_PIECES, MAX_PIECES].
  *
@@ -149,6 +148,8 @@ const MAX_PIECES = SYZYGY_PATH ? 5 : 7;
 const PLY_LO = 24;               // ignore the opening when mining games
 const CHECKPOINT_EVERY = 400;    // games
 const TB_MIN_INTERVAL_MS = 70;  // polite rate limit for the Lichess API
+const TB_CACHE_VERSION = 2;
+const CHECKPOINT_VERSION = 2;
 
 const TABLEBASE_URL = 'https://tablebase.lichess.ovh/standard';
 
@@ -295,7 +296,15 @@ function makeEngine(path) {
 // as 'win' (the attacker is now winning).
 let tbCache = Object.create(null);
 if (!FRESH && existsSync(TB_CACHE_PATH)) {
-  try { tbCache = JSON.parse(readFileSync(TB_CACHE_PATH, 'utf-8')); } catch { tbCache = Object.create(null); }
+  try {
+    const stored = JSON.parse(readFileSync(TB_CACHE_PATH, 'utf-8'));
+    // Older flat caches have no provenance/version and have previously kept
+    // stale WDL verdicts alive across generator fixes. Invalidate them rather
+    // than trusting an exactness claim we can no longer establish.
+    tbCache = stored?.version === TB_CACHE_VERSION && stored.positions
+      ? stored.positions
+      : Object.create(null);
+  } catch { tbCache = Object.create(null); }
 }
 let tbLast = 0;
 let tbHits = 0;
@@ -405,7 +414,9 @@ async function tablebase(fen) {
 }
 
 function saveTbCache() {
-  try { writeFileSync(TB_CACHE_PATH, JSON.stringify(tbCache)); } catch { /* ignore */ }
+  try {
+    writeFileSync(TB_CACHE_PATH, JSON.stringify({ version: TB_CACHE_VERSION, positions: tbCache }));
+  } catch { /* ignore */ }
 }
 
 // ── board helpers ────────────────────────────────────────────────────────
@@ -473,6 +484,30 @@ function fenAfter(fen, uci) {
     const c = new Chess(fen);
     const mv = c.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci.length >= 5 ? uci[4] : 'q' });
     return mv ? c.fen() : null;
+  } catch {
+    return null;
+  }
+}
+
+const positionKey = (fen) => fen.split(' ').slice(0, 4).join(' ');
+
+// Recover the real game move connecting a predecessor to the verified root.
+// Returning null unless the transition is unique prevents the live app from
+// improvising a different, potentially non-drawing opening position.
+function findOpeningMove(preFen, rootFen) {
+  if (!preFen) return null;
+  try {
+    const target = positionKey(rootFen);
+    const matches = [];
+    const chess = new Chess(preFen);
+    for (const move of chess.moves({ verbose: true })) {
+      const child = new Chess(preFen);
+      child.move(move);
+      if (positionKey(child.fen()) === target) {
+        matches.push(move.from + move.to + (move.promotion || ''));
+      }
+    }
+    return matches.length === 1 ? matches[0] : null;
   } catch {
     return null;
   }
@@ -594,6 +629,8 @@ async function verify(engine, fen, preFen, sourceUrl) {
     if (!pre) return reject('tb-miss-pre');
     if (pre.category !== 'draw') return reject('pre-not-drawn');
   }
+  const openingMove = findOpeningMove(preFen, fen);
+  if (preFen && !openingMove) return reject('pre-transition-mismatch');
 
   // Criterion 3: narrow draw. The ceiling is archetype-dependent — see
   // maxSaversFor / ROOK_ARCHETYPES.
@@ -623,7 +660,7 @@ async function verify(engine, fen, preFen, sourceUrl) {
 
   // Criterion 4: non-trivial depth. Walk the optimal line — defender plays
   // the first saving move, attacker plays the tablebase-best try — and
-  // count how many defender turns are still "1-3 moves hold" before the
+  // count how many defender turns still require narrow defence before the
   // position settles.
   const accurateRaw = await countAccurateMoves(fen, saverCap);
   if (accurateRaw < MIN_ACCURATE) return reject('too-shallow');
@@ -644,6 +681,7 @@ async function verify(engine, fen, preFen, sourceUrl) {
     // gave us a bare position (seed grid / study) and the mode should
     // just start the player defending immediately.
     preFen: preFen && preFen.split(' ')[1] === 'b' ? preFen : null,
+    opening_move: openingMove,
     shallow_eval: shallow,
     deep_eval: 0,
     saving_moves: savers,
@@ -868,10 +906,17 @@ function loadCheckpoint() {
   }
   try {
     const c = JSON.parse(readFileSync(CKPT_PATH, 'utf-8'));
+    if (c?.version !== CHECKPOINT_VERSION) {
+      return { gamesScanned: 0, accepted: [], seenPlacements: [], studyDone: false };
+    }
+    const accepted = dedupeAccepted(c.accepted ?? []);
     return {
       gamesScanned: c.gamesScanned ?? 0,
-      accepted: c.accepted ?? [],
-      seenPlacements: c.seenPlacements ?? [],
+      accepted,
+      seenPlacements: [...new Set([
+        ...(c.seenPlacements ?? []),
+        ...accepted.map((entry) => entry.fen.split(' ')[0]),
+      ])],
       studyDone: c.studyDone ?? false,
     };
   } catch {
@@ -879,8 +924,17 @@ function loadCheckpoint() {
   }
 }
 
+function dedupeAccepted(entries) {
+  const unique = new Map();
+  for (const entry of entries) {
+    const key = positionKey(entry.fen);
+    if (!unique.has(key)) unique.set(key, entry);
+  }
+  return [...unique.values()];
+}
+
 function writeOutput(accepted) {
-  const withIds = accepted.map((e, i) => ({ id: `${e.archetype}-${i}`, ...e }));
+  const withIds = dedupeAccepted(accepted).map((e, i) => ({ id: `${e.archetype}-${i}`, ...e }));
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeFileSync(OUT_PATH, JSON.stringify(withIds));
 }
@@ -890,6 +944,7 @@ function saveCheckpoint(state) {
     writeFileSync(
       CKPT_PATH,
       JSON.stringify({
+        version: CHECKPOINT_VERSION,
         gamesScanned: state.gamesScanned,
         accepted: state.accepted,
         seenPlacements: [...state.seen],

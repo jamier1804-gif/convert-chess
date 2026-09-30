@@ -29,6 +29,8 @@
     pickRoundOrder,
     pickFromPool,
     availableTypes,
+    chooseDrawPreservingMove,
+    positionKey,
     computeHoldRoundScore,
     computeRatingDelta,
     type HoldType,
@@ -60,7 +62,7 @@
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
 
-  interface RoundResult { type: HoldType; outcome: HoldOutcome; score: number; inaccuracies: number; }
+  interface RoundResult { type: HoldType; outcome: HoldOutcome; score: number; }
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -93,7 +95,6 @@
   let roundContentId: string | null = null;
   let roundCategory: EndgameCategory | null = null;
   let moveCount = 0;
-  let inaccuracies = 0;
   let roundStartMs = 0;
   let elapsedMs = 0;
   let boardLocked = false;
@@ -247,7 +248,7 @@
     const picked = pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
     if (!picked) return;
     if (currentType !== roundToken) return;
-    const { fen, preFen, savingMoves } = picked;
+    const { fen, preFen, openingMove, savingMoves } = picked;
     roundContentId = picked.id;
     roundCategory = classifyEndgame(fen);
     liveSavingMoves = savingMoves;
@@ -258,7 +259,6 @@
     engine.cancelPremove();
     exitAnalysisMode();
     moveCount = 0;
-    inaccuracies = 0;
     roundOutcome = null;
     crackMoveSan = null;
     crackHeldSans = [];
@@ -268,31 +268,29 @@
 
     // When the entry carries a real one-ply-earlier position, open with
     // the attacker's move already on the board so the player lands on a
-    // position where the winning side has just pressed — the threat is
+    // position where the attacking side has just pressed — the threat is
     // legible instead of static. Entries without a predecessor (seed grid
     // / study positions) start the player defending from `fen` directly.
     let openingApplied = false;
-    if (preFen) {
+    if (preFen && openingMove) {
       engine.loadFen(preFen);
       engine.syncBoard();
       engine.lockBoard();
       boardLocked = true;
       awaitingOpeningMove = true;
-      if (stockfish) {
-        try {
-          const opening = await chooseAttackerMove(preFen, stockfish, { movetimeMs: 500, probeMovetimeMs: 200 });
-          if (opening.uci) {
-            const from = opening.uci.slice(0, 2);
-            const to = opening.uci.slice(2, 4);
-            const promotion = opening.uci.length >= 5 ? opening.uci[4] : 'q';
-            if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
-              engine.syncBoard([from as any, to as any]);
-              playMoveSound(preFen, from, to, promotion);
-              openingApplied = true;
-              await new Promise((resolve) => setTimeout(resolve, 600));
-            }
-          }
-        } catch { /* fall through */ }
+      try {
+        const from = openingMove.slice(0, 2);
+        const to = openingMove.slice(2, 4);
+        const promotion = openingMove.length >= 5 ? openingMove[4] : 'q';
+        if (engine.applyMoveToGame(from, to, promotion)
+            && positionKey(engine.getFen()) === positionKey(fen)) {
+          engine.syncBoard([from as any, to as any]);
+          playMoveSound(preFen, from, to, promotion);
+          openingApplied = true;
+          await new Promise((resolve) => setTimeout(resolve, 600));
+        }
+      } catch {
+        /* fall through to the verified root below */
       }
       if (currentType !== roundToken) return;
     }
@@ -519,8 +517,8 @@
 
     // Judge the player's move at the position it was made from (defender to
     // move): the tablebase lists every legal move's verdict. A move that
-    // isn't one of the drawing moves lost the draw; a drawing move that
-    // isn't the tablebase's first-listed (best) defence is an inaccuracy.
+    // isn't one of the drawing moves lost the draw. Every drawing move is
+    // accepted equally; tablebase ordering is not a quality grade.
     const tbBefore = await getTablebaseAll(fenBeforePlayerMove).catch(() => null);
     if (tbBefore && tbBefore.category === 'draw' && tbBefore.moves.length) {
       const savers = tbBefore.moves.filter((m) => m.category === 'draw');
@@ -532,7 +530,6 @@
         finishRound('cracked');
         return;
       }
-      if (savers.length >= 2 && savers[0].uci !== playerUci) inaccuracies += 1;
       // Trivial-draw hold: nothing left to test.
       if (pieceCount(fenAfterPlayer) <= TRIVIAL_PIECE_COUNT || savers.length >= TRIVIAL_SAVER_COUNT) {
         finishRound('held');
@@ -554,32 +551,58 @@
     try {
       reply = await chooseAttackerMove(fenAfterPlayer, stockfish, { movetimeMs: 650, probeMovetimeMs: 240 });
     } catch {
-      if (phase === 'playing') { unlockForPlayer(); }
+      // Do not hand the player control of Black when the engine fails on
+      // Black's turn. Treat the technical failure as a successful hold.
+      if (phase === 'playing') finishRound('held');
       return;
     }
     if (phase !== 'playing' || engine.getFen() !== fenAfterPlayer) return;
 
-    if (reply.uci) {
-      const from = reply.uci.slice(0, 2);
-      const to = reply.uci.slice(2, 4);
-      const promotion = reply.uci.length >= 5 ? reply.uci[4] : 'q';
-      const replySan = playUciOnScratch(fenAfterPlayer, reply.uci)?.san ?? '';
-      if (engine.applyMoveToGame(from, to, promotion)) {
-        engine.syncBoard([from as any, to as any]);
-        playMoveSound(fenAfterPlayer, from, to, promotion);
-        roundHistory = [...roundHistory, { san: replySan, uci: reply.uci }];
-        roundHistoryFens = [...roundHistoryFens, engine.getFen()];
-        if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis); finishRound('cracked'); return; }
-        if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
-      }
+    // A heuristic engine may prefer a move that accidentally gives the
+    // defender a win. Keep its preference only when the tablebase confirms
+    // that move preserves the draw; otherwise use the first exact drawing
+    // move. If the lookup is unavailable, a legal attacker move from a drawn
+    // root can only preserve the draw or improve the defender's result.
+    const attackerTb = await getTablebaseAll(fenAfterPlayer).catch(() => null);
+    if (attackerTb?.category === 'win') {
+      recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis);
+      finishRound('cracked');
+      return;
     }
+    if (attackerTb?.category === 'loss') {
+      finishRound('held');
+      return;
+    }
+    const verifiedReply = attackerTb
+      ? chooseDrawPreservingMove(attackerTb.category, attackerTb.moves, reply.uci)
+      : reply.uci;
+
+    if (!verifiedReply) {
+      finishRound('held');
+      return;
+    }
+
+    const from = verifiedReply.slice(0, 2);
+    const to = verifiedReply.slice(2, 4);
+    const promotion = verifiedReply.length >= 5 ? verifiedReply[4] : 'q';
+    const replySan = playUciOnScratch(fenAfterPlayer, verifiedReply)?.san ?? '';
+    if (!engine.applyMoveToGame(from, to, promotion)) {
+      finishRound('held');
+      return;
+    }
+    engine.syncBoard([from as any, to as any]);
+    playMoveSound(fenAfterPlayer, from, to, promotion);
+    roundHistory = [...roundHistory, { san: replySan, uci: verifiedReply }];
+    roundHistoryFens = [...roundHistoryFens, engine.getFen()];
+    if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis); finishRound('cracked'); return; }
+    if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
 
     // Player is to move again. If the engine's reply has left a bare,
     // settled draw, bank the hold now rather than grinding on.
     const fenForPlayer = engine.getFen();
     if (pieceCount(fenForPlayer) <= TRIVIAL_PIECE_COUNT) {
       const saversNow = await countSavers(fenForPlayer);
-      if (saversNow < 0 || saversNow >= TRIVIAL_SAVER_COUNT) { finishRound('held'); return; }
+      if (saversNow >= TRIVIAL_SAVER_COUNT) { finishRound('held'); return; }
     }
 
     unlockForPlayer();
@@ -607,10 +630,10 @@
 
   function finishRound(outcome: HoldOutcome) {
     clearLiveTimer();
-    const score = computeHoldRoundScore(outcome, inaccuracies, roundDifficulty);
+    const score = computeHoldRoundScore(outcome, roundDifficulty);
     roundOutcome = outcome;
     lastRoundScore = score;
-    roundResults = [...roundResults, { type: currentType!, outcome, score, inaccuracies }];
+    roundResults = [...roundResults, { type: currentType!, outcome, score }];
     totalScore += score;
 
     const held = outcome !== 'cracked';
@@ -654,21 +677,19 @@
   function saveStat() {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('hold-the-draw-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, heldCount: 0, totalInaccuracies: 0, byType: {} };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, heldCount: 0, byType: {} };
     st.runsPlayed = (st.runsPlayed ?? 0) + 1;
     const isBest = totalScore > (st.bestScore ?? 0);
     isNewBest = isBest && totalScore > 0;
     if (isBest) st.bestScore = totalScore;
 
     const heldRounds = roundResults.filter((r) => r.outcome !== 'cracked').length;
-    const totalInacc = roundResults.reduce((a, r) => a + r.inaccuracies, 0);
 
     // Per-archetype hold rate, so the stats page can show which defensive
     // archetype (fortress, wrong bishop, opposition...) actually cracks the
     // player, not just an aggregate best-run number.
     st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
     st.heldCount = (st.heldCount ?? 0) + heldRounds;
-    st.totalInaccuracies = (st.totalInaccuracies ?? 0) + totalInacc;
     st.byType = st.byType ?? {};
     for (const r of roundResults) {
       const bucket = st.byType[r.type] ?? { held: 0, total: 0 };
@@ -681,7 +702,7 @@
     bestScore = st.bestScore;
     recordModeScore('hold-the-draw', totalScore);
 
-    const delta = computeRatingDelta(heldRounds, totalInacc);
+    const delta = computeRatingDelta(heldRounds);
     if (delta !== 0) addRatingGain(delta);
     if (isBest && totalScore > 0) celebratePersonalBest();
   }
@@ -720,9 +741,9 @@
 
 <svelte:head>
   <title>Hold the Draw — ConvertChess</title>
-  <meta name="description" content="A tablebase-verified draw that looks lost. Defend it against Stockfish without cracking." />
+  <meta name="description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
   <meta property="og:title" content="Hold the Draw — ConvertChess" />
-  <meta property="og:description" content="A tablebase-verified draw that looks lost. Defend it against Stockfish without cracking." />
+  <meta property="og:description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
 </svelte:head>
 
 <div class="page-container">
@@ -777,10 +798,10 @@
 
       {#if phase === 'lobby'}
         <p class="ci-intro">
-          Every position is objectively a draw — and every one looks lost.
-          You're the defending side against a real Stockfish that isn't just
-          playing "best moves", it's steering for the line where you're most
-          likely to go wrong. Only one to three moves hold each time. Find
+          Every position is objectively a draw, verified by the endgame
+          tablebase. You're the defending side against Stockfish, and its
+          replies stay inside the drawing line while making your defence as
+          difficult as possible. Usually only a handful of moves hold. Find
           them.
         </p>
 
@@ -803,11 +824,8 @@
             <div class="ci-clock-track">
               <div class="ci-clock-fill" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} style="width: {clockPct}%"></div>
             </div>
-            {#if inaccuracies > 0}
-              <div class="htd-inacc">{inaccuracies} inaccurac{inaccuracies === 1 ? 'y' : 'ies'}</div>
-            {/if}
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'The winning side moves first…' : 'Stockfish is pressing…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Stockfish is pressing…'}</div>
             {/if}
           </div>
         {:else if phase === 'round-end' && currentConfig}
@@ -859,7 +877,6 @@
         { label: 'Score', value: String(totalScore), sub: 'total points' },
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
         { label: 'Held', value: `${heldCount}/${ROUNDS}`, sub: 'rounds' },
-        { label: 'Inaccuracies', value: String(roundResults.reduce((a, r) => a + r.inaccuracies, 0)), sub: 'leaked' },
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
@@ -910,7 +927,6 @@
 
   .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .ci-move-count { font-size: 0.8rem; color: #9a978f; }
-  .htd-inacc { font-size: 0.78rem; color: #f5c542; font-weight: 700; }
 
   .ci-clock-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
   .ci-clock-icon { width: 44px; height: 44px; color: #5a584f; transition: color 0.2s; }

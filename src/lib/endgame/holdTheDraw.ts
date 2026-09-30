@@ -2,16 +2,15 @@
 //
 // The mirror image of Convert It. Convert It hands you a position you're
 // winning and asks you to finish the job; Hold the Draw hands you a
-// position that *looks* lost — a shallow eval reads worse than -1 for you
-// — but is objectively a draw, and asks you to hold it against a real
-// Stockfish playing the winning side and actively trying to make you go
-// wrong.
+// position where the defender is materially worse or close to a familiar
+// losing pattern, but which is objectively a draw. The player must preserve
+// that exact result against an attacker that keeps posing problems.
 //
 // Positions come from a static pool built offline by
 // scripts/generate-hold-the-draw-pool.mjs: every entry is <=7 pieces and
 // verified against the Syzygy/Lichess tablebase (objectively drawn for the
-// defender), confirmed to look lost at depth 10, confirmed to have a
-// NARROW draw (only 1-3 defender moves hold, the rest lose) and to need at
+// defender), confirmed to have a narrow draw (only a handful of defender
+// moves hold, the rest lose) and to need at
 // least 6 accurate moves before it becomes a trivial draw. The defender is
 // always normalised to White in the stored FEN, so the player always plays
 // White — same simplification Convert It makes.
@@ -22,6 +21,8 @@
 // later, slower deep-search pass can add them without a code change, but
 // the live round order only ever draws from archetypes actually present
 // in the shipped pool (see pickRoundOrder).
+
+import { Chess } from 'chess.js';
 
 export type HoldType =
   | 'philidor_rook_defence'
@@ -142,20 +143,24 @@ export interface HoldPoolEntry {
   fen: string;
   // Black-to-move position one ply earlier; the live app plays the
   // attacker's verified opening move from here before handing over
-  // control, so the player lands on a position where the winning side
+  // control, so the player lands on a position where the attacking side
   // has just pressed. null for entries with no natural predecessor (seed
   // grid / study positions) — the mode then starts the player defending
   // from `fen` directly.
   preFen: string | null;
-  // Depth-10 eval from the DEFENDER's point of view (negative = looks bad
-  // for the defender). Always < -100 by construction — this is the "it
-  // looks lost" number.
+  // The exact move connecting preFen to fen. The live mode must replay this
+  // verified transition rather than asking a heuristic engine to choose a
+  // different position on the fly.
+  opening_move: string | null;
+  // Legacy generation signal. For material-down positions this may be a
+  // material-deficit proxy rather than a literal engine evaluation; it is
+  // retained for pool compatibility and is not shown as an engine score.
   shallow_eval: number;
   // The objective eval. 0 for a tablebase-verified draw; a small cp value
   // from a deep search for the (not-yet-mined) >7-piece archetypes.
   deep_eval: number;
-  // UCI moves that, from `fen`, preserve the draw. 1-3 by construction —
-  // every other legal move loses.
+  // UCI moves that, from `fen`, preserve the draw. Usually 1-3; selected
+  // rook endings allow up to 5. Every other legal move loses.
   saving_moves: string[];
   drawn_by: 'tablebase' | 'deep_search';
   // How many accurate defender moves are needed before the position
@@ -175,6 +180,7 @@ export interface ValidatedHoldPosition {
   fen: string;
   playerColor: 'white';
   preFen: string | null;
+  openingMove: string | null;
   shallowEval: number;
   deepEval: number;
   savingMoves: string[];
@@ -209,6 +215,7 @@ export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHo
     fen: entry.fen,
     playerColor: 'white',
     preFen: entry.preFen,
+    openingMove: entry.opening_move,
     shallowEval: entry.shallow_eval,
     deepEval: entry.deep_eval,
     savingMoves: entry.saving_moves,
@@ -220,6 +227,45 @@ export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHo
   };
 }
 
+/** Compare positions while ignoring clocks, which change after every move. */
+export function positionKey(fen: string): string {
+  return fen.split(' ').slice(0, 4).join(' ');
+}
+
+/** Find the unique legal move connecting a predecessor to its verified root. */
+export function findOpeningMove(preFen: string, rootFen: string): string | null {
+  try {
+    const target = positionKey(rootFen);
+    const matches: string[] = [];
+    const chess = new Chess(preFen);
+    for (const move of chess.moves({ verbose: true })) {
+      const child = new Chess(preFen);
+      child.move(move);
+      if (positionKey(child.fen()) === target) {
+        matches.push(move.from + move.to + (move.promotion ?? ''));
+      }
+    }
+    return matches.length === 1 ? matches[0] : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Keep an automated attacker inside the exact drawing envelope. Engine
+ * preference is only a tie-break between tablebase-drawing moves.
+ */
+export function chooseDrawPreservingMove(
+  rootCategory: string | null | undefined,
+  moves: Array<{ uci: string; category: string }>,
+  preferredUci: string | null | undefined,
+): string | null {
+  if (rootCategory !== 'draw') return null;
+  const drawing = moves.filter((move) => move.category === 'draw');
+  if (!drawing.length) return null;
+  return drawing.some((move) => move.uci === preferredUci) ? preferredUci! : drawing[0].uci;
+}
+
 // The archetypes actually represented in a loaded pool, in HoldType
 // declaration order — what pickRoundOrder should draw from.
 export function availableTypes(pool: HoldPoolEntry[]): HoldType[] {
@@ -229,30 +275,27 @@ export function availableTypes(pool: HoldPoolEntry[]): HoldType[] {
 
 export type HoldOutcome = 'held' | 'cracked' | 'timeout' | 'moveCap';
 
-// Held rounds score on cleanliness: a full-marks hold is the difficulty-
+// Held rounds score on result: a full-marks hold is the difficulty-
 // scaled base (HELD_BASE_MIN at the easiest accepted entry, HELD_BASE_MAX
 // at the hardest — same idea as Convert It scaling its time/move bonus by
 // each position's own calibrated difficulty, so a lucky easy draw doesn't
 // cap out the leaderboard the same as a genuinely hard one held cleanly).
-// Each inaccuracy (a move that shoved the eval toward the losing bound
-// without quite crossing it) costs INACCURACY_PENALTY, floored so a
-// scrappy hold still clearly beats a cracked one. A cracked round — the
-// eval left the drawing bounds after one of the player's moves — is a
+// Tablebase-drawing moves are all equally valid; their API ordering is not
+// a quality ranking and therefore must not create an "inaccuracy" penalty.
+// A cracked round — the objective result left the drawing bounds — is a
 // flat zero, same "no grinding a position you've already lost" rule
 // Convert It uses. timeout / moveCap with the draw still intact score as
 // a (slightly discounted) hold: surviving the budget IS the win condition.
 export const HELD_BASE_MIN = 70;
 export const HELD_BASE_MAX = 130;
-export const INACCURACY_PENALTY = 18;
 export const HELD_FLOOR = 40;
 const BUDGET_EXPIRY_DISCOUNT = 15;
 
-export function computeHoldRoundScore(outcome: HoldOutcome, inaccuracies: number, difficulty: number): number {
+export function computeHoldRoundScore(outcome: HoldOutcome, difficulty: number): number {
   if (outcome === 'cracked') return 0;
   const base = HELD_BASE_MIN + Math.max(0, Math.min(1, difficulty)) * (HELD_BASE_MAX - HELD_BASE_MIN);
-  const penalty = Math.max(0, inaccuracies) * INACCURACY_PENALTY;
   const discount = outcome === 'held' ? 0 : BUDGET_EXPIRY_DISCOUNT;
-  return Math.max(HELD_FLOOR, Math.round(base - penalty - discount));
+  return Math.max(HELD_FLOOR, Math.round(base - discount));
 }
 
 // Signed rating delta for a completed 5-round run. Must be able to go
@@ -260,7 +303,7 @@ export function computeHoldRoundScore(outcome: HoldOutcome, inaccuracies: number
 // add any (Convert It only ever adds, which is fine for a "how fast did
 // you convert" score but wrong for a defensive skill check). Centred so
 // holding 3 of 5 cleanly is roughly neutral.
-export function computeRatingDelta(heldRounds: number, totalInaccuracies: number): number {
-  const raw = (heldRounds - 3) * 14 - totalInaccuracies * 3;
+export function computeRatingDelta(heldRounds: number): number {
+  const raw = (heldRounds - 3) * 14;
   return Math.max(-40, Math.min(40, Math.round(raw)));
 }

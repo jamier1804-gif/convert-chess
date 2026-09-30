@@ -13,6 +13,9 @@ import {
   pickRoundOrder,
   pickFromPool,
   availableTypes,
+  chooseDrawPreservingMove,
+  findOpeningMove,
+  positionKey,
   computeHoldRoundScore,
   computeRatingDelta,
   HELD_BASE_MIN,
@@ -106,41 +109,55 @@ describe('pickFromPool / availableTypes', () => {
 
 describe('computeHoldRoundScore', () => {
   it('a clean hold is full marks (difficulty-scaled); a cracked round is zero', () => {
-    expect(computeHoldRoundScore('held', 0, 0)).toBe(HELD_BASE_MIN);
-    expect(computeHoldRoundScore('held', 0, 1)).toBe(HELD_BASE_MAX);
-    expect(computeHoldRoundScore('cracked', 0, 0.5)).toBe(0);
-    expect(computeHoldRoundScore('cracked', 5, 0.5)).toBe(0);
+    expect(computeHoldRoundScore('held', 0)).toBe(HELD_BASE_MIN);
+    expect(computeHoldRoundScore('held', 1)).toBe(HELD_BASE_MAX);
+    expect(computeHoldRoundScore('cracked', 0.5)).toBe(0);
   });
 
   it('a harder position scores more than an easier one held equally cleanly', () => {
-    expect(computeHoldRoundScore('held', 0, 0.9)).toBeGreaterThan(computeHoldRoundScore('held', 0, 0.1));
-  });
-
-  it('inaccuracies cost points but never below the floor', () => {
-    expect(computeHoldRoundScore('held', 1, 0.5)).toBeLessThan(computeHoldRoundScore('held', 0, 0.5));
-    expect(computeHoldRoundScore('held', 10, 0.5)).toBe(HELD_FLOOR);
+    expect(computeHoldRoundScore('held', 0.9)).toBeGreaterThan(computeHoldRoundScore('held', 0.1));
   });
 
   it('timeout / moveCap holds score below a clean hold but above the floor gap', () => {
-    expect(computeHoldRoundScore('timeout', 0, 0.5)).toBeLessThan(computeHoldRoundScore('held', 0, 0.5));
-    expect(computeHoldRoundScore('moveCap', 0, 0.5)).toBeGreaterThanOrEqual(HELD_FLOOR);
+    expect(computeHoldRoundScore('timeout', 0.5)).toBeLessThan(computeHoldRoundScore('held', 0.5));
+    expect(computeHoldRoundScore('moveCap', 0.5)).toBeGreaterThanOrEqual(HELD_FLOOR);
   });
 });
 
 describe('computeRatingDelta', () => {
   it('goes negative on a bad run', () => {
-    expect(computeRatingDelta(0, 4)).toBeLessThan(0);
-    expect(computeRatingDelta(1, 6)).toBeLessThan(0);
+    expect(computeRatingDelta(0)).toBeLessThan(0);
+    expect(computeRatingDelta(1)).toBeLessThan(0);
   });
 
   it('is roughly neutral at 3/5 clean and positive on a strong run', () => {
-    expect(Math.abs(computeRatingDelta(3, 0))).toBeLessThanOrEqual(5);
-    expect(computeRatingDelta(5, 0)).toBeGreaterThan(0);
+    expect(Math.abs(computeRatingDelta(3))).toBeLessThanOrEqual(5);
+    expect(computeRatingDelta(5)).toBeGreaterThan(0);
   });
 
   it('is clamped to +/-40', () => {
-    expect(computeRatingDelta(5, 0)).toBeLessThanOrEqual(40);
-    expect(computeRatingDelta(0, 50)).toBe(-40);
+    expect(computeRatingDelta(5)).toBeLessThanOrEqual(40);
+    expect(computeRatingDelta(0)).toBe(-40);
+  });
+});
+
+describe('draw integrity helpers', () => {
+  it('replays the exact transition into the verified root', () => {
+    const pre = '8/8/p7/2pK4/1kP5/1P6/8/8 b - - 0 1';
+    const root = '8/8/p7/2pK4/2P5/1k6/8/8 w - - 0 1';
+    expect(findOpeningMove(pre, root)).toBe('b4b3');
+  });
+
+  it('uses engine preference only when it preserves the exact draw', () => {
+    const moves = [
+      { uci: 'a1a2', category: 'draw' },
+      { uci: 'a1b1', category: 'win' },
+      { uci: 'a1b2', category: 'draw' },
+    ];
+    expect(chooseDrawPreservingMove('draw', moves, 'a1b1')).toBe('a1a2');
+    expect(chooseDrawPreservingMove('draw', moves, 'a1a1')).toBe('a1a2');
+    expect(chooseDrawPreservingMove('draw', moves, 'a1b2')).toBe('a1b2');
+    expect(chooseDrawPreservingMove('win', moves, 'a1a2')).toBeNull();
   });
 });
 
@@ -171,6 +188,9 @@ describe('static/pools/hold-the-draw-pool.json (shipped pool)', () => {
       if (e.preFen !== null) {
         expect(e.preFen.split(' ')).toHaveLength(6);
         expect(e.preFen.split(' ')[1]).toBe('b'); // predecessor is the attacker to move
+        expect(e.opening_move).toBe(findOpeningMove(e.preFen, e.fen));
+      } else {
+        expect(e.opening_move).toBeNull();
       }
       expect(Array.isArray(e.saving_moves)).toBe(true);
       expect(e.saving_moves.length).toBeGreaterThanOrEqual(1);
@@ -194,6 +214,11 @@ describe('static/pools/hold-the-draw-pool.json (shipped pool)', () => {
     const ids = pool.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it('contains no duplicate starting positions', () => {
+    const positions = pool.map((e) => positionKey(e.fen));
+    expect(new Set(positions).size).toBe(positions.length);
+  });
 });
 
 function mkEntry(id: string, archetype: HoldType, difficulty: number): HoldPoolEntry {
@@ -202,6 +227,7 @@ function mkEntry(id: string, archetype: HoldType, difficulty: number): HoldPoolE
     archetype,
     fen: `${id}-fen`,
     preFen: `${id}-pre`,
+    opening_move: null,
     shallow_eval: -180,
     deep_eval: 0,
     saving_moves: ['e1e2'],

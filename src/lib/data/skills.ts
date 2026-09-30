@@ -84,7 +84,7 @@ const ACCENT = {
 //   Mate Rush        — mate a lone king; the technique everything else assumes
 //   Endgame Puzzle Rush — solve mixed endgames against the clock
 //   Convert It       — convert a winning position vs a real engine
-//   Hold the Draw    — defend a drawn position (harder: only 1–3 moves hold)
+//   Hold the Draw    — defend a drawn position (harder: only a few moves hold)
 //   Safe or Blunder? — judge a move; a meta-skill that needs the rest first
 export const GAMES: GameDef[] = [
   {
@@ -180,18 +180,18 @@ export const GAMES: GameDef[] = [
     key: 'hold-the-draw',
     name: 'Hold the Draw',
     route: '/hold-the-draw',
-    objective: "It looks lost. It's a draw. Hold it.",
+    objective: "It looks grim. It's a draw. Hold it.",
     format: '5 rounds · defensive',
     rules: [
-      'Every position is objectively drawn — verified against the endgame tablebase — but a shallow engine eval reads it as clearly losing for you.',
-      "You defend against full-strength Stockfish playing the attacking side — it steers toward the line where you're most likely to go wrong.",
-      'Only 1–3 moves hold each turn; every other legal move loses. Play a losing move and the round ends there, with the saving move shown.',
-      'Survive the move and time budget with the draw intact to bank the round. Five endgame archetypes, scored on rounds held and inaccuracies leaked.',
+      'Every starting position is objectively drawn — verified against the endgame tablebase — even though the material or pattern may look grim.',
+      "You defend against full-strength Stockfish playing the attacking side; its moves are constrained to keep the position objectively drawn.",
+      'Usually only a handful of moves hold. Play a move that loses the draw and the round ends there, with a saving move shown.',
+      'Survive the move and time budget with the draw intact to bank the round. Five defensive endgame archetypes, scored on rounds held.',
     ],
     accent: ACCENT.blue,
     icon: ICONS.shield,
     description:
-      "The eval says lost; the tablebase says draw. Hold it against the engine.",
+      "The position looks grim; the tablebase says draw. Hold it against the engine.",
     available: true,
     producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
     gameType: 'competitive',
