@@ -24,10 +24,8 @@
   <url><loc>https://convertchess.com/courses/opposition-key-squares</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://convertchess.com/courses/square-of-the-pawn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/triangulation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/outflanking</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/rook-pawn-exception</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/breakthrough</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/trade-or-dont-trade</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/cutting-off-the-king</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://convertchess.com/courses/rook-behind-the-passed-pawn</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/lucena-position</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -39,14 +37,8 @@
   <url><loc>https://convertchess.com/courses/bishop-vs-pawns</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/wrong-bishop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/opposite-bishops</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/bishop-vs-knight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/minor-piece-pawn-vs-minor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/queen-vs-pawn-7th</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://convertchess.com/courses/queen-vs-rook</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/courses/stalemate-perpetual</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/queen-pawn-vs-queen</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/rook-vs-bishop</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://convertchess.com/courses/rook-vs-knight</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/endgames/lucena-position</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://convertchess.com/endgames/philidor-position</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>

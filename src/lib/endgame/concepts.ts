@@ -85,16 +85,16 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Practise checking patterns and the fortress exceptions near promotion.',
   },
   'queen-vs-rook': {
-    label: 'Queen versus rook', courseId: 'queen-vs-rook', courseTitle: 'Queen vs Rook',
-    reason: 'Learn how to drive the king to the edge without allowing stalemate tricks.',
+    label: 'Queen versus rook', courseId: 'basic-checkmates', courseTitle: 'Basic Checkmates',
+    reason: 'Reinforce queen-and-king coordination before returning to this conversion pattern.',
   },
   'queen-coordination': {
-    label: 'Queen mating technique', courseId: 'queen-vs-rook', courseTitle: 'Queen vs Rook',
-    reason: 'Sharpen queen-and-king coordination before taking on a defending rook.',
+    label: 'Queen mating technique', courseId: 'basic-checkmates', courseTitle: 'Basic Checkmates',
+    reason: 'Sharpen queen-and-king coordination and practise finishing without stalemate.',
   },
   'rook-vs-knight': {
-    label: 'Rook versus knight', courseId: 'rook-vs-knight', courseTitle: 'Rook vs Knight',
-    reason: 'Learn how the rook and king exploit a knight that lacks stable squares.',
+    label: 'Rook versus knight', courseId: 'basic-checkmates', courseTitle: 'Basic Checkmates',
+    reason: 'Reinforce rook-and-king coordination before returning to this conversion pattern.',
   },
   'stalemate-resources': {
     label: 'Stalemate and fortress resources', courseId: 'stalemate-perpetual', courseTitle: 'Stalemate and Perpetual Resources',

@@ -3,7 +3,7 @@
   const STEPS: Step[] = [
     {
       n: '01',
-      title: '27 guided courses',
+      title: '19 guided courses',
       body: "Learn the endgame techniques that actually decide games — pawn endings, rook endings, the Lucena and Philidor positions, minor-piece endings, and more — one step at a time.",
       href: '/#courses',
       linkLabel: 'See the courses',

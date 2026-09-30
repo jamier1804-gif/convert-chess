@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Course, TracksFile } from "./types";
@@ -9,6 +9,16 @@ const tracks = JSON.parse(
 ) as TracksFile;
 
 describe("homepage course summaries", () => {
+  it("lists every shipped course exactly once", () => {
+    const listed = tracks.tracks.flatMap((track) => track.courses.map((course) => course.id)).sort();
+    const shipped = readdirSync(resolve(root, "static/courses"))
+      .filter((filename) => filename.endsWith(".json"))
+      .map((filename) => filename.replace(/\.json$/, ""))
+      .sort();
+
+    expect(listed).toEqual(shipped);
+  });
+
   for (const track of tracks.tracks) {
     for (const listing of track.courses.filter((course) => course.available)) {
       it(`matches the full ${listing.id} course`, () => {

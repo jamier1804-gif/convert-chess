@@ -77,7 +77,7 @@
   });
 
   const FEATURES = [
-    'The complete 27-course path from basic checkmates to defensive fortresses',
+    'The complete 19-course path from basic checkmates to defensive fortresses',
     'Guided lessons, unguided course tests, and engine-backed practice',
     'Personalised training packs built from your weakest endgame categories',
     'Unlimited runs across all five pressure-training modes',
@@ -107,7 +107,7 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Master practical chess endgames with the complete 27-course learning path, engine tests, and technique-level progress. 7 days free." />
+  <meta name="description" content="Master practical chess endgames with the complete 19-course learning path, engine tests, and technique-level progress. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
   <meta property="og:description" content="The complete guided path for mastering practical chess endgames." />
 </svelte:head>

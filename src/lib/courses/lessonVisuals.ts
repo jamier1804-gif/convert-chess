@@ -327,41 +327,6 @@ function bishopKnightMateVisuals(line: Line, step: MainLineStep): LessonVisuals 
   };
 }
 
-function queenVsRookVisuals(step: MainLineStep): LessonVisuals | null {
-  const rook = piecesFromFen(step.fenBefore).find((piece) => piece.piece === 'r')?.square;
-  const defendingKing = piecesFromFen(step.fenAfter).find((piece) => piece.piece === 'k')?.square;
-  if (!rook || !defendingKing) return null;
-
-  const game = new Chess(step.fenAfter);
-  const kingFile = fileIndex(defendingKing);
-  const kingRank = Number(defendingKing[1]);
-  const controlledEscapes: Square[] = [];
-  for (let df = -1; df <= 1; df += 1) {
-    for (let dr = -1; dr <= 1; dr += 1) {
-      if (df === 0 && dr === 0) continue;
-      const nextFile = kingFile + df;
-      const nextRank = kingRank + dr;
-      if (nextFile < 0 || nextFile > 7 || nextRank < 1 || nextRank > 8) continue;
-      const candidate = square(nextFile, nextRank);
-      if (candidate !== rook && game.isAttacked(candidate as Parameters<Chess['isAttacked']>[0], 'w')) {
-        controlledEscapes.push({ square: candidate, brush: 'b', fill: true });
-      }
-    }
-  }
-
-  const tactic = skewerVisuals(step);
-  return {
-    arrows: tactic?.arrows ?? [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
-    squares: [
-      { square: rook, brush: 'y', fill: true },
-      ...controlledEscapes.sort((a, b) => a.square.localeCompare(b.square)),
-    ],
-    note: tactic
-      ? `Gold tracks the rook on ${rook}. Red shows the verified skewer, and blue marks nearby squares your pieces control.`
-      : `Gold tracks the rook on ${rook}, your target. Blue marks nearby squares your queen and king control after this move.`,
-  };
-}
-
 function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
   // Fires only on the ply that actually completes a triangulation loop —
   // checkpointId is set to 'triangulate' by scripts/courses/lib/
@@ -375,95 +340,6 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
     arrows: [{ orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' }],
     squares: [{ square: to, brush: 'y', fill: true }],
     note: `Gold marks ${to}: the king returns to the exact square it left two moves ago, handing Black the move.`,
-  };
-}
-
-// The classic key-square rule, recomputed fresh from THIS ply's own
-// fenBefore (never cached from the line's startFen, so it tracks the
-// pawn's actual rank as it advances mid-line): two ranks ahead of the
-// pawn while it hasn't crossed the board's halfway line (ranks 2-4), one
-// rank ahead once it has (ranks 5-7) — the three squares (one file either
-// side plus directly ahead, clipped to the board) that, once the
-// attacking king holds one, the defending king can never contest again.
-function keySquaresFor(pawnSquare: string): Set<string> {
-  const pawnFile = fileIndex(pawnSquare);
-  const pawnRank = Number(pawnSquare[1]);
-  const keyRank = Math.min(8, pawnRank + (pawnRank <= 4 ? 2 : 1));
-  const squares = new Set<string>();
-  for (const file of [pawnFile - 1, pawnFile, pawnFile + 1]) {
-    if (file >= 0 && file <= 7) squares.add(square(file, keyRank));
-  }
-  return squares;
-}
-
-function outflankingVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
-  const beforePieces = piecesFromFen(step.fenBefore);
-  const pawnBefore = beforePieces.find((piece) => piece.piece === 'P');
-
-  // The queening ply: mark the promotion square itself, independently of
-  // any file-distance widening (the outflank already happened earlier in
-  // the line) — this is the payoff the whole manoeuvre was for.
-  if (step.checkpointId === 'promote') {
-    const to = step.moveUci.slice(2, 4) as Square['square'];
-    return {
-      arrows: [{ orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' }],
-      squares: [{ square: to, brush: 'y', fill: true }],
-      note: `Gold marks ${to}: the pawn queens here — the payoff for going around the defending king.`,
-    };
-  }
-
-  const startPawn = piecesFromFen(line.startFen).find((piece) => piece.piece === 'P');
-  if (!startPawn) return null;
-  const pawnFile = fileIndex(startPawn.square);
-
-  // Fires only on the ply that actually widens the king's file-distance
-  // from the pawn's own file — checkpointId is set to 'outflank' by
-  // scripts/courses/lib/outflankingPedagogy.mjs only when that happened.
-  // Independently re-verified here from the FENs before drawing anything
-  // (never trusts the label alone), matching this file's rule against
-  // decoration: a mislabeled checkpoint can never make this draw an
-  // overlay for a move that didn't actually go around anything.
-  if (step.checkpointId === 'outflank') {
-    const afterPieces = piecesFromFen(step.fenAfter);
-    const kingBefore = beforePieces.find((piece) => piece.piece === 'K')?.square;
-    const kingAfter = afterPieces.find((piece) => piece.piece === 'K')?.square;
-    const blackKing = beforePieces.find((piece) => piece.piece === 'k')?.square;
-    if (!kingBefore || !kingAfter || !blackKing) return null;
-
-    const offsetBefore = Math.abs(fileIndex(kingBefore) - pawnFile);
-    const offsetAfter = Math.abs(fileIndex(kingAfter) - pawnFile);
-    if (offsetAfter <= offsetBefore) return null;
-
-    const landsOnKeySquare = pawnBefore && keySquaresFor(pawnBefore.square).has(kingAfter);
-    const note = landsOnKeySquare
-      ? `Gold marks ${kingAfter}: a key square the defending king can no longer reach, gained by going around Black's king on ${blackKing} instead of straight through it.`
-      : `Gold marks ${kingAfter}: the king is now ${offsetAfter} file${offsetAfter === 1 ? '' : 's'} wide of the pawn's own file, going around Black's king on ${blackKing} instead of straight through it.`;
-
-    return {
-      arrows: [{ orig: kingBefore, dest: kingAfter, brush: 'g' }],
-      squares: [{ square: kingAfter, brush: 'y', fill: true }],
-      note,
-    };
-  }
-
-  // Not the outflanking ply itself and not the promotion — still worth an
-  // overlay when this White king move lands on a genuine key square (the
-  // manoeuvre's actual destination, per the key-square rule above),
-  // mechanically re-verified from this ply's own pawn position rather
-  // than assumed. Every other move (plain approach shuffles, pawn
-  // pushes with no key-square arrival) gets no overlay, by design.
-  if (!pawnBefore) return null;
-  const kingBefore = beforePieces.find((piece) => piece.piece === 'K')?.square;
-  const afterPieces = piecesFromFen(step.fenAfter);
-  const kingAfter = afterPieces.find((piece) => piece.piece === 'K')?.square;
-  if (!kingBefore || !kingAfter || kingBefore === kingAfter) return null;
-  const keySquares = keySquaresFor(pawnBefore.square);
-  if (!keySquares.has(kingAfter)) return null;
-
-  return {
-    arrows: [{ orig: kingBefore, dest: kingAfter, brush: 'g' }],
-    squares: [{ square: kingAfter, brush: 'b', fill: true }],
-    note: `Blue marks ${kingAfter}: a key square for this pawn — the defending king can never push the White king off it again.`,
   };
 }
 
@@ -501,72 +377,6 @@ function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
     ],
     note: noteParts.join(' '),
   };
-}
-
-// True when Black's defending minor piece sits directly ahead of White's
-// pawn on the pawn's own file after this move — the literal, checkable "in
-// the way" blockade relationship that Minor Piece and Pawn vs Minor Piece's
-// drawn lines are built around. Recomputed fresh from fenAfter every call,
-// never trusted from checkpointId alone: checkpointId only says the ply is
-// in the course's 'hold' phase, not that this specific move is the one that
-// plants the piece on the block square (most 'hold' moves are king shuffles
-// or off-file repositioning, and get no overlay at all).
-function minorPieceBlockadeSquare(fenAfter: string): string | null {
-  const pieces = piecesFromFen(fenAfter);
-  const pawn = pieces.find((piece) => piece.piece === 'P');
-  const defender = pieces.find((piece) => piece.piece === 'n' || piece.piece === 'b');
-  if (!pawn || !defender) return null;
-  if (fileIndex(defender.square) !== fileIndex(pawn.square)) return null;
-  if (Number(defender.square[1]) <= Number(pawn.square[1])) return null;
-  return defender.square;
-}
-
-function minorPieceVsMinorVisuals(step: MainLineStep): LessonVisuals | null {
-  const arrow: Arrow = { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' };
-
-  // Win lines always open by capturing Black's undefended defending piece —
-  // verified per-line by minorPieceVsMinorPedagogy.mjs and re-checked here
-  // from the move itself before drawing anything. Mark the square the
-  // piece vanished from: from this point it is a bare king-and-pawn escort.
-  if (step.checkpointId === 'capture') {
-    const before = new Chess(step.fenBefore);
-    const move = before.move({
-      from: step.moveUci.slice(0, 2),
-      to: step.moveUci.slice(2, 4),
-      promotion: step.moveUci[4],
-    });
-    if (!move?.captured) return null;
-    return {
-      arrows: [arrow],
-      squares: [{ square: move.to, brush: 'y', fill: true }],
-      note: `Gold marks ${move.to}: the defending piece is captured, so this is now a plain king-and-pawn escort.`,
-    };
-  }
-
-  if (step.checkpointId === 'promote') {
-    const to = step.moveUci.slice(2, 4);
-    return {
-      arrows: [arrow],
-      squares: [{ square: to, brush: 'y', fill: true }],
-      note: `Gold marks ${to}: the pawn queens here.`,
-    };
-  }
-
-  // Draw lines: only draw when the defending piece has actually planted
-  // itself directly ahead of the pawn on the pawn's own file after this
-  // specific move — the mechanical blockade, not decoration for every
-  // shuffling king or piece move in the 'hold' phase.
-  if (step.checkpointId === 'hold' || step.checkpointId === 'coordinate') {
-    const blockSquare = minorPieceBlockadeSquare(step.fenAfter);
-    if (!blockSquare) return null;
-    return {
-      arrows: [arrow],
-      squares: [{ square: blockSquare, brush: 'b', fill: true }],
-      note: `Blue marks ${blockSquare}: Black's piece sits directly in front of the pawn, blocking its only path to promotion.`,
-    };
-  }
-
-  return null;
 }
 
 function rayBeyondKing(attacker: string, king: string): string[] {
@@ -622,12 +432,8 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== 'white') return null;
 
-  // Queen vs Rook combines its persistent target/control overlay with the
-  // generic skewer arrow when a move contains that verified tactic.
-  if (courseId === 'queen-vs-rook') return queenVsRookVisuals(step);
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
   if (courseId === 'triangulation') return triangulationVisuals(step);
-  if (courseId === 'outflanking') return outflankingVisuals(line, step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);
@@ -639,7 +445,6 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // keySquareVisuals for the extraction rules.
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
   if (courseId === 'bishop-knight-mate') return bishopKnightMateVisuals(line, step);
-  if (courseId === 'minor-piece-pawn-vs-minor') return minorPieceVsMinorVisuals(step);
   // Every White move gets the box + defending-king overlay, not just the
   // line's first move — the square shrinking (or the king's blue marker
   // creeping toward/away from it) each ply IS the lesson.

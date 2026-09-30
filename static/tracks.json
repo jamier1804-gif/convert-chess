@@ -74,24 +74,6 @@
           ]
         },
         {
-          "id": "outflanking",
-          "title": "Outflanking",
-          "description": "When the defending king holds the front door, go around the side instead.",
-          "available": true,
-          "startFen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
-          "lineIds": [
-            "level-1-what-outflanking-is",
-            "level-2-why-opposition-isnt-enough",
-            "level-3-the-first-side-step",
-            "level-4-go-around-not-forward",
-            "level-5-outflanking-to-reach-a-key-square",
-            "level-6-choose-the-correct-side",
-            "level-7-outflanking-vs-triangulation",
-            "level-8-outflanking-in-a-practical-pawn-ending",
-            "level-9-final-test-find-the-route"
-          ]
-        },
-        {
           "id": "rook-pawn-exception",
           "title": "The Rook Pawn Exception",
           "description": "Why a rook pawn breaks the normal opposition and key-square rules.",
@@ -131,35 +113,6 @@
             "f-g4-pawns-vs-f5-blocker-breakthrough-sa-15",
             "g-h4-pawns-vs-h5-blocker-breakthrough-sa-17",
             "d-e4-pawns-vs-e5-blocker-breakthrough-sa-10"
-          ]
-        },
-        {
-          "id": "trade-or-dont-trade",
-          "title": "Trade or Don't Trade",
-          "description": "When trading rooks into the pawn ending wins — and when it throws the win away.",
-          "available": true,
-          "startFen": "8/2k5/r7/8/8/1P6/R7/K7 w - - 0 1",
-          "lineIds": [
-            "b3-pawn-rooks-on-the-a-file-trading-wins-1",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-2",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-3",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-4",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-5",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-6",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-7",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-8",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-9",
-            "b3-pawn-rooks-on-the-a-file-trading-wins-10",
-            "f6-pawn-rooks-on-the-h-file-trading-thro-10",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-6",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-1",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-2",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-3",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-4",
-            "f5-pawn-rooks-on-the-h-file-trading-thro-5",
-            "f6-pawn-rooks-on-the-h-file-trading-thro-7",
-            "f6-pawn-rooks-on-the-h-file-trading-thro-8",
-            "f6-pawn-rooks-on-the-h-file-trading-thro-9"
           ]
         }
       ]
@@ -463,55 +416,6 @@
             "win-c4-pawn-bishops-b1-a1-kings-a2-b7-win-3",
             "win-c4-pawn-bishops-c2-b2-kings-a2-b7-win-4"
           ]
-        },
-        {
-          "id": "bishop-vs-knight",
-          "title": "Bishop vs Knight",
-          "description": "Compare matched pawn endings to see when a bishop or knight changes the result — and when an exposed piece simply gets captured.",
-          "available": true,
-          "startFen": "k7/8/b7/1K6/P7/2N5/8/8 w - - 0 1",
-          "lineIds": [
-            "a4-pawn-with-a-knight-this-wins-with-a-b-4",
-            "a4-pawn-with-a-knight-this-wins-with-a-b-1",
-            "a4-pawn-with-a-knight-this-wins-with-a-b-3",
-            "a4-pawn-with-a-bishop-this-wins-with-a-k-2",
-            "c4-pawn-with-a-knight-this-wins-with-a-b-5"
-          ]
-        },
-        {
-          "id": "minor-piece-pawn-vs-minor",
-          "title": "Minor Piece and Pawn vs Minor Piece",
-          "description": "Same-piece endings up one pawn: when the extra pawn converts, and when a blockade holds the draw.",
-          "available": true,
-          "startFen": "k7/2n5/8/1P1N4/8/1K6/8/8 w - - 0 1",
-          "lineIds": [
-            "knight-win-b5-pawn-knights-on-d5-c7-win-4",
-            "knight-win-b4-pawn-knights-on-d4-c6-win-1",
-            "knight-win-b4-pawn-knights-on-d4-c6-win-2",
-            "knight-win-b4-pawn-knights-on-d4-c6-win-3",
-            "knight-win-d4-pawn-knights-on-b4-c6-win-5",
-            "knight-win-d4-pawn-knights-on-b4-c6-win-6",
-            "knight-win-d4-pawn-knights-on-f4-e6-win-7",
-            "knight-draw-b4-pawn-knights-on-b2-b6-draw-1",
-            "knight-draw-b4-pawn-knights-on-b2-b6-draw-2",
-            "knight-draw-b4-pawn-knights-on-b2-b6-draw-3",
-            "knight-draw-b4-pawn-knights-on-b2-b6-draw-4",
-            "knight-draw-b4-pawn-knights-on-b2-b7-draw-5",
-            "knight-draw-b4-pawn-knights-on-b2-b7-draw-6",
-            "knight-draw-b4-pawn-knights-on-b2-a6-draw-7",
-            "knight-draw-b4-pawn-knights-on-b2-a6-draw-8",
-            "bishop-win-b4-pawn-bishops-on-d4-b6-win-2",
-            "bishop-win-b4-pawn-bishops-on-d4-b6-win-1",
-            "bishop-win-e4-pawn-bishops-on-g4-e6-win-3",
-            "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1",
-            "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-2",
-            "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-3",
-            "bishop-draw-b4-pawn-bishops-on-b2-b6-draw-4",
-            "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-5",
-            "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-6",
-            "bishop-draw-b4-pawn-bishops-on-b2-b7-draw-7",
-            "bishop-draw-b4-pawn-bishops-on-b2-c6-draw-8"
-          ]
         }
       ]
     },
@@ -550,20 +454,6 @@
           ]
         },
         {
-          "id": "queen-vs-rook",
-          "title": "Queen vs Rook",
-          "description": "Winning the rook against a lone king and rook — one of the longest basic techniques in chess.",
-          "available": true,
-          "startFen": "7Q/8/6k1/3K4/r7/8/8/8 w - - 0 1",
-          "lineIds": [
-            "rook-cut-off-from-its-king",
-            "rook-shielding-on-a-central-file",
-            "rook-far-from-both-kings",
-            "rook-defended-by-king-near-an-edge",
-            "rook-defended-by-king-centre-board"
-          ]
-        },
-        {
           "id": "stalemate-perpetual",
           "title": "Stalemate and Perpetual Resources",
           "description": "When hopeless material still draws — real perpetual-check and fortress resources.",
@@ -582,87 +472,6 @@
             "white-king-a1-rook-b2-vs-queen-b3-king-d-11",
             "white-king-a1-rook-a3-vs-queen-c2-king-d-12",
             "white-king-a1-rook-a2-vs-queen-b3-king-e-5"
-          ]
-        },
-        {
-          "id": "queen-pawn-vs-queen",
-          "title": "Queen and Pawn vs Queen",
-          "description": "Why an extra pawn with queens still on often isn't enough to win.",
-          "available": true,
-          "startFen": "2k5/2q5/8/Q1P5/8/8/1K6/8 w - - 0 1",
-          "lineIds": [
-            "draw-c5-pawn-queens-a5-c7-draw-1",
-            "draw-c5-pawn-queens-a5-c7-draw-2",
-            "draw-c5-pawn-queens-a5-c7-draw-3",
-            "draw-c5-pawn-queens-a5-c7-draw-4",
-            "draw-c5-pawn-queens-a5-c8-draw-5",
-            "draw-c5-pawn-queens-a5-c8-draw-6",
-            "draw-c5-pawn-queens-a5-c8-draw-7",
-            "draw-c5-pawn-queens-a5-c8-draw-8",
-            "draw-c5-pawn-queens-a5-a7-draw-9",
-            "draw-c5-pawn-queens-a5-e7-draw-10",
-            "win-c5-pawn-queens-a5-a7-win-1",
-            "win-c5-pawn-queens-e5-e7-win-2",
-            "win-d5-pawn-queens-d3-d2-win-5",
-            "win-e5-pawn-queens-g5-g7-win-8",
-            "win-d5-pawn-queens-d3-d2-win-6",
-            "win-e5-pawn-queens-e3-e2-win-10",
-            "win-e5-pawn-queens-g5-g7-win-9",
-            "win-d5-pawn-queens-b5-f7-win-3",
-            "win-d5-pawn-queens-f5-f7-win-4",
-            "win-d5-pawn-queens-c4-f7-win-7"
-          ]
-        },
-        {
-          "id": "rook-vs-bishop",
-          "title": "Rook vs Bishop",
-          "description": "The defensive draw the bishop usually holds — and the wrong-corner trap that loses it.",
-          "available": true,
-          "startFen": "k7/b7/2K5/8/8/8/8/R7 w - - 0 1",
-          "lineIds": [
-            "draw-defending-king-in-the-a8-corner-bishop-a-1",
-            "draw-defending-king-in-the-a8-corner-bishop-a-2",
-            "draw-defending-king-in-the-a8-corner-bishop-a-3",
-            "draw-defending-king-in-the-a8-corner-bishop-a-4",
-            "draw-defending-king-in-the-a8-corner-bishop-b-5",
-            "draw-defending-king-in-the-a8-corner-bishop-b-6",
-            "draw-defending-king-in-the-a8-corner-bishop-b-7",
-            "draw-defending-king-in-the-a8-corner-bishop-b-8",
-            "draw-defending-king-in-the-a8-corner-bishop-b-9",
-            "draw-defending-king-in-the-h8-corner-bishop-g-10",
-            "win-defending-king-in-the-a8-corner-bishop-b-1",
-            "win-defending-king-in-the-a8-corner-bishop-a-2",
-            "win-defending-king-in-the-a8-corner-bishop-a-3",
-            "win-defending-king-in-the-a8-corner-bishop-b-4"
-          ]
-        },
-        {
-          "id": "rook-vs-knight",
-          "title": "Rook vs Knight",
-          "description": "A draw when the knight stays close to its king — a loss the moment it gets cut off.",
-          "available": true,
-          "startFen": "8/8/8/3kn1K1/8/8/8/5R2 w - - 0 1",
-          "lineIds": [
-            "draw-king-d5-knight-e5-white-king-g5-rook-f1--1",
-            "draw-king-d5-knight-e5-white-king-g5-rook-b1--2",
-            "draw-king-d5-knight-e5-white-king-a5-rook-f1--3",
-            "draw-king-d5-knight-e5-white-king-a5-rook-b1--4",
-            "draw-king-d5-knight-e5-white-king-d8-rook-f1--5",
-            "draw-king-d5-knight-e5-white-king-d8-rook-b1--6",
-            "draw-king-d5-knight-e5-white-king-d2-rook-f1--7",
-            "draw-king-d5-knight-e5-white-king-d2-rook-b1--8",
-            "draw-king-d5-knight-c5-white-king-g5-rook-f1--9",
-            "draw-king-d5-knight-c5-white-king-g5-rook-b1--10",
-            "win-king-d5-knight-h5-white-king-d8-rook-b1--8",
-            "win-king-d5-knight-a8-white-king-d8-rook-b1--1",
-            "win-king-d5-knight-a2-white-king-d2-rook-b1--2",
-            "win-king-d5-knight-h5-white-king-g5-rook-f1--3",
-            "win-king-d5-knight-h5-white-king-g5-rook-b1--4",
-            "win-king-d5-knight-h5-white-king-a5-rook-f1--5",
-            "win-king-d5-knight-h5-white-king-a5-rook-b1--6",
-            "win-king-d5-knight-h5-white-king-d8-rook-f1--7",
-            "win-king-e4-knight-h7-white-king-h4-rook-f8--9",
-            "win-king-e4-knight-b7-white-king-b4-rook-d8--10"
           ]
         }
       ]

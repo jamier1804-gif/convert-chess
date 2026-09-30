@@ -98,7 +98,7 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>The complete 27-course endgame learning path</li>
+            <li>The complete 19-course endgame learning path</li>
             <li>Unguided course tests and technique-level recommendations</li>
             <li>Unlimited pressure training against active defence</li>
           </ul>
