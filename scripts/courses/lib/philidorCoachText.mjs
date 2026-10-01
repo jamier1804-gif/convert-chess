@@ -78,7 +78,15 @@ const LEVEL_TEXTS = [
     "One more shuffle to d2, and the position is exactly as drawn as it was on move one — the king's exact square was " +
     "never the point.",
   ],
-  // Level 7 — Final Test
+  // Level 7 — The Common Failure
+  [
+    "This time you're playing the winning side: the defending rook just abandoned the third rank one move too soon " +
+    "— exactly the mistake the whole technique is built to avoid. Chase it down with Rh8+ before it can get back.",
+    "The king steps aside to f7, with nowhere better to go. Check again with Rh7+, closing in on the stray rook.",
+    "The king retreats to f8, unable to help the rook at all. Capture it outright with Rxa7 — once the rook that " +
+    "should have stayed on the third rank is gone, there's nothing left to defend with.",
+  ],
+  // Level 8 — Final Test
   [
     "White to move and draw. The same third-rank idea applies even in the extreme corner of the board — work out how " +
     "to keep the attacking king shut out.",

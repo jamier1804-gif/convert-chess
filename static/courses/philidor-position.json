@@ -845,8 +845,116 @@
       ]
     },
     {
-      "id": "level-7-final-test",
-      "name": "Level 7 \u2014 Final Test: The Rook-Pawn Corner Case",
+      "id": "level-7-the-common-failure",
+      "name": "Level 7 \u2014 The Common Failure",
+      "techniqueSummary": "Playing the winning side this time: the defending rook left the third rank one move too soon, and a rook-pawn race on the h-file wins it outright.",
+      "distinctnessNote": "The only level in the course played from the attacking side, deliberately \u2014 it exists to show WHY leaving the third rank early loses, not just to assert it. Position reached one ply after the defender's mistake (the mirror image of Level 1's exact setup with the defending rook one square off the third rank, at a2 instead of a3): verified directly against Level 1's own root position that dropping off the rank there (Ra2 or Ra1) flips the result from draw to loss, while every rank-3 shuffle and every king move still draws. Rh8+ picks off the stray rook in three moves; the course's technical conversion from there is the same material-up win already covered elsewhere.",
+      "startFen": "4k3/r7/8/8/4P3/4K3/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh8+",
+          "moveUci": "h1h8",
+          "fenBefore": "4k3/r7/8/8/4P3/4K3/8/7R w - - 0 1",
+          "fenAfter": "4k2R/r7/8/8/4P3/4K3/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "h1h8"
+          ],
+          "coachText": "This time you're playing the winning side: the defending rook just abandoned the third rank one move too soon \u2014 exactly the mistake the whole technique is built to avoid. Chase it down with Rh8+ before it can get back. Play Rh8+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k2R/r7/8/8/4P3/4K3/8/8 b - - 1 1",
+          "fenAfter": "7R/r4k2/8/8/4P3/4K3/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh7+",
+          "moveUci": "h8h7",
+          "fenBefore": "7R/r4k2/8/8/4P3/4K3/8/8 w - - 2 2",
+          "fenAfter": "8/r4k1R/8/8/4P3/4K3/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "h8h7"
+          ],
+          "coachText": "The king steps aside to f7, with nowhere better to go. Check again with Rh7+, closing in on the stray rook. Play Rh7+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "f7f8",
+          "fenBefore": "8/r4k1R/8/8/4P3/4K3/8/8 b - - 3 2",
+          "fenAfter": "5k2/r6R/8/8/4P3/4K3/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rxa7",
+          "moveUci": "h7a7",
+          "fenBefore": "5k2/r6R/8/8/4P3/4K3/8/8 w - - 4 3",
+          "fenAfter": "5k2/R7/8/8/4P3/4K3/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "h7a7"
+          ],
+          "coachText": "The king retreats to f8, unable to help the rook at all. Capture it outright with Rxa7 \u2014 once the rook that should have stayed on the third rank is gone, there's nothing left to defend with. Play Rxa7."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-7-the-common-failure-variant-1",
+          "fen": "3k4/7r/8/8/3P4/3K4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-7-the-common-failure-variant-2",
+          "fen": "3k4/r7/8/8/4P3/4K3/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-7-the-common-failure-variant-3",
+          "fen": "8/r3k3/8/8/4P3/4K3/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-7-the-common-failure-variant-4",
+          "fen": "8/r2k4/8/8/4P3/4K3/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "level-7-the-common-failure-variant-5",
+          "fen": "8/r4k2/8/8/4P3/4K3/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "level-7-the-common-failure-variant-6",
+          "fen": "2k5/r7/8/8/4P3/4K3/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        }
+      ]
+    },
+    {
+      "id": "level-8-final-test",
+      "name": "Level 8 \u2014 Final Test: The Rook-Pawn Corner Case",
       "techniqueSummary": "White to move and draw.",
       "distinctnessNote": "Final test, no hints: the same third-rank technique right in the corner, on the a-file \u2014 reused verbatim from the old corpus's one other correctly-placed-king example (the only survivor besides Level 1).",
       "startFen": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
@@ -1017,42 +1125,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-7-final-test-variant-1",
+          "id": "level-8-final-test-variant-1",
           "fen": "r7/8/7k/7p/8/6R1/8/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
         },
         {
-          "id": "level-7-final-test-variant-2",
+          "id": "level-8-final-test-variant-2",
           "fen": "7r/k7/8/p7/8/1R6/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "level-7-final-test-variant-3",
+          "id": "level-8-final-test-variant-3",
           "fen": "7r/8/2k5/p7/8/1R6/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-2,0"
         },
         {
-          "id": "level-7-final-test-variant-4",
+          "id": "level-8-final-test-variant-4",
           "fen": "k6r/8/8/p7/8/1R6/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,2"
         },
         {
-          "id": "level-7-final-test-variant-5",
+          "id": "level-8-final-test-variant-5",
           "fen": "7r/8/8/p7/k7/1R6/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,-2"
         },
         {
-          "id": "level-7-final-test-variant-6",
+          "id": "level-8-final-test-variant-6",
           "fen": "6r1/8/k7/p7/8/1R6/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
