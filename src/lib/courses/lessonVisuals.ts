@@ -261,7 +261,7 @@ function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
   // Squares accumulate across the line: once the coachText names a pawn's
   // key squares, they stay valid (the pawn hasn't moved) and stay marked on
   // every later step of the same short line, rather than flashing once.
-  const namedSquares = new Set<string>();
+  const namedSquares = new Set<string>(line.keySquares ?? []);
   for (let i = 0; i <= stepIndex; i += 1) {
     const text = line.mainLine[i].coachText;
     if (!text) continue;
@@ -287,7 +287,7 @@ function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
   return {
     arrows: [arrow],
     squares,
-    note: squares.length === 1 ? `Gold marks ${squares[0].square}, the key square named above.` : `Gold marks the key squares named above: ${squares.map((s) => s.square).join(', ')}.`,
+    note: squares.length === 1 ? `Gold marks ${squares[0].square}, the key square for this pawn.` : `Gold marks this pawn's key squares: ${squares.map((s) => s.square).join(', ')}.`,
   };
 }
 
@@ -507,9 +507,9 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   if (skewer) return skewer;
 
   // Opposition and key squares: every white move gets its arrow, and the
-  // named key squares (never re-derived, only read back from coachText)
-  // persist for as long as they stay true within the line. See
-  // keySquareVisuals for the extraction rules.
+  // Explicit key-square overlays persist throughout the line. Older course
+  // data can still name coordinates in coachText as a backwards-compatible
+  // fallback, but rewritten prose no longer has to carry UI metadata.
   if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
   if (courseId === 'bishop-knight-mate') return bishopKnightMateVisuals(line, step);
   // Every White move gets the box + defending-king overlay, not just the

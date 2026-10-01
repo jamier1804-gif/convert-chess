@@ -1,6 +1,7 @@
 interface CoachCopyOptions {
   isOpeningMove?: boolean;
   isCheckpoint?: boolean;
+  includeMovePrompt?: boolean;
 }
 
 function sentences(text: string): string[] {
@@ -23,6 +24,8 @@ export function displayCoachText(
     .trim()
     .replace(/\s*Play\s+[^.]+\.\s*$/i, '')
     .trim();
+  if (options.includeMovePrompt === false) return body;
+
   const parts = sentences(body);
 
   if (parts.length === 0) return `Play ${moveSan}.`;

@@ -53,6 +53,9 @@ export interface Line {
   id: string;
   name: string;
   techniqueSummary: string;
+  // Explicit teaching overlays for positions whose copy refers to key
+  // squares without spelling out algebraic coordinates.
+  keySquares?: string[];
   // Optional lesson-specific takeaway shown after the final move. Most
   // lessons use the standard completion message, but concept introductions
   // can use this to name and explain the position the learner just reached.

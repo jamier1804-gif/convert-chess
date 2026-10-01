@@ -169,8 +169,31 @@ describe('lessonVisuals', () => {
         { square: 'e6', brush: 'y', fill: true },
         { square: 'f6', brush: 'y', fill: true },
       ],
-      note: 'Gold marks the key squares named above: d6, e6, f6.',
+      note: "Gold marks this pawn's key squares: d6, e6, f6.",
     });
+  });
+
+  it('uses explicit key-square metadata when conversational copy omits coordinates', () => {
+    const keySquare = line({
+      keySquares: ['e4', 'f4', 'g4'],
+      startFen: '5k2/8/8/8/8/8/5P2/4K3 w - - 0 1',
+      mainLine: [
+        {
+          ply: 1,
+          mover: 'white',
+          moveSan: 'Ke2',
+          moveUci: 'e1e2',
+          fenBefore: '5k2/8/8/8/8/8/5P2/4K3 w - - 0 1',
+          fenAfter: '5k2/8/8/8/8/8/4KP2/8 b - - 1 1',
+          coachText: 'The gold squares are your target. Lead the pawn with your King.',
+        },
+      ],
+    });
+    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 0)?.squares).toEqual([
+      { square: 'e4', brush: 'y', fill: true },
+      { square: 'f4', brush: 'y', fill: true },
+      { square: 'g4', brush: 'y', fill: true },
+    ]);
   });
 
   it('persists named key squares onto later steps of the same line and still arrows every white move', () => {
@@ -213,7 +236,7 @@ describe('lessonVisuals', () => {
         { square: 'e5', brush: 'y', fill: true },
         { square: 'f5', brush: 'y', fill: true },
       ],
-      note: 'Gold marks the key squares named above: d5, e5, f5.',
+      note: "Gold marks this pawn's key squares: d5, e5, f5.",
     });
   });
 

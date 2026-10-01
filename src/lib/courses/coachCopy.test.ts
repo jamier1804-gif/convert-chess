@@ -28,4 +28,12 @@ describe('displayCoachText', () => {
   it('always repairs the move prompt from verified SAN', () => {
     expect(displayCoachText('Keep the rook active. Play Ra8.', 'Ra7')).toBe('Keep the rook active.\n\nPlay Ra7.');
   });
+
+  it('omits the mechanical SAN prompt when the lesson supplies a natural action', () => {
+    expect(displayCoachText(
+      'Your King must lead the pawn. Take your time. The whole explanation stays visible. Play Ke2.',
+      'Ke2',
+      { includeMovePrompt: false },
+    )).toBe('Your King must lead the pawn. Take your time. The whole explanation stays visible.');
+  });
 });

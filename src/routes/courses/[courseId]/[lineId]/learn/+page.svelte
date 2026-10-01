@@ -353,9 +353,10 @@
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
   $: coachText = step?.coachText
-    ? displayCoachText(step.coachText, step.moveSan, {
+      ? displayCoachText(step.coachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === 'white'),
         isCheckpoint: !!step.checkpointId,
+        includeMovePrompt: !step.coachPrompt,
       })
     : (step && step.mover === 'white' ? `Play ${step.moveSan}.` : null);
   $: checkpointLabel = step?.checkpointId

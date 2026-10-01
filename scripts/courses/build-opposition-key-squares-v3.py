@@ -23,8 +23,8 @@ Run with: verify/legality/.venv/bin/python scripts/courses/build-opposition-key-
 
 Fails closed on: an invalid/game-over start position, a wrong root result,
 an illegal move, a move that changes the declared result, a falsely-claimed
-"only move", or (in the final build) a coach-text word-budget/"Play <SAN>."
-violation. Writes to static/courses/opposition-key-squares.json only when
+"only move", or a coach-text word-budget violation. Writes to
+static/courses/opposition-key-squares.json only when
 run without --evidence-only.
 """
 from __future__ import annotations
@@ -356,109 +356,109 @@ COACH_TEXT: dict[str, dict[int, str]] = {
         5: "Black steps directly in front of your pawn to try and block your path. It's too late! You can now step right onto the middle Key Square. Once your King secures this spot, it becomes a powerful bodyguard that will escort your pawn all the way to the end of the board.",
     },
     "canonical-kp-vs-k-defender-to-move": {
-        2: "Same board as the last position, but Black moves first — that single tempo turns the win into a draw. Ke2 still heads for the same key squares (e4, f4, g4), but this time Black reaches them just in time.",
-        4: "Black keeps exact pace, sliding to f6. Kf3 tries again, but with Black shadowing every step the draw holds no matter which key square you aim for.",
+        2: "Same board, completely different story! Black moved first, and that tiny head start is enough to reach your Key Squares in time. You can still lead with your King, but now Black can mirror the march and hold the draw.",
+        4: "Black matches you step for step and plants their King in the road. Keep approaching, but notice the lesson: one lost tempo was all the defender needed to shut the door.",
     },
     "make-the-defending-king-yield": {
-        2: "Black steps aside to f7 rather than block the file. Kd6 advances toward the queening square while keeping the king close to the pawn.",
-        4: "Black shifts to f6, trying to get back in the way. e5+ pushes with check — your king already covers every square around the pawn, so the advance is completely safe.",
-        6: "Black rushes back to f7, still hoping to reach the queening square first. Kd7 escorts the pawn home from in front, the same king-in-front pattern as the full conversion.",
+        2: "Black is forced to step aside, and that is your invitation to advance. Move closer to the promotion square while staying in front of your pawn—the safest place for its bodyguard.",
+        4: "Black tries to slide back into the blockade, but your King controls the path. Now the pawn can advance with check, gaining ground without giving Black a free move.",
+        6: "Black races back toward the promotion square, but your King arrives first. Step in front once more and clear the final stretch for your pawn.",
     },
     "keep-the-king-in-front-before-pushing": {
-        2: "Black slides to d6, guarding one side of the board. Kf5 heads for the open side instead of pushing the pawn early, which would only let Black blockade it.",
-        4: "Black tries d7, still shadowing the king. Kf6 keeps closing toward the queening square without touching the pawn yet.",
-        6: "Black retreats to d8, out of useful tries. e4 finally advances the pawn now that your king is safely ahead of it.",
+        2: "Black guards the left side, so take the open lane on the right. Do not rush the pawn! Your King still needs to get ahead before the escort can begin.",
+        4: "Black keeps shadowing from the other side, but your King can climb again. The pawn stays put while its bodyguard takes the most important ground.",
+        6: "Perfect—Black has been pushed all the way back, and your King is safely in front. Only now is it time to bring the pawn forward.",
     },
     "ideal-setup-sixth-rank-white-to-move": {
-        1: "This pawn's key squares are b6, c6 and d6 — your king already stands on one of them. Kd6 heads toward the queening square while keeping full control.",
-        3: "Black shuffles to d8, guarding the file. c6 advances the pawn now that your king already controls the squares ahead of it.",
-        5: "Black tries c8, the last resort. c7 is the only move that keeps the win here — every king move lets Black's king slip back in front of the pawn.",
+        1: "This is the dream setup: your King already occupies a Key Square in front of the pawn. The win is secured, so start squeezing Black away from the promotion square.",
+        3: "Black retreats to guard the file, but your King has already done the hard work. Bring the pawn up behind its bodyguard and keep the formation together.",
+        5: "Black makes one last stand on the promotion square. The pawn push is the only move that keeps the win—moving the King would let Black slip back into the blockade.",
     },
     "ideal-setup-sixth-rank-black-to-move": {
-        2: "Whoever moves first in this exact setup, White wins — the king already stands on the pawn's ideal square. Kb7 clears the path to promotion.",
+        2: "Black moved first, but it changes nothing in this ideal setup. Your King is already far enough ahead, so step beside the promotion square and open the runway for your pawn.",
     },
     "pawn-on-sixth-push-to-force-key-square": {
-        1: "With the pawn already on the sixth rank, pushing right now is the only move that wins — every king move lets Black's king reach the queening square first.",
-        3: "Black rushes to e7 to block. Kc7 is again the only winning move, escorting the pawn the rest of the way.",
+        1: "Your pawn has already reached the sixth rank, so the usual rule changes: push now! This is the only winning move because every King move gives Black time to seize the promotion square.",
+        3: "Black rushes across to build a blockade, but your King can shut the door. Step alongside the pawn and escort it through the final square.",
     },
     "reach-key-square-before-promoting": {
-        2: "Black retreats to e8, guarding the queening square. e7 is the only move that keeps the win, advancing while your king is still close enough to support it.",
-        4: "Black tries f7, still hoping to catch up. Kd7 is again the only winning move, clearing the way for the pawn to promote.",
+        2: "Black retreats onto the promotion square, hoping to freeze the pawn. Keep advancing while your King is close enough to protect every step—this push is the only move that preserves the win.",
+        4: "Black sidesteps and looks ready to pounce, but your King can take command of the last rank. Move in front and the promotion path belongs to you.",
     },
     "key-square-first-opposition-second": {
-        1: "Don't reach for opposition out of habit — check for a free key square first. Kc5 is the only move that wins; grabbing the opposition with Ke4 only draws.",
-        3: "Black tries d7, still hoping to guard the key squares. Kb6 reaches one anyway — Black couldn't cover everything at once.",
+        1: "Opposition is a tool, not the goal. Before facing the Kings off, look for an open Key Square! The left-hand route is the only winning path; taking opposition immediately would throw the win away.",
+        3: "Black guards the centre, but that leaves the far Key Square wide open. Swing around the outside and claim it—one King cannot cover every entrance.",
     },
     "dont-take-opposition-when-you-can-penetrate": {
-        1: "Same idea in one move: check for a free key square before reaching for opposition. Kc7 heads straight for the queening square.",
+        1: "Here is the same trap in its purest form. You could take the opposition, but why wrestle for it when a winning square is already open? Step straight through and take the ground Black surrendered.",
     },
     "knight-pawn-choose-the-winning-route": {
-        1: "This pawn's key squares are f6, g6 and h6. Kh5 is the only move that wins — heading toward the far side keeps the win, while the direct-looking central approach only draws.",
-        3: "Black retreats to f7 to guard the near side. Kh6 is again the only winning move, reaching a key square on the side Black just abandoned.",
-        5: "Black tries f8, out of squares to cover. g6 advances the pawn now that your king already controls the key squares around it.",
+        1: "Knight pawns give you room on both sides, but only one route wins here. Head toward the outside Key Square! Walking toward the centre looks natural, yet it gives Black enough time to draw.",
+        3: "Black protects the near side, exactly as expected. Continue around the outside and step onto the Key Square they were forced to abandon.",
+        5: "Your King has broken through and Black has run out of useful squares. Bring the pawn forward now—the bodyguard is already in perfect position.",
     },
     "king-on-sixth-finish-knight-pawn-win": {
-        2: "Whoever moves first, the king in front of this knight pawn on the sixth rank wins. Kh6 heads toward the queening square.",
-        4: "Black tries h8, guarding the corner. g6 advances the pawn with the king's support already in place.",
-        6: "Black shuffles back to g8. g7 is the only move that keeps the win, since your king already covers the queening square.",
+        2: "This is another winning formation: King in front, pawn close behind, and plenty of room away from the corner. Move toward the promotion square and keep Black boxed in.",
+        4: "Black hides in the corner, but your King already controls the escape route. Advance the pawn and tighten the net.",
+        6: "Black returns to the promotion file for one final blockade. Push the pawn to the seventh rank—the only move that keeps the win—and trust your King to guard the finish line.",
     },
     "central-pawn-sixth-rank-white-to-move": {
-        1: "This pawn's key squares are d6, e6 and f6 — your king already stands on one. Kf6 heads for the queening square while keeping the pawn covered.",
-        3: "Black retreats to f8, out of useful tries. e6 advances the pawn now that your king already controls the key squares ahead of it.",
-        5: "Black tries e8, guarding the file. e7 is the only move that keeps the win here — every king move lets Black's king slip back in front.",
+        1: "Your King already owns a Key Square, so the position is won. Step toward the promotion square while keeping the pawn safely under your protection.",
+        3: "Black retreats, but there is no way back into the position. Advance the pawn behind your King and keep the winning formation intact.",
+        5: "Black plants their King on the file for one last stand. Push to the seventh rank—the only move that keeps the win—before the blockade can settle in.",
     },
     "central-pawn-sixth-rank-black-to-move": {
-        2: "Whoever moves first in this setup wins. Kd7 heads toward the queening square while keeping the pawn covered.",
-        4: "Black tries g8, guarding the kingside instead. e6 advances the pawn now that your king already controls the key squares.",
-        6: "Black tries h8, out of squares to cover. e7 pushes the pawn one step from promoting, with the king's support already in place.",
+        2: "Black had the first move, but your King is already too well placed for that tempo to matter. Move toward the promotion square and keep the pawn covered.",
+        4: "Black drifts toward the kingside, leaving the centre completely yours. Advance the pawn while your King controls the road ahead.",
+        6: "Black reaches the corner, far from the action. Push to the seventh rank and place the pawn one protected step from promotion.",
     },
     "drop-straight-back-to-hold-the-draw": {
-        1: "Now you're defending: the kings already face off, one square apart, with Black's pawn one step behind. Kd2 is the only move that draws — stepping wide loses the draw immediately.",
-        3: "Black pushes to d3, gaining a square. Kd1 retreats straight back again — still the only drawing move.",
-        5: "Black's king comes to e3, trying to squeeze past. Ke1 is again the only move that holds; anything else lets Black's king through.",
-        7: "Black checks with d2+. Kd1 is forced and holds the draw — the defending king never has to leave the queening square's shadow.",
+        1: "Now you are the defender, and every tempo matters. The Kings face each other with one square between them, so retreat straight back! It is the only move that keeps the opposition and saves the draw.",
+        3: "Black pushes the pawn and steals more space. Do not panic—drop straight back again and stay directly in its path. Any sidestep would open the gate.",
+        5: "Black's King tries to squeeze around the side. Slide across to meet it and keep your body between the pawn and the promotion square.",
+        7: "The pawn advances with check, but your escape square is exactly where it needs to be. Step back in front and lock in the draw.",
     },
     "the-only-move-that-holds": {
-        1: "Black's king and pawn are advancing together on the queenside. Kb2 is the only move that draws — it stays close enough to the queening corner to hold everything back.",
-        3: "Black's king comes to c4, trying to escort the pawn forward. Kc2 is again the only drawing move.",
-        5: "Black pushes to b4, gaining ground. Kb2 returns to the only square that still holds the draw.",
-        7: "Black's pawn reaches b3. Kb1 is the only move that survives — the king has to reach the corner just in time.",
+        1: "Black's King and pawn are marching together, and you have only one drawing path. Move toward the promotion corner immediately; one slow step lets the escort break through.",
+        3: "Black's King moves ahead of the pawn and threatens to seal you out. Step across to stay connected to the corner—again, there is only one square that holds.",
+        5: "The pawn gains ground, so return to its file and block the direct route. This is the only move that keeps the draw alive.",
+        7: "The pawn has reached the third rank, and the race is almost over. Reach the corner now! Arriving one move later would be too late.",
     },
     "sixth-rank-alone-is-not-enough": {
-        2: "Black checks with d2+, reaching the sixth rank relative to White's own side — but the tempo still favours the defence. Kd1 is forced and holds the draw regardless.",
+        2: "A pawn on the sixth rank looks terrifying, but rank alone does not win. The check forces you onto the perfect blocking square, where the defending King holds the draw.",
     },
     "key-squares-belong-to-the-attacking-pawn": {
-        2: "Black's king has just reached c6, one of the pawn's own key squares from the winning side's perspective. Ke5 is the only move that keeps making progress — every other try lets the position slip.",
-        4: "Black's king tries d7, still hunting for a way back. Kd5 is again the only move that keeps the win in hand.",
-        6: "Black's king retreats to c7, out of ideas. Ke6 finishes clearing the path for the pawn to promote.",
+        2: "Careful: Key Squares belong to the attacking pawn, not to whichever King reaches them! Black has stepped onto one, but your job is to drive that King away. Move forward—the only winning route.",
+        4: "Black circles back and searches for a new blockade. Follow closely and keep squeezing; only the central step preserves the win.",
+        6: "Black retreats again, and the blockade finally cracks. Advance your King into the space they surrendered and clear the promotion path.",
     },
     "diagonal-opposition-converts-to-direct": {
-        2: "The kings stand on a diagonal, one square apart — the same 'who must move' idea as direct opposition, just on a slant. Kd6 steps off the diagonal toward a key square, and Black must give way.",
-        4: "Black tries e8, still contesting the centre. Ke6 keeps the pressure on, staying one diagonal step from Black's king.",
-        6: "Black shuffles to f8. Kd7 converts the diagonal edge into more direct pressure on the queening side.",
-        8: "Black tries g8, running out of useful squares. Ke7 closes in further, with the kingside pawns ready to decide the game.",
+        2: "The Kings face each other diagonally, and the same move-first pressure still applies. Step toward the Key Square and force Black to keep giving ground.",
+        4: "Black tries to hold the centre, but your King can reconnect the diagonal. Keep the pressure tight and deny them a route back.",
+        6: "Black shuffles sideways, so turn the diagonal advantage into a direct invasion. Move toward the promotion side and take another rank.",
+        8: "Black is running out of useful squares. Step closer once more and your King will be ready to escort the pawns through.",
     },
     "distant-opposition-punish-the-wrong-route": {
-        2: "White's own last move (1.Kd1) let the distant opposition slip. Kd2 counts the squares to Black's king and keeps the parity that would matter if White pressed on.",
-        4: "Black comes to d6, matching files. Ke3 keeps mirroring — the gap and parity stay the same as the kings close in.",
-        6: "Black steps to e5, still shadowing. Kd3 continues the same mirroring idea; this exact setup is a known draw once the kings meet like this.",
+        2: "Distant opposition uses the same rule from farther away: count the gap between the Kings and protect the move order. Step forward and keep the spacing balanced.",
+        4: "Black closes the distance on the same file. Shift diagonally and mirror the approach, preserving the odd gap as the Kings move closer.",
+        6: "Black shadows you again, and neither King can break through. Mirror once more; the locked move order confirms the draw.",
     },
     "maroczy-marshall-1903": {
-        1: "From this real tournament game, Kg5 is the only move that wins — it gets the king in front of the pawn with the opposition, the exact idea from the opening levels of this course.",
-        3: "Black retreats to h7. Kf6 keeps closing in, still holding the opposition.",
-        5: "Black tries h6. g5+ advances the pawn with check now that the king supports it fully.",
-        7: "Black's king shuffles back to h7. Kf7 is the only move that keeps the win, since the opposition is still what matters here.",
+        1: "Time to use the technique in a real tournament ending! The winning move places your King in front of the pawn and takes the opposition. Every other move lets the victory disappear.",
+        3: "Black retreats toward the corner, but your King keeps marching in front. Close the distance and hold the opposition firmly.",
+        5: "Black tries to stand their ground, and now the pawn gets its moment. Push with check while your King controls every important square.",
+        7: "Black falls back again, but the job is not finished. Step toward the promotion square—the only move that keeps the win—and maintain the opposition.",
     },
     "gligoric-fischer-1959": {
-        2: "From this real game, Kb8 is the key move: whichever side White approaches from, Black meets it with the direct opposition. Kc5 is White's most natural try.",
-        4: "Black meets it with Kc7, taking the opposition exactly as planned. Kb5 tries the other side instead.",
-        6: "Black meets that with Kb7, the same idea mirrored. Ka5 is White's last try on this side of the board.",
+        2: "Here is opposition working in a real grandmaster defence. Black has chosen the perfect square, so whichever side White approaches from, the Kings can be met face to face. Begin by testing the right side.",
+        4: "Black answers with direct opposition and blocks the first route. Switch sides and ask the same question from the left.",
+        6: "Black mirrors the setup perfectly again. Make one final attempt toward the edge, but notice how the defender's King always arrives in time.",
     },
     "kamsky-kramnik-2009": {
-        2: "Black holds the draw here with careful king moves. Kd5 tries to make progress on the queenside.",
-        4: "Black's king comes to e8, still guarding the queening square. Kd6 presses further, but the position is a known, tablebase-confirmed draw.",
-        6: "Black's king retreats to d8, running out of squares. e7+ pushes the pawn to the seventh rank with check.",
-        8: "Black is forced back to e8. Ke6 walks into the position's stalemate resource rather than making progress.",
+        2: "Our final position hides a beautiful drawing resource from modern grandmaster play. White appears ready to march in, so start by bringing the King closer from the queenside.",
+        4: "Black returns to guard the promotion square. Press forward with your King, even though the tablebase confirms that the defender can still hold.",
+        6: "Black is running out of room, so push the pawn with check and force the King back onto the last rank.",
+        8: "Now comes the twist: stepping forward does not make progress—it triggers the stalemate resource that saves Black. Enter the position and see why no winning move remains.",
     },
 }
 
@@ -468,6 +468,123 @@ COACH_PROMPTS = {
         3: "Step your King diagonally forward toward the gold squares.",
         5: "Move your King straight ahead onto the gold square.",
     },
+    "canonical-kp-vs-k-defender-to-move": {
+        2: "Lead with your King and begin the chase.",
+        4: "Step diagonally forward and test the blockade.",
+    },
+    "make-the-defending-king-yield": {
+        2: "Advance your King toward the promotion square.",
+        4: "Push the pawn forward with check.",
+        6: "Step in front of your pawn again.",
+    },
+    "keep-the-king-in-front-before-pushing": {
+        2: "Take the open route with your King.",
+        4: "Move your King forward again.",
+        6: "Now bring your pawn forward.",
+    },
+    "ideal-setup-sixth-rank-white-to-move": {
+        1: "Move your King toward the promotion square.",
+        3: "Advance the pawn behind your King.",
+        5: "Push the pawn to the seventh rank.",
+    },
+    "ideal-setup-sixth-rank-black-to-move": {
+        2: "Step beside the promotion square.",
+    },
+    "pawn-on-sixth-push-to-force-key-square": {
+        1: "Push the pawn to the seventh rank.",
+        3: "Move your King alongside the pawn.",
+    },
+    "reach-key-square-before-promoting": {
+        2: "Advance the pawn one square.",
+        4: "Move your King in front of the pawn.",
+    },
+    "key-square-first-opposition-second": {
+        1: "Take the open route toward the left Key Square.",
+        3: "Swing around and claim the far Key Square.",
+    },
+    "dont-take-opposition-when-you-can-penetrate": {
+        1: "Step straight through toward the promotion square.",
+    },
+    "knight-pawn-choose-the-winning-route": {
+        1: "Head toward the outside Key Square.",
+        3: "Step onto the Key Square by the edge.",
+        5: "Advance the pawn behind your King.",
+    },
+    "king-on-sixth-finish-knight-pawn-win": {
+        2: "Move your King toward the corner.",
+        4: "Advance the pawn one square.",
+        6: "Push the pawn to the seventh rank.",
+    },
+    "central-pawn-sixth-rank-white-to-move": {
+        1: "Step toward the promotion square.",
+        3: "Advance the pawn behind your King.",
+        5: "Push the pawn to the seventh rank.",
+    },
+    "central-pawn-sixth-rank-black-to-move": {
+        2: "Move your King toward the promotion square.",
+        4: "Advance the pawn one square.",
+        6: "Push the pawn to the seventh rank.",
+    },
+    "drop-straight-back-to-hold-the-draw": {
+        1: "Drop your King straight back.",
+        3: "Retreat straight back again.",
+        5: "Slide across and block the King.",
+        7: "Step back in front of the pawn.",
+    },
+    "the-only-move-that-holds": {
+        1: "Move your King toward the promotion corner.",
+        3: "Step across and stay close to the corner.",
+        5: "Return to the pawn's file.",
+        7: "Reach the corner before the pawn arrives.",
+    },
+    "sixth-rank-alone-is-not-enough": {
+        2: "Step onto the blocking square.",
+    },
+    "key-squares-belong-to-the-attacking-pawn": {
+        2: "Drive forward with your King.",
+        4: "Follow the retreating King toward the centre.",
+        6: "Advance into the space Black surrendered.",
+    },
+    "diagonal-opposition-converts-to-direct": {
+        2: "Step toward the Key Square.",
+        4: "Reconnect the diagonal opposition.",
+        6: "Move toward the promotion side.",
+        8: "Step closer and prepare the escort.",
+    },
+    "distant-opposition-punish-the-wrong-route": {
+        2: "Step forward and preserve the spacing.",
+        4: "Shift diagonally and mirror Black's approach.",
+        6: "Mirror the King one more time.",
+    },
+    "maroczy-marshall-1903": {
+        1: "Move in front of the pawn and take the opposition.",
+        3: "Close in while keeping your King in front.",
+        5: "Push the pawn forward with check.",
+        7: "Step toward the promotion square and hold the opposition.",
+    },
+    "gligoric-fischer-1959": {
+        2: "Approach Black's King from the right.",
+        4: "Switch sides and try the left route.",
+        6: "Make one final approach toward the edge.",
+    },
+    "kamsky-kramnik-2009": {
+        2: "Bring your King closer from the queenside.",
+        4: "Press forward with your King.",
+        6: "Push the pawn to the seventh rank with check.",
+        8: "Step forward into the stalemate resource.",
+    },
+}
+
+KEY_SQUARES = {
+    "canonical-kp-vs-k-attacker-to-move": ["e4", "f4", "g4"],
+    "canonical-kp-vs-k-defender-to-move": ["e4", "f4", "g4"],
+    "ideal-setup-sixth-rank-white-to-move": ["b6", "c6", "d6"],
+    "key-square-first-opposition-second": ["b6", "c6", "d6"],
+    "dont-take-opposition-when-you-can-penetrate": ["c6", "d6", "e6"],
+    "knight-pawn-choose-the-winning-route": ["f6", "g6", "h6"],
+    "central-pawn-sixth-rank-white-to-move": ["d6", "e6", "f6"],
+    "central-pawn-sixth-rank-black-to-move": ["d6", "e6", "f6"],
+    "key-squares-belong-to-the-attacking-pawn": ["c6", "d6", "e6"],
 }
 
 COMPLETION_TEXT = {
@@ -544,6 +661,7 @@ def build_entry(entry_id: str, level: int, fen: str, result: str, ucis: list[str
             "fenBefore": fen_before, "fenAfter": board.fen(),
         }
         if mover == "white":
+            step["acceptedMoves"] = preserving
             step["alternatives"] = [a for a in all_moves_after(fen_before) if a["uci"] != uci]
             prose = COACH_TEXT.get(entry_id, {}).get(ply_index)
             if prose is None:
@@ -625,6 +743,8 @@ def main() -> int:
             "planCheckpoints": [],
             "variants": [],
         }
+        if entry_id in KEY_SQUARES:
+            line_out["keySquares"] = KEY_SQUARES[entry_id]
         if entry_id in COMPLETION_TEXT:
             line_out["completionText"] = COMPLETION_TEXT[entry_id]
         lines_out.append(line_out)
