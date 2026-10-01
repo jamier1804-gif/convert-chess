@@ -11,6 +11,7 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
@@ -88,6 +89,15 @@
   let reviewIndex = 0;
 
   let boardEl: HTMLDivElement | null = null;
+  let moveEffect: { dest: string; correct: boolean; id: number } | null = null;
+
+  function showMoveEffect(dest: string, correct: boolean) {
+    const id = Date.now();
+    moveEffect = { dest, correct, id };
+    setTimeout(() => {
+      if (moveEffect?.id === id) moveEffect = null;
+    }, 500);
+  }
   let panelEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
   let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
@@ -216,6 +226,7 @@
         correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
         phase = 'alternative';
         playSound('move');
+        showMoveEffect(dest, true);
         void resetPanelScroll();
         await delay(1600);
         if (currentStep() === step) {
@@ -231,6 +242,7 @@
       wrongAttempts++;
       phase = 'wrong';
       playSound('fail');
+      showMoveEffect(dest, false);
       void resetPanelScroll();
       await delay(2400);
       resetLineToStart();
@@ -242,6 +254,7 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
+    showMoveEffect(dest, true);
     engine.setAutoArrowsAndSquares([], []);
     visualNote = null;
     userStepNumber++;
@@ -549,6 +562,9 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} failed={phase === 'wrong'} />
+          {#if moveEffect}
+            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} />
+          {/if}
         </div>
       </div>
 

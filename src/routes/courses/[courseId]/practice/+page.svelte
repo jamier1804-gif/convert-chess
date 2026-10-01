@@ -8,7 +8,8 @@
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { triggerMoveErrorSparkle, triggerMoveSparkle, triggerWinConfetti } from '$lib/confetti';
+  import { triggerWinConfetti } from '$lib/confetti';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
@@ -69,6 +70,15 @@
   let practiceStatuses: PracticeLevelStatuses = {};
   let editedCopy: Record<string, { steps?: Record<string, { coachText?: string }> }> = {};
   let panelEl: HTMLDivElement | null = null;
+  let moveEffect: { dest: string; correct: boolean; id: number } | null = null;
+
+  function showMoveEffect(dest: string, correct: boolean) {
+    const id = Date.now();
+    moveEffect = { dest, correct, id };
+    setTimeout(() => {
+      if (moveEffect?.id === id) moveEffect = null;
+    }, 500);
+  }
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -153,7 +163,7 @@
     if (!isTaughtPracticeMove(step, orig, dest)) {
       engine.revertToCurrent();
       playSound('fail');
-      triggerMoveErrorSparkle(boardEl, dest);
+      showMoveEffect(dest, false);
       practiceStatuses = { ...practiceStatuses, [line.id]: 'failed' };
       hintVisible = false;
       phase = 'failed';
@@ -166,7 +176,7 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
-    triggerMoveSparkle(boardEl, dest);
+    showMoveEffect(dest, true);
     stepIndex++;
     await advanceToPlayerTurn();
   }
@@ -317,6 +327,9 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} failed={phase === 'failed'} success={phase === 'complete'} />
+          {#if moveEffect}
+            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} />
+          {/if}
         </div>
       </div>
 
