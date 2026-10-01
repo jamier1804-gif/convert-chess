@@ -35,10 +35,10 @@
 
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
-  // Temporary authoring mode for the Opposition and Key Squares rewrite.
-  // Keep it scoped to this course so its normal lesson URLs open directly
-  // into the editor without exposing authoring controls across the catalog.
-  const copyEditMode = courseId === 'opposition-key-squares' || $page.url.searchParams.get('editCopy') === '1';
+  // Temporary authoring mode while the coaching copy is rewritten across
+  // the full catalog. Remove this editor once the exported drafts have been
+  // applied to the course source files.
+  const copyEditMode = true;
   const copyDraftStorageKey = `convertchess:copy-draft:${courseId}`;
 
   interface StepCopyDraft {
