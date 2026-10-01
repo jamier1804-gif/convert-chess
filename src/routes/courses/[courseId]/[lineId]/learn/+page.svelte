@@ -37,9 +37,11 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
   // Temporary authoring mode while the coaching copy is rewritten across
-  // the full catalog. Remove this editor once the exported drafts have been
-  // applied to the course source files.
-  const copyEditMode = true;
+  // the full catalog. Opt-in only (?editCopy=1) — it was briefly hardcoded
+  // on for everyone, which put the autosaving textarea panel and its extra
+  // reactivity in front of every visitor on every slide. Remove this editor
+  // once the exported drafts have been applied to the course source files.
+  const copyEditMode = $page.url.searchParams.get('editCopy') === '1';
   const copyDraftStorageKey = `convertchess:copy-draft:${courseId}`;
 
   interface StepCopyDraft {
