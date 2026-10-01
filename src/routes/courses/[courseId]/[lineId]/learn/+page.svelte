@@ -37,11 +37,16 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
   // Temporary authoring mode while the coaching copy is rewritten across
-  // the full catalog. Opt-in only (?editCopy=1) — it was briefly hardcoded
-  // on for everyone, which put the autosaving textarea panel and its extra
-  // reactivity in front of every visitor on every slide. Remove this editor
-  // once the exported drafts have been applied to the course source files.
-  const copyEditMode = $page.url.searchParams.get('editCopy') === '1';
+  // the full catalog. Opt-in only — it was briefly hardcoded on for
+  // everyone, which put the autosaving textarea panel and its extra
+  // reactivity in front of every visitor on every slide. ?editCopy=1 turns
+  // it on and remembers that in this browser (so the author doesn't have
+  // to retype the param on every direct visit); ?editCopy=0 turns it back
+  // off. Remove this editor and the sticky flag once the exported drafts
+  // have been applied to the course source files.
+  const copyEditModeStorageKey = 'convertchess:copy-edit-enabled';
+  const editCopyParam = $page.url.searchParams.get('editCopy');
+  let copyEditMode = editCopyParam === '1';
   const copyDraftStorageKey = `convertchess:copy-draft:${courseId}`;
 
   interface StepCopyDraft {
@@ -401,6 +406,9 @@
 
   onMount(async () => {
     try {
+      if (editCopyParam === '1') localStorage.setItem(copyEditModeStorageKey, '1');
+      else if (editCopyParam === '0') localStorage.removeItem(copyEditModeStorageKey);
+      else if (localStorage.getItem(copyEditModeStorageKey) === '1') copyEditMode = true;
       loadCopyDraft();
       if (!isFreeCourse(courseId)) {
         await waitForAuth();
