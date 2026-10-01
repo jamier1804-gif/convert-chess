@@ -170,6 +170,13 @@
     await advanceToPlayerTurn();
   }
 
+  function retryCurrentMove() {
+    if (phase !== 'failed' || !currentStep()) return;
+    hintVisible = false;
+    phase = 'playing';
+    engine.enableUserMoves();
+  }
+
   onMount(async () => {
     track('course_final_practice_opened', { courseId });
     try {
@@ -338,7 +345,7 @@
           <button class="btn btn-ghost" on:click={() => hintVisible = true} disabled={hintVisible}>
             {hintVisible ? 'Hint shown' : 'Show lesson hint'}
           </button>
-          <button class="btn btn-primary" on:click={() => startAttempt()}>Try this position again →</button>
+          <button class="btn btn-primary" on:click={retryCurrentMove}>Try this move again →</button>
         {:else if phase === 'round-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
