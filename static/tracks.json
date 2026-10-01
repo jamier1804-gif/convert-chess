@@ -26,8 +26,16 @@
           "title": "Triangulation",
           "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
           "available": true,
-          "startFen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
-          "lineIds": []
+          "startFen": "8/5k2/5P1p/5K1P/8/8/8/8 w - - 0 1",
+          "lineIds": [
+            "level-1-the-triangle",
+            "level-2-edge-of-board-triangle",
+            "level-3-transfer-the-move",
+            "level-4-a-longer-triangulation",
+            "level-5-triangulation-with-a-pawn-race",
+            "level-6-force-a-pawn-weakness",
+            "level-7-horwitz-position"
+          ]
         },
         {
           "id": "rook-pawn-exception",
