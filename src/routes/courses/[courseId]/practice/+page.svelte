@@ -486,24 +486,32 @@
   .btn:disabled { opacity: 0.55; cursor: default; }
   @media (max-width: 1000px) {
     .page {
-      --mobile-nav-height: 58px;
-      --mobile-panel-height: clamp(200px, 30vh, 260px);
-      --mobile-panel-height: clamp(200px, 30svh, 260px);
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
-      --mobile-arena-size: min(100vw, calc(100vh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
-      --mobile-arena-size: min(100vw, calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       padding-bottom: var(--mobile-bottom-space);
     }
+    /* The panel's content height varies a lot by phase (a one-line "Your
+       move." vs. a failed/complete bubble with a paragraph and a button),
+       so a fixed panel height either overflowed or left a dead gap above
+       the checklist. Let the panel size to its own content (capped, with
+       internal scroll for the rare long bubble) and let the board — not a
+       precomputed size — claim whatever vertical space is actually left. */
     .arena-grid {
-      grid-template-columns: minmax(0, 1fr); margin: 0 auto;
-      width: max(280px, var(--mobile-arena-size)); max-width: min(100%, 480px);
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+      flex: 1 1 auto; min-height: 0;
+      margin: 0 auto; width: 100%; max-width: min(100%, 480px);
     }
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
-      order: 2; min-width: 0;
+      width: 100%; height: 100%; min-width: 0; min-height: 0;
+      padding: 12px; order: 2;
+      display: flex; align-items: flex-start; justify-content: center;
+      container-type: size;
+    }
+    .board-square {
+      width: min(100cqw, 100cqh); height: min(100cqw, 100cqh);
     }
     .arena-panel {
-      position: relative; order: 1; min-width: 0; height: var(--mobile-panel-height);
+      position: relative; order: 1; min-width: 0;
+      max-height: 45vh; max-height: 45svh;
       padding: 12px 16px; gap: 8px; overflow-y: auto;
       overscroll-behavior: contain; overflow-anchor: none;
     }
@@ -518,13 +526,21 @@
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     .arena-panel-active .status-line { flex-shrink: 0; }
-    .practice-checklist { margin-top: 4px; }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
     .btn { padding: 10px 12px; }
+
+    /* A vertical list of 6+ rows doesn't fit the mobile panel's fixed
+       height, so it was cut off and needed its own internal scroll inside
+       the already-scrolling panel. A horizontal strip fits the space and
+       scrolls naturally with the rest of the page. */
+    .practice-checklist {
+      flex-shrink: 0; flex-direction: row; align-items: center;
+      overflow-x: auto; overflow-y: visible; gap: 6px; padding: 8px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .checklist-title { flex-shrink: 0; margin-bottom: 0; }
+    .checklist-row { flex: 0 0 auto; white-space: nowrap; }
   }
 
-  @media (max-width: 640px) {
-    .page { --mobile-nav-height: 56px; }
-  }
 </style>
