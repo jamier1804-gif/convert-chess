@@ -125,7 +125,15 @@
     engine.loadFen(startFen);
     engine.setOrientation('white');
     engine.syncBoard();
-    await beginPlayerTurn();
+    // Practice always trains the learner as White. Some course positions
+    // deliberately begin with Black to move; let the defender make that
+    // reply before enabling White's pieces, otherwise the board says
+    // "Your move" while every White move is illegal.
+    if (new Chess(startFen).turn() === 'b') {
+      await playDefenderReply();
+    } else {
+      await beginPlayerTurn();
+    }
   }
 
   async function beginPlayerTurn() {
