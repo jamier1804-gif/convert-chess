@@ -1,38 +1,38 @@
 # Basic Checkmating Techniques — generation review
 
-Generated 2026-09-23T19:02:17.280Z
+Generated 2026-10-01T22:34:27.383Z
 
 6 lines shipped, 0 dropped.
 
 ## Lines
 
-### Queen Mate — Shrink the Box
+### Queen Mate — Build the Box
 
 - Result: **win**
-- Start: `8/8/8/4k3/8/8/3QK3/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F8%2F8%2F3QK3%2F8_w_-_-_0_1)
-- Main line: 13 plies, 1 practice variants
-- Coach text: 7 steps have it
+- Start: `8/8/3k4/8/8/8/8/K3Q3 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F3k4%2F8%2F8%2F8%2F8%2FK3Q3_w_-_-_0_1)
+- Main line: 17 plies, 1 practice variants
+- Coach text: 9 steps have it
 
-### Queen Mate — The Supported Finish
+### Queen Mate — Freeze, Then Walk
 
 - Result: **win**
-- Start: `7k/8/5K2/8/6Q1/8/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/7k%2F8%2F5K2%2F8%2F6Q1%2F8%2F8%2F8_w_-_-_0_1)
-- Main line: 1 plies, 1 practice variants
-- Coach text: 1 steps have it
+- Start: `1k6/3Q4/8/8/8/8/8/K7 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/1k6%2F3Q4%2F8%2F8%2F8%2F8%2F8%2FK7_w_-_-_0_1)
+- Main line: 11 plies, 1 practice variants
+- Coach text: 6 steps have it
 
-### Rook Mate — Build the Barrier
+### Rook Mate — Opposition and Waiting
 
 - Result: **win**
 - Start: `8/8/8/4k3/8/8/3RK3/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F8%2F8%2F3RK3%2F8_w_-_-_0_1)
 - Main line: 23 plies, 1 practice variants
 - Coach text: 12 steps have it
 
-### Rook Mate — The Opposition Finish
+### Rook Mate — The Long Box
 
 - Result: **win**
-- Start: `7k/8/5K2/8/6R1/8/8/8 w - - 0 1` — [analysis](https://lichess.org/analysis/standard/7k%2F8%2F5K2%2F8%2F6R1%2F8%2F8%2F8_w_-_-_0_1)
-- Main line: 3 plies, 1 practice variants
-- Coach text: 2 steps have it
+- Start: `8/8/8/4k3/8/8/8/K6R w - - 0 1` — [analysis](https://lichess.org/analysis/standard/8%2F8%2F8%2F4k3%2F8%2F8%2F8%2FK6R_w_-_-_0_1)
+- Main line: 37 plies, 1 practice variants
+- Coach text: 19 steps have it
 
 ### Two Rooks — The Ladder Mate
 

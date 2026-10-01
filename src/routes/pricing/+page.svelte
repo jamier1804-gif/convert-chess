@@ -87,7 +87,7 @@
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Guided course library', free: '5 starter courses', premium: 'All 27 courses' },
+    { feature: 'Guided course library', free: '5 starter courses', premium: 'All 19 courses' },
     { feature: 'Course tests', free: 'Starter courses', premium: 'Every course' },
     { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Technique-level, with training packs' },
     { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },

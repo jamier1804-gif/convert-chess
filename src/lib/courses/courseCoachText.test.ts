@@ -67,11 +67,32 @@ describe('course coach text', () => {
     }
   });
 
-  it('orders the basic checkmate lessons from shortest to longest', () => {
+  it('makes every basic checkmate lesson a complete technique, not a mate-in-one drill', () => {
     const course = courses.find((candidate) => candidate.id === 'basic-checkmates');
     expect(course).toBeDefined();
     const moveCounts = course?.lines.map((line) => line.mainLine.filter((step) => step.mover === 'white').length) ?? [];
-    expect(moveCounts).toEqual([...moveCounts].sort((a, b) => a - b));
+    expect(Math.min(...moveCounts)).toBeGreaterThanOrEqual(5);
+    expect(course?.lines.slice(0, 4).map((line) => line.id)).toEqual([
+      'queen-shrink-the-box',
+      'queen-corner-and-wait',
+      'rook-build-the-barrier',
+      'rook-long-box',
+    ]);
+  });
+
+  it('teaches the named phases of the basic mating methods', () => {
+    const course = courses.find((candidate) => candidate.id === 'basic-checkmates');
+    const copy = course?.lines
+      .flatMap((line) => [line.techniqueSummary, ...line.mainLine.map((step) => step.coachText ?? '')])
+      .join(' ') ?? '';
+
+    expect(copy).toMatch(/knight[’']s move/i);
+    expect(copy).toMatch(/shrink the box/i);
+    expect(copy).toMatch(/freeze the queen/i);
+    expect(copy).toMatch(/stalemate/i);
+    expect(copy).toMatch(/opposition/i);
+    expect(copy).toMatch(/waiting (?:rook )?move/i);
+    expect(copy).toMatch(/ladder/i);
   });
 });
 

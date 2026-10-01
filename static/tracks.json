@@ -331,16 +331,16 @@
         {
           "id": "basic-checkmates",
           "title": "Basic Checkmating Techniques",
-          "description": "Master queen, rook, two-rook, and queen-and-rook mates before proving them at speed in Mate Rush.",
+          "description": "Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.",
           "available": true,
-          "startFen": "7k/8/5K2/8/6Q1/8/8/8 w - - 0 1",
+          "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1",
           "lineIds": [
-            "queen-supported-finish",
-            "rook-opposition-finish",
-            "two-rook-ladder",
-            "queen-rook-ladder",
             "queen-shrink-the-box",
-            "rook-build-the-barrier"
+            "queen-corner-and-wait",
+            "rook-build-the-barrier",
+            "rook-long-box",
+            "two-rook-ladder",
+            "queen-rook-ladder"
           ]
         }
       ]

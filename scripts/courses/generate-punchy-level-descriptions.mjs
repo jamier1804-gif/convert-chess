@@ -27,12 +27,12 @@ const PRESERVE_AUTHORED = new Set(['opposition-key-squares', 'short-side-defense
 // ── Hand-written overrides for the 3 custom-named courses ──────────────────
 const SPECIAL = {
   'basic-checkmates': {
-    'queen-supported-finish': 'Walk the king up alongside your queen — no room for stalemate tricks.',
-    'rook-opposition-finish': 'Take the opposition, then push the rook up the last rank.',
+    'queen-corner-and-wait': 'Keep the queen frozen before stalemate, then complete the full king walk.',
+    'rook-long-box': 'Build the wall from long range, catch up with your king, and squeeze again.',
     'two-rook-ladder': "March the rooks up the board one rank at a time — the king can't escape the ladder.",
     'queen-rook-ladder': 'Queen and rook together finish it in a fraction of the moves.',
-    'queen-shrink-the-box': "Squeeze the king's box smaller each move without giving stalemate.",
-    'rook-build-the-barrier': 'Cut the king onto one rank, then bring your own king up to finish.',
+    'queen-shrink-the-box': "Build the queen's box, shrink it, then stop and bring your king.",
+    'rook-build-the-barrier': 'Hold the rook wall, take opposition, and use a waiting move before the next squeeze.',
   },
   'lucena-position': {
     'checks-from-behind': 'The defending rook checks from behind — build the bridge to shelter your king.',
