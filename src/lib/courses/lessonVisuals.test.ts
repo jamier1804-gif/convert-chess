@@ -309,25 +309,7 @@ describe('lessonVisuals', () => {
   });
 
   it('marks the return square only on the ply that completes a real triangulation loop', () => {
-    // Content is being rebuilt from scratch (every shipped course currently
-    // has zero lines), so this uses a minimal inline fixture instead of the
-    // live triangulation.json — it still exercises the real mechanism this
-    // test checks: the king detours (ply3) and returns (ply5) to the exact
-    // square it stood on two White moves earlier (ply1), pawn unchanged.
-    const course: { lines: Line[] } = {
-      lines: [
-        {
-          id: 'fixture-triangulation-loop',
-          mainLine: [
-            { ply: 1, mover: 'white', moveUci: 'a5b6', checkpointId: null, fenAfter: '1k6/8/1K6/1P6/8/8/8/8 b - - 0 1' },
-            { ply: 2, mover: 'black', moveUci: 'b8a8', checkpointId: null, fenAfter: 'k7/8/1K6/1P6/8/8/8/8 w - - 0 1' },
-            { ply: 3, mover: 'white', moveUci: 'b6a6', checkpointId: null, fenAfter: 'k7/8/K7/1P6/8/8/8/8 b - - 0 1' },
-            { ply: 4, mover: 'black', moveUci: 'a8b8', checkpointId: null, fenAfter: '1k6/8/K7/1P6/8/8/8/8 w - - 0 1' },
-            { ply: 5, mover: 'white', moveUci: 'a6b6', checkpointId: 'triangulate', fenAfter: '1k6/8/1K6/1P6/8/8/8/8 b - - 0 1' },
-          ],
-        } as unknown as Line,
-      ],
-    };
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/triangulation.json'), 'utf8')) as { lines: Line[] };
     let triangulateStepsSeen = 0;
     for (const [lineIndex, lesson] of course.lines.entries()) {
       for (const [stepIndex, step] of lesson.mainLine.entries()) {

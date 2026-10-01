@@ -31,17 +31,8 @@ describe("homepage course summaries", () => {
 
         expect(listing.title).toBe(course.title);
         expect(listing.description).toBe(course.description);
-        // Content is being rebuilt from scratch: every course currently
-        // ships with zero lines, and the manifest's own startFen (used for
-        // the homepage card preview) is deliberately kept rather than tied
-        // to a first line that doesn't exist yet. Once a course has lines
-        // again, re-enable the full equality checks below.
-        if (course.lines.length > 0) {
-          expect(listing.startFen).toBe(course.lines[0]?.startFen);
-          expect(listing.lineIds).toEqual(course.lines.map((line) => line.id));
-        } else {
-          expect(listing.lineIds).toEqual([]);
-        }
+        expect(listing.startFen).toBe(course.lines[0]?.startFen);
+        expect(listing.lineIds).toEqual(course.lines.map((line) => line.id));
       });
     }
   }

@@ -94,11 +94,7 @@ describe('course explanation facts', () => {
   }, 15_000);
 
   it('introduces every course in its first level', () => {
-    // Content is being rebuilt from scratch: every course currently ships
-    // with zero lines, so there's no opening line to check yet. Once a
-    // course has lines again, this still enforces the "Welcome to" opener.
     for (const course of courses) {
-      if (course.lines.length === 0) continue;
       const opening = course.lines[0]?.mainLine.find((step) => step.mover === 'white');
       expect(opening?.coachText, `${course.id} has no course introduction`).toMatch(/^Welcome to\b/);
     }
