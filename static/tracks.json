@@ -13,28 +13,11 @@
           "startFen": "5k2/8/8/8/8/8/5P2/4K3 w - - 0 1",
           "lineIds": [
             "canonical-kp-vs-k-attacker-to-move",
-            "canonical-kp-vs-k-defender-to-move",
-            "make-the-defending-king-yield",
-            "keep-the-king-in-front-before-pushing",
             "ideal-setup-sixth-rank-white-to-move",
-            "ideal-setup-sixth-rank-black-to-move",
-            "pawn-on-sixth-push-to-force-key-square",
-            "reach-key-square-before-promoting",
-            "key-square-first-opposition-second",
-            "dont-take-opposition-when-you-can-penetrate",
             "knight-pawn-choose-the-winning-route",
-            "king-on-sixth-finish-knight-pawn-win",
-            "central-pawn-sixth-rank-white-to-move",
-            "central-pawn-sixth-rank-black-to-move",
             "drop-straight-back-to-hold-the-draw",
-            "the-only-move-that-holds",
-            "sixth-rank-alone-is-not-enough",
-            "key-squares-belong-to-the-attacking-pawn",
             "diagonal-opposition-converts-to-direct",
-            "distant-opposition-punish-the-wrong-route",
-            "maroczy-marshall-1903",
-            "gligoric-fischer-1959",
-            "kamsky-kramnik-2009"
+            "maroczy-marshall-1903"
           ]
         },
         {

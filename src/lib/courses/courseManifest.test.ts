@@ -31,8 +31,10 @@ describe("homepage course summaries", () => {
 
         expect(listing.title).toBe(course.title);
         expect(listing.description).toBe(course.description);
-        expect(listing.startFen).toBe(course.lines[0]?.startFen);
-        expect(listing.lineIds).toEqual(course.lines.map((line) => line.id));
+        const lineIds = course.learnLineIds ?? course.lines.map((line) => line.id);
+        const firstLearnLine = course.lines.find((line) => line.id === lineIds[0]);
+        expect(listing.startFen).toBe(firstLearnLine?.startFen);
+        expect(listing.lineIds).toEqual(lineIds);
       });
     }
   }

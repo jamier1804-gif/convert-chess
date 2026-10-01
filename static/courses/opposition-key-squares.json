@@ -3,6 +3,14 @@
   "trackId": "pawn-endgame-foundations",
   "title": "Opposition and Key Squares",
   "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
+  "learnLineIds": [
+    "canonical-kp-vs-k-attacker-to-move",
+    "ideal-setup-sixth-rank-white-to-move",
+    "knight-pawn-choose-the-winning-route",
+    "drop-straight-back-to-hold-the-draw",
+    "diagonal-opposition-converts-to-direct",
+    "maroczy-marshall-1903"
+  ],
   "lines": [
     {
       "id": "canonical-kp-vs-k-attacker-to-move",

@@ -9,6 +9,7 @@
   import { isPremium } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
+  import { courseLearnLines } from '$lib/courses/learnLines';
 
   export let data: { course: Course; reviewFlags: ReviewFlagsManifest | null };
 
@@ -23,7 +24,8 @@
     completed: boolean;
     underReview: boolean;
   }
-  let rows: LineRow[] = (data.course?.lines ?? []).map((line) => ({
+  let learnLines = data.course ? courseLearnLines(data.course) : [];
+  let rows: LineRow[] = learnLines.map((line) => ({
     line,
     completed: false,
     underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
@@ -34,7 +36,8 @@
   onMount(async () => {
     try {
       if (!course) { phase = 'not-found'; return; }
-      rows = course.lines.map((line) => {
+      learnLines = courseLearnLines(course);
+      rows = learnLines.map((line) => {
         const p = readLineProgress(course!.id, line.id);
         return {
           line,
@@ -113,7 +116,7 @@
         <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
         <div class="line-info">
           <div class="line-name-row">
-            <span class="line-name">Level {course.lines.length + 1} — Course Practice</span>
+            <span class="line-name">Level {learnLines.length + 1} — Course Practice</span>
             {#if practiceCompleted}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
           </div>
           <p class="line-desc">Face every course position without guidance. Reveal a hint only when you need one.</p>

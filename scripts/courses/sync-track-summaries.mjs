@@ -20,8 +20,15 @@ for (const track of tracks.tracks) {
 
     listing.title = course.title;
     listing.description = course.description;
-    listing.startFen = course.lines[0].startFen;
-    listing.lineIds = course.lines.map((line) => line.id);
+    const lineIds = course.learnLineIds?.length
+      ? course.learnLineIds
+      : course.lines.map((line) => line.id);
+    const byId = new Map(course.lines.map((line) => [line.id, line]));
+    const firstLearnLine = byId.get(lineIds[0]);
+    if (!firstLearnLine)
+      throw new Error(`Course ${listing.id} has an unknown learn line ${lineIds[0]}`);
+    listing.startFen = firstLearnLine.startFen;
+    listing.lineIds = lineIds;
   }
 }
 

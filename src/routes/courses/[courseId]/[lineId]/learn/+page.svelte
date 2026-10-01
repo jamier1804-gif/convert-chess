@@ -25,6 +25,7 @@
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
+  import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -54,6 +55,7 @@
   let phase: Phase = 'loading';
 
   let course: Course | null = data.course;
+  let learnLines: Line[] = course ? courseLearnLines(course) : [];
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
@@ -122,8 +124,8 @@
       celebrateLessonComplete();
       if (line) {
         markLearnComplete(courseId, lineId);
-        const completedIndex = course?.lines.findIndex((candidate) => candidate.id === lineId) ?? -1;
-        const followingLine = completedIndex >= 0 ? course?.lines[completedIndex + 1] : null;
+        const completedIndex = learnLines.findIndex((candidate) => candidate.id === lineId);
+        const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         rememberCourseHref(followingLine
           ? `/courses/${courseId}/${followingLine.id}/learn`
           : `/courses/${courseId}/practice`);
@@ -362,8 +364,9 @@
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
-  $: currentLineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
-  $: nextLine = course && currentLineIndex >= 0 ? course.lines[currentLineIndex + 1] ?? null : null;
+  $: learnLines = course ? courseLearnLines(course) : [];
+  $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === line!.id) : -1;
+  $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
   $: nextHref = nextLine
     ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;

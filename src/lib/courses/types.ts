@@ -46,6 +46,9 @@ export interface Course {
   trackId: string;
   title: string;
   description: string;
+  // Ordered subset shown as guided Learn levels. Any remaining lines stay
+  // available as additional positions in Course Practice.
+  learnLineIds?: string[];
   lines: Line[];
 }
 

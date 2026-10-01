@@ -27,6 +27,7 @@
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
+  import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -55,6 +56,7 @@
   let line: Line | null = null;
   let reviewFlags: ReviewFlagsManifest | null = null;
   let queue: Line[] = [];
+  let guidedLevelCount = 0;
   let queueIndex = 0;
   let hintVisible = false;
 
@@ -271,7 +273,10 @@
       const playableLines = course.lines.filter((l) => isLineAvailableInPractice(reviewFlags, courseId, l.id));
       if (!playableLines.length) { phase = 'not-found'; return; }
 
-      if (courseLinesLearned(course.id, playableLines.map((item) => item.id)) < playableLines.length) {
+      const guidedLines = courseLearnLines(course);
+      const guidedLineIds = guidedLines.map((item) => item.id);
+      guidedLevelCount = guidedLines.length;
+      if (courseLinesLearned(course.id, guidedLineIds) < guidedLineIds.length) {
         phase = 'locked';
         return;
       }
@@ -377,7 +382,7 @@
 
       <div class="arena-panel" class:arena-panel-active={phase === 'thinking' || phase === 'playing'} bind:this={panelEl}>
         <div class="lesson-head">
-          <span class="lesson-name">Level {queue.length + 1} — Course Practice</span>
+          <span class="lesson-name">Level {guidedLevelCount + 1} — Course Practice</span>
           <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
         </div>
 
@@ -394,7 +399,7 @@
           <div class="bubble bubble-complete">
             <div class="bubble-text">
               <strong>{line?.expectedResult === 'draw' ? 'Draw held.' : 'Position converted.'}</strong>
-              <p>{queueIndex + 1} of {queue.length} course levels complete.</p>
+              <p>{queueIndex + 1} of {queue.length} practice positions complete.</p>
             </div>
           </div>
           <button class="btn btn-primary" on:click={() => nextLevel()}>

@@ -587,6 +587,18 @@ KEY_SQUARES = {
     "key-squares-belong-to-the-attacking-pawn": ["c6", "d6", "e6"],
 }
 
+# One guided lesson per curriculum level. The other verified positions remain
+# in `lines` as the deeper Course Practice pool instead of appearing as 17
+# additional cards on the course page.
+LEARN_LINE_IDS = [
+    "canonical-kp-vs-k-attacker-to-move",
+    "ideal-setup-sixth-rank-white-to-move",
+    "knight-pawn-choose-the-winning-route",
+    "drop-straight-back-to-hold-the-draw",
+    "diagonal-opposition-converts-to-direct",
+    "maroczy-marshall-1903",
+]
+
 COMPLETION_TEXT = {
     "canonical-kp-vs-k-attacker-to-move": "Notice how the Kings are now directly facing each other with exactly one empty square between them? This setup is called The Opposition. It operates on a \"whoever moves first loses\" rule. Since it is Black's turn to move, White has the opposition. Black will be forced to step aside, allowing your King to advance further and roll out the red carpet for your pawn.",
 }
@@ -754,6 +766,7 @@ def main() -> int:
         "trackId": "pawn-endgame-foundations",
         "title": "Opposition and Key Squares",
         "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
+        "learnLineIds": LEARN_LINE_IDS,
         "lines": lines_out,
     }
 
