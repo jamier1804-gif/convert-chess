@@ -79,19 +79,7 @@ const LEVEL_TEXTS = [
     "One more check with Rc4+, keeping the defence active.",
     "Reposition to a4, and the draw holds exactly as solidly as it did on the other side of the board.",
   ],
-  // Level 6 — Pawn About to Queen, a Second File
-  [
-    "Once again, the pawn is one square from promoting — and once again, it changes nothing about the defence. Bring " +
-    "the king over with Kb1.",
-    "Black's rook switches to h8. Reposition yours to g7, still fully in control.",
-    "Continue with Kc2, unbothered by the pawn's advance.",
-    "Reposition to g5, ready to check whenever needed.",
-    "Black's king comes forward to help escort the pawn. Slide to g2, staying patient.",
-    "Reroute to g1, maintaining the defence.",
-    "Black's king edges to d6. Return to g7, still covering everything that matters.",
-    "One more repositioning move to g4, and the draw holds exactly as it did on move one.",
-  ],
-  // Level 7 — Managing Distance on a New File
+  // Level 6 — Managing Distance on a New File
   [
     "This pawn is only on its 5th rank, and the checking rook needs to manage its distance carefully here too. Bring " +
     "the king over with Ka2.",
@@ -103,7 +91,7 @@ const LEVEL_TEXTS = [
     "Continue advancing with Kb3.",
     "One more repositioning move, and the defence holds exactly as it does from any starting square.",
   ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     "White to move and draw. Bring the king toward the action first.",
     "Continue advancing.",

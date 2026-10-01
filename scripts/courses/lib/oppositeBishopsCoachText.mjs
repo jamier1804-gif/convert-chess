@@ -76,36 +76,7 @@ const LEVEL_TEXTS = [
     "The king is boxed in completely now. Push again, with check.",
     "There's nothing left that can stop this pawn from queening with check.",
   ],
-  // Level 5 — One More Fortress to Confirm It
-  [
-    "Both kings start further apart here than in the earlier fortress levels — see if that changes anything by " +
-    "bringing the king up with Kb4.",
-    "Black's king comes forward too. Continue with Kb5.",
-    "Reposition the bishop to c2, testing the position from a new angle.",
-    "Push the pawn, just to see.",
-    "Bring the king closer with Kc4.",
-    "Try b3 with the bishop.",
-    "Continue with Kc3.",
-    "Try c4 again.",
-    "Advance the king to d5.",
-    "One more try, to a4 — however this goes, the blockade never actually breaks, and the fortress holds exactly as " +
-    "it did in every earlier draw level.",
-  ],
-  // Level 6 — A Hanging Bishop Again
-  [
-    "Black's bishop on a1 is undefended again here, just like Level 3 — only the defending king starts on c8 this " +
-    "time. Take the free piece immediately.",
-    "With the bishop gone, reroute yours to f5, ready to support the pawn.",
-    "Continue to h7, clearing the path further.",
-    "Bring the king up with Kb1.",
-    "Keep marching with Kc2.",
-    "Reposition the bishop to g6, covering the pawn's path.",
-    "Advance the king to c1.",
-    "Check with Bf5+, gaining a tempo rather than just waiting.",
-    "Continue the march with Kd1.",
-    "One more repositioning to g6, and nothing Black has done has changed anything — continue toward promotion.",
-  ],
-  // Level 7 — Check First, Then Capture
+  // Level 5 — Check First, Then Capture
   [
     "This time the defending bishop on b2 isn't immediately capturable — but a check first solves that. Play Be4+, " +
     "forcing the king to move before dealing with the bishop.",
@@ -119,7 +90,7 @@ const LEVEL_TEXTS = [
     "Reposition the bishop to c4, clearing the last obstacles.",
     "One more repositioning to f1, and there's nothing left that can stop this pawn from queening.",
   ],
-  // Level 8 — Final Test
+  // Level 6 — Final Test
   [
     "White to move and win. Work out whether the defending bishop can actually do anything here before committing to a plan.",
     "Black's bishop tries to blockade from a new angle, but the attacking king is already too close for that to matter. " +

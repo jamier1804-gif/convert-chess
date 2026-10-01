@@ -73,23 +73,13 @@ const LEVEL_TEXTS = [
     "Now capture the pawn with check: Qxa2+ — and the king simply recaptures the queen, leaving nothing but bare " +
     "kings on the board. A dead draw, reached decisively rather than through an ongoing stalemate-avoidance dance.",
   ],
-  // Level 6 — One More Rook-Pawn Confirmation
-  [
-    "The attacking king starts closer to the action here than in any earlier level — see if that changes anything. " +
-    "Advance the king to a8 anyway.",
-    "The king shuffles between its only two squares. Check with Qd2+.",
-    "Check again with Qd1+, probing for any crack.",
-    "Try Qd4+ as well.",
-    "Reposition to f6, still hunting for a way through that doesn't exist — however this goes, the pawn simply queens " +
-    "into the same dead draw as every earlier rook-pawn fortress.",
-  ],
-  // Level 7 — The Bishop-Pawn Exception
+  // Level 6 — The Bishop-Pawn Exception
   [
     "This bishop pawn, on the b-file, has the defending king on the one specific square that sets up the same " +
     "stalemate resource as a rook pawn. Check with Qa8+ — the only legal reply is Kb2, and the position is already a " +
     "dead draw for exactly the same reason as the rook-pawn fortress.",
   ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     "White to move. Work out whether this bishop pawn's fortress depends on the attacking king's position at all — " +
     "reposition the queen to h3, covering the queening square from a safe distance. The position holds as a draw " +

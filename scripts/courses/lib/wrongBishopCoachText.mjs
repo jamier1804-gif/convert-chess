@@ -108,22 +108,7 @@ const LEVEL_TEXTS = [
     "Reposition to f5, still fully in control.",
     "One more repositioning move to e6, and the defending king has nowhere left that's actually safe.",
   ],
-  // Level 7 — One More Draw Before the Final Test
-  [
-    "One more confirmation of the draw, with the defending king on b6 this time — a square not used in any earlier " +
-    "level. Bring the king up regardless.",
-    "The king shuffles back toward safety. Continue with Ka1.",
-    "Try a2, probing from yet another angle.",
-    "Reposition the bishop to f4, testing the position.",
-    "Reroute to d2, still hunting for a crack.",
-    "Bring the king closer with Kb3.",
-    "Try c3 with the bishop.",
-    "Reposition to b2, covering another square.",
-    "One more try, to d4.",
-    "However this goes, the king gets back to the corner zone, and the fortress holds exactly as it did in every " +
-    "earlier draw level.",
-  ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     "White to move and win. Work out first whether this bishop can actually reach the queening square before choosing a plan.",
     "Black's king shuffles to a5, still hoping to find shelter near the corner. Push the pawn forward with a4 — the bishop already has the queening square covered.",

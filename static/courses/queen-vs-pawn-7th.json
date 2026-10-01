@@ -847,164 +847,8 @@
       ]
     },
     {
-      "id": "level-6-one-more-rook-pawn-confirmation",
-      "name": "Level 6 \u2014 One More Rook-Pawn Confirmation",
-      "techniqueSummary": "One more rook-pawn fortress, with the attacking king starting closer than any level so far \u2014 still a draw.",
-      "distinctnessNote": "Attacking king on b7, closer to the action than Levels 2-3's king \u2014 confirms once more that proximity doesn't break the corner fortress. Ends with Black's pawn actually promoting to a queen with check, a different resolution from Level 5's capture-and-recapture.",
-      "startFen": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ka8",
-          "moveUci": "b7a8",
-          "fenBefore": "8/1K6/8/3Q4/8/8/p7/k7 w - - 0 1",
-          "fenAfter": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "acceptedMoves": [
-            "b7a8"
-          ],
-          "coachText": "The attacking king starts closer to the action here than in any earlier level \u2014 see if that changes anything. Advance the king to a8 anyway. Play Ka8."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb2",
-          "moveUci": "a1b2",
-          "fenBefore": "K7/8/8/3Q4/8/8/p7/k7 b - - 1 1",
-          "fenAfter": "K7/8/8/3Q4/8/8/pk6/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Qd2+",
-          "moveUci": "d5d2",
-          "fenBefore": "K7/8/8/3Q4/8/8/pk6/8 w - - 2 2",
-          "fenAfter": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2",
-          "acceptedMoves": [
-            "d5d2"
-          ],
-          "coachText": "The king shuffles between its only two squares. Check with Qd2+. Play Qd2+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb1",
-          "moveUci": "b2b1",
-          "fenBefore": "K7/8/8/8/8/8/pk1Q4/8 b - - 3 2",
-          "fenAfter": "K7/8/8/8/8/8/p2Q4/1k6 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Qd1+",
-          "moveUci": "d2d1",
-          "fenBefore": "K7/8/8/8/8/8/p2Q4/1k6 w - - 4 3",
-          "fenAfter": "K7/8/8/8/8/8/p7/1k1Q4 b - - 5 3",
-          "acceptedMoves": [
-            "d2d1"
-          ],
-          "coachText": "Check again with Qd1+, probing for any crack. Play Qd1+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb2",
-          "moveUci": "b1b2",
-          "fenBefore": "K7/8/8/8/8/8/p7/1k1Q4 b - - 5 3",
-          "fenAfter": "K7/8/8/8/8/8/pk6/3Q4 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Qd4+",
-          "moveUci": "d1d4",
-          "fenBefore": "K7/8/8/8/8/8/pk6/3Q4 w - - 6 4",
-          "fenAfter": "K7/8/8/8/3Q4/8/pk6/8 b - - 7 4",
-          "acceptedMoves": [
-            "d1d4"
-          ],
-          "coachText": "Try Qd4+ as well. Play Qd4+."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb1",
-          "moveUci": "b2b1",
-          "fenBefore": "K7/8/8/8/3Q4/8/pk6/8 b - - 7 4",
-          "fenAfter": "K7/8/8/8/3Q4/8/p7/1k6 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Qf6",
-          "moveUci": "d4f6",
-          "fenBefore": "K7/8/8/8/3Q4/8/p7/1k6 w - - 8 5",
-          "fenAfter": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5",
-          "acceptedMoves": [
-            "d4f6"
-          ],
-          "coachText": "Reposition to f6, still hunting for a way through that doesn't exist \u2014 however this goes, the pawn simply queens into the same dead draw as every earlier rook-pawn fortress. Play Qf6."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "a1=Q+",
-          "moveUci": "a2a1q",
-          "fenBefore": "K7/8/5Q2/8/8/8/p7/1k6 b - - 9 5",
-          "fenAfter": "K7/8/5Q2/8/8/8/8/qk6 w - - 0 6"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-1",
-          "fen": "8/3K4/8/5Q2/8/8/2p5/2k5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-2",
-          "fen": "8/6K1/8/4Q3/8/8/7p/7k w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-3",
-          "fen": "8/4K3/8/2Q5/8/8/5p2/5k2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--2"
-        },
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-4",
-          "fen": "8/1K6/8/3Q4/8/8/p7/1k6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-5",
-          "fen": "8/1K6/8/3Q4/8/8/pk6/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-6-one-more-rook-pawn-confirmation-variant-6",
-          "fen": "8/3K4/8/5Q2/8/8/2p5/3k4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-+2+nudge-bk-1,0"
-        }
-      ]
-    },
-    {
-      "id": "level-7-the-bishop-pawn-exception",
-      "name": "Level 7 \u2014 The Bishop-Pawn Exception",
+      "id": "level-6-the-bishop-pawn-exception",
+      "name": "Level 6 \u2014 The Bishop-Pawn Exception",
       "techniqueSummary": "The drawing corner isn't only for rook pawns \u2014 a bishop pawn can draw too, but only with the defending king on the one exact square that sets up the same stalemate trick.",
       "distinctnessNote": "A b-file (bishop) pawn rather than a rook pawn \u2014 a genuinely different, less commonly known drawing zone. Only 1 White move: check, and the reply is forced into the stalemate-adjacent square that holds the draw.",
       "startFen": "1Q3K2/8/8/8/8/8/k1p5/8 w - - 0 1",
@@ -1035,21 +879,21 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-7-the-bishop-pawn-exception-variant-1",
+          "id": "level-6-the-bishop-pawn-exception-variant-1",
           "fen": "2K3Q1/8/8/8/8/8/5p1k/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "mirror-files"
         },
         {
-          "id": "level-7-the-bishop-pawn-exception-variant-2",
+          "id": "level-6-the-bishop-pawn-exception-variant-2",
           "fen": "1Q3K2/8/8/8/8/k7/2p5/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-bk-0,1"
         },
         {
-          "id": "level-7-the-bishop-pawn-exception-variant-3",
+          "id": "level-6-the-bishop-pawn-exception-variant-3",
           "fen": "1Q3K2/8/8/8/8/8/2p5/k7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
@@ -1058,8 +902,8 @@
       ]
     },
     {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test",
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
       "techniqueSummary": "White to move. What is the result?",
       "distinctnessNote": "Final test, no hints: the same bishop-pawn drawing shape as Level 7, but with the attacking king centralised instead of in the corner \u2014 confirming the draw depends on the defending king's exact square, not on where the attacking side's pieces happen to be.",
       "startFen": "8/8/8/4K2Q/8/8/1p6/k7 w - - 0 1",
@@ -1090,7 +934,7 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-8-final-test-variant-1",
+          "id": "level-7-final-test-variant-1",
           "fen": "8/8/8/Q2K4/8/8/6p1/7k w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",

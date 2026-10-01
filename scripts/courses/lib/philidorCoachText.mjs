@@ -78,14 +78,7 @@ const LEVEL_TEXTS = [
     "One more shuffle to d2, and the position is exactly as drawn as it was on move one — the king's exact square was " +
     "never the point.",
   ],
-  // Level 7 — One More Rook-Travel Reinforcement
-  [
-    "One more file, one more confirmation: get the rook to the 3rd rank with Ra3.",
-    "Black's king approaches. Step your own king aside to g2, safely out of the way.",
-    "With the wall fully established, retreat the rook to a7, safely out of reach — the draw holds exactly as it did " +
-    "on every earlier file.",
-  ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     "White to move and draw. The same third-rank idea applies even in the extreme corner of the board — work out how " +
     "to keep the attacking king shut out.",

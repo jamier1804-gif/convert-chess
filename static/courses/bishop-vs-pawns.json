@@ -758,272 +758,8 @@
       ]
     },
     {
-      "id": "level-5-one-more-right-coloured-confirmation",
-      "name": "Level 5 \u2014 One More Right-Coloured Confirmation",
-      "techniqueSummary": "One more confirmation of Level 1's idea, with the bishop starting on a different square of the same diagonal.",
-      "distinctnessNote": "Bishop starts on a5 rather than a1 \u2014 still dark-squared, still holding the draw, this time needing three moves (two checks and a reposition) rather than sitting still, before the king finishes the job.",
-      "startFen": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Bb4+",
-          "moveUci": "a5b4",
-          "fenBefore": "8/8/8/B7/8/k7/p1K5/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/1B6/k7/p1K5/8 b - - 1 1",
-          "acceptedMoves": [
-            "a5b4"
-          ],
-          "coachText": "The bishop starts on a5 this time rather than sitting directly on a1, but it still covers the exact same colour of squares. Check with Bb4+, probing the king's position. Play Bb4+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a3a4",
-          "fenBefore": "8/8/8/8/1B6/k7/p1K5/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/kB6/8/p1K5/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Bc3",
-          "moveUci": "b4c3",
-          "fenBefore": "8/8/8/8/kB6/8/p1K5/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/k7/2B5/p1K5/8 b - - 3 2",
-          "acceptedMoves": [
-            "b4c3"
-          ],
-          "coachText": "The king steps aside. Reposition to c3, still fully covering the corner. Play Bc3."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "a4b5",
-          "fenBefore": "8/8/8/8/k7/2B5/p1K5/8 b - - 3 2",
-          "fenAfter": "8/8/8/1k6/8/2B5/p1K5/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "c2b2",
-          "fenBefore": "8/8/8/1k6/8/2B5/p1K5/8 w - - 4 3",
-          "fenAfter": "8/8/8/1k6/8/2B5/pK6/8 b - - 5 3",
-          "acceptedMoves": [
-            "c2b2"
-          ],
-          "coachText": "Bring the king over \u2014 whatever Black promotes to now, the position is already a fortress. Play Kb2."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "a1=R",
-          "moveUci": "a2a1r",
-          "fenBefore": "8/8/8/1k6/8/2B5/pK6/8 b - - 5 3",
-          "fenAfter": "8/8/8/1k6/8/2B5/1K6/r7 w - - 0 4"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-1",
-          "fen": "8/8/8/1B6/8/1k6/1p1K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-2",
-          "fen": "8/8/8/2B5/8/2k5/2p1K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-3",
-          "fen": "8/8/8/3B4/8/3k4/3p1K2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-4",
-          "fen": "8/8/8/4B3/8/4k3/4p1K1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-5",
-          "fen": "8/8/8/7B/8/7k/5K1p/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-5-one-more-right-coloured-confirmation-variant-6",
-          "fen": "8/8/8/4B3/8/4k3/2K1p3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        }
-      ]
-    },
-    {
-      "id": "level-6-the-wrong-colour-again",
-      "name": "Level 6 \u2014 The Wrong Colour, Again",
-      "techniqueSummary": "One more confirmation of Level 3's idea: a dark-squared bishop watching a light queening square was never going to matter, however the position develops.",
-      "distinctnessNote": "Reinforces Level 3's wrong-colour mechanism with a longer, more realistic line (5 White moves instead of 3) \u2014 the bishop gives a check along the way, but it changes nothing about the outcome.",
-      "startFen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
-          "fenAfter": "8/8/2P5/4K3/1k6/b7/8/8 b - - 0 1",
-          "acceptedMoves": [
-            "c5c6"
-          ],
-          "coachText": "Another wrong-coloured bishop watching a queening square it can never reach. Push straight ahead with c6. Play c6."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Bb2+",
-          "moveUci": "a3b2",
-          "fenBefore": "8/8/2P5/4K3/1k6/b7/8/8 b - - 0 1",
-          "fenAfter": "8/8/2P5/4K3/1k6/8/1b6/8 w - - 1 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "e5d5",
-          "fenBefore": "8/8/2P5/4K3/1k6/8/1b6/8 w - - 1 2",
-          "fenAfter": "8/8/2P5/3K4/1k6/8/1b6/8 b - - 2 2",
-          "acceptedMoves": [
-            "e5d5"
-          ],
-          "coachText": "Black's bishop gives a check, hoping for something. Step the king toward d5, unbothered. Play Kd5."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "b4a4",
-          "fenBefore": "8/8/2P5/3K4/1k6/8/1b6/8 b - - 2 2",
-          "fenAfter": "8/8/2P5/3K4/k7/8/1b6/8 w - - 3 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "8/8/2P5/3K4/k7/8/1b6/8 w - - 3 3",
-          "fenAfter": "8/8/2P5/8/k3K3/8/1b6/8 b - - 4 3",
-          "acceptedMoves": [
-            "d5e4"
-          ],
-          "coachText": "Continue advancing with Ke4 \u2014 the check changed nothing about the outcome. Play Ke4."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Bd4",
-          "moveUci": "b2d4",
-          "fenBefore": "8/8/2P5/8/k3K3/8/1b6/8 b - - 4 3",
-          "fenAfter": "8/8/2P5/8/k2bK3/8/8/8 w - - 5 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/8/2P5/8/k2bK3/8/8/8 w - - 5 4",
-          "fenAfter": "8/2P5/8/8/k2bK3/8/8/8 b - - 0 4",
-          "acceptedMoves": [
-            "c6c7"
-          ],
-          "coachText": "Push again with c7. Play c7."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Bb6",
-          "moveUci": "d4b6",
-          "fenBefore": "8/2P5/8/8/k2bK3/8/8/8 b - - 0 4",
-          "fenAfter": "8/2P5/1b6/8/k3K3/8/8/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/2P5/1b6/8/k3K3/8/8/8 w - - 1 5",
-          "fenAfter": "2Q5/8/1b6/8/k3K3/8/8/8 b - - 0 5",
-          "acceptedMoves": [
-            "c7c8q"
-          ],
-          "coachText": "Nothing can stop this. Queen the pawn. Play c8=Q."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-6-the-wrong-colour-again-variant-1",
-          "fen": "8/8/8/3K1P2/6k1/7b/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-6-the-wrong-colour-again-variant-2",
-          "fen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-6-the-wrong-colour-again-variant-3",
-          "fen": "8/8/8/2P1K3/k7/b7/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-6-the-wrong-colour-again-variant-4",
-          "fen": "8/8/8/2P1K3/8/bk6/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "level-6-the-wrong-colour-again-variant-5",
-          "fen": "8/8/8/2P1K3/8/b1k5/8/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "level-6-the-wrong-colour-again-variant-6",
-          "fen": "8/8/8/2P1K3/8/b7/1k6/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-2"
-        }
-      ]
-    },
-    {
-      "id": "level-7-right-colour-captured-a-second-way",
-      "name": "Level 7 \u2014 Right Colour, Captured a Second Way",
+      "id": "level-5-right-colour-captured-a-second-way",
+      "name": "Level 5 \u2014 Right Colour, Captured a Second Way",
       "techniqueSummary": "A second example of Level 4's idea: the bishop really is the right colour, but again it's simply captured \u2014 this time directly by the pawn's own advance, which then marches all the way home.",
       "distinctnessNote": "Bishop on b3, light-squared (the correct colour for c8) \u2014 captured immediately by cxb3, the same mechanism as Level 4 but a different capturing pawn, and unlike Level 4's long king march, the pawn itself walks straight to promotion with check.",
       "startFen": "8/8/8/8/8/1b6/2P5/1k1K4 w - - 0 1",
@@ -1186,42 +922,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-1",
+          "id": "level-5-right-colour-captured-a-second-way-variant-1",
           "fen": "8/8/8/8/8/b7/1P6/k1K5 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-2",
+          "id": "level-5-right-colour-captured-a-second-way-variant-2",
           "fen": "8/8/8/8/8/2b5/3P4/2k1K3 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+1"
         },
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-3",
+          "id": "level-5-right-colour-captured-a-second-way-variant-3",
           "fen": "8/8/8/8/8/3b4/4P3/3k1K2 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+2"
         },
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-4",
+          "id": "level-5-right-colour-captured-a-second-way-variant-4",
           "fen": "8/8/8/8/8/4b3/5P2/4k1K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+3"
         },
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-5",
+          "id": "level-5-right-colour-captured-a-second-way-variant-5",
           "fen": "8/8/8/8/8/5b2/6P1/5k1K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+4"
         },
         {
-          "id": "level-7-right-colour-captured-a-second-way-variant-6",
+          "id": "level-5-right-colour-captured-a-second-way-variant-6",
           "fen": "8/8/8/8/8/6b1/5P2/4K1k1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
@@ -1230,8 +966,8 @@
       ]
     },
     {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test",
+      "id": "level-6-final-test",
+      "name": "Level 6 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
       "distinctnessNote": "Final test, no hints: the Level 3 wrong-colour pattern on a new position (same dark-squared a3 bishop, different king squares), to check it generalised rather than being memorised for one exact position.",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
@@ -1314,42 +1050,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-8-final-test-variant-1",
+          "id": "level-6-final-test-variant-1",
           "fen": "8/8/8/3K1P2/5k2/7b/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-8-final-test-variant-2",
+          "id": "level-6-final-test-variant-2",
           "fen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,0"
         },
         {
-          "id": "level-8-final-test-variant-3",
+          "id": "level-6-final-test-variant-3",
           "fen": "8/8/8/2P1K3/8/b1k5/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "level-8-final-test-variant-4",
+          "id": "level-6-final-test-variant-4",
           "fen": "8/8/8/2P1K3/8/bk6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,-1"
         },
         {
-          "id": "level-8-final-test-variant-5",
+          "id": "level-6-final-test-variant-5",
           "fen": "8/8/8/2P1K3/8/b2k4/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "level-8-final-test-variant-6",
+          "id": "level-6-final-test-variant-6",
           "fen": "8/8/8/2P1K3/k7/b7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",

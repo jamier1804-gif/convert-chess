@@ -2,7 +2,7 @@
 /**
  * scripts/courses/build-cutting-off-the-king.mjs
  *
- * Cutting Off the King: a curated 8-level curriculum replacing the old
+ * Cutting Off the King: a curated 7-level curriculum replacing the old
  * 20-level auto-generated corpus (16 near-identical file-cutoff positions
  * differing only by file/gap/rank, 4 "defending rook" levels that were
  * really just "capture the hanging rook", and 62% of coachText exposing
@@ -31,10 +31,13 @@
  *      whole course around — here it's shown once, honestly, as the
  *      boundary of what this course's technique can promise, not developed
  *      further (that's those two courses' job).
- *   7. Another File, Same Wall — one more rep of the basic wall before the
- *      final test.
- *   8. Final Test — the Level 4 pattern (switch the wall with check) on a new
+ *   7. Final Test — the Level 4 pattern (switch the wall with check) on a new
  *      file/gap, with no coaching hints, to check it actually generalised.
+ *
+ * (Revised 2026-10-01: dropped the old Level 7, "Another File, Same Wall" —
+ * its own distinctnessNote admitted it was "purely an extra rep" of Level 1
+ * with no new idea, which is exactly the kind of level user feedback
+ * flagged as feeling pointless. Level 8 renumbered to 7.)
  */
 
 import { writeFileSync } from 'node:fs';
@@ -105,17 +108,8 @@ const LEVEL_SPECS = [
     sanMoves: ['d4', 'Kd6', 'd5', 'Rd8'],
   },
   {
-    id: 'level-7-another-file-same-wall',
-    name: 'Level 7 — Another File, Same Wall',
-    techniqueSummary: 'One more repetition of the basic wall, on a new file, to make the pattern automatic before the final test.',
-    distinctnessNote: 'File-cutoff, c-file, bare king — geometrically the same idea as Level 1, deliberately repeated on a different file as an extra rep before the final test, per the course\'s expanded level count.',
-    startFen: '8/8/8/8/4k3/2P5/2K5/2R5 w - - 0 1',
-    expectedResult: 'win',
-    sanMoves: ['Kb2', 'Kd3', 'c4', 'Kd2', 'c5', 'Ke2', 'c6', 'Kf2', 'c7', 'Kg3', 'Kb3', 'Kf4', 'Rf1+', 'Ke5', 'Kc4', 'Kd6'],
-  },
-  {
-    id: 'level-8-final-test',
-    name: 'Level 8 — Final Test',
+    id: 'level-7-final-test',
+    name: 'Level 7 — Final Test',
     techniqueSummary: 'White to move and win.',
     distinctnessNote: 'Final test, no hints: the same "switch the wall with check to win a hanging rook" pattern as Level 4, on a different file and gap, to check it actually generalised rather than being memorised for one exact position.',
     startFen: '5r2/8/8/8/5k2/3P4/3K4/3R4 w - - 0 1',

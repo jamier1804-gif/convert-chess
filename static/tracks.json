@@ -124,8 +124,7 @@
             "level-4-switch-the-wall-to-win-the-rook",
             "level-5-wider-gap-more-room",
             "level-6-recognise-the-exception",
-            "level-7-another-file-same-wall",
-            "level-8-final-test"
+            "level-7-final-test"
           ]
         },
         {
@@ -176,8 +175,7 @@
             "level-4-rook-travel-on-a-new-file",
             "level-5-the-critical-moment-on-a-new-file",
             "level-6-the-wall-holds-however-the-king-shuffles",
-            "level-7-one-more-rook-travel-reinforcement",
-            "level-8-final-test"
+            "level-7-final-test"
           ]
         },
         {
@@ -192,9 +190,8 @@
             "level-3-checking-from-a-safe-distance",
             "level-4-the-defence-works-even-earlier",
             "level-5-the-same-idea-on-the-kingside",
-            "level-6-pawn-about-to-queen-a-second-file",
-            "level-7-managing-distance-on-a-new-file",
-            "level-8-final-test"
+            "level-6-managing-distance-on-a-new-file",
+            "level-7-final-test"
           ]
         },
         {
@@ -266,10 +263,8 @@
             "level-2-the-bishop-can-reposition-and-still-hold",
             "level-3-the-wrong-coloured-bishop-can-never-help",
             "level-4-right-colour-but-simply-captured",
-            "level-5-one-more-right-coloured-confirmation",
-            "level-6-the-wrong-colour-again",
-            "level-7-right-colour-captured-a-second-way",
-            "level-8-final-test"
+            "level-5-right-colour-captured-a-second-way",
+            "level-6-final-test"
           ]
         },
         {
@@ -285,8 +280,7 @@
             "level-4-the-same-king-squares-now-a-win",
             "level-5-a-new-attacking-king-square",
             "level-6-the-same-squares-again-a-win",
-            "level-7-one-more-draw-before-the-final-test",
-            "level-8-final-test"
+            "level-7-final-test"
           ]
         },
         {
@@ -300,10 +294,8 @@
             "level-2-the-fortress-holds-however-deep",
             "level-3-a-hanging-bishop-isnt-a-fortress",
             "level-4-when-the-king-is-already-too-close",
-            "level-5-one-more-fortress-to-confirm-it",
-            "level-6-a-hanging-bishop-again",
-            "level-7-check-first-then-capture",
-            "level-8-final-test"
+            "level-5-check-first-then-capture",
+            "level-6-final-test"
           ]
         }
       ]
@@ -325,9 +317,8 @@
             "level-3-the-draw-holds-however-the-king-wanders",
             "level-4-a-longer-race-the-same-idea",
             "level-5-capturing-the-pawn-can-also-draw",
-            "level-6-one-more-rook-pawn-confirmation",
-            "level-7-the-bishop-pawn-exception",
-            "level-8-final-test"
+            "level-6-the-bishop-pawn-exception",
+            "level-7-final-test"
           ]
         },
         {

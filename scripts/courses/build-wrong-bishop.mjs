@@ -2,7 +2,7 @@
 /**
  * scripts/courses/build-wrong-bishop.mjs
  *
- * The Wrong-Coloured Bishop: a curated 8-level curriculum replacing the old
+ * The Wrong-Coloured Bishop: a curated 7-level curriculum replacing the old
  * 16-level corpus — 8 "dark bishop draws" and 8 "light bishop wins" that
  * were the exact same king-and-pawn setup, differing only by which of
  * several nearby squares the defending king started on (see
@@ -31,8 +31,12 @@
  *   4. The Same King Squares, Now a Win — Level 3's contrast pair.
  *   5. A New Attacking King Square — a fresh draw configuration.
  *   6. The Same Squares Again, a Win — Level 5's contrast pair.
- *   7. One More Draw Before the Final Test — a last fresh draw configuration.
- *   8. Final Test — Level 7's contrast pair, no hints.
+ *   7. Final Test — no hints.
+ *
+ * (Revised 2026-10-01: dropped the old Level 7, "One More Draw Before the
+ * Final Test" — a fifth draw demonstration with no new idea, which user
+ * feedback flagged as the kind of level that feels pointless. Level 8
+ * renumbered to 7.)
  */
 
 import { writeFileSync } from 'node:fs';
@@ -103,19 +107,10 @@ const LEVEL_SPECS = [
     sanMoves: ['Kb2', 'Kb7', 'Kc2', 'Ka7', 'Kb2', 'Kb8', 'a4', 'Ka8', 'Kc1', 'Kb8', 'Bg4', 'Kc7', 'a5', 'Kb8', 'Kd2', 'Kc7', 'Bf5', 'Kb8', 'Be6', 'Kc7'],
   },
   {
-    id: 'level-7-one-more-draw-before-the-final-test',
-    name: 'Level 7 — One More Draw Before the Final Test',
-    techniqueSummary: 'A last confirmation of the draw, with the defending king starting on b6 rather than any square seen so far.',
-    distinctnessNote: 'Dark-squared bishop, defending king on b6 — a square not used in any earlier level, completing the pattern of varied defending-king squares before the final test switches to the winning side one last time.',
-    startFen: '8/8/1k6/8/8/P7/8/K1B5 w - - 0 1',
-    expectedResult: 'draw',
-    sanMoves: ['Kb1', 'Kc7', 'Ka1', 'Kb7', 'Ka2', 'Kb6', 'Bf4', 'Kb7', 'Bd2', 'Kb6', 'Kb3', 'Ka7', 'Bc3', 'Kb7', 'Bb2', 'Kc8', 'Bd4', 'Kc7', 'Kc4', 'Kc8'],
-  },
-  {
-    id: 'level-8-final-test',
-    name: 'Level 8 — Final Test',
+    id: 'level-7-final-test',
+    name: 'Level 7 — Final Test',
     techniqueSummary: 'White to move and win.',
-    distinctnessNote: 'Final test, no hints: Level 7\'s exact king squares (a1 vs b6), with the right-coloured bishop — completing that level\'s contrast pair and checking the winning technique generalised one last time.',
+    distinctnessNote: 'Final test, no hints: king squares (a1 vs b6) not used elsewhere in the course, with the right-coloured bishop, checking the winning technique generalised one last time.',
     startFen: '8/8/1k6/8/8/P7/8/K2B4 w - - 0 1',
     expectedResult: 'win',
     sanMoves: ['Bb3', 'Ka5', 'a4', 'Kb6', 'Bd1', 'Kb7', 'Ka2', 'Ka8', 'a5', 'Kb7', 'Ka3', 'Kb8', 'Ba4', 'Kc7', 'Bd1', 'Kd6', 'Kb2', 'Ke6', 'Ka2', 'Kd6'],

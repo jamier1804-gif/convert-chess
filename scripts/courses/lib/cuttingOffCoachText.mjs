@@ -101,19 +101,7 @@ const LEVEL_TEXTS = [
     'move. That\'s enough to turn the win into a draw — advance the pawn anyway, just to see what happens.',
     'Black\'s king steps up, unbothered. Push again.',
   ],
-  // Level 7 — Another File, Same Wall
-  [
-    'One more file-cutoff wall, on the c-file this time, purely as an extra rep before the final test. Step the king ' +
-    'aside to b2 — there\'s no rush with the wall already in place.',
-    'Black\'s king shuffles on its own side, unable to do anything. Push the pawn forward.',
-    'Keep advancing — nothing has changed.',
-    'Another step, still completely safe.',
-    'One more push, closing in on the queening square.',
-    'Bring the king across to help finish the job.',
-    'Reposition the rook to f1 with check, gaining a tempo rather than just waiting.',
-    'With the king now supporting the pawn directly, nothing Black does can stop the promotion.',
-  ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     'White to move and win. Work out what Black\'s rook on f8 is actually doing there before choosing a first move.',
     'Take the rook that was left hanging.',

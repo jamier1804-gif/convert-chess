@@ -62,22 +62,7 @@ const LEVEL_TEXTS = [
     "Advance the pawn again — the promotion is only a matter of time now.",
     "One more push, and there's nothing left that can interfere.",
   ],
-  // Level 5 — One More Right-Coloured Confirmation
-  [
-    "The bishop starts on a5 this time rather than sitting directly on a1, but it still covers the exact same colour " +
-    "of squares. Check with Bb4+, probing the king's position.",
-    "The king steps aside. Reposition to c3, still fully covering the corner.",
-    "Bring the king over — whatever Black promotes to now, the position is already a fortress.",
-  ],
-  // Level 6 — The Wrong Colour, Again
-  [
-    "Another wrong-coloured bishop watching a queening square it can never reach. Push straight ahead with c6.",
-    "Black's bishop gives a check, hoping for something. Step the king toward d5, unbothered.",
-    "Continue advancing with Ke4 — the check changed nothing about the outcome.",
-    "Push again with c7.",
-    "Nothing can stop this. Queen the pawn.",
-  ],
-  // Level 7 — Right Colour, Captured a Second Way
+  // Level 5 — Right Colour, Captured a Second Way
   [
     "This bishop on b3 really is light-squared, the right colour for c8 — but it's simply undefended, and the pawn " +
     "captures it outright. Take it with cxb3.",
@@ -89,7 +74,7 @@ const LEVEL_TEXTS = [
     "Advance the pawn again — the king is nowhere near close enough.",
     "One more push, with check — there was never anything left to stop it once the bishop fell.",
   ],
-  // Level 8 — Final Test
+  // Level 6 — Final Test
   [
     "White to move and win. Work out whether this defending bishop can actually reach the queening square before " +
     "committing to a plan.",

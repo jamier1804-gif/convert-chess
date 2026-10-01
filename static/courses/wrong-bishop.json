@@ -1541,266 +1541,10 @@
       ]
     },
     {
-      "id": "level-7-one-more-draw-before-the-final-test",
-      "name": "Level 7 \u2014 One More Draw Before the Final Test",
-      "techniqueSummary": "A last confirmation of the draw, with the defending king starting on b6 rather than any square seen so far.",
-      "distinctnessNote": "Dark-squared bishop, defending king on b6 \u2014 a square not used in any earlier level, completing the pattern of varied defending-king squares before the final test switches to the winning side one last time.",
-      "startFen": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kb1",
-          "moveUci": "a1b1",
-          "fenBefore": "8/8/1k6/8/8/P7/8/K1B5 w - - 0 1",
-          "fenAfter": "8/8/1k6/8/8/P7/8/1KB5 b - - 1 1",
-          "acceptedMoves": [
-            "a1b1"
-          ],
-          "coachText": "One more confirmation of the draw, with the defending king on b6 this time \u2014 a square not used in any earlier level. Bring the king up regardless. Play Kb1."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "b6c7",
-          "fenBefore": "8/8/1k6/8/8/P7/8/1KB5 b - - 1 1",
-          "fenAfter": "8/2k5/8/8/8/P7/8/1KB5 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ka1",
-          "moveUci": "b1a1",
-          "fenBefore": "8/2k5/8/8/8/P7/8/1KB5 w - - 2 2",
-          "fenAfter": "8/2k5/8/8/8/P7/8/K1B5 b - - 3 2",
-          "acceptedMoves": [
-            "b1a1"
-          ],
-          "coachText": "The king shuffles back toward safety. Continue with Ka1. Play Ka1."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "c7b7",
-          "fenBefore": "8/2k5/8/8/8/P7/8/K1B5 b - - 3 2",
-          "fenAfter": "8/1k6/8/8/8/P7/8/K1B5 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/1k6/8/8/8/P7/8/K1B5 w - - 4 3",
-          "fenAfter": "8/1k6/8/8/8/P7/K7/2B5 b - - 5 3",
-          "acceptedMoves": [
-            "a1a2"
-          ],
-          "coachText": "Try a2, probing from yet another angle. Play Ka2."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b7b6",
-          "fenBefore": "8/1k6/8/8/8/P7/K7/2B5 b - - 5 3",
-          "fenAfter": "8/8/1k6/8/8/P7/K7/2B5 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Bf4",
-          "moveUci": "c1f4",
-          "fenBefore": "8/8/1k6/8/8/P7/K7/2B5 w - - 6 4",
-          "fenAfter": "8/8/1k6/8/5B2/P7/K7/8 b - - 7 4",
-          "acceptedMoves": [
-            "c1f4"
-          ],
-          "coachText": "Reposition the bishop to f4, testing the position. Play Bf4."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1k6/8/5B2/P7/K7/8 b - - 7 4",
-          "fenAfter": "8/1k6/8/8/5B2/P7/K7/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Bd2",
-          "moveUci": "f4d2",
-          "fenBefore": "8/1k6/8/8/5B2/P7/K7/8 w - - 8 5",
-          "fenAfter": "8/1k6/8/8/8/P7/K2B4/8 b - - 9 5",
-          "acceptedMoves": [
-            "f4d2"
-          ],
-          "coachText": "Reroute to d2, still hunting for a crack. Play Bd2."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b7b6",
-          "fenBefore": "8/1k6/8/8/8/P7/K2B4/8 b - - 9 5",
-          "fenAfter": "8/8/1k6/8/8/P7/K2B4/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kb3",
-          "moveUci": "a2b3",
-          "fenBefore": "8/8/1k6/8/8/P7/K2B4/8 w - - 10 6",
-          "fenAfter": "8/8/1k6/8/8/PK6/3B4/8 b - - 11 6",
-          "acceptedMoves": [
-            "a2b3"
-          ],
-          "coachText": "Bring the king closer with Kb3. Play Kb3."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b6a7",
-          "fenBefore": "8/8/1k6/8/8/PK6/3B4/8 b - - 11 6",
-          "fenAfter": "8/k7/8/8/8/PK6/3B4/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Bc3",
-          "moveUci": "d2c3",
-          "fenBefore": "8/k7/8/8/8/PK6/3B4/8 w - - 12 7",
-          "fenAfter": "8/k7/8/8/8/PKB5/8/8 b - - 13 7",
-          "acceptedMoves": [
-            "d2c3"
-          ],
-          "coachText": "Try c3 with the bishop. Play Bc3."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a7b7",
-          "fenBefore": "8/k7/8/8/8/PKB5/8/8 b - - 13 7",
-          "fenAfter": "8/1k6/8/8/8/PKB5/8/8 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Bb2",
-          "moveUci": "c3b2",
-          "fenBefore": "8/1k6/8/8/8/PKB5/8/8 w - - 14 8",
-          "fenAfter": "8/1k6/8/8/8/PK6/1B6/8 b - - 15 8",
-          "acceptedMoves": [
-            "c3b2"
-          ],
-          "coachText": "Reposition to b2, covering another square. Play Bb2."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "b7c8",
-          "fenBefore": "8/1k6/8/8/8/PK6/1B6/8 b - - 15 8",
-          "fenAfter": "2k5/8/8/8/8/PK6/1B6/8 w - - 16 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Bd4",
-          "moveUci": "b2d4",
-          "fenBefore": "2k5/8/8/8/8/PK6/1B6/8 w - - 16 9",
-          "fenAfter": "2k5/8/8/8/3B4/PK6/8/8 b - - 17 9",
-          "acceptedMoves": [
-            "b2d4"
-          ],
-          "coachText": "One more try, to d4. Play Bd4."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "c8c7",
-          "fenBefore": "2k5/8/8/8/3B4/PK6/8/8 b - - 17 9",
-          "fenAfter": "8/2k5/8/8/3B4/PK6/8/8 w - - 18 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "b3c4",
-          "fenBefore": "8/2k5/8/8/3B4/PK6/8/8 w - - 18 10",
-          "fenAfter": "8/2k5/8/8/2KB4/P7/8/8 b - - 19 10",
-          "acceptedMoves": [
-            "b3c4"
-          ],
-          "coachText": "However this goes, the king gets back to the corner zone, and the fortress holds exactly as it did in every earlier draw level. Play Kc4."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "c7c8",
-          "fenBefore": "8/2k5/8/8/2KB4/P7/8/8 b - - 19 10",
-          "fenAfter": "2k5/8/8/8/2KB4/P7/8/8 w - - 20 11"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-1",
-          "fen": "8/8/6k1/8/8/7P/8/5B1K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-2",
-          "fen": "8/8/2k5/8/8/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-3",
-          "fen": "8/8/k7/8/8/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-4",
-          "fen": "8/1k6/8/8/8/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-5",
-          "fen": "8/8/8/1k6/8/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "level-7-one-more-draw-before-the-final-test-variant-6",
-          "fen": "8/2k5/8/8/8/P7/8/K1B5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        }
-      ]
-    },
-    {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test",
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
-      "distinctnessNote": "Final test, no hints: Level 7's exact king squares (a1 vs b6), with the right-coloured bishop \u2014 completing that level's contrast pair and checking the winning technique generalised one last time.",
+      "distinctnessNote": "Final test, no hints: king squares (a1 vs b6) not used elsewhere in the course, with the right-coloured bishop, checking the winning technique generalised one last time.",
       "startFen": "8/8/1k6/8/8/P7/8/K2B4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2009,42 +1753,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-8-final-test-variant-1",
+          "id": "level-7-final-test-variant-1",
           "fen": "8/8/2k5/8/8/1P6/8/1K2B3 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+1"
         },
         {
-          "id": "level-8-final-test-variant-2",
+          "id": "level-7-final-test-variant-2",
           "fen": "8/8/3k4/8/8/2P5/8/2K2B2 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+2"
         },
         {
-          "id": "level-8-final-test-variant-3",
+          "id": "level-7-final-test-variant-3",
           "fen": "8/8/4k3/8/8/3P4/8/3K2B1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+3"
         },
         {
-          "id": "level-8-final-test-variant-4",
+          "id": "level-7-final-test-variant-4",
           "fen": "8/8/5k2/8/8/4P3/8/4K2B w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files-+4"
         },
         {
-          "id": "level-8-final-test-variant-5",
+          "id": "level-7-final-test-variant-5",
           "fen": "8/8/6k1/8/8/7P/8/4B2K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-8-final-test-variant-6",
+          "id": "level-7-final-test-variant-6",
           "fen": "8/8/3k4/8/8/4P3/8/1B2K3 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
