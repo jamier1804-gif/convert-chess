@@ -242,9 +242,7 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
-    const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
-    const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
-    engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
+    engine.setAutoArrowsAndSquares([], []);
     visualNote = null;
     userStepNumber++;
     stepIndex++;
@@ -262,7 +260,9 @@
     engine.disableUserMoves();
     engine.loadFen(fen);
     const reviewedMove = bounded > 0 ? line.mainLine[bounded - 1].moveUci : null;
-    engine.setAutoArrowsAndSquares([], []);
+    const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
+    const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
+    engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
     engine.syncBoard(reviewedMove
       ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
       : undefined);
