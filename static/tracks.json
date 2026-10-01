@@ -247,7 +247,8 @@
             "level-3-blockading-from-the-corner-itself",
             "level-4-when-the-blockade-turns-into-mate",
             "level-5-a-hanging-defender-isnt-a-fortress",
-            "level-6-final-test"
+            "level-6-connected-pawns-beat-the-knight",
+            "level-7-final-test"
           ]
         },
         {
@@ -262,7 +263,8 @@
             "level-3-the-wrong-coloured-bishop-can-never-help",
             "level-4-right-colour-but-simply-captured",
             "level-5-right-colour-captured-a-second-way",
-            "level-6-final-test"
+            "level-6-connected-pawns-beat-the-bishop",
+            "level-7-final-test"
           ]
         },
         {

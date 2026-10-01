@@ -74,7 +74,18 @@ const LEVEL_TEXTS = [
     "Advance the pawn again — the king is nowhere near close enough.",
     "One more push, with check — there was never anything left to stop it once the bishop fell.",
   ],
-  // Level 6 — Final Test
+  // Level 6 — Connected Pawns Beat the Bishop
+  [
+    "This is the only two-pawn position in the course: e5 and f5, connected. Their immediate blocking squares, e6 " +
+    "and f6, are opposite colours — no single bishop can ever guard both. Push straight away with f6; every king " +
+    "move here only draws, so there's no time to lose.",
+    "Black's bishop swings to g6, trying to get in front of the other pawn. Bring the king up with Ke7 — the " +
+    "bishop still can't be in two places at once.",
+    "The bishop retreats to h7, out of options on that diagonal. Push again: f7.",
+    "The bishop drops back to g8, the only square left that still touches the queening square — but it's about to " +
+    "cost it everything. Capture it while promoting: fxg8=Q+.",
+  ],
+  // Level 7 — Final Test
   [
     "White to move and win. Work out whether this defending bishop can actually reach the queening square before " +
     "committing to a plan.",

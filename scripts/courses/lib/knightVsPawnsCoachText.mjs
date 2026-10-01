@@ -64,7 +64,17 @@ const LEVEL_TEXTS = [
     'Keep marching; Black\'s king is still too far away to catch it.',
     'Nothing is close enough to interfere. Queen the pawn.',
   ],
-  // Level 6 — Final Test
+  // Level 6 — Connected Pawns Beat the Knight
+  [
+    'This is the only two-pawn position in the course: e5 and f5, connected, with a knight trying to stop them from ' +
+    'c2. There\'s no single square a knight can occupy that blockades both of them at once — bring the king up to ' +
+    'prove it with Ke7.',
+    'Black\'s knight heads for e1, hoping to get back in front of whichever pawn it can. It can only ever reach one. ' +
+    'Push the other: f6.',
+    'Black\'s king steps aside to g8, out of better options. Push again, with check: f7+.',
+    'The king is forced into the corner. Nothing is left to stop promotion — queen the pawn with check.',
+  ],
+  // Level 7 — Final Test
   [
     'White to move and win. Work out how far Black\'s knight actually is from being able to help before deciding on a plan.',
     'The knight rushes back with check, but capturing it costs a tempo it doesn\'t have to spare — sidestep the king ' +

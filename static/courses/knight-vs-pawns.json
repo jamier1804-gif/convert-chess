@@ -666,8 +666,136 @@
       ]
     },
     {
-      "id": "level-6-final-test",
-      "name": "Level 6 \u2014 Final Test",
+      "id": "level-6-connected-pawns-beat-the-knight",
+      "name": "Level 6 \u2014 Connected Pawns Beat the Knight",
+      "techniqueSummary": "A single knight can only ever cover one of two connected passed pawns' key squares at a time \u2014 with the king close enough to help, the other pawn simply runs.",
+      "distinctnessNote": "The course's only two-pawn position: e5 and f5 connected, knight starting away from both (c2) rather than already blockading one of them. Unlike every single-pawn level in this course, there is no square anywhere on the board a lone knight can occupy that stops both pawns at once \u2014 that structural fact, not a tactical error, is why the position is winning.",
+      "startFen": "7k/8/4K3/4PP2/8/8/2n5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "7k/8/4K3/4PP2/8/8/2n5/8 w - - 0 1",
+          "fenAfter": "7k/4K3/8/4PP2/8/8/2n5/8 b - - 1 1",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "This is the only two-pawn position in the course: e5 and f5, connected, with a knight trying to stop them from c2. There's no single square a knight can occupy that blockades both of them at once \u2014 bring the king up to prove it with Ke7. Play Ke7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ne1",
+          "moveUci": "c2e1",
+          "fenBefore": "7k/4K3/8/4PP2/8/8/2n5/8 b - - 1 1",
+          "fenAfter": "7k/4K3/8/4PP2/8/8/8/4n3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "7k/4K3/8/4PP2/8/8/8/4n3 w - - 2 2",
+          "fenAfter": "7k/4K3/5P2/4P3/8/8/8/4n3 b - - 0 2",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "Black's knight heads for e1, hoping to get back in front of whichever pawn it can. It can only ever reach one. Push the other: f6. Play f6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/4K3/5P2/4P3/8/8/8/4n3 b - - 0 2",
+          "fenAfter": "6k1/4K3/5P2/4P3/8/8/8/4n3 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "f7+",
+          "moveUci": "f6f7",
+          "fenBefore": "6k1/4K3/5P2/4P3/8/8/8/4n3 w - - 1 3",
+          "fenAfter": "6k1/4KP2/8/4P3/8/8/8/4n3 b - - 0 3",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "Black's king steps aside to g8, out of better options. Push again, with check: f7+. Play f7+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/4KP2/8/4P3/8/8/8/4n3 b - - 0 3",
+          "fenAfter": "7k/4KP2/8/4P3/8/8/8/4n3 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "f8=Q+",
+          "moveUci": "f7f8q",
+          "fenBefore": "7k/4KP2/8/4P3/8/8/8/4n3 w - - 1 4",
+          "fenAfter": "5Q1k/4K3/8/4P3/8/8/8/4n3 b - - 0 4",
+          "acceptedMoves": [
+            "f7f8q"
+          ],
+          "coachText": "The king is forced into the corner. Nothing is left to stop promotion \u2014 queen the pawn with check. Play f8=Q+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-1",
+          "fen": "5k2/8/2K5/2PP4/8/8/n7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-2",
+          "fen": "6k1/8/3K4/3PP3/8/8/1n6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-3",
+          "fen": "k7/8/3K4/2PP4/8/8/5n2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-4",
+          "fen": "1k6/8/4K3/3PP3/8/8/6n1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-5",
+          "fen": "2k5/8/5K2/4PP2/8/8/7n/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-knight-variant-6",
+          "fen": "8/7k/4K3/4PP2/8/8/2n5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
       "distinctnessNote": "Final test, no hints: material flipped again, but this time the defending knight is NOT simply hanging \u2014 it starts on d8, too far from the action to ever get back and blockade the pawn in time. A genuinely different failure mode from Level 5's free capture.",
       "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
@@ -770,42 +898,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-6-final-test-variant-1",
+          "id": "level-7-final-test-variant-1",
           "fen": "4n3/8/8/5K1P/7k/8/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-6-final-test-variant-2",
+          "id": "level-7-final-test-variant-2",
           "fen": "3n4/8/8/P1K5/8/k7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "level-6-final-test-variant-3",
+          "id": "level-7-final-test-variant-3",
           "fen": "3n4/8/8/P1K5/8/1k6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "level-6-final-test-variant-4",
+          "id": "level-7-final-test-variant-4",
           "fen": "3n4/8/8/P1K5/8/8/k7/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-2"
         },
         {
-          "id": "level-6-final-test-variant-5",
+          "id": "level-7-final-test-variant-5",
           "fen": "4n3/8/8/1P1K4/8/1k6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+1+nudge-bk-0,-1"
         },
         {
-          "id": "level-6-final-test-variant-6",
+          "id": "level-7-final-test-variant-6",
           "fen": "5n2/8/8/2P1K3/8/2k5/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",

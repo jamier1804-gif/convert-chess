@@ -966,8 +966,136 @@
       ]
     },
     {
-      "id": "level-6-final-test",
-      "name": "Level 6 \u2014 Final Test",
+      "id": "level-6-connected-pawns-beat-the-bishop",
+      "name": "Level 6 \u2014 Connected Pawns Beat the Bishop",
+      "techniqueSummary": "A bishop only ever controls one colour of square \u2014 against two connected pawns on adjacent files, their immediate blocking squares are always opposite colours, so one bishop can never guard both.",
+      "distinctnessNote": "The course's only two-pawn position: e5 and f5 connected, bishop on c2 rather than already blockading one of them. e6 (light) and f6 (dark) are opposite colours, so unlike every single-pawn level in this course, no bishop of either colour can ever occupy both blocking squares \u2014 the push is forced immediately (verified: every king move at the root only draws, f6 is the sole winning try).",
+      "startFen": "7k/8/4K3/4PP2/8/8/2b5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "7k/8/4K3/4PP2/8/8/2b5/8 w - - 0 1",
+          "fenAfter": "7k/8/4KP2/4P3/8/8/2b5/8 b - - 0 1",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "This is the only two-pawn position in the course: e5 and f5, connected. Their immediate blocking squares, e6 and f6, are opposite colours \u2014 no single bishop can ever guard both. Push straight away with f6; every king move here only draws, so there's no time to lose. Play f6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Bg6",
+          "moveUci": "c2g6",
+          "fenBefore": "7k/8/4KP2/4P3/8/8/2b5/8 b - - 0 1",
+          "fenAfter": "7k/8/4KPb1/4P3/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "7k/8/4KPb1/4P3/8/8/8/8 w - - 1 2",
+          "fenAfter": "7k/4K3/5Pb1/4P3/8/8/8/8 b - - 2 2",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "Black's bishop swings to g6, trying to get in front of the other pawn. Bring the king up with Ke7 \u2014 the bishop still can't be in two places at once. Play Ke7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Bh7",
+          "moveUci": "g6h7",
+          "fenBefore": "7k/4K3/5Pb1/4P3/8/8/8/8 b - - 2 2",
+          "fenAfter": "7k/4K2b/5P2/4P3/8/8/8/8 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "f7",
+          "moveUci": "f6f7",
+          "fenBefore": "7k/4K2b/5P2/4P3/8/8/8/8 w - - 3 3",
+          "fenAfter": "7k/4KP1b/8/4P3/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "The bishop retreats to h7, out of options on that diagonal. Push again: f7. Play f7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Bg8",
+          "moveUci": "h7g8",
+          "fenBefore": "7k/4KP1b/8/4P3/8/8/8/8 b - - 0 3",
+          "fenAfter": "6bk/4KP2/8/4P3/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "fxg8=Q+",
+          "moveUci": "f7g8q",
+          "fenBefore": "6bk/4KP2/8/4P3/8/8/8/8 w - - 1 4",
+          "fenAfter": "6Qk/4K3/8/4P3/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "f7g8q"
+          ],
+          "coachText": "The bishop drops back to g8, the only square left that still touches the queening square \u2014 but it's about to cost it everything. Capture it while promoting: fxg8=Q+. Play fxg8=Q+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-1",
+          "fen": "5k2/8/2K5/2PP4/8/8/b7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-2",
+          "fen": "6k1/8/3K4/3PP3/8/8/1b6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-3",
+          "fen": "k7/8/3K4/2PP4/8/8/5b2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-4",
+          "fen": "1k6/8/4K3/3PP3/8/8/6b1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-5",
+          "fen": "2k5/8/5K2/4PP2/8/8/7b/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "level-6-connected-pawns-beat-the-bishop-variant-6",
+          "fen": "8/7k/4K3/4PP2/8/8/2b5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
       "distinctnessNote": "Final test, no hints: the Level 3 wrong-colour pattern on a new position (same dark-squared a3 bishop, different king squares), to check it generalised rather than being memorised for one exact position.",
       "startFen": "8/8/8/2P1K3/2k5/b7/8/8 w - - 0 1",
@@ -1050,42 +1178,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-6-final-test-variant-1",
+          "id": "level-7-final-test-variant-1",
           "fen": "8/8/8/3K1P2/5k2/7b/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-6-final-test-variant-2",
+          "id": "level-7-final-test-variant-2",
           "fen": "8/8/8/2P1K3/1k6/b7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,0"
         },
         {
-          "id": "level-6-final-test-variant-3",
+          "id": "level-7-final-test-variant-3",
           "fen": "8/8/8/2P1K3/8/b1k5/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "level-6-final-test-variant-4",
+          "id": "level-7-final-test-variant-4",
           "fen": "8/8/8/2P1K3/8/bk6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk--1,-1"
         },
         {
-          "id": "level-6-final-test-variant-5",
+          "id": "level-7-final-test-variant-5",
           "fen": "8/8/8/2P1K3/8/b2k4/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "level-6-final-test-variant-6",
+          "id": "level-7-final-test-variant-6",
           "fen": "8/8/8/2P1K3/k7/b7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
