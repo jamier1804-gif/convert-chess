@@ -4,7 +4,6 @@
   // with Hint when needed.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
-  import { Chess } from 'chess.js';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -13,14 +12,11 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
-  import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import type { Course, Line } from '$lib/courses/types';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import {
     loadReviewFlags,
     isLineAvailableInPractice,
-    isStartFenBlockedForPractice,
-    isVariantBlocked,
     type ReviewFlagsManifest,
   } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
@@ -28,6 +24,12 @@
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
   import { courseLearnLines } from '$lib/courses/learnLines';
+  import { coachParagraphs } from '$lib/courses/coachCopy';
+  import {
+    allPracticeLevelsCorrect,
+    isTaughtPracticeMove,
+    type PracticeLevelStatuses,
+  } from '$lib/courses/practice';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -55,6 +57,7 @@
   let course: Course | null = null;
   let line: Line | null = null;
   let reviewFlags: ReviewFlagsManifest | null = null;
+  let practiceLevels: Line[] = [];
   let queue: Line[] = [];
   let guidedLevelCount = 0;
   let queueIndex = 0;
@@ -62,11 +65,10 @@
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
-  let rootLookup: TablebaseLookup | null = null;
-  let hadFailure = false;
-  let moveCount = 0;
+  let stepIndex = 0;
+  let practiceStatuses: PracticeLevelStatuses = {};
+  let editedCopy: Record<string, { steps?: Record<string, { coachText?: string }> }> = {};
 
-  let failInfo: { correctSan: string | null } | null = null;
   let panelEl: HTMLDivElement | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -85,26 +87,6 @@
     });
   }
 
-  // Excludes exactly the positions the manifest knows are illegal — a bad
-  // variant among several good ones just drops out of the pool, it doesn't
-  // take the whole line down (that's practiceBlocked's job, checked before
-  // a line ever reaches this queue). guardOrFail() still runs after this as
-  // an independent last check (validatePosition doesn't trust the manifest
-  // either), but the point here is to not even offer a position we already
-  // know is bad.
-  function pickStartFen(l: Line): string {
-    const pool: string[] = [];
-    if (!isStartFenBlockedForPractice(reviewFlags, courseId, l.id)) pool.push(l.startFen);
-    l.variants.forEach((v, i) => {
-      if (!isVariantBlocked(reviewFlags, courseId, l.id, i)) pool.push(v.fen);
-    });
-    // Shouldn't happen — a line only reaches the queue if
-    // isLineAvailableInPractice() was true, which guarantees a non-empty
-    // pool here — but never hand back undefined if it somehow does.
-    if (!pool.length) return l.startFen;
-    return pool[Math.floor(Math.random() * pool.length)];
-  }
-
   function shuffle<T>(items: T[]): T[] {
     const copy = [...items];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -116,144 +98,76 @@
 
   async function startAttempt() {
     if (!line) return;
-    const startFen = pickStartFen(line);
-    if (!guardOrFail(startFen)) return;
-    hadFailure = false;
-    moveCount = 0;
-    failInfo = null;
+    if (!guardOrFail(line.startFen)) return;
+    stepIndex = 0;
     hintVisible = false;
-    engine.loadFen(startFen);
+    engine.loadFen(line.startFen);
     engine.setOrientation('white');
     engine.syncBoard();
-    // Practice always trains the learner as White. Some course positions
-    // deliberately begin with Black to move; let the defender make that
-    // reply before enabling White's pieces, otherwise the board says
-    // "Your move" while every White move is illegal.
-    if (new Chess(startFen).turn() === 'b') {
-      await playDefenderReply();
-    } else {
-      await beginPlayerTurn();
-    }
+    await advanceToPlayerTurn();
   }
 
-  async function beginPlayerTurn() {
+  function currentStep() {
+    return line?.mainLine[stepIndex] ?? null;
+  }
+
+  function completePracticeLevel() {
+    if (!line) return;
+    practiceStatuses = { ...practiceStatuses, [line.id]: 'correct' };
+    phase = 'round-complete';
+    void resetPanelScroll();
+  }
+
+  async function advanceToPlayerTurn() {
+    if (!line) return;
     phase = 'thinking';
     engine.disableUserMoves();
-    const fen = engine.getFen();
-    rootLookup = await lookupPosition(fen);
-    if (!rootLookup) { phase = 'error'; return; }
+
+    while (currentStep()?.mover === 'black') {
+      const reply = currentStep();
+      if (!reply) break;
+      await delay(450);
+      const result = engine.playStep({ move: reply.moveSan, uci: reply.moveUci });
+      if (!result.ok) { phase = 'error'; return; }
+      if (!guardOrFail(engine.getFen())) return;
+      engine.syncBoard([reply.moveUci.slice(0, 2) as any, reply.moveUci.slice(2, 4) as any]);
+      playSound('move');
+      stepIndex++;
+    }
+
+    if (!currentStep()) {
+      completePracticeLevel();
+      return;
+    }
     phase = 'playing';
     engine.enableUserMoves();
   }
 
-  function findUciVerdict(lookup: TablebaseLookup, orig: string, dest: string): { uci: string; verdict: string } | null {
-    const plain = orig + dest;
-    const hit = lookup.moves.find((m) => m.uci === plain || m.uci.startsWith(plain));
-    return hit ?? null;
-  }
-
   async function onUserMove(orig: string, dest: string) {
-    if (phase !== 'playing' || !rootLookup || !line) return;
-    // Lock on the same tick as the accepted board event. This prevents a
-    // second fast gesture from racing the async defender reply.
+    const step = currentStep();
+    if (phase !== 'playing' || !line || !step || step.mover !== 'white') return;
     phase = 'thinking';
     engine.disableUserMoves();
     engine.cancelPremove();
     unlockAudio();
-    const fenBefore = engine.getFen();
-    const found = findUciVerdict(rootLookup, orig, dest);
-    if (!found) {
+
+    if (!isTaughtPracticeMove(step, orig, dest)) {
       engine.revertToCurrent();
-      phase = 'playing';
-      engine.enableUserMoves();
-      return;
-    } // not a legal move per the lookup — shouldn't happen, chessground already restricts dests
-
-    // A move preserves the line's target result iff the position it leads
-    // to shows the corresponding value for the side to move afterward:
-    // 'loss' for Black when White is trying to WIN, or 'draw' either way
-    // when the line's target is holding a draw. Same convention the
-    // generation pipeline uses (mainline.mjs's buildGenericLine).
-    const preserved = line.expectedResult === 'draw' ? found.verdict === 'draw' : found.verdict === 'loss';
-
-    engine.applyMoveToGame(orig, dest, found.uci.length > 4 ? found.uci[4] : undefined);
-    if (!guardOrFail(engine.getFen())) return;
-    engine.syncBoard([orig as any, dest as any]);
-    playSound(preserved ? 'move' : 'fail');
-    moveCount++;
-
-    if (!preserved) {
-      hadFailure = true;
-      const preservingVerdict = line.expectedResult === 'draw' ? 'draw' : 'loss';
-      const bestAlt = rootLookup.moves.find((m) => m.verdict === preservingVerdict);
-      let correctSan: string | null = null;
-      if (bestAlt) {
-        try {
-          const c = new Chess(fenBefore);
-          const mv = c.move({ from: bestAlt.uci.slice(0, 2), to: bestAlt.uci.slice(2, 4), promotion: bestAlt.uci.length > 4 ? bestAlt.uci[4] : 'q' });
-          correctSan = mv?.san ?? null;
-        } catch { /* leave null */ }
-      }
-      failInfo = { correctSan };
+      playSound('fail');
+      practiceStatuses = { ...practiceStatuses, [line.id]: 'failed' };
+      hintVisible = false;
       phase = 'failed';
       void resetPanelScroll();
-      track('course_final_practice_failed', { courseId, line_id: line.id });
+      track('course_final_practice_failed', { courseId, line_id: line.id, expected_move: step.moveSan });
       return;
     }
 
-    // Win lines finish at checkmate. Draw lines have no such natural end —
-    // holding long enough (or reaching a tablebase/chess.js-recognized
-    // draw) is the win condition instead.
-    const drawHeldLongEnough = line.expectedResult === 'draw' && (engine.isDraw() || moveCount >= 30);
-    if (engine.isCheckmate() || drawHeldLongEnough) {
-      phase = 'round-complete';
-      void resetPanelScroll();
-      return;
-    }
-
-    await playDefenderReply();
-  }
-
-  async function playDefenderReply() {
-    phase = 'thinking';
-    engine.disableUserMoves();
-    await delay(450);
-    const fen = engine.getFen();
-    const lookup = await lookupPosition(fen);
-    if (!lookup || !line) { phase = 'error'; return; }
-    // Defender's moves are categorised from White's POV afterward — 'win'
-    // means White is still winning (this reply doesn't save Black), 'draw'
-    // means the defender is holding its own draw. At runtime we only have
-    // WDL (no DTZ), so among all such replies we pick uniformly at random
-    // rather than favouring the "most stubborn" one — that's an
-    // offline-generation refinement, not a runtime need.
-    const preservingVerdict = line.expectedResult === 'draw' ? 'draw' : 'win';
-    const stillLosing = lookup.moves.filter((m) => m.verdict === preservingVerdict);
-    const pool = stillLosing.length ? stillLosing : lookup.moves;
-    if (!pool.length) { phase = 'error'; return; }
-    const choice = pool[Math.floor(Math.random() * pool.length)];
-
-    try {
-      const c = new Chess(fen);
-      const mv = c.move({ from: choice.uci.slice(0, 2), to: choice.uci.slice(2, 4), promotion: choice.uci.length > 4 ? choice.uci[4] : 'q' });
-      if (!mv) { phase = 'error'; return; }
-      engine.applyMoveToGame(choice.uci.slice(0, 2), choice.uci.slice(2, 4), choice.uci.length > 4 ? choice.uci[4] : undefined);
-      if (!guardOrFail(engine.getFen())) return;
-      engine.syncBoard([choice.uci.slice(0, 2) as any, choice.uci.slice(2, 4) as any]);
-      playSound('move');
-    } catch { phase = 'error'; return; }
-
-    if (engine.isCheckmate() || engine.isStalemate() || engine.isDraw()) {
-      // For a draw line, the opponent's move ending in a recognized draw
-      // (repetition, insufficient material) is the expected, successful
-      // ending. For a win line this shouldn't happen from a genuinely
-      // losing position, but handle it rather than getting stuck.
-      phase = 'round-complete';
-      void resetPanelScroll();
-      return;
-    }
-
-    await beginPlayerTurn();
+    engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
+    if (!guardOrFail(engine.getFen())) return;
+    engine.syncBoard([orig as any, dest as any]);
+    playSound('move');
+    stepIndex++;
+    await advanceToPlayerTurn();
   }
 
   onMount(async () => {
@@ -269,18 +183,12 @@
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
       if (!course?.lines.length) { phase = 'not-found'; return; }
+      try {
+        const saved = JSON.parse(localStorage.getItem(`convertchess:copy-draft:${courseId}`) ?? 'null');
+        editedCopy = saved?.lines && typeof saved.lines === 'object' ? saved.lines : {};
+      } catch { editedCopy = {}; }
 
-      // A line is excluded from the queue (and the "every line learned"
-      // gate) only when NO valid starting position remains for it at all —
-      // a line with one bad variant among several good ones, or a bad
-      // variant but a fine startFen, stays in Practice with a smaller pool
-      // (pickStartFen below). This is deliberately narrower than Learn's
-      // isLineUnderReview gate, which fires on startFen/mainLine issues a
-      // variant-only problem never touches.
       reviewFlags = await loadReviewFlags();
-      const playableLines = course.lines.filter((l) => isLineAvailableInPractice(reviewFlags, courseId, l.id));
-      if (!playableLines.length) { phase = 'not-found'; return; }
-
       const guidedLines = courseLearnLines(course);
       const guidedLineIds = guidedLines.map((item) => item.id);
       guidedLevelCount = guidedLines.length;
@@ -288,7 +196,12 @@
         phase = 'locked';
         return;
       }
-      queue = shuffle(playableLines);
+      practiceLevels = guidedLines.filter((item) => isLineAvailableInPractice(reviewFlags, courseId, item.id));
+      if (!practiceLevels.length) { phase = 'not-found'; return; }
+      practiceStatuses = Object.fromEntries(
+        practiceLevels.map((item) => [item.id, 'pending'] as const),
+      );
+      queue = shuffle(practiceLevels);
       queueIndex = 0;
       line = queue[queueIndex];
 
@@ -309,6 +222,10 @@
   async function nextLevel() {
     if (!course) return;
     if (queueIndex >= queue.length - 1) {
+      if (!allPracticeLevelsCorrect(practiceLevels.map((item) => item.id), practiceStatuses)) {
+        phase = 'error';
+        return;
+      }
       markLearnComplete(course.id, COURSE_PRACTICE_LINE_ID);
       track('course_final_practice_completed', { courseId, levels: queue.length });
       phase = 'complete';
@@ -321,6 +238,13 @@
     void resetPanelScroll();
     await startAttempt();
   }
+
+  $: practiceStep = line?.mainLine[stepIndex] ?? null;
+  $: practiceHintText = line && practiceStep
+    ? editedCopy[line.id]?.steps?.[String(practiceStep.ply)]?.coachText
+      ?? practiceStep.coachText
+      ?? line.techniqueSummary
+    : line?.techniqueSummary ?? '';
 </script>
 
 <svelte:head>
@@ -369,8 +293,8 @@
   {:else if phase === 'error'}
     <div class="wrap">
       <div class="empty">
-        <h1>Couldn't verify that position</h1>
-        <p>The tablebase lookup failed — try again.</p>
+        <h1>Couldn't continue this practice level</h1>
+        <p>Reload the position and try again.</p>
         <button class="empty-cta" on:click={() => startAttempt()}>Try again</button>
       </div>
     </div>
@@ -384,7 +308,7 @@
           class:board-blue={$boardTheme === 'blue'}
           class:board-pink={$boardTheme === 'pink'}
         >
-          <Board bind:el={boardEl} failed={phase === 'failed'} success={phase === 'complete' && !hadFailure} />
+          <Board bind:el={boardEl} failed={phase === 'failed'} success={phase === 'complete'} />
         </div>
       </div>
 
@@ -397,17 +321,29 @@
         {#if phase === 'failed'}
           <div class="bubble bubble-wrong">
             <div class="bubble-text">
-              <strong>{line?.expectedResult === 'draw' ? 'That move let the draw slip.' : 'That move let the win slip.'}</strong>
-              {#if failInfo?.correctSan}<p>The move that kept it was <strong>{failInfo.correctSan}</strong>.</p>{/if}
+              <strong>That isn't the move taught in this level.</strong>
+              <p>Would you like to see the lesson explanation before trying again?</p>
             </div>
           </div>
+          {#if hintVisible}
+            <div class="bubble bubble-soft">
+              <div class="bubble-text">
+                <strong>Lesson hint</strong>
+                {#each coachParagraphs(practiceHintText) as paragraph}
+                  <p>{paragraph}</p>
+                {/each}
+              </div>
+            </div>
+          {/if}
+          <button class="btn btn-ghost" on:click={() => hintVisible = true} disabled={hintVisible}>
+            {hintVisible ? 'Hint shown' : 'Show lesson hint'}
+          </button>
           <button class="btn btn-primary" on:click={() => startAttempt()}>Try this position again →</button>
-          <a class="btn btn-ghost" href="/courses/{courseId}">Back to course</a>
         {:else if phase === 'round-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>{line?.expectedResult === 'draw' ? 'Draw held.' : 'Position converted.'}</strong>
-              <p>{queueIndex + 1} of {queue.length} practice positions complete.</p>
+              <strong>Level correct.</strong>
+              <p>{queueIndex + 1} of {queue.length} guided levels recalled.</p>
             </div>
           </div>
           <button class="btn btn-primary" on:click={() => nextLevel()}>
@@ -423,14 +359,6 @@
           <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>
         {:else}
-          {#if hintVisible}
-            <div class="bubble bubble-soft">
-              <div class="bubble-text">
-                <strong>{line?.name}</strong>
-                <p>{line?.mainLine[0]?.coachText ?? line?.techniqueSummary}</p>
-              </div>
-            </div>
-          {/if}
           <div class="status-line">
             {#if phase === 'thinking'}
               <span>Thinking…</span>
@@ -438,10 +366,26 @@
               <span>Your move.</span>
             {/if}
           </div>
-          <button class="btn btn-ghost hint-btn" on:click={() => hintVisible = true} disabled={hintVisible}>
-            {hintVisible ? 'Hint shown' : 'Hint'}
-          </button>
         {/if}
+
+        <div class="practice-checklist" aria-label="Practice level checklist">
+          <strong class="checklist-title">Level checklist</strong>
+          {#each practiceLevels as practiceLevel, index}
+            <div class="checklist-row" class:checklist-active={practiceLevel.id === line?.id}>
+              <span
+                class="checklist-mark"
+                class:checklist-correct={practiceStatuses[practiceLevel.id] === 'correct'}
+                class:checklist-failed={practiceStatuses[practiceLevel.id] === 'failed'}
+                aria-label={practiceStatuses[practiceLevel.id]}
+              >
+                {practiceStatuses[practiceLevel.id] === 'correct'
+                  ? '✓'
+                  : practiceStatuses[practiceLevel.id] === 'failed' ? '✕' : '○'}
+              </span>
+              <span>Level {index + 1}</span>
+            </div>
+          {/each}
+        </div>
       </div>
     </div>
   {/if}
@@ -471,13 +415,33 @@
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
 
-  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
+  .arena-panel {
+    max-height: 85vh; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    overflow-y: auto; font-family: 'Inter', sans-serif;
+  }
 
   .lesson-head { display: flex; align-items: baseline; justify-content: space-between; min-width: 0; }
   .lesson-name { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #a78bfa; min-width: 0; overflow-wrap: anywhere; }
   .lesson-count { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
 
   .status-line { color: #8f8c85; font-size: 0.9rem; }
+
+  .practice-checklist {
+    display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 12px;
+    border: 1px solid #3a3833; border-radius: 12px; background: rgba(0,0,0,0.12);
+  }
+  .checklist-title {
+    margin-bottom: 3px; color: #d8d4cb; font-size: 0.72rem;
+    letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  .checklist-row {
+    display: flex; align-items: center; gap: 9px; min-width: 0; padding: 5px 7px;
+    border-radius: 7px; color: #8f8c85; font-size: 0.8rem; font-weight: 750;
+  }
+  .checklist-row.checklist-active { color: #f0ede6; background: rgba(167,139,250,0.1); }
+  .checklist-mark { width: 18px; flex: 0 0 18px; color: #706d66; text-align: center; font-weight: 900; }
+  .checklist-mark.checklist-correct { color: #62db84; }
+  .checklist-mark.checklist-failed { color: #f87171; }
 
   .bubble {
     display: flex; gap: 12px; padding: 14px 16px; border-radius: 14px;
@@ -500,8 +464,6 @@
   .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
   .btn-ghost:hover { color: #d8d4cb; }
   .btn:disabled { opacity: 0.55; cursor: default; }
-  .hint-btn { margin-top: auto; }
-
   @media (max-width: 1000px) {
     .page {
       --mobile-nav-height: 58px;
@@ -525,7 +487,7 @@
       padding: 12px 16px; gap: 8px; overflow-y: auto;
       overscroll-behavior: contain; overflow-anchor: none;
     }
-    .arena-panel-active { overflow-y: hidden; }
+    .arena-panel-active { overflow-y: auto; }
     .arena-panel-active .lesson-head {
       min-height: 28px; flex-shrink: 0; justify-content: flex-end;
       padding-left: 92px;
@@ -536,10 +498,7 @@
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     .arena-panel-active .status-line { flex-shrink: 0; }
-    .arena-panel-active .hint-btn {
-      position: absolute; z-index: 1; top: 8px; left: 16px;
-      width: auto; margin: 0; padding: 7px 12px;
-    }
+    .practice-checklist { margin-top: 4px; }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
     .btn { padding: 10px 12px; }
