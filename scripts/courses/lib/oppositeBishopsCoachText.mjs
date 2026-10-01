@@ -22,31 +22,37 @@ const LEVEL_TEXTS = [
     "with the extra pawn can still be held to a draw — a defended bishop that blockades one key square in front of " +
     "the pawn is a wall the other bishop can never help attack, since it only ever reaches the OTHER colour. Probe " +
     "with Bh7 anyway, just to see.",
-    "Black's king shuffles, completely unbothered. Continue improving your own king's position.",
-    "Nothing changes. Keep the king advancing.",
-    "Still nothing to show for it. Reposition the bishop to d4, testing another angle.",
-    "Try approaching from g6 instead.",
-    "Black calmly meets every attempt. Reroute to e8, probing yet another square.",
-    "Answer the check safely.",
-    "Try f2 this time, still hunting for a crack that doesn't exist.",
-    "Bring the king up once more, for good measure.",
-    "However this final try goes, the blockade never actually breaks — the fortress was real from the very first move.",
+    "Black's king shuffles to c6, completely unbothered. Continue improving your own king's position with Kb3.",
+    "Black's bishop tries d4, hunting for a square that might actually matter — there isn't one. Keep the king " +
+    "advancing with Kb4.",
+    "Black's king comes to b6, still perfectly safe. Swing the bishop over to g6, probing from a new angle.",
+    "Black's king shuffles to b6 again, unbothered. Continue the bishop's tour with Be8.",
+    "Black answers with a check from c5 — answering it costs nothing at all. Step the king back to b3.",
+    "Black tries f2 with the bishop this time, still hunting for a crack that doesn't exist. Reroute your own king " +
+    "to a3.",
+    "Black probes with Bg3 instead. Slide the bishop over to c6, trying yet another angle.",
+    "Black's king comes back to c5, calmly meeting every attempt. Try the bishop on d5 as well.",
+    "However this final try goes — Black answers with Be1 — the blockade never actually breaks. Bring the king up " +
+    "to b2; the fortress was real from the very first move.",
   ],
   // Level 2 — The Fortress Holds However Deep the King Goes
   [
     "Same fortress idea as before, but this time the attacking king starts much further advanced — right next to " +
     "Black's own king. See if that changes anything: bring the king up to b6.",
-    "Black's bishop calmly holds its blockading square from a different angle. Reposition yours to c3, testing the " +
-    "position from here.",
-    "Still nothing. Advance the king further.",
-    "Try e1, probing yet another square along the diagonal.",
-    "No progress. Continue testing with h7.",
-    "Reroute to g3.",
-    "Try g6 as well — there is no square that actually threatens the blockade.",
-    "Probe from c7 instead.",
-    "Try e4.",
-    "However deep the king marches or however many squares the bishop tries, the blockade never actually falls — push " +
-    "the pawn anyway, just to see, and the position is exactly as drawn as it started.",
+    "Black's bishop repositions to c3, still unable to touch the light squares the fortress depends on. Advance the " +
+    "king further with Kc6.",
+    "Black's bishop tries e1 instead, probing yet another square along the diagonal. Still nothing changes — try " +
+    "the bishop on h7.",
+    "Black's bishop shifts to g3. Reroute yours to g6 as well — there is no square that actually threatens the " +
+    "blockade.",
+    "Black probes with Bc7 this time. Continue testing with Be4.",
+    "Black tries g3 again. Reroute the bishop to g2.",
+    "Black shifts to e1 once more. Try d5 with the bishop.",
+    "Black tries b4, still hunting. Probe from e4 instead.",
+    "Black's bishop goes to a5. Try h1 with the bishop as well.",
+    "However deep the king marches or however many squares the bishop tries — Black's king retreats to d8 — the " +
+    "blockade never actually falls. Push the pawn anyway, just to see, and the position is exactly as drawn as it " +
+    "started.",
   ],
   // Level 3 — A Hanging Bishop Isn't a Fortress
   [

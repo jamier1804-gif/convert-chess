@@ -52,7 +52,7 @@ const LEVEL_TEXTS = [
   [
     "Against a central pawn, the same checking idea from Level 1 wins — it just takes longer here. Reposition the " +
     "queen to c4, cutting off the king's escape squares.",
-    "The king retreats to e1, and a check drives it further. Play Qe6+.",
+    "The king retreats to e1, and a check drives it further.",
     "The king steps to f2. Bring the queen to d5, closing in from a safer angle.",
     "Black pushes the pawn all the way, desperately under-promoting to a knight rather than a queen — it changes " +
     "nothing. Simply capture it.",

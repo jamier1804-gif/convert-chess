@@ -82,14 +82,18 @@ const LEVEL_TEXTS = [
     'can\'t be harassed at all.',
     'Black\'s king can only watch from its own side of the wall. Bring your king forward — there is no defender left ' +
     'to react to it.',
-    'The king keeps pacing, unable to do anything productive. Keep marching the king across.',
-    'With the king still shut out completely, slide the rook up to c5 — still an unbreakable cutoff, now also closer ' +
-    'to support the king\'s advance.',
-    'The king edges toward the rook\'s file, so drop back to c2, right out of reach, while the wall holds exactly as ' +
-    'before.',
-    'Your king is nearly all the way across the board now, with Black\'s king still confined to its own side entirely.',
-    'Swing the rook over to c8, behind the action, ready to support the final approach from a completely safe square.',
-    'One more shuffle to g8, keeping the rook far from any possible harassment while your king closes in for the kill.',
+    'Black\'s king comes to e6, still unable to do anything productive. Keep marching the rook up to c5 — still an ' +
+    'unbreakable cutoff, now also closer to support the king\'s advance.',
+    'Black\'s king edges to d7, hoping to get close to the rook. Drop it back to c2, right out of reach, while the ' +
+    'wall holds exactly as before.',
+    'Black\'s king retreats to d8, with nothing left to contest. Bring your own king forward with Ke4.',
+    'Black\'s king comes to e7, but your king is nearly all the way across the board now, with Black\'s king still ' +
+    'confined to its own side entirely. Swing the rook over to c8, behind the action, ready to support the final ' +
+    'approach from a completely safe square.',
+    'Black\'s king returns to d7, still shut out completely. One more shuffle, over to g8, keeping the rook far from ' +
+    'any possible harassment while your king closes in for the kill.',
+    'Black\'s king tries c6, searching for any way in — there isn\'t one. Slide the rook back to g2, tucking it ' +
+    'safely away as the king finishes the job.',
   ],
   // Level 6 — Recognise the Exception
   [

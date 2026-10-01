@@ -83,7 +83,7 @@
           "acceptedMoves": [
             "e2f3"
           ],
-          "coachText": "Reroute the rook to a3, checking the king from a safe distance rather than letting it settle. Play Kf3."
+          "coachText": "Black's king comes to e5, still hoping to escort its pawn home. Continue marching your own king forward with Kf3. Play Kf3."
         },
         {
           "ply": 8,
@@ -299,7 +299,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Slide the rook to e5, still perfectly placed to check whenever needed. Play Kb4."
+          "coachText": "Black's rook shifts to e8, still tied to the pawn's defence. Continue advancing your own king with Kb4. Play Kb4."
         },
         {
           "ply": 8,

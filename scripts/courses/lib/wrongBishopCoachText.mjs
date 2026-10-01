@@ -126,15 +126,15 @@ const LEVEL_TEXTS = [
   // Level 8 — Final Test
   [
     "White to move and win. Work out first whether this bishop can actually reach the queening square before choosing a plan.",
-    "The king retreats toward the corner. Reroute the bishop to keep the key square covered.",
-    "Bring the king up to join the attack — two pieces working together leave the defending king with nowhere safe.",
-    "The king edges back toward the corner, but the bishop already covers it. Keep closing in.",
-    "Reposition again, covering every escape route as the king searches for shelter.",
-    "The king tries a different corner approach. Continue bringing your own king closer.",
-    "Slide the bishop back, keeping the queening square covered at all times.",
-    "The king runs out of useful squares. Keep tightening the net.",
-    "One more repositioning move, covering every angle before the final approach.",
-    "There is no fortress available here — keep the corner covered and the win follows.",
+    "Black's king shuffles to a5, still hoping to find shelter near the corner. Push the pawn forward with a4 — the bishop already has the queening square covered.",
+    "Black's king tries b6 instead. Reposition the bishop to d1, keeping a8 covered while preparing for the final approach.",
+    "Black's king comes to b7, searching for any safe square. Bring your own king up with Ka2 to help close the net.",
+    "Black's king retreats all the way to the corner itself, a8 — but the bishop already controls it, so there is no shelter there either. Push on with a5.",
+    "Black's king tries b7 again, no closer to safety. Continue advancing your own king with Ka3.",
+    "Black's king shuffles to b8. Reposition the bishop to a4, still watching the queening square from a safe angle.",
+    "Black's king tries c7, searching further afield. Slide the bishop back to d1, keeping everything covered.",
+    "Black's king wanders all the way to d6. Bring your own king closer still with Kb2.",
+    "Black's king reaches e6, completely out of touch with its own corner. There is no fortress available here — keep the corner covered and the win follows.",
   ],
 ];
 

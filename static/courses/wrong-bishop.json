@@ -1835,7 +1835,7 @@
           "acceptedMoves": [
             "a3a4"
           ],
-          "coachText": "The king retreats toward the corner. Reroute the bishop to keep the key square covered. Play a4."
+          "coachText": "Black's king shuffles to a5, still hoping to find shelter near the corner. Push the pawn forward with a4 \u2014 the bishop already has the queening square covered. Play a4."
         },
         {
           "ply": 4,
@@ -1855,7 +1855,7 @@
           "acceptedMoves": [
             "b3d1"
           ],
-          "coachText": "Bring the king up to join the attack \u2014 two pieces working together leave the defending king with nowhere safe. Play Bd1."
+          "coachText": "Black's king tries b6 instead. Reposition the bishop to d1, keeping a8 covered while preparing for the final approach. Play Bd1."
         },
         {
           "ply": 6,
@@ -1875,7 +1875,7 @@
           "acceptedMoves": [
             "a1a2"
           ],
-          "coachText": "The king edges back toward the corner, but the bishop already covers it. Keep closing in. Play Ka2."
+          "coachText": "Black's king comes to b7, searching for any safe square. Bring your own king up with Ka2 to help close the net. Play Ka2."
         },
         {
           "ply": 8,
@@ -1895,7 +1895,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Reposition again, covering every escape route as the king searches for shelter. Play a5."
+          "coachText": "Black's king retreats all the way to the corner itself, a8 \u2014 but the bishop already controls it, so there is no shelter there either. Push on with a5. Play a5."
         },
         {
           "ply": 10,
@@ -1915,7 +1915,7 @@
           "acceptedMoves": [
             "a2a3"
           ],
-          "coachText": "The king tries a different corner approach. Continue bringing your own king closer. Play Ka3."
+          "coachText": "Black's king tries b7 again, no closer to safety. Continue advancing your own king with Ka3. Play Ka3."
         },
         {
           "ply": 12,
@@ -1935,7 +1935,7 @@
           "acceptedMoves": [
             "d1a4"
           ],
-          "coachText": "Slide the bishop back, keeping the queening square covered at all times. Play Ba4."
+          "coachText": "Black's king shuffles to b8. Reposition the bishop to a4, still watching the queening square from a safe angle. Play Ba4."
         },
         {
           "ply": 14,
@@ -1955,7 +1955,7 @@
           "acceptedMoves": [
             "a4d1"
           ],
-          "coachText": "The king runs out of useful squares. Keep tightening the net. Play Bd1."
+          "coachText": "Black's king tries c7, searching further afield. Slide the bishop back to d1, keeping everything covered. Play Bd1."
         },
         {
           "ply": 16,
@@ -1975,7 +1975,7 @@
           "acceptedMoves": [
             "a3b2"
           ],
-          "coachText": "One more repositioning move, covering every angle before the final approach. Play Kb2."
+          "coachText": "Black's king wanders all the way to d6. Bring your own king closer still with Kb2. Play Kb2."
         },
         {
           "ply": 18,
@@ -1995,7 +1995,7 @@
           "acceptedMoves": [
             "b2a2"
           ],
-          "coachText": "There is no fortress available here \u2014 keep the corner covered and the win follows. Play Ka2."
+          "coachText": "Black's king reaches e6, completely out of touch with its own corner. There is no fortress available here \u2014 keep the corner covered and the win follows. Play Ka2."
         },
         {
           "ply": 20,

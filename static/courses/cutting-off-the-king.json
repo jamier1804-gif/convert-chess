@@ -843,7 +843,7 @@
           "acceptedMoves": [
             "c1c5"
           ],
-          "coachText": "The king keeps pacing, unable to do anything productive. Keep marching the king across. Play Rc5."
+          "coachText": "Black's king comes to e6, still unable to do anything productive. Keep marching the rook up to c5 \u2014 still an unbreakable cutoff, now also closer to support the king's advance. Play Rc5."
         },
         {
           "ply": 6,
@@ -863,7 +863,7 @@
           "acceptedMoves": [
             "c5c2"
           ],
-          "coachText": "With the king still shut out completely, slide the rook up to c5 \u2014 still an unbreakable cutoff, now also closer to support the king's advance. Play Rc2."
+          "coachText": "Black's king edges to d7, hoping to get close to the rook. Drop it back to c2, right out of reach, while the wall holds exactly as before. Play Rc2."
         },
         {
           "ply": 8,
@@ -883,7 +883,7 @@
           "acceptedMoves": [
             "e3e4"
           ],
-          "coachText": "The king edges toward the rook's file, so drop back to c2, right out of reach, while the wall holds exactly as before. Play Ke4."
+          "coachText": "Black's king retreats to d8, with nothing left to contest. Bring your own king forward with Ke4. Play Ke4."
         },
         {
           "ply": 10,
@@ -903,7 +903,7 @@
           "acceptedMoves": [
             "c2c8"
           ],
-          "coachText": "Your king is nearly all the way across the board now, with Black's king still confined to its own side entirely. Play Rc8."
+          "coachText": "Black's king comes to e7, but your king is nearly all the way across the board now, with Black's king still confined to its own side entirely. Swing the rook over to c8, behind the action, ready to support the final approach from a completely safe square. Play Rc8."
         },
         {
           "ply": 12,
@@ -923,7 +923,7 @@
           "acceptedMoves": [
             "c8g8"
           ],
-          "coachText": "Swing the rook over to c8, behind the action, ready to support the final approach from a completely safe square. Play Rg8."
+          "coachText": "Black's king returns to d7, still shut out completely. One more shuffle, over to g8, keeping the rook far from any possible harassment while your king closes in for the kill. Play Rg8."
         },
         {
           "ply": 14,
@@ -943,7 +943,7 @@
           "acceptedMoves": [
             "g8g2"
           ],
-          "coachText": "One more shuffle to g8, keeping the rook far from any possible harassment while your king closes in for the kill. Play Rg2."
+          "coachText": "Black's king tries c6, searching for any way in \u2014 there isn't one. Slide the rook back to g2, tucking it safely away as the king finishes the job. Play Rg2."
         },
         {
           "ply": 16,

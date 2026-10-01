@@ -1,6 +1,6 @@
 # Bishop and Knight Mate — generation review
 
-Generated 2026-09-20T21:52:13.968Z
+Generated 2026-10-01T10:33:11.059Z
 
 12 lines shipped, 0 dropped.
 

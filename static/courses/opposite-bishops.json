@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "a3b3"
           ],
-          "coachText": "Black's king shuffles, completely unbothered. Continue improving your own king's position. Play Kb3."
+          "coachText": "Black's king shuffles to c6, completely unbothered. Continue improving your own king's position with Kb3. Play Kb3."
         },
         {
           "ply": 4,
@@ -63,7 +63,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Nothing changes. Keep the king advancing. Play Kb4."
+          "coachText": "Black's bishop tries d4, hunting for a square that might actually matter \u2014 there isn't one. Keep the king advancing with Kb4. Play Kb4."
         },
         {
           "ply": 6,
@@ -83,7 +83,7 @@
           "acceptedMoves": [
             "h7g6"
           ],
-          "coachText": "Still nothing to show for it. Reposition the bishop to d4, testing another angle. Play Bg6."
+          "coachText": "Black's king comes to b6, still perfectly safe. Swing the bishop over to g6, probing from a new angle. Play Bg6."
         },
         {
           "ply": 8,
@@ -103,7 +103,7 @@
           "acceptedMoves": [
             "g6e8"
           ],
-          "coachText": "Try approaching from g6 instead. Play Be8."
+          "coachText": "Black's king shuffles to b6 again, unbothered. Continue the bishop's tour with Be8. Play Be8."
         },
         {
           "ply": 10,
@@ -123,7 +123,7 @@
           "acceptedMoves": [
             "b4b3"
           ],
-          "coachText": "Black calmly meets every attempt. Reroute to e8, probing yet another square. Play Kb3."
+          "coachText": "Black answers with a check from c5 \u2014 answering it costs nothing at all. Step the king back to b3. Play Kb3."
         },
         {
           "ply": 12,
@@ -143,7 +143,7 @@
           "acceptedMoves": [
             "b3a3"
           ],
-          "coachText": "Answer the check safely. Play Ka3."
+          "coachText": "Black tries f2 with the bishop this time, still hunting for a crack that doesn't exist. Reroute your own king to a3. Play Ka3."
         },
         {
           "ply": 14,
@@ -163,7 +163,7 @@
           "acceptedMoves": [
             "e8c6"
           ],
-          "coachText": "Try f2 this time, still hunting for a crack that doesn't exist. Play Bc6."
+          "coachText": "Black probes with Bg3 instead. Slide the bishop over to c6, trying yet another angle. Play Bc6."
         },
         {
           "ply": 16,
@@ -183,7 +183,7 @@
           "acceptedMoves": [
             "c6d5"
           ],
-          "coachText": "Bring the king up once more, for good measure. Play Bd5."
+          "coachText": "Black's king comes back to c5, calmly meeting every attempt. Try the bishop on d5 as well. Play Bd5."
         },
         {
           "ply": 18,
@@ -203,7 +203,7 @@
           "acceptedMoves": [
             "a3b2"
           ],
-          "coachText": "However this final try goes, the blockade never actually breaks \u2014 the fortress was real from the very first move. Play Kb2."
+          "coachText": "However this final try goes \u2014 Black answers with Be1 \u2014 the blockade never actually breaks. Bring the king up to b2; the fortress was real from the very first move. Play Kb2."
         },
         {
           "ply": 20,
@@ -299,7 +299,7 @@
           "acceptedMoves": [
             "b6c6"
           ],
-          "coachText": "Black's bishop calmly holds its blockading square from a different angle. Reposition yours to c3, testing the position from here. Play Kc6."
+          "coachText": "Black's bishop repositions to c3, still unable to touch the light squares the fortress depends on. Advance the king further with Kc6. Play Kc6."
         },
         {
           "ply": 4,
@@ -319,7 +319,7 @@
           "acceptedMoves": [
             "b1h7"
           ],
-          "coachText": "Still nothing. Advance the king further. Play Bh7."
+          "coachText": "Black's bishop tries e1 instead, probing yet another square along the diagonal. Still nothing changes \u2014 try the bishop on h7. Play Bh7."
         },
         {
           "ply": 6,
@@ -339,7 +339,7 @@
           "acceptedMoves": [
             "h7g6"
           ],
-          "coachText": "Try e1, probing yet another square along the diagonal. Play Bg6."
+          "coachText": "Black's bishop shifts to g3. Reroute yours to g6 as well \u2014 there is no square that actually threatens the blockade. Play Bg6."
         },
         {
           "ply": 8,
@@ -359,7 +359,7 @@
           "acceptedMoves": [
             "g6e4"
           ],
-          "coachText": "No progress. Continue testing with h7. Play Be4."
+          "coachText": "Black probes with Bc7 this time. Continue testing with Be4. Play Be4."
         },
         {
           "ply": 10,
@@ -379,7 +379,7 @@
           "acceptedMoves": [
             "e4g2"
           ],
-          "coachText": "Reroute to g3. Play Bg2."
+          "coachText": "Black tries g3 again. Reroute the bishop to g2. Play Bg2."
         },
         {
           "ply": 12,
@@ -399,7 +399,7 @@
           "acceptedMoves": [
             "g2d5"
           ],
-          "coachText": "Try g6 as well \u2014 there is no square that actually threatens the blockade. Play Bd5."
+          "coachText": "Black shifts to e1 once more. Try d5 with the bishop. Play Bd5."
         },
         {
           "ply": 14,
@@ -419,7 +419,7 @@
           "acceptedMoves": [
             "d5e4"
           ],
-          "coachText": "Probe from c7 instead. Play Be4."
+          "coachText": "Black tries b4, still hunting. Probe from e4 instead. Play Be4."
         },
         {
           "ply": 16,
@@ -439,7 +439,7 @@
           "acceptedMoves": [
             "e4h1"
           ],
-          "coachText": "Try e4. Play Bh1."
+          "coachText": "Black's bishop goes to a5. Try h1 with the bishop as well. Play Bh1."
         },
         {
           "ply": 18,
@@ -459,7 +459,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "However deep the king marches or however many squares the bishop tries, the blockade never actually falls \u2014 push the pawn anyway, just to see, and the position is exactly as drawn as it started. Play c5."
+          "coachText": "However deep the king marches or however many squares the bishop tries \u2014 Black's king retreats to d8 \u2014 the blockade never actually falls. Push the pawn anyway, just to see, and the position is exactly as drawn as it started. Play c5."
         },
         {
           "ply": 20,
