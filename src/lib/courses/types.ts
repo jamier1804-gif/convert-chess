@@ -53,6 +53,10 @@ export interface Line {
   id: string;
   name: string;
   techniqueSummary: string;
+  // Optional lesson-specific takeaway shown after the final move. Most
+  // lessons use the standard completion message, but concept introductions
+  // can use this to name and explain the position the learner just reached.
+  completionText?: string;
   // Why this line needs a different response than every other line in the
   // course — filled in by the line-planning stage, shown in the review
   // report for a human to sanity-check before generation.
@@ -79,6 +83,9 @@ export interface MainLineStep {
   fenBefore: string;
   fenAfter: string;
   coachText?: string;
+  // Optional plain-language action shown after the explanation. When absent,
+  // coachText retains the legacy closing "Play <SAN>." instruction.
+  coachPrompt?: string;
   checkpointId?: string;
   // Complete Syzygy-derived set of learner moves that preserve this line's
   // target result. Learn follows moveUci as its teaching line, but uses this

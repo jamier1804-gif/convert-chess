@@ -8,6 +8,7 @@
       "id": "canonical-kp-vs-k-attacker-to-move",
       "name": "Level 1 — The Full Conversion",
       "techniqueSummary": "Walk the king to a key square, then escort the pawn home.",
+      "completionText": "Notice how the Kings are now directly facing each other with exactly one empty square between them? This setup is called The Opposition. It operates on a \"whoever moves first loses\" rule. Since it is Black's turn to move, White has the opposition. Black will be forced to step aside, allowing your King to advance further and roll out the red carpet for your pawn.",
       "distinctnessNote": "The reference case: attacker to move, defender too far away to interfere at all.",
       "startFen": "5k2/8/8/8/8/8/5P2/4K3 w - - 0 1",
       "sideToMove": "white",
@@ -52,7 +53,8 @@
               "checkmate": false
             }
           ],
-          "coachText": "Welcome to Opposition and Key Squares. This pawn's key squares are e4, f4 and g4 — get your king onto one of them and it queens no matter what Black does. Black is much too far away to interfere, so simply walk toward them. Play Ke2.",
+          "coachText": "Welcome to Pawn Endgames! To safely promote a pawn, your King must lead the way. For a pawn this far back, its \"Key Squares\" are exactly two rows in front of it (highlighted in gold). The golden rule is simple: if your King reaches one of these squares, your pawn is guaranteed to promote, no matter what Black does. Since Black's King is far away, let's start the march.",
+          "coachPrompt": "Move your King forward.",
           "acceptedMoves": [
             "e1e2",
             "e1d2"
@@ -123,7 +125,8 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to f7, still far from the action. Kf3 keeps heading straight for the key squares. Play Kf3.",
+          "coachText": "Black rushes their King down the board, but they are too far away to stop your plan. Keep marching your King straight toward those gold Key Squares. Remember: in these endgames, never push the pawn before your King is safely in position!",
+          "coachPrompt": "Step your King diagonally forward toward the gold squares.",
           "acceptedMoves": [
             "e2f3",
             "e2d3",
@@ -183,7 +186,8 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shadows you to f6. Kf4 arrives on a key square — from here the pawn queens with your king's support, however Black defends. Play Kf4.",
+          "coachText": "Black steps directly in front of your pawn to try and block your path. It's too late! You can now step right onto the middle Key Square. Once your King secures this spot, it becomes a powerful bodyguard that will escort your pawn all the way to the end of the board.",
+          "coachPrompt": "Move your King straight ahead onto the gold square.",
           "acceptedMoves": [
             "f3f4",
             "f3e4",

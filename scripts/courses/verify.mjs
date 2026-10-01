@@ -40,7 +40,7 @@ function extractMoveTokens(text) {
  * Verifies one generated text against its fact object. Returns
  * { ok: true } or { ok: false, issues: string[] }.
  */
-export function verifyCoachText(text, fact) {
+export function verifyCoachText(text, fact, coachPrompt) {
   const issues = [];
   const known = new Map();
   const rememberMove = (san, value) => {
@@ -89,11 +89,15 @@ export function verifyCoachText(text, fact) {
     }
   }
 
-  const promptMatch = /Play\s+([A-Za-z0-9+#=\-]+)\.?\s*$/.exec(text.trim());
-  if (!promptMatch) {
-    issues.push('missing a closing "Play <move>." prompt');
-  } else if (promptMatch[1] !== fact.san) {
-    issues.push(`closing prompt says "Play ${promptMatch[1]}" but the move played is ${fact.san}`);
+  if (coachPrompt !== undefined) {
+    if (!coachPrompt.trim()) issues.push('separate coach prompt is empty');
+  } else {
+    const promptMatch = /Play\s+([A-Za-z0-9+#=\-]+)\.?\s*$/.exec(text.trim());
+    if (!promptMatch) {
+      issues.push('missing a closing "Play <move>." prompt');
+    } else if (promptMatch[1] !== fact.san) {
+      issues.push(`closing prompt says "Play ${promptMatch[1]}" but the move played is ${fact.san}`);
+    }
   }
 
   // Semantic gates for the tactical words most likely to turn a fluent

@@ -460,6 +460,7 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Level {currentLineIndex + 1} Complete!</strong>
+              {#if line?.completionText}<p>{line.completionText}</p>{/if}
             </div>
           </div>
           {#if !$currentUser}
@@ -493,6 +494,7 @@
                 <p>Watching the defense…</p>
               {:else if coachText}
                 <p>{coachText}</p>
+                {#if step?.coachPrompt}<p class="coach-prompt"><strong>{step.coachPrompt}</strong></p>{/if}
               {/if}
               {#if visualNote && phase === 'prompt'}
                 <span class="visual-note">{visualNote}</span>
@@ -572,6 +574,7 @@
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
+  .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
   .bubble.bubble-review { background: rgba(255,255,255,0.035); border-color: #393732; }
   .bubble-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
@@ -582,6 +585,7 @@
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
+  .bubble-text p.coach-prompt { margin-top: 8px; }
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }

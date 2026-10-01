@@ -351,9 +351,9 @@ METADATA: dict[str, dict[str, str]] = {
 
 COACH_TEXT: dict[str, dict[int, str]] = {
     "canonical-kp-vs-k-attacker-to-move": {
-        1: "Welcome to Opposition and Key Squares. This pawn's key squares are e4, f4 and g4 — get your king onto one of them and it queens no matter what Black does. Black is much too far away to interfere, so simply walk toward them.",
-        3: "Black retreats to f7, still far from the action. Kf3 keeps heading straight for the key squares.",
-        5: "Black shadows you to f6. Kf4 arrives on a key square — from here the pawn queens with your king's support, however Black defends.",
+        1: "Welcome to Pawn Endgames! To safely promote a pawn, your King must lead the way. For a pawn this far back, its \"Key Squares\" are exactly two rows in front of it (highlighted in gold). The golden rule is simple: if your King reaches one of these squares, your pawn is guaranteed to promote, no matter what Black does. Since Black's King is far away, let's start the march.",
+        3: "Black rushes their King down the board, but they are too far away to stop your plan. Keep marching your King straight toward those gold Key Squares. Remember: in these endgames, never push the pawn before your King is safely in position!",
+        5: "Black steps directly in front of your pawn to try and block your path. It's too late! You can now step right onto the middle Key Square. Once your King secures this spot, it becomes a powerful bodyguard that will escort your pawn all the way to the end of the board.",
     },
     "canonical-kp-vs-k-defender-to-move": {
         2: "Same board as the last position, but Black moves first — that single tempo turns the win into a draw. Ke2 still heads for the same key squares (e4, f4, g4), but this time Black reaches them just in time.",
@@ -462,6 +462,18 @@ COACH_TEXT: dict[str, dict[int, str]] = {
     },
 }
 
+COACH_PROMPTS = {
+    "canonical-kp-vs-k-attacker-to-move": {
+        1: "Move your King forward.",
+        3: "Step your King diagonally forward toward the gold squares.",
+        5: "Move your King straight ahead onto the gold square.",
+    },
+}
+
+COMPLETION_TEXT = {
+    "canonical-kp-vs-k-attacker-to-move": "Notice how the Kings are now directly facing each other with exactly one empty square between them? This setup is called The Opposition. It operates on a \"whoever moves first loses\" rule. Since it is Black's turn to move, White has the opposition. Black will be forced to step aside, allowing your King to advance further and roll out the red carpet for your pawn.",
+}
+
 
 # Full lines from the source draft ran to checkmate/repetition (up to 28
 # plies) -- teachable, but it would need ~110 individually fact-checked
@@ -542,11 +554,14 @@ def build_entry(entry_id: str, level: int, fen: str, result: str, ucis: list[str
                     f"{entry_id} ply {ply_index} coach text claims 'only move' for {san}, "
                     f"but the tablebase also allows {legal_moves_preserving(fen_before, expected)}"
                 )
-            coach_text = f"{prose.strip()} Play {san}."
+            coach_prompt = COACH_PROMPTS.get(entry_id, {}).get(ply_index)
+            coach_text = prose.strip() if coach_prompt else f"{prose.strip()} Play {san}."
             limit = 70 if ply_index == 1 else 55
             if word_count(coach_text) > limit:
                 raise RuntimeError(f"coach text exceeds {limit} words in {entry_id} ply {ply_index} ({word_count(coach_text)} words)")
             step["coachText"] = coach_text
+            if coach_prompt:
+                step["coachPrompt"] = coach_prompt
         steps.append(step)
         per_ply_evidence.append({
             "ply": ply_index, "mover": mover, "san": san, "onlyMovePreservingResult": is_unique,
@@ -598,7 +613,7 @@ def main() -> int:
             {k: v for k, v in step.items() if k not in ("checkpointId",)}
             for step in built_entry["steps"]
         ]
-        lines_out.append({
+        line_out = {
             "id": entry_id,
             "name": meta["name"],
             "techniqueSummary": meta["techniqueSummary"],
@@ -609,7 +624,10 @@ def main() -> int:
             "mainLine": mainline,
             "planCheckpoints": [],
             "variants": [],
-        })
+        }
+        if entry_id in COMPLETION_TEXT:
+            line_out["completionText"] = COMPLETION_TEXT[entry_id]
+        lines_out.append(line_out)
 
     course = {
         "id": "opposition-key-squares",

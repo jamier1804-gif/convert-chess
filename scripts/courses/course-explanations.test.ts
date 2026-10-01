@@ -8,7 +8,7 @@ import { verifyCoachText } from './verify.mjs';
 type AlternativeMove = { san: string; uci: string; category: string; checkmate?: boolean };
 type Step = {
   ply: number; mover: 'white' | 'black'; moveSan: string; moveUci: string;
-  fenBefore: string; fenAfter: string; coachText?: string; checkpointId?: string;
+  fenBefore: string; fenAfter: string; coachText?: string; coachPrompt?: string; checkpointId?: string;
   alternatives?: AlternativeMove[];
   acceptedMoves?: string[];
 };
@@ -66,7 +66,7 @@ describe('course explanation facts', () => {
         line.mainLine.forEach((step, stepIndex) => {
           if (step.mover !== 'white') return;
           expect(step.coachText, `${course.id}/${line.id} ply ${step.ply} has no explanation`).toBeTruthy();
-          const result = verifyCoachText(step.coachText ?? '', facts[stepIndex]);
+          const result = verifyCoachText(step.coachText ?? '', facts[stepIndex], step.coachPrompt);
           expect(result.issues ?? [], `${course.id}/${line.id} ply ${step.ply}: ${step.coachText}`).toEqual([]);
         });
       }

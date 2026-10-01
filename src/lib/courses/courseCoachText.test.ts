@@ -39,9 +39,7 @@ describe('course coach text', () => {
         const wordCount = copy.trim().split(/\s+/).length;
         expect(wordCount, `${course.id}/${line.id} opening coach text is too dense`).toBeLessThanOrEqual(70);
         expect(copy, `${course.id}/${line.id} restates the visible board position`).not.toMatch(/^White has\b.*;\s*Black has\b/i);
-        expect(copy, `${course.id}/${line.id} does not finish with the move instruction`).toMatch(
-          new RegExp(`Play ${escapeRegex(opening?.moveSan ?? '')}\\.$`),
-        );
+        expectMoveInstruction(course.id, line.id, opening?.ply ?? 0, copy, opening?.coachPrompt, opening?.moveSan ?? '');
         for (const pattern of BANNED_FILLER) {
           expect(copy, `${course.id}/${line.id} still uses banned filler phrasing (${pattern})`).not.toMatch(pattern);
         }
@@ -60,9 +58,7 @@ describe('course coach text', () => {
           const copy = step.coachText ?? '';
           const wordCount = copy.trim().split(/\s+/).length;
           expect(wordCount, `${course.id}/${line.id} ply ${step.ply} coach text is too dense`).toBeLessThanOrEqual(55);
-          expect(copy, `${course.id}/${line.id} ply ${step.ply} does not finish with the move instruction`).toMatch(
-            new RegExp(`Play ${escapeRegex(step.moveSan)}\\.$`),
-          );
+          expectMoveInstruction(course.id, line.id, step.ply, copy, step.coachPrompt, step.moveSan);
           for (const pattern of BANNED_FILLER) {
             expect(copy, `${course.id}/${line.id} ply ${step.ply} still uses banned filler phrasing (${pattern})`).not.toMatch(pattern);
           }
@@ -81,4 +77,23 @@ describe('course coach text', () => {
 
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function expectMoveInstruction(
+  courseId: string,
+  lineId: string,
+  ply: number,
+  copy: string,
+  coachPrompt: string | undefined,
+  moveSan: string,
+) {
+  if (coachPrompt !== undefined) {
+    expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} has an empty coach prompt`).not.toBe('');
+    expect(coachPrompt.trim().split(/\s+/).length, `${courseId}/${lineId} ply ${ply} coach prompt is too dense`).toBeLessThanOrEqual(15);
+    expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} coach prompt is not a complete sentence`).toMatch(/\.$/);
+    return;
+  }
+  expect(copy, `${courseId}/${lineId} ply ${ply} does not finish with the move instruction`).toMatch(
+    new RegExp(`Play ${escapeRegex(moveSan)}\\.$`),
+  );
 }
