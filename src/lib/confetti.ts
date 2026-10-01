@@ -1,5 +1,16 @@
 import confetti from 'canvas-confetti';
 
+// The site CSP intentionally blocks blob workers. canvas-confetti's default
+// singleton opts into a worker, which transfers its canvas offscreen before
+// the browser blocks that worker and leaves every effect invisible. Keep one
+// main-thread instance so course feedback and celebrations actually render.
+let mainThreadConfetti: ReturnType<typeof confetti.create> | null = null;
+
+function fireConfetti(options: confetti.Options) {
+  mainThreadConfetti ??= confetti.create(undefined, { resize: true, useWorker: false });
+  return mainThreadConfetti(options);
+}
+
 // --- WIN CONFETTI: Triggers when the entire drill is completed ---
 export function triggerWinConfetti() {
   const count = 200;
@@ -10,7 +21,7 @@ export function triggerWinConfetti() {
   };
 
   function fire(particleRatio: number, opts: confetti.Options) {
-    confetti({
+    fireConfetti({
       ...defaults,
       ...opts,
       particleCount: Math.floor(count * particleRatio)
@@ -33,13 +44,13 @@ export function celebratePersonalBest() {
   const base = { colors, zIndex: 9999, disableForReducedMotion: true } as const;
 
   // Instant twin cannons from the bottom corners, firing across the screen.
-  confetti({ ...base, particleCount: 90, angle: 60, spread: 85, startVelocity: 70, origin: { x: 0, y: 0.85 } });
-  confetti({ ...base, particleCount: 90, angle: 120, spread: 85, startVelocity: 70, origin: { x: 1, y: 0.85 } });
+  fireConfetti({ ...base, particleCount: 90, angle: 60, spread: 85, startVelocity: 70, origin: { x: 0, y: 0.85 } });
+  fireConfetti({ ...base, particleCount: 90, angle: 120, spread: 85, startVelocity: 70, origin: { x: 1, y: 0.85 } });
 
   // Fireworks raining from random points across the full width for a moment.
   const end = Date.now() + 1200;
   (function frame() {
-    confetti({ ...base, particleCount: 8, startVelocity: 28, spread: 360, ticks: 70, scalar: 0.9, origin: { x: Math.random(), y: Math.random() * 0.6 } });
+    fireConfetti({ ...base, particleCount: 8, startVelocity: 28, spread: 360, ticks: 70, scalar: 0.9, origin: { x: Math.random(), y: Math.random() * 0.6 } });
     if (Date.now() < end) requestAnimationFrame(frame);
   })();
 }
@@ -50,7 +61,7 @@ export function celebratePersonalBest() {
 // time would numb rather than delight. Reserve the big ones for the rarer
 // "finished the whole course" and "new personal best" moments.
 export function celebrateLessonComplete() {
-  confetti({
+  fireConfetti({
     particleCount: 70,
     spread: 75,
     startVelocity: 45,
@@ -86,16 +97,17 @@ function triggerMoveParticles(
     origin.y = py / window.innerHeight;
   }
 
-  confetti({
-    particleCount: 30,
-    spread: 50,
+  fireConfetti({
+    particleCount: 18,
+    spread: 360,
+    startVelocity: 16,
+    decay: 0.88,
     origin: origin,
     colors,
-    // Removed 'star' temporarily just in case it was crashing your version of the library
-    shapes: ['circle', 'square'], 
-    ticks: 50,
-    gravity: 0.6,
-    scalar: 0.7,
+    shapes: ['circle', 'star'],
+    ticks: 45,
+    gravity: 0.35,
+    scalar: 0.85,
     zIndex: 9999, // Super high to ensure it pops OVER the board
     disableForReducedMotion: true
   });
