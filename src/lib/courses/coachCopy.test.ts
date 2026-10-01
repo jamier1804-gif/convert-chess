@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { displayCoachText } from './coachCopy';
+import { coachParagraphs, displayCoachText } from './coachCopy';
+
+describe('coachParagraphs', () => {
+  it('preserves blank-line-separated author paragraphs as distinct blocks', () => {
+    expect(coachParagraphs('First paragraph.\n\nSecond paragraph.\n\n\nThird paragraph.')).toEqual([
+      'First paragraph.',
+      'Second paragraph.',
+      'Third paragraph.',
+    ]);
+  });
+});
 
 describe('displayCoachText', () => {
   it('keeps the changed-position context and move-specific reason for a routine move', () => {

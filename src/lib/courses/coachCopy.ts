@@ -4,6 +4,14 @@ interface CoachCopyOptions {
   includeMovePrompt?: boolean;
 }
 
+/** Turn blank-line-separated author copy into real display paragraphs. */
+export function coachParagraphs(text: string | null | undefined): string[] {
+  return (text ?? '')
+    .split(/\n\s*\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
 function sentences(text: string): string[] {
   return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [])
     .map((sentence) => sentence.trim())

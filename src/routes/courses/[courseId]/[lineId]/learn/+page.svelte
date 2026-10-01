@@ -14,7 +14,7 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
-  import { displayCoachText } from '$lib/courses/coachCopy';
+  import { coachParagraphs, displayCoachText } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
@@ -459,7 +459,7 @@
       ? displayCoachText(activeCoachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === 'white'),
         isCheckpoint: !!step.checkpointId,
-        includeMovePrompt: !activeCoachPrompt,
+        includeMovePrompt: !activeStepDraft && !activeCoachPrompt,
       })
     : (step && step.mover === 'white' ? `Play ${step.moveSan}.` : null);
   $: checkpointLabel = step?.checkpointId
@@ -486,7 +486,7 @@
     ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
       isOpeningMove: reviewedPromptStep === line?.mainLine.find((candidate) => candidate.mover === 'white'),
       isCheckpoint: !!reviewedPromptStep.checkpointId,
-      includeMovePrompt: !reviewedCoachPrompt,
+      includeMovePrompt: !reviewedStepDraft && !reviewedCoachPrompt,
     })
     : null;
   $: reviewedSlideNumber = line && reviewedPromptStep
@@ -579,7 +579,9 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               {#if reviewedCoachText}
-                <p>{reviewedCoachText}</p>
+                {#each coachParagraphs(reviewedCoachText) as paragraph}
+                  <p>{paragraph}</p>
+                {/each}
               {/if}
               {#if reviewedCoachPrompt}<p class="coach-prompt"><strong>{reviewedCoachPrompt}</strong></p>{/if}
             </div>
@@ -613,7 +615,9 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Level {currentLineIndex + 1} Complete!</strong>
-              {#if completionCopy}<p>{completionCopy}</p>{/if}
+              {#each coachParagraphs(completionCopy) as paragraph}
+                <p>{paragraph}</p>
+              {/each}
             </div>
           </div>
           {#if copyEditMode}
@@ -665,7 +669,9 @@
               {:else if phase === 'auto'}
                 <p>Watching the defense…</p>
               {:else if coachText}
-                <p>{coachText}</p>
+                {#each coachParagraphs(coachText) as paragraph}
+                  <p>{paragraph}</p>
+                {/each}
                 {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
               {/if}
               {#if visualNote && phase === 'prompt'}
@@ -788,6 +794,7 @@
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
+  .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
