@@ -59,6 +59,10 @@
   let stepIndex = 0; // index into line.mainLine (both colors)
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
   let lastStageBreakAt = 0;
+  // Number of plies currently shown on the board. Normally this follows
+  // stepIndex (the live lesson position); it can trail it while the learner
+  // reviews moves they have already played.
+  let reviewIndex = 0;
 
   let boardEl: HTMLDivElement | null = null;
   let panelEl: HTMLDivElement | null = null;
@@ -109,6 +113,7 @@
       playSound('move');
       await delay(350);
       stepIndex++;
+      reviewIndex = stepIndex;
     }
     const next = currentStep();
     if (!next) {
@@ -158,6 +163,7 @@
   function resetLineToStart() {
     if (!line) return;
     stepIndex = 0;
+    reviewIndex = 0;
     userStepNumber = 0;
     hintLevel = 0;
     correctAlternativeSan = null;
@@ -169,6 +175,12 @@
 
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'prompt') return;
+    // Claim the input synchronously. Without this, another drag/click can be
+    // delivered before the async reply sequence locks the board, leaving the
+    // visual board ahead of the lesson state.
+    phase = 'auto';
+    engine.disableUserMoves();
+    engine.cancelPremove();
     unlockAudio();
     const step = currentStep();
     if (!step || step.mover !== 'white') return;
@@ -210,9 +222,47 @@
     visualNote = null;
     userStepNumber++;
     stepIndex++;
-    engine.disableUserMoves();
+    reviewIndex = stepIndex;
     await tick();
     await playAutoSteps();
+  }
+
+  function showReviewPosition(nextIndex: number) {
+    if (!line || phase === 'auto' || phase === 'wrong' || phase === 'alternative') return;
+    const bounded = Math.max(0, Math.min(stepIndex, nextIndex));
+    reviewIndex = bounded;
+    const fen = bounded === 0 ? line.startFen : line.mainLine[bounded - 1].fenAfter;
+    engine.cancelPremove();
+    engine.disableUserMoves();
+    engine.loadFen(fen);
+    const reviewedMove = bounded > 0 ? line.mainLine[bounded - 1].moveUci : null;
+    engine.setAutoArrowsAndSquares([], []);
+    engine.syncBoard(reviewedMove
+      ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
+      : undefined);
+    if (bounded === stepIndex && phase === 'prompt') {
+      const liveStep = currentStep();
+      if (hintLevel > 0 && liveStep) {
+        engine.setAutoArrowsAndSquares([{
+          orig: liveStep.moveUci.slice(0, 2),
+          dest: liveStep.moveUci.slice(2, 4),
+          brush: 'g',
+        }], []);
+      } else {
+        const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
+        const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
+        engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+      }
+      engine.enableUserMoves();
+    }
+  }
+
+  function reviewBackward() {
+    showReviewPosition(reviewIndex - 1);
+  }
+
+  function reviewForward() {
+    showReviewPosition(reviewIndex + 1);
   }
 
   function showHint() {
@@ -278,6 +328,7 @@
       phase = 'auto';
       await tick();
       if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
+      engine.setPremoveEnabled(false);
       engine.loadFen(line.startFen);
       engine.setOrientation('white');
       engine.syncBoard();
@@ -317,6 +368,8 @@
     : `/courses/${courseId}/practice`;
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
+  $: isReviewing = reviewIndex !== stepIndex;
+  $: reviewedStep = line && reviewIndex > 0 ? line.mainLine[reviewIndex - 1] ?? null : null;
 </script>
 
 <svelte:head>
@@ -385,8 +438,24 @@
           </span>
         </div>
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
+        <div class="move-nav" aria-label="Lesson move navigation">
+          <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
+          <span class="move-nav-label">{isReviewing ? `Move ${reviewIndex} of ${stepIndex}` : 'Current position'}</span>
+          <button class="move-nav-btn" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Next move" title="Next move">›</button>
+        </div>
 
-        {#if phase === 'complete'}
+        {#if isReviewing}
+          <div class="bubble bubble-review">
+            <img class="bubble-avatar" src="/logo1.png" alt="" />
+            <div class="bubble-text">
+              {#if reviewedStep}
+                <p><strong>{reviewedStep.moveSan}</strong> — reviewing move {reviewIndex}. Use forward to return to the live position.</p>
+              {:else}
+                <p><strong>Starting position.</strong> Use forward to replay the moves.</p>
+              {/if}
+            </div>
+          </div>
+        {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
@@ -486,6 +555,15 @@
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  .move-nav { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .move-nav-label { min-width: 110px; color: #8f8c85; font-size: 0.75rem; font-weight: 700; text-align: center; }
+  .move-nav-btn {
+    width: 34px; height: 30px; padding: 0; border-radius: 8px;
+    border: 1px solid #3a3833; background: #1c1b18; color: #d8d4cb;
+    cursor: pointer; font: inherit; font-size: 1.45rem; line-height: 1;
+  }
+  .move-nav-btn:hover:not(:disabled) { border-color: rgba(68,204,68,0.55); color: #62db84; background: rgba(68,204,68,0.07); }
+  .move-nav-btn:disabled { opacity: 0.28; cursor: default; }
 
   .bubble {
     display: flex; gap: 14px; padding: 17px 18px; border-radius: 14px;
@@ -495,6 +573,7 @@
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
   .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
+  .bubble.bubble-review { background: rgba(255,255,255,0.035); border-color: #393732; }
   .bubble-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
   .bubble-text { min-width: 0; }
   .bubble-checkpoint {
@@ -555,6 +634,7 @@
     }
     .arena-panel-active .lesson-name { display: none; }
     .arena-panel-active .lesson-track { flex-shrink: 0; }
+    .arena-panel-active .move-nav { flex-shrink: 0; }
     .arena-panel-active .bubble {
       flex: 1 1 auto; min-height: 0; overflow-y: auto;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;

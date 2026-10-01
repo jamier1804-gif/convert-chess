@@ -144,10 +144,20 @@
 
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'playing' || !rootLookup || !line) return;
+    // Lock on the same tick as the accepted board event. This prevents a
+    // second fast gesture from racing the async defender reply.
+    phase = 'thinking';
+    engine.disableUserMoves();
+    engine.cancelPremove();
     unlockAudio();
     const fenBefore = engine.getFen();
     const found = findUciVerdict(rootLookup, orig, dest);
-    if (!found) { engine.revertToCurrent(); return; } // not a legal move per the lookup — shouldn't happen, chessground already restricts dests
+    if (!found) {
+      engine.revertToCurrent();
+      phase = 'playing';
+      engine.enableUserMoves();
+      return;
+    } // not a legal move per the lookup — shouldn't happen, chessground already restricts dests
 
     // A move preserves the line's target result iff the position it leads
     // to shows the corresponding value for the side to move afterward:
@@ -274,6 +284,7 @@
       phase = 'thinking';
       await tick();
       if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
+      engine.setPremoveEnabled(false);
       await startAttempt();
     } catch {
       phase = 'not-found';

@@ -30,6 +30,7 @@ export function createTrainerEngine() {
   // is actually to move — a free-form analysis sandbox instead of a
   // single-color game, for post-round position exploration.
   let analysisMode = false;
+  let premoveEnabled = true;
 
   const brushMap: Record<string, string> = {
     g: 'green',
@@ -126,7 +127,7 @@ export function createTrainerEngine() {
         }
       },
       premovable: {
-        enabled: true,
+        enabled: premoveEnabled,
         showDests: true,
         events: {
           // Chessground's default premove UX (à la lichess) only
@@ -197,6 +198,16 @@ export function createTrainerEngine() {
   // the board around.
   function setAnalysisMode(enabled: boolean) {
     analysisMode = enabled;
+  }
+
+  // Some training flows deliberately animate a fixed reply before accepting
+  // the next move. They must not collect a premove during that animation: the
+  // queued board gesture is not part of the underlying chess.js position and
+  // can otherwise be silently discarded when the reply syncs the board.
+  function setPremoveEnabled(enabled: boolean) {
+    premoveEnabled = enabled;
+    if (!enabled) cg?.cancelPremove();
+    cg?.set({ premovable: { enabled } });
   }
 
   function setAutoArrows(arrows: Arrow[] | undefined) {
@@ -461,6 +472,7 @@ export function createTrainerEngine() {
     applyMoveToGame,
     setOrientation,
     setAnalysisMode,
+    setPremoveEnabled,
     setAutoArrows,
     setAutoSquares,
     setAutoArrowsAndSquares,
