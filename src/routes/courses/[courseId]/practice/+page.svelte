@@ -8,7 +8,7 @@
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { triggerWinConfetti } from '$lib/confetti';
+  import { triggerMoveErrorSparkle, triggerMoveSparkle, triggerWinConfetti } from '$lib/confetti';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
@@ -68,8 +68,6 @@
   let stepIndex = 0;
   let practiceStatuses: PracticeLevelStatuses = {};
   let editedCopy: Record<string, { steps?: Record<string, { coachText?: string }> }> = {};
-  let moveEffect: { dest: string; id: number } | null = null;
-
   let panelEl: HTMLDivElement | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -155,6 +153,7 @@
     if (!isTaughtPracticeMove(step, orig, dest)) {
       engine.revertToCurrent();
       playSound('fail');
+      triggerMoveErrorSparkle(boardEl, dest);
       practiceStatuses = { ...practiceStatuses, [line.id]: 'failed' };
       hintVisible = false;
       phase = 'failed';
@@ -167,11 +166,7 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
-    const effectId = Date.now();
-    moveEffect = { dest, id: effectId };
-    setTimeout(() => {
-      if (moveEffect?.id === effectId) moveEffect = null;
-    }, 1000);
+    triggerMoveSparkle(boardEl, dest);
     stepIndex++;
     await advanceToPlayerTurn();
   }
@@ -322,13 +317,6 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} failed={phase === 'failed'} success={phase === 'complete'} />
-          {#if moveEffect}
-            {@const file = moveEffect.dest.charCodeAt(0) - 97}
-            {@const rank = 8 - parseInt(moveEffect.dest[1])}
-            <div class="move-effect" style="left: {file * 12.5}%; top: {rank * 12.5}%;">
-              <div class="correct-ring"><span aria-hidden="true">✓</span></div>
-            </div>
-          {/if}
         </div>
       </div>
 
@@ -434,27 +422,6 @@
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
-  .move-effect {
-    position: absolute; z-index: 100; width: 12.5%; height: 12.5%; pointer-events: none;
-  }
-  .correct-ring {
-    width: 100%; height: 100%; border: 6px solid #4cff72; border-radius: 50%;
-    box-sizing: border-box; background: rgba(32, 196, 74, 0.25);
-    box-shadow: 0 0 18px 5px rgba(76, 255, 114, 0.85), inset 0 0 12px rgba(76, 255, 114, 0.75);
-    display: grid; place-items: center;
-    animation: correct-ring-expand 0.9s ease-out forwards;
-  }
-  .correct-ring span {
-    color: #effff2; font-size: clamp(24px, 4vw, 48px); font-weight: 900;
-    line-height: 1; text-shadow: 0 2px 5px rgba(0, 70, 20, 0.9);
-  }
-  @keyframes correct-ring-expand {
-    0% { transform: scale(0.65); opacity: 0; }
-    18% { transform: scale(1); opacity: 1; }
-    65% { transform: scale(1.08); opacity: 1; }
-    100% { transform: scale(1.45); opacity: 0; }
-  }
-
   .arena-panel {
     max-height: 85vh; padding: 20px; display: flex; flex-direction: column; gap: 14px;
     overflow-y: auto; font-family: 'Inter', sans-serif;

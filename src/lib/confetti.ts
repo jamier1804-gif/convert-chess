@@ -61,10 +61,11 @@ export function celebrateLessonComplete() {
   });
 }
 
-export function triggerMoveSparkle(
+function triggerMoveParticles(
   boardElement?: HTMLElement | null, 
   dest?: string, 
-  orientation: 'white' | 'black' = 'white'
+  orientation: 'white' | 'black' = 'white',
+  colors: string[] = ['#44cc44', '#aaffaa', '#ffffff']
 ) {
   let origin = { x: 0.5, y: 0.5 };
 
@@ -89,7 +90,7 @@ export function triggerMoveSparkle(
     particleCount: 30,
     spread: 50,
     origin: origin,
-    colors: ['#44cc44', '#aaffaa', '#ffffff'],
+    colors,
     // Removed 'star' temporarily just in case it was crashing your version of the library
     shapes: ['circle', 'square'], 
     ticks: 50,
@@ -98,4 +99,20 @@ export function triggerMoveSparkle(
     zIndex: 9999, // Super high to ensure it pops OVER the board
     disableForReducedMotion: true
   });
+}
+
+export function triggerMoveSparkle(
+  boardElement?: HTMLElement | null,
+  dest?: string,
+  orientation: 'white' | 'black' = 'white'
+) {
+  triggerMoveParticles(boardElement, dest, orientation);
+}
+
+export function triggerMoveErrorSparkle(
+  boardElement?: HTMLElement | null,
+  dest?: string,
+  orientation: 'white' | 'black' = 'white'
+) {
+  triggerMoveParticles(boardElement, dest, orientation, ['#ef4444', '#ff8a8a', '#ffffff']);
 }
