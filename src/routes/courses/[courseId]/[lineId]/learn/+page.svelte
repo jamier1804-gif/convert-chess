@@ -35,6 +35,24 @@
 
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
+  const copyEditMode = $page.url.searchParams.get('editCopy') === '1';
+  const copyDraftStorageKey = `convertchess:copy-draft:${courseId}`;
+
+  interface StepCopyDraft {
+    coachText: string;
+    coachPrompt: string;
+  }
+
+  interface LineCopyDraft {
+    steps: Record<string, StepCopyDraft>;
+    completionText?: string;
+  }
+
+  interface CourseCopyDraft {
+    version: 1;
+    courseId: string;
+    lines: Record<string, LineCopyDraft>;
+  }
 
   type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'stage-break' | 'complete';
 
@@ -73,6 +91,7 @@
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
   let visualNote: string | null = null;
+  let copyDraft: CourseCopyDraft = { version: 1, courseId, lines: {} };
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -288,8 +307,73 @@
     showSignInModal();
   }
 
+  function loadCopyDraft() {
+    if (!copyEditMode) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(copyDraftStorageKey) ?? 'null') as CourseCopyDraft | null;
+      if (saved?.version === 1 && saved.courseId === courseId && saved.lines) copyDraft = saved;
+    } catch { /* Start with a clean draft if local storage is malformed. */ }
+  }
+
+  function persistCopyDraft() {
+    if (!copyEditMode) return;
+    localStorage.setItem(copyDraftStorageKey, JSON.stringify(copyDraft));
+  }
+
+  function updateStepCopy(field: keyof StepCopyDraft, value: string) {
+    if (!line || !step) return;
+    const existingLine = copyDraft.lines[line.id] ?? { steps: {} };
+    const existingStep = existingLine.steps[String(step.ply)] ?? {
+      coachText: step.coachText ?? '',
+      coachPrompt: step.coachPrompt ?? '',
+    };
+    copyDraft = {
+      ...copyDraft,
+      lines: {
+        ...copyDraft.lines,
+        [line.id]: {
+          ...existingLine,
+          steps: {
+            ...existingLine.steps,
+            [String(step.ply)]: { ...existingStep, [field]: value },
+          },
+        },
+      },
+    };
+    persistCopyDraft();
+  }
+
+  function updateCompletionCopy(value: string) {
+    if (!line) return;
+    const existingLine = copyDraft.lines[line.id] ?? { steps: {} };
+    copyDraft = {
+      ...copyDraft,
+      lines: {
+        ...copyDraft.lines,
+        [line.id]: { ...existingLine, completionText: value },
+      },
+    };
+    persistCopyDraft();
+  }
+
+  function downloadCopyDraft() {
+    const payload = {
+      ...copyDraft,
+      exportedAt: new Date().toISOString(),
+      guidedLineIds: learnLines.map((candidate) => candidate.id),
+    };
+    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `${courseId}-coaching-copy.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   onMount(async () => {
     try {
+      loadCopyDraft();
       if (!isFreeCourse(courseId)) {
         await waitForAuth();
         const user = get(currentUser);
@@ -354,11 +438,15 @@
   // ever evaluates once and then goes stale forever. Passing them as
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
-  $: coachText = step?.coachText
-      ? displayCoachText(step.coachText, step.moveSan, {
+  $: activeStepDraft = line && step ? copyDraft.lines[line.id]?.steps[String(step.ply)] : undefined;
+  $: activeCoachText = activeStepDraft?.coachText ?? step?.coachText ?? '';
+  $: activeCoachPrompt = activeStepDraft?.coachPrompt ?? step?.coachPrompt ?? '';
+  $: completionCopy = line ? copyDraft.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
+  $: coachText = activeCoachText && step
+      ? displayCoachText(activeCoachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === 'white'),
         isCheckpoint: !!step.checkpointId,
-        includeMovePrompt: !step.coachPrompt,
+        includeMovePrompt: !activeCoachPrompt,
       })
     : (step && step.mover === 'white' ? `Play ${step.moveSan}.` : null);
   $: checkpointLabel = step?.checkpointId
@@ -368,7 +456,7 @@
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === line!.id) : -1;
   $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
   $: nextHref = nextLine
-    ? `/courses/${courseId}/${nextLine.id}/learn`
+    ? `/courses/${courseId}/${nextLine.id}/learn${copyEditMode ? '?editCopy=1' : ''}`
     : `/courses/${courseId}/practice`;
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
@@ -434,13 +522,21 @@
         </div>
       </div>
 
-      <div class="arena-panel" class:arena-panel-active={phase !== 'complete'} bind:this={panelEl}>
+      <div
+        class="arena-panel"
+        class:arena-panel-active={phase !== 'complete'}
+        class:copy-edit-panel={copyEditMode}
+        bind:this={panelEl}
+      >
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">
             {#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
           </span>
         </div>
+        {#if copyEditMode}
+          <span class="copy-mode-badge">Copy edit mode · autosaving in this browser</span>
+        {/if}
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
           <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
@@ -464,9 +560,28 @@
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Level {currentLineIndex + 1} Complete!</strong>
-              {#if line?.completionText}<p>{line.completionText}</p>{/if}
+              {#if completionCopy}<p>{completionCopy}</p>{/if}
             </div>
           </div>
+          {#if copyEditMode}
+            <div class="copy-editor">
+              <div class="copy-editor-head">
+                <strong>Edit completion message</strong>
+                <span>Autosaved</span>
+              </div>
+              <label>
+                <span>Completion text</span>
+                <textarea
+                  rows="5"
+                  value={completionCopy}
+                  on:input={(event) => updateCompletionCopy(event.currentTarget.value)}
+                ></textarea>
+              </label>
+            </div>
+            {#if !nextLine}
+              <button class="btn btn-primary" on:click={downloadCopyDraft}>Download all coaching edits</button>
+            {/if}
+          {/if}
           {#if !$currentUser}
             <button class="btn btn-primary" on:click={promptSaveProgress}>Save my progress free →</button>
             <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning without an account</a>
@@ -498,7 +613,7 @@
                 <p>Watching the defense…</p>
               {:else if coachText}
                 <p>{coachText}</p>
-                {#if step?.coachPrompt}<p class="coach-prompt"><strong>{step.coachPrompt}</strong></p>{/if}
+                {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
               {/if}
               {#if visualNote && phase === 'prompt'}
                 <span class="visual-note">{visualNote}</span>
@@ -508,6 +623,31 @@
               {/if}
             </div>
           </div>
+
+          {#if copyEditMode && phase === 'prompt' && step}
+            <div class="copy-editor">
+              <div class="copy-editor-head">
+                <strong>Editing slide {userStepNumber + 1}</strong>
+                <span>Autosaved</span>
+              </div>
+              <label>
+                <span>Explanation</span>
+                <textarea
+                  rows="6"
+                  value={activeCoachText}
+                  on:input={(event) => updateStepCopy('coachText', event.currentTarget.value)}
+                ></textarea>
+              </label>
+              <label>
+                <span>Bold instruction</span>
+                <textarea
+                  rows="2"
+                  value={activeCoachPrompt}
+                  on:input={(event) => updateStepCopy('coachPrompt', event.currentTarget.value)}
+                ></textarea>
+              </label>
+            </div>
+          {/if}
 
           {#if phase === 'prompt'}
             <button class="btn btn-ghost hint-btn" on:click={showHint}>
@@ -547,6 +687,7 @@
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
+  .arena-panel.copy-edit-panel { max-height: 85vh; overflow-y: auto; }
 
   .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-width: 0; }
   /* min-width: 0 + overflow-wrap: a flex child's default min-width is its
@@ -559,6 +700,11 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
+  .copy-mode-badge {
+    align-self: flex-start; color: #e8c85b; background: rgba(232,200,91,0.09);
+    border: 1px solid rgba(232,200,91,0.3); border-radius: 999px; padding: 4px 9px;
+    font-size: 0.62rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+  }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
   .move-nav { display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -594,6 +740,22 @@
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
   .visual-note { display: block; margin-top: 12px; color: #b7d9a8; font-size: 0.78rem; line-height: 1.4; }
+
+  .copy-editor {
+    display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    border: 1px solid rgba(232,200,91,0.28); border-radius: 12px; background: #1b1a17;
+  }
+  .copy-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .copy-editor-head strong { color: #f1ede4; font-size: 0.82rem; }
+  .copy-editor-head span { color: #8f8c85; font-size: 0.68rem; }
+  .copy-editor label { display: flex; flex-direction: column; gap: 5px; }
+  .copy-editor label > span { color: #b7b4ac; font-size: 0.7rem; font-weight: 800; }
+  .copy-editor textarea {
+    box-sizing: border-box; width: 100%; resize: vertical; padding: 9px 10px;
+    border: 1px solid #3a3833; border-radius: 8px; outline: none;
+    background: #11110f; color: #f0ede6; font: inherit; font-size: 0.82rem; line-height: 1.45;
+  }
+  .copy-editor textarea:focus { border-color: rgba(232,200,91,0.75); box-shadow: 0 0 0 2px rgba(232,200,91,0.1); }
 
   .hint-btn { align-self: flex-start; }
 
@@ -636,6 +798,7 @@
        duplicated title row for Hint + progress so the coach bubble gets the
        space instead, without changing the panel or board position. */
     .arena-panel-active { overflow-y: hidden; }
+    .arena-panel-active.copy-edit-panel { overflow-y: auto; }
     .arena-panel-active .lesson-head {
       min-height: 28px; flex-shrink: 0; justify-content: flex-end;
       padding-left: 82px;
@@ -647,6 +810,7 @@
       flex: 1 1 auto; min-height: 0; overflow-y: auto;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
+    .arena-panel-active.copy-edit-panel .bubble { flex: 0 0 auto; overflow-y: visible; }
     .arena-panel-active .hint-btn {
       position: absolute; z-index: 1; top: 8px; left: 16px;
       width: auto; padding: 7px 12px;
