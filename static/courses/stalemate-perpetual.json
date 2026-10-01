@@ -1004,84 +1004,8 @@
       ]
     },
     {
-      "id": "level-7-a-third-exchange-geometry",
-      "name": "Level 7 \u2014 A Third Exchange Geometry",
-      "techniqueSummary": "The exchange-sacrifice idea from Level 1 works from completely different starting squares too \u2014 what matters is that the queen has no way to avoid the trade, not the exact squares involved.",
-      "distinctnessNote": "A third, geometrically distinct exchange sacrifice \u2014 rook on b1 rather than a2 or a3, queen and king both on different squares from Levels 1-2 \u2014 reinforcing that the mechanism is general, not tied to one specific setup.",
-      "startFen": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rxb3+",
-          "moveUci": "b1b3",
-          "fenBefore": "8/8/8/8/8/1qk5/8/KR6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "acceptedMoves": [
-            "b1b3"
-          ],
-          "coachText": "The exchange-sacrifice idea works from completely different starting squares too \u2014 what matters is that the queen has no way to avoid the trade. Capture with check: Rxb3+, and the recapture leaves nothing on the board worth playing for. Play Rxb3+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kxb3",
-          "moveUci": "c3b3",
-          "fenBefore": "8/8/8/8/8/1Rk5/8/K7 b - - 0 1",
-          "fenAfter": "8/8/8/8/8/1k6/8/K7 w - - 0 2"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-1",
-          "fen": "8/8/8/8/1q6/2k5/8/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-qb3-0,1"
-        },
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-2",
-          "fen": "8/8/8/8/2q5/2k5/8/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-qb3-1,1"
-        },
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-3",
-          "fen": "8/8/8/8/8/2k5/2q5/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-qb3-1,-1"
-        },
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-4",
-          "fen": "8/8/8/8/2k5/1q6/8/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-kc3-0,1"
-        },
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-5",
-          "fen": "8/8/8/8/8/1q6/2k5/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-kc3-0,-1"
-        },
-        {
-          "id": "level-7-a-third-exchange-geometry-variant-6",
-          "fen": "8/8/8/8/1k6/1q6/8/KR6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-kc3--1,1"
-        }
-      ]
-    },
-    {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test",
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
       "techniqueSummary": "White to move. What is the result?",
       "distinctnessNote": "Final test, no hints: the perpetual-check pattern on a new position, much shorter, to check it generalised rather than being memorised for one exact position.",
       "startFen": "8/8/8/8/R7/1q6/3k4/K7 w - - 0 1",
@@ -1144,42 +1068,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-8-final-test-variant-1",
+          "id": "level-7-final-test-variant-1",
           "fen": "8/8/8/8/R7/8/2qk4/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-qb3-1,-1"
         },
         {
-          "id": "level-8-final-test-variant-2",
+          "id": "level-7-final-test-variant-2",
           "fen": "8/8/8/8/R7/1q6/4k3/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-kd2-1,0"
         },
         {
-          "id": "level-8-final-test-variant-3",
+          "id": "level-7-final-test-variant-3",
           "fen": "8/8/8/8/R7/1q6/2k5/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-kd2--1,0"
         },
         {
-          "id": "level-8-final-test-variant-4",
+          "id": "level-7-final-test-variant-4",
           "fen": "8/8/8/8/R7/1q1k4/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-kd2-0,1"
         },
         {
-          "id": "level-8-final-test-variant-5",
+          "id": "level-7-final-test-variant-5",
           "fen": "8/8/8/8/R7/1q6/8/K2k4 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",
           "transform": "nudge-kd2-0,-1"
         },
         {
-          "id": "level-8-final-test-variant-6",
+          "id": "level-7-final-test-variant-6",
           "fen": "8/8/8/8/R7/1q2k3/8/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "draw",

@@ -666,289 +666,8 @@
       ]
     },
     {
-      "id": "level-6-a-longer-march-into-position",
-      "name": "Level 6 \u2014 A Longer March Into Position",
-      "techniqueSummary": "The knight can hold the draw even starting quite far from the pawn \u2014 it just takes a few extra moves to arrive, with no danger in the delay.",
-      "distinctnessNote": "Knight starts on a5, further from the pawn than any draw level so far. Reinforces Level 2's \"getting the knight into position\" idea with a different, more extreme starting square, before the final test.",
-      "startFen": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Nc4+",
-          "moveUci": "a5c4",
-          "fenBefore": "8/8/8/N7/8/k7/p1K5/8 w - - 0 1",
-          "fenAfter": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "acceptedMoves": [
-            "a5c4"
-          ],
-          "coachText": "The knight starts further from the pawn here than in any draw position so far \u2014 but there's no danger in the extra travel time. Check with Nc4+, starting the journey. Play Nc4+."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "a3b4",
-          "fenBefore": "8/8/8/8/2N5/k7/p1K5/8 b - - 1 1",
-          "fenAfter": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb2",
-          "moveUci": "c2b2",
-          "fenBefore": "8/8/8/8/1kN5/8/p1K5/8 w - - 2 2",
-          "fenAfter": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "acceptedMoves": [
-            "c2b2"
-          ],
-          "coachText": "Black's king steps up, unable to make any real progress. Bring the king back with Kb2. Play Kb2."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "b4c5",
-          "fenBefore": "8/8/8/8/1kN5/8/pK6/8 b - - 3 2",
-          "fenAfter": "8/8/8/2k5/2N5/8/pK6/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Nd2",
-          "moveUci": "c4d2",
-          "fenBefore": "8/8/8/2k5/2N5/8/pK6/8 w - - 4 3",
-          "fenAfter": "8/8/8/2k5/8/8/pK1N4/8 b - - 5 3",
-          "acceptedMoves": [
-            "c4d2"
-          ],
-          "coachText": "Continue repositioning with Nd2, heading toward the pawn's path. Play Nd2."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "c5d4",
-          "fenBefore": "8/8/8/2k5/8/8/pK1N4/8 b - - 5 3",
-          "fenAfter": "8/8/8/8/3k4/8/pK1N4/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kxa2",
-          "moveUci": "b2a2",
-          "fenBefore": "8/8/8/8/3k4/8/pK1N4/8 w - - 6 4",
-          "fenAfter": "8/8/8/8/3k4/8/K2N4/8 b - - 0 4",
-          "acceptedMoves": [
-            "b2a2"
-          ],
-          "coachText": "Take the pawn \u2014 the knight has arrived exactly in time, however long the journey took. Play Kxa2."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-6-a-longer-march-into-position-variant-1",
-          "fen": "8/8/8/1N6/8/1k6/1p1K4/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "level-6-a-longer-march-into-position-variant-2",
-          "fen": "8/8/8/2N5/8/2k5/2p1K3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+2"
-        },
-        {
-          "id": "level-6-a-longer-march-into-position-variant-3",
-          "fen": "8/8/8/3N4/8/3k4/3p1K2/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+3"
-        },
-        {
-          "id": "level-6-a-longer-march-into-position-variant-4",
-          "fen": "8/8/8/4N3/8/4k3/4p1K1/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files-+4"
-        },
-        {
-          "id": "level-6-a-longer-march-into-position-variant-5",
-          "fen": "8/8/8/7N/8/7k/5K1p/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-6-a-longer-march-into-position-variant-6",
-          "fen": "8/8/8/4N3/8/4k3/2K1p3/8 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift--3"
-        }
-      ]
-    },
-    {
-      "id": "level-7-a-longer-path-to-the-same-mate",
-      "name": "Level 7 \u2014 A Longer Path to the Same Mate",
-      "techniqueSummary": "The exact same mating idea from Level 4 still works even when the knight starts much further away and needs several moves to get into its mating square.",
-      "distinctnessNote": "Knight starts on b1 rather than already being close to the action, needing a 5-move journey (Nd2-e4-c5-d3-c1) before delivering the identical Nb3# idea as Level 4 \u2014 reinforcing that the mate is about the final geometry, not the knight's starting square.",
-      "startFen": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/8/8/8/8/p1K5/k7/1N6 w - - 0 1",
-          "fenAfter": "8/8/8/8/8/p7/k1K5/1N6 b - - 1 1",
-          "acceptedMoves": [
-            "c3c2"
-          ],
-          "coachText": "The same mating idea from before still works here, even though the knight starts on the opposite side of the board. Step the king up to c2 first, keeping Black's king boxed into the corner. Play Kc2."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Ka1",
-          "moveUci": "a2a1",
-          "fenBefore": "8/8/8/8/8/p7/k1K5/1N6 b - - 1 1",
-          "fenAfter": "8/8/8/8/8/p7/2K5/kN6 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Nd2",
-          "moveUci": "b1d2",
-          "fenBefore": "8/8/8/8/8/p7/2K5/kN6 w - - 2 2",
-          "fenAfter": "8/8/8/8/8/p7/2KN4/k7 b - - 3 2",
-          "acceptedMoves": [
-            "b1d2"
-          ],
-          "coachText": "Black has nothing better than to shuffle in place. Begin the knight's journey with Nd2. Play Nd2."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/8/8/p7/2KN4/k7 b - - 3 2",
-          "fenAfter": "8/8/8/8/8/p7/k1KN4/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ne4",
-          "moveUci": "d2e4",
-          "fenBefore": "8/8/8/8/8/p7/k1KN4/8 w - - 4 3",
-          "fenAfter": "8/8/8/8/4N3/p7/k1K5/8 b - - 5 3",
-          "acceptedMoves": [
-            "d2e4"
-          ],
-          "coachText": "Continue rerouting with Ne4. Play Ne4."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ka1",
-          "moveUci": "a2a1",
-          "fenBefore": "8/8/8/8/4N3/p7/k1K5/8 b - - 5 3",
-          "fenAfter": "8/8/8/8/4N3/p7/2K5/k7 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Nc5",
-          "moveUci": "e4c5",
-          "fenBefore": "8/8/8/8/4N3/p7/2K5/k7 w - - 6 4",
-          "fenAfter": "8/8/8/2N5/8/p7/2K5/k7 b - - 7 4",
-          "acceptedMoves": [
-            "e4c5"
-          ],
-          "coachText": "Keep the knight moving toward its mating square with Nc5. Play Nc5."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "8/8/8/2N5/8/p7/2K5/k7 b - - 7 4",
-          "fenAfter": "8/8/8/2N5/8/p7/k1K5/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Nd3",
-          "moveUci": "c5d3",
-          "fenBefore": "8/8/8/2N5/8/p7/k1K5/8 w - - 8 5",
-          "fenAfter": "8/8/8/8/8/p2N4/k1K5/8 b - - 9 5",
-          "acceptedMoves": [
-            "c5d3"
-          ],
-          "coachText": "Almost there \u2014 reposition to Nd3. Play Nd3."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ka1",
-          "moveUci": "a2a1",
-          "fenBefore": "8/8/8/8/8/p2N4/k1K5/8 b - - 9 5",
-          "fenAfter": "8/8/8/8/8/p2N4/2K5/k7 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Nc1",
-          "moveUci": "d3c1",
-          "fenBefore": "8/8/8/8/8/p2N4/2K5/k7 w - - 10 6",
-          "fenAfter": "8/8/8/8/8/p7/2K5/k1N5 b - - 11 6",
-          "acceptedMoves": [
-            "d3c1"
-          ],
-          "coachText": "One more repositioning move to c1, and the knight is finally in position. Black's pawn is forced forward next, sealing its own king in even further. Play Nc1."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "a2",
-          "moveUci": "a3a2",
-          "fenBefore": "8/8/8/8/8/p7/2K5/k1N5 b - - 11 6",
-          "fenAfter": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Nb3#",
-          "moveUci": "c1b3",
-          "fenBefore": "8/8/8/8/8/8/p1K5/k1N5 w - - 0 7",
-          "fenAfter": "8/8/8/8/8/1N6/p1K5/k7 b - - 1 7",
-          "acceptedMoves": [
-            "c1b3"
-          ],
-          "coachText": "The knight delivers mate: Nb3 covers every escape square, exactly like the shorter version of this idea. Play Nb3#."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-7-a-longer-path-to-the-same-mate-variant-1",
-          "fen": "8/8/8/8/8/5K1p/7k/6N1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        }
-      ]
-    },
-    {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test",
+      "id": "level-6-final-test",
+      "name": "Level 6 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
       "distinctnessNote": "Final test, no hints: material flipped again, but this time the defending knight is NOT simply hanging \u2014 it starts on d8, too far from the action to ever get back and blockade the pawn in time. A genuinely different failure mode from Level 5's free capture.",
       "startFen": "3n4/8/8/P1K5/k7/8/8/8 w - - 0 1",
@@ -1051,42 +770,42 @@
       "planCheckpoints": [],
       "variants": [
         {
-          "id": "level-8-final-test-variant-1",
+          "id": "level-6-final-test-variant-1",
           "fen": "4n3/8/8/5K1P/7k/8/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-8-final-test-variant-2",
+          "id": "level-6-final-test-variant-2",
           "fen": "3n4/8/8/P1K5/8/k7/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         },
         {
-          "id": "level-8-final-test-variant-3",
+          "id": "level-6-final-test-variant-3",
           "fen": "3n4/8/8/P1K5/8/1k6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,-1"
         },
         {
-          "id": "level-8-final-test-variant-4",
+          "id": "level-6-final-test-variant-4",
           "fen": "3n4/8/8/P1K5/8/8/k7/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-0,-2"
         },
         {
-          "id": "level-8-final-test-variant-5",
+          "id": "level-6-final-test-variant-5",
           "fen": "4n3/8/8/1P1K4/8/1k6/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-+1+nudge-bk-0,-1"
         },
         {
-          "id": "level-8-final-test-variant-6",
+          "id": "level-6-final-test-variant-6",
           "fen": "5n2/8/8/2P1K3/8/2k5/8/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",

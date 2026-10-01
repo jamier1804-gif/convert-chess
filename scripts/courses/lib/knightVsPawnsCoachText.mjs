@@ -64,27 +64,7 @@ const LEVEL_TEXTS = [
     'Keep marching; Black\'s king is still too far away to catch it.',
     'Nothing is close enough to interfere. Queen the pawn.',
   ],
-  // Level 6 — A Longer March Into Position
-  [
-    'The knight starts further from the pawn here than in any draw position so far — but there\'s no danger in the ' +
-    'extra travel time. Check with Nc4+, starting the journey.',
-    'Black\'s king steps up, unable to make any real progress. Bring the king back with Kb2.',
-    'Continue repositioning with Nd2, heading toward the pawn\'s path.',
-    'Take the pawn — the knight has arrived exactly in time, however long the journey took.',
-  ],
-  // Level 7 — A Longer Path to the Same Mate
-  [
-    'The same mating idea from before still works here, even though the knight starts on the opposite side of the ' +
-    'board. Step the king up to c2 first, keeping Black\'s king boxed into the corner.',
-    'Black has nothing better than to shuffle in place. Begin the knight\'s journey with Nd2.',
-    'Continue rerouting with Ne4.',
-    'Keep the knight moving toward its mating square with Nc5.',
-    'Almost there — reposition to Nd3.',
-    'One more repositioning move to c1, and the knight is finally in position. Black\'s pawn is forced forward next, ' +
-    'sealing its own king in even further.',
-    'The knight delivers mate: Nb3 covers every escape square, exactly like the shorter version of this idea.',
-  ],
-  // Level 8 — Final Test
+  // Level 6 — Final Test
   [
     'White to move and win. Work out how far Black\'s knight actually is from being able to help before deciding on a plan.',
     'The knight rushes back with check, but capturing it costs a tempo it doesn\'t have to spare — sidestep the king ' +

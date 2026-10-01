@@ -84,13 +84,7 @@ const LEVEL_TEXTS = [
     "However far the king wanders — this one ends up all the way on g7 — there's always one more check waiting, " +
     "proving the mechanism travels with the king rather than depending on it staying in a small area.",
   ],
-  // Level 7 — A Third Exchange Geometry
-  [
-    "The exchange-sacrifice idea works from completely different starting squares too — what matters is that the " +
-    "queen has no way to avoid the trade. Capture with check: Rxb3+, and the recapture leaves nothing on the board " +
-    "worth playing for.",
-  ],
-  // Level 8 — Final Test
+  // Level 7 — Final Test
   [
     "White to move. Work out which of the non-material drawing resources applies here before committing to a plan.",
     "The king steps aside, and the rook follows.",
