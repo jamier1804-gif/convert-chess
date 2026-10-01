@@ -171,7 +171,7 @@
     moveEffect = { dest, id: effectId };
     setTimeout(() => {
       if (moveEffect?.id === effectId) moveEffect = null;
-    }, 600);
+    }, 1000);
     stepIndex++;
     await advanceToPlayerTurn();
   }
@@ -326,7 +326,7 @@
             {@const file = moveEffect.dest.charCodeAt(0) - 97}
             {@const rank = 8 - parseInt(moveEffect.dest[1])}
             <div class="move-effect" style="left: {file * 12.5}%; top: {rank * 12.5}%;">
-              <div class="correct-ring"></div>
+              <div class="correct-ring"><span aria-hidden="true">✓</span></div>
             </div>
           {/if}
         </div>
@@ -438,12 +438,21 @@
     position: absolute; z-index: 100; width: 12.5%; height: 12.5%; pointer-events: none;
   }
   .correct-ring {
-    width: 100%; height: 100%; border: 4px solid #44cc44; border-radius: 50%;
-    box-sizing: border-box; animation: correct-ring-expand 0.5s ease-out forwards;
+    width: 100%; height: 100%; border: 6px solid #4cff72; border-radius: 50%;
+    box-sizing: border-box; background: rgba(32, 196, 74, 0.25);
+    box-shadow: 0 0 18px 5px rgba(76, 255, 114, 0.85), inset 0 0 12px rgba(76, 255, 114, 0.75);
+    display: grid; place-items: center;
+    animation: correct-ring-expand 0.9s ease-out forwards;
+  }
+  .correct-ring span {
+    color: #effff2; font-size: clamp(24px, 4vw, 48px); font-weight: 900;
+    line-height: 1; text-shadow: 0 2px 5px rgba(0, 70, 20, 0.9);
   }
   @keyframes correct-ring-expand {
-    from { transform: scale(0.8); opacity: 1; }
-    to { transform: scale(1.7); opacity: 0; }
+    0% { transform: scale(0.65); opacity: 0; }
+    18% { transform: scale(1); opacity: 1; }
+    65% { transform: scale(1.08); opacity: 1; }
+    100% { transform: scale(1.45); opacity: 0; }
   }
 
   .arena-panel {
