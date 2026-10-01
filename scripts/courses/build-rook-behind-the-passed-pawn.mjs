@@ -106,8 +106,17 @@ const LEVEL_SPECS = [
     sanMoves: ['Kh2', 'Kg5', 'Ra2', 'Kf6', 'Ra7', 'Kf5', 'Ra5+', 'Ke6', 'b5', 'Ke5', 'Kg1', 'Kd6', 'Ra2', 'Kc5', 'b6', 'Kxb6'],
   },
   {
-    id: 'level-8-final-test',
-    name: 'Level 8 — Final Test',
+    id: 'level-8-rook-behind-the-enemy-pawn',
+    name: 'Level 8 — Rook Behind the Enemy Pawn',
+    techniqueSummary: 'Tarrasch\'s Rule works for the opponent\'s passed pawn too: a rook on the far side of it, behind where it came from, attacks it at maximum range and can\'t be driven off by the pawn\'s own advance.',
+    distinctnessNote: 'Unlike every earlier level, White has no pawn of its own here — the passed pawn belongs to Black, and White\'s rook is already behind it (on the side it promoted FROM, not toward) rather than escorting one forward. Confirms the rule is symmetric: capturing the rook for the pawn is a bad trade for Black here for the same reason it was for White earlier, so the king has to be brought in to finish the job, and the rook pivots to cut the defending king off once it strays rather than staying glued to the file.',
+    startFen: '8/4R3/8/8/3k4/4p3/6K1/8 w - - 0 1',
+    expectedResult: 'win',
+    sanMoves: ['Kf3', 'Kc3', 'Rd7', 'Kb2', 'Rd3', 'Ka2', 'Ke2', 'Ka1', 'Rb3', 'Ka2', 'Rc3', 'Kb1', 'Kd1', 'Ka1', 'Kc1', 'e2', 'Ra3#'],
+  },
+  {
+    id: 'level-9-final-test',
+    name: 'Level 9 — Final Test',
     techniqueSummary: 'White to move and win.',
     distinctnessNote: 'Final test, no hints: the Level 2 pattern (steady march, dodge the rook once when the king gets close) on a new file, to check it generalised rather than being memorised for one exact position.',
     startFen: '8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1',
@@ -166,7 +175,7 @@ async function main() {
     id: 'rook-behind-the-passed-pawn',
     trackId: 'rook-endgames',
     title: 'Rook Behind the Passed Pawn',
-    description: 'Tarrasch\'s Rule: put your rook behind your own passed pawn, so checks from the side never bother it on the way to promotion.',
+    description: 'Tarrasch\'s Rule: put your rook behind a passed pawn — your own, to shield it from checks on the way to promotion, or the opponent\'s, to attack it at maximum range.',
     lines,
   });
 

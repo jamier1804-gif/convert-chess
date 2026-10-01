@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js';
 
-// Deterministic coachText for the 6 curated Rook Behind the Passed Pawn
+// Deterministic coachText for the curated Rook Behind the Passed Pawn
 // levels — see build-rook-behind-the-passed-pawn.mjs's LEVEL_SPECS. Same
 // house style as cuttingOffCoachText.mjs / breakthroughCoachText.mjs: every
 // sentence hand-written once, no shared rotation pool, no oracle wording,
@@ -104,7 +104,27 @@ const LEVEL_TEXTS = [
     'Even if the king finally captures the pawn here, push it forward anyway — king and rook against a bare king is a ' +
     'simple win regardless of what happens to this particular pawn.',
   ],
-  // Level 8 — Final Test
+  // Level 8 — Rook Behind the Enemy Pawn
+  [
+    'Welcome to this new wrinkle on Tarrasch\'s Rule: this time Black has the passed pawn, and White\'s rook is ' +
+    'already behind it — on e7, the side it promoted FROM — attacking it at full length along the file. The king ' +
+    'can\'t capture it without losing the rook for nothing, so there\'s no rush: bring your own king into the game ' +
+    'first with Kf3.',
+    'Black\'s king abandons the pawn\'s file entirely and heads for the queenside instead. The rook\'s job changes ' +
+    'with it — slide over to d7, now cutting off the king\'s path back rather than watching the pawn.',
+    'Black\'s king keeps running. Drop the rook back to d3, still blocking the king\'s route back toward its own pawn.',
+    'The king tucks toward the corner. Bring your own king across with Ke2 — it still has real work to do before ' +
+    'this is finished.',
+    'With the king reaching the corner, swing the rook to b3, starting to box it in completely rather than just ' +
+    'blocking one file.',
+    'The king shuffles back out. Slide the rook to c3 — the box is tightening, and the king is running out of ' +
+    'squares.',
+    'Black\'s king tries b1 instead. Continue the march with Kd1, bringing your own king in for the mate.',
+    'The king retreats to the corner. Kc1 finishes sealing it in.',
+    'With nothing left to lose, Black finally pushes the pawn — but it\'s irrelevant now. Ra3 delivers mate: the ' +
+    'king on a1 has no square left to run to.',
+  ],
+  // Level 9 — Final Test
   [
     'White to move and win. The king is already edging toward the rook — deal with that before advancing anything.',
     'Push the pawn — there is nothing on this file that can interfere.',
