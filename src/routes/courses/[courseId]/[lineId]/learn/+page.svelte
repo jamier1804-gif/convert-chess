@@ -242,7 +242,9 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
-    engine.setAutoArrowsAndSquares([], []);
+    const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
+    const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
+    engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
     visualNote = null;
     userStepNumber++;
     stepIndex++;
@@ -273,7 +275,6 @@
           brush: 'g',
         }], []);
       } else {
-        const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
         const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
         engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
       }
@@ -282,11 +283,20 @@
   }
 
   function reviewBackward() {
-    showReviewPosition(reviewIndex - 1);
+    if (!line) return;
+    const previousSlide = line.mainLine
+      .map((candidate, index) => candidate.mover === 'white' ? index : -1)
+      .filter((index) => index >= 0 && index < reviewIndex)
+      .at(-1);
+    if (previousSlide !== undefined) showReviewPosition(previousSlide);
   }
 
   function reviewForward() {
-    showReviewPosition(reviewIndex + 1);
+    if (!line) return;
+    const nextSlide = line.mainLine
+      .map((candidate, index) => candidate.mover === 'white' ? index : -1)
+      .find((index) => index > reviewIndex && index <= stepIndex);
+    showReviewPosition(nextSlide ?? stepIndex);
   }
 
   function showHint() {
@@ -323,12 +333,12 @@
     localStorage.setItem(copyDraftStorageKey, JSON.stringify(copyDraft));
   }
 
-  function updateStepCopy(field: keyof StepCopyDraft, value: string) {
-    if (!line || !step) return;
+  function updateStepCopy(field: keyof StepCopyDraft, value: string, targetStep: MainLineStep | null = step) {
+    if (!line || !targetStep) return;
     const existingLine = copyDraft.lines[line.id] ?? { steps: {} };
-    const existingStep = existingLine.steps[String(step.ply)] ?? {
-      coachText: step.coachText ?? '',
-      coachPrompt: step.coachPrompt ?? '',
+    const existingStep = existingLine.steps[String(targetStep.ply)] ?? {
+      coachText: targetStep.coachText ?? '',
+      coachPrompt: targetStep.coachPrompt ?? '',
     };
     copyDraft = {
       ...copyDraft,
@@ -338,7 +348,7 @@
           ...existingLine,
           steps: {
             ...existingLine.steps,
-            [String(step.ply)]: { ...existingStep, [field]: value },
+            [String(targetStep.ply)]: { ...existingStep, [field]: value },
           },
         },
       },
@@ -464,7 +474,24 @@
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
-  $: reviewedStep = line && reviewIndex > 0 ? line.mainLine[reviewIndex - 1] ?? null : null;
+  $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === 'white'
+    ? line.mainLine[reviewIndex]
+    : null;
+  $: reviewedStepDraft = line && reviewedPromptStep
+    ? copyDraft.lines[line.id]?.steps[String(reviewedPromptStep.ply)]
+    : undefined;
+  $: reviewedCoachTextRaw = reviewedStepDraft?.coachText ?? reviewedPromptStep?.coachText ?? '';
+  $: reviewedCoachPrompt = reviewedStepDraft?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
+  $: reviewedCoachText = reviewedCoachTextRaw && reviewedPromptStep
+    ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
+      isOpeningMove: reviewedPromptStep === line?.mainLine.find((candidate) => candidate.mover === 'white'),
+      isCheckpoint: !!reviewedPromptStep.checkpointId,
+      includeMovePrompt: !reviewedCoachPrompt,
+    })
+    : null;
+  $: reviewedSlideNumber = line && reviewedPromptStep
+    ? line.mainLine.slice(0, reviewIndex + 1).filter((candidate) => candidate.mover === 'white').length
+    : 0;
 </script>
 
 <svelte:head>
@@ -543,7 +570,7 @@
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
           <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
-          <span class="move-nav-label">{isReviewing ? `Move ${reviewIndex} of ${stepIndex}` : 'Current position'}</span>
+          <span class="move-nav-label">{isReviewing ? `Slide ${reviewedSlideNumber} of ${userSteps.length}` : 'Current position'}</span>
           <button class="move-nav-btn" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Next move" title="Next move">›</button>
         </div>
 
@@ -551,13 +578,36 @@
           <div class="bubble bubble-review">
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
-              {#if reviewedStep}
-                <p><strong>{reviewedStep.moveSan}</strong> — reviewing move {reviewIndex}. Use forward to return to the live position.</p>
-              {:else}
-                <p><strong>Starting position.</strong> Use forward to replay the moves.</p>
+              {#if reviewedCoachText}
+                <p>{reviewedCoachText}</p>
               {/if}
+              {#if reviewedCoachPrompt}<p class="coach-prompt"><strong>{reviewedCoachPrompt}</strong></p>{/if}
             </div>
           </div>
+          {#if copyEditMode && reviewedPromptStep}
+            <div class="copy-editor">
+              <div class="copy-editor-head">
+                <strong>Editing slide {reviewedSlideNumber}</strong>
+                <span>Autosaved</span>
+              </div>
+              <label>
+                <span>Explanation</span>
+                <textarea
+                  rows="6"
+                  value={reviewedCoachTextRaw}
+                  on:input={(event) => updateStepCopy('coachText', event.currentTarget.value, reviewedPromptStep)}
+                ></textarea>
+              </label>
+              <label>
+                <span>Bold instruction</span>
+                <textarea
+                  rows="2"
+                  value={reviewedCoachPrompt}
+                  on:input={(event) => updateStepCopy('coachPrompt', event.currentTarget.value, reviewedPromptStep)}
+                ></textarea>
+              </label>
+            </div>
+          {/if}
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <img class="bubble-avatar" src="/logo1.png" alt="" />
