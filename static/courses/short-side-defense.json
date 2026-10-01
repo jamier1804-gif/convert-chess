@@ -3,5 +3,1482 @@
   "trackId": "rook-endgames",
   "title": "Short-Side Defence",
   "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side \u2014 and learn to recognise the exact conditions where that defence holds, and where it quietly fails.",
-  "lines": []
+  "lines": [
+    {
+      "id": "choosing-your-side",
+      "name": "Level 1 \u2014 Choosing Your Side",
+      "techniqueSummary": "At the critical moment, send your king to the short side of the pawn so the long side stays open for your rook's checks.",
+      "distinctnessNote": "The course's first full worked example: the king-choice decision, immediately followed by the rook relocating to the long side and switching to a direct pawn attack. Source: John Emms, The Survival Guide to Rook Endings (Gambit, 2008), p.22.",
+      "startFen": "1R6/8/8/8/5pk1/8/r7/5K2 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "g4g3",
+          "fenBefore": "1R6/8/8/8/5pk1/8/r7/5K2 b - - 0 1",
+          "fenAfter": "1R6/8/8/8/5p2/6k1/r7/5K2 w - - 1 2"
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Rf8",
+          "moveUci": "b8f8",
+          "fenBefore": "1R6/8/8/8/5p2/6k1/r7/5K2 w - - 1 2",
+          "fenAfter": "5R2/8/8/8/5p2/6k1/r7/5K2 b - - 2 2",
+          "coachText": "Welcome to Short-Side Defence. White is building a shelter around the pawn \u2014 before choosing where your king goes, get your rook onto the pawn's own file, ready to attack it from behind later. Play Rf8.",
+          "acceptedMoves": [
+            "b8f8",
+            "b8g8"
+          ]
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "g3f3",
+          "fenBefore": "5R2/8/8/8/5p2/6k1/r7/5K2 b - - 2 2",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/r7/5K2 w - - 3 3"
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "f1g1",
+          "fenBefore": "5R2/8/8/8/5p2/5k2/r7/5K2 w - - 3 3",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/r7/6K1 b - - 4 3",
+          "coachText": "White is about to check your king off this rank \u2014 pick a side now. Kg1, the short side, keeps the long side open for your rook's checks. The centre-bound square is the long side here and loses. Short side first, always. Play Kg1.",
+          "acceptedMoves": [
+            "f1g1"
+          ]
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ra1+",
+          "moveUci": "a2a1",
+          "fenBefore": "5R2/8/8/8/5p2/5k2/r7/6K1 b - - 4 3",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/8/r5K1 w - - 5 4"
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g1h2",
+          "fenBefore": "5R2/8/8/8/5p2/5k2/8/r5K1 w - - 5 4",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/7K/r7 b - - 6 4",
+          "coachText": "White's rook just checked from behind. Tuck your king further into the short-side corner, out of reach of future mating tries. Play Kh2.",
+          "acceptedMoves": [
+            "g1h2"
+          ]
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Rf1",
+          "moveUci": "a1f1",
+          "fenBefore": "5R2/8/8/8/5p2/5k2/7K/r7 b - - 6 4",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/7K/5r2 w - - 7 5"
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "f8a8",
+          "fenBefore": "5R2/8/8/8/5p2/5k2/7K/5r2 w - - 7 5",
+          "fenAfter": "R7/8/8/8/5p2/5k2/7K/5r2 b - - 8 5",
+          "coachText": "Your king is safe now \u2014 get the rook off the back rank and onto the long side, where it has room to check from a distance. Play Ra8.",
+          "acceptedMoves": [
+            "f8a8",
+            "f8b8",
+            "f8c8",
+            "f8d8",
+            "f8e8",
+            "f8f5",
+            "f8f6",
+            "f8f7",
+            "f8g8",
+            "f8h8"
+          ]
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Re1",
+          "moveUci": "f1e1",
+          "fenBefore": "R7/8/8/8/5p2/5k2/7K/5r2 b - - 8 5",
+          "fenAfter": "R7/8/8/8/5p2/5k2/7K/4r3 w - - 9 6"
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Rf8",
+          "moveUci": "a8f8",
+          "fenBefore": "R7/8/8/8/5p2/5k2/7K/4r3 w - - 9 6",
+          "fenAfter": "5R2/8/8/8/5p2/5k2/7K/4r3 b - - 10 6",
+          "coachText": "The rook has done its checking job. With your king completely safe, switch to attacking the pawn directly from behind. Play Rf8.",
+          "acceptedMoves": [
+            "a8f8",
+            "a8a3",
+            "a8a4",
+            "a8a5",
+            "a8a6",
+            "a8a7",
+            "a8b8",
+            "a8c8",
+            "a8d8",
+            "a8g8",
+            "a8h8"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "choosing-your-side-variant-1",
+          "fen": "2R5/8/8/8/6pk/8/1r6/6K1 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "choosing-your-side-variant-2",
+          "fen": "6R1/8/8/8/1kp5/8/7r/2K5 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "choosing-your-side-variant-3",
+          "fen": "5R2/8/8/8/kp6/8/6r1/1K6 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "choosing-your-side-variant-4",
+          "fen": "1R6/8/8/8/5p1k/8/r7/5K2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "nudge-k-1,0"
+        },
+        {
+          "id": "choosing-your-side-variant-5",
+          "fen": "1R6/8/8/6k1/5p2/8/r7/5K2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "nudge-k-0,1"
+        },
+        {
+          "id": "choosing-your-side-variant-6",
+          "fen": "1R6/8/8/7k/5p2/8/r7/5K2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "nudge-k-1,1"
+        }
+      ]
+    },
+    {
+      "id": "the-textbook-position",
+      "name": "Level 2 \u2014 The Textbook Position",
+      "techniqueSummary": "From the classic starting setup \u2014 king already on the short side, rook already on the long side \u2014 give checks from maximum distance and switch to attacking the pawn the moment the king blocks it.",
+      "distinctnessNote": "The canonical reference position for the whole technique (Tarrasch, 1906), where every later position in the course is compared against this one. Source: Tarrasch 1906, as given in Emms, The Survival Guide to Rook Endings, pp.21\u201323.",
+      "startFen": "5r2/R7/8/8/8/8/4p1K1/4k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra1+",
+          "moveUci": "a7a1",
+          "fenBefore": "5r2/R7/8/8/8/8/4p1K1/4k3 w - - 0 1",
+          "fenAfter": "5r2/8/8/8/8/8/4p1K1/R3k3 b - - 1 1",
+          "coachText": "This is the reference position for the whole technique: your king is already on the short side, your rook already on the long side. Check from as far away as possible \u2014 the farther away, the longer before White's king finds shelter behind the pawn. Play Ra1+.",
+          "acceptedMoves": [
+            "a7a1"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "5r2/8/8/8/8/8/4p1K1/R3k3 b - - 1 1",
+          "fenAfter": "5r2/8/8/8/8/8/3kp1K1/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "a1a2",
+          "fenBefore": "5r2/8/8/8/8/8/3kp1K1/R7 w - - 2 2",
+          "fenAfter": "5r2/8/8/8/8/8/R2kp1K1/8 b - - 3 2",
+          "coachText": "White's king steps toward you, so your rook follows, always staying a safe checking distance away. Play Ra2+.",
+          "acceptedMoves": [
+            "a1a2"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "5r2/8/8/8/8/8/R2kp1K1/8 b - - 3 2",
+          "fenAfter": "5r2/8/8/8/8/3k4/R3p1K1/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "5r2/8/8/8/8/3k4/R3p1K1/8 w - - 4 3",
+          "fenAfter": "5r2/8/8/8/8/R2k4/4p1K1/8 b - - 5 3",
+          "coachText": "Keep checking \u2014 the point is forcing White to choose between advancing the king and shielding the pawn. Play Ra3+.",
+          "acceptedMoves": [
+            "a2a3"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d3d4",
+          "fenBefore": "5r2/8/8/8/8/R2k4/4p1K1/8 b - - 5 3",
+          "fenAfter": "5r2/8/8/8/3k4/R7/4p1K1/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a3a4",
+          "fenBefore": "5r2/8/8/8/3k4/R7/4p1K1/8 w - - 6 4",
+          "fenAfter": "5r2/8/8/8/R2k4/8/4p1K1/8 b - - 7 4",
+          "coachText": "White's king is getting close to your rook, but there's still a file of safety left. Play Ra4+.",
+          "acceptedMoves": [
+            "a3a4"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "d4c3",
+          "fenBefore": "5r2/8/8/8/R2k4/8/4p1K1/8 b - - 7 4",
+          "fenAfter": "5r2/8/8/8/R7/2k5/4p1K1/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a4a3",
+          "fenBefore": "5r2/8/8/8/R7/2k5/4p1K1/8 w - - 8 5",
+          "fenAfter": "5r2/8/8/8/8/R1k5/4p1K1/8 b - - 9 5",
+          "coachText": "Critical moment: one more square and White's king would attack your rook directly. Reset the distance instead of running out of checks. Play Ra3+.",
+          "acceptedMoves": [
+            "a4a3"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "c3b2",
+          "fenBefore": "5r2/8/8/8/8/R1k5/4p1K1/8 b - - 9 5",
+          "fenAfter": "5r2/8/8/8/8/R7/1k2p1K1/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re3",
+          "moveUci": "a3e3",
+          "fenBefore": "5r2/8/8/8/8/R7/1k2p1K1/8 w - - 10 6",
+          "fenAfter": "5r2/8/8/8/8/4R3/1k2p1K1/8 b - - 11 6",
+          "coachText": "White's king has stepped in front of its own pawn, blocking it. Checks no longer help \u2014 attack the pawn directly instead. Play Re3.",
+          "acceptedMoves": [
+            "a3e3"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "the-textbook-position-variant-1",
+          "fen": "6r1/1R6/8/8/8/8/5p1K/5k2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "the-textbook-position-variant-2",
+          "fen": "2r5/7R/8/8/8/8/1K1p4/3k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "the-textbook-position-variant-3",
+          "fen": "1r6/6R1/8/8/8/8/K1p5/2k5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "the-textbook-position-variant-4",
+          "fen": "5r2/R7/8/8/8/8/4p1K1/3k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,0"
+        },
+        {
+          "id": "the-textbook-position-variant-5",
+          "fen": "5r2/R7/8/8/8/8/3kp1K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,1"
+        },
+        {
+          "id": "the-textbook-position-variant-6",
+          "fen": "5r2/8/R7/8/8/8/4p1K1/4k3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-R-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "whose-move-is-it",
+      "name": "Level 3 \u2014 Whose Move Is It?",
+      "techniqueSummary": "The exact same position as Level 2, but with the extra tempo of moving first, the attacker can cut off the defending rook before it ever gets a check in.",
+      "distinctnessNote": "Identical piece placement to Level 2 with only the side to move changed \u2014 an isolated test of why tempo matters in this ending, not a new position. Source: Tarrasch 1906, via Emms.",
+      "startFen": "4K3/4P1k1/8/8/8/8/r7/5R2 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rg1+",
+          "moveUci": "f1g1",
+          "fenBefore": "4K3/4P1k1/8/8/8/8/r7/5R2 w - - 0 1",
+          "fenAfter": "4K3/4P1k1/8/8/8/8/r7/6R1 b - - 1 1",
+          "coachText": "Same position as before, but White moves first this time, and that single tempo changes everything. Get your rook behind Black's rook before it can start checking. Play Rg1+.",
+          "acceptedMoves": [
+            "f1g1",
+            "f1c1",
+            "f1d1",
+            "f1e1",
+            "f1f7"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "4K3/4P1k1/8/8/8/8/r7/6R1 b - - 1 1",
+          "fenAfter": "4K3/4P2k/8/8/8/8/r7/6R1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "g1e1",
+          "fenBefore": "4K3/4P2k/8/8/8/8/r7/6R1 w - - 2 2",
+          "fenAfter": "4K3/4P2k/8/8/8/8/r7/4R3 b - - 3 2",
+          "coachText": "Black's rook has been driven off the back rank. Bring your rook fully behind it to cut off any further checks along the file. Play Re1.",
+          "acceptedMoves": [
+            "g1e1",
+            "e8d7",
+            "e8d8",
+            "e8f7",
+            "e8f8",
+            "g1b1",
+            "g1c1",
+            "g1d1",
+            "g1f1",
+            "g1g3",
+            "g1g4",
+            "g1g5",
+            "g1h1"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "a2d2",
+          "fenBefore": "4K3/4P2k/8/8/8/8/r7/4R3 b - - 3 2",
+          "fenAfter": "4K3/4P2k/8/8/8/8/3r4/4R3 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4K3/4P2k/8/8/8/8/3r4/4R3 w - - 4 3",
+          "fenAfter": "8/4PK1k/8/8/8/8/3r4/4R3 b - - 5 3",
+          "coachText": "With the checks gone, march your king up to support the pawn's advance. Play Kf7.",
+          "acceptedMoves": [
+            "e8f7",
+            "e1a1",
+            "e1b1",
+            "e1c1",
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1e6",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e8f8"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rf2+",
+          "moveUci": "d2f2",
+          "fenBefore": "8/4PK1k/8/8/8/8/3r4/4R3 b - - 5 3",
+          "fenAfter": "8/4PK1k/8/8/8/8/5r2/4R3 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "8/4PK1k/8/8/8/8/5r2/4R3 w - - 6 4",
+          "fenAfter": "8/4P2k/4K3/8/8/8/5r2/4R3 b - - 7 4",
+          "coachText": "The pawn is one step from promoting and Black's king can't stop it in time. Play Ke6.",
+          "acceptedMoves": [
+            "f7e6",
+            "f7e8"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "whose-move-is-it-variant-1",
+          "fen": "5K2/5P1k/8/8/8/8/1r6/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "whose-move-is-it-variant-2",
+          "fen": "3K4/1k1P4/8/8/8/8/7r/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "whose-move-is-it-variant-3",
+          "fen": "2K5/k1P5/8/8/8/8/6r1/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "whose-move-is-it-variant-4",
+          "fen": "4K1k1/4P3/8/8/8/8/r7/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-k-0,1"
+        },
+        {
+          "id": "whose-move-is-it-variant-5",
+          "fen": "4K3/4P1k1/8/8/8/8/1r6/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-r-1,0"
+        },
+        {
+          "id": "whose-move-is-it-variant-6",
+          "fen": "4K3/4P1k1/8/8/8/r7/8/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-r-0,1"
+        }
+      ]
+    },
+    {
+      "id": "one-file-too-close",
+      "name": "Level 4 \u2014 One File Too Close",
+      "techniqueSummary": "Recognise when the defending rook doesn't have enough room to check safely \u2014 the same defensive idea, attempted one file too close to the pawn, loses outright.",
+      "distinctnessNote": "Same method as Level 2, shifted one file toward the pawn, isolating exactly how much checking distance the defence actually needs. Source: Tarrasch 1906, via Emms.",
+      "startFen": "3K4/3P1k2/8/8/8/8/r7/4R3 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ra8+",
+          "moveUci": "a2a8",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/r7/4R3 b - - 0 1",
+          "fenAfter": "r2K4/3P1k2/8/8/8/8/8/4R3 w - - 1 2"
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "r2K4/3P1k2/8/8/8/8/8/4R3 w - - 1 2",
+          "fenAfter": "r7/2KP1k2/8/8/8/8/8/4R3 b - - 2 2",
+          "coachText": "This position looks like the textbook draw, but the defending rook started one file too close to the pawn. Step your king toward the rook \u2014 it will run out of safe checking distance faster than it looks. Play Kc7.",
+          "acceptedMoves": [
+            "d8c7"
+          ]
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ra7+",
+          "moveUci": "a8a7",
+          "fenBefore": "r7/2KP1k2/8/8/8/8/8/4R3 b - - 2 2",
+          "fenAfter": "8/r1KP1k2/8/8/8/8/8/4R3 w - - 3 3"
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kc8",
+          "moveUci": "c7c8",
+          "fenBefore": "8/r1KP1k2/8/8/8/8/8/4R3 w - - 3 3",
+          "fenAfter": "2K5/r2P1k2/8/8/8/8/8/4R3 b - - 4 3",
+          "coachText": "Keep pressing toward the rook's checking squares; it has nowhere far enough left to go. Play Kc8.",
+          "acceptedMoves": [
+            "c7c8",
+            "c7c6",
+            "c7d6",
+            "c7d8"
+          ]
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ra8+",
+          "moveUci": "a7a8",
+          "fenBefore": "2K5/r2P1k2/8/8/8/8/8/4R3 b - - 4 3",
+          "fenAfter": "r1K5/3P1k2/8/8/8/8/8/4R3 w - - 5 4"
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c8b7",
+          "fenBefore": "r1K5/3P1k2/8/8/8/8/8/4R3 w - - 5 4",
+          "fenAfter": "r7/1K1P1k2/8/8/8/8/8/4R3 b - - 6 4",
+          "coachText": "The rook is nearly out of room. One more step and its checks stop working entirely. Play Kb7.",
+          "acceptedMoves": [
+            "c8b7",
+            "c8c7"
+          ]
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Rd8",
+          "moveUci": "a8d8",
+          "fenBefore": "r7/1K1P1k2/8/8/8/8/8/4R3 b - - 6 4",
+          "fenAfter": "3r4/1K1P1k2/8/8/8/8/8/4R3 w - - 7 5"
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b7c7",
+          "fenBefore": "3r4/1K1P1k2/8/8/8/8/8/4R3 w - - 7 5",
+          "fenAfter": "3r4/2KP1k2/8/8/8/8/8/4R3 b - - 8 5",
+          "coachText": "The rook has been forced back onto the d-file, and now nothing stops the pawn. Play Kc7.",
+          "acceptedMoves": [
+            "b7c7",
+            "b7c6",
+            "e1d1"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "one-file-too-close-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/8/1r6/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "one-file-too-close-variant-2",
+          "fen": "4K3/2k1P3/8/8/8/8/7r/3R4 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "one-file-too-close-variant-3",
+          "fen": "3K4/1k1P4/8/8/8/8/6r1/2R5 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "one-file-too-close-variant-4",
+          "fen": "3K4/3P2k1/8/8/8/8/r7/4R3 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-1,0"
+        },
+        {
+          "id": "one-file-too-close-variant-5",
+          "fen": "3K1k2/3P4/8/8/8/8/r7/4R3 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-0,1"
+        },
+        {
+          "id": "one-file-too-close-variant-6",
+          "fen": "3K4/3P4/5k2/8/8/8/r7/4R3 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "keres-one-square-exception",
+      "name": "Level 5 \u2014 Keres's One-Square Exception",
+      "techniqueSummary": "A textbook-looking short-side setup can still fail: with the defending king one square off from the usual square, the final switch to attacking the pawn walks into a check.",
+      "distinctnessNote": "Nearly identical to Level 2's winning setup, but the defending king starts on g8 instead of g7 \u2014 that single square changes the result. Source: Paul Keres, Practical Chess Endings, diagram 152.",
+      "startFen": "4K1k1/4P3/8/8/8/8/r7/5R2 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ra8+",
+          "moveUci": "a2a8",
+          "fenBefore": "4K1k1/4P3/8/8/8/8/r7/5R2 b - - 0 1",
+          "fenAfter": "r3K1k1/4P3/8/8/8/8/8/5R2 w - - 1 2"
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "e8d7",
+          "fenBefore": "r3K1k1/4P3/8/8/8/8/8/5R2 w - - 1 2",
+          "fenAfter": "r5k1/3KP3/8/8/8/8/8/5R2 b - - 2 2",
+          "coachText": "This looks exactly like the textbook defence, but the defending king starts on g8 instead of g7 \u2014 one square that changes the result. Advance your king toward the pawn just as before. Play Kd7.",
+          "acceptedMoves": [
+            "e8d7"
+          ]
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ra7+",
+          "moveUci": "a8a7",
+          "fenBefore": "r5k1/3KP3/8/8/8/8/8/5R2 b - - 2 2",
+          "fenAfter": "6k1/r2KP3/8/8/8/8/8/5R2 w - - 3 3"
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "6k1/r2KP3/8/8/8/8/8/5R2 w - - 3 3",
+          "fenAfter": "6k1/r3P3/3K4/8/8/8/8/5R2 b - - 4 3",
+          "coachText": "Keep following the checks forward, the same plan as the textbook position. Play Kd6.",
+          "acceptedMoves": [
+            "d7d6",
+            "d7d8",
+            "d7e6",
+            "d7e8"
+          ]
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ra6+",
+          "moveUci": "a7a6",
+          "fenBefore": "6k1/r3P3/3K4/8/8/8/8/5R2 b - - 4 3",
+          "fenAfter": "6k1/4P3/r2K4/8/8/8/8/5R2 w - - 5 4"
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d6c5",
+          "fenBefore": "6k1/4P3/r2K4/8/8/8/8/5R2 w - - 5 4",
+          "fenAfter": "6k1/4P3/r7/2K5/8/8/8/5R2 b - - 6 4",
+          "coachText": "Continue advancing \u2014 the defence still looks perfectly normal from here. Play Kc5.",
+          "acceptedMoves": [
+            "d6c5",
+            "d6c7",
+            "d6d5",
+            "d6d7",
+            "d6e5"
+          ]
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "a6a8",
+          "fenBefore": "6k1/4P3/r7/2K5/8/8/8/5R2 b - - 6 4",
+          "fenAfter": "r5k1/4P3/8/2K5/8/8/8/5R2 w - - 7 5"
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "r5k1/4P3/8/2K5/8/8/8/5R2 w - - 7 5",
+          "fenAfter": "r5k1/4P3/2K5/8/8/8/8/5R2 b - - 8 5",
+          "coachText": "One more step toward the rook's checking distance. Play Kc6.",
+          "acceptedMoves": [
+            "c5c6",
+            "c5d5",
+            "c5d6",
+            "f1a1",
+            "f1f2",
+            "f1f3",
+            "f1f4"
+          ]
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Ra6+",
+          "moveUci": "a8a6",
+          "fenBefore": "r5k1/4P3/2K5/8/8/8/8/5R2 b - - 8 5",
+          "fenAfter": "6k1/4P3/r1K5/8/8/8/8/5R2 w - - 9 6"
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "6k1/4P3/r1K5/8/8/8/8/5R2 w - - 9 6",
+          "fenAfter": "6k1/1K2P3/r7/8/8/8/8/5R2 b - - 10 6",
+          "coachText": "This is the position where the textbook defence would normally hold \u2014 watch what happens next. Play Kb7.",
+          "acceptedMoves": [
+            "c6b7",
+            "c6b5",
+            "c6c5",
+            "c6c7",
+            "c6d5",
+            "c6d7"
+          ]
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Re6",
+          "moveUci": "a6e6",
+          "fenBefore": "6k1/1K2P3/r7/8/8/8/8/5R2 b - - 10 6",
+          "fenAfter": "6k1/1K2P3/4r3/8/8/8/8/5R2 w - - 11 7"
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "Rf8+",
+          "moveUci": "f1f8",
+          "fenBefore": "6k1/1K2P3/4r3/8/8/8/8/5R2 w - - 11 7",
+          "fenAfter": "5Rk1/1K2P3/4r3/8/8/8/8/8 b - - 12 7",
+          "coachText": "Black just played the normal drawing try, Re6 \u2014 but with the king on g8 instead of g7, this check wins the rook outright. Play Rf8+.",
+          "acceptedMoves": [
+            "f1f8"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "keres-one-square-exception-variant-1",
+          "fen": "1k1K4/3P4/8/8/8/8/7r/2R5 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "keres-one-square-exception-variant-2",
+          "fen": "4K2k/4P3/8/8/8/8/r7/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-1,0"
+        },
+        {
+          "id": "keres-one-square-exception-variant-3",
+          "fen": "4K3/4P2k/8/8/8/8/r7/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-1,-1"
+        },
+        {
+          "id": "keres-one-square-exception-variant-4",
+          "fen": "4K1k1/4P3/8/8/8/8/1r6/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-r-1,0"
+        },
+        {
+          "id": "keres-one-square-exception-variant-5",
+          "fen": "4K1k1/4P3/8/8/8/r7/8/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-r-0,1"
+        },
+        {
+          "id": "keres-one-square-exception-variant-6",
+          "fen": "4K1k1/4P3/8/8/8/1r6/8/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-r-1,1"
+        }
+      ]
+    },
+    {
+      "id": "a-real-game-ward-arkell",
+      "name": "Level 6 \u2014 A Real Game: Ward vs. Arkell",
+      "techniqueSummary": "Apply the same defensive method in a real tournament game, starting from a position where nobody has arranged the pieces for you.",
+      "distinctnessNote": "The course's only practical (non-composed) example, showing the defence recognised and built mid-game rather than executed from a ready-made setup. Source: Chris Ward\u2013Keith Arkell, British Championship, Norwich, 1994 (Round 3, draw), as given in Chris Ward, Starting Out: Rook Endgames (Everyman, 2004), pp.88\u201390.",
+      "startFen": "8/8/8/6R1/5p2/5k2/r7/6K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rf5",
+          "moveUci": "g5f5",
+          "fenBefore": "8/8/8/6R1/5p2/5k2/r7/6K1 w - - 0 1",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/r7/6K1 b - - 1 1",
+          "coachText": "A real tournament game (Ward\u2013Arkell, British Championship, Norwich 1994), reached from a messy middlegame \u2014 nobody has set up the textbook defence for you. Recognise short-side defence is the right plan and start building it. Play Rf5.",
+          "acceptedMoves": [
+            "g5f5",
+            "g1h1",
+            "g5b5",
+            "g5c5",
+            "g5d5",
+            "g5e5",
+            "g5g6",
+            "g5g7",
+            "g5g8",
+            "g5h5"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ra1+",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/r7/6K1 b - - 1 1",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/8/r5K1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g1h2",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/8/r5K1 w - - 2 2",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/7K/r7 b - - 3 2",
+          "coachText": "White's king comes forward to shelter the pawn. Head your own king toward the short-side corner. Play Kh2.",
+          "acceptedMoves": [
+            "g1h2"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "f3e3",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/7K/r7 b - - 3 2",
+          "fenAfter": "8/8/8/5R2/5p2/4k3/7K/r7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "h2g2",
+          "fenBefore": "8/8/8/5R2/5p2/4k3/7K/r7 w - - 4 3",
+          "fenAfter": "8/8/8/5R2/5p2/4k3/6K1/r7 b - - 5 3",
+          "coachText": "Keep tucking your king toward the short side, out of the way of any mating ideas. Play Kg2.",
+          "acceptedMoves": [
+            "h2g2",
+            "f5b5",
+            "f5c5",
+            "f5e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/5R2/5p2/4k3/6K1/r7 b - - 5 3",
+          "fenAfter": "8/8/8/5R2/5p2/4k3/r5K1/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "g2f1",
+          "fenBefore": "8/8/8/5R2/5p2/4k3/r5K1/8 w - - 6 4",
+          "fenAfter": "8/8/8/5R2/5p2/4k3/r7/5K2 b - - 7 4",
+          "coachText": "White is closing in \u2014 stay disciplined and keep heading for the short-side corner. Play Kf1.",
+          "acceptedMoves": [
+            "g2f1",
+            "g2g1",
+            "g2h3"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/8/5R2/5p2/4k3/r7/5K2 b - - 7 4",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/r7/5K2 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "f1g1",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/r7/5K2 w - - 8 5",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/r7/6K1 b - - 9 5",
+          "coachText": "Same idea again: short side, out of the mating net. Play Kg1.",
+          "acceptedMoves": [
+            "f1g1"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ra1+",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/r7/6K1 b - - 9 5",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/8/r5K1 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g1h2",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/8/r5K1 w - - 10 6",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/7K/r7 b - - 11 6",
+          "coachText": "Keep the same checking discipline while White's king searches for shelter. Play Kh2.",
+          "acceptedMoves": [
+            "g1h2"
+          ]
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rf1",
+          "moveUci": "a1f1",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/7K/r7 b - - 11 6",
+          "fenAfter": "8/8/8/5R2/5p2/5k2/7K/5r2 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ra5",
+          "moveUci": "f5a5",
+          "fenBefore": "8/8/8/5R2/5p2/5k2/7K/5r2 w - - 12 7",
+          "fenAfter": "8/8/8/R7/5p2/5k2/7K/5r2 b - - 13 7",
+          "coachText": "White's rook cuts off your file \u2014 switch to the long side to keep checking room open, the same idea proven in this real game. Play Ra5.",
+          "acceptedMoves": [
+            "f5a5",
+            "f5b5",
+            "f5c5",
+            "f5d5",
+            "f5e5",
+            "f5f6",
+            "f5f7",
+            "f5f8",
+            "f5g5",
+            "f5h5"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "a-real-game-ward-arkell-variant-1",
+          "fen": "8/8/8/1R6/2p5/2k5/7r/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "a-real-game-ward-arkell-variant-2",
+          "fen": "8/8/8/6R1/5p2/4k3/r7/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,0"
+        },
+        {
+          "id": "a-real-game-ward-arkell-variant-3",
+          "fen": "8/8/8/6R1/4kp2/8/r7/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,1"
+        },
+        {
+          "id": "a-real-game-ward-arkell-variant-4",
+          "fen": "8/8/8/6R1/5p2/5k2/1r6/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-r-1,0"
+        },
+        {
+          "id": "a-real-game-ward-arkell-variant-5",
+          "fen": "8/8/8/6R1/5p2/r4k2/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-r-0,1"
+        },
+        {
+          "id": "a-real-game-ward-arkell-variant-6",
+          "fen": "8/8/8/6R1/5p2/1r3k2/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-r-1,1"
+        }
+      ]
+    },
+    {
+      "id": "the-near-miss",
+      "name": "Level 7 \u2014 The Near Miss",
+      "techniqueSummary": "Play the attacking side against a defence that looks reasonable but is one file too shy of the pawn to actually hold.",
+      "distinctnessNote": "A composed study pairing with Level 8: identical position except for the defending rook's file, this one lost for the defender. Source: Nikolay Grigoriev, 1937, as given in Matanovi\u0107, Encyclopedia of Chess Endings, vol.2, pp.24,28.",
+      "startFen": "8/4K1k1/4P3/8/8/8/1r6/3R4 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kh6",
+          "moveUci": "g7h6",
+          "fenBefore": "8/4K1k1/4P3/8/8/8/1r6/3R4 b - - 0 1",
+          "fenAfter": "8/4K3/4P2k/8/8/8/1r6/3R4 w - - 1 2"
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Rh1+",
+          "moveUci": "d1h1",
+          "fenBefore": "8/4K3/4P2k/8/8/8/1r6/3R4 w - - 1 2",
+          "fenAfter": "8/4K3/4P2k/8/8/8/1r6/7R b - - 2 2",
+          "coachText": "Welcome to Short-Side Defence. Rook endings have a long side and a short side. Naturally, choosing the wrong one makes everything miserable. Place the king on the short side and leave the rook room to check from the long side. Give check and make the king move before it can organise any counterplay.\n\nPlay Rh1+.",
+          "acceptedMoves": [
+            "d1h1",
+            "d1a1",
+            "d1c1",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1d6",
+            "d1d7",
+            "d1d8",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "e7d6",
+            "e7d7",
+            "e7d8",
+            "e7e8",
+            "e7f6",
+            "e7f7",
+            "e7f8"
+          ]
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "h6g5",
+          "fenBefore": "8/4K3/4P2k/8/8/8/1r6/7R b - - 2 2",
+          "fenAfter": "8/4K3/4P3/6k1/8/8/1r6/7R w - - 3 3"
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "h1f1",
+          "fenBefore": "8/4K3/4P3/6k1/8/8/1r6/7R w - - 3 3",
+          "fenAfter": "8/4K3/4P3/6k1/8/8/1r6/5R2 b - - 4 3",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Use the rook\u2019s range to cut off space and keep the opponent tied down.\n\nPlay Rf1.",
+          "acceptedMoves": [
+            "h1f1",
+            "e7d6",
+            "e7d7",
+            "e7d8",
+            "e7e8",
+            "e7f7",
+            "e7f8",
+            "h1a1",
+            "h1c1",
+            "h1d1",
+            "h1e1",
+            "h1g1",
+            "h1h3"
+          ]
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/4K3/4P3/6k1/8/8/1r6/5R2 b - - 4 3",
+          "fenAfter": "8/4K3/4P1k1/8/8/8/1r6/5R2 w - - 5 4"
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Rg1+",
+          "moveUci": "f1g1",
+          "fenBefore": "8/4K3/4P1k1/8/8/8/1r6/5R2 w - - 5 4",
+          "fenAfter": "8/4K3/4P1k1/8/8/8/1r6/6R1 b - - 6 4",
+          "coachText": "Keep the rook active and force the attacking king to search for shelter. Force the king to answer now; the rest of the plan can continue afterwards.\n\nPlay Rg1+.",
+          "acceptedMoves": [
+            "f1g1",
+            "f1a1",
+            "f1c1",
+            "f1d1",
+            "f1e1"
+          ]
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g6h7",
+          "fenBefore": "8/4K3/4P1k1/8/8/8/1r6/6R1 b - - 6 4",
+          "fenAfter": "8/4K2k/4P3/8/8/8/1r6/6R1 w - - 7 5"
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Rg4",
+          "moveUci": "g1g4",
+          "fenBefore": "8/4K2k/4P3/8/8/8/1r6/6R1 w - - 7 5",
+          "fenAfter": "8/4K2k/4P3/8/6R1/8/1r6/8 b - - 8 5",
+          "coachText": "Place the king on the short side and leave the rook room to check from the long side. Keep the rook active so the defender never gets a free move to reorganise.\n\nPlay Rg4.",
+          "acceptedMoves": [
+            "g1g4",
+            "e7d6",
+            "e7d7",
+            "e7d8",
+            "e7e8",
+            "e7f6",
+            "e7f7",
+            "e7f8",
+            "g1a1",
+            "g1c1",
+            "g1d1",
+            "g1e1",
+            "g1f1",
+            "g1g3",
+            "g1g5",
+            "g1h1"
+          ]
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kh6",
+          "moveUci": "h7h6",
+          "fenBefore": "8/4K2k/4P3/8/6R1/8/1r6/8 b - - 8 5",
+          "fenAfter": "8/4K3/4P2k/8/6R1/8/1r6/8 w - - 9 6"
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "g4g1",
+          "fenBefore": "8/4K3/4P2k/8/6R1/8/1r6/8 w - - 9 6",
+          "fenAfter": "8/4K3/4P2k/8/8/8/1r6/6R1 b - - 10 6",
+          "coachText": "Preserve checking distance instead of drifting into passive defence. Activate the rook; passive rooks are just expensive spectators.\n\nPlay Rg1.",
+          "acceptedMoves": [
+            "g4g1",
+            "e7d6",
+            "e7d7",
+            "e7d8",
+            "e7e8",
+            "e7f6",
+            "e7f7",
+            "e7f8",
+            "g4a4",
+            "g4c4",
+            "g4d4",
+            "g4e4",
+            "g4f4",
+            "g4g3",
+            "g4g8",
+            "g4h4"
+          ]
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "b2d2",
+          "fenBefore": "8/4K3/4P2k/8/8/8/1r6/6R1 b - - 10 6",
+          "fenAfter": "8/4K3/4P2k/8/8/8/3r4/6R1 w - - 11 7"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "the-near-miss-variant-1",
+          "fen": "8/3K1k2/3P4/8/8/8/r7/2R5 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "the-near-miss-variant-2",
+          "fen": "8/5K1k/5P2/8/8/8/2r5/4R3 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "the-near-miss-variant-3",
+          "fen": "8/1k1K4/3P4/8/8/8/6r1/4R3 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "the-near-miss-variant-4",
+          "fen": "8/k1K5/2P5/8/8/8/5r2/3R4 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "the-near-miss-variant-5",
+          "fen": "8/2k1K3/4P3/8/8/8/7r/5R2 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "the-near-miss-variant-6",
+          "fen": "8/4K2k/4P3/8/8/8/1r6/3R4 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "win",
+          "transform": "nudge-k-1,0"
+        }
+      ]
+    },
+    {
+      "id": "the-save",
+      "name": "Level 8 \u2014 The Save",
+      "techniqueSummary": "The same study as Level 7, with the defending rook one file further from the pawn \u2014 now there's just enough distance to hold the draw.",
+      "distinctnessNote": "Same position as Level 7 except the defending rook starts on a2 rather than b2, giving the exact contrast pair for how much distance the defence needs. Source: Tarrasch 1906, as given in Matanovi\u0107, Encyclopedia of Chess Endings, vol.2, pp.24,28.",
+      "startFen": "3r4/R7/8/8/8/4p3/4k1K1/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "a7a2",
+          "fenBefore": "3r4/R7/8/8/8/4p3/4k1K1/8 w - - 0 1",
+          "fenAfter": "3r4/8/8/8/8/4p3/R3k1K1/8 b - - 1 1",
+          "coachText": "Same pawn and attacking setup as the last position, but the defending rook starts one file further away \u2014 enough to hold the draw this time. Check from a safe distance. Play Ra2+.",
+          "acceptedMoves": [
+            "a7a2"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "d8d2",
+          "fenBefore": "3r4/8/8/8/8/4p3/R3k1K1/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/4p3/R2rk1K1/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra1",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/8/8/4p3/R2rk1K1/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/4p3/3rk1K1/R7 b - - 3 2",
+          "coachText": "Black's rook cuts in from the side; sidestep and keep your rook active on the long side. Play Ra1.",
+          "acceptedMoves": [
+            "a2a1",
+            "a2a4",
+            "a2a5",
+            "a2a6",
+            "a2a7",
+            "a2a8"
+          ]
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d2d1",
+          "fenBefore": "8/8/8/8/8/4p3/3rk1K1/R7 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/4p3/4k1K1/R2r4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra2+",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/4p3/4k1K1/R2r4 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/4p3/R3k1K1/3r4 b - - 5 3",
+          "coachText": "Black tries to block the checks again. Find the checking square that stays out of range. Play Ra2+.",
+          "acceptedMoves": [
+            "a1a2",
+            "a1a3"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/8/8/8/8/4p3/R3k1K1/3r4 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/3kp3/R5K1/3r4 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/8/8/8/3kp3/R5K1/3r4 w - - 6 4",
+          "fenAfter": "8/8/8/8/8/R2kp3/6K1/3r4 b - - 7 4",
+          "coachText": "The king marches forward, so follow it, exactly like the textbook position. Play Ra3+.",
+          "acceptedMoves": [
+            "a2a3"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/8/8/8/8/R2kp3/6K1/3r4 b - - 7 4",
+          "fenAfter": "8/8/8/8/4k3/R3p3/6K1/3r4 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a3a4",
+          "fenBefore": "8/8/8/8/4k3/R3p3/6K1/3r4 w - - 8 5",
+          "fenAfter": "8/8/8/8/R3k3/4p3/6K1/3r4 b - - 9 5",
+          "coachText": "One more check, staying the correct distance away. Play Ra4+.",
+          "acceptedMoves": [
+            "a3a4"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "8/8/8/8/R3k3/4p3/6K1/3r4 b - - 9 5",
+          "fenAfter": "8/8/8/8/R2rk3/4p3/6K1/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ra8",
+          "moveUci": "a4a8",
+          "fenBefore": "8/8/8/8/R2rk3/4p3/6K1/8 w - - 10 6",
+          "fenAfter": "R7/8/8/8/3rk3/4p3/6K1/8 b - - 11 6",
+          "coachText": "Black finally blocks with the rook itself. Switch your rook fully to the side, out of any tactics. Play Ra8.",
+          "acceptedMoves": [
+            "a4a8",
+            "a4a1",
+            "a4a3",
+            "a4a5",
+            "a4a6",
+            "a4a7"
+          ]
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "R7/8/8/8/3rk3/4p3/6K1/8 b - - 11 6",
+          "fenAfter": "R7/8/8/8/3r4/3kp3/6K1/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "g2f1",
+          "fenBefore": "R7/8/8/8/3r4/3kp3/6K1/8 w - - 12 7",
+          "fenAfter": "R7/8/8/8/3r4/3kp3/8/5K2 b - - 13 7",
+          "coachText": "The checks and threats are exhausted \u2014 bring your king back to control the queening square. Play Kf1.",
+          "acceptedMoves": [
+            "g2f1",
+            "a8a3",
+            "g2f3"
+          ]
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "the-save-variant-1",
+          "fen": "4r3/1R6/8/8/8/5p2/5k1K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "the-save-variant-2",
+          "fen": "4r3/7R/8/8/8/3p4/1K1k4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "the-save-variant-3",
+          "fen": "3r4/6R1/8/8/8/2p5/K1k5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "the-save-variant-4",
+          "fen": "3r4/R7/8/8/8/4p3/3k2K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,0"
+        },
+        {
+          "id": "the-save-variant-5",
+          "fen": "3r4/R7/8/8/8/4p3/6K1/3k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,-1"
+        },
+        {
+          "id": "the-save-variant-6",
+          "fen": "3r4/R7/8/8/8/3kp3/6K1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-k--1,1"
+        }
+      ]
+    }
+  ]
 }

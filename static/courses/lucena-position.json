@@ -2,6 +2,3850 @@
   "id": "lucena-position",
   "trackId": "rook-endgames",
   "title": "The Lucena Position",
-  "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique \u2014 learn every situation where the winning method changes.",
-  "lines": []
+  "description": "Rook and pawn vs rook, pawn one step from queening. The single most important rook-endgame technique — learn every situation where the winning method changes.",
+  "lines": [
+    {
+      "id": "checks-from-behind",
+      "name": "Level 1 — Checks From Behind",
+      "techniqueSummary": "Rear checks from the rook on d2 follow your king from file to file, so this is the classic case where a fourth-rank bridge provides shelter.",
+      "distinctnessNote": "The baseline Lucena setup: pawn on a central file, the defending king cut off two files away, and the defending rook checking from directly behind the pawn along its file. Every other line in this course changes at least one of: the direction the defender checks from, which side the defending king is cut off toward, the pawn's file (including the rook-pawn exception), or the winning idea required at the key decision point.",
+      "startFen": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/R7 w - - 0 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "checkpointId": "restrict",
+          "coachText": "Welcome to The Lucena Position. Rear checks from the rook on d2 follow your king from file to file, so this is the classic case where a fourth-rank bridge provides shelter. Move the rook to e1, keeping Black’s king cut away from the pawn’s promotion route. Play Re1.",
+          "acceptedMoves": [
+            "a1e1",
+            "a1a3",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1a8",
+            "a1b1",
+            "a1c1",
+            "a1f1",
+            "a1g1",
+            "a1h1",
+            "d8c7",
+            "d8c8"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc2",
+          "moveUci": "d2c2",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/3r4/4R3 b - - 1 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Re5",
+          "moveUci": "e1e5",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
+          "coachText": "Move the rook to e5, keeping Black’s king cut away from the pawn’s promotion route. Play Re5.",
+          "acceptedMoves": [
+            "e1e5",
+            "e1a1",
+            "e1b1",
+            "e1d1",
+            "e1e3",
+            "e1e4",
+            "e1e7",
+            "e1e8",
+            "e1f1",
+            "e1g1",
+            "e1h1"
+          ],
+          "checkpointId": "restrict"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "c2c1",
+          "fenBefore": "3K4/3P1k2/8/4R3/8/8/2r5/8 b - - 3 2",
+          "fenAfter": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rf5+",
+          "moveUci": "e5f5",
+          "fenBefore": "3K4/3P1k2/8/4R3/8/8/8/2r5 w - - 4 3",
+          "fenAfter": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
+          "coachText": "Give check from f5; Black must answer before the rook can resume checking your king. Play Rf5+.",
+          "acceptedMoves": [
+            "e5f5",
+            "e5a5",
+            "e5b5",
+            "e5d5",
+            "e5e2",
+            "e5e3",
+            "e5e4",
+            "e5e7",
+            "e5e8",
+            "e5g5",
+            "e5h5"
+          ],
+          "checkpointId": "restrict"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/5R2/8/8/8/2r5 b - - 5 3",
+          "fenAfter": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3K4/3P4/6k1/5R2/8/8/8/2r5 w - - 6 4",
+          "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
+          "checkpointId": "escape-checks",
+          "coachText": "Move the king to e8. It is now 1 king-step from the promotion square d8. Play Ke8.",
+          "acceptedMoves": [
+            "d8e8",
+            "d8e7",
+            "f5a5",
+            "f5b5",
+            "f5d5",
+            "f5e5",
+            "f5f2",
+            "f5f3",
+            "f5f4",
+            "f5f8"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "c1e1",
+          "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/2r5 b - - 7 4",
+          "fenAfter": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/3P4/6k1/5R2/8/8/8/4r3 w - - 8 5",
+          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
+          "coachText": "Step out of the rook check from e1 by moving to f8. Your king is now 2 king-steps from d8. Play Kf8.",
+          "acceptedMoves": [
+            "e8f8"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "e1d1",
+          "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/4r3 b - - 9 5",
+          "fenAfter": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f5f7",
+          "fenBefore": "5K2/3P4/6k1/5R2/8/8/8/3r4 w - - 10 6",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
+          "coachText": "Reposition the rook on f7 so it can check, cut off the king, or become the bridge when needed. Play Rf7.",
+          "acceptedMoves": [
+            "f5f7"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "g6g5",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 b - - 11 6",
+          "fenAfter": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/3P1R2/8/6k1/8/8/8/3r4 w - - 12 7",
+          "fenAfter": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
+          "coachText": "Move the king to e8. It is now 1 king-step from the promotion square d8. Play Ke8.",
+          "acceptedMoves": [
+            "f8e8",
+            "f7e7",
+            "f7g7",
+            "f7h7",
+            "f8e7",
+            "f8g7",
+            "f8g8"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "4K3/3P1R2/8/6k1/8/8/8/3r4 b - - 13 7",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f7f4",
+          "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 w - - 14 8",
+          "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at f4; it is now positioned to slide across and interpose against a later check. Play Rf4.",
+          "acceptedMoves": [
+            "f7f4",
+            "e8f8",
+            "f7e7",
+            "f7f1",
+            "f7f2",
+            "f7f3",
+            "f7f8"
+          ]
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "d1e1",
+          "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/3r4 b - - 15 8",
+          "fenAfter": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/3P4/6k1/8/5R2/8/8/4r3 w - - 16 9",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
+          "coachText": "Step out of the rook check from e1 by moving to f8. Your king is now 2 king-steps from d8. Play Kf8.",
+          "acceptedMoves": [
+            "e8f8",
+            "e8d8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "e1d1",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/4r3 b - - 17 9",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "f8e7",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/8/3r4 w - - 18 10",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
+          "coachText": "Move the king to e7. It is now 1 king-step from the promotion square d8. Play Ke7.",
+          "acceptedMoves": [
+            "f8e7",
+            "f4f7",
+            "f4g4",
+            "f8e8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "d1e1",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/3r4 b - - 19 10",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 20 11",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
+          "coachText": "Step out of the rook check from e1 by moving to d6. Your king is now 2 king-steps from d8. Play Kd6.",
+          "acceptedMoves": [
+            "e7d6",
+            "e7d8",
+            "e7f8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 21 11",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 22 12",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
+          "coachText": "Step out of the rook check from d1 by moving to c6. Your king is now 2 king-steps from d8. Play Kc6.",
+          "acceptedMoves": [
+            "d6c6",
+            "d6c7",
+            "d6e6",
+            "d6e7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "g6g5",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 23 12",
+          "fenAfter": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "f4c4",
+          "fenBefore": "8/3P4/2K5/6k1/5R2/8/8/3r4 w - - 24 13",
+          "fenAfter": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
+          "coachText": "Place the rook on the fourth rank at c4; it is now positioned to slide across and interpose against a later check. Play Rc4.",
+          "acceptedMoves": [
+            "f4c4",
+            "f4a4",
+            "f4b4",
+            "f4e4",
+            "f4f1",
+            "f4f2",
+            "f4f3",
+            "f4f7",
+            "f4f8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "8/3P4/2K5/6k1/2R5/8/8/3r4 b - - 25 13",
+          "fenAfter": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/3P4/2K5/6k1/2R5/3r4/8/8 w - - 26 14",
+          "fenAfter": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
+          "coachText": "Move the king to c7. It is now 1 king-step from the promotion square d8. Play Kc7.",
+          "acceptedMoves": [
+            "c6c7",
+            "c4a4",
+            "c4b4",
+            "c4c1",
+            "c4c2",
+            "c4c5",
+            "c4e4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/2KP4/8/6k1/2R5/3r4/8/8 b - - 27 14",
+          "fenAfter": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KP4/8/6k1/2R5/8/3r4/8 w - - 28 15",
+          "fenAfter": "3Q4/2K5/8/6k1/2R5/8/3r4/8 b - - 0 15",
+          "coachText": "Promote on d8; the king and rook have finally made this square safe. Play d8=Q+.",
+          "acceptedMoves": [
+            "d7d8q",
+            "c4a4",
+            "c4b4",
+            "c4c1",
+            "c4c3",
+            "c4c5",
+            "c4c6",
+            "c4e4",
+            "c7c6",
+            "c7c8",
+            "c7d8",
+            "d7d8r"
+          ],
+          "checkpointId": "convert"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-behind-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "checks-from-behind-variant-2",
+          "fen": "5K2/5P1k/8/8/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "checks-from-behind-variant-3",
+          "fen": "4K3/2k1P3/8/8/8/8/4r3/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-behind-variant-4",
+          "fen": "2K5/k1P5/8/8/8/8/2r5/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "checks-from-behind-variant-5",
+          "fen": "3K4/1k1P4/8/8/8/8/3r4/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "checks-from-behind-variant-6",
+          "fen": "3K4/3P2k1/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-7",
+          "fen": "3K1k2/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-behind-variant-8",
+          "fen": "3K4/3P4/5k2/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-9",
+          "fen": "3K2k1/3P4/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-10",
+          "fen": "3K4/3P4/4k3/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-11",
+          "fen": "3K4/3P4/6k1/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-behind-variant-12",
+          "fen": "3K4/3P3k/8/8/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-13",
+          "fen": "3K4/3P4/8/5k2/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-behind-variant-14",
+          "fen": "3K4/3P1k2/8/8/8/8/4r3/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-15",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-16",
+          "fen": "3K4/3P1k2/8/8/8/3r4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-behind-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/4r3/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/2r5/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-behind-variant-19",
+          "fen": "3K4/3P1k2/8/8/8/8/5r2/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-20",
+          "fen": "3K4/3P1k2/8/8/8/8/1r6/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-behind-variant-21",
+          "fen": "3K4/3P1k2/8/8/3r4/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-behind-variant-22",
+          "fen": "3K4/3P1k2/8/8/8/8/3r4/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-behind-variant-23",
+          "fen": "3K4/3P1k2/8/8/8/R7/3r4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "checks-from-behind-variant-24",
+          "fen": "4K1k1/4P3/8/8/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "checks-from-the-side-same-side",
+      "name": "Level 2 — Checks From the Side",
+      "techniqueSummary": "The rook on g3 checks across ranks; walk toward that side to shorten its checking distance, with the fourth-rank rook available as backup.",
+      "distinctnessNote": "Rook checks from the side (a rank, not the pawn's file), on the SAME side as the king's cutoff — a genuinely different first phase than \"Checks From Behind\" since the checks come from a different direction.",
+      "startFen": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/R7 w - - 0 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
+          "checkpointId": "restrict",
+          "coachText": "The rook on g3 checks across ranks; walk toward that side to shorten its checking distance, with the fourth-rank rook available as backup. Move the rook to e1, keeping Black’s king cut away from the pawn’s promotion route. Play Re1.",
+          "acceptedMoves": [
+            "a1e1",
+            "a1a2",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a1f1",
+            "a1h1",
+            "d8c7",
+            "d8c8"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "g3c3",
+          "fenBefore": "3K4/3P1k2/8/8/8/6r1/8/4R3 b - - 1 1",
+          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf1+",
+          "moveUci": "e1f1",
+          "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
+          "coachText": "Give check from f1; Black must answer before the rook can resume checking your king. Play Rf1+.",
+          "acceptedMoves": [
+            "e1f1",
+            "e1a1",
+            "e1b1",
+            "e1d1",
+            "e1e2",
+            "e1e4",
+            "e1e5",
+            "e1e7",
+            "e1e8",
+            "e1g1",
+            "e1h1"
+          ],
+          "checkpointId": "restrict"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "3K4/3P1k2/8/8/8/2r5/8/5R2 b - - 3 2",
+          "fenAfter": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3K4/3P2k1/8/8/8/2r5/8/5R2 w - - 4 3",
+          "fenAfter": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
+          "checkpointId": "escape-checks",
+          "coachText": "Move the king to e8. It is now 1 king-step from the promotion square d8. Play Ke8.",
+          "acceptedMoves": [
+            "d8e8",
+            "d8e7",
+            "f1a1",
+            "f1b1",
+            "f1d1",
+            "f1e1",
+            "f1f2",
+            "f1f4",
+            "f1f5",
+            "f1g1",
+            "f1h1"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "c3e3",
+          "fenBefore": "4K3/3P2k1/8/8/8/2r5/8/5R2 b - - 5 3",
+          "fenAfter": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4K3/3P2k1/8/8/8/4r3/8/5R2 w - - 6 4",
+          "fenAfter": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
+          "coachText": "Step out of the rook check from e3 by moving to d8. Your king is now 0 king-steps from d8. Play Kd8.",
+          "acceptedMoves": [
+            "e8d8"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "3K4/3P2k1/8/8/8/4r3/8/5R2 b - - 7 4",
+          "fenAfter": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f1f4",
+          "fenBefore": "3K4/3P4/6k1/8/8/4r3/8/5R2 w - - 8 5",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at f4; it is now positioned to slide across and interpose against a later check. Play Rf4.",
+          "acceptedMoves": [
+            "f1f4",
+            "d8c7",
+            "d8c8",
+            "f1a1",
+            "f1b1",
+            "f1c1",
+            "f1d1",
+            "f1f2",
+            "f1f8",
+            "f1g1",
+            "f1h1"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "e3c3",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/4r3/8/8 b - - 9 5",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/2r5/8/8 w - - 10 6",
+          "fenAfter": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
+          "coachText": "Move the king to e7. It is now 1 king-step from the promotion square d8. Play Ke7.",
+          "acceptedMoves": [
+            "d8e7",
+            "d8e8",
+            "f4a4",
+            "f4b4",
+            "f4d4",
+            "f4e4",
+            "f4f1",
+            "f4f2",
+            "f4f8",
+            "f4g4",
+            "f4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "c3e3",
+          "fenBefore": "8/3PK3/6k1/8/5R2/2r5/8/8 b - - 11 6",
+          "fenAfter": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/4r3/8/8 w - - 12 7",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
+          "coachText": "Step out of the rook check from e3 by moving to d6. Your king is now 2 king-steps from d8. Play Kd6.",
+          "acceptedMoves": [
+            "e7d6",
+            "e7d8",
+            "e7f8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rd3+",
+          "moveUci": "e3d3",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/4r3/8/8 b - - 13 7",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/3r4/8/8 w - - 14 8",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
+          "coachText": "Step out of the rook check from d3 by moving to c6. Your king is now 2 king-steps from d8. Play Kc6.",
+          "acceptedMoves": [
+            "d6c6",
+            "d6c7",
+            "d6e6",
+            "d6e7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d3d1",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/3r4/8/8 b - - 15 8",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "f4c4",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 w - - 16 9",
+          "fenAfter": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "coachText": "Place the rook on the fourth rank at c4; it is now positioned to slide across and interpose against a later check. Play Rc4.",
+          "acceptedMoves": [
+            "f4c4",
+            "c6c7",
+            "f4a4",
+            "f4b4",
+            "f4e4",
+            "f4f1",
+            "f4f2",
+            "f4f3",
+            "f4f8",
+            "f4g4",
+            "f4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "8/3P4/2K3k1/8/2R5/8/8/3r4 b - - 17 9",
+          "fenAfter": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/3P4/2K5/5k2/2R5/8/8/3r4 w - - 18 10",
+          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
+          "coachText": "Move the king to c7. It is now 1 king-step from the promotion square d8. Play Kc7.",
+          "acceptedMoves": [
+            "c6c7",
+            "c4a4",
+            "c4b4",
+            "c4c2",
+            "c4c3",
+            "c4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "d1a1",
+          "fenBefore": "8/2KP4/8/5k2/2R5/8/8/3r4 b - - 19 10",
+          "fenAfter": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rc5+",
+          "moveUci": "c4c5",
+          "fenBefore": "8/2KP4/8/5k2/2R5/8/8/r7 w - - 20 11",
+          "fenAfter": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
+          "coachText": "Give check from c5; Black must answer before the rook can resume checking your king. Play Rc5+.",
+          "acceptedMoves": [
+            "c4c5",
+            "c4a4",
+            "c4b4",
+            "c4c2",
+            "c4c3",
+            "c4c6",
+            "c4d4",
+            "c4f4",
+            "c4h4",
+            "c7b6",
+            "c7b7",
+            "c7b8",
+            "c7c6",
+            "c7c8",
+            "c7d6",
+            "c7d8",
+            "d7d8q",
+            "d7d8r"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/2KP4/8/2R2k2/8/8/8/r7 b - - 21 11",
+          "fenAfter": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Rc4+",
+          "moveUci": "c5c4",
+          "fenBefore": "8/2KP4/8/2R5/5k2/8/8/r7 w - - 22 12",
+          "fenAfter": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
+          "coachText": "Give check from c4; Black must answer before the rook can resume checking your king. Play Rc4+.",
+          "acceptedMoves": [
+            "c5c4",
+            "c5a5",
+            "c5b5",
+            "c5c2",
+            "c5c3",
+            "c5c6",
+            "c5d5",
+            "c5f5",
+            "c5h5",
+            "c7b6",
+            "c7b7",
+            "c7b8",
+            "c7c6",
+            "c7c8",
+            "c7d6",
+            "c7d8",
+            "d7d8q",
+            "d7d8r"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/2KP4/8/8/2R2k2/8/8/r7 b - - 23 12",
+          "fenAfter": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Rc3+",
+          "moveUci": "c4c3",
+          "fenBefore": "8/2KP4/8/8/2R5/5k2/8/r7 w - - 24 13",
+          "fenAfter": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
+          "coachText": "Give check from c3; Black must answer before the rook can resume checking your king. Play Rc3+.",
+          "acceptedMoves": [
+            "c4c3",
+            "c4a4",
+            "c4b4",
+            "c4c2",
+            "c4c5",
+            "c4c6",
+            "c4d4",
+            "c4f4",
+            "c4h4",
+            "c7b6",
+            "c7b7",
+            "c7b8",
+            "c7c6",
+            "c7c8",
+            "c7d6",
+            "c7d8",
+            "d7d8q",
+            "d7d8r"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f3f4",
+          "fenBefore": "8/2KP4/8/8/8/2R2k2/8/r7 b - - 25 13",
+          "fenAfter": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Rf3+",
+          "moveUci": "c3f3",
+          "fenBefore": "8/2KP4/8/8/5k2/2R5/8/r7 w - - 26 14",
+          "fenAfter": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
+          "coachText": "Give check from f3; Black must answer before the rook can resume checking your king. Play Rf3+.",
+          "acceptedMoves": [
+            "c3f3",
+            "c3a3",
+            "c3b3",
+            "c3c2",
+            "c3c4",
+            "c3c5",
+            "c3c6",
+            "c3d3",
+            "c3h3",
+            "c7b6",
+            "c7b7",
+            "c7b8",
+            "c7c6",
+            "c7c8",
+            "c7d6",
+            "c7d8",
+            "d7d8q",
+            "d7d8r"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kxf3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/2KP4/8/8/5k2/5R2/8/r7 b - - 27 14",
+          "fenAfter": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KP4/8/8/8/5k2/8/r7 w - - 0 15",
+          "fenAfter": "3Q4/2K5/8/8/8/5k2/8/r7 b - - 0 15",
+          "coachText": "Promote on d8; the king and rook have finally made this square safe. Play d8=Q.",
+          "acceptedMoves": [
+            "d7d8q"
+          ],
+          "checkpointId": "convert"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-the-side-same-side-variant-1",
+          "fen": "4K3/4P1k1/8/8/8/7r/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-2",
+          "fen": "4K3/2k1P3/8/8/8/1r6/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-3",
+          "fen": "3K4/1k1P4/8/8/8/r7/8/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-4",
+          "fen": "3K4/3P2k1/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-5",
+          "fen": "3K1k2/3P4/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-6",
+          "fen": "3K4/3P4/5k2/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-7",
+          "fen": "3K2k1/3P4/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-8",
+          "fen": "3K4/3P4/4k3/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-9",
+          "fen": "3K4/3P4/6k1/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-10",
+          "fen": "3K4/3P3k/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-11",
+          "fen": "3K4/3P4/8/5k2/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-12",
+          "fen": "3K4/3P1k2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-13",
+          "fen": "3K4/3P1k2/8/8/8/5r2/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-14",
+          "fen": "3K4/3P1k2/8/8/6r1/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-15",
+          "fen": "3K4/3P1k2/8/8/8/8/6r1/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-16",
+          "fen": "3K4/3P1k2/8/8/7r/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/8/5r2/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-19",
+          "fen": "3K4/3P1k2/8/8/5r2/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-20",
+          "fen": "3K4/3P1k2/8/8/8/4r3/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-21",
+          "fen": "3K4/3P1k2/8/6r1/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-22",
+          "fen": "3K4/3P1k2/8/8/8/6r1/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-23",
+          "fen": "3K4/3P1k2/8/8/8/6r1/R7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "checks-from-the-side-same-side-variant-24",
+          "fen": "3K4/3P1k2/8/8/8/6r1/1R6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,1"
+        }
+      ]
+    },
+    {
+      "id": "checks-from-the-side-opposite-side",
+      "name": "Level 3 — Checks From the Opposite Side",
+      "techniqueSummary": "The rook on h3 checks from the opposite flank, so mirror the king’s escape route while keeping the promotion square f8 clear.",
+      "distinctnessNote": "Rook checks from the side, OPPOSITE the king's cutoff direction — a third check-direction pattern distinct from both \"Checks From Behind\" and \"Checks From the Side\".",
+      "startFen": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re1",
+          "moveUci": "a1e1",
+          "fenBefore": "5K2/3k1P2/8/8/8/7r/8/R7 w - - 0 1",
+          "fenAfter": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
+          "checkpointId": "restrict",
+          "coachText": "The rook on h3 checks from the opposite flank, so mirror the king’s escape route while keeping the promotion square f8 clear. Move the rook to e1, keeping Black’s king cut away from the pawn’s promotion route. Play Re1.",
+          "acceptedMoves": [
+            "a1e1",
+            "a1a2",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1b1",
+            "a1c1",
+            "a1d1",
+            "a1f1",
+            "a1g1",
+            "f8g7",
+            "f8g8"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rg3",
+          "moveUci": "h3g3",
+          "fenBefore": "5K2/3k1P2/8/8/8/7r/8/4R3 b - - 1 1",
+          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh1",
+          "moveUci": "e1h1",
+          "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/4R3 w - - 2 2",
+          "fenAfter": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
+          "coachText": "Move the rook to h1, keeping Black’s king cut away from the pawn’s promotion route. Play Rh1.",
+          "acceptedMoves": [
+            "e1h1",
+            "e1a1",
+            "e1b1",
+            "e1c1",
+            "e1d1",
+            "e1e2",
+            "e1e4",
+            "e1e5",
+            "e1e7",
+            "e1e8",
+            "e1f1"
+          ],
+          "checkpointId": "restrict"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "5K2/3k1P2/8/8/8/6r1/8/7R b - - 3 2",
+          "fenAfter": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/5P2/3k4/8/8/6r1/8/7R w - - 4 3",
+          "fenAfter": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
+          "checkpointId": "escape-checks",
+          "coachText": "Move the king to e8. It is now 1 king-step from the promotion square f8. Play Ke8.",
+          "acceptedMoves": [
+            "f8e8",
+            "h1a1",
+            "h1b1",
+            "h1c1",
+            "h1d1",
+            "h1e1",
+            "h1f1",
+            "h1h2",
+            "h1h4",
+            "h1h5",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re3+",
+          "moveUci": "g3e3",
+          "fenBefore": "4K3/5P2/3k4/8/8/6r1/8/7R b - - 5 3",
+          "fenAfter": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4K3/5P2/3k4/8/8/4r3/8/7R w - - 6 4",
+          "fenAfter": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
+          "coachText": "Step out of the rook check from e3 by moving to f8. Your king is now 0 king-steps from f8. Play Kf8.",
+          "acceptedMoves": [
+            "e8f8",
+            "e8d8"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rf3",
+          "moveUci": "e3f3",
+          "fenBefore": "5K2/5P2/3k4/8/8/4r3/8/7R b - - 7 4",
+          "fenAfter": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "h1h4",
+          "fenBefore": "5K2/5P2/3k4/8/8/5r2/8/7R w - - 8 5",
+          "fenAfter": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at h4; it is now positioned to slide across and interpose against a later check. Play Rh4.",
+          "acceptedMoves": [
+            "h1h4",
+            "f8e8",
+            "f8g7",
+            "f8g8",
+            "h1a1",
+            "h1b1",
+            "h1c1",
+            "h1d1",
+            "h1e1",
+            "h1g1",
+            "h1h2",
+            "h1h5",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d6d5",
+          "fenBefore": "5K2/5P2/3k4/8/7R/5r2/8/8 b - - 9 5",
+          "fenAfter": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rg4",
+          "moveUci": "h4g4",
+          "fenBefore": "5K2/5P2/8/3k4/7R/5r2/8/8 w - - 10 6",
+          "fenAfter": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
+          "coachText": "Place the rook on the fourth rank at g4; it is now positioned to slide across and interpose against a later check. Play Rg4.",
+          "acceptedMoves": [
+            "h4g4",
+            "f8e7",
+            "f8e8",
+            "f8g7",
+            "f8g8",
+            "h4a4",
+            "h4b4",
+            "h4h1",
+            "h4h2",
+            "h4h5",
+            "h4h6",
+            "h4h7",
+            "h4h8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "5K2/5P2/8/3k4/6R1/5r2/8/8 b - - 11 6",
+          "fenAfter": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g4g7",
+          "fenBefore": "5K2/5P2/4k3/8/6R1/5r2/8/8 w - - 12 7",
+          "fenAfter": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
+          "coachText": "Reposition the rook on g7 so it can check, cut off the king, or become the bridge when needed. Play Rg7.",
+          "acceptedMoves": [
+            "g4g7",
+            "g4e4",
+            "g4g6"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "5K2/5PR1/4k3/8/8/5r2/8/8 b - - 13 7",
+          "fenAfter": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5K2/5PR1/8/4k3/8/5r2/8/8 w - - 14 8",
+          "fenAfter": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
+          "coachText": "Move the king to g8. It is now 1 king-step from the promotion square f8. Play Kg8.",
+          "acceptedMoves": [
+            "f8g8",
+            "f8e7",
+            "f8e8",
+            "g7g1",
+            "g7g2",
+            "g7g4",
+            "g7g5",
+            "g7g6",
+            "g7g8",
+            "g7h7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Re3",
+          "moveUci": "f3e3",
+          "fenBefore": "6K1/5PR1/8/4k3/8/5r2/8/8 b - - 15 8",
+          "fenAfter": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rg5+",
+          "moveUci": "g7g5",
+          "fenBefore": "6K1/5PR1/8/4k3/8/4r3/8/8 w - - 16 9",
+          "fenAfter": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
+          "coachText": "Give check from g5; Black must answer before the rook can resume checking your king. Play Rg5+.",
+          "acceptedMoves": [
+            "g7g5",
+            "f7f8q",
+            "f7f8r",
+            "g7g1",
+            "g7g2",
+            "g7g4",
+            "g7g6",
+            "g7h7",
+            "g8f8",
+            "g8h7",
+            "g8h8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "6K1/5P2/8/4k1R1/8/4r3/8/8 b - - 17 9",
+          "fenAfter": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rg1",
+          "moveUci": "g5g1",
+          "fenBefore": "6K1/5P2/4k3/6R1/8/4r3/8/8 w - - 18 10",
+          "fenAfter": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
+          "coachText": "Reposition the rook on g1 so it can check, cut off the king, or become the bridge when needed. Play Rg1.",
+          "acceptedMoves": [
+            "g5g1",
+            "f7f8q",
+            "f7f8r",
+            "g5a5",
+            "g5b5",
+            "g5c5",
+            "g5e5",
+            "g5f5",
+            "g5g2",
+            "g5g4",
+            "g5g6",
+            "g5g7",
+            "g5h5",
+            "g8f8",
+            "g8g7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rf3",
+          "moveUci": "e3f3",
+          "fenBefore": "6K1/5P2/4k3/8/8/4r3/8/6R1 b - - 19 10",
+          "fenAfter": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Rg7",
+          "moveUci": "g1g7",
+          "fenBefore": "6K1/5P2/4k3/8/8/5r2/8/6R1 w - - 20 11",
+          "fenAfter": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
+          "coachText": "Reposition the rook on g7 so it can check, cut off the king, or become the bridge when needed. Play Rg7.",
+          "acceptedMoves": [
+            "g1g7",
+            "f7f8q",
+            "f7f8r",
+            "g1a1",
+            "g1b1",
+            "g1c1",
+            "g1d1",
+            "g1e1",
+            "g1g2",
+            "g1g6",
+            "g1h1"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "6K1/5PR1/4k3/8/8/5r2/8/8 b - - 21 11",
+          "fenAfter": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "f8=Q+",
+          "moveUci": "f7f8q",
+          "fenBefore": "6K1/5PR1/3k4/8/8/5r2/8/8 w - - 22 12",
+          "fenAfter": "5QK1/6R1/3k4/8/8/5r2/8/8 b - - 0 12",
+          "coachText": "Promote on f8; the king and rook have finally made this square safe. Play f8=Q+.",
+          "acceptedMoves": [
+            "f7f8q",
+            "f7f8r",
+            "g7g1",
+            "g7g2",
+            "g7g4",
+            "g7g5",
+            "g7g6",
+            "g7h7",
+            "g8f8",
+            "g8h7",
+            "g8h8"
+          ],
+          "checkpointId": "convert"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "checks-from-the-side-opposite-side-variant-1",
+          "fen": "2K5/2P1k3/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-2",
+          "fen": "5K2/2k2P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-3",
+          "fen": "3k1K2/5P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-4",
+          "fen": "5K2/5P2/3k4/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-5",
+          "fen": "5K2/5P2/2k5/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-6",
+          "fen": "5K2/5P2/4k3/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-7",
+          "fen": "2k2K2/5P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-8",
+          "fen": "5K2/1k3P2/8/8/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-9",
+          "fen": "5K2/5P2/8/3k4/8/7r/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-10",
+          "fen": "5K2/3k1P2/8/8/8/6r1/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-11",
+          "fen": "5K2/3k1P2/8/8/7r/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-12",
+          "fen": "5K2/3k1P2/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-13",
+          "fen": "5K2/3k1P2/8/8/8/8/6r1/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-14",
+          "fen": "5K2/3k1P2/8/8/6r1/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-15",
+          "fen": "5K2/3k1P2/8/8/8/5r2/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-16",
+          "fen": "5K2/3k1P2/8/7r/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-17",
+          "fen": "5K2/3k1P2/8/8/8/7r/8/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-18",
+          "fen": "5K2/3k1P2/8/8/8/7r/R7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-19",
+          "fen": "5K2/3k1P2/8/8/8/7r/1R6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,1"
+        },
+        {
+          "id": "checks-from-the-side-opposite-side-variant-20",
+          "fen": "5K2/3k1P2/8/8/8/7r/8/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        }
+      ]
+    },
+    {
+      "id": "beside-own-king",
+      "name": "Level 4 — Checks From Beside Its Own King",
+      "techniqueSummary": "The rook on e7 is crowded beside its king, so look for a forcing way to win that rook before worrying about promotion.",
+      "distinctnessNote": "Defending rook checks from directly beside its own king — a pattern that only produced real (non-trivial) content at the board edge; every central-file attempt at this placement was too easy to be worth teaching.",
+      "startFen": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "K7/P2kr3/8/8/8/8/8/7R w - - 0 1",
+          "fenAfter": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
+          "checkpointId": "escape-checks",
+          "coachText": "The rook on e7 is crowded beside its king, so look for a forcing way to win that rook before worrying about promotion. Move the king to b8. It is now 1 king-step from the promotion square a8. Play Kb8.",
+          "acceptedMoves": [
+            "a8b8",
+            "a8b7"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Re8+",
+          "moveUci": "e7e8",
+          "fenBefore": "1K6/P2kr3/8/8/8/8/8/7R b - - 1 1",
+          "fenAfter": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b8b7",
+          "fenBefore": "1K2r3/P2k4/8/8/8/8/8/7R w - - 2 2",
+          "fenAfter": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
+          "coachText": "Step out of the rook check from e8 by moving to b7. Your king is now 1 king-step from a8. Play Kb7.",
+          "acceptedMoves": [
+            "b8b7"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Re2",
+          "moveUci": "e8e2",
+          "fenBefore": "4r3/PK1k4/8/8/8/8/8/7R b - - 3 2",
+          "fenAfter": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb1",
+          "moveUci": "h1b1",
+          "fenBefore": "8/PK1k4/8/8/8/8/4r3/7R w - - 4 3",
+          "fenAfter": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
+          "checkpointId": "restrict",
+          "coachText": "Move the rook to b1, keeping Black’s king cut away from the pawn’s promotion route. Play Rb1.",
+          "acceptedMoves": [
+            "h1b1",
+            "a7a8q",
+            "b7a6",
+            "b7b6",
+            "h1a1",
+            "h1d1",
+            "h1f1",
+            "h1g1",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re7",
+          "moveUci": "e2e7",
+          "fenBefore": "8/PK1k4/8/8/8/8/4r3/1R6 b - - 5 3",
+          "fenAfter": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb4",
+          "moveUci": "b1b4",
+          "fenBefore": "8/PK1kr3/8/8/8/8/8/1R6 w - - 6 4",
+          "fenAfter": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at b4; it is now positioned to slide across and interpose against a later check. Play Rb4.",
+          "acceptedMoves": [
+            "b1b4",
+            "a7a8q",
+            "a7a8r",
+            "b1a1",
+            "b1b2",
+            "b1b3",
+            "b1b5",
+            "b1b6",
+            "b1c1",
+            "b1d1",
+            "b1f1",
+            "b1g1",
+            "b1h1",
+            "b7a6",
+            "b7b6",
+            "b7b8"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke6+",
+          "moveUci": "d7e6",
+          "fenBefore": "8/PK1kr3/8/8/1R6/8/8/8 b - - 7 4",
+          "fenAfter": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/PK2r3/4k3/8/1R6/8/8/8 w - - 8 5",
+          "fenAfter": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
+          "coachText": "Step out of the rook check from e7 by moving to a6. Your king is now 2 king-steps from a8. Play Ka6.",
+          "acceptedMoves": [
+            "b7a6",
+            "b7a8",
+            "b7b6",
+            "b7b8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Re8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/P3r3/K3k3/8/1R6/8/8/8 b - - 9 5",
+          "fenAfter": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re4+",
+          "moveUci": "b4e4",
+          "fenBefore": "4r3/P7/K3k3/8/1R6/8/8/8 w - - 10 6",
+          "fenAfter": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
+          "coachText": "Give check from e4; Black must answer before the rook can resume checking your king. Play Re4+.",
+          "acceptedMoves": [
+            "b4e4",
+            "a6a5",
+            "a6b5",
+            "a6b6",
+            "a6b7",
+            "b4a4",
+            "b4b1",
+            "b4b2",
+            "b4b3",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4b8",
+            "b4c4",
+            "b4d4",
+            "b4f4",
+            "b4g4",
+            "b4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "4r3/P7/K3k3/8/4R3/8/8/8 b - - 11 6",
+          "fenAfter": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rxe8",
+          "moveUci": "e4e8",
+          "fenBefore": "4r3/P7/K2k4/8/4R3/8/8/8 w - - 12 7",
+          "fenAfter": "4R3/P7/K2k4/8/8/8/8/8 b - - 0 7",
+          "coachText": "Capture the defending rook on e8; with Black’s checking piece gone, the technical lesson is complete. Play Rxe8.",
+          "acceptedMoves": [
+            "e4e8",
+            "a6a5",
+            "a6b5",
+            "a6b6",
+            "a6b7",
+            "e4a4",
+            "e4b4",
+            "e4c4",
+            "e4d4",
+            "e4f4",
+            "e4g4",
+            "e4h4"
+          ],
+          "checkpointId": "convert"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "beside-own-king-variant-1",
+          "fen": "7K/3rk2P/8/8/8/8/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "beside-own-king-variant-2",
+          "fen": "K2k4/P3r3/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "beside-own-king-variant-3",
+          "fen": "K7/P3r3/3k4/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "beside-own-king-variant-4",
+          "fen": "K3k3/P3r3/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "beside-own-king-variant-5",
+          "fen": "K7/P3r3/4k3/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-6",
+          "fen": "K7/P3rk2/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "beside-own-king-variant-7",
+          "fen": "K7/P3r3/8/3k4/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "beside-own-king-variant-8",
+          "fen": "K7/P2k1r2/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "beside-own-king-variant-9",
+          "fen": "K7/P2k4/4r3/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
+        },
+        {
+          "id": "beside-own-king-variant-10",
+          "fen": "K7/P2k4/3r4/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-11",
+          "fen": "K7/P2k4/5r2/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,-1"
+        },
+        {
+          "id": "beside-own-king-variant-12",
+          "fen": "K7/P2k2r1/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "beside-own-king-variant-13",
+          "fen": "K7/P1rk4/8/8/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "beside-own-king-variant-14",
+          "fen": "K7/P2k4/8/4r3/8/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-2"
+        },
+        {
+          "id": "beside-own-king-variant-15",
+          "fen": "K7/P2kr3/8/8/8/8/8/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "beside-own-king-variant-16",
+          "fen": "K7/P2kr3/8/8/8/8/7R/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,1"
+        },
+        {
+          "id": "beside-own-king-variant-17",
+          "fen": "K7/P2kr3/8/8/8/8/6R1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,1"
+        },
+        {
+          "id": "beside-own-king-variant-18",
+          "fen": "K7/P2kr3/8/8/8/8/8/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "beside-own-king-variant-19",
+          "fen": "K7/P2kr3/8/8/8/7R/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "rook-pawn-draw",
+      "name": "Level 5 — The Rook-Pawn Exception",
+      "techniqueSummary": "The pawn wants to promote on a8, but the rook on a2 can keep checking because the board edge leaves no bridge room.",
+      "distinctnessNote": "A rook-pawn (a-file) with the king cut off only 2 files does NOT win — the only line in this course with a different expected result. Taught immediately before the next line as a direct contrast: same pawn, one more file of cutoff distance, opposite result.",
+      "startFen": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "h1c1",
+          "fenBefore": "K7/P1k5/8/8/8/8/r7/7R w - - 0 1",
+          "fenAfter": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
+          "coachText": "The pawn wants to promote on a8, but the rook on a2 can keep checking because the board edge leaves no bridge room. Give check from c1; Black must answer before the rook can resume checking your king. Play Rc1+.",
+          "acceptedMoves": [
+            "h1c1",
+            "h1a1",
+            "h1b1",
+            "h1d1",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h6",
+            "h1h7",
+            "h1h8"
+          ],
+          "checkpointId": "hold-draw"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "K7/P1k5/8/8/8/8/r7/2R5 b - - 1 1",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "c1d1",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 2 2",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
+          "coachText": "Give check from d1; Black must answer before the rook can resume checking your king. Play Rd1+.",
+          "acceptedMoves": [
+            "c1d1",
+            "a8b7",
+            "a8b8",
+            "c1a1",
+            "c1b1",
+            "c1c2",
+            "c1c3",
+            "c1c4",
+            "c1c5",
+            "c1c6",
+            "c1c7",
+            "c1c8",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1"
+          ],
+          "checkpointId": "hold-draw"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/3R4 b - - 3 2",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc1+",
+          "moveUci": "d1c1",
+          "fenBefore": "K1k5/P7/8/8/8/8/r7/3R4 w - - 4 3",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
+          "coachText": "Give check from c1; Black must answer before the rook can resume checking your king. Play Rc1+.",
+          "acceptedMoves": [
+            "d1c1",
+            "d1a1",
+            "d1b1",
+            "d1d2",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1d6",
+            "d1d7",
+            "d1d8",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1"
+          ],
+          "checkpointId": "hold-draw"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "K1k5/P7/8/8/8/8/r7/2R5 b - - 5 3",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "c1d1",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/2R5 w - - 6 4",
+          "fenAfter": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
+          "coachText": "Give check from d1; Black must answer before the rook can resume checking your king. Play Rd1+.",
+          "acceptedMoves": [
+            "c1d1",
+            "a8b7",
+            "a8b8",
+            "c1a1",
+            "c1b1",
+            "c1c2",
+            "c1c3",
+            "c1c4",
+            "c1c5",
+            "c1c6",
+            "c1c7",
+            "c1c8",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1"
+          ],
+          "checkpointId": "hold-draw"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/3R4 b - - 7 4",
+          "fenAfter": "K1k5/P7/8/8/8/8/r7/3R4 w - - 8 5",
+          "coachText": "The defending king slips into the corner just in time — with a rook pawn this close, that's enough to hold the draw. Play Kc8."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "rook-pawn-draw-variant-1",
+          "fen": "7K/5k1P/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "rook-pawn-draw-variant-2",
+          "fen": "K1k5/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-3",
+          "fen": "K7/P1k5/8/8/8/8/1r6/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-4",
+          "fen": "K7/P1k5/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-5",
+          "fen": "K7/P1k5/8/8/8/1r6/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "rook-pawn-draw-variant-6",
+          "fen": "K7/P1k5/8/8/8/8/2r5/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-7",
+          "fen": "K7/P1k5/8/8/8/8/r7/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-8",
+          "fen": "K7/P1k5/8/8/8/8/r7/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "rook-pawn-draw-variant-9",
+          "fen": "K7/P1k5/8/8/8/7R/r7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "rook-pawn-win",
+      "name": "Level 6 — The Rook-Pawn Exception — Just Enough Room",
+      "techniqueSummary": "Unlike the drawn rook-pawn case, Black’s king starts far enough away for your king to escape the checks from a2 and return to the pawn.",
+      "distinctnessNote": "Same pawn file and same rook style as \"The Rook-Pawn Exception\", only the cutoff distance differs (3 files instead of 2) — this is the exact boundary case where the result flips from draw to win.",
+      "startFen": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "K7/P2k4/8/8/8/8/r7/7R w - - 0 1",
+          "fenAfter": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
+          "checkpointId": "escape-checks",
+          "coachText": "Unlike the drawn rook-pawn case, Black’s king starts far enough away for your king to escape the checks from a2 and return to the pawn. Move the king to b7. It is now 1 king-step from the promotion square a8. Play Kb7.",
+          "acceptedMoves": [
+            "a8b7"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/PK1k4/8/8/8/8/r7/7R b - - 1 1",
+          "fenAfter": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/PK1k4/8/8/8/8/1r6/7R w - - 2 2",
+          "fenAfter": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
+          "coachText": "Step out of the rook check from b2 by moving to a6. Your king is now 2 king-steps from a8. Play Ka6.",
+          "acceptedMoves": [
+            "b7a6"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra2+",
+          "moveUci": "b2a2",
+          "fenBefore": "8/P2k4/K7/8/8/8/1r6/7R b - - 3 2",
+          "fenAfter": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/P2k4/K7/8/8/8/r7/7R w - - 4 3",
+          "fenAfter": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
+          "coachText": "Step out of the rook check from a2 by moving to b6. Your king is now 2 king-steps from a8. Play Kb6.",
+          "acceptedMoves": [
+            "a6b6",
+            "a6b7"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rb2+",
+          "moveUci": "a2b2",
+          "fenBefore": "8/P2k4/1K6/8/8/8/r7/7R b - - 5 3",
+          "fenAfter": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/P2k4/1K6/8/8/8/1r6/7R w - - 6 4",
+          "fenAfter": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
+          "coachText": "Step out of the rook check from b2 by moving to c5. Your king is now 3 king-steps from a8. Play Kc5.",
+          "acceptedMoves": [
+            "b6c5",
+            "b6a5",
+            "b6a6"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/P2k4/8/2K5/8/8/1r6/7R b - - 7 4",
+          "fenAfter": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c5b4",
+          "fenBefore": "8/P2k4/8/2K5/8/8/2r5/7R w - - 8 5",
+          "fenAfter": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
+          "coachText": "Step out of the rook check from c2 by moving to b4. Your king is now 4 king-steps from a8. Play Kb4.",
+          "acceptedMoves": [
+            "c5b4",
+            "c5b5",
+            "c5b6",
+            "c5d4",
+            "c5d5"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc8",
+          "moveUci": "c2c8",
+          "fenBefore": "8/P2k4/8/8/1K6/8/2r5/7R b - - 9 5",
+          "fenAfter": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "2r5/P2k4/8/8/1K6/8/8/7R w - - 10 6",
+          "fenAfter": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
+          "coachText": "Move the king to b5. It is now 3 king-steps from the promotion square a8. Play Kb5.",
+          "acceptedMoves": [
+            "b4b5",
+            "b4a4",
+            "b4a5",
+            "h1a1",
+            "h1d1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h7"
+          ],
+          "checkpointId": "escape-checks"
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "2r5/P2k4/8/1K6/8/8/8/7R b - - 11 6",
+          "fenAfter": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "h1d1",
+          "fenBefore": "2r5/P7/4k3/1K6/8/8/8/7R w - - 12 7",
+          "fenAfter": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
+          "checkpointId": "restrict",
+          "coachText": "Move the rook to d1, keeping Black’s king cut away from the pawn’s promotion route. Play Rd1.",
+          "acceptedMoves": [
+            "h1d1",
+            "b5a4",
+            "b5a5",
+            "b5a6",
+            "b5b4",
+            "b5b6",
+            "h1a1",
+            "h1b1",
+            "h1c1",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h6",
+            "h1h7"
+          ]
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "2r5/P7/4k3/1K6/8/8/8/3R4 b - - 13 7",
+          "fenAfter": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "2r5/P7/8/1K3k2/8/8/8/3R4 w - - 14 8",
+          "fenAfter": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at d4; it is now positioned to slide across and interpose against a later check. Play Rd4.",
+          "acceptedMoves": [
+            "d1d4",
+            "b5a4",
+            "b5a5",
+            "b5a6",
+            "b5b4",
+            "b5b6",
+            "d1a1",
+            "d1b1",
+            "d1c1",
+            "d1d2",
+            "d1d3",
+            "d1d5",
+            "d1d6",
+            "d1d7",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1"
+          ]
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ra8",
+          "moveUci": "c8a8",
+          "fenBefore": "2r5/P7/8/1K3k2/3R4/8/8/8 b - - 15 8",
+          "fenAfter": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ra4",
+          "moveUci": "d4a4",
+          "fenBefore": "r7/P7/8/1K3k2/3R4/8/8/8 w - - 16 9",
+          "fenAfter": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
+          "coachText": "Place the rook on the fourth rank at a4; it is now positioned to slide across and interpose against a later check. Play Ra4.",
+          "acceptedMoves": [
+            "d4a4",
+            "b5a6",
+            "b5b6",
+            "d4d7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "r7/P7/8/1K3k2/R7/8/8/8 b - - 17 9",
+          "fenAfter": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "r7/P7/8/1K2k3/R7/8/8/8 w - - 18 10",
+          "fenAfter": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
+          "coachText": "Move the king to b6. It is now 2 king-steps from the promotion square a8. Play Kb6.",
+          "acceptedMoves": [
+            "b5b6",
+            "a4a1",
+            "a4a2",
+            "a4a3",
+            "a4a5",
+            "a4a6",
+            "b5a6",
+            "b5b4",
+            "b5c4",
+            "b5c5",
+            "b5c6"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "r7/P7/1K6/4k3/R7/8/8/8 b - - 19 10",
+          "fenAfter": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "r7/P7/1K2k3/8/R7/8/8/8 w - - 20 11",
+          "fenAfter": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
+          "coachText": "Move the king to b7. It is now 1 king-step from the promotion square a8. Play Kb7.",
+          "acceptedMoves": [
+            "b6b7",
+            "a4a1",
+            "a4a2",
+            "a4a3",
+            "a4a5",
+            "a4a6",
+            "a4b4",
+            "a4c4",
+            "a4d4",
+            "a4e4",
+            "a4f4",
+            "a4g4",
+            "a4h4",
+            "b6a6",
+            "b6b5",
+            "b6c5",
+            "b6c6",
+            "b6c7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "a8g8",
+          "fenBefore": "r7/PK6/4k3/8/R7/8/8/8 b - - 21 11",
+          "fenAfter": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "a4a6",
+          "fenBefore": "6r1/PK6/4k3/8/R7/8/8/8 w - - 22 12",
+          "fenAfter": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
+          "coachText": "Give check from a6; Black must answer before the rook can resume checking your king. Play Ra6+.",
+          "acceptedMoves": [
+            "a4a6",
+            "a4a1",
+            "a4a2",
+            "a4a3",
+            "a4a5",
+            "a4b4",
+            "a4c4",
+            "a4d4",
+            "a4e4",
+            "a4f4",
+            "a4g4",
+            "a4h4",
+            "a7a8q",
+            "a7a8r",
+            "b7a6",
+            "b7b6",
+            "b7c6",
+            "b7c7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "6r1/PK6/R3k3/8/8/8/8/8 b - - 23 12",
+          "fenAfter": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a6a5",
+          "fenBefore": "6r1/PK6/R7/5k2/8/8/8/8 w - - 24 13",
+          "fenAfter": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
+          "coachText": "Give check from a5; Black must answer before the rook can resume checking your king. Play Ra5+.",
+          "acceptedMoves": [
+            "a6a5",
+            "a6a1",
+            "a6a2",
+            "a6a3",
+            "a6a4",
+            "a6b6",
+            "a6c6",
+            "a6d6",
+            "a6h6",
+            "a7a8q",
+            "a7a8r",
+            "b7b6",
+            "b7c6",
+            "b7c7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "6r1/PK6/8/R4k2/8/8/8/8 b - - 25 13",
+          "fenAfter": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a5a4",
+          "fenBefore": "6r1/PK6/8/R7/5k2/8/8/8 w - - 26 14",
+          "fenAfter": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
+          "coachText": "Give check from a4; Black must answer before the rook can resume checking your king. Play Ra4+.",
+          "acceptedMoves": [
+            "a5a4",
+            "a5a1",
+            "a5a2",
+            "a5a3",
+            "a5a6",
+            "a5b5",
+            "a5c5",
+            "a5d5",
+            "a5h5",
+            "a7a8q",
+            "a7a8r",
+            "b7a6",
+            "b7b6",
+            "b7c6",
+            "b7c7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "f4g3",
+          "fenBefore": "6r1/PK6/8/8/R4k2/8/8/8 b - - 27 14",
+          "fenAfter": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "a4a3",
+          "fenBefore": "6r1/PK6/8/8/R7/6k1/8/8 w - - 28 15",
+          "fenAfter": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
+          "coachText": "Give check from a3; Black must answer before the rook can resume checking your king. Play Ra3+.",
+          "acceptedMoves": [
+            "a4a3",
+            "a4a1",
+            "a4a2",
+            "a4a5",
+            "a4a6",
+            "a4b4",
+            "a4c4",
+            "a4d4",
+            "a4e4",
+            "a7a8q",
+            "a7a8r",
+            "b7a6",
+            "b7b6",
+            "b7c6",
+            "b7c7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "g3f4",
+          "fenBefore": "6r1/PK6/8/8/8/R5k1/8/8 b - - 29 15",
+          "fenAfter": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "6r1/PK6/8/8/5k2/R7/8/8 w - - 30 16",
+          "fenAfter": "Q5r1/1K6/8/8/5k2/R7/8/8 b - - 0 16",
+          "coachText": "Promote on a8; the king and rook have finally made this square safe. Play a8=Q.",
+          "acceptedMoves": [
+            "a7a8q",
+            "a3a1",
+            "a3a2",
+            "a3a4",
+            "a3a5",
+            "a3a6",
+            "a3b3",
+            "a3c3",
+            "a3d3",
+            "a3h3",
+            "a7a8r",
+            "b7a6",
+            "b7b6",
+            "b7c6",
+            "b7c7"
+          ],
+          "checkpointId": "convert"
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "rook-pawn-win-variant-1",
+          "fen": "7K/4k2P/8/8/8/8/7r/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "rook-pawn-win-variant-2",
+          "fen": "K7/P3k3/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-3",
+          "fen": "K2k4/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-4",
+          "fen": "K7/P7/3k4/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-5",
+          "fen": "K3k3/P7/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-6",
+          "fen": "K7/P7/2k5/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-7",
+          "fen": "K7/P7/4k3/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "rook-pawn-win-variant-8",
+          "fen": "K7/P4k2/8/8/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-9",
+          "fen": "K7/P7/8/3k4/8/8/r7/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "rook-pawn-win-variant-10",
+          "fen": "K7/P2k4/8/8/8/r7/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "rook-pawn-win-variant-11",
+          "fen": "K7/P2k4/8/8/8/8/2r5/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-12",
+          "fen": "K7/P2k4/8/8/r7/8/8/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "rook-pawn-win-variant-13",
+          "fen": "K7/P2k4/8/8/8/8/r7/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-14",
+          "fen": "K7/P2k4/8/8/8/8/r7/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--2,0"
+        },
+        {
+          "id": "rook-pawn-win-variant-15",
+          "fen": "K7/P2k4/8/8/8/7R/r7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "name": "Level 7 — Reaching the Position",
+      "techniqueSummary": "This is not Lucena yet: reach the promotion square d8, cut off Black’s king, and only then prepare the bridge against d2.",
+      "distinctnessNote": "The attacking king starts away from the queening square entirely (not yet in the standard setup) — every other line in this course begins with the king already in position. Verified: the tablebase's own best play spends its first several moves walking the king in and dodging checks before the familiar technique (cut off, king out, build the bridge) begins.",
+      "startFen": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/3P1k2/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "fenAfter": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
+          "coachText": "This is not Lucena yet: reach the promotion square d8, cut off Black’s king, and only then prepare the bridge against d2. Move the king to c6. It is now 2 king-steps from the promotion square d8. Play Kc6.",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "checkpointId": "setup"
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/3P1k2/2K5/8/8/8/3r4/R7 b - - 1 1",
+          "fenAfter": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/3P1k2/2K5/8/8/8/2r5/R7 w - - 2 2",
+          "fenAfter": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
+          "coachText": "Step out of the rook check from c2 by moving to d6. Your king is now 2 king-steps from d8. Play Kd6.",
+          "acceptedMoves": [
+            "c6d6"
+          ],
+          "checkpointId": "setup"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/3P1k2/3K4/8/8/8/2r5/R7 b - - 3 2",
+          "fenAfter": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/3P1k2/3K4/8/8/8/3r4/R7 w - - 4 3",
+          "fenAfter": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
+          "coachText": "Step out of the rook check from d2 by moving to c7. Your king is now 1 king-step from d8. Play Kc7.",
+          "acceptedMoves": [
+            "d6c7",
+            "d6c6"
+          ],
+          "checkpointId": "setup"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/2KP1k2/8/8/8/8/3r4/R7 b - - 5 3",
+          "fenAfter": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd8",
+          "moveUci": "c7d8",
+          "fenBefore": "8/2KP1k2/8/8/8/8/2r5/R7 w - - 6 4",
+          "fenAfter": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
+          "checkpointId": "setup",
+          "coachText": "Step out of the rook check from c2 by moving to d8. Your king is now 0 king-steps from d8. Play Kd8.",
+          "acceptedMoves": [
+            "c7d8",
+            "c7d6"
+          ]
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/R7 b - - 7 4",
+          "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rf1",
+          "moveUci": "a1f1",
+          "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/R7 w - - 8 5",
+          "fenAfter": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
+          "checkpointId": "restrict",
+          "coachText": "Move the rook to f1, keeping Black’s king cut away from the pawn’s promotion route. Play Rf1.",
+          "acceptedMoves": [
+            "a1f1",
+            "a1a3",
+            "a1a4",
+            "a1a5",
+            "a1a6",
+            "a1a7",
+            "a1a8",
+            "a1b1",
+            "a1d1",
+            "a1e1",
+            "a1g1",
+            "a1h1",
+            "d8e7",
+            "d8e8"
+          ]
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "3K4/3P4/6k1/8/8/8/2r5/5R2 b - - 9 5",
+          "fenAfter": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf4",
+          "moveUci": "f1f4",
+          "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 10 6",
+          "fenAfter": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
+          "checkpointId": "build-bridge",
+          "coachText": "Place the rook on the fourth rank at f4; it is now positioned to slide across and interpose against a later check. Play Rf4.",
+          "acceptedMoves": [
+            "f1f4",
+            "d8e7",
+            "d8e8",
+            "f1a1",
+            "f1b1",
+            "f1d1",
+            "f1e1",
+            "f1f3",
+            "f1f5",
+            "f1g1",
+            "f1h1"
+          ]
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "3K4/3P2k1/8/8/5R2/8/2r5/8 b - - 11 6",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/8/2r5/8 w - - 12 7",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
+          "coachText": "Move the king to e7. It is now 1 king-step from the promotion square d8. Play Ke7.",
+          "acceptedMoves": [
+            "d8e7",
+            "d8e8",
+            "f4a4",
+            "f4b4",
+            "f4d4",
+            "f4e4",
+            "f4f1",
+            "f4f3",
+            "f4f8",
+            "f4g4",
+            "f4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Re2+",
+          "moveUci": "c2e2",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/2r5/8 b - - 13 7",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kf8",
+          "moveUci": "e7f8",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/4r3/8 w - - 14 8",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
+          "coachText": "Step out of the rook check from e2 by moving to f8. Your king is now 2 king-steps from d8. Play Kf8.",
+          "acceptedMoves": [
+            "e7f8",
+            "e7d6",
+            "e7d8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rd2",
+          "moveUci": "e2d2",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/4r3/8 b - - 15 8",
+          "fenAfter": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Rf7",
+          "moveUci": "f4f7",
+          "fenBefore": "5K2/3P4/6k1/8/5R2/8/3r4/8 w - - 16 9",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
+          "coachText": "Reposition the rook on f7 so it can check, cut off the king, or become the bridge when needed. Play Rf7.",
+          "acceptedMoves": [
+            "f4f7",
+            "f4g4",
+            "f8e7",
+            "f8e8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Rd1",
+          "moveUci": "d2d1",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/3r4/8 b - - 17 9",
+          "fenAfter": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5K2/3P1R2/6k1/8/8/8/8/3r4 w - - 18 10",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
+          "coachText": "Move the king to e8. It is now 1 king-step from the promotion square d8. Play Ke8.",
+          "acceptedMoves": [
+            "f8e8",
+            "f7e7",
+            "f7g7",
+            "f8g8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "4K3/3P1R2/6k1/8/8/8/8/3r4 b - - 19 10",
+          "fenAfter": "4K3/3P1R2/6k1/8/8/3r4/8/8 w - - 20 11",
+          "coachText": "Black's rook shuffles back to keep checking from behind, but the position has fully arrived at the standard technique now — ready to convert from here. Play Rd3."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "approach-variant-1",
+          "fen": "8/4P1k1/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "approach-variant-2",
+          "fen": "8/5P1k/8/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "approach-variant-3",
+          "fen": "8/2k1P3/8/5K2/8/8/4r3/7R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "approach-variant-4",
+          "fen": "8/k1P5/8/3K4/8/8/2r5/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "approach-variant-5",
+          "fen": "8/1k1P4/8/4K3/8/8/3r4/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "approach-variant-6",
+          "fen": "8/3P2k1/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "approach-variant-7",
+          "fen": "5k2/3P4/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-8",
+          "fen": "8/3P4/5k2/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "approach-variant-9",
+          "fen": "8/3P4/6k1/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "approach-variant-10",
+          "fen": "8/3P3k/8/2K5/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "approach-variant-11",
+          "fen": "8/3P4/8/2K2k2/8/8/3r4/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "approach-variant-12",
+          "fen": "8/3P1k2/8/2K5/8/3r4/8/R7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "approach-variant-13",
+          "fen": "8/3P1k2/8/2K5/8/8/3r4/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-1,0"
+        },
+        {
+          "id": "approach-variant-14",
+          "fen": "8/3P1k2/8/2K5/8/8/3r4/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        },
+        {
+          "id": "approach-variant-15",
+          "fen": "8/3P1k2/8/2K5/8/R7/3r4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "approach-variant-16",
+          "fen": "6k1/4P3/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-17",
+          "fen": "8/4P3/6k1/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,-1"
+        },
+        {
+          "id": "approach-variant-18",
+          "fen": "8/4P2k/8/3K4/8/8/4r3/1R6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-1,0"
+        },
+        {
+          "id": "approach-variant-19",
+          "fen": "7k/5P2/8/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,1"
+        },
+        {
+          "id": "approach-variant-20",
+          "fen": "8/5P2/7k/4K3/8/8/5r2/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+2+nudge-bk-0,-1"
+        }
+      ]
+    },
+    {
+      "id": "spot-the-check",
+      "name": "Level 8 — Spot the Check",
+      "techniqueSummary": "The bridge rook is nearly placed already; recognise the forcing rook move before checks from c2 disrupt the setup.",
+      "distinctnessNote": "A short \"spot the mistake\" line starting 2 plies into the position (after 1.Re1 Rc2) — the tablebase confirms the tempting Re2 throws the win away, where the correct Rf1+ keeps it. A genuinely different start position from line 1's own opening move, not a relabeling of it.",
+      "startFen": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "e1e4",
+          "fenBefore": "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 2 2",
+          "fenAfter": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
+          "checkpointId": "build-bridge",
+          "coachText": "The bridge rook is nearly placed already; recognise the forcing rook move before checks from c2 disrupt the setup. Place the rook on the fourth rank at e4; it is now positioned to slide across and interpose against a later check. Play Re4.",
+          "acceptedMoves": [
+            "e1e4",
+            "e1a1",
+            "e1b1",
+            "e1d1",
+            "e1e3",
+            "e1e5",
+            "e1e7",
+            "e1e8",
+            "e1f1",
+            "e1g1",
+            "e1h1"
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rc1",
+          "moveUci": "c2c1",
+          "fenBefore": "3K4/3P1k2/8/8/4R3/8/2r5/8 b - - 3 2",
+          "fenAfter": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rf4+",
+          "moveUci": "e4f4",
+          "fenBefore": "3K4/3P1k2/8/8/4R3/8/8/2r5 w - - 4 3",
+          "fenAfter": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
+          "coachText": "Give check from f4; Black must answer before the rook can resume checking your king. Play Rf4+.",
+          "acceptedMoves": [
+            "e4f4",
+            "e4a4",
+            "e4b4",
+            "e4d4",
+            "e4e2",
+            "e4e3",
+            "e4e5",
+            "e4e7",
+            "e4e8",
+            "e4g4",
+            "e4h4"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "3K4/3P1k2/8/8/5R2/8/8/2r5 b - - 5 3",
+          "fenAfter": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3K4/3P4/6k1/8/5R2/8/8/2r5 w - - 6 4",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
+          "checkpointId": "build-bridge",
+          "coachText": "Move the king to e7. It is now 1 king-step from the promotion square d8. Play Ke7.",
+          "acceptedMoves": [
+            "d8e7",
+            "d8e8",
+            "f4a4",
+            "f4b4",
+            "f4d4",
+            "f4e4",
+            "f4f2",
+            "f4f3",
+            "f4f8",
+            "f4g4",
+            "f4h4"
+          ]
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Re1+",
+          "moveUci": "c1e1",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/2r5 b - - 7 4",
+          "fenAfter": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/3PK3/6k1/8/5R2/8/8/4r3 w - - 8 5",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
+          "coachText": "Step out of the rook check from e1 by moving to d6. Your king is now 2 king-steps from d8. Play Kd6.",
+          "acceptedMoves": [
+            "e7d6",
+            "e7d8",
+            "e7f8"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/4r3 b - - 9 5",
+          "fenAfter": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/3P4/3K2k1/8/5R2/8/8/3r4 w - - 10 6",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
+          "coachText": "Step out of the rook check from d1 by moving to c6. Your king is now 2 king-steps from d8. Play Kc6.",
+          "acceptedMoves": [
+            "d6c6",
+            "d6c7",
+            "d6e6",
+            "d6e7"
+          ],
+          "checkpointId": "build-bridge"
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "d1d3",
+          "fenBefore": "8/3P4/2K3k1/8/5R2/8/8/3r4 b - - 11 6",
+          "fenAfter": "8/3P4/2K3k1/8/5R2/3r4/8/8 w - - 12 7",
+          "coachText": "Black keeps shuffling the rook to check from behind, but with the bridge and the king both in place, there's nothing more it can do. Play Rd3."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "setup",
+          "label": "Reach the winning setup",
+          "order": 1
+        },
+        {
+          "id": "restrict",
+          "label": "Cut off the defending king",
+          "order": 2
+        },
+        {
+          "id": "escape-checks",
+          "label": "Escape the checks",
+          "order": 3
+        },
+        {
+          "id": "build-bridge",
+          "label": "Build or use the bridge",
+          "order": 4
+        },
+        {
+          "id": "convert",
+          "label": "Promote or win the rook",
+          "order": 5
+        },
+        {
+          "id": "hold-draw",
+          "label": "Keep the perpetual check",
+          "order": 6
+        }
+      ],
+      "variants": [
+        {
+          "id": "spot-the-check-variant-1",
+          "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "spot-the-check-variant-2",
+          "fen": "2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "spot-the-check-variant-3",
+          "fen": "4K3/4P1k1/8/8/8/8/3r4/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "spot-the-check-variant-4",
+          "fen": "4K3/2k1P3/8/8/8/8/5r2/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "spot-the-check-variant-5",
+          "fen": "3K4/1k1P4/8/8/8/8/4r3/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "spot-the-check-variant-6",
+          "fen": "5K2/3k1P2/8/8/8/8/6r1/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "spot-the-check-variant-7",
+          "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "spot-the-check-variant-8",
+          "fen": "3K1k2/3P4/8/8/8/8/2r5/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-9",
+          "fen": "3K4/3P1k2/8/8/8/8/3r4/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "spot-the-check-variant-10",
+          "fen": "3K4/3P1k2/8/8/8/8/1r6/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,0"
+        },
+        {
+          "id": "spot-the-check-variant-11",
+          "fen": "3K4/3P1k2/8/8/8/2r5/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-12",
+          "fen": "3K4/3P1k2/8/8/8/3r4/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,1"
+        },
+        {
+          "id": "spot-the-check-variant-13",
+          "fen": "3K4/3P1k2/8/8/8/1r6/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--1,1"
+        },
+        {
+          "id": "spot-the-check-variant-14",
+          "fen": "3K4/3P1k2/8/8/8/8/r7/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br--2,0"
+        },
+        {
+          "id": "spot-the-check-variant-15",
+          "fen": "3K4/3P1k2/8/8/2r5/8/8/4R3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,2"
+        },
+        {
+          "id": "spot-the-check-variant-16",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR--1,0"
+        },
+        {
+          "id": "spot-the-check-variant-17",
+          "fen": "3K4/3P1k2/8/8/8/8/2r5/6R1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-2,0"
+        },
+        {
+          "id": "spot-the-check-variant-18",
+          "fen": "3K4/3P1k2/8/8/8/4R3/2r5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-wR-0,2"
+        },
+        {
+          "id": "spot-the-check-variant-19",
+          "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--2+nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-20",
+          "fen": "2K1k3/2P5/8/8/8/8/1r6/3R4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift--1+nudge-bk-0,1"
+        },
+        {
+          "id": "spot-the-check-variant-21",
+          "fen": "4K1k1/4P3/8/8/8/8/3r4/5R2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    }
+  ]
 }

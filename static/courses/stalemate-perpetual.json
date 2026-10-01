@@ -3,5 +3,1113 @@
   "trackId": "queen-and-fortress-endgames",
   "title": "Stalemate and Perpetual Resources",
   "description": "Down material with no way to win, a defender can still draw \u2014 by trading down to nothing, checking forever, or forcing a real stalemate.",
-  "lines": []
+  "lines": [
+    {
+      "id": "level-1-the-exchange-sacrifice",
+      "name": "Level 1 \u2014 The Exchange Sacrifice Into a Dead Draw",
+      "techniqueSummary": "Down a rook against a queen, giving the rook back outright for the queen leaves king against bare king \u2014 nothing left for either side to play for.",
+      "distinctnessNote": "The course opener. A single move: the rook captures the queen with check, the king recaptures, and the position is instantly insufficient material \u2014 the fastest and simplest of the course's three drawing mechanisms.",
+      "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rxc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
+          "acceptedMoves": [
+            "a2c2"
+          ],
+          "coachText": "Welcome to Stalemate and Perpetual Resources. White is down a rook against a queen here \u2014 completely lost, on material alone. But there are ways to save a hopeless-looking position, and the simplest is to trade what's left outright: capture the queen with check, and after the recapture, king against bare king has nothing left to play for. Play Rxc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxc2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/8/8/2k5/2R5/K7 b - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/2k5/K7 w - - 0 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-1",
+          "fen": "8/8/8/8/8/3k4/R1q5/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3-1,0"
+        },
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-2",
+          "fen": "8/8/8/8/8/1k6/R1q5/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3--1,0"
+        },
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-3",
+          "fen": "8/8/8/8/8/8/R1qk4/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3-1,-1"
+        },
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-4",
+          "fen": "8/8/8/8/8/2k5/R2q4/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qc2-1,0"
+        },
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-5",
+          "fen": "8/8/8/8/8/2kq4/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qc2-1,1"
+        },
+        {
+          "id": "level-1-the-exchange-sacrifice-variant-6",
+          "fen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qc2--1,1"
+        }
+      ]
+    },
+    {
+      "id": "level-2-a-different-way-to-offer-the-trade",
+      "name": "Level 2 \u2014 A Different Way to Offer the Trade",
+      "techniqueSummary": "The exchange sacrifice doesn't have to be a direct capture \u2014 offering the rook with a quiet move works just as well, if the queen has no way to decline it.",
+      "distinctnessNote": "Contrast with Level 1: instead of capturing the queen outright, the rook moves to a square where taking it is forced (any other move loses the queen for nothing), reaching the identical insufficient-material draw one tempo differently.",
+      "startFen": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/8/8/R7/2qk4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "acceptedMoves": [
+            "a3a2"
+          ],
+          "coachText": "Same idea as Level 1, but this time offer the rook rather than capture with it \u2014 any other move here just loses the queen for nothing, so the trade happens either way. Play Ra2. Play Ra2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Qxa2+",
+          "moveUci": "c2a2",
+          "fenBefore": "8/8/8/8/8/8/R1qk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/8/q2k4/K7 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxa2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/8/8/q2k4/K7 w - - 0 2",
+          "fenAfter": "8/8/8/8/8/8/K2k4/8 b - - 0 2",
+          "acceptedMoves": [
+            "a1a2"
+          ],
+          "coachText": "Black takes the only move that doesn't lose the queen outright. Recapture, and the position is exactly as drawn as a direct exchange would have been. Play Kxa2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-1",
+          "fen": "8/8/8/8/8/R2q4/3k4/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qc2-1,1"
+        },
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-2",
+          "fen": "8/8/8/8/8/R7/2q1k3/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-1,0"
+        },
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-3",
+          "fen": "8/8/8/8/8/R7/2q5/K3k3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-1,-1"
+        },
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-4",
+          "fen": "8/8/8/8/R7/2qk4/K7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "identity+shift-0,1"
+        },
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-5",
+          "fen": "8/8/8/8/8/1R6/3qk3/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "identity+shift-1,0"
+        },
+        {
+          "id": "level-2-a-different-way-to-offer-the-trade-variant-6",
+          "fen": "8/8/8/8/1R6/3qk3/1K6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "identity+shift-1,1"
+        }
+      ]
+    },
+    {
+      "id": "level-3-the-perpetual-check",
+      "name": "Level 3 \u2014 The Perpetual Check",
+      "techniqueSummary": "When the exchange isn't available, a rook can still draw by simply never letting the enemy king escape check \u2014 the position never needs to resolve at all, it just repeats.",
+      "distinctnessNote": "A completely different mechanism from Levels 1-2: 10 consecutive checks, the king chased across the whole board with no way to ever stop the rook or escape the checks. The game never reaches a special terminal position \u2014 it draws by repetition.",
+      "startFen": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/8/8/8/8/1qk5/R7/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "acceptedMoves": [
+            "a2c2"
+          ],
+          "coachText": "This time there's no trade available, but the rook can still save the game a different way: by never letting Black's king escape check at all. Start the chase with Rc2+. Play Rc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/8/8/8/1qk5/2R5/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
+          "acceptedMoves": [
+            "c2d2"
+          ],
+          "coachText": "The king runs to d4, hoping to find shelter. There isn't any \u2014 check again. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
+          "acceptedMoves": [
+            "d2e2"
+          ],
+          "coachText": "Still no safe square. Continue the chase to e5. Play Re2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 5 3",
+          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 6 4",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "Follow to f6, check after check. Play Rf2+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 7 4",
+          "fenAfter": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/4k3/8/8/1q6/5R2/K7 w - - 8 5",
+          "fenAfter": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "The king doubles back to e6. Keep the pressure on. Play Re2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k3/8/8/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "Back to f5 \u2014 every square the king tries leads to another check. Play Rf2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "f5g4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rg2+",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/8/6k1/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
+          "acceptedMoves": [
+            "f2g2"
+          ],
+          "coachText": "Try g4 this time. Play Rg2+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/8/6k1/1q6/6R1/K7 b - - 13 7",
+          "fenAfter": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/8/5k2/8/1q6/6R1/K7 w - - 14 8",
+          "fenAfter": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
+          "acceptedMoves": [
+            "g2f2"
+          ],
+          "coachText": "Back to f5 again \u2014 the king is simply going in circles now. Play Rf2+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/8/5k2/8/1q6/5R2/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/8/4k3/1q6/5R2/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "Follow to e4. Play Re2+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/8/4k3/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "acceptedMoves": [
+            "e2d2"
+          ],
+          "coachText": "However this goes, the king can never actually get away \u2014 the game repeats itself into a draw, no stalemate or trade required, just an endless chase. Play Rd2+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 20 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-3-the-perpetual-check-variant-1",
+          "fen": "8/8/8/8/2q5/2k5/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qb3-1,1"
+        },
+        {
+          "id": "level-3-the-perpetual-check-variant-2",
+          "fen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qb3-1,-1"
+        },
+        {
+          "id": "level-3-the-perpetual-check-variant-3",
+          "fen": "8/8/8/8/8/1q1k4/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3-1,0"
+        },
+        {
+          "id": "level-3-the-perpetual-check-variant-4",
+          "fen": "8/8/8/8/2k5/1q6/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3-0,1"
+        },
+        {
+          "id": "level-3-the-perpetual-check-variant-5",
+          "fen": "8/8/8/8/3k4/1q6/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3-1,1"
+        },
+        {
+          "id": "level-3-the-perpetual-check-variant-6",
+          "fen": "8/8/8/8/1k6/1q6/R7/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kc3--1,1"
+        }
+      ]
+    },
+    {
+      "id": "level-4-the-perpetual-works-from-any-corner",
+      "name": "Level 4 \u2014 The Perpetual Works From Any Corner",
+      "techniqueSummary": "The checking chase doesn't depend on which corner or side of the board the king tries to run to \u2014 there is always another check waiting, however the king tries to escape.",
+      "distinctnessNote": "Same perpetual-check mechanism as Level 3, but the king starts trying to run toward the a-file corner instead of the centre \u2014 a genuinely different geometry, the longest chase in the course (10 checks in a row).",
+      "startFen": "8/8/8/k7/8/8/2q5/KR6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb5+",
+          "moveUci": "b1b5",
+          "fenBefore": "8/8/8/k7/8/8/2q5/KR6 w - - 0 1",
+          "fenAfter": "8/8/8/kR6/8/8/2q5/K7 b - - 1 1",
+          "acceptedMoves": [
+            "b1b5"
+          ],
+          "coachText": "Same chasing idea as Level 3, but this king is trying to run toward the a-file corner instead of staying central. See if that helps it: check with Rb5+. Play Rb5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/8/kR6/8/8/2q5/K7 b - - 1 1",
+          "fenAfter": "8/8/k7/1R6/8/8/2q5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rb6+",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/k7/1R6/8/8/2q5/K7 w - - 2 2",
+          "fenAfter": "8/8/kR6/8/8/8/2q5/K7 b - - 3 2",
+          "acceptedMoves": [
+            "b5b6"
+          ],
+          "coachText": "The king steps to a6, still searching for shelter. Continue with Rb6+. Play Rb6+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka5",
+          "moveUci": "a6a5",
+          "fenBefore": "8/8/kR6/8/8/8/2q5/K7 b - - 3 2",
+          "fenAfter": "8/8/1R6/k7/8/8/2q5/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "b6a6",
+          "fenBefore": "8/8/1R6/k7/8/8/2q5/K7 w - - 4 3",
+          "fenAfter": "8/8/R7/k7/8/8/2q5/K7 b - - 5 3",
+          "acceptedMoves": [
+            "b6a6"
+          ],
+          "coachText": "Try a5 instead \u2014 there still isn't anywhere safe. Play Ra6+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/8/R7/k7/8/8/2q5/K7 b - - 5 3",
+          "fenAfter": "8/8/R7/8/1k6/8/2q5/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rb6+",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/R7/8/1k6/8/2q5/K7 w - - 6 4",
+          "fenAfter": "8/8/1R6/8/1k6/8/2q5/K7 b - - 7 4",
+          "acceptedMoves": [
+            "a6b6"
+          ],
+          "coachText": "Keep following with Rb6+. Play Rb6+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/1R6/8/1k6/8/2q5/K7 b - - 7 4",
+          "fenAfter": "8/8/1R6/8/8/k7/2q5/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "b6a6",
+          "fenBefore": "8/8/1R6/8/8/k7/2q5/K7 w - - 8 5",
+          "fenAfter": "8/8/R7/8/8/k7/2q5/K7 b - - 9 5",
+          "acceptedMoves": [
+            "b6a6"
+          ],
+          "coachText": "The king tries a3 this time. Follow with Ra6+. Play Ra6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/R7/8/8/k7/2q5/K7 b - - 9 5",
+          "fenAfter": "8/8/R7/8/8/1k6/2q5/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rb6+",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/R7/8/8/1k6/2q5/K7 w - - 10 6",
+          "fenAfter": "8/8/1R6/8/8/1k6/2q5/K7 b - - 11 6",
+          "acceptedMoves": [
+            "a6b6"
+          ],
+          "coachText": "Try b3 \u2014 still nothing. Play Rb6+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ka4",
+          "moveUci": "b3a4",
+          "fenBefore": "8/8/1R6/8/8/1k6/2q5/K7 b - - 11 6",
+          "fenAfter": "8/8/1R6/8/k7/8/2q5/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rb4+",
+          "moveUci": "b6b4",
+          "fenBefore": "8/8/1R6/8/k7/8/2q5/K7 w - - 12 7",
+          "fenAfter": "8/8/8/8/kR6/8/2q5/K7 b - - 13 7",
+          "acceptedMoves": [
+            "b6b4"
+          ],
+          "coachText": "Meet it with Rb4+. Play Rb4+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/8/8/8/kR6/8/2q5/K7 b - - 13 7",
+          "fenAfter": "8/8/8/8/1R6/k7/2q5/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1R6/k7/2q5/K7 w - - 14 8",
+          "fenAfter": "8/8/8/8/8/kR6/2q5/K7 b - - 15 8",
+          "acceptedMoves": [
+            "b4b3"
+          ],
+          "coachText": "The king edges back to a3. Answer with Rb3+. Play Rb3+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ka4",
+          "moveUci": "a3a4",
+          "fenBefore": "8/8/8/8/8/kR6/2q5/K7 b - - 15 8",
+          "fenAfter": "8/8/8/8/k7/1R6/2q5/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ra3+",
+          "moveUci": "b3a3",
+          "fenBefore": "8/8/8/8/k7/1R6/2q5/K7 w - - 16 9",
+          "fenAfter": "8/8/8/8/k7/R7/2q5/K7 b - - 17 9",
+          "acceptedMoves": [
+            "b3a3"
+          ],
+          "coachText": "Try a4 again. Play Ra3+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "a4b4",
+          "fenBefore": "8/8/8/8/k7/R7/2q5/K7 b - - 17 9",
+          "fenAfter": "8/8/8/8/1k6/R7/2q5/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rb3+",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/1k6/R7/2q5/K7 w - - 18 10",
+          "fenAfter": "8/8/8/8/1k6/1R6/2q5/K7 b - - 19 10",
+          "acceptedMoves": [
+            "a3b3"
+          ],
+          "coachText": "However close the king gets to the corner, there's always one more check waiting \u2014 the chase draws exactly like Level 3, just with different geography. Play Rb3+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/8/8/1k6/1R6/2q5/K7 b - - 19 10",
+          "fenAfter": "8/8/8/8/2k5/1R6/2q5/K7 w - - 20 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-4-the-perpetual-works-from-any-corner-variant-1",
+          "fen": "8/8/k7/8/8/8/2q5/KR6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-ka5-0,1"
+        },
+        {
+          "id": "level-4-the-perpetual-works-from-any-corner-variant-2",
+          "fen": "8/8/8/8/k7/8/2q5/KR6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-ka5-0,-1"
+        },
+        {
+          "id": "level-4-the-perpetual-works-from-any-corner-variant-3",
+          "fen": "8/8/8/7k/8/8/5q2/6RK w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-4-the-perpetual-works-from-any-corner-variant-4",
+          "fen": "KR6/2q5/8/8/k7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-ranks"
+        }
+      ]
+    },
+    {
+      "id": "level-5-the-real-stalemate-trick",
+      "name": "Level 5 \u2014 The Real Stalemate Trick",
+      "techniqueSummary": "A third resource: sacrifice the rook so that after the only recapture, White's own king has no legal move left at all \u2014 a genuine stalemate, not just a repeated check or a material trade.",
+      "distinctnessNote": "Verified by direct position inspection: this is the one line in the whole course that ends in an actual stalemate (`Board.is_stalemate()` true) rather than insufficient material or an ongoing perpetual. A meaningfully different resource from either of the first two mechanisms.",
+      "startFen": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "a2e2",
+          "fenBefore": "8/8/8/8/8/1q6/R7/K3k3 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "acceptedMoves": [
+            "a2e2"
+          ],
+          "coachText": "A third resource: rather than trading for a draw or checking forever, sacrifice the rook so that the only way Black can recapture leaves White's own king completely stuck. Start with Re2+. Play Re2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "e1d1",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K3k3 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/8/1q6/4R3/K2k4 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "acceptedMoves": [
+            "e2d2"
+          ],
+          "coachText": "The king steps to d1, and the rook follows with another check. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K2k4 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/8/1q6/3R4/K1k5 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "acceptedMoves": [
+            "d2c2"
+          ],
+          "coachText": "One more check, forcing the king to c1 \u2014 now the rook offers itself on c2. Whichever way Black responds, capturing it is forced, and the resulting position leaves White's king with no legal move left at all: a genuine stalemate, not just an ordinary draw. Play Rc2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Qxc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/8/8/8/8/1q6/2R5/K1k5 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/8/2q5/K1k5 w - - 0 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-5-the-real-stalemate-trick-variant-1",
+          "fen": "8/8/8/8/8/1q6/R7/K4k2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-ke1-1,0"
+        },
+        {
+          "id": "level-5-the-real-stalemate-trick-variant-2",
+          "fen": "8/8/8/8/8/1q6/R7/K2k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-ke1--1,0"
+        },
+        {
+          "id": "level-5-the-real-stalemate-trick-variant-3",
+          "fen": "8/8/8/8/8/6q1/7R/3k3K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-5-the-real-stalemate-trick-variant-4",
+          "fen": "K3k3/R7/1q6/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-ranks"
+        }
+      ]
+    },
+    {
+      "id": "level-6-the-chase-can-cross-the-whole-board",
+      "name": "Level 6 \u2014 The Chase Can Cross the Whole Board",
+      "techniqueSummary": "A perpetual check doesn't need to stay in one area of the board \u2014 the rook can follow the king anywhere, for as long as it takes.",
+      "distinctnessNote": "The longest and widest-ranging perpetual in the course: the king wanders from d2 all the way to g7 across 10 checks, proving the mechanism travels with the king rather than depending on the king staying trapped in a small area.",
+      "startFen": "8/8/8/8/8/1q6/3k4/K1R5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "c1c2",
+          "fenBefore": "8/8/8/8/8/1q6/3k4/K1R5 w - - 0 1",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "acceptedMoves": [
+            "c1c2"
+          ],
+          "coachText": "A perpetual check doesn't need to stay confined to one corner of the board \u2014 the rook can follow the king anywhere it runs. Start with Rc2+. Play Rc2+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "8/8/8/8/8/1q6/2Rk4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/8/1q1k4/2R5/K7 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "acceptedMoves": [
+            "c2d2"
+          ],
+          "coachText": "The king runs to c4. Follow with Rd2+. Play Rd2+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/8/8/8/1q1k4/3R4/K7 b - - 3 2",
+          "fenAfter": "8/8/8/8/2k5/1q6/3R4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/2k5/1q6/3R4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/2k5/1q6/2R5/K7 b - - 5 3",
+          "acceptedMoves": [
+            "d2c2"
+          ],
+          "coachText": "Back to d4 \u2014 check again with Rc2+. Play Rc2+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/8/8/2k5/1q6/2R5/K7 b - - 5 3",
+          "fenAfter": "8/8/8/8/3k4/1q6/2R5/K7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "c2d2",
+          "fenBefore": "8/8/8/8/3k4/1q6/2R5/K7 w - - 6 4",
+          "fenAfter": "8/8/8/8/3k4/1q6/3R4/K7 b - - 7 4",
+          "acceptedMoves": [
+            "c2d2"
+          ],
+          "coachText": "The king heads toward the centre, to e5. Continue the chase with Rd2+. Play Rd2+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "8/8/8/8/3k4/1q6/3R4/K7 b - - 7 4",
+          "fenAfter": "8/8/8/4k3/8/1q6/3R4/K7 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4k3/8/1q6/3R4/K7 w - - 8 5",
+          "fenAfter": "8/8/8/4k3/8/1q6/4R3/K7 b - - 9 5",
+          "acceptedMoves": [
+            "d2e2"
+          ],
+          "coachText": "It keeps running, all the way to f6. Follow with Re2+. Play Re2+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/8/4k3/8/1q6/4R3/K7 b - - 9 5",
+          "fenAfter": "8/8/5k2/8/8/1q6/4R3/K7 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/5k2/8/8/1q6/4R3/K7 w - - 10 6",
+          "fenAfter": "8/8/5k2/8/8/1q6/5R2/K7 b - - 11 6",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "The king doubles back toward the far side of the board, to e7. Keep following with Rf2+. Play Rf2+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f6e7",
+          "fenBefore": "8/8/5k2/8/8/1q6/5R2/K7 b - - 11 6",
+          "fenAfter": "8/4k3/8/8/8/1q6/5R2/K7 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "f2e2",
+          "fenBefore": "8/4k3/8/8/8/1q6/5R2/K7 w - - 12 7",
+          "fenAfter": "8/4k3/8/8/8/1q6/4R3/K7 b - - 13 7",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "It reaches all the way to d8 \u2014 still no safe square. Continue with Re2+. Play Re2+."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e7d8",
+          "fenBefore": "8/4k3/8/8/8/1q6/4R3/K7 b - - 13 7",
+          "fenAfter": "3k4/8/8/8/8/1q6/4R3/K7 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rd2+",
+          "moveUci": "e2d2",
+          "fenBefore": "3k4/8/8/8/8/1q6/4R3/K7 w - - 14 8",
+          "fenAfter": "3k4/8/8/8/8/1q6/3R4/K7 b - - 15 8",
+          "acceptedMoves": [
+            "e2d2"
+          ],
+          "coachText": "Back to e7 again. Follow with Rd2+. Play Rd2+."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/8/8/8/1q6/3R4/K7 b - - 15 8",
+          "fenAfter": "8/4k3/8/8/8/1q6/3R4/K7 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Re2+",
+          "moveUci": "d2e2",
+          "fenBefore": "8/4k3/8/8/8/1q6/3R4/K7 w - - 16 9",
+          "fenAfter": "8/4k3/8/8/8/1q6/4R3/K7 b - - 17 9",
+          "acceptedMoves": [
+            "d2e2"
+          ],
+          "coachText": "The king tries f7 this time. Meet it with Re2+. Play Re2+."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e7f7",
+          "fenBefore": "8/4k3/8/8/8/1q6/4R3/K7 b - - 17 9",
+          "fenAfter": "8/5k2/8/8/8/1q6/4R3/K7 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Rf2+",
+          "moveUci": "e2f2",
+          "fenBefore": "8/5k2/8/8/8/1q6/4R3/K7 w - - 18 10",
+          "fenAfter": "8/5k2/8/8/8/1q6/5R2/K7 b - - 19 10",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "However far the king wanders \u2014 this one ends up all the way on g7 \u2014 there's always one more check waiting, proving the mechanism travels with the king rather than depending on it staying in a small area. Play Rf2+."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k2/8/8/8/1q6/5R2/K7 b - - 19 10",
+          "fenAfter": "8/6k1/8/8/8/1q6/5R2/K7 w - - 20 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-6-the-chase-can-cross-the-whole-board-variant-1",
+          "fen": "8/8/8/8/8/8/2qk4/K1R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qb3-1,-1"
+        },
+        {
+          "id": "level-6-the-chase-can-cross-the-whole-board-variant-2",
+          "fen": "8/8/8/8/8/1q6/4k3/K1R5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-1,0"
+        },
+        {
+          "id": "level-6-the-chase-can-cross-the-whole-board-variant-3",
+          "fen": "8/8/8/8/8/6q1/4k3/5R1K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "level-7-final-test",
+      "name": "Level 7 \u2014 Final Test",
+      "techniqueSummary": "White to move. What is the result?",
+      "distinctnessNote": "Final test, no hints: the perpetual-check pattern on a new position, much shorter, to check it generalised rather than being memorised for one exact position.",
+      "startFen": "8/8/8/8/R7/1q6/3k4/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd4+",
+          "moveUci": "a4d4",
+          "fenBefore": "8/8/8/8/R7/1q6/3k4/K7 w - - 0 1",
+          "fenAfter": "8/8/8/8/3R4/1q6/3k4/K7 b - - 1 1",
+          "acceptedMoves": [
+            "a4d4"
+          ],
+          "coachText": "White to move. Work out which of the non-material drawing resources applies here before committing to a plan. Play Rd4+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d2c1",
+          "fenBefore": "8/8/8/8/3R4/1q6/3k4/K7 b - - 1 1",
+          "fenAfter": "8/8/8/8/3R4/1q6/8/K1k5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc4+",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/8/3R4/1q6/8/K1k5 w - - 2 2",
+          "fenAfter": "8/8/8/8/2R5/1q6/8/K1k5 b - - 3 2",
+          "acceptedMoves": [
+            "d4c4"
+          ],
+          "coachText": "The king steps aside, and the rook follows. Play Rc4+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "c1d2",
+          "fenBefore": "8/8/8/8/2R5/1q6/8/K1k5 b - - 3 2",
+          "fenAfter": "8/8/8/8/2R5/1q6/3k4/K7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc2+",
+          "moveUci": "c4c2",
+          "fenBefore": "8/8/8/8/2R5/1q6/3k4/K7 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/1q6/2Rk4/K7 b - - 5 3",
+          "acceptedMoves": [
+            "c4c2"
+          ],
+          "coachText": "One more check \u2014 however the king tries to escape, there's always another check waiting, and the position draws by repetition exactly like the earlier perpetual-check levels. Play Rc2+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-7-final-test-variant-1",
+          "fen": "8/8/8/8/R7/8/2qk4/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-qb3-1,-1"
+        },
+        {
+          "id": "level-7-final-test-variant-2",
+          "fen": "8/8/8/8/R7/1q6/4k3/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-1,0"
+        },
+        {
+          "id": "level-7-final-test-variant-3",
+          "fen": "8/8/8/8/R7/1q6/2k5/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2--1,0"
+        },
+        {
+          "id": "level-7-final-test-variant-4",
+          "fen": "8/8/8/8/R7/1q1k4/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-0,1"
+        },
+        {
+          "id": "level-7-final-test-variant-5",
+          "fen": "8/8/8/8/R7/1q6/8/K2k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-0,-1"
+        },
+        {
+          "id": "level-7-final-test-variant-6",
+          "fen": "8/8/8/8/R7/1q2k3/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-kd2-1,1"
+        }
+      ]
+    }
+  ]
 }

@@ -3,5 +3,926 @@
   "trackId": "pawn-endgame-foundations",
   "title": "The Rook Pawn Exception",
   "description": "Why a rook pawn breaks the normal opposition and key-square rules.",
-  "lines": []
+  "lines": [
+    {
+      "id": "level-1-why-rook-pawns-are-different",
+      "name": "Level 1 \u2014 Why Rook Pawns Are Different",
+      "techniqueSummary": "With a pawn on the a- or h-file, the board edge removes room the attacking king normally uses \u2014 so a defending king that reaches the corner in time can hold a draw.",
+      "distinctnessNote": "The course opener: a wide-open rook-pawn position (defending king already in the queening corner) so the board-edge idea is demonstrated with nothing else to calculate. Shifted one file in (b-file), the identical king/pawn geometry is a tablebase-verified win \u2014 see verifyFileShiftContrast.",
+      "startFen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b6c7",
+          "fenBefore": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "fenAfter": "k7/2K5/8/P7/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "b6c7"
+          ],
+          "coachText": "Welcome to The Rook Pawn Exception. A pawn on the a-file or h-file is different from every other pawn: the edge of the board removes squares the king would normally use to get around the defender. That turns some positions any other pawn would win into simple draws. Watch closely \u2014 if the defending king reaches the corner in time, nothing forces it back out. Play Kc7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/2K5/8/P7/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/k1K5/8/P7/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/k1K5/8/P7/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/k1K5/P7/8/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "The black king had only one safe square and stepped back to a7. The pawn advances a rank, but on its own that still proves nothing \u2014 the defending king is about to show exactly why the corner holds. Play a6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k1K5/P7/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "k7/2K5/P7/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "k7/2K5/P7/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "k7/8/PK6/8/8/8/8/8 b - - 2 3",
+          "acceptedMoves": [
+            "c7b6"
+          ],
+          "coachText": "Black went straight back to the corner, which is the whole point: from a8, the white king cannot dislodge it. Bring the king around to support one last push. Play Kb6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/PK6/8/8/8/8/8 b - - 2 3",
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a7+",
+          "moveUci": "a6a7",
+          "fenBefore": "1k6/8/PK6/8/8/8/8/8 w - - 3 4",
+          "fenAfter": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "Black is squeezed out to b8, so the pawn reaches the seventh rank with check. It looks like the winning moment \u2014 watch what the black king does next. Play a7+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "k7/P7/1K6/8/8/8/8/8 w - - 1 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-1-why-rook-pawns-are-different-variant-1",
+          "fen": "7k/8/6K1/7P/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-1-why-rook-pawns-are-different-variant-2",
+          "fen": "1k6/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-1-why-rook-pawns-are-different-variant-3",
+          "fen": "2k5/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        }
+      ]
+    },
+    {
+      "id": "level-2-king-in-front-of-the-pawn",
+      "name": "Level 2 \u2014 King in Front of the Pawn",
+      "techniqueSummary": "Standing the king directly in front of a rook pawn is normally winning, but there is no room to step around the defending king once it reaches the corner.",
+      "distinctnessNote": "The attacking king starts ON the pawn's own file, directly ahead of it (the classic \"king in front\" setup that wins outright with a center pawn) \u2014 here it still only draws, and the line shows the king trying both flanks and making no progress on either.",
+      "startFen": "k7/8/K7/P7/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "k7/8/K7/P7/8/8/8/8 w - - 0 1",
+          "fenAfter": "k7/8/1K6/P7/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "a6b6"
+          ],
+          "coachText": "This time the white king already stands directly in front of its own pawn \u2014 normally the winning setup, since the king can later step sideways and go around the defender. Against a rook pawn there is nowhere to step around to: the board edge is right there. Play Kb6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/1K6/P7/8/8/8/8 b - - 1 1",
+          "fenAfter": "1k6/8/1K6/P7/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 2 2",
+          "fenAfter": "1k6/8/2K5/P7/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b6c6"
+          ],
+          "coachText": "Black had only one square that held and returned straight to the corner. Trying the other side looks tempting, but there is still no room behind the black king to slip past on that side either. Play Kc6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/2K5/P7/8/8/8/8 b - - 3 2",
+          "fenAfter": "k7/8/2K5/P7/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "k7/8/2K5/P7/8/8/8/8 w - - 4 3",
+          "fenAfter": "k7/8/1K6/P7/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "c6b6"
+          ],
+          "coachText": "Black simply walked back to a8, and nothing about the position has actually changed. Whichever side the white king tries, the corner always has room for the black king to meet it there. Play Kb6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/1K6/P7/8/8/8/8 b - - 5 3",
+          "fenAfter": "1k6/8/1K6/P7/8/8/8/8 w - - 6 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-2-king-in-front-of-the-pawn-variant-1",
+          "fen": "7k/8/7K/7P/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-2-king-in-front-of-the-pawn-variant-2",
+          "fen": "1k6/8/K7/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-2-king-in-front-of-the-pawn-variant-3",
+          "fen": "2k5/8/K7/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-2,0"
+        }
+      ]
+    },
+    {
+      "id": "level-3-the-wrong-corner",
+      "name": "Level 3 \u2014 The Wrong Corner",
+      "techniqueSummary": "If the defending king gets back to the promotion corner in time, the attacking side often cannot make any further progress.",
+      "distinctnessNote": "Unlike Levels 1-2 (defending king already at/near the corner), here Black starts on d7, well away from it \u2014 the line is a genuine race, and the tablebase confirms Kc8 is Black's ONLY move that holds the draw (every other reply loses).",
+      "startFen": "8/3k4/8/2K5/P7/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/3k4/8/2K5/P7/8/8/8 w - - 0 1",
+          "fenAfter": "8/3k4/1K6/8/P7/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "c5b6"
+          ],
+          "coachText": "Here the black king starts well away from the action, on d7. Watch it race back toward the corner \u2014 as long as it arrives in time, the position only draws no matter how promising things look for White right now. Play Kb6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d7c8",
+          "fenBefore": "8/3k4/1K6/8/P7/8/8/8 b - - 1 1",
+          "fenAfter": "2k5/8/1K6/8/P7/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "2k5/8/1K6/8/P7/8/8/8 w - - 2 2",
+          "fenAfter": "2k5/8/1K6/P7/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a4a5"
+          ],
+          "coachText": "Only Kc8 actually held the draw \u2014 every other square lost outright. The black king made it back just in time, so the pawn simply advances while the white king keeps the key squares covered. Play a5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "c8b8",
+          "fenBefore": "2k5/8/1K6/P7/8/8/8/8 b - - 0 2",
+          "fenAfter": "1k6/8/1K6/P7/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 1 3",
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Black is pushed back again, still just barely holding on by a single square each time. One more push, and the classic corner defense gets tested directly. Play a6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/PK6/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "k7/8/PK6/8/8/8/8/8 w - - 1 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-3-the-wrong-corner-variant-1",
+          "fen": "8/4k3/8/5K2/7P/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-2",
+          "fen": "8/2k5/8/2K5/P7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-3",
+          "fen": "3k4/8/8/2K5/P7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-4",
+          "fen": "2k5/8/8/2K5/P7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,1"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-5",
+          "fen": "8/1k6/8/2K5/P7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--2,0"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-6",
+          "fen": "8/3k4/8/3K4/1P6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+1+nudge-bk--1,0"
+        },
+        {
+          "id": "level-3-the-wrong-corner-variant-7",
+          "fen": "8/4k3/8/4K3/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-+2+nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "level-4-same-setup-non-rook-pawn",
+      "name": "Level 4 \u2014 Same Setup, Non-Rook Pawn",
+      "techniqueSummary": "The exact same king-and-pawn shape wins easily one file further in \u2014 only on the rook file does pushing the pawn actually stalemate the defender.",
+      "distinctnessNote": "The course's explicit cross-file comparison. Rook-pawn version (Kb6/Pa5/Kb8, White to move) is a tablebase-verified draw that resolves in exactly one more push: a7 is STALEMATE (Black's king has no legal move \u2014 a7 is guarded by the king, b7/b8 by the pawn). Shifted one file to b/c (Kc6/Pb5/Kc8) the identical shape is a tablebase-verified WIN \u2014 see verifyFileShiftContrast. Shipped with that win position as a hand-added Variant so Practice mode carries the actual contrast, not just the draw.",
+      "startFen": "1k6/8/1K6/P7/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "1k6/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Slide this exact king-and-pawn shape one file to the right \u2014 a b-pawn instead of an a-pawn, same squares apart \u2014 and it wins easily, because the king can step around the defender. On the a-file there is no room to step around, so the same position only draws. Play a6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/PK6/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "k7/8/PK6/8/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "k7/8/PK6/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "k7/P7/1K6/8/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "Black returns to the only square that holds, a8. Pushing the pawn to the seventh rank looks like the final step forward, but from here it does not just fail to make progress \u2014 it stalemates Black immediately and seals the draw for good. Play a7."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-4-same-setup-non-rook-pawn-variant-file-shift",
+          "fen": "2k5/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "file-shift-a-to-b"
+        },
+        {
+          "id": "level-4-same-setup-non-rook-pawn-variant-1",
+          "fen": "6k1/8/6K1/7P/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-4-same-setup-non-rook-pawn-variant-2",
+          "fen": "2k5/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-4-same-setup-non-rook-pawn-variant-3",
+          "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        }
+      ]
+    },
+    {
+      "id": "level-5-can-the-defending-king-reach-the-corner",
+      "name": "Level 5 \u2014 Can the Defending King Reach the Corner?",
+      "techniqueSummary": "Whether the defending king reaches the corner in time depends on an exact tempo count, not a rough guess.",
+      "distinctnessNote": "A genuine race/tempo case, mirroring Square of the Pawn's Level 3: from this EXACT king/pawn placement, White to move wins (verified) and Black to move only draws (verified) \u2014 see verifyTempoFlip. Shifted one file in (b-file), the same placement wins regardless of side to move (verified), confirming the tempo-sensitivity itself is rook-file-specific, not incidental.",
+      "startFen": "8/4k3/8/2K5/P7/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/4k3/8/2K5/P7/8/8/8 w - - 0 1",
+          "fenAfter": "8/4k3/1K6/8/P7/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "c5b6"
+          ],
+          "coachText": "Black's king is sprinting for the corner from e7. Count the squares carefully: whether it gets there in time depends on exactly whose move it is right now \u2014 with White to move, the corner arrives one tempo too late. Play Kb6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/4k3/1K6/8/P7/8/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/1K6/8/P7/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/3k4/1K6/8/P7/8/8/8 w - - 2 2",
+          "fenAfter": "8/1K1k4/8/8/P7/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "Black heads back toward d6 and the corner, but the white king has now cut straight across that path home. There is no square left that reaches a8 in time. Play Kb7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/1K1k4/8/8/P7/8/8/8 b - - 3 2",
+          "fenAfter": "8/1K6/3k4/8/P7/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/1K6/3k4/8/P7/8/8/8 w - - 4 3",
+          "fenAfter": "8/1K6/3k4/P7/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "a4a5"
+          ],
+          "coachText": "With the corner now out of reach for good, the result stops being in question \u2014 from here it is just a matter of walking the pawn home. Play a5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1K6/3k4/P7/8/8/8/8 b - - 0 3",
+          "fenAfter": "8/1K1k4/8/P7/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/1K1k4/8/P7/8/8/8/8 w - - 1 4",
+          "fenAfter": "8/1K1k4/P7/8/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Black keeps shuffling between d6 and d7, unable to do anything about the pawn advancing. Another step forward. Play a6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/1K1k4/P7/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "8/1K6/P2k4/8/8/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/1K6/P2k4/8/8/8/8/8 w - - 1 5",
+          "fenAfter": "8/PK6/3k4/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "One square short of promoting now, and the white king still blocks every path back to the corner. Play a7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/PK6/3k4/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/PK1k4/8/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/PK1k4/8/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "Q7/1K1k4/8/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "Nothing stands in the way any longer \u2014 the new queen finishes what the footrace started. Play a8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-1",
+          "fen": "8/5k2/8/3K4/1P6/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-2",
+          "fen": "8/6k1/8/4K3/2P5/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-3",
+          "fen": "8/7k/8/5K2/3P4/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-4",
+          "fen": "8/3k4/8/5K2/7P/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-5",
+          "fen": "8/k7/8/2K5/4P3/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-6",
+          "fen": "8/1k6/8/3K4/5P2/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-7",
+          "fen": "8/2k5/8/4K3/6P1/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-5-can-the-defending-king-reach-the-corner-variant-8",
+          "fen": "8/5k2/8/2K5/P7/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "level-6-when-the-rook-pawn-still-wins",
+      "name": "Level 6 \u2014 When the Rook Pawn Still Wins",
+      "techniqueSummary": "When the defending king starts too far away to reach the corner, a rook pawn wins just like any other pawn \u2014 the edge only helps the defender who actually gets there in time.",
+      "distinctnessNote": "The one level in the course that is NOT a draw \u2014 deliberately so, per the brief, to correct the \"rook pawn = always a draw\" overgeneralization. Same Kb6/Pa6 as Level 4's draw, but the defending king starts on c8 instead of b8/a8 \u2014 too far to interfere \u2014 and the tablebase confirms a7 is White's ONLY winning move here (every king move only draws). Shifted one file in it is still a win (as it would be for any pawn): this level's mechanism is intentionally not edge-dependent by itself \u2014 it exists to contrast against Levels 1-4's edge-dependent draw, not to independently satisfy the file-shift test.",
+      "startFen": "2k5/8/PK6/8/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "2k5/8/PK6/8/8/8/8/8 w - - 0 1",
+          "fenAfter": "2k5/P7/1K6/8/8/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "Every level so far has ended in a draw, but that is not the whole story. Here the black king starts on c8, too far from the corner to interfere at all \u2014 so this rook pawn wins exactly like any other pawn would, with no edge trick left to save the defender. Play a7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "2k5/P7/1K6/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "8/P2k4/1K6/8/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P2k4/1K6/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "Q7/3k4/1K6/8/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "Black's king only made it as far as d7, nowhere near the corner in time. Nothing is left to stop the pawn from promoting right now. Play a8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-1",
+          "fen": "3k4/8/1PK5/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-2",
+          "fen": "4k3/8/2PK4/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-3",
+          "fen": "5k2/8/3PK3/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-4",
+          "fen": "6k1/8/4PK2/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-5",
+          "fen": "5k2/8/6KP/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-6",
+          "fen": "2k5/8/3KP3/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-7",
+          "fen": "3k4/8/4KP2/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "level-6-when-the-rook-pawn-still-wins-variant-8",
+          "fen": "4k3/8/5KP1/8/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        }
+      ]
+    },
+    {
+      "id": "level-7-final-practical-test",
+      "name": "Level 7 \u2014 Final Practical Test",
+      "techniqueSummary": "Decide for yourself whether the corner defense holds before playing a move \u2014 this course's endings can go either way.",
+      "distinctnessNote": "The capstone: no verdict is hinted at in the coachText before it plays out. A fresh tempo-exact pair (Kd3/Pa2 vs Ke/f4, mirroring Level 5's mechanism on a different square): White to move wins (verified), Black to move only draws (verified) \u2014 see verifyTempoFlip. Shipped as a Line (the win) plus a hand-added side-to-move-flipped Variant (the draw) so Practice mode genuinely mixes a winning and a drawing outcome from this course, per the brief's \"mix winning and drawing\" instruction \u2014 the same pattern Square of the Pawn's Level 8 used. Longer than the rest of the course (8 White decisions) since the position needs a genuine board-length race to resolve.",
+      "startFen": "8/8/8/8/5k2/3K4/P7/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/8/8/5k2/3K4/P7/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/2K2k2/8/P7/8 b - - 1 1",
+          "acceptedMoves": [
+            "d3c4"
+          ],
+          "coachText": "No hints this time. Work out for yourself whether Black's king can reach the corner before the pawn queens, then find the moves that actually make it happen. Play Kc4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "f4e3",
+          "fenBefore": "8/8/8/8/2K2k2/8/P7/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/2K5/4k3/P7/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a4",
+          "moveUci": "a2a4",
+          "fenBefore": "8/8/8/8/2K5/4k3/P7/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/P1K5/4k3/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a2a4"
+          ],
+          "coachText": "Black cuts back toward the queenside to try to get into the race. Keep closing the gap before committing the pawn to anything. Play a4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "e3d2",
+          "fenBefore": "8/8/8/8/P1K5/4k3/8/8 b - - 0 2",
+          "fenAfter": "8/8/8/8/P1K5/8/3k4/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/8/8/P1K5/8/3k4/8 w - - 1 3",
+          "fenAfter": "8/8/8/1K6/P7/8/3k4/8 b - - 2 3",
+          "acceptedMoves": [
+            "c4b5"
+          ],
+          "coachText": "The white king now blocks the most direct route back toward the corner. Every step from here matters. Play Kb5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "d2c3",
+          "fenBefore": "8/8/8/1K6/P7/8/3k4/8 b - - 2 3",
+          "fenAfter": "8/8/8/1K6/P7/2k5/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/8/8/1K6/P7/2k5/8/8 w - - 3 4",
+          "fenAfter": "8/8/8/PK6/8/2k5/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "a4a5"
+          ],
+          "coachText": "Black keeps sprinting across the board, but each path back to the corner keeps getting cut off in turn. Play a5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/8/PK6/8/2k5/8/8 b - - 0 4",
+          "fenAfter": "8/8/8/PK6/8/1k6/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/8/PK6/8/1k6/8/8 w - - 1 5",
+          "fenAfter": "8/8/1K6/P7/8/1k6/8/8 b - - 2 5",
+          "acceptedMoves": [
+            "b5b6"
+          ],
+          "coachText": "Almost there \u2014 the white king takes over control of the queening square itself. Play Kb6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b3c4",
+          "fenBefore": "8/8/1K6/P7/8/1k6/8/8 b - - 2 5",
+          "fenAfter": "8/8/1K6/P7/2k5/8/8/8 w - - 3 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/1K6/P7/2k5/8/8/8 w - - 3 6",
+          "fenAfter": "8/8/PK6/8/2k5/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "With the corner fully out of reach now, the result stops being in doubt. Play a6."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/8/PK6/8/2k5/8/8/8 b - - 0 6",
+          "fenAfter": "8/8/PK6/3k4/8/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/PK6/3k4/8/8/8/8 w - - 1 7",
+          "fenAfter": "8/P7/1K6/3k4/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "One step from promoting, and nothing Black tries gets back in time to stop it. Play a7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/P7/1K6/3k4/8/8/8/8 b - - 0 7",
+          "fenAfter": "8/P7/1K1k4/8/8/8/8/8 w - - 1 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P7/1K1k4/8/8/8/8/8 w - - 1 8",
+          "fenAfter": "Q7/8/1K1k4/8/8/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "The race is over. Play a8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-7-final-practical-test-variant-flip",
+          "fen": "8/8/8/8/5k2/3K4/P7/8 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "side-to-move-flip"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-1",
+          "fen": "8/8/8/8/6k1/4K3/1P6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-2",
+          "fen": "8/8/8/8/7k/5K2/2P5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-3",
+          "fen": "8/8/8/8/2k5/4K3/7P/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-4",
+          "fen": "8/8/8/8/k7/2K5/5P2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-5",
+          "fen": "8/8/8/8/1k6/3K4/6P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-6",
+          "fen": "8/8/8/8/6k1/3K4/P7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-7",
+          "fen": "8/8/8/8/8/3K1k2/P7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-7-final-practical-test-variant-8",
+          "fen": "8/8/8/6k1/8/3K4/P7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        }
+      ]
+    }
+  ]
 }

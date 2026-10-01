@@ -3,5 +3,1031 @@
   "trackId": "pawn-endgame-foundations",
   "title": "The Square of the Pawn",
   "description": "Whether the defending king can catch a running pawn \u2014 without calculating every move.",
-  "lines": []
+  "lines": [
+    {
+      "id": "level-1-what-the-square-is",
+      "name": "Level 1 \u2014 What the Square Is",
+      "techniqueSummary": "Draw a square from the pawn to its promotion square \u2014 if the defending king can\u2019t step inside it, the pawn simply outruns it.",
+      "distinctnessNote": "The course\u2019s opening position: a wide-open margin (king seven files away from a pawn three moves from queening) so the visualization itself is the whole lesson, with nothing else to calculate.",
+      "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "h6",
+          "moveUci": "h5h6",
+          "fenBefore": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
+          "fenAfter": "k7/8/7P/8/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "h5h6"
+          ],
+          "coachText": "Welcome to The Square of the Pawn. A simple trick: picture a square drawn from the pawn up to the last rank, as wide as it is tall. If the enemy king can step inside it, the pawn is caught \u2014 if not, it just runs home. This pawn needs 3 moves to queen, and the king is 7 moves away \u2014 too far. Play h6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "k7/8/7P/8/8/8/8/K7 b - - 0 1",
+          "fenAfter": "8/1k6/7P/8/8/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "h7",
+          "moveUci": "h6h7",
+          "fenBefore": "8/1k6/7P/8/8/8/8/K7 w - - 1 2",
+          "fenAfter": "8/1k5P/8/8/8/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "h6h7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 6 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play h7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "8/1k5P/8/8/8/8/8/K7 b - - 0 2",
+          "fenAfter": "8/7P/2k5/8/8/8/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "h8=Q",
+          "moveUci": "h7h8q",
+          "fenBefore": "8/7P/2k5/8/8/8/8/K7 w - - 1 3",
+          "fenAfter": "7Q/8/2k5/8/8/8/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "h7h8q"
+          ],
+          "coachText": "It queens \u2014 this was decided from the very first move. Play h8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-1-what-the-square-is-variant-1",
+          "fen": "7k/8/8/P7/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-1-what-the-square-is-variant-2",
+          "fen": "1k6/8/8/7P/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-1-what-the-square-is-variant-3",
+          "fen": "8/k7/8/7P/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-1-what-the-square-is-variant-4",
+          "fen": "8/1k6/8/7P/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "level-1-what-the-square-is-variant-5",
+          "fen": "2k5/8/8/7P/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "level-1-what-the-square-is-variant-6",
+          "fen": "8/8/k7/7P/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        }
+      ]
+    },
+    {
+      "id": "level-2-inside-or-outside",
+      "name": "Level 2 \u2014 Inside or Outside?",
+      "techniqueSummary": "Check whether the defending king already stands inside the pawn\u2019s square \u2014 if it does, the pawn cannot outrun it no matter how the position is played out.",
+      "distinctnessNote": "A clear-cut inside case (king already inside the b4-pawn\u2019s square, at d6) so the learner practices the same inside/outside check that Level 1 introduced, but reaches the opposite verdict.",
+      "startFen": "8/8/3k4/8/1P6/8/8/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/3k4/8/1P6/8/8/7K w - - 0 1",
+          "fenAfter": "8/8/3k4/1P6/8/8/8/7K b - - 0 1",
+          "acceptedMoves": [
+            "b4b5"
+          ],
+          "coachText": "Same check as Level 1: this pawn needs 4 moves to queen. This time the king is only 2 moves away \u2014 that puts it inside the square, so it catches the pawn no matter what. Play b5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/8/3k4/1P6/8/8/8/7K b - - 0 1",
+          "fenAfter": "8/8/8/1P2k3/8/8/8/7K w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/8/1P2k3/8/8/8/7K w - - 1 2",
+          "fenAfter": "8/8/1P6/4k3/8/8/8/7K b - - 0 2",
+          "acceptedMoves": [
+            "b5b6"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play b6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/8/1P6/4k3/8/8/8/7K b - - 0 2",
+          "fenAfter": "8/8/1P1k4/8/8/8/8/7K w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1P1k4/8/8/8/8/7K w - - 1 3",
+          "fenAfter": "8/1P6/3k4/8/8/8/8/7K b - - 0 3",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 2 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play b7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/1P6/3k4/8/8/8/8/7K b - - 0 3",
+          "fenAfter": "8/1Pk5/8/8/8/8/8/7K w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b8=Q+",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1Pk5/8/8/8/8/8/7K w - - 1 4",
+          "fenAfter": "1Q6/2k5/8/8/8/8/8/7K b - - 0 4",
+          "acceptedMoves": [
+            "b7b8q"
+          ],
+          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play b8=Q+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kxb8",
+          "moveUci": "c7b8",
+          "fenBefore": "1Q6/2k5/8/8/8/8/8/7K b - - 0 4",
+          "fenAfter": "1k6/8/8/8/8/8/8/7K w - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-2-inside-or-outside-variant-1",
+          "fen": "8/8/2k5/8/P7/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-2",
+          "fen": "8/8/4k3/8/6P1/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-3",
+          "fen": "8/8/5k2/8/7P/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-4",
+          "fen": "8/8/4k3/8/1P6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-5",
+          "fen": "8/8/2k5/8/1P6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-6",
+          "fen": "8/3k4/8/8/1P6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-7",
+          "fen": "8/8/8/3k4/1P6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-2-inside-or-outside-variant-8",
+          "fen": "8/4k3/8/8/1P6/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-1,1"
+        }
+      ]
+    },
+    {
+      "id": "level-3-side-to-move-matters",
+      "name": "Level 3 \u2014 Side to Move Matters",
+      "techniqueSummary": "The exact same king and pawn placement can be a win for one side to move and a draw for the other \u2014 the square has to be checked from whoever actually moves next.",
+      "distinctnessNote": "A knife-edge position (e4 pawn, king on a3) verified to flip from win (White to move) to draw (Black to move) with the identical piece placement \u2014 the course\u2019s only tempo-exact case besides Level 8.",
+      "startFen": "8/8/8/8/4P3/k7/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "e5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/8/8/4P3/k7/8/K7 w - - 0 1",
+          "fenAfter": "8/8/8/4P3/8/k7/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "Whose move it is really matters here. If it were Black's move instead of White's, the king would just make it in time and hold a draw. But it is White's move, and that one extra move changes everything \u2014 it keeps the pawn just out of reach. Play e5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "a3b4",
+          "fenBefore": "8/8/8/4P3/8/k7/8/K7 b - - 0 1",
+          "fenAfter": "8/8/8/4P3/1k6/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "8/8/8/4P3/1k6/8/8/K7 w - - 1 2",
+          "fenAfter": "8/8/4P3/8/1k6/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play e6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b4c3",
+          "fenBefore": "8/8/4P3/8/1k6/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/4P3/8/8/2k5/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/4P3/8/8/2k5/8/K7 w - - 1 3",
+          "fenAfter": "8/4P3/8/8/8/2k5/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "c3d2",
+          "fenBefore": "8/4P3/8/8/8/2k5/8/K7 b - - 0 3",
+          "fenAfter": "8/4P3/8/8/8/8/3k4/K7 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e8=Q",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/4P3/8/8/8/8/3k4/K7 w - - 1 4",
+          "fenAfter": "4Q3/8/8/8/8/8/3k4/K7 b - - 0 4",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-3-side-to-move-matters-variant-1",
+          "fen": "8/8/8/8/5P2/1k6/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-2",
+          "fen": "8/8/8/8/6P1/2k5/8/2K5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-3",
+          "fen": "8/8/8/8/7P/3k4/8/3K4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-4",
+          "fen": "8/8/8/8/3P4/7k/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-5",
+          "fen": "8/8/8/8/P7/4k3/8/4K3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-6",
+          "fen": "8/8/8/8/1P6/5k2/8/5K2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-7",
+          "fen": "8/8/8/8/2P5/6k1/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-3-side-to-move-matters-variant-8",
+          "fen": "8/8/8/8/4P3/1k6/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        }
+      ]
+    },
+    {
+      "id": "level-4-build-the-square-quickly",
+      "name": "Level 4 \u2014 Build the Square Quickly",
+      "techniqueSummary": "Apply the same square-rule check to a pawn on an unfamiliar file and rank, quickly, without leaning on a memorized shape.",
+      "distinctnessNote": "A fresh file/rank (c6, closer to promotion, with the defending king in the far corner) so the skill being tested is re-deriving the square on sight, not recalling Levels 1-2\u2019s geometry.",
+      "startFen": "7K/8/2P5/8/8/8/8/6k1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "7K/8/2P5/8/8/8/8/6k1 w - - 0 1",
+          "fenAfter": "7K/2P5/8/8/8/8/8/6k1 b - - 0 1",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Same rule, a different spot on the board: this pawn needs 2 moves to queen, and the king is 7 moves away \u2014 still too far. Same answer, even though nothing else here looks the same. Play c7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf2",
+          "moveUci": "g1f2",
+          "fenBefore": "7K/2P5/8/8/8/8/8/6k1 b - - 0 1",
+          "fenAfter": "7K/2P5/8/8/8/8/5k2/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "7K/2P5/8/8/8/8/5k2/8 w - - 1 2",
+          "fenAfter": "2Q4K/8/8/8/8/8/5k2/8 b - - 0 2",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "coachText": "It queens \u2014 this was decided from the very first move. Play c8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-4-build-the-square-quickly-variant-1",
+          "fen": "5K2/8/P7/8/8/8/8/4k3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-2",
+          "fen": "6K1/8/1P6/8/8/8/8/5k2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-3",
+          "fen": "K7/8/5P2/8/8/8/8/1k6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-4",
+          "fen": "1K6/8/6P1/8/8/8/8/2k5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-5",
+          "fen": "2K5/8/7P/8/8/8/8/3k4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-6",
+          "fen": "7K/8/2P5/8/8/8/8/7k w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-7",
+          "fen": "7K/8/2P5/8/8/8/8/5k2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-4-build-the-square-quickly-variant-8",
+          "fen": "7K/8/2P5/8/8/8/6k1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "level-5-the-double-step-exception",
+      "name": "Level 5 \u2014 The Double-Step Exception",
+      "techniqueSummary": "A pawn still on its own 2nd rank can jump two squares on its first move \u2014 that extra tempo shifts where the near edge of the square actually is.",
+      "distinctnessNote": "Verified directly against the tablebase: from this exact position, the double-step g2-g4 is the ONLY move that wins (g2-g3 alone only draws, and no king move wins either) \u2014 isolating the double-step tempo as the deciding factor, not just A contributing factor.",
+      "startFen": "K7/8/8/8/k7/8/6P1/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "g4",
+          "moveUci": "g2g4",
+          "fenBefore": "K7/8/8/8/k7/8/6P1/8 w - - 0 1",
+          "fenAfter": "K7/8/8/8/k5P1/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "g2g4"
+          ],
+          "coachText": "This pawn hasn't moved yet, so its very first move can jump two squares instead of one \u2014 like getting a free extra move. If it could only move one square at a time, the king would catch it. That jump is the only reason it wins. Play g4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a4b5",
+          "fenBefore": "K7/8/8/8/k5P1/8/8/8 b - - 0 1",
+          "fenAfter": "K7/8/8/1k6/6P1/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "g5",
+          "moveUci": "g4g5",
+          "fenBefore": "K7/8/8/1k6/6P1/8/8/8 w - - 1 2",
+          "fenAfter": "K7/8/8/1k4P1/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "g4g5"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 3 more moves to become a queen \u2014 the king never catches up. Play g5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "K7/8/8/1k4P1/8/8/8/8 b - - 0 2",
+          "fenAfter": "K7/8/8/2k3P1/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "K7/8/8/2k3P1/8/8/8/8 w - - 1 3",
+          "fenAfter": "K7/8/6P1/2k5/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play g6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "K7/8/6P1/2k5/8/8/8/8 b - - 0 3",
+          "fenAfter": "K7/8/6P1/8/3k4/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "K7/8/6P1/8/3k4/8/8/8 w - - 1 4",
+          "fenAfter": "K7/6P1/8/8/3k4/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play g7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "K7/6P1/8/8/3k4/8/8/8 b - - 0 4",
+          "fenAfter": "K7/6P1/8/8/8/4k3/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "K7/6P1/8/8/8/4k3/8/8 w - - 1 5",
+          "fenAfter": "K5Q1/8/8/8/8/4k3/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "It queens \u2014 this was decided from the very first move. Play g8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-5-the-double-step-exception-variant-1",
+          "fen": "1K6/8/8/8/1k6/8/7P/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-2",
+          "fen": "7K/8/8/8/7k/8/1P6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-3",
+          "fen": "6K1/8/8/8/6k1/8/P7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-4",
+          "fen": "K7/8/8/k7/8/8/6P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-5",
+          "fen": "K7/8/8/8/8/k7/6P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-6",
+          "fen": "K7/8/k7/8/8/8/6P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-7",
+          "fen": "K7/8/8/8/8/8/k5P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "level-5-the-double-step-exception-variant-8",
+          "fen": "1K6/8/8/1k6/8/8/7P/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-+1+nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "level-6-king-approaching-diagonally",
+      "name": "Level 6 \u2014 King Approaching Diagonally",
+      "techniqueSummary": "A king moves diagonally at the same speed as it moves in a straight line \u2014 counting file-distance and rank-distance separately and adding them understates how fast it can actually arrive.",
+      "distinctnessNote": "A position where naively adding file-distance and rank-distance (3) suggests the king is too slow, but the correct diagonal (Chebyshev) distance is 2 \u2014 exactly enough \u2014 so the tablebase-verified result is a draw despite looking lost for the defender at a glance.",
+      "startFen": "8/3k4/5P2/8/8/8/8/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/3k4/5P2/8/8/8/8/7K w - - 0 1",
+          "fenAfter": "8/3k1P2/8/8/8/8/8/7K b - - 0 1",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "Careful here \u2014 a king moving diagonally covers a row and a column at the same time, so it is faster than it looks. Counting sideways-then-down separately makes the king look 3 moves away, more than this pawn's square allows. But moving diagonally, it only needs 2 moves \u2014 just enough to get in. Play f7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3k1P2/8/8/8/8/8/7K b - - 0 1",
+          "fenAfter": "8/4kP2/8/8/8/8/8/7K w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "f8=Q+",
+          "moveUci": "f7f8q",
+          "fenBefore": "8/4kP2/8/8/8/8/8/7K w - - 1 2",
+          "fenAfter": "5Q2/4k3/8/8/8/8/8/7K b - - 0 2",
+          "acceptedMoves": [
+            "f7f8q"
+          ],
+          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play f8=Q+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kxf8",
+          "moveUci": "e7f8",
+          "fenBefore": "5Q2/4k3/8/8/8/8/8/7K b - - 0 2",
+          "fenAfter": "5k2/8/8/8/8/8/8/7K w - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-6-king-approaching-diagonally-variant-1",
+          "fen": "8/k7/2P5/8/8/8/8/4K3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-2",
+          "fen": "8/1k6/3P4/8/8/8/8/5K2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-3",
+          "fen": "8/2k5/4P3/8/8/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-4",
+          "fen": "8/4k3/2P5/8/8/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-5",
+          "fen": "8/5k2/3P4/8/8/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-6",
+          "fen": "8/6k1/4P3/8/8/8/8/2K5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+2"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-7",
+          "fen": "8/7k/5P2/8/8/8/8/3K4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "mirror-files+shift-+3"
+        },
+        {
+          "id": "level-6-king-approaching-diagonally-variant-8",
+          "fen": "3k4/8/5P2/8/8/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "draw",
+          "transform": "nudge-bk-0,1"
+        }
+      ]
+    },
+    {
+      "id": "level-7-square-rule-in-a-real-pawn-ending",
+      "name": "Level 7 \u2014 Square Rule in a Real Pawn Ending",
+      "techniqueSummary": "A fuller-looking pawn ending can still come down to nothing but the square rule \u2014 an extra piece on the board doesn\u2019t always change what decides the result.",
+      "distinctnessNote": "Adds a second White pawn (a2) that never leaves its square and plays no part in the race \u2014 verified by confirming the position\u2019s category is identical to the same king race without it, so the extra piece is provably inert, not just visually incidental.",
+      "startFen": "8/k7/8/4P3/8/8/P6K/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "8/k7/8/4P3/8/8/P6K/8 w - - 0 1",
+          "fenAfter": "8/k7/4P3/8/8/8/P6K/8 b - - 0 1",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "coachText": "There's an extra pawn sitting on the board now, but ignore it \u2014 it never moves and has nothing to do with this race. This pawn still needs 3 moves to queen, and the king is 4 moves away \u2014 too far to catch it. Play e6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "a7b6",
+          "fenBefore": "8/k7/4P3/8/8/8/P6K/8 b - - 0 1",
+          "fenAfter": "8/8/1k2P3/8/8/8/P6K/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/1k2P3/8/8/8/P6K/8 w - - 1 2",
+          "fenAfter": "8/4P3/1k6/8/8/8/P6K/8 b - - 0 2",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b6c5",
+          "fenBefore": "8/4P3/1k6/8/8/8/P6K/8 b - - 0 2",
+          "fenAfter": "8/4P3/8/2k5/8/8/P6K/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "e8=Q",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/4P3/8/2k5/8/8/P6K/8 w - - 1 3",
+          "fenAfter": "4Q3/8/8/2k5/8/8/P6K/8 b - - 0 3",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-1",
+          "fen": "8/7k/8/3P4/8/8/K6P/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-2",
+          "fen": "8/1k6/8/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-3",
+          "fen": "k7/8/8/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-4",
+          "fen": "8/8/k7/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-1"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-5",
+          "fen": "1k6/8/8/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,1"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-6",
+          "fen": "8/8/1k6/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,-1"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-7",
+          "fen": "8/2k5/8/4P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-2,0"
+        },
+        {
+          "id": "level-7-square-rule-in-a-real-pawn-ending-variant-8",
+          "fen": "8/8/8/k3P3/8/8/P6K/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        }
+      ]
+    },
+    {
+      "id": "level-8-final-test-can-the-king-catch-it",
+      "name": "Level 8 \u2014 Final Test: Can the King Catch It?",
+      "techniqueSummary": "Work out the square before playing \u2014 no hint here about whether the pawn queens or the king catches it.",
+      "distinctnessNote": "Another tempo-exact flip (d5 pawn, king on e4, directly in front of the pawn's path): White to move queens, Black to move draws \u2014 verified so the immediate push itself is the winning try (no detour needed), then shipped as a Line plus a hand-added side-to-move-flipped Variant so Practice mode genuinely mixes both outcomes from one position, matching the brief\u2019s \"final exam\" framing.",
+      "startFen": "8/8/8/3P4/4k3/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/8/3P4/4k3/8/8/K7 w - - 0 1",
+          "fenAfter": "8/8/3P4/8/4k3/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "Last level, no hints. Before you move, work it out yourself: how many moves does this pawn need to queen, how many does the king need to catch it, and whose move is it right now? Play d6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e4f3",
+          "fenBefore": "8/8/3P4/8/4k3/8/8/K7 b - - 0 1",
+          "fenAfter": "8/8/3P4/8/8/5k2/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/3P4/8/8/5k2/8/K7 w - - 1 2",
+          "fenAfter": "8/3P4/8/8/8/5k2/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play d7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "f3e2",
+          "fenBefore": "8/3P4/8/8/8/5k2/8/K7 b - - 0 2",
+          "fenAfter": "8/3P4/8/8/8/8/4k3/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3P4/8/8/8/8/4k3/K7 w - - 1 3",
+          "fenAfter": "3Q4/8/8/8/8/8/4k3/K7 b - - 0 3",
+          "acceptedMoves": [
+            "d7d8q"
+          ],
+          "coachText": "It queens! The count was right \u2014 with White to move, the king was one move too slow. Swap whose move it is in this exact spot and the king catches it instead. That's how close this one was. Play d8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": [
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-flip",
+          "fen": "8/8/8/3P4/4k3/8/8/K7 b - - 0 1",
+          "sideToMove": "black",
+          "expectedResult": "draw",
+          "transform": "side-to-move-flip"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-1",
+          "fen": "8/8/8/4P3/5k2/8/8/1K6 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-2",
+          "fen": "8/8/8/5P2/6k1/8/8/2K5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-3",
+          "fen": "8/8/8/6P1/7k/8/8/3K4 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-4",
+          "fen": "8/8/8/4P3/3k4/8/8/7K w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-5",
+          "fen": "8/8/8/1P6/k7/8/8/4K3 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-6",
+          "fen": "8/8/8/2P5/1k6/8/8/5K2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-7",
+          "fen": "8/8/8/3P4/2k5/8/8/6K1 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-8-final-test-can-the-king-catch-it-variant-8",
+          "fen": "8/8/8/3P4/5k2/8/8/K7 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-1,0"
+        }
+      ]
+    }
+  ]
 }

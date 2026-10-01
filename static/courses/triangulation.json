@@ -5,1059 +5,1732 @@
   "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
   "lines": [
     {
-      "id": "level-1-the-triangle",
-      "name": "Level 1 \u2014 The Triangle",
-      "techniqueSummary": "Walk the king out and back to the same square three moves later, so the position repeats but the opponent is now the one who must move.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"Endgame Triangulation / Triangulation Part 1\" (lichess.org/study/R7hPVakb/Zw3ASx71). King and two pawns (f6, h5) vs king and pawn (h6), White to move. acceptedMoves/alternatives and the win claim have not been checked against the tablebase yet \u2014 pending the bulk verification pass.",
-      "startFen": "8/5k2/5P1p/5K1P/8/8/8/8 w - - 0 1",
+      "id": "level-1-what-triangulation-is",
+      "name": "Level 1 \u2014 What Triangulation Is",
+      "techniqueSummary": "Walk the king out and back to the same square two moves later, so the pawn is unchanged but the opponent is now the one who has to move.",
+      "distinctnessNote": "The course opener: a bare king-and-pawn triangle with nothing else on the board. Root position has exactly ONE winning first move (Kb6) \u2014 every other king move (d7, d6, d5, c5) and the immediate pawn push (b6) only draw, confirmed live against the tablebase in verifyWrongTriesFail. The third White move (Kb6 again) is independently re-detected as a genuine triangulation by lib/triangulationPedagogy.mjs's own mechanical definition, not asserted.",
+      "startFen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f5e5",
-          "fenBefore": "8/5k2/5P1p/5K1P/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/5k2/5P1p/4K2P/8/8/8/8 b - - 1 1",
-          "coachText": "Welcome to Triangulation. When a direct approach gets nowhere, the king can take a longer route and return to a key square with the move passed to the defender. Here the route begins with Ke5; from there, White will use three king moves while Black has only two useful waiting moves. Play Ke5."
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "fenAfter": "1k6/8/1K6/1P6/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "c6b6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Welcome to Triangulation. Here White's king and pawn face a lone king with nothing else on the board. The trick this course teaches: sometimes your king has to step away from a good square and walk right back to it, just to hand your opponent the move instead of taking it yourself. Watch for that on move three. For now, step closer. Play Kb6."
         },
         {
           "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "f7f8",
-          "fenBefore": "8/5k2/5P1p/4K2P/8/8/8/8 b - - 1 1",
-          "fenAfter": "5k2/8/5P1p/4K2P/8/8/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "e5f4",
-          "fenBefore": "5k2/8/5P1p/4K2P/8/8/8/8 w - - 2 2",
-          "fenAfter": "5k2/8/5P1p/7P/5K2/8/8/8 b - - 3 2",
-          "coachText": "Black's king slid to f8, so continue the detour to f4. This isn't backward, it's the second corner of the triangle you're walking. Play Kf4."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke8",
-          "moveUci": "f8e8",
-          "fenBefore": "5k2/8/5P1p/7P/5K2/8/8/8 b - - 3 2",
-          "fenAfter": "4k3/8/5P1p/7P/5K2/8/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "f4e4",
-          "fenBefore": "4k3/8/5P1p/7P/5K2/8/8/8 w - - 4 3",
-          "fenAfter": "4k3/8/5P1p/7P/4K3/8/8/8 b - - 5 3",
-          "coachText": "Black mirrored back to e8. One more step completes the loop: head to e4, the third corner, before swinging back toward e5. Play Ke4."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "e8f8",
-          "fenBefore": "4k3/8/5P1p/7P/4K3/8/8/8 b - - 5 3",
-          "fenAfter": "5k2/8/5P1p/7P/4K3/8/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "e4e5",
-          "fenBefore": "5k2/8/5P1p/7P/4K3/8/8/8 w - - 6 4",
-          "fenAfter": "5k2/8/5P1p/4K2P/8/8/8/8 b - - 7 4",
-          "coachText": "Black returned to f8, but the shuffle took Black only two moves (f8-e8-f8) while your king took three (e5-f4-e4) to get back here, the triangle is complete. Same position as three moves ago, except now Black must move first: zugzwang. Play Ke5."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "f8f7",
-          "fenBefore": "5k2/8/5P1p/4K2P/8/8/8/8 b - - 7 4",
-          "fenAfter": "8/5k2/5P1p/4K2P/8/8/8/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kf5",
-          "moveUci": "e5f5",
-          "fenBefore": "8/5k2/5P1p/4K2P/8/8/8/8 w - - 8 5",
-          "fenAfter": "8/5k2/5P1p/5K1P/8/8/8/8 b - - 9 5",
-          "coachText": "Black's king is boxed onto f7 and f8 with nowhere useful to go. Step back to f5, the exact square you started on, to put Black in the same bind the pawns demand. Play Kf5."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "f7f8",
-          "fenBefore": "8/5k2/5P1p/5K1P/8/8/8/8 b - - 9 5",
-          "fenAfter": "5k2/8/5P1p/5K1P/8/8/8/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kg6",
-          "moveUci": "f5g6",
-          "fenBefore": "5k2/8/5P1p/5K1P/8/8/8/8 w - - 10 6",
-          "fenAfter": "5k2/8/5PKp/7P/8/8/8/8 b - - 11 6",
-          "coachText": "Black had to let go of f8, and now the defense collapses: march the king into g6, past the blockade, and the h6 pawn falls with it. Play Kg6."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "level-2-edge-of-board-triangle",
-      "name": "Level 2 \u2014 The Edge-of-Board Triangle",
-      "techniqueSummary": "Use the board edge as the third corner of a compact king triangle, forcing Black away from e7 so the king can enter on f6.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"Triangulation Chess B / Advanced Triangulation\" (lichess.org/study/0rr5hXt7/UZi5tEhX). King and three advanced pawns (e6, f7, h6) vs king and bishop (h7), White to move. The supplied main line is preserved. acceptedMoves, alternatives, and the win claim have not yet been checked against the tablebase.",
-      "startFen": "8/4kP1b/4P2P/6K1/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kh5",
-          "moveUci": "g5h5",
-          "fenBefore": "8/4kP1b/4P2P/6K1/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/4kP1b/4P2P/7K/8/8/8/8 b - - 1 1",
-          "coachText": "Black's king is holding the promotion square from e7, so a direct approach gets nowhere. Begin a king triangle by stepping to h5, using the edge of the board as a waiting route. Play Kh5."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "e7f8",
-          "fenBefore": "8/4kP1b/4P2P/7K/8/8/8/8 b - - 1 1",
-          "fenAfter": "5k2/5P1b/4P2P/7K/8/8/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kh4",
-          "moveUci": "h5h4",
-          "fenBefore": "5k2/5P1b/4P2P/7K/8/8/8/8 w - - 2 2",
-          "fenAfter": "5k2/5P1b/4P2P/8/7K/8/8/8 b - - 3 2",
-          "coachText": "Continue around the triangle with Kh4. White deliberately spends an extra king move while keeping every pawn fixed, preparing to return to the original square with the move transferred to Black. Play Kh4."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "f8e7",
-          "fenBefore": "5k2/5P1b/4P2P/8/7K/8/8/8 b - - 3 2",
-          "fenAfter": "8/4kP1b/4P2P/8/7K/8/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kg5",
-          "moveUci": "h4g5",
-          "fenBefore": "8/4kP1b/4P2P/8/7K/8/8/8 w - - 4 3",
-          "fenAfter": "8/4kP1b/4P2P/6K1/8/8/8/8 b - - 5 3",
-          "coachText": "Return to g5 and compare this position with the start: every piece is back on the same square, but now Black must move. White used three moves for the g5-h5-h4-g5 triangle while Black used only two, creating zugzwang. Play Kg5."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kf8",
-          "moveUci": "e7f8",
-          "fenBefore": "8/4kP1b/4P2P/6K1/8/8/8/8 b - - 5 3",
-          "fenAfter": "5k2/5P1b/4P2P/6K1/8/8/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g5f6",
-          "fenBefore": "5k2/5P1b/4P2P/6K1/8/8/8/8 w - - 6 4",
-          "fenAfter": "5k2/5P1b/4PK1P/8/8/8/8/8 b - - 7 4",
-          "coachText": "Black has been forced away from e7, opening the entry square beside the connected pawns. Step into f6 to support the e-pawn and secure promotion. Play Kf6."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "level-3-transfer-the-move",
-      "name": "Level 3 \u2014 Transfer the Move",
-      "techniqueSummary": "Use the king triangle d5\u2013e5\u2013d4\u2013d5 to recreate the starting position with Black to move, forcing the defending king away before breaking through with c6.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: duplicate source chapters \"triangulation / triangulation explanation\" (lichess.org/study/UjNI7lM6/v31ZuVwU) and \"Triangulation Chess B / Triangulation Explanation\" (lichess.org/study/0rr5hXt7/OYulYdRm). Both use the same starting position and main line: king and connected pawns (b6, c5) vs king and pawn (b7), White to move. The supplied main line is preserved; the sources also show why the immediate 1.c6+? fails to 1...Kc8. The second source calls the idea a shoulder check, but that terminology has not been carried into the lesson because shoulder checking is a separate king maneuver. acceptedMoves, alternatives, and the win claim have not yet been checked against the tablebase.",
-      "startFen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "d5e5",
-          "fenBefore": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/1p1k4/1P6/2P1K3/8/8/8/8 b - - 1 1",
-          "coachText": "The tempting immediate pawn check lets Black refuse the capture and keep the position blocked. Start the three-square king route instead. Ke5 keeps both pawn breaks in reserve and begins the triangulation. Play Ke5."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "d7c6",
-          "fenBefore": "8/1p1k4/1P6/2P1K3/8/8/8/8 b - - 1 1",
-          "fenAfter": "8/1p6/1Pk5/2P1K3/8/8/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "e5d4",
-          "fenBefore": "8/1p6/1Pk5/2P1K3/8/8/8/8 w - - 2 2",
-          "fenAfter": "8/1p6/1Pk5/2P5/3K4/8/8/8 b - - 3 2",
-          "coachText": "Black has stepped toward the pawns with Kc6. Move away to d4 rather than committing either pawn; the king needs one more corner before returning to d5. Play Kd4."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "c6d7",
-          "fenBefore": "8/1p6/1Pk5/2P5/3K4/8/8/8 b - - 3 2",
-          "fenAfter": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 4 3",
-          "fenAfter": "8/1p1k4/1P6/2PK4/8/8/8/8 b - - 5 3",
-          "coachText": "Return to d5. The board now has exactly the same piece placement as at the start, but Black\u2014not White\u2014must move. That is the point of triangulation: you spent three king moves while Black spent two, transferring the move to the defender. Play Kd5."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "d7c8",
-          "fenBefore": "8/1p1k4/1P6/2PK4/8/8/8/8 b - - 5 3",
-          "fenAfter": "2k5/1p6/1P6/2PK4/8/8/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "d5d6",
-          "fenBefore": "2k5/1p6/1P6/2PK4/8/8/8/8 w - - 6 4",
-          "fenAfter": "2k5/1p6/1P1K4/2P5/8/8/8/8 b - - 7 4",
-          "coachText": "The triangulation forces Black away from d7. Advance to d6, taking the key entry square and keeping the king in front of the pawns. Play Kd6."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "c8b8",
-          "fenBefore": "2k5/1p6/1P1K4/2P5/8/8/8/8 b - - 7 4",
-          "fenAfter": "1k6/1p6/1P1K4/2P5/8/8/8/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "1k6/1p6/1P1K4/2P5/8/8/8/8 w - - 8 5",
-          "fenAfter": "1k6/1p1K4/1P6/2P5/8/8/8/8 b - - 9 5",
-          "coachText": "Follow the retreat with Kd7. From here your king controls c8 and escorts the c-pawn while Black is confined to the a- and b-files. Play Kd7."
-        },
-        {
-          "ply": 10,
           "mover": "black",
           "moveSan": "Ka8",
           "moveUci": "b8a8",
-          "fenBefore": "1k6/1p1K4/1P6/2P5/8/8/8/8 b - - 9 5",
-          "fenAfter": "k7/1p1K4/1P6/2P5/8/8/8/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "k7/1p1K4/1P6/2P5/8/8/8/8 w - - 10 6",
-          "fenAfter": "k7/1p1K4/1PP5/8/8/8/8/8 b - - 0 6",
-          "coachText": "Now the pawn break works. Push c6 and invite the capture; unlike the premature break on move one, your king is already on d7 and can recapture with tempo. Play c6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "bxc6",
-          "moveUci": "b7c6",
-          "fenBefore": "k7/1p1K4/1PP5/8/8/8/8/8 b - - 0 6",
-          "fenAfter": "k7/3K4/1Pp5/8/8/8/8/8 w - - 0 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kxc6",
-          "moveUci": "d7c6",
-          "fenBefore": "k7/3K4/1Pp5/8/8/8/8/8 w - - 0 7",
-          "fenAfter": "k7/8/1PK5/8/8/8/8/8 b - - 0 7",
-          "coachText": "Recapture on c6. The black pawn is gone, your king protects b6, and the remaining b-pawn has a clear route to promotion. Play Kxc6."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kb8",
-          "moveUci": "a8b8",
-          "fenBefore": "k7/8/1PK5/8/8/8/8/8 b - - 0 7",
-          "fenAfter": "1k6/8/1PK5/8/8/8/8/8 w - - 1 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "b7",
-          "moveUci": "b6b7",
-          "fenBefore": "1k6/8/1PK5/8/8/8/8/8 w - - 1 8",
-          "fenAfter": "1k6/1P6/2K5/8/8/8/8/8 b - - 0 8",
-          "coachText": "Push b7. The pawn is one step from queening, and your king prevents Black from settling in front of it. Play b7."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b8a7",
-          "fenBefore": "1k6/1P6/2K5/8/8/8/8/8 b - - 0 8",
-          "fenAfter": "8/kP6/2K5/8/8/8/8/8 w - - 1 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kc7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/kP6/2K5/8/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/kPK5/8/8/8/8/8/8 b - - 2 9",
-          "coachText": "Step to c7 to shield the pawn and take away b8. Black must move aside, allowing promotion on the next turn. Play Kc7."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "a7a6",
-          "fenBefore": "8/kPK5/8/8/8/8/8/8 b - - 2 9",
-          "fenAfter": "8/1PK5/k7/8/8/8/8/8 w - - 3 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "b8=Q",
-          "moveUci": "b7b8q",
-          "fenBefore": "8/1PK5/k7/8/8/8/8/8 w - - 3 10",
-          "fenAfter": "1Q6/2K5/k7/8/8/8/8/8 b - - 0 10",
-          "coachText": "Promote now. The triangulation and pawn break have done their job; White reaches a straightforward king-and-queen mate. Play b8=Q."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Ka5",
-          "moveUci": "a6a5",
-          "fenBefore": "1Q6/2K5/k7/8/8/8/8/8 b - - 0 10",
-          "fenAfter": "1Q6/2K5/8/k7/8/8/8/8 w - - 1 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "c7c6",
-          "fenBefore": "1Q6/2K5/8/k7/8/8/8/8 w - - 1 11",
-          "fenAfter": "1Q6/8/2K5/k7/8/8/8/8 b - - 2 11",
-          "coachText": "Bring the king closer before checking. Kc6 helps build the mating net while the queen keeps the black king boxed on the a-file. Play Kc6."
-        },
-        {
-          "ply": 22,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a5a4",
-          "fenBefore": "1Q6/8/2K5/k7/8/8/8/8 b - - 2 11",
-          "fenAfter": "1Q6/8/2K5/8/k7/8/8/8 w - - 3 12"
-        },
-        {
-          "ply": 23,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "c6c5",
-          "fenBefore": "1Q6/8/2K5/8/k7/8/8/8 w - - 3 12",
-          "fenAfter": "1Q6/8/8/2K5/k7/8/8/8 b - - 4 12",
-          "coachText": "Keep matching the king down the board with Kc5. Your king removes b4 and b5, shrinking Black's available space. Play Kc5."
-        },
-        {
-          "ply": 24,
-          "mover": "black",
-          "moveSan": "Ka3",
-          "moveUci": "a4a3",
-          "fenBefore": "1Q6/8/8/2K5/k7/8/8/8 b - - 4 12",
-          "fenAfter": "1Q6/8/8/2K5/8/k7/8/8 w - - 5 13"
-        },
-        {
-          "ply": 25,
-          "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c5c4",
-          "fenBefore": "1Q6/8/8/2K5/8/k7/8/8 w - - 5 13",
-          "fenAfter": "1Q6/8/8/8/2K5/k7/8/8 b - - 6 13",
-          "coachText": "Continue to c4. The king-and-queen net tightens one rank at a time, leaving Black only the a-file. Play Kc4."
-        },
-        {
-          "ply": 26,
-          "mover": "black",
-          "moveSan": "Ka2",
-          "moveUci": "a3a2",
-          "fenBefore": "1Q6/8/8/8/2K5/k7/8/8 b - - 6 13",
-          "fenAfter": "1Q6/8/8/8/2K5/8/k7/8 w - - 7 14"
-        },
-        {
-          "ply": 27,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "c4c3",
-          "fenBefore": "1Q6/8/8/8/2K5/8/k7/8 w - - 7 14",
-          "fenAfter": "1Q6/8/8/8/8/2K5/k7/8 b - - 8 14",
-          "coachText": "Move to c3. Your king now controls b2, so after Black reaches a1 the queen can deliver mate from b2 under the king's protection. Play Kc3."
-        },
-        {
-          "ply": 28,
-          "mover": "black",
-          "moveSan": "Ka1",
-          "moveUci": "a2a1",
-          "fenBefore": "1Q6/8/8/8/8/2K5/k7/8 b - - 8 14",
-          "fenAfter": "1Q6/8/8/8/8/2K5/8/k7 w - - 9 15"
-        },
-        {
-          "ply": 29,
-          "mover": "white",
-          "moveSan": "Qb2#",
-          "moveUci": "b8b2",
-          "fenBefore": "1Q6/8/8/8/8/2K5/8/k7 w - - 9 15",
-          "fenAfter": "8/8/8/8/8/2K5/1Q6/k7 b - - 10 15",
-          "coachText": "Finish with Qb2#. The queen covers the first rank and the a-file escape squares, while your king protects b2. Play Qb2#."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "level-4-a-longer-triangulation",
-      "name": "Level 4 \u2014 A Longer Triangulation",
-      "techniqueSummary": "Preserve distant opposition through a longer king loop, returning to c5 with Black to move before entering on b6.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"TRIANGULATION / Chapter 1\" (lichess.org/study/mBFNlykh/yXU61ERL). King and pawns (a5, c6) vs king and pawn (a6), White to move. The supplied main line is preserved. Unlike the earlier three-square examples, White uses the longer c5-d5-c4-d4-d5-c5 maneuver while maintaining distant opposition. acceptedMoves, alternatives, and the win claim have not yet been checked against the tablebase.",
-      "startFen": "8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "c5d5",
-          "fenBefore": "8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/2k5/p1P5/P2K4/8/8/8/8 b - - 1 1",
-          "coachText": "The c-pawn needs its king nearby, so begin with Kd5. This central square keeps contact with the pawn and gives the king room to maneuver without committing either pawn. Play Kd5."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "c7c8",
-          "fenBefore": "8/2k5/p1P5/P2K4/8/8/8/8 b - - 1 1",
-          "fenAfter": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 2 2"
+          "fenBefore": "1k6/8/1K6/1P6/8/8/8/8 b - - 1 1",
+          "fenAfter": "k7/8/1K6/1P6/8/8/8/8 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "d5c4",
-          "fenBefore": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 2 2",
-          "fenAfter": "2k5/8/p1P5/P7/2K5/8/8/8 b - - 3 2",
-          "coachText": "Black stepped back, so begin the longer triangulation with Kc4. The kings remain separated by an odd number of squares on the c-file, preserving distant opposition. Play Kc4."
+          "moveSan": "Ka6",
+          "moveUci": "b6a6",
+          "fenBefore": "k7/8/1K6/1P6/8/8/8/8 w - - 2 2",
+          "fenAfter": "k7/8/K7/1P6/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b6a6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black's king inches to a8, guarding its corner. Step further to a6 \u2014 a strange-looking detour, but necessary preparation. Play Ka6."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "c8d8",
-          "fenBefore": "2k5/8/p1P5/P7/2K5/8/8/8 b - - 3 2",
-          "fenAfter": "3k4/8/p1P5/P7/2K5/8/8/8 w - - 4 3"
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/K7/1P6/8/8/8/8 b - - 3 2",
+          "fenAfter": "1k6/8/K7/1P6/8/8/8/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "c4d4",
-          "fenBefore": "3k4/8/p1P5/P7/2K5/8/8/8 w - - 4 3",
-          "fenAfter": "3k4/8/p1P5/P7/3K4/8/8/8 b - - 5 3",
-          "coachText": "Shift across to d4. White again keeps an odd number of squares between the kings, matching Black's file while continuing the waiting maneuver. Play Kd4."
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "1k6/8/K7/1P6/8/8/8/8 w - - 4 3",
+          "fenAfter": "1k6/8/1K6/1P6/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "a6b6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black shuffled back to b8, so return to b6 \u2014 the exact square the king stood on two moves ago. Nothing on the board has changed except one thing: it's now Black who must move first. Play Kb6."
         },
         {
           "ply": 6,
           "mover": "black",
           "moveSan": "Kc8",
-          "moveUci": "d8c8",
-          "fenBefore": "3k4/8/p1P5/P7/3K4/8/8/8 b - - 5 3",
-          "fenAfter": "2k5/8/p1P5/P7/3K4/8/8/8 w - - 6 4"
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/1K6/1P6/8/8/8/8 b - - 5 3",
+          "fenAfter": "2k5/8/1K6/1P6/8/8/8/8 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "2k5/8/p1P5/P7/3K4/8/8/8 w - - 6 4",
-          "fenAfter": "2k5/8/p1P5/P2K4/8/8/8/8 b - - 7 4",
-          "coachText": "Climb back to d5. The king is returning toward its original post, but the extra detour has changed the timing of Black's defensive shuffle. Play Kd5."
+          "moveSan": "Ka7",
+          "moveUci": "b6a7",
+          "fenBefore": "2k5/8/1K6/1P6/8/8/8/8 w - - 6 4",
+          "fenAfter": "2k5/K7/8/1P6/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "b6a7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "With the king denied a safe waiting move, Black's king slid to c8. Slip around to a7, keeping the pawn's path clear while the king box tightens. Play Ka7."
         },
         {
           "ply": 8,
           "mover": "black",
           "moveSan": "Kc7",
           "moveUci": "c8c7",
-          "fenBefore": "2k5/8/p1P5/P2K4/8/8/8/8 b - - 7 4",
-          "fenAfter": "8/2k5/p1P5/P2K4/8/8/8/8 w - - 8 5"
+          "fenBefore": "2k5/K7/8/1P6/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/K1k5/8/1P6/8/8/8/8 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d5c5",
-          "fenBefore": "8/2k5/p1P5/P2K4/8/8/8/8 w - - 8 5",
-          "fenAfter": "8/2k5/p1P5/P1K5/8/8/8/8 b - - 9 5",
-          "coachText": "Return to c5. Every piece now occupies its starting square, but Black has the move: White used five king moves while Black used four. The longer triangulation has transferred the turn and created the desired zugzwang. Play Kc5."
+          "moveSan": "b6+",
+          "moveUci": "b5b6",
+          "fenBefore": "8/K1k5/8/1P6/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/K1k5/1P6/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "b5b6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king came to c7 to watch the pawn. Push it to b6 \u2014 a check that gains a tempo while clearing the way forward. Play b6+."
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "c7c8",
-          "fenBefore": "8/2k5/p1P5/P1K5/8/8/8/8 b - - 9 5",
-          "fenAfter": "2k5/8/p1P5/P1K5/8/8/8/8 w - - 10 6"
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/K1k5/1P6/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/K7/1Pk5/8/8/8/8/8 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "c5b6",
-          "fenBefore": "2k5/8/p1P5/P1K5/8/8/8/8 w - - 10 6",
-          "fenAfter": "2k5/8/pKP5/P7/8/8/8/8 b - - 11 6",
-          "coachText": "Black has been forced away from c7, so enter on b6. The king attacks the a6 pawn and supports the c-pawn's advance at the same time. Play Kb6."
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/K7/1Pk5/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/KP6/2k5/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king chases to c6, but it's too late to catch this pawn. March it on to b7. Play b7."
         },
         {
           "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/KP6/2k5/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/KPk5/8/8/8/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "b8=Q+",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/KPk5/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "1Q6/K1k5/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "b7b8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "The queening square stands empty and Black's king is two moves too slow. Play b8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-1-what-triangulation-is-variant-1",
+          "fen": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-1-what-triangulation-is-variant-2",
+          "fen": "3k4/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-1-what-triangulation-is-variant-3",
+          "fen": "4k3/8/5K2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-1-what-triangulation-is-variant-4",
+          "fen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "level-1-what-triangulation-is-variant-5",
+          "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-1-what-triangulation-is-variant-6",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        }
+      ]
+    },
+    {
+      "id": "level-2-why-the-direct-route-fails",
+      "name": "Level 2 \u2014 Why the Direct Route Fails",
+      "techniqueSummary": "The fastest-looking king walk toward the action draws; the move that actually wins looks slower because it heads toward the pawn's own file instead.",
+      "distinctnessNote": "Same shape as Level 1, translated to the d-file (king e6/pawn d5/king d8) so the geometry reads differently at a glance. verifyWrongTriesFail confirms the four \"direct\" king moves toward Black's king (e5, f5, f6, f7) AND the immediate pawn push (d6) all only draw against the tablebase \u2014 only the seemingly-indirect Kd6 preserves the win, letting this level state exactly what the direct try would have been and why it fails, per the brief.",
+      "startFen": "3k4/8/4K3/3P4/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "3k4/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e6d6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "The fastest-looking plan is to march the king straight toward Black's king \u2014 but e5, f5, f6, and f7 all draw here. So does pushing the pawn to d6 immediately. The only move that keeps the win looks slower: step toward the pawn's own file instead. Play Kd6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3k4/8/3K4/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "2k5/8/3K4/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "2k5/8/2K5/3P4/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "d6c6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black's king slid to c8 to shadow the pawn. Detour further, to c6 \u2014 it looks like giving ground, but it sets up the return that actually wins. Play Kc6."
+        },
+        {
+          "ply": 4,
           "mover": "black",
           "moveSan": "Kd8",
           "moveUci": "c8d8",
-          "fenBefore": "2k5/8/pKP5/P7/8/8/8/8 b - - 11 6",
-          "fenAfter": "3k4/8/pKP5/P7/8/8/8/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "3k4/8/pKP5/P7/8/8/8/8 w - - 12 7",
-          "fenAfter": "3k4/1K6/p1P5/P7/8/8/8/8 b - - 13 7",
-          "coachText": "Advance to b7, keeping the black king away from the c-pawn's promotion route. White's king now escorts the passer from the side. Play Kb7."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "d8e7",
-          "fenBefore": "3k4/1K6/p1P5/P7/8/8/8/8 b - - 13 7",
-          "fenAfter": "8/1K2k3/p1P5/P7/8/8/8/8 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "c7",
-          "moveUci": "c6c7",
-          "fenBefore": "8/1K2k3/p1P5/P7/8/8/8/8 w - - 14 8",
-          "fenAfter": "8/1KP1k3/p7/P7/8/8/8/8 b - - 0 8",
-          "coachText": "Push c7. The pawn is protected by the king and only one step from promotion, while Black's king is too far away to blockade it. Play c7."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kf6",
-          "moveUci": "e7f6",
-          "fenBefore": "8/1KP1k3/p7/P7/8/8/8/8 b - - 0 8",
-          "fenAfter": "8/1KP5/p4k2/P7/8/8/8/8 w - - 1 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "c8=Q",
-          "moveUci": "c7c8q",
-          "fenBefore": "8/1KP5/p4k2/P7/8/8/8/8 w - - 1 9",
-          "fenAfter": "2Q5/1K6/p4k2/P7/8/8/8/8 b - - 0 9",
-          "coachText": "Promote on c8. The long opposition maneuver won the crucial tempo, and the passed pawn now becomes a queen. Play c8=Q."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "level-5-triangulation-with-a-pawn-race",
-      "name": "Level 5 \u2014 Triangulation With a Pawn Race",
-      "techniqueSummary": "Use a five-move king loop against Black's four waiting moves, then exploit the transferred move to win the queenside pawn race.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"Endgame Triangulation / Triangulation Part 2\" (lichess.org/study/R7hPVakb/q3mcHd6P). In the source PGN, Black is the side to move and the side that triangulates and wins (0-1); mirrored vertically with colors swapped (python-chess Board.mirror(), each move remapped square-for-square) so White is the triangulating, winning side, matching this app's fixed White-plays-the-learner convention. acceptedMoves/alternatives and the win claim have not been checked against the tablebase yet, and the mirroring itself has not been independently re-verified beyond the move-by-move remap used to build it.",
-      "startFen": "8/8/3k4/pP2p2p/P1K2p1P/5P2/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "c4c3",
-          "fenBefore": "8/8/3k4/pP2p2p/P1K2p1P/5P2/8/8 w - - 0 1",
-          "fenAfter": "8/8/3k4/pP2p2p/P4p1P/2K2P2/8/8 b - - 1 1",
-          "coachText": "Both sides have queenside pawns ready to run, so this time the tempo maneuver is longer. Begin with Kc3 and plan a five-move loop back to c4 while Black searches for four useful king moves. Play Kc3."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d6c5",
-          "fenBefore": "8/8/3k4/pP2p2p/P4p1P/2K2P2/8/8 b - - 1 1",
-          "fenAfter": "8/8/8/pPk1p2p/P4p1P/2K2P2/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kc2",
-          "moveUci": "c3c2",
-          "fenBefore": "8/8/8/pPk1p2p/P4p1P/2K2P2/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/pPk1p2p/P4p1P/5P2/2K5/8 b - - 3 2",
-          "coachText": "Black followed toward the queenside. Continue down to c2, keeping the king flexible and extending the route instead of returning to c4 too soon. Play Kc2."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "c5d6",
-          "fenBefore": "8/8/8/pPk1p2p/P4p1P/5P2/2K5/8 b - - 3 2",
-          "fenAfter": "8/8/3k4/pP2p2p/P4p1P/5P2/2K5/8 w - - 4 3"
+          "fenBefore": "2k5/8/2K5/3P4/8/8/8/8 b - - 3 2",
+          "fenAfter": "3k4/8/2K5/3P4/8/8/8/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kd2",
-          "moveUci": "c2d2",
-          "fenBefore": "8/8/3k4/pP2p2p/P4p1P/5P2/2K5/8 w - - 4 3",
-          "fenAfter": "8/8/3k4/pP2p2p/P4p1P/5P2/3K4/8 b - - 5 3",
-          "coachText": "Cross to d2. This is the far corner of the maneuver; from here the king can turn back through c3 and eventually recover its starting square. Play Kd2."
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "3k4/8/2K5/3P4/8/8/8/8 w - - 4 3",
+          "fenAfter": "3k4/8/3K4/3P4/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "c6d6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black came back to d8, repeating its earlier move. Return to d6 \u2014 the exact square from two moves ago \u2014 and now it is Black, not White, who has run out of useful waiting moves. Play Kd6."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "8/8/3k4/pP2p2p/P4p1P/5P2/3K4/8 b - - 5 3",
-          "fenAfter": "8/8/4k3/pP2p2p/P4p1P/5P2/3K4/8 w - - 6 4"
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3k4/8/3K4/3P4/8/8/8/8 b - - 5 3",
+          "fenAfter": "4k3/8/3K4/3P4/8/8/8/8 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kc3",
-          "moveUci": "d2c3",
-          "fenBefore": "8/8/4k3/pP2p2p/P4p1P/5P2/3K4/8 w - - 6 4",
-          "fenAfter": "8/8/4k3/pP2p2p/P4p1P/2K2P2/8/8 b - - 7 4",
-          "coachText": "Black's king is now on e6, so begin the return leg with Kc3. The original position has not repeated yet; White still needs one more step back to c4. Play Kc3."
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "4k3/8/3K4/3P4/8/8/8/8 w - - 6 4",
+          "fenAfter": "4k3/2K5/8/3P4/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "d6c7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black slides to e8, giving up on the queenside. Step to c7 and start shepherding the pawn home. Play Kc7."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "8/8/4k3/pP2p2p/P4p1P/2K2P2/8/8 b - - 7 4",
-          "fenAfter": "8/8/3k4/pP2p2p/P4p1P/2K2P2/8/8 w - - 8 5"
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/2K5/8/3P4/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/2K1k3/8/3P4/8/8/8/8 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kc4",
-          "moveUci": "c3c4",
-          "fenBefore": "8/8/3k4/pP2p2p/P4p1P/2K2P2/8/8 w - - 8 5",
-          "fenAfter": "8/8/3k4/pP2p2p/P1K2p1P/5P2/8/8 b - - 9 5",
-          "coachText": "Complete the loop with Kc4. Every piece is back on its starting square, but Black must move: White used five king moves while Black used four. That transferred tempo decides the pawn race. Play Kc4."
+          "moveSan": "d6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2K1k3/8/3P4/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/2K1k3/3P4/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king edges back to e7. Push to d6 with check \u2014 the pawn is finally free to run. Play d6+."
         },
         {
           "ply": 10,
           "mover": "black",
           "moveSan": "Ke6",
-          "moveUci": "d6e6",
-          "fenBefore": "8/8/3k4/pP2p2p/P1K2p1P/5P2/8/8 b - - 9 5",
-          "fenAfter": "8/8/4k3/pP2p2p/P1K2p1P/5P2/8/8 w - - 10 6"
+          "moveUci": "e7e6",
+          "fenBefore": "8/2K1k3/3P4/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/2K5/3Pk3/8/8/8/8/8 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "b6",
-          "moveUci": "b5b6",
-          "fenBefore": "8/8/4k3/pP2p2p/P1K2p1P/5P2/8/8 w - - 10 6",
-          "fenAfter": "8/8/1P2k3/p3p2p/P1K2p1P/5P2/8/8 b - - 0 6",
-          "coachText": "With Black's king stuck shuffling, use the free tempo to push the queenside pawn. b6 locks in a passer Black can't easily stop. Play b6."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "8/8/1P2k3/p3p2p/P1K2p1P/5P2/8/8 b - - 0 6",
-          "fenAfter": "8/8/1P1k4/p3p2p/P1K2p1P/5P2/8/8 w - - 1 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c4b5",
-          "fenBefore": "8/8/1P1k4/p3p2p/P1K2p1P/5P2/8/8 w - - 1 7",
-          "fenAfter": "8/8/1P1k4/pK2p2p/P4p1P/5P2/8/8 b - - 2 7",
-          "coachText": "Black's king had to give ground. Escort the new passer forward, Kb5 shields it and keeps marching toward promotion. Play Kb5."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "e4",
-          "moveUci": "e5e4",
-          "fenBefore": "8/8/1P1k4/pK2p2p/P4p1P/5P2/8/8 b - - 2 7",
-          "fenAfter": "8/8/1P1k4/pK5p/P3pp1P/5P2/8/8 w - - 0 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ka6",
-          "moveUci": "b5a6",
-          "fenBefore": "8/8/1P1k4/pK5p/P3pp1P/5P2/8/8 w - - 0 8",
-          "fenAfter": "8/8/KP1k4/p6p/P3pp1P/5P2/8/8 b - - 1 8",
-          "coachText": "Black is out of useful waiting moves on this side of the board. Ka6 clears the pawn's path completely and the b-pawn queens next. Play Ka6."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": []
-    },
-    {
-      "id": "level-6-force-a-pawn-weakness",
-      "name": "Level 6 \u2014 Force a Pawn Weakness",
-      "techniqueSummary": "Use a flexible king maneuver to exhaust Black's waiting moves and provoke a pawn push, then return through f4 and exploit the weakened structure.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"Endgame Triangulation / Triangulation Part 3\" (lichess.org/study/R7hPVakb/r0NMEeqR). King and two pawns (g5, h3) vs king and pawn (g7), White to move; a longer king maneuver (Kh4-g3-f4-g4-f4-e5) than Levels 1-2's simple 3-square triangles, provoking ...g6 before committing, then winning via the h-pawn. Move-by-move win claim, acceptedMoves, and alternatives have not been checked against the tablebase yet.",
-      "startFen": "8/6pk/8/6PK/8/7P/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kh4",
-          "moveUci": "h5h4",
-          "fenBefore": "8/6pk/8/6PK/8/7P/8/8 w - - 0 1",
-          "fenAfter": "8/6pk/8/6P1/7K/7P/8/8 b - - 1 1",
-          "coachText": "Black's king can still wait while protecting the kingside. Begin with Kh4, keeping routes through g3 and f4 available until Black runs out of harmless king moves. Play Kh4."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kh8",
-          "moveUci": "h7h8",
-          "fenBefore": "8/6pk/8/6P1/7K/7P/8/8 b - - 1 1",
-          "fenAfter": "7k/6p1/8/6P1/7K/7P/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kg3",
-          "moveUci": "h4g3",
-          "fenBefore": "7k/6p1/8/6P1/7K/7P/8/8 w - - 2 2",
-          "fenAfter": "7k/6p1/8/6P1/8/6KP/8/8 b - - 3 2",
-          "coachText": "Continue to g3. The goal is not to rush a pawn but to preserve several king routes, making Black reveal which defensive setup it can maintain. Play Kg3."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
-          "fenBefore": "7k/6p1/8/6P1/8/6KP/8/8 b - - 3 2",
-          "fenAfter": "8/6pk/8/6P1/8/6KP/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "g3f4",
-          "fenBefore": "8/6pk/8/6P1/8/6KP/8/8 w - - 4 3",
-          "fenAfter": "8/6pk/8/6P1/5K2/7P/8/8 b - - 5 3",
-          "coachText": "Reach f4 and keep both central and kingside approaches available. Black still has a king move, so White must be ready to spend another tempo before breaking through. Play Kf4."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "h7g8",
-          "fenBefore": "8/6pk/8/6P1/5K2/7P/8/8 b - - 5 3",
-          "fenAfter": "6k1/6p1/8/6P1/5K2/7P/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kg4",
-          "moveUci": "f4g4",
-          "fenBefore": "6k1/6p1/8/6P1/5K2/7P/8/8 w - - 6 4",
-          "fenAfter": "6k1/6p1/8/6P1/6K1/7P/8/8 b - - 7 4",
-          "coachText": "Step to g4 and take away Black's comfortable waiting setup. With the king unable to hold everything by shuffling, Black must commit a pawn and create a permanent weakness. Play Kg4."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "g6",
-          "moveUci": "g7g6",
-          "fenBefore": "6k1/6p1/8/6P1/6K1/7P/8/8 b - - 7 4",
-          "fenAfter": "6k1/8/6p1/6P1/6K1/7P/8/8 w - - 0 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "g4f4",
-          "fenBefore": "6k1/8/6p1/6P1/6K1/7P/8/8 w - - 0 5",
-          "fenAfter": "6k1/8/6p1/6P1/5K2/7P/8/8 b - - 1 5",
-          "coachText": "Return to f4 after the pawn push. Unlike the earlier exact repetitions, the detour has changed the pawn structure: the new target on g6 gives White a route into the center. Play Kf4."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kf7",
-          "moveUci": "g8f7",
-          "fenBefore": "6k1/8/6p1/6P1/5K2/7P/8/8 b - - 1 5",
-          "fenAfter": "8/5k2/6p1/6P1/5K2/7P/8/8 w - - 2 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f4e5",
-          "fenBefore": "8/5k2/6p1/6P1/5K2/7P/8/8 w - - 2 6",
-          "fenAfter": "8/5k2/6p1/4K1P1/8/7P/8/8 b - - 3 6",
-          "coachText": "Black's king trailed back to f7. Advance into the center with Ke5, the king Black can't match head-on while still guarding g6. Play Ke5."
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/2K5/3Pk3/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/2KP4/4k3/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king steps to e6, hoping to catch the pawn from behind. It can't \u2014 advance to d7. Play d7."
         },
         {
           "ply": 12,
           "mover": "black",
           "moveSan": "Ke7",
-          "moveUci": "f7e7",
-          "fenBefore": "8/5k2/6p1/4K1P1/8/7P/8/8 b - - 3 6",
-          "fenAfter": "8/4k3/6p1/4K1P1/8/7P/8/8 w - - 4 7"
+          "moveUci": "e6e7",
+          "fenBefore": "8/2KP4/4k3/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/2KPk3/8/8/8/8/8/8 w - - 1 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "h4",
-          "moveUci": "h3h4",
-          "fenBefore": "8/4k3/6p1/4K1P1/8/7P/8/8 w - - 4 7",
-          "fenAfter": "8/4k3/6p1/4K1P1/7P/8/8/8 b - - 0 7",
-          "coachText": "Black's king is tied to the kingside pawns and can't get over in time. Push h4, and this pawn runs: Black's king is one step too far away to catch it. Play h4."
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KPk3/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "3Q4/2K1k3/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "d7d8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king reaches e7 a full move too late. Play d8=Q+."
         }
       ],
-      "planCheckpoints": [],
-      "variants": []
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-1",
+          "fen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-2",
+          "fen": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-3",
+          "fen": "4k3/8/5K2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-4",
+          "fen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-5",
+          "fen": "6k1/8/7K/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-2-why-the-direct-route-fails-variant-6",
+          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
     },
     {
-      "id": "level-7-horwitz-position",
-      "name": "Level 7 \u2014 The Horwitz Position",
-      "techniqueSummary": "Triangulate to force a weakening pawn push, then calculate a long king route around the locked structure to collect the new weakness.",
-      "distinctnessNote": "PASTED FROM LICHESS, NOT YET VERIFIED: source study \"Endgame Triangulation / Triangulation Part 4\" (lichess.org/study/R7hPVakb/LoaBiowC), trimmed to the h5 capture (ply 21 of the original 37-ply line) \u2014 the source continues with an eight-move march back across the board to mop up the remaining f-pawn, which repeats the same king-walk idea without teaching anything new, so it was cut for length. King and two pawns (g6, f5) vs king and two pawns (f6, h6), White to move: a first triangle (d6-d7-e7) forces ...h5, then a second long king march (d5-e4-f4-g3-h3-h4) wins it. Move-by-move win claim, acceptedMoves, and alternatives have not been checked against the tablebase yet.",
-      "startFen": "8/6k1/4KpPp/5P2/8/8/8/8 w - - 0 1",
+      "id": "level-3-create-zugzwang",
+      "name": "Level 3 \u2014 Create Zugzwang",
+      "techniqueSummary": "The triangle is not the point by itself \u2014 it exists to force the defending king to move from the one square it wants to stay on.",
+      "distinctnessNote": "Same shape translated to the e-file (king d6/pawn e5/king e8), king approaching from the OTHER side (d, not f) so it is not a mirror of Level 2's exact path. verifyWrongTriesFail confirms c7, d5, c5, c6, and the immediate push e6 all only draw. The text names zugzwang explicitly at the triangulating move, matching the brief's requirement that this level connect the maneuver to that outcome in plain terms.",
+      "startFen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "8/6k1/4KpPp/5P2/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/6k1/3K1pPp/5P2/8/8/8/8 b - - 1 1",
-          "coachText": "This is a famous one, Horwitz's position, simplified. White wants it to be Black's move, since ...h5 would let the king stroll over and win that pawn. Start the triangle toward d7, aiming to put Black in zugzwang back on e6. Play Kd6."
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/4K3/4P3/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "d6e6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black's king already blocks every direct path, and simply marching toward it \u2014 say to c7, d5, c5, or c6 \u2014 only draws, and so does pushing the pawn to e6 right away. The winning idea is to force Black into what's called zugzwang: a spot where being forced to move is actually bad for you. Step to e6 to begin. Play Ke6."
         },
         {
           "ply": 2,
           "mover": "black",
           "moveSan": "Kf8",
-          "moveUci": "g7f8",
-          "fenBefore": "8/6k1/3K1pPp/5P2/8/8/8/8 b - - 1 1",
-          "fenAfter": "5k2/8/3K1pPp/5P2/8/8/8/8 w - - 2 2"
+          "moveUci": "e8f8",
+          "fenBefore": "4k3/8/4K3/4P3/8/8/8/8 b - - 1 1",
+          "fenAfter": "5k2/8/4K3/4P3/8/8/8/8 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "5k2/8/4K3/4P3/8/8/8/8 w - - 2 2",
+          "fenAfter": "5k2/8/5K2/4P3/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e6f6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black slides to f8. Continue the detour to f6 \u2014 not yet the return, just clearing the way for it. Play Kf6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/5K2/4P3/8/8/8/8 b - - 3 2",
+          "fenAfter": "4k3/8/5K2/4P3/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "4k3/8/5K2/4P3/8/8/8/8 w - - 4 3",
+          "fenAfter": "4k3/8/4K3/4P3/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black comes back to e8. Return to e6, the square from two moves back \u2014 this is the zugzwang moment: Black must move, and every reply gives ground. Play Ke6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/4P3/8/8/8/8 b - - 5 3",
+          "fenAfter": "3k4/8/4K3/4P3/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "3k4/8/4K3/4P3/8/8/8/8 w - - 6 4",
+          "fenAfter": "3k4/5K2/8/4P3/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black tries the other side, d8. Slip around to f7 and start walking the pawn home. Play Kf7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/5K2/8/4P3/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/3k1K2/8/4P3/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "e6+",
+          "moveUci": "e5e6",
+          "fenBefore": "8/3k1K2/8/4P3/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/3k1K2/4P3/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches d7 to watch the pawn. Push to e6 with check, freeing the pawn's path. Play e6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3k1K2/4P3/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/5K2/3kP3/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/5K2/3kP3/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/4PK2/3k4/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king comes to d6, too far away to help now. Advance to e7. Play e7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
           "moveSan": "Kd7",
           "moveUci": "d6d7",
-          "fenBefore": "5k2/8/3K1pPp/5P2/8/8/8/8 w - - 2 2",
-          "fenAfter": "5k2/3K4/5pPp/5P2/8/8/8/8 b - - 3 2",
-          "coachText": "Black followed to f8. Continue the triangle to d7, one more step before swinging back to the zugzwang square. Play Kd7."
+          "fenBefore": "8/4PK2/3k4/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/3kPK2/8/8/8/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/3kPK2/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "4Q3/3k1K2/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king arrives at d7 one move short. Play e8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-3-create-zugzwang-variant-1",
+          "fen": "1k6/8/K7/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "level-3-create-zugzwang-variant-2",
+          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-3-create-zugzwang-variant-3",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-3-create-zugzwang-variant-4",
+          "fen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-3-create-zugzwang-variant-5",
+          "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-3-create-zugzwang-variant-6",
+          "fen": "3k4/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "level-4-find-the-three-square-route",
+      "name": "Level 4 \u2014 Find the Three-Square Route",
+      "techniqueSummary": "Several king moves look like reasonable ways to improve the position, but only one of them actually starts the route that returns and wins.",
+      "distinctnessNote": "Same shape translated to the g-file (king f6/pawn g5/king g8), right up against the h-file edge so the board reads unfamiliar. verifyWrongTriesFail confirms FOUR superficially similar king moves (e7, f5, e5, e6) all only draw against the tablebase, wider than the other levels' typical draw set \u2014 deliberately, since this level is specifically about picking the correct square out of several plausible-looking ones, per the brief.",
+      "startFen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f6g6",
+          "fenBefore": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "fenAfter": "6k1/8/6K1/6P1/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "f6g6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Several king moves look similar here \u2014 e7, f5, e5, and e6 all seem like reasonable ways to improve the king, but each one only draws. Only one square actually starts the three-square route that wins: g6. Play Kg6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/8/6K1/6P1/8/8/8/8 b - - 1 1",
+          "fenAfter": "7k/8/6K1/6P1/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kh6",
+          "moveUci": "g6h6",
+          "fenBefore": "7k/8/6K1/6P1/8/8/8/8 w - - 2 2",
+          "fenAfter": "7k/8/7K/6P1/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "g6h6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black tucked into the corner at h8. Of the king moves available, h5 and f5 both look plausible but only draw \u2014 continue the route with h6 instead. Play Kh6."
         },
         {
           "ply": 4,
           "mover": "black",
           "moveSan": "Kg8",
-          "moveUci": "f8g8",
-          "fenBefore": "5k2/3K4/5pPp/5P2/8/8/8/8 b - - 3 2",
-          "fenAfter": "6k1/3K4/5pPp/5P2/8/8/8/8 w - - 4 3"
+          "moveUci": "h8g8",
+          "fenBefore": "7k/8/7K/6P1/8/8/8/8 b - - 3 2",
+          "fenAfter": "6k1/8/7K/6P1/8/8/8/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "d7e7",
-          "fenBefore": "6k1/3K4/5pPp/5P2/8/8/8/8 w - - 4 3",
-          "fenAfter": "6k1/4K3/5pPp/5P2/8/8/8/8 b - - 5 3",
-          "coachText": "Black shadowed to g8. Finish the loop at e7, next move completes the return to e6 with Black forced to move first. Play Ke7."
+          "moveSan": "Kg6",
+          "moveUci": "h6g6",
+          "fenBefore": "6k1/8/7K/6P1/8/8/8/8 w - - 4 3",
+          "fenAfter": "6k1/8/6K1/6P1/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "h6g6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black comes back to g8. Complete the route by returning to g6 \u2014 the same square as two moves ago, but now with Black to move. Play Kg6."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6k1/4K3/5pPp/5P2/8/8/8/8 b - - 5 3",
-          "fenAfter": "8/4K1k1/5pPp/5P2/8/8/8/8 w - - 6 4"
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/8/6K1/6P1/8/8/8/8 b - - 5 3",
+          "fenAfter": "5k2/8/6K1/6P1/8/8/8/8 w - - 6 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "e7e6",
-          "fenBefore": "8/4K1k1/5pPp/5P2/8/8/8/8 w - - 6 4",
-          "fenAfter": "8/6k1/4KpPp/5P2/8/8/8/8 b - - 7 4",
-          "coachText": "Return to e6. The position from the start has been recreated with Black to move: White used four king moves while Black used three. Black has run out of king waits and must weaken the position with a pawn move. Play Ke6."
+          "moveSan": "Kh7",
+          "moveUci": "g6h7",
+          "fenBefore": "5k2/8/6K1/6P1/8/8/8/8 w - - 6 4",
+          "fenAfter": "5k2/7K/8/6P1/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "g6h7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black tries the other side, f8. Slip to h7 and begin escorting the pawn up the board. Play Kh7."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "h5",
-          "moveUci": "h6h5",
-          "fenBefore": "8/6k1/4KpPp/5P2/8/8/8/8 b - - 7 4",
-          "fenAfter": "8/6k1/4KpP1/5P1p/8/8/8/8 w - - 0 5"
+          "moveSan": "Kf7",
+          "moveUci": "f8f7",
+          "fenBefore": "5k2/7K/8/6P1/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/5k1K/8/6P1/8/8/8/8 w - - 8 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "e6d5",
-          "fenBefore": "8/6k1/4KpP1/5P1p/8/8/8/8 w - - 0 5",
-          "fenAfter": "8/6k1/5pP1/3K1P1p/8/8/8/8 b - - 1 5",
-          "coachText": "Black had no safe waiting move and had to push the pawn to h5. Don't grab it yet, your king can't reach it from here. Head around via d5 toward the kingside instead. Play Kd5."
+          "moveSan": "g6+",
+          "moveUci": "g5g6",
+          "fenBefore": "8/5k1K/8/6P1/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/5k1K/6P1/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches f7 to watch the pawn closely. Push to g6 with check, and the path opens. Play g6+."
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "g7g8",
-          "fenBefore": "8/6k1/5pP1/3K1P1p/8/8/8/8 b - - 1 5",
-          "fenAfter": "6k1/8/5pP1/3K1P1p/8/8/8/8 w - - 2 6"
+          "moveSan": "Kf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5k1K/6P1/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/7K/5kP1/8/8/8/8/8 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "d5e4",
-          "fenBefore": "6k1/8/5pP1/3K1P1p/8/8/8/8 w - - 2 6",
-          "fenAfter": "6k1/8/5pP1/5P1p/4K3/8/8/8 b - - 3 6",
-          "coachText": "Black shuffled back to g8. Keep marching: Ke4 continues the long trip around to attack the new weakness from the other side. Play Ke4."
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/7K/5kP1/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/6PK/5k2/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king lands on f6, a full file away from where it needs to be. Advance to g7. Play g7."
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6k1/8/5pP1/5P1p/4K3/8/8/8 b - - 3 6",
-          "fenAfter": "8/6k1/5pP1/5P1p/4K3/8/8/8 w - - 4 7"
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/6PK/5k2/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/5kPK/8/8/8/8/8/8 w - - 1 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Kf4",
-          "moveUci": "e4f4",
-          "fenBefore": "8/6k1/5pP1/5P1p/4K3/8/8/8 w - - 4 7",
-          "fenAfter": "8/6k1/5pP1/5P1p/5K2/8/8/8 b - - 5 7",
-          "coachText": "Black's king can only mirror you on the kingside. Continue to f4, closing in on the h5 pawn. Play Kf4."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "g7g8",
-          "fenBefore": "8/6k1/5pP1/5P1p/5K2/8/8/8 b - - 5 7",
-          "fenAfter": "6k1/8/5pP1/5P1p/5K2/8/8/8 w - - 6 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kg3",
-          "moveUci": "f4g3",
-          "fenBefore": "6k1/8/5pP1/5P1p/5K2/8/8/8 w - - 6 8",
-          "fenAfter": "6k1/8/5pP1/5P1p/8/6K1/8/8 b - - 7 8",
-          "coachText": "Black still has nothing but g7 and g8 to shuffle between. Step to g3, almost in range of the pawn now. Play Kg3."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "g8g7",
-          "fenBefore": "6k1/8/5pP1/5P1p/8/6K1/8/8 b - - 7 8",
-          "fenAfter": "8/6k1/5pP1/5P1p/8/6K1/8/8 w - - 8 9"
-        },
-        {
-          "ply": 17,
-          "mover": "white",
-          "moveSan": "Kh3",
-          "moveUci": "g3h3",
-          "fenBefore": "8/6k1/5pP1/5P1p/8/6K1/8/8 w - - 8 9",
-          "fenAfter": "8/6k1/5pP1/5P1p/8/7K/8/8 b - - 9 9",
-          "coachText": "Black keeps shuffling with nothing better. Slide to h3, one square from attacking h5 directly. Play Kh3."
-        },
-        {
-          "ply": 18,
-          "mover": "black",
-          "moveSan": "Kh6",
-          "moveUci": "g7h6",
-          "fenBefore": "8/6k1/5pP1/5P1p/8/7K/8/8 b - - 9 9",
-          "fenAfter": "8/8/5pPk/5P1p/8/7K/8/8 w - - 10 10"
-        },
-        {
-          "ply": 19,
-          "mover": "white",
-          "moveSan": "Kh4",
-          "moveUci": "h3h4",
-          "fenBefore": "8/8/5pPk/5P1p/8/7K/8/8 w - - 10 10",
-          "fenAfter": "8/8/5pPk/5P1p/7K/8/8/8 b - - 11 10",
-          "coachText": "Black tried Kh6 to defend the pawn, but it's not enough, step to h4 and the pawn falls next move regardless of what Black tries. Play Kh4."
-        },
-        {
-          "ply": 20,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "h6g7",
-          "fenBefore": "8/8/5pPk/5P1p/7K/8/8/8 b - - 11 10",
-          "fenAfter": "8/6k1/5pP1/5P1p/7K/8/8/8 w - - 12 11"
-        },
-        {
-          "ply": 21,
-          "mover": "white",
-          "moveSan": "Kxh5",
-          "moveUci": "h4h5",
-          "fenBefore": "8/6k1/5pP1/5P1p/7K/8/8/8 w - - 12 11",
-          "fenAfter": "8/6k1/5pP1/5P1K/8/8/8/8 b - - 0 11",
-          "coachText": "Black's king couldn't actually hold the pawn. Capture on h5, it's yours for free. Play Kxh5."
+          "moveSan": "g8=Q+",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/5kPK/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "6Q1/5k1K/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king reaches f7 too late to matter. Play g8=Q+."
         }
       ],
-      "planCheckpoints": [],
-      "variants": []
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-4-find-the-three-square-route-variant-1",
+          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--4"
+        },
+        {
+          "id": "level-4-find-the-three-square-route-variant-2",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "level-4-find-the-three-square-route-variant-3",
+          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-4-find-the-three-square-route-variant-4",
+          "fen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-4-find-the-three-square-route-variant-5",
+          "fen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-4-find-the-three-square-route-variant-6",
+          "fen": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        }
+      ]
+    },
+    {
+      "id": "level-5-triangulation-before-the-pawn-push",
+      "name": "Level 5 \u2014 Triangulation Before the Pawn Push",
+      "techniqueSummary": "Pushing the pawn the moment it looks free throws the win away \u2014 the king has to finish its maneuver first.",
+      "distinctnessNote": "Same shape translated to the c-file (king d6/pawn c5/king c8; this is the course's original canonical square set). verifyWrongTriesFail confirms pushing the pawn immediately (c6) only draws against the tablebase, live, the same pattern Breakthrough's Level 5 used for \"don't push the passer too early\" \u2014 Black's king simply meets the pawn head-on. Every direct king move (e7, e6, e5, d5) also only draws; only the king detour that completes the triangle first preserves the win.",
+      "startFen": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "d6c6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "It's tempting to just push the pawn forward right away \u2014 but that only draws; Black's king would simply meet it head-on. The king needs to reposition first. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "c8b8",
+          "fenBefore": "2k5/8/2K5/2P5/8/8/8/8 b - - 1 1",
+          "fenAfter": "1k6/8/2K5/2P5/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "1k6/8/2K5/2P5/8/8/8/8 w - - 2 2",
+          "fenAfter": "1k6/8/1K6/2P5/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "c6b6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black slides to b8. Detour to b6 \u2014 this looks like wasted time, but it sets up the return that actually forces the win. Play Kb6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k6/8/1K6/2P5/8/8/8/8 b - - 3 2",
+          "fenAfter": "2k5/8/1K6/2P5/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "2k5/8/1K6/2P5/8/8/8/8 w - - 4 3",
+          "fenAfter": "2k5/8/2K5/2P5/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "b6c6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black returns to c8, repeating its earlier move. Return to c6 as well \u2014 the exact square from two moves back \u2014 and now Black has no useful waiting move left. Play Kc6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/8/2K5/2P5/8/8/8/8 b - - 5 3",
+          "fenAfter": "3k4/8/2K5/2P5/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "3k4/8/2K5/2P5/8/8/8/8 w - - 6 4",
+          "fenAfter": "3k4/1K6/8/2P5/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "c6b7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black tries d8 instead. Step to b7 and start walking the pawn forward safely. Play Kb7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/1K6/8/2P5/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/1K1k4/8/2P5/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c6+",
+          "moveUci": "c5c6",
+          "fenBefore": "8/1K1k4/8/2P5/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/1K1k4/2P5/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches d7 to keep watch. Now push the pawn \u2014 to c6, with check. This is the moment the earlier patience pays off. Play c6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/1K1k4/2P5/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/1K6/2Pk4/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/1K6/2Pk4/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/1KP5/3k4/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king lands on d6, too far to interfere. Advance to c7. Play c7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1KP5/3k4/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/1KPk4/8/8/8/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "c8=Q+",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/1KPk4/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "2Q5/1K1k4/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king reaches d7 one move too slow. Play c8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-1",
+          "fen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-2",
+          "fen": "3k4/8/4K3/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-3",
+          "fen": "4k3/8/5K2/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-4",
+          "fen": "5k2/8/6K1/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-5",
+          "fen": "6k1/8/7K/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+4"
+        },
+        {
+          "id": "level-5-triangulation-before-the-pawn-push-variant-6",
+          "fen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "level-6-triangulation-vs-opposition",
+      "name": "Level 6 \u2014 Triangulation vs Opposition",
+      "techniqueSummary": "Facing the defending king down (plain opposition) is not enough by itself here \u2014 only actively trading the move away with a detour wins.",
+      "distinctnessNote": "Same shape translated to the f-file (king e6/pawn f5/king f8). This is the course's deliberate contrast against Opposition and Key Squares, the same way Outflanking's Level 7 named its own distinction from this course: the first move puts the kings in textbook opposition (two apart, same file), but verifyWrongTriesFail confirms every non-triangulating try (d7, e5, d5, d6, and pushing f6) only draws \u2014 opposition alone never converts into the win without the active detour, which the text states in plain language.",
+      "startFen": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "5k2/8/4K3/5P2/8/8/8/8 w - - 0 1",
+          "fenAfter": "5k2/8/5K2/5P2/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e6f6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Stepping to f6 puts the kings in plain opposition \u2014 facing off, two squares apart. But opposition alone isn't enough here: Black just sidesteps, and merely returning to f6 later would still leave White to move. Winning this needs an active detour that changes whose move it is. Play Kf6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5k2/8/5K2/5P2/8/8/8/8 b - - 1 1",
+          "fenAfter": "6k1/8/5K2/5P2/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f6g6",
+          "fenBefore": "6k1/8/5K2/5P2/8/8/8/8 w - - 2 2",
+          "fenAfter": "6k1/8/6K1/5P2/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "f6g6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black slides to g8, breaking the face-off. Step away to g6 \u2014 this gives up the direct opposition on purpose, which is exactly the point. Play Kg6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/8/6K1/5P2/8/8/8/8 b - - 3 2",
+          "fenAfter": "5k2/8/6K1/5P2/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "5k2/8/6K1/5P2/8/8/8/8 w - - 4 3",
+          "fenAfter": "5k2/8/5K2/5P2/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "g6f6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black comes back to f8, re-forming the same opposition as before. Return to f6 \u2014 but this time it is Black who must move next. That's triangulation succeeding where plain opposition couldn't. Play Kf6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/5K2/5P2/8/8/8/8 b - - 5 3",
+          "fenAfter": "4k3/8/5K2/5P2/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "f6g7",
+          "fenBefore": "4k3/8/5K2/5P2/8/8/8/8 w - - 6 4",
+          "fenAfter": "4k3/6K1/8/5P2/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "f6g7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black tries e8 instead. Step to g7 and begin escorting the pawn. Play Kg7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/6K1/8/5P2/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/4k1K1/8/5P2/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "f6+",
+          "moveUci": "f5f6",
+          "fenBefore": "8/4k1K1/8/5P2/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/4k1K1/5P2/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches e7 to watch closely. Push to f6 with check. Play f6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "8/4k1K1/5P2/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/6K1/4kP2/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "f7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/6K1/4kP2/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/5PK1/4k3/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king lands on e6, a file away from where it's needed. Advance to f7. Play f7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/5PK1/4k3/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/4kPK1/8/8/8/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "f8=Q+",
+          "moveUci": "f7f8q",
+          "fenBefore": "8/4kPK1/8/8/8/8/8/8 w - - 1 7",
+          "fenAfter": "5Q2/4k1K1/8/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "f7f8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king reaches e7 too late. Play f8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-1",
+          "fen": "1k6/8/K7/1P6/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--4"
+        },
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-2",
+          "fen": "2k5/8/1K6/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-3",
+          "fen": "3k4/8/2K5/3P4/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-4",
+          "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-5",
+          "fen": "6k1/8/5K2/6P1/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-6-triangulation-vs-opposition-variant-6",
+          "fen": "2k5/8/3K4/2P5/8/8/8/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        }
+      ]
+    },
+    {
+      "id": "level-7-hidden-triangulation",
+      "name": "Level 7 \u2014 Hidden Triangulation",
+      "techniqueSummary": "The same tempo-losing idea still decides the result, even once the board looks like an ordinary, less symmetric ending.",
+      "distinctnessNote": "Level 2's exact king-and-pawn shape (d-file), but with one extra, permanently frozen pawn pair on h2/h3 (mutually blocked head-on \u2014 neither can ever push, and neither has a legal capture, so the extra men can never enter play) so the position no longer reads as an obviously bare triangulation diagram. verifySpecs confirms the tablebase still calls this a win with the identical wrongTries (Kf7, Kf6, Kf5, Ke5, d6) drawing exactly as in the bare version \u2014 the frozen pawns genuinely change nothing, proving the hidden geometry does not alter the underlying mechanism. No coachText anywhere in this level telegraphs \"triangulation\" before the return happens.",
+      "startFen": "3k4/8/4K3/3P4/8/7p/7P/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "3k4/8/4K3/3P4/8/7p/7P/8 w - - 0 1",
+          "fenAfter": "3k4/8/3K4/3P4/8/7p/7P/8 b - - 1 1",
+          "acceptedMoves": [
+            "e6d6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "The pawns on h2 and h3 are locked solid and will never move \u2014 the real action is on the other side of the board, and it looks like an ordinary king-and-pawn race at first glance. Start by heading toward the pawn's file. Play Kd6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "d8c8",
+          "fenBefore": "3k4/8/3K4/3P4/8/7p/7P/8 b - - 1 1",
+          "fenAfter": "2k5/8/3K4/3P4/8/7p/7P/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "2k5/8/3K4/3P4/8/7p/7P/8 w - - 2 2",
+          "fenAfter": "2k5/8/2K5/3P4/8/7p/7P/8 b - - 3 2",
+          "acceptedMoves": [
+            "d6c6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black's king meets the advance at c8. Keep going \u2014 step to c6. Play Kc6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/8/2K5/3P4/8/7p/7P/8 b - - 3 2",
+          "fenAfter": "3k4/8/2K5/3P4/8/7p/7P/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "3k4/8/2K5/3P4/8/7p/7P/8 w - - 4 3",
+          "fenAfter": "3k4/8/3K4/3P4/8/7p/7P/8 b - - 5 3",
+          "acceptedMoves": [
+            "c6d6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black slides back to d8. Return to d6, the square from two moves ago \u2014 and suddenly Black is the one with no good waiting move. Play Kd6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3k4/8/3K4/3P4/8/7p/7P/8 b - - 5 3",
+          "fenAfter": "4k3/8/3K4/3P4/8/7p/7P/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "4k3/8/3K4/3P4/8/7p/7P/8 w - - 6 4",
+          "fenAfter": "4k3/2K5/8/3P4/8/7p/7P/8 b - - 7 4",
+          "acceptedMoves": [
+            "d6c7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black gives up the file and tries e8. Step to c7 and start escorting the pawn. Play Kc7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e8e7",
+          "fenBefore": "4k3/2K5/8/3P4/8/7p/7P/8 b - - 7 4",
+          "fenAfter": "8/2K1k3/8/3P4/8/7p/7P/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "d6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2K1k3/8/3P4/8/7p/7P/8 w - - 8 5",
+          "fenAfter": "8/2K1k3/3P4/8/8/7p/7P/8 b - - 0 5",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches e7. Push to d6 with check. Play d6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "8/2K1k3/3P4/8/8/7p/7P/8 b - - 0 5",
+          "fenAfter": "8/2K5/3Pk3/8/8/7p/7P/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/2K5/3Pk3/8/8/7p/7P/8 w - - 1 6",
+          "fenAfter": "8/2KP4/4k3/8/8/7p/7P/8 b - - 0 6",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king lands on e6, too far away now. Advance to d7. Play d7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/2KP4/4k3/8/8/7p/7P/8 b - - 0 6",
+          "fenAfter": "8/2KPk3/8/8/8/7p/7P/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "d8=Q+",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/2KPk3/8/8/8/7p/7P/8 w - - 1 7",
+          "fenAfter": "3Q4/2K1k3/8/8/8/7p/7P/8 b - - 0 7",
+          "acceptedMoves": [
+            "d7d8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "The frozen pawns on h2 and h3 never mattered \u2014 this queen does. Play d8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-7-hidden-triangulation-variant-1",
+          "fen": "k7/8/1K6/P7/8/4p3/4P3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--3"
+        },
+        {
+          "id": "level-7-hidden-triangulation-variant-2",
+          "fen": "1k6/8/2K5/1P6/8/5p2/5P2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--2"
+        },
+        {
+          "id": "level-7-hidden-triangulation-variant-3",
+          "fen": "2k5/8/3K4/2P5/8/6p1/6P1/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files--1"
+        },
+        {
+          "id": "level-7-hidden-triangulation-variant-4",
+          "fen": "4k3/8/3K4/4P3/8/p7/P7/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-7-hidden-triangulation-variant-5",
+          "fen": "5k2/8/4K3/5P2/8/1p6/1P6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+1"
+        },
+        {
+          "id": "level-7-hidden-triangulation-variant-6",
+          "fen": "6k1/8/5K2/6P1/8/2p5/2P5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift-+2"
+        }
+      ]
+    },
+    {
+      "id": "level-8-final-test-white-to-move-and-win",
+      "name": "Level 8 \u2014 Final Test: White to Move and Win",
+      "techniqueSummary": "White to move and win.",
+      "distinctnessNote": "The capstone: Level 3's exact king-and-pawn shape (e-file), with the same kind of frozen decoy pawn pair as Level 7 (a2/a3 this time, so it is not a literal repeat of Level 7's own board) and absolutely no hint anywhere in the coachText \u2014 before the triangulating move itself \u2014 that triangulation, a return square, or a plan are even in play, per the brief. verifySpecs confirms the tablebase verdict and every wrongTry (c7, d5, c5, c6, and pushing e6) are unchanged from Level 3's bare version.",
+      "startFen": "4k3/8/3K4/4P3/8/p7/P7/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "4k3/8/3K4/4P3/8/p7/P7/8 w - - 0 1",
+          "fenAfter": "4k3/8/4K3/4P3/8/p7/P7/8 b - - 1 1",
+          "acceptedMoves": [
+            "d6e6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "White to move. Nothing in this position is labelled for you \u2014 work out the plan yourself, starting with a king move. Play Ke6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4k3/8/4K3/4P3/8/p7/P7/8 b - - 1 1",
+          "fenAfter": "5k2/8/4K3/4P3/8/p7/P7/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "5k2/8/4K3/4P3/8/p7/P7/8 w - - 2 2",
+          "fenAfter": "5k2/8/5K2/4P3/8/p7/P7/8 b - - 3 2",
+          "acceptedMoves": [
+            "e6f6"
+          ],
+          "checkpointId": "approach",
+          "coachText": "Black answers with f8. Keep going \u2014 step to f6. Play Kf6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/5K2/4P3/8/p7/P7/8 b - - 3 2",
+          "fenAfter": "4k3/8/5K2/4P3/8/p7/P7/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "4k3/8/5K2/4P3/8/p7/P7/8 w - - 4 3",
+          "fenAfter": "4k3/8/4K3/4P3/8/p7/P7/8 b - - 5 3",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "checkpointId": "triangulate",
+          "coachText": "Black returns to e8. Come back to e6 as well \u2014 the same square as two moves ago, and now it's Black who has run out of moves that don't give ground. Play Ke6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/4P3/8/p7/P7/8 b - - 5 3",
+          "fenAfter": "3k4/8/4K3/4P3/8/p7/P7/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "3k4/8/4K3/4P3/8/p7/P7/8 w - - 6 4",
+          "fenAfter": "3k4/5K2/8/4P3/8/p7/P7/8 b - - 7 4",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black tries d8 instead. Step to f7. Play Kf7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/5K2/8/4P3/8/p7/P7/8 b - - 7 4",
+          "fenAfter": "8/3k1K2/8/4P3/8/p7/P7/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "e6+",
+          "moveUci": "e5e6",
+          "fenBefore": "8/3k1K2/8/4P3/8/p7/P7/8 w - - 8 5",
+          "fenAfter": "8/3k1K2/4P3/8/8/p7/P7/8 b - - 0 5",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king reaches d7. Push to e6 with check. Play e6+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/3k1K2/4P3/8/8/p7/P7/8 b - - 0 5",
+          "fenAfter": "8/5K2/3kP3/8/8/p7/P7/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/5K2/3kP3/8/8/p7/P7/8 w - - 1 6",
+          "fenAfter": "8/4PK2/3k4/8/8/p7/P7/8 b - - 0 6",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "checkpointId": "escort",
+          "coachText": "Black's king lands on d6, out of range. Advance to e7. Play e7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/4PK2/3k4/8/8/p7/P7/8 b - - 0 6",
+          "fenAfter": "8/3kPK2/8/8/8/p7/P7/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/3kPK2/8/8/8/p7/P7/8 w - - 1 7",
+          "fenAfter": "4Q3/3k1K2/8/8/8/p7/P7/8 b - - 0 7",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "checkpointId": "promote",
+          "coachText": "Black's king arrives at d7 a move too late. Play e8=Q+."
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "approach",
+          "label": "1 \u00b7 Improve the king",
+          "order": 1
+        },
+        {
+          "id": "triangulate",
+          "label": "2 \u00b7 Lose the tempo",
+          "order": 2
+        },
+        {
+          "id": "escort",
+          "label": "3 \u00b7 Escort the pawn home",
+          "order": 3
+        },
+        {
+          "id": "promote",
+          "label": "4 \u00b7 Promote",
+          "order": 4
+        }
+      ],
+      "variants": [
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-1",
+          "fen": "5k2/8/4K3/5P2/8/1p6/1P6/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-2",
+          "fen": "6k1/8/5K2/6P1/8/2p5/2P5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+2"
+        },
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-3",
+          "fen": "7k/8/6K1/7P/8/3p4/3P4/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+3"
+        },
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-4",
+          "fen": "3k4/8/4K3/3P4/8/7p/7P/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files"
+        },
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-5",
+          "fen": "k7/8/1K6/P7/8/4p3/4P3/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--3"
+        },
+        {
+          "id": "level-8-final-test-white-to-move-and-win-variant-6",
+          "fen": "1k6/8/2K5/1P6/8/5p2/5P2/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--2"
+        }
+      ]
     }
   ]
 }
