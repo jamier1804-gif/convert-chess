@@ -68,6 +68,7 @@
   let stepIndex = 0;
   let practiceStatuses: PracticeLevelStatuses = {};
   let editedCopy: Record<string, { steps?: Record<string, { coachText?: string }> }> = {};
+  let moveEffect: { dest: string; id: number } | null = null;
 
   let panelEl: HTMLDivElement | null = null;
 
@@ -166,6 +167,11 @@
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
+    const effectId = Date.now();
+    moveEffect = { dest, id: effectId };
+    setTimeout(() => {
+      if (moveEffect?.id === effectId) moveEffect = null;
+    }, 600);
     stepIndex++;
     await advanceToPlayerTurn();
   }
@@ -316,6 +322,13 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} failed={phase === 'failed'} success={phase === 'complete'} />
+          {#if moveEffect}
+            {@const file = moveEffect.dest.charCodeAt(0) - 97}
+            {@const rank = 8 - parseInt(moveEffect.dest[1])}
+            <div class="move-effect" style="left: {file * 12.5}%; top: {rank * 12.5}%;">
+              <div class="correct-ring"></div>
+            </div>
+          {/if}
         </div>
       </div>
 
@@ -421,6 +434,17 @@
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
+  .move-effect {
+    position: absolute; z-index: 100; width: 12.5%; height: 12.5%; pointer-events: none;
+  }
+  .correct-ring {
+    width: 100%; height: 100%; border: 4px solid #44cc44; border-radius: 50%;
+    box-sizing: border-box; animation: correct-ring-expand 0.5s ease-out forwards;
+  }
+  @keyframes correct-ring-expand {
+    from { transform: scale(0.8); opacity: 1; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
 
   .arena-panel {
     max-height: 85vh; padding: 20px; display: flex; flex-direction: column; gap: 14px;
