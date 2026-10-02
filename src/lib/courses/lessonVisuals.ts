@@ -412,9 +412,10 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
 
 function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   const startPieces = piecesFromFen(line.startFen);
-  // Normally White's pawn is the one promoting. The one defensive line in
-  // this course (the learner holds a draw with just a rook) flips that:
-  // the pawn belongs to Black and promotes on the first rank instead.
+  // The promoting pawn can belong to either side depending on the line —
+  // most levels have White promoting, but a pawn could just as easily
+  // belong to Black with the board effectively mirrored. Whichever side
+  // owns the pawn determines the promotion rank and who is "defending".
   const whitePawn = startPieces.find((piece) => piece.piece === 'P');
   const blackPawn = startPieces.find((piece) => piece.piece === 'p');
   const pawn = whitePawn ?? blackPawn;
@@ -423,8 +424,8 @@ function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   const promotionSquare = `${pawn.square[0]}${promotionRank}`;
   const before = new Chess(step.fenBefore);
   const beforePieces = piecesFromFen(step.fenBefore);
-  // Likewise, who's checking whom flips in that same defensive line: the
-  // learner's own rook (White) is the one giving check, not receiving it.
+  // The defending rook is always the one belonging to whichever side does
+  // NOT own the pawn, and it's that rook giving the checks.
   const defendingRook = beforePieces.find((piece) => piece.piece === (whitePawn ? 'r' : 'R'))?.square;
   const checkedKing = beforePieces.find((piece) => piece.piece === (whitePawn ? 'K' : 'k'))?.square;
   const tactic = skewerVisuals(step);

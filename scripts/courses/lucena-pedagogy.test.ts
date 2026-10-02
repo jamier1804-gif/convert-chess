@@ -15,15 +15,15 @@ function findPiece(game: Chess, type: string, color: string) {
 describe('Lucena pedagogy', () => {
   it('ships the ten-level structure in order', () => {
     expect(course.lines.map((line) => line.id)).toEqual([
-      'see-the-bridge',
-      'build-the-bridge',
-      'rear-checks-fifth-rank',
-      'bridge-rank-blocked',
+      'understand-the-lucena-problem',
+      'prepare-the-bridge',
+      'walk-through-rear-checks',
+      'close-the-bridge',
+      'complete-lucena',
       'side-checks-hold-the-draw',
-      'side-checks-too-close',
-      'rook-pawn-trap',
-      'rook-pawn-far-king-wins',
-      'liquidate-to-lucena',
+      'beat-side-checks',
+      'rook-pawn-draw',
+      'rook-pawn-can-win',
       'convert-to-lucena',
     ]);
   });
@@ -41,12 +41,25 @@ describe('Lucena pedagogy', () => {
     }
   });
 
-  it('gets the learner to build the bridge within Level 1\'s first move', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'see-the-bridge');
+  it('opens on the blocked-promotion problem before any part of the solution', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'understand-the-lucena-problem');
+    expect(line?.mainLine).toHaveLength(2);
+    expect(line?.mainLine[0]?.moveSan).toBe('Rd1+');
+    expect(line?.mainLine[0]?.checkpointId).toBe('see-the-problem');
+  });
+
+  it('closes the bridge in a single isolated move', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'close-the-bridge');
     const whiteSteps = line?.mainLine.filter((step) => step.mover === 'white') ?? [];
     expect(whiteSteps).toHaveLength(1);
     expect(whiteSteps[0]?.moveSan).toBe('Rb4');
     expect(whiteSteps[0]?.checkpointId).toBe('build-bridge');
+  });
+
+  it('runs the full canonical sequence end to end in the capstone recap level', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'complete-lucena');
+    const coachedPlies = line?.mainLine.filter((step) => step.coachText).map((step) => step.moveSan);
+    expect(coachedPlies).toEqual(['Rd1+', 'Rd4', 'Kc7', 'Kb6', 'Kc6', 'Kb5', 'Rb4']);
   });
 
   it('plays the only defensive line as the side with just a rook, holding a draw', () => {
@@ -54,20 +67,27 @@ describe('Lucena pedagogy', () => {
     expect(line?.sideToMove).toBe('white');
     expect(line?.expectedResult).toBe('draw');
     const learnerSteps = line?.mainLine.filter((step) => step.coachText) ?? [];
+    expect(learnerSteps.length).toBeGreaterThan(0);
     expect(learnerSteps.every((step) => step.mover === 'white')).toBe(true);
   });
 
   it('marks the rook-pawn exception as a draw despite White being the learner', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'rook-pawn-trap');
+    const line = course.lines.find((candidate) => candidate.id === 'rook-pawn-draw');
     expect(line?.sideToMove).toBe('white');
     expect(line?.expectedResult).toBe('draw');
   });
 
-  it('ends the liquidation lesson converting into a won rook-and-pawn ending', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'liquidate-to-lucena');
-    const lastStep = line?.mainLine.at(-1);
-    expect(lastStep?.moveSan).toBe('Rb8');
-    expect(findPiece(new Chess(lastStep!.fenAfter), 'b', 'b')).toBeUndefined();
+  it('pairs the rook-pawn draw and win levels on identical attacking-side material, differing only in the defending king', () => {
+    const draw = course.lines.find((candidate) => candidate.id === 'rook-pawn-draw');
+    const win = course.lines.find((candidate) => candidate.id === 'rook-pawn-can-win');
+    const drawGame = new Chess(draw!.startFen);
+    const winGame = new Chess(win!.startFen);
+    const piece = (g: Chess, type: string, color: string) => findPiece(g, type, color);
+    expect(piece(winGame, 'p', 'w')).toBe(piece(drawGame, 'p', 'w'));
+    expect(piece(winGame, 'k', 'w')).toBe(piece(drawGame, 'k', 'w'));
+    expect(piece(winGame, 'k', 'b')).not.toBe(piece(drawGame, 'k', 'b'));
+    expect(draw?.expectedResult).toBe('draw');
+    expect(win?.expectedResult).toBe('win');
   });
 
   it('ends the conversion capstone having built the bridge', () => {

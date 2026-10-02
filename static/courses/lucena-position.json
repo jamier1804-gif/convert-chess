@@ -5,22 +5,239 @@
   "description": "Rook and pawn vs rook, pawn one step from queening. Build a rook bridge so your king can escape checks and the pawn can promote — the single most important technique in rook endgames, including its side-check and rook-pawn exceptions and how to reach it from a real game.",
   "lines": [
     {
-      "id": "see-the-bridge",
-      "name": "Level 1 — See the Bridge",
-      "techniqueSummary": "Recognize what the rook bridge actually accomplishes before learning how to build one from scratch.",
-      "distinctnessNote": "A single, isolated move inside the canonical Lucena main line — teaches recognition of the finished bridge before Level 2 teaches how to build it.",
-      "startFen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 7",
+      "id": "understand-the-lucena-problem",
+      "name": "Level 1 — Understand the Problem",
+      "techniqueSummary": "Recognize why a pawn one step from promoting still cannot simply queen — your own king is in the way.",
+      "distinctnessNote": "The only level framed purely around the obstacle itself, before any part of the solution — every later level builds toward removing it.",
+      "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "c1d1",
+          "fenBefore": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+          "fenAfter": "1K1k4/1P6/8/8/8/8/r7/3R4 b - - 1 1",
           "ply": 1,
+          "coachText": "Welcome to The Lucena Position. Your pawn is one step from queening, but your own king sits on the promotion square, blocking it — and the moment it steps aside, the defending rook starts checking. Push that king back a step first, before your king moves at all. Play Rd1+.",
+          "checkpointId": "see-the-problem",
+          "acceptedMoves": [
+            "c1d1",
+            "c1c4",
+            "c1c5",
+            "c1b1",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1",
+            "c1c3",
+            "c1c6",
+            "c1c8",
+            "c1c7"
+          ]
+        },
+        {
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "1K1k4/1P6/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "ply": 2
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "see-the-problem",
+          "label": "See the problem",
+          "order": 1
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "prepare-the-bridge",
+      "name": "Level 2 — Prepare the Bridge Before You Leave",
+      "techniqueSummary": "Learn why the rook moves to the fourth rank before the king ever steps out from in front of the pawn.",
+      "distinctnessNote": "Isolates the single preparatory move that makes the whole technique work, separated from the walk and the block that come later.",
+      "startFen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "ply": 1,
+          "coachText": "It's tempting to march the king straight out now, but the defending rook would just follow it from file to file, checking forever. Instead, prepare shelter first: put your rook on the fourth rank before your king moves at all. It isn't attacking anything yet — it's building the spot your king will later hide behind. Play Rd4.",
+          "checkpointId": "prepare-shelter",
+          "acceptedMoves": [
+            "d1d4",
+            "d1d5",
+            "d1d3",
+            "d1b1",
+            "d1c1",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "b8c7",
+            "b8c8"
+          ]
+        },
+        {
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "a2a1",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+          "ply": 2
+        },
+        {
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "ply": 3,
+          "coachText": "Now that the shelter is waiting, you can finally walk the king out. The difference from running blindly is that this time there's somewhere to walk toward. Play Kc7.",
+          "checkpointId": "walk-the-king",
+          "acceptedMoves": [
+            "b8c7",
+            "b8c8",
+            "d4d5",
+            "d4d2",
+            "d4d3",
+            "d4b4",
+            "d4c4",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4"
+          ]
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "prepare-shelter",
+          "label": "Prepare the shelter",
+          "order": 1
+        },
+        {
+          "id": "walk-the-king",
+          "label": "Walk the king down",
+          "order": 2
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "walk-through-rear-checks",
+      "name": "Level 3 — Walk Through the Rear Checks",
+      "techniqueSummary": "Learn to walk the king toward the prepared rook instead of fleeing the checks that chase it.",
+      "distinctnessNote": "Isolates the walking phase on its own, after the shelter already exists — tests whether the learner keeps advancing through checks rather than retreating from them.",
+      "startFen": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "mover": "black",
+          "moveSan": "Rc1+",
+          "moveUci": "a1c1",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+          "ply": 1
+        },
+        {
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "ply": 2,
+          "coachText": "Don't retreat toward the pawn just because you're being checked — walk down toward the rook you already prepared. Every check is only pushing you closer to the shelter. Play Kb6.",
+          "checkpointId": "walk-the-king",
+          "acceptedMoves": [
+            "c7b6",
+            "c7b8"
+          ]
+        },
+        {
+          "mover": "black",
+          "moveSan": "Rb1+",
+          "moveUci": "c1b1",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+          "ply": 3
+        },
+        {
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "ply": 4,
+          "coachText": "Keep zigzagging downward. The checks can't actually stop you; they can only follow you. Play Kc6.",
+          "checkpointId": "walk-the-king",
+          "acceptedMoves": [
+            "b6c6",
+            "b6a7",
+            "b6c7",
+            "b6a6"
+          ]
+        },
+        {
+          "mover": "black",
+          "moveSan": "Rc1+",
+          "moveUci": "b1c1",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
+          "ply": 5
+        },
+        {
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c6b5",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
+          "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/2r5 b - - 11 6",
+          "ply": 6,
+          "coachText": "This is the square you were aiming for. Your king is close enough now that the rook on the fourth rank can finally step between you and the next check. Play Kb5.",
+          "checkpointId": "walk-the-king",
+          "acceptedMoves": [
+            "c6b5",
+            "c6d5",
+            "c6b6"
+          ]
+        }
+      ],
+      "planCheckpoints": [
+        {
+          "id": "walk-the-king",
+          "label": "Walk the king down",
+          "order": 1
+        }
+      ],
+      "variants": []
+    },
+    {
+      "id": "close-the-bridge",
+      "name": "Level 4 — Close the Bridge",
+      "techniqueSummary": "Learn exactly what finishing the bridge means: interposing the prepared rook, protected by the king, to permanently end the checks.",
+      "distinctnessNote": "A single, isolated move — teaches recognizing the completed bridge before the next level asks the learner to build the whole thing from nothing.",
+      "startFen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
           "mover": "white",
           "moveSan": "Rb4",
           "moveUci": "d4b4",
-          "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 0 7",
-          "fenAfter": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 1 7",
-          "coachText": "Welcome to The Lucena Position — the single most important technique in rook endgames. There's the bridge. Instead of running from another check, put your rook between the checking rook and your king. Now your king has shelter and the pawn is ready to finish the job. Play Rb4.",
+          "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
+          "fenAfter": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 13 7",
+          "ply": 1,
+          "coachText": "Your king has reached the rank beside the shelter, and the defending rook is checking again from b1. This time you don't need to move your king at all — slide your rook in between the two, protected by your king. That is the bridge: it blocks every future check and nothing can take it for free. Play Rb4.",
           "checkpointId": "build-bridge",
           "acceptedMoves": [
             "d4b4",
@@ -39,22 +256,22 @@
       "variants": []
     },
     {
-      "id": "build-the-bridge",
-      "name": "Level 2 — Build the Bridge from Scratch",
-      "techniqueSummary": "Learn the complete fourth-rank bridge sequence starting from the standard Lucena position.",
-      "distinctnessNote": "The full canonical sequence (check, prepare the fourth rank, walk the king down through the checks, interpose). Every other level is a variation on this skeleton.",
+      "id": "complete-lucena",
+      "name": "Level 5 — Win the Whole Lucena From Scratch",
+      "techniqueSummary": "Join every piece from the earlier levels into one repeatable winning routine: check, prepare, walk, block.",
+      "distinctnessNote": "The full canonical sequence that every earlier level in this opening run trained a fragment of — this is where the fragments become one plan.",
       "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
-          "ply": 1,
           "mover": "white",
           "moveSan": "Rd1+",
           "moveUci": "c1d1",
           "fenBefore": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
           "fenAfter": "1K1k4/1P6/8/8/8/8/r7/3R4 b - - 1 1",
-          "coachText": "Start with a check. You want the enemy king one step farther from the pawn before your own king comes out. Play Rd1+.",
+          "ply": 1,
+          "coachText": "You've learned every piece separately — now do the whole technique in one line. First, push the defending king back before your own king moves at all. Play Rd1+.",
           "checkpointId": "push-back",
           "acceptedMoves": [
             "c1d1",
@@ -72,21 +289,21 @@
           ]
         },
         {
-          "ply": 2,
           "mover": "black",
           "moveSan": "Ke7",
           "moveUci": "d8e7",
           "fenBefore": "1K1k4/1P6/8/8/8/8/r7/3R4 b - - 1 1",
-          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2"
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "ply": 2
         },
         {
-          "ply": 3,
           "mover": "white",
           "moveSan": "Rd4",
           "moveUci": "d1d4",
           "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
           "fenAfter": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
-          "coachText": "This is the move to remember. Put the rook on the fourth rank before you start walking your king into checks — you're building the shelter you'll need later. Play Rd4.",
+          "ply": 3,
+          "coachText": "Prepare your shelter before leaving home: fourth rank first, king second. Play Rd4.",
           "checkpointId": "prepare-shelter",
           "acceptedMoves": [
             "d1d4",
@@ -103,21 +320,21 @@
           ]
         },
         {
-          "ply": 4,
           "mover": "black",
           "moveSan": "Ra1",
           "moveUci": "a2a1",
           "fenBefore": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
-          "fenAfter": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3"
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+          "ply": 4
         },
         {
-          "ply": 5,
           "mover": "white",
           "moveSan": "Kc7",
           "moveUci": "b8c7",
           "fenBefore": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
           "fenAfter": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
-          "coachText": "The bridge is ready, so your king can finally step out from in front of the pawn. Play Kc7.",
+          "ply": 5,
+          "coachText": "Now step out. The pawn finally has a future because your king is leaving its square. Play Kc7.",
           "checkpointId": "walk-the-king",
           "acceptedMoves": [
             "b8c7",
@@ -134,21 +351,21 @@
           ]
         },
         {
-          "ply": 6,
           "mover": "black",
           "moveSan": "Rc1+",
           "moveUci": "a1c1",
           "fenBefore": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
-          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4"
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+          "ply": 6
         },
         {
-          "ply": 7,
           "mover": "white",
           "moveSan": "Kb6",
           "moveUci": "c7b6",
           "fenBefore": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
           "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
-          "coachText": "Don't be frightened by the checks. Keep walking while staying close enough to protect your pawn. Play Kb6.",
+          "ply": 7,
+          "coachText": "Keep walking toward your rook instead of retreating from the checks. Play Kb6.",
           "checkpointId": "walk-the-king",
           "acceptedMoves": [
             "c7b6",
@@ -156,21 +373,21 @@
           ]
         },
         {
-          "ply": 8,
           "mover": "black",
           "moveSan": "Rb1+",
           "moveUci": "c1b1",
           "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
-          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5"
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+          "ply": 8
         },
         {
-          "ply": 9,
           "mover": "white",
           "moveSan": "Kc6",
           "moveUci": "b6c6",
           "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
           "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
-          "coachText": "Keep zigzagging downward. The rook can check, but it cannot stop your king from gaining ground forever. Play Kc6.",
+          "ply": 9,
+          "coachText": "Same idea again — every check only brings you closer to shelter. Play Kc6.",
           "checkpointId": "walk-the-king",
           "acceptedMoves": [
             "b6c6",
@@ -180,21 +397,21 @@
           ]
         },
         {
-          "ply": 10,
           "mover": "black",
           "moveSan": "Rc1+",
           "moveUci": "b1c1",
           "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
-          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6"
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
+          "ply": 10
         },
         {
-          "ply": 11,
           "mover": "white",
           "moveSan": "Kb5",
           "moveUci": "c6b5",
           "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
           "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/2r5 b - - 11 6",
-          "coachText": "This is the destination. Once your king reaches the fifth rank, your waiting rook can finally block the next check. Play Kb5.",
+          "ply": 11,
+          "coachText": "You've reached the key rank. Your king is finally close enough to protect a rook on b4. Play Kb5.",
           "checkpointId": "walk-the-king",
           "acceptedMoves": [
             "c6b5",
@@ -203,20 +420,20 @@
           ]
         },
         {
-          "ply": 12,
           "mover": "black",
           "moveSan": "Rb1+",
           "moveUci": "c1b1",
           "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/2r5 b - - 11 6",
-          "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7"
+          "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
+          "ply": 12
         },
         {
-          "ply": 13,
           "mover": "white",
           "moveSan": "Rb4",
           "moveUci": "d4b4",
           "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
           "fenAfter": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 13 7",
+          "ply": 13,
           "coachText": "Bridge complete. Your rook shields the king, so the defender has run out of useful checks and the pawn will promote. Play Rb4.",
           "checkpointId": "build-bridge",
           "acceptedMoves": [
@@ -251,367 +468,10 @@
       "variants": []
     },
     {
-      "id": "rear-checks-fifth-rank",
-      "name": "Level 3 — Shelter One Rank Higher",
-      "techniqueSummary": "Learn that the bridge doesn't have to sit on the fourth rank — when you have the time, the same shelter works one rank higher.",
-      "distinctnessNote": "Same mechanism as Level 2, but the pawn and king start one rank further back, so the natural shelter rank is the fifth, not the fourth — tests whether the learner understood the principle rather than memorized 'always Rf4'.",
-      "startFen": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rf5",
-          "moveUci": "f1f5",
-          "fenBefore": "3K4/3P2k1/8/8/8/8/2r5/5R2 w - - 0 1",
-          "fenAfter": "3K4/3P2k1/8/5R2/8/8/2r5/8 b - - 1 1",
-          "coachText": "The fourth rank is the usual habit, but here you have enough time to prepare the same shelter one rank higher. Play Rf5.",
-          "checkpointId": "prepare-shelter",
-          "acceptedMoves": [
-            "f1f4",
-            "f1f5",
-            "f1f3",
-            "f1d1",
-            "f1e1",
-            "f1g1",
-            "d8e7",
-            "d8e8",
-            "f1a1",
-            "f1b1",
-            "f1h1"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Rc1",
-          "moveUci": "c2c1",
-          "fenBefore": "3K4/3P2k1/8/5R2/8/8/2r5/8 b - - 1 1",
-          "fenAfter": "3K4/3P2k1/8/5R2/8/8/8/2r5 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "d8e7",
-          "fenBefore": "3K4/3P2k1/8/5R2/8/8/8/2r5 w - - 2 2",
-          "fenAfter": "8/3PK1k1/8/5R2/8/8/8/2r5 b - - 3 2",
-          "coachText": "Step out and make the promotion threat real. Now the defender has to start checking. Play Ke7.",
-          "checkpointId": "walk-the-king",
-          "acceptedMoves": [
-            "d8e7",
-            "d8e8",
-            "f5f4",
-            "f5f2",
-            "f5f3",
-            "f5d5",
-            "f5e5",
-            "f5g5",
-            "f5a5",
-            "f5b5",
-            "f5h5"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Re1+",
-          "moveUci": "c1e1",
-          "fenBefore": "8/3PK1k1/8/5R2/8/8/8/2r5 b - - 3 2",
-          "fenAfter": "8/3PK1k1/8/5R2/8/8/8/4r3 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e7d6",
-          "fenBefore": "8/3PK1k1/8/5R2/8/8/8/4r3 w - - 4 3",
-          "fenAfter": "8/3P2k1/3K4/5R2/8/8/8/4r3 b - - 5 3",
-          "coachText": "Keep coming toward your rook. Every step shortens the distance to the shelter you prepared. Play Kd6.",
-          "checkpointId": "walk-the-king",
-          "acceptedMoves": [
-            "e7d6",
-            "e7d8"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Rd1+",
-          "moveUci": "e1d1",
-          "fenBefore": "8/3P2k1/3K4/5R2/8/8/8/4r3 b - - 5 3",
-          "fenAfter": "8/3P2k1/3K4/5R2/8/8/8/3r4 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Rd5",
-          "moveUci": "f5d5",
-          "fenBefore": "8/3P2k1/3K4/5R2/8/8/8/3r4 w - - 6 4",
-          "fenAfter": "8/3P2k1/3K4/3R4/8/8/8/3r4 b - - 7 4",
-          "coachText": "Interpose on that square. Same idea as the normal bridge — your rook becomes a roof over the king and the pawn is free to go. Play Rd5.",
-          "checkpointId": "build-bridge",
-          "acceptedMoves": [
-            "f5d5",
-            "d6c6",
-            "d6e6",
-            "d6e7",
-            "d6c7"
-          ]
-        }
-      ],
-      "planCheckpoints": [
-        {
-          "id": "prepare-shelter",
-          "label": "Prepare the shelter",
-          "order": 1
-        },
-        {
-          "id": "walk-the-king",
-          "label": "Walk the king down",
-          "order": 2
-        },
-        {
-          "id": "build-bridge",
-          "label": "Build the bridge",
-          "order": 3
-        }
-      ],
-      "variants": []
-    },
-    {
-      "id": "bridge-rank-blocked",
-      "name": "Level 4 — When the Bridge Rank Is Occupied",
-      "techniqueSummary": "Learn not to force the standard recipe when the defending rook already occupies the rank you'd normally shelter on.",
-      "distinctnessNote": "The defending rook sits directly on the fourth rank before White can claim it, so the bridge has to be built somewhere else entirely — tests adapting the plan instead of repeating a memorized square.",
-      "startFen": "2k1K3/4P3/8/8/5r2/8/8/3R4 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Rc1+",
-          "moveUci": "d1c1",
-          "fenBefore": "2k1K3/4P3/8/8/5r2/8/8/3R4 w - - 0 1",
-          "fenAfter": "2k1K3/4P3/8/8/5r2/8/8/2R5 b - - 1 1",
-          "coachText": "First push the king away. The enemy rook may own the fourth rank, but the king is still cut off. Play Rc1+.",
-          "checkpointId": "push-back",
-          "acceptedMoves": [
-            "d1c1",
-            "d1a1",
-            "d1b1",
-            "d1e1",
-            "d1g1",
-            "d1h1",
-            "d1d2",
-            "d1d3",
-            "d1d7",
-            "d1d5",
-            "d1d6",
-            "d1d8"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "c8b7",
-          "fenBefore": "2k1K3/4P3/8/8/5r2/8/8/2R5 b - - 1 1",
-          "fenAfter": "4K3/1k2P3/8/8/5r2/8/8/2R5 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kd7",
-          "moveUci": "e8d7",
-          "fenBefore": "4K3/1k2P3/8/8/5r2/8/8/2R5 w - - 2 2",
-          "fenAfter": "8/1k1KP3/8/8/5r2/8/8/2R5 b - - 3 2",
-          "coachText": "Now simply walk. Because the checking rook is so close, it cannot keep checking safely forever. Play Kd7.",
-          "checkpointId": "walk-the-king",
-          "acceptedMoves": [
-            "e8d7",
-            "e8d8",
-            "c1b1",
-            "c1d1",
-            "c1e1",
-            "c1c2",
-            "c1c3",
-            "c1c5",
-            "c1a1",
-            "c1g1",
-            "c1h1"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Rd4+",
-          "moveUci": "f4d4",
-          "fenBefore": "8/1k1KP3/8/8/5r2/8/8/2R5 b - - 3 2",
-          "fenAfter": "8/1k1KP3/8/8/3r4/8/8/2R5 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "d7e6",
-          "fenBefore": "8/1k1KP3/8/8/3r4/8/8/2R5 w - - 4 3",
-          "fenAfter": "8/1k2P3/4K3/8/3r4/8/8/2R5 b - - 5 3",
-          "coachText": "Go toward the checks rather than away from them. Your king is beginning to crowd the rook. Play Ke6.",
-          "checkpointId": "walk-the-king",
-          "acceptedMoves": [
-            "d7e6",
-            "d7e8"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Re4+",
-          "moveUci": "d4e4",
-          "fenBefore": "8/1k2P3/4K3/8/3r4/8/8/2R5 b - - 5 3",
-          "fenAfter": "8/1k2P3/4K3/8/4r3/8/8/2R5 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e6d6",
-          "fenBefore": "8/1k2P3/4K3/8/4r3/8/8/2R5 w - - 6 4",
-          "fenAfter": "8/1k2P3/3K4/8/4r3/8/8/2R5 b - - 7 4",
-          "coachText": "Stay close to the pawn and keep gaining ground. The defender is running out of checking room. Play Kd6.",
-          "checkpointId": "walk-the-king",
-          "acceptedMoves": [
-            "e6d6",
-            "e6f6",
-            "e6d7",
-            "e6f7"
-          ]
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b7b6",
-          "fenBefore": "8/1k2P3/3K4/8/4r3/8/8/2R5 b - - 7 4",
-          "fenAfter": "8/4P3/1k1K4/8/4r3/8/8/2R5 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rd1",
-          "moveUci": "c1d1",
-          "fenBefore": "8/4P3/1k1K4/8/4r3/8/8/2R5 w - - 8 5",
-          "fenAfter": "8/4P3/1k1K4/8/4r3/8/8/3R4 b - - 9 5",
-          "coachText": "Bring your rook back into the game. The king has done the hard work; now the rook can prepare a new shelter. Play Rd1.",
-          "checkpointId": "prepare-shelter",
-          "acceptedMoves": [
-            "c1d1",
-            "c1c8",
-            "c1f1",
-            "c1g1",
-            "c1h1",
-            "c1c6",
-            "c1b1",
-            "c1c2",
-            "c1c3",
-            "c1a1",
-            "d6d7",
-            "c1c7",
-            "c1c4"
-          ]
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b6b5",
-          "fenBefore": "8/4P3/1k1K4/8/4r3/8/8/3R4 b - - 9 5",
-          "fenAfter": "8/4P3/3K4/1k6/4r3/8/8/3R4 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rd5+",
-          "moveUci": "d1d5",
-          "fenBefore": "8/4P3/3K4/1k6/4r3/8/8/3R4 w - - 10 6",
-          "fenAfter": "8/4P3/3K4/1k1R4/4r3/8/8/8 b - - 11 6",
-          "coachText": "Use a check to gain a tempo while setting up a bridge on the fifth rank instead. Play Rd5+.",
-          "checkpointId": "prepare-shelter",
-          "acceptedMoves": [
-            "d1d5",
-            "d6d7",
-            "d1b1",
-            "d1c1",
-            "d1f1",
-            "d1g1",
-            "d1h1",
-            "d1d2",
-            "d1a1",
-            "d1d3",
-            "d1d4"
-          ]
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b5b6",
-          "fenBefore": "8/4P3/3K4/1k1R4/4r3/8/8/8 b - - 11 6",
-          "fenAfter": "8/4P3/1k1K4/3R4/4r3/8/8/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Re5",
-          "moveUci": "d5e5",
-          "fenBefore": "8/4P3/1k1K4/3R4/4r3/8/8/8 w - - 12 7",
-          "fenAfter": "8/4P3/1k1K4/4R3/4r3/8/8/8 b - - 13 7",
-          "coachText": "This shuts down the remaining checks. You didn't need the textbook fourth-rank bridge — you built the shelter somewhere else. Play Re5.",
-          "checkpointId": "build-bridge",
-          "acceptedMoves": [
-            "d5e5",
-            "d6d7",
-            "d5f5",
-            "d5g5",
-            "d5h5",
-            "d5d1",
-            "d5d2",
-            "d5d3"
-          ]
-        }
-      ],
-      "planCheckpoints": [
-        {
-          "id": "push-back",
-          "label": "Push the king back",
-          "order": 1
-        },
-        {
-          "id": "walk-the-king",
-          "label": "Walk the king down",
-          "order": 2
-        },
-        {
-          "id": "prepare-shelter",
-          "label": "Prepare the shelter",
-          "order": 3
-        },
-        {
-          "id": "build-bridge",
-          "label": "Build the bridge",
-          "order": 4
-        }
-      ],
-      "variants": []
-    },
-    {
       "id": "side-checks-hold-the-draw",
-      "name": "Level 5 — Side Checks: Hold the Draw",
-      "techniqueSummary": "Learn why checking from far enough away, with your own king out of the rook's way, holds a draw against a Lucena-shaped attack.",
-      "distinctnessNote": "The only defensive line in the course — the learner plays the technically weaker side (rook only) and must hold a draw with lateral checks instead of attacking.",
+      "name": "Level 6 — Side Checks: Hold the Draw",
+      "techniqueSummary": "Play the defending side for the first time: use side checks to drag the attacking king away from its pawn, then switch to attacking the pawn once it is too far to return.",
+      "distinctnessNote": "The only defensive line in the course — the learner plays the technically weaker side (rook only, against king and pawn) and must hold a draw by separating king from pawn rather than attacking anything directly.",
       "startFen": "5r2/R7/8/8/8/8/4p1K1/4k3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -750,75 +610,75 @@
       "variants": []
     },
     {
-      "id": "side-checks-too-close",
-      "name": "Level 6 — Side Checks: Not Enough Room",
-      "techniqueSummary": "See the attacking answer when the side-checking rook doesn't have enough distance to check safely — walk the king straight at it.",
-      "distinctnessNote": "Same defensive idea as Level 5, shifted one file toward the pawn — isolates exactly how much checking distance the defense actually needed, and shows the winning side's reply when that distance is missing.",
+      "id": "beat-side-checks",
+      "name": "Level 7 — Side Checks: Not Enough Room",
+      "techniqueSummary": "See the winning answer when the side-checking rook lacks enough distance to check safely — walk the king straight at it instead of worrying about the checks.",
+      "distinctnessNote": "Same defensive idea as the previous level, shifted one file toward the pawn — isolates exactly how much checking distance the defense actually needed, and shows the winning reply when that distance is missing.",
       "startFen": "3K4/3P1k2/8/8/8/8/r7/4R3 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "win",
       "mainLine": [
         {
-          "ply": 1,
           "mover": "black",
           "moveSan": "Ra8+",
           "moveUci": "a2a8",
           "fenBefore": "3K4/3P1k2/8/8/8/8/r7/4R3 b - - 0 1",
-          "fenAfter": "r2K4/3P1k2/8/8/8/8/8/4R3 w - - 1 2"
+          "fenAfter": "r2K4/3P1k2/8/8/8/8/8/4R3 w - - 1 2",
+          "ply": 1
         },
         {
-          "ply": 2,
           "mover": "white",
           "moveSan": "Kc7",
           "moveUci": "d8c7",
           "fenBefore": "r2K4/3P1k2/8/8/8/8/8/4R3 w - - 1 2",
           "fenAfter": "r7/2KP1k2/8/8/8/8/8/4R3 b - - 2 2",
-          "coachText": "This time the checking rook is too close. Walk toward it — it doesn't have enough board behind it to keep escaping safely. Play Kc7.",
+          "ply": 2,
+          "coachText": "Compare this with the last level: the checking rook here started one file closer, and that tiny difference is everything. Walk toward it — it doesn't have enough room behind it to keep checking safely while you still protect your own pawn. Play Kc7.",
           "checkpointId": "close-the-distance",
           "acceptedMoves": [
             "d8c7"
           ]
         },
         {
-          "ply": 3,
           "mover": "black",
           "moveSan": "Ra7+",
           "moveUci": "a8a7",
           "fenBefore": "r7/2KP1k2/8/8/8/8/8/4R3 b - - 2 2",
-          "fenAfter": "8/r1KP1k2/8/8/8/8/8/4R3 w - - 3 3"
+          "fenAfter": "8/r1KP1k2/8/8/8/8/8/4R3 w - - 3 3",
+          "ply": 3
         },
         {
-          "ply": 4,
           "mover": "white",
           "moveSan": "Kc8",
           "moveUci": "c7c8",
           "fenBefore": "8/r1KP1k2/8/8/8/8/8/4R3 w - - 3 3",
           "fenAfter": "2K5/r2P1k2/8/8/8/8/8/4R3 b - - 4 3",
-          "coachText": "Keep approaching. Your pawn remains protected, and the defender is already running short of useful checks. Play Kc8.",
+          "ply": 4,
+          "coachText": "Keep approaching. Your pawn stays protected, and the defender is already running out of useful checks. Play Kc8.",
           "checkpointId": "close-the-distance",
           "acceptedMoves": [
-            "c7c6",
             "c7c8",
+            "c7c6",
             "c7d6",
             "c7d8"
           ]
         },
         {
-          "ply": 5,
           "mover": "black",
           "moveSan": "Ra8+",
           "moveUci": "a7a8",
           "fenBefore": "2K5/r2P1k2/8/8/8/8/8/4R3 b - - 4 3",
-          "fenAfter": "r1K5/3P1k2/8/8/8/8/8/4R3 w - - 5 4"
+          "fenAfter": "r1K5/3P1k2/8/8/8/8/8/4R3 w - - 5 4",
+          "ply": 5
         },
         {
-          "ply": 6,
           "mover": "white",
           "moveSan": "Kb7",
           "moveUci": "c8b7",
           "fenBefore": "r1K5/3P1k2/8/8/8/8/8/4R3 w - - 5 4",
           "fenAfter": "r7/1K1P1k2/8/8/8/8/8/4R3 b - - 6 4",
-          "coachText": "One more step toward the rook. Compare this with Level 5: there, the rook had room to retreat; here it never did. Play Kb7.",
+          "ply": 6,
+          "coachText": "One more step toward the rook. In the last level the rook always had room to retreat; here it never did. Play Kb7.",
           "checkpointId": "close-the-distance",
           "acceptedMoves": [
             "c8b7",
@@ -826,21 +686,21 @@
           ]
         },
         {
-          "ply": 7,
           "mover": "black",
           "moveSan": "Rd8",
           "moveUci": "a8d8",
           "fenBefore": "r7/1K1P1k2/8/8/8/8/8/4R3 b - - 6 4",
-          "fenAfter": "3r4/1K1P1k2/8/8/8/8/8/4R3 w - - 7 5"
+          "fenAfter": "3r4/1K1P1k2/8/8/8/8/8/4R3 w - - 7 5",
+          "ply": 7
         },
         {
-          "ply": 8,
           "mover": "white",
           "moveSan": "Kc7",
           "moveUci": "b7c7",
           "fenBefore": "3r4/1K1P1k2/8/8/8/8/8/4R3 w - - 7 5",
           "fenAfter": "3r4/2KP1k2/8/8/8/8/8/4R3 b - - 8 5",
-          "coachText": "Come back to the pawn at the right moment. You've driven the rook away without abandoning your passer, and the winning setup is restored. Play Kc7.",
+          "ply": 8,
+          "coachText": "Come back to the pawn at the right moment — you've driven the rook off its checking line without ever abandoning your passer. Play Kc7.",
           "checkpointId": "close-the-distance",
           "acceptedMoves": [
             "b7c7",
@@ -859,24 +719,25 @@
       "variants": []
     },
     {
-      "id": "rook-pawn-trap",
-      "name": "Level 7 — The Rook-Pawn Trap",
-      "techniqueSummary": "Understand why copying ordinary Lucena technique with an a- or h-pawn often fails outright: the edge of the board removes the king's escape route.",
+      "id": "rook-pawn-draw",
+      "name": "Level 8 — The Rook-Pawn Exception",
+      "techniqueSummary": "Understand why copying ordinary Lucena technique with an a- or h-pawn often fails outright: the board's edge removes the king's escape route.",
       "distinctnessNote": "The only level where the learner, playing the normally-winning side, cannot actually win — the edge-file geometry traps the king in the corner regardless of technique. Teaches recognizing the exception, not executing a win.",
       "startFen": "K7/P3k3/8/8/8/8/3R4/1r6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
-          "ply": 1,
           "mover": "white",
           "moveSan": "Rh2",
           "moveUci": "d2h2",
           "fenBefore": "K7/P3k3/8/8/8/8/3R4/1r6 w - - 0 1",
           "fenAfter": "K7/P3k3/8/8/8/8/7R/1r6 b - - 1 1",
-          "coachText": "You need your rook on the eighth rank before your king can hope to escape, so start the long swing over. Play Rh2.",
+          "ply": 1,
+          "coachText": "This looks like an ordinary Lucena setup, but the pawn is on the a-file — and that changes everything. Your king on a8 only has one possible side to escape through: the b-file. Start swinging your rook over to clear it. Play Rh2.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
+            "d2h2",
             "d2d1",
             "d2a2",
             "d2b2",
@@ -884,7 +745,6 @@
             "d2e2",
             "d2f2",
             "d2g2",
-            "d2h2",
             "d2d3",
             "d2d4",
             "d2d5",
@@ -894,23 +754,24 @@
           ]
         },
         {
-          "ply": 2,
           "mover": "black",
           "moveSan": "Kd7",
           "moveUci": "e7d7",
           "fenBefore": "K7/P3k3/8/8/8/8/7R/1r6 b - - 1 1",
-          "fenAfter": "K7/P2k4/8/8/8/8/7R/1r6 w - - 2 2"
+          "fenAfter": "K7/P2k4/8/8/8/8/7R/1r6 w - - 2 2",
+          "ply": 2
         },
         {
-          "ply": 3,
           "mover": "white",
           "moveSan": "Rh8",
           "moveUci": "h2h8",
           "fenBefore": "K7/P2k4/8/8/8/8/7R/1r6 w - - 2 2",
           "fenAfter": "K6R/P2k4/8/8/8/8/8/1r6 b - - 3 2",
-          "coachText": "This is the natural plan — but watch the defending king. The corner leaves your king only one side to escape through, and it's heading straight there. Play Rh8.",
+          "ply": 3,
+          "coachText": "This is the natural follow-up — but watch the defending king. The board's edge leaves your king only one way out, and Black's king is heading straight for the doorway. Play Rh8.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
+            "h2h8",
             "h2h1",
             "h2a2",
             "h2b2",
@@ -923,28 +784,28 @@
             "h2h4",
             "h2h5",
             "h2h6",
-            "h2h7",
-            "h2h8"
+            "h2h7"
           ]
         },
         {
-          "ply": 4,
           "mover": "black",
           "moveSan": "Kc7",
           "moveUci": "d7c7",
           "fenBefore": "K6R/P2k4/8/8/8/8/8/1r6 b - - 3 2",
-          "fenAfter": "K6R/P1k5/8/8/8/8/8/1r6 w - - 4 3"
+          "fenAfter": "K6R/P1k5/8/8/8/8/8/1r6 w - - 4 3",
+          "ply": 4
         },
         {
-          "ply": 5,
           "mover": "white",
           "moveSan": "Rb8",
           "moveUci": "h8b8",
           "fenBefore": "K6R/P1k5/8/8/8/8/8/1r6 w - - 4 3",
           "fenAfter": "KR6/P1k5/8/8/8/8/8/1r6 b - - 5 3",
-          "coachText": "Try switching the rook's angle, but the problem remains: the defending king has reached the doorway you need. Play Rb8.",
+          "ply": 5,
+          "coachText": "Try switching the rook's angle, but the problem remains: the defending king has already reached the square you need. Play Rb8.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
+            "h8b8",
             "h8h1",
             "h8h2",
             "h8h3",
@@ -952,7 +813,6 @@
             "h8h5",
             "h8h6",
             "h8h7",
-            "h8b8",
             "h8c8",
             "h8d8",
             "h8e8",
@@ -961,25 +821,25 @@
           ]
         },
         {
-          "ply": 6,
           "mover": "black",
           "moveSan": "Rc1",
           "moveUci": "b1c1",
           "fenBefore": "KR6/P1k5/8/8/8/8/8/1r6 b - - 5 3",
-          "fenAfter": "KR6/P1k5/8/8/8/8/8/2r5 w - - 6 4"
+          "fenAfter": "KR6/P1k5/8/8/8/8/8/2r5 w - - 6 4",
+          "ply": 6
         },
         {
-          "ply": 7,
           "mover": "white",
           "moveSan": "Rb2",
           "moveUci": "b8b2",
           "fenBefore": "KR6/P1k5/8/8/8/8/8/2r5 w - - 6 4",
           "fenAfter": "K7/P1k5/8/8/8/8/1R6/2r5 b - - 7 4",
-          "coachText": "You can shuffle and look for another approach, but you cannot force the king away from that square. Play Rb2.",
+          "ply": 7,
+          "coachText": "You can keep shuffling and looking for another approach, but you cannot force the king away from that square. Play Rb2.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
-            "b8b1",
             "b8b2",
+            "b8b1",
             "b8b3",
             "b8b4",
             "b8b5",
@@ -993,23 +853,24 @@
           ]
         },
         {
-          "ply": 8,
           "mover": "black",
           "moveSan": "Rc3",
           "moveUci": "c1c3",
           "fenBefore": "K7/P1k5/8/8/8/8/1R6/2r5 b - - 7 4",
-          "fenAfter": "K7/P1k5/8/8/8/2r5/1R6/8 w - - 8 5"
+          "fenAfter": "K7/P1k5/8/8/8/2r5/1R6/8 w - - 8 5",
+          "ply": 8
         },
         {
-          "ply": 9,
           "mover": "white",
           "moveSan": "Rb7+",
           "moveUci": "b2b7",
           "fenBefore": "K7/P1k5/8/8/8/2r5/1R6/8 w - - 8 5",
           "fenAfter": "K7/PRk5/8/8/8/2r5/8/8 b - - 9 5",
+          "ply": 9,
           "coachText": "A check tests the blockade, but the king simply steps back to where it was. Play Rb7+.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
+            "b2b7",
             "b2b1",
             "b2a2",
             "b2c2",
@@ -1021,28 +882,28 @@
             "b2b3",
             "b2b4",
             "b2b5",
-            "b2b7",
             "b2b8"
           ]
         },
         {
-          "ply": 10,
           "mover": "black",
           "moveSan": "Kc8",
           "moveUci": "c7c8",
           "fenBefore": "K7/PRk5/8/8/8/2r5/8/8 b - - 9 5",
-          "fenAfter": "K1k5/PR6/8/8/8/2r5/8/8 w - - 10 6"
+          "fenAfter": "K1k5/PR6/8/8/8/2r5/8/8 w - - 10 6",
+          "ply": 10
         },
         {
-          "ply": 11,
           "mover": "white",
           "moveSan": "Rg7",
           "moveUci": "b7g7",
           "fenBefore": "K1k5/PR6/8/8/8/2r5/8/8 w - - 10 6",
           "fenAfter": "K1k5/P5R1/8/8/8/2r5/8/8 b - - 11 6",
-          "coachText": "There is no breakthrough. This is the rook-pawn exception in concrete form — your king is trapped by the board edge as much as by the opponent. Play Rg7.",
+          "ply": 11,
+          "coachText": "There is no breakthrough. This is the rook-pawn exception in concrete form — your own king is trapped by the board's edge as much as by the defender. Play Rg7.",
           "checkpointId": "recognize-the-draw",
           "acceptedMoves": [
+            "b7g7",
             "b7b1",
             "b7b2",
             "b7b3",
@@ -1053,18 +914,17 @@
             "b7d7",
             "b7e7",
             "b7f7",
-            "b7g7",
             "b7h7",
             "b7b8"
           ]
         },
         {
-          "ply": 12,
           "mover": "black",
           "moveSan": "Rc1",
           "moveUci": "c3c1",
           "fenBefore": "K1k5/P5R1/8/8/8/2r5/8/8 b - - 11 6",
-          "fenAfter": "K1k5/P5R1/8/8/8/8/8/2r5 w - - 12 7"
+          "fenAfter": "K1k5/P5R1/8/8/8/8/8/2r5 w - - 12 7",
+          "ply": 12
         }
       ],
       "planCheckpoints": [
@@ -1077,22 +937,22 @@
       "variants": []
     },
     {
-      "id": "rook-pawn-far-king-wins",
-      "name": "Level 8 — When the Rook Pawn Still Wins",
-      "techniqueSummary": "Learn the key exception to the exception: a rook pawn can still win when the defending king is cut off far enough away to be shut out of the corner entirely.",
-      "distinctnessNote": "The direct counterpart to Level 7 with the same material — only the defending king's distance from the corner differs, isolating that one variable as the deciding factor.",
+      "id": "rook-pawn-can-win",
+      "name": "Level 9 — When the Rook Pawn Still Wins",
+      "techniqueSummary": "Learn the key exception to the exception: a rook pawn can still win when the defending king is cut off too far away to reach the corner in time.",
+      "distinctnessNote": "The direct counterpart to the previous level with identical material — only the defending king's starting distance from the corner differs, isolating that one variable as the deciding factor.",
       "startFen": "K7/P4k2/8/8/8/4R3/8/1r6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
-          "ply": 1,
           "mover": "white",
           "moveSan": "Rc3",
           "moveUci": "e3c3",
           "fenBefore": "K7/P4k2/8/8/8/4R3/8/1r6 w - - 0 1",
           "fenAfter": "K7/P4k2/8/8/8/2R5/8/1r6 b - - 1 1",
-          "coachText": "Your first job is not to push the pawn — it can't move yet. Reposition the rook while keeping the enemy king cut off. Play Rc3.",
+          "ply": 1,
+          "coachText": "Compare this directly with the last level: same material, same corner — but Black's king starts one file farther away. That extra distance is the whole story. Your first job still isn't pushing the pawn — reposition the rook while keeping the enemy king cut off. Play Rc3.",
           "checkpointId": "reposition",
           "acceptedMoves": [
             "e3c3",
@@ -1104,84 +964,84 @@
           ]
         },
         {
-          "ply": 2,
           "mover": "black",
           "moveSan": "Ke7",
           "moveUci": "f7e7",
           "fenBefore": "K7/P4k2/8/8/8/2R5/8/1r6 b - - 1 1",
-          "fenAfter": "K7/P3k3/8/8/8/2R5/8/1r6 w - - 2 2"
+          "fenAfter": "K7/P3k3/8/8/8/2R5/8/1r6 w - - 2 2",
+          "ply": 2
         },
         {
-          "ply": 3,
           "mover": "white",
           "moveSan": "Rc8",
           "moveUci": "c3c8",
           "fenBefore": "K7/P3k3/8/8/8/2R5/8/1r6 w - - 2 2",
           "fenAfter": "K1R5/P3k3/8/8/8/8/8/1r6 b - - 3 2",
-          "coachText": "Take the eighth rank. You're preparing the rook move that will finally give your king an exit. Play Rc8.",
+          "ply": 3,
+          "coachText": "Take the eighth rank. You're preparing the move that will finally give your king a way out. Play Rc8.",
           "checkpointId": "reposition",
           "acceptedMoves": [
             "c3c8"
           ]
         },
         {
-          "ply": 4,
           "mover": "black",
           "moveSan": "Kd6",
           "moveUci": "e7d6",
           "fenBefore": "K1R5/P3k3/8/8/8/8/8/1r6 b - - 3 2",
-          "fenAfter": "K1R5/P7/3k4/8/8/8/8/1r6 w - - 4 3"
+          "fenAfter": "K1R5/P7/3k4/8/8/8/8/1r6 w - - 4 3",
+          "ply": 4
         },
         {
-          "ply": 5,
           "mover": "white",
           "moveSan": "Rb8",
           "moveUci": "c8b8",
           "fenBefore": "K1R5/P7/3k4/8/8/8/8/1r6 w - - 4 3",
           "fenAfter": "KR6/P7/3k4/8/8/8/8/1r6 b - - 5 3",
-          "coachText": "This is the key rook-pawn maneuver. With the enemy king so far away, the defender cannot keep both your rook and king boxed in. Play Rb8.",
+          "ply": 5,
+          "coachText": "This is the key rook-pawn maneuver. With the enemy king too far away to reach the doorway in time, the defender can't keep both your rook and king boxed in. Play Rb8.",
           "checkpointId": "reposition",
           "acceptedMoves": [
             "c8b8"
           ]
         },
         {
-          "ply": 6,
           "mover": "black",
           "moveSan": "Ra1",
           "moveUci": "b1a1",
           "fenBefore": "KR6/P7/3k4/8/8/8/8/1r6 b - - 5 3",
-          "fenAfter": "KR6/P7/3k4/8/8/8/8/r7 w - - 6 4"
+          "fenAfter": "KR6/P7/3k4/8/8/8/8/r7 w - - 6 4",
+          "ply": 6
         },
         {
-          "ply": 7,
           "mover": "white",
           "moveSan": "Kb7",
           "moveUci": "a8b7",
           "fenBefore": "KR6/P7/3k4/8/8/8/8/r7 w - - 6 4",
           "fenAfter": "1R6/PK6/3k4/8/8/8/8/r7 b - - 7 4",
-          "coachText": "The door is open. Unlike Level 7, no defending king is close enough to imprison you in the corner. Play Kb7.",
+          "ply": 7,
+          "coachText": "The door is open. Unlike the last level, no defending king is close enough to trap you in the corner. Play Kb7.",
           "checkpointId": "escape-the-corner",
           "acceptedMoves": [
             "a8b7"
           ]
         },
         {
-          "ply": 8,
           "mover": "black",
           "moveSan": "Rb1+",
           "moveUci": "a1b1",
           "fenBefore": "1R6/PK6/3k4/8/8/8/8/r7 b - - 7 4",
-          "fenAfter": "1R6/PK6/3k4/8/8/8/8/1r6 w - - 8 5"
+          "fenAfter": "1R6/PK6/3k4/8/8/8/8/1r6 w - - 8 5",
+          "ply": 8
         },
         {
-          "ply": 9,
           "mover": "white",
           "moveSan": "Kc8",
           "moveUci": "b7c8",
           "fenBefore": "1R6/PK6/3k4/8/8/8/8/1r6 w - - 8 5",
           "fenAfter": "1RK5/P7/3k4/8/8/8/8/1r6 b - - 9 5",
-          "coachText": "Walk out through the space you created. Once the king escapes the corner, the rook pawn becomes genuinely dangerous. Play Kc8.",
+          "ply": 9,
+          "coachText": "Walk out through the space you created. Once the king escapes the corner, a rook pawn becomes genuinely dangerous. Play Kc8.",
           "checkpointId": "escape-the-corner",
           "acceptedMoves": [
             "b7c8",
@@ -1190,21 +1050,21 @@
           ]
         },
         {
-          "ply": 10,
           "mover": "black",
           "moveSan": "Rc1+",
           "moveUci": "b1c1",
           "fenBefore": "1RK5/P7/3k4/8/8/8/8/1r6 b - - 9 5",
-          "fenAfter": "1RK5/P7/3k4/8/8/8/8/2r5 w - - 10 6"
+          "fenAfter": "1RK5/P7/3k4/8/8/8/8/2r5 w - - 10 6",
+          "ply": 10
         },
         {
-          "ply": 11,
           "mover": "white",
           "moveSan": "Kd8",
           "moveUci": "c8d8",
           "fenBefore": "1RK5/P7/3k4/8/8/8/8/2r5 w - - 10 6",
           "fenAfter": "1R1K4/P7/3k4/8/8/8/8/2r5 b - - 11 6",
-          "coachText": "Keep moving away from the corner while the rook checks. Your king now has the room an ordinary Lucena king enjoys. Play Kd8.",
+          "ply": 11,
+          "coachText": "Keep moving away from the corner while the rook checks. Your king now has the same room an ordinary Lucena king enjoys. Play Kd8.",
           "checkpointId": "escape-the-corner",
           "acceptedMoves": [
             "c8d8",
@@ -1212,20 +1072,20 @@
           ]
         },
         {
-          "ply": 12,
           "mover": "black",
           "moveSan": "Rh1",
           "moveUci": "c1h1",
           "fenBefore": "1R1K4/P7/3k4/8/8/8/8/2r5 b - - 11 6",
-          "fenAfter": "1R1K4/P7/3k4/8/8/8/8/7r w - - 12 7"
+          "fenAfter": "1R1K4/P7/3k4/8/8/8/8/7r w - - 12 7",
+          "ply": 12
         },
         {
-          "ply": 13,
           "mover": "white",
           "moveSan": "Rb6+",
           "moveUci": "b8b6",
           "fenBefore": "1R1K4/P7/3k4/8/8/8/8/7r w - - 12 7",
           "fenAfter": "3K4/P7/1R1k4/8/8/8/8/7r b - - 13 7",
+          "ply": 13,
           "coachText": "Use a check to gain a tempo and keep the enemy king away from the pawn. Play Rb6+.",
           "checkpointId": "escape-the-corner",
           "acceptedMoves": [
@@ -1234,20 +1094,20 @@
           ]
         },
         {
-          "ply": 14,
           "mover": "black",
           "moveSan": "Kc5",
           "moveUci": "d6c5",
           "fenBefore": "3K4/P7/1R1k4/8/8/8/8/7r b - - 13 7",
-          "fenAfter": "3K4/P7/1R6/2k5/8/8/8/7r w - - 14 8"
+          "fenAfter": "3K4/P7/1R6/2k5/8/8/8/7r w - - 14 8",
+          "ply": 14
         },
         {
-          "ply": 15,
           "mover": "white",
           "moveSan": "Rc6+",
           "moveUci": "b6c6",
           "fenBefore": "3K4/P7/1R6/2k5/8/8/8/7r w - - 14 8",
           "fenAfter": "3K4/P7/2R5/2k5/8/8/8/7r b - - 15 8",
+          "ply": 15,
           "coachText": "Another forcing check drives the king farther from the promotion square. Play Rc6+.",
           "checkpointId": "escape-the-corner",
           "acceptedMoves": [
@@ -1258,20 +1118,20 @@
           ]
         },
         {
-          "ply": 16,
           "mover": "black",
           "moveSan": "Kd5",
           "moveUci": "c5d5",
           "fenBefore": "3K4/P7/2R5/2k5/8/8/8/7r b - - 15 8",
-          "fenAfter": "3K4/P7/2R5/3k4/8/8/8/7r w - - 16 9"
+          "fenAfter": "3K4/P7/2R5/3k4/8/8/8/7r w - - 16 9",
+          "ply": 16
         },
         {
-          "ply": 17,
           "mover": "white",
           "moveSan": "Ra6",
           "moveUci": "c6a6",
           "fenBefore": "3K4/P7/2R5/3k4/8/8/8/7r w - - 16 9",
           "fenAfter": "3K4/P7/R7/3k4/8/8/8/7r b - - 17 9",
+          "ply": 17,
           "coachText": "Bring the rook back to support the pawn. The corner trap has been solved and promotion is coming. Play Ra6.",
           "checkpointId": "build-bridge",
           "acceptedMoves": [
@@ -1303,176 +1163,6 @@
           "id": "build-bridge",
           "label": "Build the bridge",
           "order": 3
-        }
-      ],
-      "variants": []
-    },
-    {
-      "id": "liquidate-to-lucena",
-      "name": "Level 9 — Liquidate into Lucena",
-      "techniqueSummary": "Recognize that the best way to reach a Lucena position can be forcing exchanges while other pieces are still on the board, not rook-endgame technique at all.",
-      "distinctnessNote": "The first level with pieces beyond king, rook, and pawn — the learner must choose to trade material away specifically to reach the structure every earlier level trained, rather than apply rook technique directly.",
-      "startFen": "3k4/8/6R1/KPN2r2/8/5b2/8/8 w - - 0 72",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ne6+",
-          "moveUci": "c5e6",
-          "fenBefore": "3k4/8/6R1/KPN2r2/8/5b2/8/8 w - - 0 72",
-          "fenAfter": "3k4/8/4N1R1/KP3r2/8/5b2/8/8 b - - 1 72",
-          "coachText": "Before thinking about rook technique, force the king away with tempo — you're setting up a clean liquidation. Play Ne6+.",
-          "checkpointId": "liquidate",
-          "acceptedMoves": [
-            "c5e6"
-          ]
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc8",
-          "moveUci": "d8c8",
-          "fenBefore": "3k4/8/4N1R1/KP3r2/8/5b2/8/8 b - - 1 72",
-          "fenAfter": "2k5/8/4N1R1/KP3r2/8/5b2/8/8 w - - 2 73"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Nd4",
-          "moveUci": "e6d4",
-          "fenBefore": "2k5/8/4N1R1/KP3r2/8/5b2/8/8 w - - 2 73",
-          "fenAfter": "2k5/8/6R1/KP3r2/3N4/5b2/8/8 b - - 3 73",
-          "coachText": "Attack the rook while also lining up the bishop. The defender can save one piece, but not both. Play Nd4.",
-          "checkpointId": "liquidate",
-          "acceptedMoves": [
-            "e6d4"
-          ]
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Rf8",
-          "moveUci": "f5f8",
-          "fenBefore": "2k5/8/6R1/KP3r2/3N4/5b2/8/8 b - - 3 73",
-          "fenAfter": "2k2r2/8/6R1/KP6/3N4/5b2/8/8 w - - 4 74"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Nxf3",
-          "moveUci": "d4f3",
-          "fenBefore": "2k2r2/8/6R1/KP6/3N4/5b2/8/8 w - - 4 74",
-          "fenAfter": "2k2r2/8/6R1/KP6/8/5N2/8/8 b - - 0 74",
-          "coachText": "Take the bishop. You've deliberately traded your knight away to reach the ending you actually know how to win. Play Nxf3.",
-          "checkpointId": "liquidate",
-          "acceptedMoves": [
-            "d4f3",
-            "a5b6"
-          ]
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Rxf3",
-          "moveUci": "f8f3",
-          "fenBefore": "2k2r2/8/6R1/KP6/8/5N2/8/8 b - - 0 74",
-          "fenAfter": "2k5/8/6R1/KP6/8/5r2/8/8 w - - 0 75"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "2k5/8/6R1/KP6/8/5r2/8/8 w - - 0 75",
-          "fenAfter": "2k5/8/1K4R1/1P6/8/5r2/8/8 b - - 1 75",
-          "coachText": "Forget the old position — it's a rook-and-pawn ending now, and your king belongs in front of the pawn. Play Kb6.",
-          "checkpointId": "build-bridge",
-          "acceptedMoves": [
-            "a5a6",
-            "a5b6"
-          ]
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Rb3",
-          "moveUci": "f3b3",
-          "fenBefore": "2k5/8/1K4R1/1P6/8/5r2/8/8 b - - 1 75",
-          "fenAfter": "2k5/8/1K4R1/1P6/8/1r6/8/8 w - - 2 76"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rg8+",
-          "moveUci": "g6g8",
-          "fenBefore": "2k5/8/1K4R1/1P6/8/1r6/8/8 w - - 2 76",
-          "fenAfter": "2k3R1/8/1K6/1P6/8/1r6/8/8 b - - 3 76",
-          "coachText": "Use your rook actively to push the defending king away before reorganizing behind the pawn. Play Rg8+.",
-          "checkpointId": "build-bridge",
-          "acceptedMoves": [
-            "g6g8",
-            "g6g1",
-            "g6g2",
-            "g6g4",
-            "g6g5",
-            "g6f6",
-            "g6h6",
-            "g6g7",
-            "g6e6",
-            "g6c6",
-            "b6a6",
-            "b6c6",
-            "g6d6",
-            "b6a5",
-            "b6c5"
-          ]
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "c8d7",
-          "fenBefore": "2k3R1/8/1K6/1P6/8/1r6/8/8 b - - 3 76",
-          "fenAfter": "6R1/3k4/1K6/1P6/8/1r6/8/8 w - - 4 77"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rb8",
-          "moveUci": "g8b8",
-          "fenBefore": "6R1/3k4/1K6/1P6/8/1r6/8/8 w - - 4 77",
-          "fenAfter": "1R6/3k4/1K6/1P6/8/1r6/8/8 b - - 5 77",
-          "coachText": "Put the rook behind the passer. The technical win is clear enough from here that most defenders would resign. Play Rb8.",
-          "checkpointId": "build-bridge",
-          "acceptedMoves": [
-            "g8b8",
-            "g8a8",
-            "g8h8",
-            "g8f8",
-            "g8g1",
-            "g8g2",
-            "g8g4",
-            "g8g5",
-            "g8g6",
-            "g8g7",
-            "b6a5",
-            "b6c5",
-            "b6a6"
-          ]
-        }
-      ],
-      "planCheckpoints": [
-        {
-          "id": "liquidate",
-          "label": "Liquidate into the ending",
-          "order": 1
-        },
-        {
-          "id": "build-bridge",
-          "label": "Build the bridge",
-          "order": 2
         }
       ],
       "variants": []
