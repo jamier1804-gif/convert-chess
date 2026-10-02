@@ -2,12 +2,12 @@
   "id": "breakthrough",
   "trackId": "pawn-endgame-foundations",
   "title": "Breakthrough",
-  "description": "Forcing a passed pawn through a blockade by giving up material on purpose.",
+  "description": "Breaking through a locked pawn chain with captures and calculated sacrifices to create a passed pawn.",
   "lines": [
     {
       "id": "level-1-what-a-breakthrough-is",
       "name": "Level 1 \u2014 What a Breakthrough Is",
-      "techniqueSummary": "Two pawns that are locked against two of the opponent's pawns can still break through \u2014 give one pawn up and the other runs free.",
+      "techniqueSummary": "Two pawns locked against two opposing pawns can still break through when a capture removes the blocker and creates a passer.",
       "distinctnessNote": "The course opener. Both White pawns are directly blocked (b4 by b5, c4 by c5) \u2014 there is no legal push for either one at all, only the two captures (cxb5/bxc5) and king moves. Root category is win (dtz 1) via either capture; confirmed a king move (Kc3) squanders it into a draw, proving precision is already required even here. No non-capturing pawn move exists to \"fail\" \u2014 the position itself makes the point: locked pawns cannot make progress without a capture.",
       "startFen": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -23,7 +23,7 @@
           "acceptedMoves": [
             "c4b5"
           ],
-          "coachText": "Welcome to Breakthrough. White's two pawns are jammed against Black's two pawns: b4 is blocked by b5, and c4 is blocked by c5. Neither pawn can simply push forward. The only way through is to give one up: capture with the other, and the remaining pawn runs free to the queening square with nothing left to stop it. Play cxb5."
+          "coachText": "Both White pawns are blocked, so neither can move straight ahead.\n\nCapture with cxb5 to remove the b5-pawn and create an advanced passed pawn on the b-file.\n\nPlay cxb5."
         },
         {
           "ply": 2,
@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Black's king had no good square and stepped back to g7. The pawn now has two open ranks ahead of it and nothing on the board can reach the b-file to stop it. Play b6."
+          "coachText": "Black\u2019s King starts chasing from g7, but it is outside the passed pawn\u2019s square.\n\nPush b6 and keep the new passer moving.\n\nPlay b6."
         },
         {
           "ply": 4,
@@ -63,7 +63,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Black's king rushed over to f6, but it is far too late \u2014 the pawn is already two squares from the queening square with a clear road in front of it. Play b7."
+          "coachText": "Black reaches f6, but the b-pawn is already two steps from promotion.\n\nAdvance to b7 before the King can approach the file.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -83,7 +83,7 @@
           "acceptedMoves": [
             "b7b8q"
           ],
-          "coachText": "One more step and it queens \u2014 nothing Black has done has come anywhere near stopping it. Play b8=Q."
+          "coachText": "Black cannot reach b8 or stop the pawn from promoting.\n\nFinish the breakthrough with b8=Q.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -130,7 +130,8 @@
           "expectedResult": "win",
           "transform": "nudge-bk--1,-1"
         }
-      ]
+      ],
+      "completionText": "That\u2019s a pawn breakthrough.\n\nWhen locked pawns cannot advance, a capture can remove the blocker and create a passed pawn.\n\nOpen the lane, then run the passer."
     },
     {
       "id": "level-2-the-classic-3-vs-3-breakthrough",
@@ -151,7 +152,7 @@
           "acceptedMoves": [
             "b4a5"
           ],
-          "coachText": "Three pawns face three, locked file against file \u2014 none of the six can push forward. With three against three in a row like this, a capture on either edge clears a lane straight through. Taking on a5 removes Black's outside pawn, and White's own a-pawn is free to run down that file with nothing left to oppose it. Play bxa5."
+          "coachText": "All six pawns are locked, so progress must begin with a capture.\n\nbxa5 removes Black\u2019s outside pawn and places a White pawn on the open a-file.\n\nPlay bxa5."
         },
         {
           "ply": 2,
@@ -171,7 +172,7 @@
           "acceptedMoves": [
             "a4b5"
           ],
-          "coachText": "Black's king ran to g7, hoping to help, but the queenside is three moves away at least. Now the a-pawn captures too, clearing Black's last defender on that side and leaving a single healthy passed pawn. Play axb5."
+          "coachText": "Black\u2019s King is still far away on g7.\n\naxb5 removes the next blocker and leaves connected pawns on a5 and b5, with the a-pawn ready to run.\n\nPlay axb5."
         },
         {
           "ply": 4,
@@ -191,7 +192,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black's king keeps chasing toward f6, but there is nothing left on the queenside to challenge this pawn. Every square ahead of it is clear. Play a6."
+          "coachText": "Black approaches from f6, but the a-pawn is outside the King\u2019s square.\n\nPush a6 and continue the race.\n\nPlay a6."
         },
         {
           "ply": 6,
@@ -211,7 +212,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "One step from the queening square now, with Black's king still two moves away on e5. Play a7."
+          "coachText": "The pawn is now one move from the seventh rank, while Black remains too far away.\n\nAdvance to a7.\n\nPlay a7."
         },
         {
           "ply": 8,
@@ -231,7 +232,7 @@
           "acceptedMoves": [
             "a7a8q"
           ],
-          "coachText": "Nothing can reach it in time \u2014 the pawn queens. Play a8=Q."
+          "coachText": "Black\u2019s King cannot reach the promotion corner from d4.\n\nPromote the a-pawn.\n\nPlay a8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -257,7 +258,8 @@
           "expectedResult": "win",
           "transform": "nudge-bk--2,0"
         }
-      ]
+      ],
+      "completionText": "The locked chain was broken.\n\nCapturing toward the edge created connected passers and gave the outside pawn a clear route.\n\nWhen pawns are locked, look for the capture that opens a file."
     },
     {
       "id": "level-3-which-pawn-should-sacrifice",
@@ -278,7 +280,7 @@
           "acceptedMoves": [
             "c4d5"
           ],
-          "coachText": "Three pawns are in contact with Black's two, so several captures look possible. The king on c6 is close enough to gobble up whichever pawn ends up passed on the queenside \u2014 unless the capture sends it toward the kingside instead, out of the king's reach. That means the direction of the capture matters more than which pawn makes it. Play cxd5+."
+          "coachText": "Black\u2019s active King can stop the obvious queenside captures.\n\ncxd5+ is the only winning breakthrough: White gives up the c-pawn to pull the King onto d5.\n\nPlay cxd5+."
         },
         {
           "ply": 2,
@@ -298,7 +300,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "Black's king grabbed the pawn on d5, but now it's stranded in the center. Capturing again on c5 removes Black's last pawn entirely, leaving one healthy passed pawn and a king that's much closer to the action than Black's. Play bxc5."
+          "coachText": "Black accepts the sacrifice and leaves the c5-pawn behind.\n\nbxc5 removes that last pawn, while White\u2019s pawn on d4 protects the new passer from the King.\n\nPlay bxc5."
         },
         {
           "ply": 4,
@@ -318,7 +320,7 @@
           "acceptedMoves": [
             "h1g2"
           ],
-          "coachText": "Black's king now attacks the c-pawn directly, and rushing the other pawn forward right now would only draw \u2014 the White king is still too far away to help. Bringing it closer first keeps the win in hand; the pawns can wait one more move. Play Kg2."
+          "coachText": "Black blockades the c-pawn from c6, so pushing d5 immediately only draws.\n\nBring the King closer with Kg2 and make Black maintain the blockade.\n\nPlay Kg2."
         }
       ],
       "planCheckpoints": [],
@@ -365,7 +367,8 @@
           "expectedResult": "win",
           "transform": "nudge-bk-2,0"
         }
-      ]
+      ],
+      "completionText": "The sacrifice changed the King\u2019s position.\n\nGiving up the c-pawn pulled Black onto d5 and allowed the protected b-pawn to capture through.\n\nSacrifice with a purpose: deflect the defender, then create the passer."
     },
     {
       "id": "level-4-calculate-the-recapture",
@@ -386,7 +389,7 @@
           "acceptedMoves": [
             "d4c5"
           ],
-          "coachText": "White has two pawns eyeing the same pawn on c5, and Black has support behind it on b6 that can recapture. Capturing now forces the issue: whichever way Black retakes, calculate which of White's other pawns ends up with nothing left to stop it. Play dxc5."
+          "coachText": "Black\u2019s c5-pawn is protected by the pawn on b6, so the first capture will be answered.\n\ndxc5 begins a calculated exchange that frees White\u2019s other pawn.\n\nPlay dxc5."
         },
         {
           "ply": 2,
@@ -406,7 +409,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "Black recaptured with the b-pawn, exactly as expected \u2014 and now White's remaining pawn takes it right back. That clears Black's very last pawn off the board, leaving one clean passed pawn with nothing left to challenge it. Play bxc5."
+          "coachText": "Black recaptures from b6 and places its last pawn on c5.\n\nbxc5 removes it, leaving White with a passed c-pawn and no opposing pawns.\n\nPlay bxc5."
         },
         {
           "ply": 4,
@@ -426,7 +429,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Black's king has nothing left to capture and starts chasing from g7, hopelessly out of position. Every square ahead of this pawn is empty. Play c6."
+          "coachText": "Black starts chasing from g7 but is outside the passed pawn\u2019s square.\n\nAdvance c6 immediately.\n\nPlay c6."
         },
         {
           "ply": 6,
@@ -446,7 +449,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Two ranks from promoting, with Black's king still two moves short of catching it from f6. Play c7."
+          "coachText": "The c-pawn is two steps from promotion, and Black can only reach f6.\n\nPush to c7.\n\nPlay c7."
         },
         {
           "ply": 8,
@@ -466,7 +469,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "The board has no black pawns left on it at all \u2014 this one simply walks home. Play c8=Q."
+          "coachText": "Black remains too far from c8 to interfere.\n\nPromote the passed pawn.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -513,7 +516,8 @@
           "expectedResult": "win",
           "transform": "nudge-bk-0,-2"
         }
-      ]
+      ],
+      "completionText": "You calculated the full exchange.\n\nThe first capture invited a recapture; the second removed Black\u2019s last pawn and created the passer.\n\nBefore capturing, calculate what the recapture frees."
     },
     {
       "id": "level-5-dont-push-the-passed-pawn-too-early",
@@ -534,7 +538,7 @@
           "acceptedMoves": [
             "e4d5"
           ],
-          "coachText": "White has two pawns aimed at Black's two, split by a gap on the d-file. Pushing the e-pawn straight to e5 looks like the natural way to create a passed pawn, but it actually throws the whole game away \u2014 the blockade has to be cleared with a capture first, not by running the future passer ahead of schedule. Play exd5."
+          "coachText": "Pushing the e-pawn leaves both Black pawns intact and loses the race.\n\nexd5 is the only winning move because it sacrifices the e-pawn and pulls the c6-pawn away from the c-file.\n\nPlay exd5."
         },
         {
           "ply": 2,
@@ -554,7 +558,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "Black recaptured on d5 with the other pawn, but that pawn is now gone from its own file. Pushing the remaining pawn onward is completely safe \u2014 nothing is left to stop it. Play c5."
+          "coachText": "Black recaptures on d5, clearing the file in front of White\u2019s c-pawn.\n\nPush c5 and create the passer the sacrifice was designed to free.\n\nPlay c5."
         },
         {
           "ply": 4,
@@ -574,7 +578,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Black's king runs over to help from g7, but it's still two files away from this pawn's path. Keep advancing. Play c6."
+          "coachText": "Black\u2019s King approaches from g7, but it cannot enter the c-pawn\u2019s square.\n\nContinue with c6.\n\nPlay c6."
         },
         {
           "ply": 6,
@@ -594,7 +598,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "One step from queening, and Black's king on f6 is still too far to intervene. Play c7."
+          "coachText": "The c-pawn reaches the seventh rank before Black can approach its file.\n\nPush c7.\n\nPlay c7."
         },
         {
           "ply": 8,
@@ -614,7 +618,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "The pawn queens \u2014 there was never anything Black could do once the right pawn led the way. Play c8=Q."
+          "coachText": "Black is still too far from c8.\n\nPromote and complete the breakthrough.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -661,7 +665,8 @@
           "expectedResult": "win",
           "transform": "nudge-bk-0,-1"
         }
-      ]
+      ],
+      "completionText": "Prepare the passer before pushing it.\n\nThe e-pawn sacrifice cleared the c-file; advancing too early would have left the blockade intact.\n\nClear the route first, then run."
     },
     {
       "id": "level-6-breakthrough-on-the-other-wing",
@@ -682,7 +687,7 @@
           "acceptedMoves": [
             "g4f5"
           ],
-          "coachText": "The same pattern from before, just moved three files over to the kingside: f4, g4 and h4 are jammed head-on against Black's f5, g5 and h5, and none of the six pawns can push forward. Just like before, a capture on either edge clears a lane through \u2014 here, taking on f5 opens the g-file and starts two connected pawns running together. Play gxf5."
+          "coachText": "The same locked three-pawn structure now appears on the kingside.\n\ngxf5 removes the outside blocker and places a White pawn on an open file.\n\nPlay gxf5."
         },
         {
           "ply": 2,
@@ -702,7 +707,7 @@
           "acceptedMoves": [
             "f4g5"
           ],
-          "coachText": "Black's king heads for the queenside, nowhere near this side of the board. Capturing again leaves two connected passed pawns marching together with nothing in front of them. Play fxg5."
+          "coachText": "Black\u2019s King is moving away from the breakthrough.\n\nfxg5 removes the next blocker and creates connected passed pawns on f5 and g5.\n\nPlay fxg5."
         },
         {
           "ply": 4,
@@ -722,7 +727,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "The king keeps retreating toward a6, completely out of the picture. Both pawns roll forward together. Play f6."
+          "coachText": "The connected passers can support each other as they advance.\n\nPush f6 first and keep the lead pawn protected.\n\nPlay f6."
         },
         {
           "ply": 6,
@@ -742,7 +747,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "One pawn is about to reach the seventh rank, with its partner one step behind to guard it. Play g6."
+          "coachText": "Black remains on the opposite wing.\n\nAdvance g6 so both passed pawns control the seventh rank together.\n\nPlay g6."
         },
         {
           "ply": 8,
@@ -762,7 +767,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "The lead pawn is one step from queening, and Black's king still has the entire board left to cross. Play f7."
+          "coachText": "The f-pawn now has a clear route to promotion.\n\nPush f7 while the g-pawn controls key squares beside it.\n\nPlay f7."
         },
         {
           "ply": 10,
@@ -782,7 +787,7 @@
           "acceptedMoves": [
             "f7f8q"
           ],
-          "coachText": "Nothing was ever close enough to stop it \u2014 the pawn queens. Play f8=Q."
+          "coachText": "Black\u2019s King cannot cross the board in time.\n\nPromote on f8.\n\nPlay f8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -808,13 +813,14 @@
           "expectedResult": "win",
           "transform": "nudge-bk-2,0"
         }
-      ]
+      ],
+      "completionText": "The pattern works on either wing.\n\nThe files changed, but the method stayed the same: capture through the locked chain and create connected passers.\n\nRecognise the structure, not the board coordinates."
     },
     {
       "id": "level-7-hidden-breakthrough-in-a-practical-ending",
       "name": "Level 7 \u2014 Hidden Breakthrough in a Practical Ending",
-      "techniqueSummary": "Even with both kings already marching and fighting for squares, the result still hinges on finding the one correct sacrifice.",
-      "distinctnessNote": "Same a4/b4/c4 vs a5/b5/c5 skeleton as Level 2, but with both kings already centralised and active (Kd3 vs Kd6, not corner decorations) \u2014 this is meant to feel like an ordinary king-and-pawn ending in progress, not an obvious puzzle. Despite that, only ONE of the four captures (bxc5+) preserves the win; bxa5, cxb5 and axb5 all only draw \u2014 confirming the king activity is not what decides this position, the sacrifice choice still is. Runs a little longer than the earlier levels (5 White decisions) since the kings need real technique to shepherd the resulting passer home.",
+      "techniqueSummary": "Even with both kings already fighting for squares, the result still hinges on finding the one capture that opens the correct lane.",
+      "distinctnessNote": "Same a4/b4/c4 vs a5/b5/c5 skeleton as Level 2, but with both kings already centralised and active (Kd3 vs Kd6, not corner decorations) \u2014 this is meant to feel like an ordinary king-and-pawn ending in progress, not an obvious puzzle. Despite that, only ONE of the four captures (bxc5+) preserves the win; bxa5, cxb5 and axb5 all only draw \u2014 confirming the king activity is not what decides this position, the direction of the breakthrough still is. Runs a little longer than the earlier levels (5 White decisions) since the kings need real technique to shepherd the resulting passer home.",
       "startFen": "8/8/3k4/ppp5/PPP5/3K4/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -829,7 +835,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "This looks like an ordinary king-and-pawn ending already underway, both kings active in the center. But it still comes down to one sacrifice: four different captures are available, and only one of them \u2014 toward c5, with check \u2014 sends the resulting pawn away from Black's king. The other three all only draw. Play bxc5+."
+          "coachText": "Both Kings are active, so the direction of the first capture matters.\n\nbxc5+ is the only winning choice because it gains time with check and opens the c-file away from Black\u2019s King.\n\nPlay bxc5+."
         },
         {
           "ply": 2,
@@ -849,7 +855,7 @@
           "acceptedMoves": [
             "c4b5"
           ],
-          "coachText": "Black's king rushes to e5, but capturing again removes the last defender on that side, leaving White's pawns swarming toward promotion while Black has only one pawn left anywhere on the board. Play cxb5."
+          "coachText": "Black moves to e5 and approaches the centre.\n\ncxb5 removes the second blocker and leaves White with connected passed pawns on b5 and c5.\n\nPlay cxb5."
         },
         {
           "ply": 4,
@@ -869,7 +875,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Black's king chases back toward d5, but the c-pawn is already past the point where anything can catch it from that side. Play c6."
+          "coachText": "Black attacks from d5, so the advanced c-pawn must move before it is blockaded.\n\nPush c6.\n\nPlay c6."
         },
         {
           "ply": 6,
@@ -889,7 +895,7 @@
           "acceptedMoves": [
             "d3c4"
           ],
-          "coachText": "Black's king can't be in two places at once. White's king steps up to shepherd the pawns home while Black tries to hold everything together. Play Kc4."
+          "coachText": "Black reaches d6 and prepares to meet the c-pawn.\n\nKc4 brings White\u2019s King toward the blockade while protecting the connected pawns.\n\nPlay Kc4."
         },
         {
           "ply": 8,
@@ -909,7 +915,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "Black's king reaches c7, but there's nothing left to actually challenge with. One more step secures the promotion square completely. Play Kc5."
+          "coachText": "Black blocks the c-pawn from c7.\n\nKc5 protects c6 and approaches the sixth rank, forcing Black to give ground before White advances again.\n\nPlay Kc5."
         }
       ],
       "planCheckpoints": [],
@@ -956,7 +962,8 @@
           "expectedResult": "win",
           "transform": "mirror-files+shift--3"
         }
-      ]
+      ],
+      "completionText": "The breakthrough was hidden inside a practical ending.\n\nActive Kings changed the calculation, but the winning plan still began with the correct pawn capture.\n\nFind the lane first, then bring the King to support it."
     },
     {
       "id": "level-8-final-test-find-the-winning-breakthrough",
@@ -977,7 +984,7 @@
           "acceptedMoves": [
             "b4a5"
           ],
-          "coachText": "White to move and win. Four different captures are on offer among these six locked pawns \u2014 work out which one sends the resulting pawn to a file Black's king cannot reach, then calculate the whole promotion race before committing to it. Play bxa5."
+          "coachText": "Four captures are available, but only one creates a passer Black cannot contain.\n\nbxa5 opens the a-file and places the capturing pawn beyond Black\u2019s queenside chain.\n\nPlay bxa5."
         },
         {
           "ply": 2,
@@ -997,7 +1004,7 @@
           "acceptedMoves": [
             "c4b5"
           ],
-          "coachText": "Black's king came back to d6, too late to matter. Capturing again clears Black's last pawn on that side completely. Play cxb5."
+          "coachText": "Black heads toward the queenside from d6.\n\ncxb5 removes the b5-pawn and gives the advanced a-pawn support from beside it.\n\nPlay cxb5."
         },
         {
           "ply": 4,
@@ -1017,7 +1024,7 @@
           "acceptedMoves": [
             "d2c3"
           ],
-          "coachText": "Black's king reaches c7, but there's still a pawn in the way blocking any real counterplay. White's king steps up to guard the pawns' path before pushing on. Play Kc3."
+          "coachText": "Black reaches c7 and threatens to approach the connected pawns.\n\nKc3 improves White\u2019s King before starting the final race.\n\nPlay Kc3."
         },
         {
           "ply": 6,
@@ -1037,7 +1044,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black's king shuffles back to d6, unable to get back in front of this pawn. One more step forward. Play a6."
+          "coachText": "Black returns to d6 and leaves the a-file beyond reach.\n\nPush a6.\n\nPlay a6."
         },
         {
           "ply": 8,
@@ -1057,7 +1064,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "One step from queening, and Black's king on c7 still can't get there in time. Play a7."
+          "coachText": "Black approaches from c7, but the a-pawn is already one step from the promotion rank.\n\nAdvance to a7.\n\nPlay a7."
         },
         {
           "ply": 10,
@@ -1077,7 +1084,7 @@
           "acceptedMoves": [
             "a7a8q"
           ],
-          "coachText": "Nothing is left to stop it \u2014 the pawn queens with check. Play a8=Q+."
+          "coachText": "Black reaches b7 but cannot capture a7 because the pawn is protected by b5.\n\nPromote with check.\n\nPlay a8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1124,7 +1131,8 @@
           "expectedResult": "win",
           "transform": "mirror-files+shift--2"
         }
-      ]
+      ],
+      "completionText": "Breakthrough complete.\n\nIn locked pawn structures, compare every capture and calculate which file becomes open, which pawn becomes passed, and whether the defending King can stop it.\n\nOpen a lane. Create a passer. Calculate the race."
     }
   ]
 }

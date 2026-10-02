@@ -266,7 +266,10 @@ async function remoteTablebase(fen) {
  */
 export async function tablebase(fen) {
   const key = fen.split(' ').slice(0, 4).join(' ');
-  if (key in cache) { hits++; return cache[key]; }
+  // A transient remote failure used to be cached as null forever, causing
+  // every later build to fail instantly for that position. Retry null cache
+  // entries so a temporary API error cannot poison subsequent runs.
+  if (cache[key]) { hits++; return cache[key]; }
 
   misses++;
   const norm = backend === 'local' ? await localTablebase(fen) : await remoteTablebase(fen);

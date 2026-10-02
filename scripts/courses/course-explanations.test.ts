@@ -96,7 +96,14 @@ describe('course explanation facts', () => {
   it('introduces every course in its first level', () => {
     // These rewritten courses intentionally open on the position and concept
     // instead of using a generic "Welcome to..." sentence.
-    const exempt = new Set(['opposition-key-squares', 'square-of-the-pawn', 'triangulation']);
+    const exempt = new Set([
+      'opposition-key-squares',
+      'square-of-the-pawn',
+      'triangulation',
+      'rook-pawn-exception',
+      'breakthrough',
+      'cutting-off-the-king',
+    ]);
     for (const course of courses) {
       if (exempt.has(course.id)) continue;
       const opening = course.lines[0]?.mainLine.find((step) => step.mover === 'white');

@@ -73,7 +73,7 @@ const LEVEL_SPECS = [
   },
   {
     id: 'level-4-same-setup-non-rook-pawn',
-    name: 'Level 4 — Same Setup, Non-Rook Pawn',
+    name: 'Level 4 — Same Setup, Different Result',
     techniqueSummary: 'The exact same king-and-pawn shape wins easily one file further in — only on the rook file does pushing the pawn actually stalemate the defender.',
     distinctnessNote: 'The course\'s explicit cross-file comparison. Rook-pawn version (Kb6/Pa5/Kb8, White to move) is a tablebase-verified draw that resolves in exactly one more push: a7 is STALEMATE (Black\'s king has no legal move — a7 is guarded by the king, b7/b8 by the pawn). Shifted one file to b/c (Kc6/Pb5/Kc8) the identical shape is a tablebase-verified WIN — see verifyFileShiftContrast. Shipped with that win position as a hand-added Variant so Practice mode carries the actual contrast, not just the draw.',
     startFen: '1k6/8/1K6/P7/8/8/8/8 w - - 0 1',
@@ -262,6 +262,19 @@ async function main() {
   });
 
   generateRookPawnExceptionCoachText(course);
+
+  const completionTexts = [
+    ['The corner holds the draw.', 'A rook pawn gives the attacking King no outside file from which to drive the defender away.', 'Defending King in the corner: no way around.'],
+    ['The King in front was not enough.', 'Against a rook pawn, the board edge can remove the normal route around the defending King.', 'No outside square means no breakthrough.'],
+    ['Black reached the correct corner in time.', 'Once the defending King occupies the rook pawn’s promotion corner, the attacking King may be unable to make progress.', 'Win the race to the corner and hold it.'],
+    ['The rook-file position is stalemate.', 'Shift the same shape one file inward and the attacking King has room to go around.', 'The missing outside file changes the result.'],
+    ['White cut off the route to the corner.', 'The rook pawn wins when the defending King cannot reach the promotion corner in time.', 'Count the race, then block the shortest route.'],
+    ['Rook pawns can still win.', 'The corner defence only works when the defending King reaches the corner before promotion.', 'Too far from the corner means too late.'],
+    ['Rook Pawn Exception complete.', 'First locate the promotion corner, then judge whether the defending King can reach it and whether the attacking King can cut it off.', 'Corner reached: draw chances. Corner denied: the pawn can win.'],
+  ];
+  course.lines.forEach((line, index) => {
+    line.completionText = completionTexts[index].join('\n\n');
+  });
 
   const outPath = 'static/courses/rook-pawn-exception.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

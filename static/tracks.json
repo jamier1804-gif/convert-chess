@@ -73,7 +73,7 @@
         {
           "id": "breakthrough",
           "title": "Breakthrough",
-          "description": "Forcing a passed pawn through a blockade by giving up material on purpose.",
+          "description": "Breaking through a locked pawn chain with captures and calculated sacrifices to create a passed pawn.",
           "available": true,
           "startFen": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
           "lineIds": [

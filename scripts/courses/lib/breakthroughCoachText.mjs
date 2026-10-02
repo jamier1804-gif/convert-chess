@@ -55,99 +55,66 @@ function playedMove(step) {
 const LEVEL_TEXTS = [
   // Level 1 — What a Breakthrough Is
   [
-    'Welcome to Breakthrough. White\'s two pawns are jammed against Black\'s two pawns: b4 is blocked by b5, and c4 is ' +
-    'blocked by c5. Neither pawn can simply push forward. The only way through is to give one up: capture with the ' +
-    'other, and the remaining pawn runs free to the queening square with nothing left to stop it.',
-    'Black\'s king had no good square and stepped back to g7. The pawn now has two open ranks ahead of it and nothing ' +
-    'on the board can reach the b-file to stop it.',
-    'Black\'s king rushed over to f6, but it is far too late — the pawn is already two squares from the queening ' +
-    'square with a clear road in front of it.',
-    'One more step and it queens — nothing Black has done has come anywhere near stopping it.',
+    'Both White pawns are blocked, so neither can move straight ahead.\n\nCapture with cxb5 to remove the b5-pawn and create an advanced passed pawn on the b-file.',
+    'Black’s King starts chasing from g7, but it is outside the passed pawn’s square.\n\nPush b6 and keep the new passer moving.',
+    'Black reaches f6, but the b-pawn is already two steps from promotion.\n\nAdvance to b7 before the King can approach the file.',
+    'Black cannot reach b8 or stop the pawn from promoting.\n\nFinish the breakthrough with b8=Q.',
   ],
   // Level 2 — The Classic 3-vs-3 Breakthrough
   [
-    'Three pawns face three, locked file against file — none of the six can push forward. With three against three in ' +
-    'a row like this, a capture on either edge clears a lane straight through. Taking on a5 removes Black\'s outside ' +
-    'pawn, and White\'s own a-pawn is free to run down that file with nothing left to oppose it.',
-    'Black\'s king ran to g7, hoping to help, but the queenside is three moves away at least. Now the a-pawn ' +
-    'captures too, clearing Black\'s last defender on that side and leaving a single healthy passed pawn.',
-    'Black\'s king keeps chasing toward f6, but there is nothing left on the queenside to challenge this pawn. Every ' +
-    'square ahead of it is clear.',
-    'One step from the queening square now, with Black\'s king still two moves away on e5.',
-    'Nothing can reach it in time — the pawn queens.',
+    'All six pawns are locked, so progress must begin with a capture.\n\nbxa5 removes Black’s outside pawn and places a White pawn on the open a-file.',
+    'Black’s King is still far away on g7.\n\naxb5 removes the next blocker and leaves connected pawns on a5 and b5, with the a-pawn ready to run.',
+    'Black approaches from f6, but the a-pawn is outside the King’s square.\n\nPush a6 and continue the race.',
+    'The pawn is now one move from the seventh rank, while Black remains too far away.\n\nAdvance to a7.',
+    'Black’s King cannot reach the promotion corner from d4.\n\nPromote the a-pawn.',
   ],
   // Level 3 — Which Pawn Should Sacrifice?
   [
-    'Three pawns are in contact with Black\'s two, so several captures look possible. The king on c6 is close enough ' +
-    'to gobble up whichever pawn ends up passed on the queenside — unless the capture sends it toward the kingside ' +
-    'instead, out of the king\'s reach. That means the direction of the capture matters more than which pawn makes it.',
-    'Black\'s king grabbed the pawn on d5, but now it\'s stranded in the center. Capturing again on c5 removes ' +
-    'Black\'s last pawn entirely, leaving one healthy passed pawn and a king that\'s much closer to the action than ' +
-    'Black\'s.',
-    'Black\'s king now attacks the c-pawn directly, and rushing the other pawn forward right now would only draw — ' +
-    'the White king is still too far away to help. Bringing it closer first keeps the win in hand; the pawns can ' +
-    'wait one more move.',
+    'Black’s active King can stop the obvious queenside captures.\n\ncxd5+ is the only winning breakthrough: White gives up the c-pawn to pull the King onto d5.',
+    'Black accepts the sacrifice and leaves the c5-pawn behind.\n\nbxc5 removes that last pawn, while White’s pawn on d4 protects the new passer from the King.',
+    'Black blockades the c-pawn from c6, so pushing d5 immediately only draws.\n\nBring the King closer with Kg2 and make Black maintain the blockade.',
   ],
   // Level 4 — Calculate the Recapture
   [
-    'White has two pawns eyeing the same pawn on c5, and Black has support behind it on b6 that can recapture. ' +
-    'Capturing now forces the issue: whichever way Black retakes, calculate which of White\'s other pawns ends up ' +
-    'with nothing left to stop it.',
-    'Black recaptured with the b-pawn, exactly as expected — and now White\'s remaining pawn takes it right back. ' +
-    'That clears Black\'s very last pawn off the board, leaving one clean passed pawn with nothing left to challenge it.',
-    'Black\'s king has nothing left to capture and starts chasing from g7, hopelessly out of position. Every square ' +
-    'ahead of this pawn is empty.',
-    'Two ranks from promoting, with Black\'s king still two moves short of catching it from f6.',
-    'The board has no black pawns left on it at all — this one simply walks home.',
+    'Black’s c5-pawn is protected by the pawn on b6, so the first capture will be answered.\n\ndxc5 begins a calculated exchange that frees White’s other pawn.',
+    'Black recaptures from b6 and places its last pawn on c5.\n\nbxc5 removes it, leaving White with a passed c-pawn and no opposing pawns.',
+    'Black starts chasing from g7 but is outside the passed pawn’s square.\n\nAdvance c6 immediately.',
+    'The c-pawn is two steps from promotion, and Black can only reach f6.\n\nPush to c7.',
+    'Black remains too far from c8 to interfere.\n\nPromote the passed pawn.',
   ],
   // Level 5 — Don't Push the Passed Pawn Too Early
   [
-    'White has two pawns aimed at Black\'s two, split by a gap on the d-file. Pushing the e-pawn straight to e5 looks ' +
-    'like the natural way to create a passed pawn, but it actually throws the whole game away — the blockade has to ' +
-    'be cleared with a capture first, not by running the future passer ahead of schedule.',
-    'Black recaptured on d5 with the other pawn, but that pawn is now gone from its own file. Pushing the remaining ' +
-    'pawn onward is completely safe — nothing is left to stop it.',
-    'Black\'s king runs over to help from g7, but it\'s still two files away from this pawn\'s path. Keep advancing.',
-    'One step from queening, and Black\'s king on f6 is still too far to intervene.',
-    'The pawn queens — there was never anything Black could do once the right pawn led the way.',
+    'Pushing the e-pawn leaves both Black pawns intact and loses the race.\n\nexd5 is the only winning move because it sacrifices the e-pawn and pulls the c6-pawn away from the c-file.',
+    'Black recaptures on d5, clearing the file in front of White’s c-pawn.\n\nPush c5 and create the passer the sacrifice was designed to free.',
+    'Black’s King approaches from g7, but it cannot enter the c-pawn’s square.\n\nContinue with c6.',
+    'The c-pawn reaches the seventh rank before Black can approach its file.\n\nPush c7.',
+    'Black is still too far from c8.\n\nPromote and complete the breakthrough.',
   ],
   // Level 6 — Breakthrough on the Other Wing
   [
-    'The same pattern from before, just moved three files over to the kingside: f4, g4 and h4 are jammed head-on ' +
-    'against Black\'s f5, g5 and h5, and none of the six pawns can push forward. Just like before, a capture on ' +
-    'either edge clears a lane through — here, taking on f5 opens the g-file and starts two connected pawns running together.',
-    'Black\'s king heads for the queenside, nowhere near this side of the board. Capturing again leaves two connected ' +
-    'passed pawns marching together with nothing in front of them.',
-    'The king keeps retreating toward a6, completely out of the picture. Both pawns roll forward together.',
-    'One pawn is about to reach the seventh rank, with its partner one step behind to guard it.',
-    'The lead pawn is one step from queening, and Black\'s king still has the entire board left to cross.',
-    'Nothing was ever close enough to stop it — the pawn queens.',
+    'The same locked three-pawn structure now appears on the kingside.\n\ngxf5 removes the outside blocker and places a White pawn on an open file.',
+    'Black’s King is moving away from the breakthrough.\n\nfxg5 removes the next blocker and creates connected passed pawns on f5 and g5.',
+    'The connected passers can support each other as they advance.\n\nPush f6 first and keep the lead pawn protected.',
+    'Black remains on the opposite wing.\n\nAdvance g6 so both passed pawns control the seventh rank together.',
+    'The f-pawn now has a clear route to promotion.\n\nPush f7 while the g-pawn controls key squares beside it.',
+    'Black’s King cannot cross the board in time.\n\nPromote on f8.',
   ],
   // Level 7 — Hidden Breakthrough in a Practical Ending
   [
-    'This looks like an ordinary king-and-pawn ending already underway, both kings active in the center. But it still ' +
-    'comes down to one sacrifice: four different captures are available, and only one of them — toward c5, with ' +
-    'check — sends the resulting pawn away from Black\'s king. The other three all only draw.',
-    'Black\'s king rushes to e5, but capturing again removes the last defender on that side, leaving White\'s pawns ' +
-    'swarming toward promotion while Black has only one pawn left anywhere on the board.',
-    'Black\'s king chases back toward d5, but the c-pawn is already past the point where anything can catch it from ' +
-    'that side.',
-    'Black\'s king can\'t be in two places at once. White\'s king steps up to shepherd the pawns home while Black ' +
-    'tries to hold everything together.',
-    'Black\'s king reaches c7, but there\'s nothing left to actually challenge with. One more step secures the ' +
-    'promotion square completely.',
+    'Both Kings are active, so the direction of the first capture matters.\n\nbxc5+ is the only winning choice because it gains time with check and opens the c-file away from Black’s King.',
+    'Black moves to e5 and approaches the centre.\n\ncxb5 removes the second blocker and leaves White with connected passed pawns on b5 and c5.',
+    'Black attacks from d5, so the advanced c-pawn must move before it is blockaded.\n\nPush c6.',
+    'Black reaches d6 and prepares to meet the c-pawn.\n\nKc4 brings White’s King toward the blockade while protecting the connected pawns.',
+    'Black blocks the c-pawn from c7.\n\nKc5 protects c6 and approaches the sixth rank, forcing Black to give ground before White advances again.',
   ],
   // Level 8 — Final Test: Find the Winning Breakthrough
   [
-    'White to move and win. Four different captures are on offer among these six locked pawns — work out which one ' +
-    'sends the resulting pawn to a file Black\'s king cannot reach, then calculate the whole promotion race before ' +
-    'committing to it.',
-    'Black\'s king came back to d6, too late to matter. Capturing again clears Black\'s last pawn on that side completely.',
-    'Black\'s king reaches c7, but there\'s still a pawn in the way blocking any real counterplay. White\'s king steps ' +
-    'up to guard the pawns\' path before pushing on.',
-    'Black\'s king shuffles back to d6, unable to get back in front of this pawn. One more step forward.',
-    'One step from queening, and Black\'s king on c7 still can\'t get there in time.',
-    'Nothing is left to stop it — the pawn queens with check.',
+    'Four captures are available, but only one creates a passer Black cannot contain.\n\nbxa5 opens the a-file and places the capturing pawn beyond Black’s queenside chain.',
+    'Black heads toward the queenside from d6.\n\ncxb5 removes the b5-pawn and gives the advanced a-pawn support from beside it.',
+    'Black reaches c7 and threatens to approach the connected pawns.\n\nKc3 improves White’s King before starting the final race.',
+    'Black returns to d6 and leaves the a-file beyond reach.\n\nPush a6.',
+    'Black approaches from c7, but the a-pawn is already one step from the promotion rank.\n\nAdvance to a7.',
+    'Black reaches b7 but cannot capture a7 because the pawn is protected by b5.\n\nPromote with check.',
   ],
 ];
 
@@ -167,7 +134,7 @@ export function generateBreakthroughCoachText(course) {
     }
     whiteSteps.forEach((step, index) => {
       const move = playedMove(step);
-      step.coachText = `${texts[index]} Play ${move.san}.`;
+      step.coachText = `${texts[index]}\n\nPlay ${move.san}.`;
     });
   });
 

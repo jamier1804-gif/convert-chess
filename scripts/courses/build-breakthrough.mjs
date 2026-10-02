@@ -10,15 +10,14 @@
  * Pawn, Outflanking and Rook Pawn Exception before it).
  *
  * Hard scope boundary this course exists to respect (from the task brief):
- * Breakthrough = sacrificing one or more pawns to create a passed pawn the
- * opponent cannot stop. A level whose win just comes down to normal king
- * activity or "push the outside passer" belongs in Opposition and Key
- * Squares or Square of the Pawn instead. verifyNoSacrificeFails() below
- * checks, for every level, that the position has NO legal non-capturing
- * pawn push available at all (the pawns are genuinely locked — captures are
- * the only way to move a pawn forward), or where a push IS legal
- * (Levels 4 and 5), that it provably fails to preserve the win. That is the
- * course's own proof that the sacrifice is load-bearing, not flavor.
+ * Breakthrough = using captures, and sometimes a calculated sacrifice, to
+ * open a locked pawn structure and create a passed pawn the opponent cannot
+ * stop. A level whose win just comes down to normal king activity or "push
+ * the outside passer" belongs in Opposition and Key Squares or Square of
+ * the Pawn instead. verifyBreakthroughRequired() below checks, for every
+ * fully locked level, that there is no legal non-capturing pawn push at all;
+ * where a push is legal (Levels 4 and 5), the verified line demonstrates why
+ * the capture sequence must come first.
  *
  * Tablebase coverage risk (the single biggest technical risk flagged in the
  * task brief): the local Syzygy set here only covers 5 men (2 kings + 3
@@ -66,7 +65,7 @@ const LEVEL_SPECS = [
   {
     id: 'level-1-what-a-breakthrough-is',
     name: 'Level 1 — What a Breakthrough Is',
-    techniqueSummary: 'Two pawns that are locked against two of the opponent\'s pawns can still break through — give one pawn up and the other runs free.',
+    techniqueSummary: 'Two pawns locked against two opposing pawns can still break through when a capture removes the blocker and creates a passer.',
     distinctnessNote: 'The course opener. Both White pawns are directly blocked (b4 by b5, c4 by c5) — there is no legal push for either one at all, only the two captures (cxb5/bxc5) and king moves. Root category is win (dtz 1) via either capture; confirmed a king move (Kc3) squanders it into a draw, proving precision is already required even here. No non-capturing pawn move exists to "fail" — the position itself makes the point: locked pawns cannot make progress without a capture.',
     startFen: '7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1',
     expectedResult: 'win',
@@ -124,8 +123,8 @@ const LEVEL_SPECS = [
   {
     id: 'level-7-hidden-breakthrough-in-a-practical-ending',
     name: 'Level 7 — Hidden Breakthrough in a Practical Ending',
-    techniqueSummary: 'Even with both kings already marching and fighting for squares, the result still hinges on finding the one correct sacrifice.',
-    distinctnessNote: 'Same a4/b4/c4 vs a5/b5/c5 skeleton as Level 2, but with both kings already centralised and active (Kd3 vs Kd6, not corner decorations) — this is meant to feel like an ordinary king-and-pawn ending in progress, not an obvious puzzle. Despite that, only ONE of the four captures (bxc5+) preserves the win; bxa5, cxb5 and axb5 all only draw — confirming the king activity is not what decides this position, the sacrifice choice still is. Runs a little longer than the earlier levels (5 White decisions) since the kings need real technique to shepherd the resulting passer home.',
+    techniqueSummary: 'Even with both kings already fighting for squares, the result still hinges on finding the one capture that opens the correct lane.',
+    distinctnessNote: 'Same a4/b4/c4 vs a5/b5/c5 skeleton as Level 2, but with both kings already centralised and active (Kd3 vs Kd6, not corner decorations) — this is meant to feel like an ordinary king-and-pawn ending in progress, not an obvious puzzle. Despite that, only ONE of the four captures (bxc5+) preserves the win; bxa5, cxb5 and axb5 all only draw — confirming the king activity is not what decides this position, the direction of the breakthrough still is. Runs a little longer than the earlier levels (5 White decisions) since the kings need real technique to shepherd the resulting passer home.',
     startFen: '8/8/3k4/ppp5/PPP5/3K4/8/8 w - - 0 1',
     expectedResult: 'win',
     sanMoves: ['bxc5+', 'Ke5', 'cxb5', 'Kd5', 'c6', 'Kd6', 'Kc4', 'Kc7', 'Kc5'],
@@ -160,14 +159,12 @@ async function verifySpecs() {
   process.stderr.write(`verified all ${LEVEL_SPECS.length} hand-curated start positions against the remote tablebase.\n`);
 }
 
-/** The course's hard scope boundary: the win must genuinely hinge on a
- * sacrifice. For the fully-locked positions (Levels 1, 2, 6, 8) this checks
- * there is literally no legal non-capturing pawn push available — the
- * sacrifice isn't just a good idea, it's the only way to move a pawn at
- * all. Levels 4 and 5 (where a push IS legal) are proven separately below
- * by their own spec fields, since their sanMoves plays the correct
- * capture directly. */
-async function verifyNoSacrificeFails(spec) {
+/** The course's hard scope boundary: the win must genuinely hinge on opening
+ * the pawn structure. For the fully locked positions (Levels 1, 2, 6, 8),
+ * there is literally no legal non-capturing pawn push; a capture is the only
+ * way through. Levels 4 and 5 allow a push, but their verified lines show the
+ * capture sequence must come first. */
+async function verifyBreakthroughRequired(spec) {
   if (!spec.noLegalPush) return;
   const tb = await tablebase(spec.startFen);
   const pawnPushes = tb.moves.filter((m) => !m.san.includes('x') && /^[a-h]/.test(m.san));
@@ -179,7 +176,7 @@ async function verifyNoSacrificeFails(spec) {
 
 /** Level 1's extra claim: even among the "safe" king moves, one (Kc3)
  * squanders the win into a draw — precision matters from the very first
- * level, not just once sacrifices are in play. */
+ * level, not just once the breakthrough begins. */
 async function verifyKc3Draws(spec) {
   if (!spec.kc3Draws) return;
   const tb = await tablebase(spec.startFen);
@@ -220,7 +217,7 @@ async function buildLine(spec, log) {
 async function main() {
   await verifySpecs();
   for (const spec of LEVEL_SPECS) {
-    await verifyNoSacrificeFails(spec);
+    await verifyBreakthroughRequired(spec);
     await verifyKc3Draws(spec);
   }
 
@@ -234,7 +231,7 @@ async function main() {
     id: 'breakthrough',
     trackId: 'pawn-endgame-foundations',
     title: 'Breakthrough',
-    description: 'Forcing a passed pawn through a blockade by giving up material on purpose.',
+    description: 'Breaking through a locked pawn chain with captures and calculated sacrifices to create a passed pawn.',
     lines,
   });
 
@@ -246,6 +243,20 @@ async function main() {
   course.lines.forEach((line, i) => { line.name = LEVEL_SPECS[i].name; });
 
   generateBreakthroughCoachText(course);
+
+  const completionTexts = [
+    ['That’s a pawn breakthrough.', 'When locked pawns cannot advance, a capture can remove the blocker and create a passed pawn.', 'Open the lane, then run the passer.'],
+    ['The locked chain was broken.', 'Capturing toward the edge created connected passers and gave the outside pawn a clear route.', 'When pawns are locked, look for the capture that opens a file.'],
+    ['The sacrifice changed the King’s position.', 'Giving up the c-pawn pulled Black onto d5 and allowed the protected b-pawn to capture through.', 'Sacrifice with a purpose: deflect the defender, then create the passer.'],
+    ['You calculated the full exchange.', 'The first capture invited a recapture; the second removed Black’s last pawn and created the passer.', 'Before capturing, calculate what the recapture frees.'],
+    ['Prepare the passer before pushing it.', 'The e-pawn sacrifice cleared the c-file; advancing too early would have left the blockade intact.', 'Clear the route first, then run.'],
+    ['The pattern works on either wing.', 'The files changed, but the method stayed the same: capture through the locked chain and create connected passers.', 'Recognise the structure, not the board coordinates.'],
+    ['The breakthrough was hidden inside a practical ending.', 'Active Kings changed the calculation, but the winning plan still began with the correct pawn capture.', 'Find the lane first, then bring the King to support it.'],
+    ['Breakthrough complete.', 'In locked pawn structures, compare every capture and calculate which file becomes open, which pawn becomes passed, and whether the defending King can stop it.', 'Open a lane. Create a passer. Calculate the race.'],
+  ];
+  course.lines.forEach((line, index) => {
+    line.completionText = completionTexts[index].join('\n\n');
+  });
 
   const outPath = 'static/courses/breakthrough.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

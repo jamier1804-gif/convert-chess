@@ -23,7 +23,7 @@
           "acceptedMoves": [
             "f1g1"
           ],
-          "coachText": "Welcome to Cutting Off the King. A rook standing on an open file builds a wall the enemy king can never cross: stepping onto that file would walk straight into check, so the king simply can't do it. Put the rook on g1 and Black's king is sealed off the f-file for good \u2014 the pawn can march home with nothing left to stop it. Play Rg1."
+          "coachText": "Black\u2019s King is close enough to attack the pawn if it reaches the f-file.\n\nRg1 controls every square on the g-file, cutting the King off on the h-file while the pawn advances.\n\nPlay Rg1."
         },
         {
           "ply": 2,
@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "f3f4"
           ],
-          "coachText": "Black's king is still stuck behind the wall and can only shuffle along its own side of the board. Push the pawn forward \u2014 there are two clear ranks ahead of it. Play f4."
+          "coachText": "Black can only move along the h-file because every g-file square is controlled by the rook.\n\nPush f4 while the cutoff keeps the King away.\n\nPlay f4."
         },
         {
           "ply": 4,
@@ -63,7 +63,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Nothing has changed for Black's king; it still can't set foot on the f-file. Keep advancing. Play f5."
+          "coachText": "Black approaches the pawn from h5 but still cannot cross the rook\u2019s wall.\n\nAdvance f5.\n\nPlay f5."
         },
         {
           "ply": 6,
@@ -83,7 +83,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "Two ranks from promoting now, and the king is exactly as shut out as it was on move one. Play f6."
+          "coachText": "The pawn is three steps from promotion, and Black remains trapped beyond the g-file.\n\nPush f6.\n\nPlay f6."
         },
         {
           "ply": 8,
@@ -103,7 +103,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "One more step and the king still can't interfere \u2014 it can only watch from the wrong side of the wall. Play f7."
+          "coachText": "Black reaches h7 but cannot approach f7 through the controlled g-file.\n\nAdvance the pawn again.\n\nPlay f7."
         },
         {
           "ply": 10,
@@ -123,7 +123,7 @@
           "acceptedMoves": [
             "f7f8q"
           ],
-          "coachText": "The wall held the whole way there. Queen the pawn. Play f8=Q+."
+          "coachText": "Black is confined to h8 and cannot reach the promotion square.\n\nFinish with f8=Q+.\n\nPlay f8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -170,7 +170,8 @@
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         }
-      ]
+      ],
+      "completionText": "The rook built a file wall.\n\nBy controlling the g-file, it kept Black\u2019s King away while the pawn promoted.\n\nCut off the King, then advance without interference."
     },
     {
       "id": "level-2-improve-the-king-first",
@@ -191,7 +192,7 @@
           "acceptedMoves": [
             "e2f3"
           ],
-          "coachText": "Black's king starts much further back this time, so there's no need to build the wall or push the pawn just yet. Bring your own king forward first \u2014 an active king makes everything that follows easier, and Black can't do anything to punish the delay. Play Kf3."
+          "coachText": "Black\u2019s King is still far from the pawn, so White has time to improve the King first.\n\nKf3 supports the pawn and prepares the cutoff without allowing counterplay.\n\nPlay Kf3."
         },
         {
           "ply": 2,
@@ -211,7 +212,7 @@
           "acceptedMoves": [
             "e1g1"
           ],
-          "coachText": "Black's king edged closer but still can't touch anything. Now build the wall: the rook goes to the file in front of the pawn and Black's king is locked out of it completely. Play Rg1."
+          "coachText": "Black moves closer along the h-file.\n\nNow play Rg1, building a wall on the g-file before the King can approach the centre.\n\nPlay Rg1."
         },
         {
           "ply": 4,
@@ -231,7 +232,7 @@
           "acceptedMoves": [
             "e3e4"
           ],
-          "coachText": "The king is sealed off the e-file. Start the pawn marching \u2014 nothing is left that can slow it down. Play e4."
+          "coachText": "The rook keeps Black out of the g-file, leaving the e-pawn free to move.\n\nStart with e4.\n\nPlay e4."
         },
         {
           "ply": 6,
@@ -251,7 +252,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black's king keeps shuffling on its own side of the wall. Keep pushing. Play e5."
+          "coachText": "Black remains confined to the h-file.\n\nPush e5 while the White King supports the pawn from f3.\n\nPlay e5."
         },
         {
           "ply": 8,
@@ -271,7 +272,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "The king edges closer to the wall itself, but distance from the file is all that matters, not distance from the pawn. Advance again. Play e6."
+          "coachText": "Black moves back toward h6 but has no route around the rook.\n\nContinue with e6.\n\nPlay e6."
         },
         {
           "ply": 10,
@@ -291,7 +292,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "One rank short of the queening square, and the king is no closer to stopping it than it was five moves ago. Play e7."
+          "coachText": "The pawn is one step from the seventh rank, and Black is still cut off.\n\nPush e7.\n\nPlay e7."
         },
         {
           "ply": 12,
@@ -311,7 +312,7 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Nothing was ever going to get through. Queen the pawn. Play e8=Q."
+          "coachText": "Black cannot reach e8 from h6.\n\nPromote the pawn.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -358,13 +359,14 @@
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         }
-      ]
+      ],
+      "completionText": "Improve before you commit.\n\nBecause Black was far away, White activated the King before building the rook wall and pushing the pawn.\n\nUse spare time to improve your King."
     },
     {
       "id": "level-3-cutting-off-along-a-rank",
       "name": "Level 3 \u2014 Cutting Off Along a Rank",
       "techniqueSummary": "The exact same wall works sideways: a rook on a rank seals the king off just as completely as a rook on a file.",
-      "distinctnessNote": "Rank-cutoff instead of file-cutoff, king already on the far side of the board so White needs to walk its own king across while the rook shuffles to dodge the approaching defender \u2014 the longest, most demanding line of the six.",
+      "distinctnessNote": "Rank-cutoff instead of file-cutoff, king already on the far side of the board so White needs to activate its own king while the rook shifts between safe cutoff ranks.",
       "startFen": "8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -379,7 +381,7 @@
           "acceptedMoves": [
             "b4e4"
           ],
-          "coachText": "The same wall works turned on its side: a rook on a rank seals the king out of every square on the far side of that rank, exactly like a rook on a file seals off a file. Black's king is already active in the centre, so the rook needs room to breathe \u2014 Re4 holds the rank while staying clear of the king's path. Play Re4."
+          "coachText": "A rook can also cut a King off along a rank.\n\nRe4 controls the fourth rank, keeping Black above the White King and pawn.\n\nPlay Re4."
         },
         {
           "ply": 2,
@@ -399,7 +401,7 @@
           "acceptedMoves": [
             "e4g4"
           ],
-          "coachText": "Black's king edges toward the rook, hoping to harass it into a bad square. Slide along the rank to Rg4 \u2014 the cutoff on rank 4 is exactly as solid from here as it was on e4. Play Rg4."
+          "coachText": "Black approaches the rook from d5.\n\nSlide to g4 and preserve the same fourth-rank wall from a safe distance.\n\nPlay Rg4."
         },
         {
           "ply": 4,
@@ -419,7 +421,7 @@
           "acceptedMoves": [
             "g4e4"
           ],
-          "coachText": "The king keeps coming, but a rook on an open rank can retreat to any square along it without ever letting the king cross. Shuffle back to e4. Play Re4."
+          "coachText": "Black continues toward c5.\n\nReturn to e4, keeping every fourth-rank crossing square under control.\n\nPlay Re4."
         },
         {
           "ply": 6,
@@ -439,7 +441,7 @@
           "acceptedMoves": [
             "e4e2"
           ],
-          "coachText": "Still chasing, still getting nowhere near rank 4. Drop the rook to e2, well out of the king's reach, while the cutoff stays exactly as effective. Play Re2."
+          "coachText": "Black retreats to c6, so the rook no longer needs to hold the fourth rank immediately.\n\nDrop to e2, keeping it safe while White activates the King.\n\nPlay Re2."
         },
         {
           "ply": 8,
@@ -459,7 +461,7 @@
           "acceptedMoves": [
             "d1c2"
           ],
-          "coachText": "With the rook safely shuffled away from the king, this is the moment to bring your own king into the game \u2014 it has no wall to worry about, only the open board. Play Kc2."
+          "coachText": "Black approaches again from c5.\n\nKc2 brings White\u2019s King toward the pawn and prepares to take over the central squares.\n\nPlay Kc2."
         },
         {
           "ply": 10,
@@ -479,7 +481,7 @@
           "acceptedMoves": [
             "e2e5"
           ],
-          "coachText": "Black's king gave up chasing the rook and heads toward the queenside instead. Swing the rook over to e5 \u2014 still on the fourth rank, still an unbreakable barrier, now also eyeing the king's new path. Play Re5."
+          "coachText": "Black moves away to b6.\n\nRe5 establishes a new wall on the fifth rank, gaining space for the King and pawn below it.\n\nPlay Re5."
         },
         {
           "ply": 12,
@@ -499,7 +501,7 @@
           "acceptedMoves": [
             "d2d4"
           ],
-          "coachText": "Time to let the pawn join in \u2014 advancing it costs no control over the cutoff at all. Play d4."
+          "coachText": "Black is confined above the fifth rank.\n\nPush d4 while the rook prevents the King from approaching the pawn.\n\nPlay d4."
         },
         {
           "ply": 14,
@@ -519,7 +521,7 @@
           "acceptedMoves": [
             "e5e2"
           ],
-          "coachText": "Slide the rook back to e2, tucking it away from any future harassment while the king and pawn take over the work. Play Re2."
+          "coachText": "Black returns toward b6, so the rook can drop back out of reach.\n\nRe2 keeps it safe and ready to rebuild the cutoff as White advances.\n\nPlay Re2."
         },
         {
           "ply": 16,
@@ -574,13 +576,14 @@
           "expectedResult": "win",
           "transform": "mirror-files"
         }
-      ]
+      ],
+      "completionText": "A rook can cut along ranks as well as files.\n\nShift the rook along the controlled rank when the King approaches, then rebuild the wall farther forward when possible.\n\nKeep the barrier; change the rook\u2019s square."
     },
     {
       "id": "level-4-switch-the-wall-to-win-the-rook",
       "name": "Level 4 \u2014 Switch the Wall to Win the Rook",
-      "techniqueSummary": "The defending rook is undefended \u2014 a checking move that swaps the wall to a different file wins it outright without ever letting the king cross.",
-      "distinctnessNote": "First level with a defending rook. It is simply hanging on g8; Rg1+ both delivers check (forcing the king away) and re-cuts the king off on the g-file, so Rxg8 next move is completely free.",
+      "techniqueSummary": "When the defending king stands in front of an undefended rook, a checking move on their shared file can create a winning skewer.",
+      "distinctnessNote": "First level with a defending rook. Rg1+ attacks the king through the g-file; once the king moves away, the rook on g8 is exposed to Rxg8. The same move also establishes the g-file cutoff used during the conversion.",
       "startFen": "6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -595,7 +598,7 @@
           "acceptedMoves": [
             "e1g1"
           ],
-          "coachText": "Black has a rook this time, but it's simply hanging on g8 with nothing defending it. Rg1+ does two jobs at once: it checks the king, forcing it off the g-file, and it re-builds the exact same wall one file over \u2014 so the free rook next move costs nothing at all. Play Rg1+."
+          "coachText": "Black\u2019s King stands between the two rooks on the g-file.\n\nRg1+ checks the King and creates a skewer: when the King moves, the rook on g8 will be exposed.\n\nPlay Rg1+."
         },
         {
           "ply": 2,
@@ -615,7 +618,7 @@
           "acceptedMoves": [
             "g1g8"
           ],
-          "coachText": "The king had to step aside from the check, and the loose rook on g8 is still just sitting there. Take it. Play Rxg8."
+          "coachText": "Black is forced to h3, clearing the g-file.\n\nCapture the undefended rook with Rxg8.\n\nPlay Rxg8."
         },
         {
           "ply": 4,
@@ -635,7 +638,7 @@
           "acceptedMoves": [
             "e3e4"
           ],
-          "coachText": "A full rook up and the king is still walled off the g-file. Start the pawn marching \u2014 there is nothing left to stop it. Play e4."
+          "coachText": "White has won the defending rook, and Black\u2019s King remains cut off from the e-pawn.\n\nStart advancing with e4.\n\nPlay e4."
         },
         {
           "ply": 6,
@@ -655,7 +658,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "The king keeps retreating along its own side of the wall. Keep advancing. Play e5."
+          "coachText": "Black stays on the h-file and cannot cross the rook-controlled g-file.\n\nPush e5.\n\nPlay e5."
         },
         {
           "ply": 8,
@@ -675,7 +678,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "Still no way through for Black. Push again. Play e6."
+          "coachText": "The cutoff still prevents Black from approaching the pawn.\n\nAdvance to e6.\n\nPlay e6."
         },
         {
           "ply": 10,
@@ -695,7 +698,7 @@
           "acceptedMoves": [
             "g8g1"
           ],
-          "coachText": "The king edges toward the rook itself, but shuffling to g1 keeps the wall exactly as solid while staying out of harm's way. Play Rg1."
+          "coachText": "Black reaches h7 and now threatens the rook on g8.\n\nRetreat to g1, saving the rook while restoring the same g-file wall.\n\nPlay Rg1."
         },
         {
           "ply": 12,
@@ -715,7 +718,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "One step from promoting, and material as well as the wall are both completely secure. Play e7."
+          "coachText": "Black is confined to h8 again.\n\nPush e7 with the promotion square clear.\n\nPlay e7."
         },
         {
           "ply": 14,
@@ -735,7 +738,7 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Nothing was ever going to change that. Queen the pawn. Play e8=Q."
+          "coachText": "Black cannot reach e8 or cross the rook\u2019s wall.\n\nPromote the pawn.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -782,229 +785,163 @@
           "expectedResult": "win",
           "transform": "mirror-files"
         }
-      ]
+      ],
+      "completionText": "The check created a skewer.\n\nBlack\u2019s King had to leave the g-file, exposing the undefended rook behind it.\n\nCheck the King, win the rook, keep the cutoff."
     },
     {
       "id": "level-5-wider-gap-more-room",
-      "name": "Level 5 \u2014 Wider Gap, More Room to Manoeuvre",
-      "techniqueSummary": "A bigger gap between rook and king gives the rook room to shuffle along the file while the attacking king walks all the way across the board.",
-      "distinctnessNote": "File-cutoff, gap of 3, king starting on the far kingside \u2014 this line never even needs to push the pawn to reach a clearly won, checkpointed position; the whole point is the rook's side-to-side shuffling (Rc1-c5-c2-c8-g8-g2) while the king marches from d2 to b5, something Levels 1-2's tighter gaps had no room for.",
-      "startFen": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
+      "name": "Level 5 \u2014 Find the Only Cutoff",
+      "techniqueSummary": "When the defending king is ready to approach, the rook may need to build the wall immediately before the pawn can advance.",
+      "distinctnessNote": "First position with both an active defending rook and no tactical skewer. Rg1 is the only winning move: it seals the king on the h-file before White advances. Every other legal first move draws or loses according to the tablebase.",
+      "startFen": "r7/8/8/8/3P3k/6R1/2K5/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rc1",
-          "moveUci": "d1c1",
-          "fenBefore": "8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1",
-          "fenAfter": "8/8/8/8/6k1/3P4/3K4/2R5 b - - 1 1",
+          "moveSan": "Rg1",
+          "moveUci": "g3g1",
+          "fenBefore": "r7/8/8/8/3P3k/6R1/2K5/8 w - - 0 1",
+          "fenAfter": "r7/8/8/8/3P3k/8/2K5/6R1 b - - 1 1",
           "acceptedMoves": [
-            "d1c1"
+            "g3g1"
           ],
-          "coachText": "With three files of gap instead of two, the rook has real room to shuffle out of the king's way while your own king walks all the way across the board to help. Start with Rc1, tucking the rook onto the back rank where it can't be harassed at all. Play Rc1."
+          "coachText": "Black\u2019s King is ready to cross the g-file and approach the pawn.\n\nRg1 is the only move that wins because it builds the cutoff before the King can get through.\n\nPlay Rg1."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g4f5",
-          "fenBefore": "8/8/8/8/6k1/3P4/3K4/2R5 b - - 1 1",
-          "fenAfter": "8/8/8/5k2/8/3P4/3K4/2R5 w - - 2 2"
+          "moveSan": "Ra3",
+          "moveUci": "a8a3",
+          "fenBefore": "r7/8/8/8/3P3k/8/2K5/6R1 b - - 1 1",
+          "fenAfter": "8/8/8/8/3P3k/r7/2K5/6R1 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ke3",
-          "moveUci": "d2e3",
-          "fenBefore": "8/8/8/5k2/8/3P4/3K4/2R5 w - - 2 2",
-          "fenAfter": "8/8/8/5k2/8/3PK3/8/2R5 b - - 3 2",
+          "moveSan": "d5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/8/8/3P3k/r7/2K5/6R1 w - - 2 2",
+          "fenAfter": "8/8/8/3P4/7k/r7/2K5/6R1 b - - 0 2",
           "acceptedMoves": [
-            "d2e3"
+            "d4d5"
           ],
-          "coachText": "Black's king can only watch from its own side of the wall. Bring your king forward \u2014 there is no defender left to react to it. Play Ke3."
+          "coachText": "Black activates the rook from a3, but the King remains trapped on the h-file.\n\nPush d5 while the cutoff prevents the King from joining the defence.\n\nPlay d5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "f5e6",
-          "fenBefore": "8/8/8/5k2/8/3PK3/8/2R5 b - - 3 2",
-          "fenAfter": "8/8/4k3/8/8/3PK3/8/2R5 w - - 4 3"
+          "moveSan": "Re3",
+          "moveUci": "a3e3",
+          "fenBefore": "8/8/8/3P4/7k/r7/2K5/6R1 b - - 0 2",
+          "fenAfter": "8/8/8/3P4/7k/4r3/2K5/6R1 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rc5",
-          "moveUci": "c1c5",
-          "fenBefore": "8/8/4k3/8/8/3PK3/8/2R5 w - - 4 3",
-          "fenAfter": "8/8/4k3/2R5/8/3PK3/8/8 b - - 5 3",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/8/3P4/7k/4r3/2K5/6R1 w - - 1 3",
+          "fenAfter": "8/8/3P4/8/7k/4r3/2K5/6R1 b - - 0 3",
           "acceptedMoves": [
-            "c1c5"
+            "d5d6"
           ],
-          "coachText": "Black's king comes to e6, still unable to do anything productive. Keep marching the rook up to c5 \u2014 still an unbreakable cutoff, now also closer to support the king's advance. Play Rc5."
+          "coachText": "Black keeps the rook active on the third rank, but its King still cannot support the defence.\n\nContinue with d6 while the cutoff holds.\n\nPlay d6."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e6d7",
-          "fenBefore": "8/8/4k3/2R5/8/3PK3/8/8 b - - 5 3",
-          "fenAfter": "8/3k4/8/2R5/8/3PK3/8/8 w - - 6 4"
+          "moveSan": "Rf3",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/3P4/8/7k/4r3/2K5/6R1 b - - 0 3",
+          "fenAfter": "8/8/3P4/8/7k/5r2/2K5/6R1 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Rc2",
-          "moveUci": "c5c2",
-          "fenBefore": "8/3k4/8/2R5/8/3PK3/8/8 w - - 6 4",
-          "fenAfter": "8/3k4/8/8/8/3PK3/2R5/8 b - - 7 4",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/3P4/8/7k/5r2/2K5/6R1 w - - 1 4",
+          "fenAfter": "8/3P4/8/8/7k/5r2/2K5/6R1 b - - 0 4",
           "acceptedMoves": [
-            "c5c2"
+            "d6d7"
           ],
-          "coachText": "Black's king edges to d7, hoping to get close to the rook. Drop it back to c2, right out of reach, while the wall holds exactly as before. Play Rc2."
+          "coachText": "The pawn is two moves from promotion, and Black\u2019s King still cannot cross the g-file.\n\nPush d7 and prepare to promote.\n\nPlay d7."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kd8",
-          "moveUci": "d7d8",
-          "fenBefore": "8/3k4/8/8/8/3PK3/2R5/8 b - - 7 4",
-          "fenAfter": "3k4/8/8/8/8/3PK3/2R5/8 w - - 8 5"
+          "moveSan": "Kh3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/3P4/8/8/7k/5r2/2K5/6R1 b - - 0 4",
+          "fenAfter": "8/3P4/8/8/8/5r1k/2K5/6R1 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "e3e4",
-          "fenBefore": "3k4/8/8/8/8/3PK3/2R5/8 w - - 8 5",
-          "fenAfter": "3k4/8/8/8/4K3/3P4/2R5/8 b - - 9 5",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "8/3P4/8/8/8/5r1k/2K5/6R1 w - - 1 5",
+          "fenAfter": "3Q4/8/8/8/8/5r1k/2K5/6R1 b - - 0 5",
           "acceptedMoves": [
-            "e3e4"
+            "d7d8q"
           ],
-          "coachText": "Black's king retreats to d8, with nothing left to contest. Bring your own king forward with Ke4. Play Ke4."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "d8e7",
-          "fenBefore": "3k4/8/8/8/4K3/3P4/2R5/8 b - - 9 5",
-          "fenAfter": "8/4k3/8/8/4K3/3P4/2R5/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rc8",
-          "moveUci": "c2c8",
-          "fenBefore": "8/4k3/8/8/4K3/3P4/2R5/8 w - - 10 6",
-          "fenAfter": "2R5/4k3/8/8/4K3/3P4/8/8 b - - 11 6",
-          "acceptedMoves": [
-            "c2c8"
-          ],
-          "coachText": "Black's king comes to e7, but your king is nearly all the way across the board now, with Black's king still confined to its own side entirely. Swing the rook over to c8, behind the action, ready to support the final approach from a completely safe square. Play Rc8."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e7d7",
-          "fenBefore": "2R5/4k3/8/8/4K3/3P4/8/8 b - - 11 6",
-          "fenAfter": "2R5/3k4/8/8/4K3/3P4/8/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rg8",
-          "moveUci": "c8g8",
-          "fenBefore": "2R5/3k4/8/8/4K3/3P4/8/8 w - - 12 7",
-          "fenAfter": "6R1/3k4/8/8/4K3/3P4/8/8 b - - 13 7",
-          "acceptedMoves": [
-            "c8g8"
-          ],
-          "coachText": "Black's king returns to d7, still shut out completely. One more shuffle, over to g8, keeping the rook far from any possible harassment while your king closes in for the kill. Play Rg8."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "d7c6",
-          "fenBefore": "6R1/3k4/8/8/4K3/3P4/8/8 b - - 13 7",
-          "fenAfter": "6R1/8/2k5/8/4K3/3P4/8/8 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rg2",
-          "moveUci": "g8g2",
-          "fenBefore": "6R1/8/2k5/8/4K3/3P4/8/8 w - - 14 8",
-          "fenAfter": "8/8/2k5/8/4K3/3P4/6R1/8 b - - 15 8",
-          "acceptedMoves": [
-            "g8g2"
-          ],
-          "coachText": "Black's king tries c6, searching for any way in \u2014 there isn't one. Slide the rook back to g2, tucking it safely away as the king finishes the job. Play Rg2."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "c6b5",
-          "fenBefore": "8/8/2k5/8/4K3/3P4/6R1/8 b - - 15 8",
-          "fenAfter": "8/8/8/1k6/4K3/3P4/6R1/8 w - - 16 9"
+          "coachText": "Black moves to h3, but the rook\u2019s wall has kept the King too far from the promotion square.\n\nFinish with d8=Q.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "level-5-wider-gap-more-room-variant-1",
-          "fen": "8/8/8/8/3k4/P7/K7/R7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--3"
-        },
-        {
-          "id": "level-5-wider-gap-more-room-variant-2",
-          "fen": "8/8/8/8/4k3/1P6/1K6/1R6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "level-5-wider-gap-more-room-variant-3",
-          "fen": "8/8/8/8/5k2/2P5/2K5/2R5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "level-5-wider-gap-more-room-variant-4",
-          "fen": "8/8/8/8/7k/4P3/4K3/4R3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "level-5-wider-gap-more-room-variant-5",
-          "fen": "8/8/8/8/1k6/4P3/4K3/4R3 w - - 0 1",
+          "fen": "7r/8/8/8/k3P3/1R6/5K2/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-5-wider-gap-more-room-variant-6",
-          "fen": "8/8/8/8/k7/3P4/3K4/3R4 w - - 0 1",
+          "id": "level-5-wider-gap-more-room-variant-2",
+          "fen": "r7/8/8/7k/3P4/6R1/2K5/8 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
+          "transform": "nudge-bk-0,1"
+        },
+        {
+          "id": "level-5-wider-gap-more-room-variant-3",
+          "fen": "r7/8/7k/8/3P4/6R1/2K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,2"
+        },
+        {
+          "id": "level-5-wider-gap-more-room-variant-4",
+          "fen": "r7/8/8/8/3P4/6R1/2K4k/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,-2"
+        },
+        {
+          "id": "level-5-wider-gap-more-room-variant-5",
+          "fen": "1r6/8/8/8/3P3k/6R1/2K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-1,0"
+        },
+        {
+          "id": "level-5-wider-gap-more-room-variant-6",
+          "fen": "8/r7/8/8/3P3k/6R1/2K5/8 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-br-0,-1"
         }
-      ]
+      ],
+      "completionText": "The immediate cutoff was essential.\n\nRg1 kept Black\u2019s King on the h-file, allowing the pawn to advance despite the active defending rook.\n\nBuild the wall before the King crosses it."
     },
     {
       "id": "level-6-recognise-the-exception",
       "name": "Level 6 \u2014 Recognise the Exception",
-      "techniqueSummary": "A spare defending rook can turn even a textbook cutoff into a fortress draw \u2014 the wall alone is no longer enough once the defender has a piece that can simply wait.",
-      "distinctnessNote": "Same rank-cutoff geometry as Level 3, but with a spare defending rook added on h8 that never even needs to move. Verified via direct tablebase probe: adding this rook flips the position's category from win to draw, regardless of where the rook is placed \u2014 the win in Level 3 depended on zugzwang, and a spare piece gives Black a waiting move that escapes it. The pawn can still push, but nothing forces a real breakthrough.",
+      "techniqueSummary": "A cutoff controls the king, but it does not stop a defending rook from moving in front of the pawn and blockading it.",
+      "distinctnessNote": "Same rank-cutoff geometry as Level 3, but Black also has a rook on h8. After d4, Kd6 and d5, the rook plays Rd8 and blockades the pawn from the front. The added rook flips the position from a win to a draw because the cutoff only restricts the king.",
       "startFen": "7r/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -1019,7 +956,7 @@
           "acceptedMoves": [
             "d2d4"
           ],
-          "coachText": "This looks exactly like Level 3's rank cutoff, but Black has a spare rook sitting on h8 that never even needs to move. That's enough to turn the win into a draw \u2014 advance the pawn anyway, just to see what happens. Play d4."
+          "coachText": "The fourth-rank cutoff still restricts Black\u2019s King, but Black now has a rook that can stop the pawn directly.\n\nPush d4 and watch the defending pieces coordinate.\n\nPlay d4."
         },
         {
           "ply": 2,
@@ -1039,7 +976,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "Black's king steps up, unbothered. Push again. Play d5."
+          "coachText": "Black\u2019s King approaches from d6 while its rook remains ready to blockade the file.\n\nAfter d5, Black can play Rd8 and stop the pawn from the front, so the position is drawn.\n\nPlay d5."
         },
         {
           "ply": 4,
@@ -1094,7 +1031,8 @@
           "expectedResult": "draw",
           "transform": "nudge-bk-0,-1"
         }
-      ]
+      ],
+      "completionText": "The cutoff was not enough.\n\nIt restricted Black\u2019s King, but Black\u2019s rook could still blockade the pawn from the front.\n\nA rook wall controls the King\u2014not every defending piece."
     },
     {
       "id": "level-7-final-test",
@@ -1115,7 +1053,7 @@
           "acceptedMoves": [
             "d1f1"
           ],
-          "coachText": "White to move and win. Work out what Black's rook on f8 is actually doing there before choosing a first move. Play Rf1+."
+          "coachText": "Black\u2019s King and rook are aligned on the f-file.\n\nRf1+ uses the same skewer pattern: the King must move, exposing the rook behind it.\n\nPlay Rf1+."
         },
         {
           "ply": 2,
@@ -1135,7 +1073,7 @@
           "acceptedMoves": [
             "f1f8"
           ],
-          "coachText": "Take the rook that was left hanging. Play Rxf8."
+          "coachText": "Black moves to g5 and clears the f-file.\n\nCapture the rook with Rxf8.\n\nPlay Rxf8."
         },
         {
           "ply": 4,
@@ -1155,7 +1093,7 @@
           "acceptedMoves": [
             "f8f2"
           ],
-          "coachText": "Tuck the rook away from any future harassment while keeping the same file sealed. Play Rf2."
+          "coachText": "Black approaches the rook from g6.\n\nRf2 keeps the rook safe while cutting the King off from White\u2019s King and pawn.\n\nPlay Rf2."
         },
         {
           "ply": 6,
@@ -1175,7 +1113,7 @@
           "acceptedMoves": [
             "d3d4"
           ],
-          "coachText": "Nothing stands between this pawn and the queening square. Advance it. Play d4."
+          "coachText": "Black is confined beyond the f-file.\n\nStart the pawn with d4.\n\nPlay d4."
         },
         {
           "ply": 8,
@@ -1195,7 +1133,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "Keep pushing \u2014 the king is nowhere near catching it. Play d5."
+          "coachText": "Black remains on the far side of the rook\u2019s wall.\n\nPush d5.\n\nPlay d5."
         },
         {
           "ply": 10,
@@ -1215,7 +1153,7 @@
           "acceptedMoves": [
             "f2f8"
           ],
-          "coachText": "Slide the rook clear of the approaching king, without ever giving up the file. Play Rf8."
+          "coachText": "Black reaches g4 and begins approaching the rook.\n\nMove to f8, staying safe while preserving control of the f-file.\n\nPlay Rf8."
         },
         {
           "ply": 12,
@@ -1235,7 +1173,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "One more step toward promotion. Play d6."
+          "coachText": "The defending King cannot cross the f-file to reach the pawn.\n\nAdvance d6.\n\nPlay d6."
         },
         {
           "ply": 14,
@@ -1255,7 +1193,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "The king still can't get there in time. Advance again. Play d7."
+          "coachText": "Black is still cut off on the kingside.\n\nPush d7 and leave promotion unavoidable.\n\nPlay d7."
         },
         {
           "ply": 16,
@@ -1310,7 +1248,8 @@
           "expectedResult": "win",
           "transform": "mirror-files"
         }
-      ]
+      ],
+      "completionText": "Cutting Off the King complete.\n\nUse the rook to restrict the King, keep the rook safe when it is approached, and exploit checks that gain time or create a skewer.\n\nBuild the wall, improve the King, then advance."
     }
   ]
 }

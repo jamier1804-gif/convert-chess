@@ -9,10 +9,10 @@
  * oracle wording like "N moves preserve the win" — see
  * reports/course-audit-excluding-pawn-endgames.md).
  *
- * All start positions and move lists are reused verbatim from the old
- * corpus (they were already tablebase-correct; the problem was curriculum
- * design and prose, not chess) — buildExplicitLine below re-verifies every
- * ply against the live tablebase exactly as it would for a brand new line.
+ * Most start positions and move lists come from the old corpus. Level 5 was
+ * replaced after review because every legal first move in the old position
+ * won, so the required move did not test the advertised technique.
+ * buildExplicitLine below re-verifies every ply against the live tablebase.
  *
  * Curriculum, in order:
  *   1. The Rook Wall — introduces the cutoff idea itself (file-cutoff, bare king).
@@ -21,8 +21,8 @@
  *   3. Cutting Off Along a Rank — the identical idea rotated 90 degrees.
  *   4. Switch the Wall to Win the Rook — the "defending rook" is undefended;
  *      a check on a different file both wins it and keeps the king cut off.
- *   5. Wider Gap, More Room to Manoeuvre — a 3-square gap lets the rook shuffle
- *      out of the king's way while the attacking king is walked across.
+ *   5. Find the Only Cutoff — against an active defending rook, only an
+ *      immediate file cutoff wins; every other legal first move fails.
  *   6. Recognise the Exception — a spare defending rook (added to Level 3's
  *      exact geometry) turns the win into a draw by escaping the zugzwang the
  *      win depended on; see the probe note on this level's distinctnessNote.
@@ -50,7 +50,7 @@ import { buildLineJson, buildCourseJson } from './output.mjs';
 import { generateCuttingOffCoachText } from './lib/cuttingOffCoachText.mjs';
 import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
-setTablebaseBackend('remote');
+setTablebaseBackend(process.env.TABLEBASE_BACKEND === 'local' ? 'local' : 'remote');
 
 const LEVEL_SPECS = [
   {
@@ -75,7 +75,7 @@ const LEVEL_SPECS = [
     id: 'level-3-cutting-off-along-a-rank',
     name: 'Level 3 — Cutting Off Along a Rank',
     techniqueSummary: 'The exact same wall works sideways: a rook on a rank seals the king off just as completely as a rook on a file.',
-    distinctnessNote: 'Rank-cutoff instead of file-cutoff, king already on the far side of the board so White needs to walk its own king across while the rook shuffles to dodge the approaching defender — the longest, most demanding line of the six.',
+    distinctnessNote: 'Rank-cutoff instead of file-cutoff, king already on the far side of the board so White needs to activate its own king while the rook shifts between safe cutoff ranks.',
     startFen: '8/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1',
     expectedResult: 'win',
     sanMoves: ['Re4', 'Kd5', 'Rg4', 'Kc5', 'Re4', 'Kc6', 'Re2', 'Kc5', 'Kc2', 'Kb6', 'Re5', 'Ka6', 'd4', 'Kb6', 'Re2', 'Kc6'],
@@ -83,26 +83,26 @@ const LEVEL_SPECS = [
   {
     id: 'level-4-switch-the-wall-to-win-the-rook',
     name: 'Level 4 — Switch the Wall to Win the Rook',
-    techniqueSummary: 'The defending rook is undefended — a checking move that swaps the wall to a different file wins it outright without ever letting the king cross.',
-    distinctnessNote: 'First level with a defending rook. It is simply hanging on g8; Rg1+ both delivers check (forcing the king away) and re-cuts the king off on the g-file, so Rxg8 next move is completely free.',
+    techniqueSummary: 'When the defending king stands in front of an undefended rook, a checking move on their shared file can create a winning skewer.',
+    distinctnessNote: 'First level with a defending rook. Rg1+ attacks the king through the g-file; once the king moves away, the rook on g8 is exposed to Rxg8. The same move also establishes the g-file cutoff used during the conversion.',
     startFen: '6r1/8/8/8/6k1/4P3/4K3/4R3 w - - 0 1',
     expectedResult: 'win',
     sanMoves: ['Rg1+', 'Kh3', 'Rxg8', 'Kh4', 'e4', 'Kh5', 'e5', 'Kh6', 'e6', 'Kh7', 'Rg1', 'Kh8', 'e7', 'Kh7', 'e8=Q'],
   },
   {
     id: 'level-5-wider-gap-more-room',
-    name: 'Level 5 — Wider Gap, More Room to Manoeuvre',
-    techniqueSummary: 'A bigger gap between rook and king gives the rook room to shuffle along the file while the attacking king walks all the way across the board.',
-    distinctnessNote: 'File-cutoff, gap of 3, king starting on the far kingside — this line never even needs to push the pawn to reach a clearly won, checkpointed position; the whole point is the rook\'s side-to-side shuffling (Rc1-c5-c2-c8-g8-g2) while the king marches from d2 to b5, something Levels 1-2\'s tighter gaps had no room for.',
-    startFen: '8/8/8/8/6k1/3P4/3K4/3R4 w - - 0 1',
+    name: 'Level 5 — Find the Only Cutoff',
+    techniqueSummary: 'When the defending king is ready to approach, the rook may need to build the wall immediately before the pawn can advance.',
+    distinctnessNote: 'First position with both an active defending rook and no tactical skewer. Rg1 is the only winning move: it seals the king on the h-file before White advances. Every other legal first move draws or loses according to the tablebase.',
+    startFen: 'r7/8/8/8/3P3k/6R1/2K5/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Rc1', 'Kf5', 'Ke3', 'Ke6', 'Rc5', 'Kd7', 'Rc2', 'Kd8', 'Ke4', 'Ke7', 'Rc8', 'Kd7', 'Rg8', 'Kc6', 'Rg2', 'Kb5'],
+    sanMoves: ['Rg1', 'Ra3', 'd5', 'Re3', 'd6', 'Rf3', 'd7', 'Kh3', 'd8=Q'],
   },
   {
     id: 'level-6-recognise-the-exception',
     name: 'Level 6 — Recognise the Exception',
-    techniqueSummary: 'A spare defending rook can turn even a textbook cutoff into a fortress draw — the wall alone is no longer enough once the defender has a piece that can simply wait.',
-    distinctnessNote: 'Same rank-cutoff geometry as Level 3, but with a spare defending rook added on h8 that never even needs to move. Verified via direct tablebase probe: adding this rook flips the position\'s category from win to draw, regardless of where the rook is placed — the win in Level 3 depended on zugzwang, and a spare piece gives Black a waiting move that escapes it. The pawn can still push, but nothing forces a real breakthrough.',
+    techniqueSummary: 'A cutoff controls the king, but it does not stop a defending rook from moving in front of the pawn and blockading it.',
+    distinctnessNote: 'Same rank-cutoff geometry as Level 3, but Black also has a rook on h8. After d4, Kd6 and d5, the rook plays Rd8 and blockades the pawn from the front. The added rook flips the position from a win to a draw because the cutoff only restricts the king.',
     startFen: '7r/8/2k5/8/1R6/8/3P4/3K4 w - - 0 1',
     expectedResult: 'draw',
     sanMoves: ['d4', 'Kd6', 'd5', 'Rd8'],
@@ -176,6 +176,19 @@ async function main() {
   course.lines.forEach((line, i) => { line.name = LEVEL_SPECS[i].name; });
 
   generateCuttingOffCoachText(course);
+
+  const completionTexts = [
+    ['The rook built a file wall.', 'By controlling the g-file, it kept Black’s King away while the pawn promoted.', 'Cut off the King, then advance without interference.'],
+    ['Improve before you commit.', 'Because Black was far away, White activated the King before building the rook wall and pushing the pawn.', 'Use spare time to improve your King.'],
+    ['A rook can cut along ranks as well as files.', 'Shift the rook along the controlled rank when the King approaches, then rebuild the wall farther forward when possible.', 'Keep the barrier; change the rook’s square.'],
+    ['The check created a skewer.', 'Black’s King had to leave the g-file, exposing the undefended rook behind it.', 'Check the King, win the rook, keep the cutoff.'],
+    ['The immediate cutoff was essential.', 'Rg1 kept Black’s King on the h-file, allowing the pawn to advance despite the active defending rook.', 'Build the wall before the King crosses it.'],
+    ['The cutoff was not enough.', 'It restricted Black’s King, but Black’s rook could still blockade the pawn from the front.', 'A rook wall controls the King—not every defending piece.'],
+    ['Cutting Off the King complete.', 'Use the rook to restrict the King, keep the rook safe when it is approached, and exploit checks that gain time or create a skewer.', 'Build the wall, improve the King, then advance.'],
+  ];
+  course.lines.forEach((line, index) => {
+    line.completionText = completionTexts[index].join('\n\n');
+  });
 
   const outPath = 'static/courses/cutting-off-the-king.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
