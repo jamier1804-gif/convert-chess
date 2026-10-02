@@ -53,6 +53,43 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
   });
 
+  it('highlights Rule of the Square levels inside Pawn Endgame Fundamentals', () => {
+    const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
+    expect(visual?.squares).toHaveLength(17);
+  });
+
+  it('moves a starting pawn\'s box forward one rank to account for its double step', () => {
+    const doubleStep = line({
+      id: 'rule-of-the-square-double-step',
+      startFen: 'K7/8/8/8/k7/8/6P1/8 w - - 0 1',
+      mainLine: [{
+        ply: 1,
+        mover: 'white',
+        moveSan: 'g4',
+        moveUci: 'g2g4',
+        fenBefore: 'K7/8/8/8/k7/8/6P1/8 w - - 0 1',
+        fenAfter: 'K7/8/8/8/k5P1/8/8/8 b - - 0 1',
+      }],
+    });
+    const visual = lessonVisuals('pawn-endgame-fundamentals', doubleStep, 0, 1);
+    expect(visual?.squares).toContainEqual({ square: 'b3', brush: 'y', fill: true });
+    expect(visual?.squares).toContainEqual({ square: 'g8', brush: 'y', fill: true });
+    expect(visual?.squares).not.toContainEqual({ square: 'b2', brush: 'y', fill: true });
+    expect(visual?.squares.filter((square) => square.brush === 'y')).toHaveLength(36);
+  });
+
+  it('keeps the gold box visible on every learner move in both shipped Rule of the Square levels', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/pawn-endgame-fundamentals.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      lesson.mainLine.forEach((step, stepIndex) => {
+        if (step.mover !== 'white') return;
+        const visual = lessonVisuals('pawn-endgame-fundamentals', lesson, stepIndex, lineIndex);
+        expect(visual, `${lesson.id} ply ${step.ply}`).not.toBeNull();
+        expect(visual?.squares.some((square) => square.brush === 'y'), `${lesson.id} ply ${step.ply}`).toBe(true);
+      });
+    }
+  });
+
   it('marks the promotion corner and the defending king\'s real distance to it on Rook Pawn Exception', () => {
     const racing = line({
       id: 'the-wrong-corner',

@@ -84,12 +84,16 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
   // Fill the complete geometric zone, not merely its outline — the zone is
   // the concept being taught, so every highlighted cell earns its place.
   const squares: Square[] = [];
-  for (let rank = pawnRank; rank <= 8; rank += 1) {
+  // On rank 2 the double-step effectively starts the race from rank 3:
+  // draw the six-by-six box from rank 3, not a misleading six-by-seven
+  // rectangle that includes the pawn's original rank.
+  const squareStartRank = pawnRank === 2 ? 3 : pawnRank;
+  for (let rank = squareStartRank; rank <= 8; rank += 1) {
     for (let file = fromFile; file <= toFile; file += 1) {
       squares.push({ square: square(file, rank), brush: 'y', fill: true });
     }
   }
-  const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= pawnRank;
+  const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= squareStartRank;
   squares.push({ square: enemyKing.square, brush: 'b', fill: true });
 
   return {
@@ -522,7 +526,10 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   // Every White move gets the box + defending-king overlay, not just the
   // line's first move — the square shrinking (or the king's blue marker
   // creeping toward/away from it) each ply IS the lesson.
-  if (courseId === 'square-of-the-pawn') return pawnSquareRuleVisuals(step);
+  if (
+    courseId === 'square-of-the-pawn'
+    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('rule-of-the-square-'))
+  ) return pawnSquareRuleVisuals(step);
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
   if (courseId === 'breakthrough') return breakthroughVisuals(step);
 

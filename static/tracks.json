@@ -9,15 +9,11 @@
           "id": "pawn-endgame-fundamentals",
           "title": "Pawn Endgame Fundamentals",
           "description": "The core rules for judging pawn races, winning with the king, and promoting a passed pawn.",
-          "available": false,
-          "lessons": [
-            "Rule of the Square",
-            "Opposition",
-            "Distant Opposition",
-            "King on the 6th Rank",
-            "Pawn Race",
-            "Creating a Passed Pawn",
-            "Promoting a Passed Pawn"
+          "available": true,
+          "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
+          "lineIds": [
+            "rule-of-the-square-box",
+            "rule-of-the-square-double-step"
           ]
         },
         {
