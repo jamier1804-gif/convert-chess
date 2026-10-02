@@ -77,11 +77,15 @@ describe('Lucena pedagogy', () => {
 
   it('plays the only defensive line as the side with just a rook, holding a draw', () => {
     const line = course.lines.find((candidate) => candidate.id === 'side-checks-hold-the-draw');
-    expect(line?.sideToMove).toBe('black');
+    expect(line?.sideToMove).toBe('white');
     expect(line?.expectedResult).toBe('draw');
     const learnerSteps = line?.mainLine.filter((step) => step.coachText) ?? [];
     expect(learnerSteps.length).toBeGreaterThan(0);
-    expect(learnerSteps.every((step) => step.mover === 'black')).toBe(true);
+    // The Learn UI always treats White as the learner, so even on the
+    // defensive line (learner has just a rook) the position is recolored
+    // so the learner's moves are White's — see src/routes/courses/[courseId]/[lineId]/learn/+page.svelte
+    // which gates prompts/coachText on step.mover === 'white'.
+    expect(learnerSteps.every((step) => step.mover === 'white')).toBe(true);
   });
 
   it('contrasts the side-check levels on matching material, differing only in the defending rook distance', () => {
