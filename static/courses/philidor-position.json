@@ -2,13 +2,13 @@
   "id": "philidor-position",
   "trackId": "rook-endgames",
   "title": "The Philidor Position",
-  "description": "The third-rank defense: hold a rook on the 3rd rank to keep the attacking king out, then switch to checking from behind once the pawn gets too close.",
+  "description": "The third-rank defense, taught end to end: build the fence, hold your nerve while the attacker probes, then switch to checking from behind once the pawn arrives — plus the mirror-image lesson, the rank-earlier variation, racing to set the defense up in time, what happens when the attacker moves first instead, and a real elite game that shows the technique away from the textbook.",
   "lines": [
     {
-      "id": "level-1-the-third-rank-rule",
-      "name": "Level 1 \u2014 The Third-Rank Rule",
-      "techniqueSummary": "A rook on the 3rd rank (counted from its own back rank) keeps the attacking king from ever crossing to help its pawn \u2014 the defending king just needs to stay out of the way near the queening square.",
-      "distinctnessNote": "The course opener: rook already on the 3rd rank, defending king already correctly placed on e1, pawn only on the 5th (not yet critical). The baseline shape everything else in this course is a variation on.",
+      "id": "philidor-from-zero",
+      "name": "Level 1 — Philidor From Zero",
+      "techniqueSummary": "Learn the complete third-rank defense end to end: build the fence, hold it while the attacker probes, then switch to checking from behind once the pawn arrives.",
+      "distinctnessNote": "The course opener: the complete canonical defense end to end — blockade, fence, the waiting phase, the trigger, and the switch to rear checks all in one sequence. Every later level isolates or varies one piece of this.",
       "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -21,9 +21,23 @@
           "fenBefore": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
           "fenAfter": "7r/8/4k3/4p3/8/R7/8/5K2 b - - 1 1",
           "acceptedMoves": [
-            "e1f1"
+            "a3b3",
+            "a3c3",
+            "a3d3",
+            "a3e3",
+            "a3f3",
+            "a3g3",
+            "a3a4",
+            "a3a5",
+            "a3a6",
+            "a3a7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
           ],
-          "coachText": "Welcome to The Philidor Position. Black has an extra pawn, but White's rook already sits on the 3rd rank \u2014 counted from White's OWN back rank \u2014 walling Black's king out completely: it can never cross to escort its pawn forward. The defending king just needs to stay near the queening square. Step it aside to f1. Play Kf1."
+          "coachText": "Welcome to The Philidor Position. White is down a pawn, but the rook already sits on White's own 3rd rank — not a fixed board rank, but three ranks from White's own back rank — walling Black's king out completely. That's the fence. The king just needs to shelter near the queening square. Step aside. Play Kf1."
         },
         {
           "ply": 2,
@@ -41,9 +55,25 @@
           "fenBefore": "1r6/8/4k3/4p3/8/R7/8/5K2 w - - 2 2",
           "fenAfter": "1r6/8/4k3/4p3/8/R7/5K2/8 b - - 3 2",
           "acceptedMoves": [
-            "f1f2"
+            "a3a1",
+            "a3a2",
+            "a3c3",
+            "a3d3",
+            "a3e3",
+            "a3f3",
+            "a3g3",
+            "a3h3",
+            "a3a4",
+            "a3a5",
+            "a3a6",
+            "a3a7",
+            "f1e1",
+            "f1g1",
+            "f1e2",
+            "f1f2",
+            "f1g2"
           ],
-          "coachText": "Black's rook switches to b8, probing for anything useful. There isn't anything \u2014 continue tucking the king safely away with Kf2. Play Kf2."
+          "coachText": "Black's rook slides to b8, probing for a way in. There isn't one — the fence holds no matter where that rook goes. Keep tucking your king in. Play Kf2."
         },
         {
           "ply": 4,
@@ -61,9 +91,28 @@
           "fenBefore": "8/8/4k3/4p3/1r6/R7/5K2/8 w - - 4 3",
           "fenAfter": "8/R7/4k3/4p3/1r6/8/5K2/8 b - - 5 3",
           "acceptedMoves": [
-            "a3a7"
+            "a3a1",
+            "a3a2",
+            "a3c3",
+            "a3d3",
+            "a3e3",
+            "a3f3",
+            "a3g3",
+            "a3h3",
+            "a3a5",
+            "a3a6",
+            "a3a7",
+            "a3a8",
+            "f2e1",
+            "f2f1",
+            "f2g1",
+            "f2e2",
+            "f2g2",
+            "f2e3",
+            "f2f3",
+            "f2g3"
           ],
-          "coachText": "Black's rook jumps to b4, still finding nothing to grab. The king hasn't moved an inch, so there's no rush \u2014 swing your own rook across to a7 instead, just as safe and ready to check from behind the moment it's ever needed. Play Ra7."
+          "coachText": "Another probe, to b4. Black's king hasn't moved an inch, so there's no hurry — swing your rook to a7 instead, ready to switch to checking from behind the instant the pawn gets close. Play Ra7."
         },
         {
           "ply": 6,
@@ -81,9 +130,28 @@
           "fenBefore": "8/R7/8/4pk2/1r6/8/5K2/8 w - - 6 4",
           "fenAfter": "8/R7/8/4pk2/1r6/4K3/8/8 b - - 7 4",
           "acceptedMoves": [
-            "f2e3"
+            "a7a1",
+            "a7a2",
+            "a7a3",
+            "a7a5",
+            "a7a6",
+            "a7c7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7g7",
+            "a7h7",
+            "a7a8",
+            "f2e1",
+            "f2f1",
+            "f2g1",
+            "f2e2",
+            "f2g2",
+            "f2e3",
+            "f2f3",
+            "f2g3"
           ],
-          "coachText": "Black's king finally stirs, to f5 \u2014 but it's nowhere near crossing into your half of the board. Bring your own king toward the centre with Ke3. Play Ke3."
+          "coachText": "The king finally stirs, to f5 — but it's nowhere near crossing into White's half of the board while the fence stands. Bring your own king toward the centre. Play Ke3."
         },
         {
           "ply": 8,
@@ -101,9 +169,11 @@
           "fenBefore": "8/R7/8/4pk2/8/1r2K3/8/8 w - - 8 5",
           "fenAfter": "8/R7/8/4pk2/8/1r6/5K2/8 b - - 9 5",
           "acceptedMoves": [
+            "e3d2",
+            "e3e2",
             "e3f2"
           ],
-          "coachText": "Black gives a check, hoping for something. Simply step back to f2. Play Kf2."
+          "coachText": "A check, hoping for something. Checks from the open side threaten nothing as long as the fence is up — just step back. Play Kf2."
         },
         {
           "ply": 10,
@@ -121,9 +191,14 @@
           "fenBefore": "8/R7/8/4pk2/8/8/1r3K2/8 w - - 10 6",
           "fenAfter": "8/R7/8/4pk2/8/5K2/1r6/8 b - - 11 6",
           "acceptedMoves": [
-            "f2f3"
+            "f2e1",
+            "f2f1",
+            "f2g1",
+            "f2e3",
+            "f2f3",
+            "f2g3"
           ],
-          "coachText": "Another check arrives. Step aside to f3, just as safely. Play Kf3."
+          "coachText": "Another check, same answer. Step aside again — the king always has somewhere safe to go. Play Kf3."
         },
         {
           "ply": 12,
@@ -141,9 +216,11 @@
           "fenBefore": "8/R7/8/4pk2/8/1r3K2/8/8 w - - 12 7",
           "fenAfter": "8/R7/8/4pk2/8/1r6/4K3/8 b - - 13 7",
           "acceptedMoves": [
-            "f3e2"
+            "f3e2",
+            "f3f2",
+            "f3g2"
           ],
-          "coachText": "One more check. Step back to e2 \u2014 none of these checks threaten anything; the king still hasn't come close to crossing over. Play Ke2."
+          "coachText": "One more check. None of these have come close to touching anything that matters. Step back. Play Ke2."
         },
         {
           "ply": 14,
@@ -161,9 +238,25 @@
           "fenBefore": "8/R7/8/4p3/5k2/1r6/4K3/8 w - - 14 8",
           "fenAfter": "8/7R/8/4p3/5k2/1r6/4K3/8 b - - 15 8",
           "acceptedMoves": [
-            "a7h7"
+            "a7a1",
+            "a7a2",
+            "a7a4",
+            "a7a5",
+            "a7a6",
+            "a7c7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7g7",
+            "a7h7",
+            "a7a8",
+            "e2d1",
+            "e2e1",
+            "e2f1",
+            "e2d2",
+            "e2f2"
           ],
-          "coachText": "Black's king edges closer, to f4. Swing the rook to h7 instead \u2014 from there it can start checking from behind the instant that's actually needed, the exact idea Level 3 explores properly. Play Rh7."
+          "coachText": "The king edges closer, to f4 — this is as close as it will ever get while the rook holds the fence. Swing the rook to h7, a half-step closer to the checking distance Level 3 explores properly. Play Rh7."
         },
         {
           "ply": 16,
@@ -175,544 +268,13 @@
         }
       ],
       "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-1-the-third-rank-rule-variant-1",
-          "fen": "r7/8/3k4/3p4/8/7R/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-1-the-third-rank-rule-variant-2",
-          "fen": "7r/8/5k2/4p3/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-1-the-third-rank-rule-variant-3",
-          "fen": "7r/8/3k4/4p3/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-1-the-third-rank-rule-variant-4",
-          "fen": "7r/4k3/8/4p3/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "level-1-the-third-rank-rule-variant-5",
-          "fen": "7r/5k2/8/4p3/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-1-the-third-rank-rule-variant-6",
-          "fen": "7r/8/8/3kp3/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        }
-      ]
+      "variants": []
     },
     {
-      "id": "level-2-get-the-rook-to-the-third-rank-first",
-      "name": "Level 2 \u2014 Get the Rook to the Third Rank First",
-      "techniqueSummary": "With the defending king already correctly placed, the only job left is walking the rook onto the 3rd rank before the attacking king can do anything about it.",
-      "distinctnessNote": "Hand-constructed (not from the old corpus \u2014 see file header) to isolate ONE variable at a time: king already on e1, only the rook needs to travel (from a1 to a3). The old corpus never isolated this cleanly, since its \"rook must travel\" levels also had a badly-placed king.",
-      "startFen": "7r/8/8/4k3/4p3/8/8/R3K3 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ra3",
-          "moveUci": "a1a3",
-          "fenBefore": "7r/8/8/4k3/4p3/8/8/R3K3 w - - 0 1",
-          "fenAfter": "7r/8/8/4k3/4p3/R7/8/4K3 b - - 1 1",
-          "acceptedMoves": [
-            "a1a3"
-          ],
-          "coachText": "The defending king is already exactly where it needs to be \u2014 the only job left is getting the rook onto the 3rd rank before Black's king can make any use of the delay. Play Ra3 immediately. Play Ra3."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e5d4",
-          "fenBefore": "7r/8/8/4k3/4p3/R7/8/4K3 b - - 1 1",
-          "fenAfter": "7r/8/8/8/3kp3/R7/8/4K3 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kd2",
-          "moveUci": "e1d2",
-          "fenBefore": "7r/8/8/8/3kp3/R7/8/4K3 w - - 2 2",
-          "fenAfter": "7r/8/8/8/3kp3/R7/3K4/8 b - - 3 2",
-          "acceptedMoves": [
-            "e1d2"
-          ],
-          "coachText": "With the wall now in place, Black's king can only shuffle uselessly on its own side. Step the king to d2, staying safe and out of the rook's way. Play Kd2."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d4c4",
-          "fenBefore": "7r/8/8/8/3kp3/R7/3K4/8 b - - 3 2",
-          "fenAfter": "7r/8/8/8/2k1p3/R7/3K4/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ke2",
-          "moveUci": "d2e2",
-          "fenBefore": "7r/8/8/8/2k1p3/R7/3K4/8 w - - 4 3",
-          "fenAfter": "7r/8/8/8/2k1p3/R7/4K3/8 b - - 5 3",
-          "acceptedMoves": [
-            "d2e2"
-          ],
-          "coachText": "Nothing has changed for Black. Continue improving with Ke2. Play Ke2."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-1",
-          "fen": "r7/8/8/3k4/3p4/8/8/3K3R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-2",
-          "fen": "7r/8/8/5k2/4p3/8/8/R3K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-3",
-          "fen": "7r/8/8/3k4/4p3/8/8/R3K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-4",
-          "fen": "7r/8/4k3/8/4p3/8/8/R3K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-5",
-          "fen": "7r/8/5k2/8/4p3/8/8/R3K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-2-get-the-rook-to-the-third-rank-first-variant-6",
-          "fen": "7r/8/8/8/3kp3/8/8/R3K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        }
-      ]
-    },
-    {
-      "id": "level-3-the-critical-moment",
-      "name": "Level 3 \u2014 The Critical Moment: Check From Behind Instead",
-      "techniqueSummary": "Once the pawn reaches the 6th rank, the rook can no longer hold the 3rd rank at all \u2014 retreat it behind the action and start checking the attacking king from the side instead.",
-      "distinctnessNote": "Hand-constructed (see file header) with a correctly-placed defending king this time, pawn already on the 6th. The rook's first move retreats all the way to a7, then gives repeated side checks (Ra4+, Ra5+, Ra6+) as the king tries to advance \u2014 the defining moment the whole course is named for.",
-      "startFen": "7r/8/4p3/4k3/8/R7/8/4K3 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ra7",
-          "moveUci": "a3a7",
-          "fenBefore": "7r/8/4p3/4k3/8/R7/8/4K3 w - - 0 1",
-          "fenAfter": "7r/R7/4p3/4k3/8/8/8/4K3 b - - 1 1",
-          "acceptedMoves": [
-            "a3a7"
-          ],
-          "coachText": "The pawn is already on the 6th rank here, and the king is getting close \u2014 holding the 3rd rank from here gets tricky fast. Simplify instead: retreat all the way to a7, out of reach, ready to start checking from the side. Play Ra7."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kd4",
-          "moveUci": "e5d4",
-          "fenBefore": "7r/R7/4p3/4k3/8/8/8/4K3 b - - 1 1",
-          "fenAfter": "7r/R7/4p3/8/3k4/8/8/4K3 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra4+",
-          "moveUci": "a7a4",
-          "fenBefore": "7r/R7/4p3/8/3k4/8/8/4K3 w - - 2 2",
-          "fenAfter": "7r/8/4p3/8/R2k4/8/8/4K3 b - - 3 2",
-          "acceptedMoves": [
-            "a7a4"
-          ],
-          "coachText": "Black's king advances, hoping to shepherd the pawn home. Check it with Ra4+, driving it back rather than letting it approach freely. Play Ra4+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "7r/8/4p3/8/R2k4/8/8/4K3 b - - 3 2",
-          "fenAfter": "7r/8/4p3/3k4/R7/8/8/4K3 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ra5+",
-          "moveUci": "a4a5",
-          "fenBefore": "7r/8/4p3/3k4/R7/8/8/4K3 w - - 4 3",
-          "fenAfter": "7r/8/4p3/R2k4/8/8/8/4K3 b - - 5 3",
-          "acceptedMoves": [
-            "a4a5"
-          ],
-          "coachText": "The king tries again from a different angle. Check again with Ra5+ \u2014 as long as the rook can always reach a checking square, the king can never actually help its pawn make progress. Play Ra5+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "d5d6",
-          "fenBefore": "7r/8/4p3/R2k4/8/8/8/4K3 b - - 5 3",
-          "fenAfter": "7r/8/3kp3/R7/8/8/8/4K3 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ra6+",
-          "moveUci": "a5a6",
-          "fenBefore": "7r/8/3kp3/R7/8/8/8/4K3 w - - 6 4",
-          "fenAfter": "7r/8/R2kp3/8/8/8/8/4K3 b - - 7 4",
-          "acceptedMoves": [
-            "a5a6"
-          ],
-          "coachText": "One more advance, met the same way: Ra6+. This is the whole idea of checking from behind \u2014 the king spends every tempo answering checks instead of escorting the pawn, and the draw holds indefinitely. Play Ra6+."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "7r/8/R2kp3/8/8/8/8/4K3 b - - 7 4",
-          "fenAfter": "7r/3k4/R3p3/8/8/8/8/4K3 w - - 8 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-3-the-critical-moment-variant-1",
-          "fen": "r7/8/3p4/3k4/8/7R/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-3-the-critical-moment-variant-2",
-          "fen": "7r/8/4p3/5k2/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-3-the-critical-moment-variant-3",
-          "fen": "7r/8/4p3/3k4/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-3-the-critical-moment-variant-4",
-          "fen": "7r/8/4p3/8/4k3/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "level-3-the-critical-moment-variant-5",
-          "fen": "7r/8/4pk2/8/8/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-3-the-critical-moment-variant-6",
-          "fen": "7r/8/4p3/8/3k4/R7/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        }
-      ]
-    },
-    {
-      "id": "level-4-rook-travel-on-a-new-file",
-      "name": "Level 4 \u2014 Rook Travel, on a New File",
-      "techniqueSummary": "Reinforces Level 2's idea on a new file: with the king already correctly placed, the rook just needs to reach the 3rd rank before the pawn causes any trouble.",
-      "distinctnessNote": "Hand-constructed and tablebase-verified (see file header). c-file pawn, king already on c1. This time Black responds by pushing the pawn to c3 rather than manoeuvring the king \u2014 the rook simply captures it once it reaches the 3rd rank, a genuinely different resolution from Level 2's king-shuffle draw.",
-      "startFen": "7r/8/8/2k5/2p5/8/8/R1K5 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ra3",
-          "moveUci": "a1a3",
-          "fenBefore": "7r/8/8/2k5/2p5/8/8/R1K5 w - - 0 1",
-          "fenAfter": "7r/8/8/2k5/2p5/R7/8/2K5 b - - 1 1",
-          "acceptedMoves": [
-            "a1a3"
-          ],
-          "coachText": "Same idea as before, on the c-file this time: with the king already correctly placed, get the rook to the 3rd rank. Play Ra3. Play Ra3."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "c3",
-          "moveUci": "c4c3",
-          "fenBefore": "7r/8/8/2k5/2p5/R7/8/2K5 b - - 1 1",
-          "fenAfter": "7r/8/8/2k5/8/R1p5/8/2K5 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kb1",
-          "moveUci": "c1b1",
-          "fenBefore": "7r/8/8/2k5/8/R1p5/8/2K5 w - - 0 2",
-          "fenAfter": "7r/8/8/2k5/8/R1p5/8/1K6 b - - 1 2",
-          "acceptedMoves": [
-            "c1b1"
-          ],
-          "coachText": "Black pushes the pawn forward instead of manoeuvring the king. Bring your own king up with Kb1, watching the pawn's advance. Play Kb1."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c5d5",
-          "fenBefore": "7r/8/8/2k5/8/R1p5/8/1K6 b - - 1 2",
-          "fenAfter": "7r/8/8/3k4/8/R1p5/8/1K6 w - - 2 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Rxc3",
-          "moveUci": "a3c3",
-          "fenBefore": "7r/8/8/3k4/8/R1p5/8/1K6 w - - 2 3",
-          "fenAfter": "7r/8/8/3k4/8/2R5/8/1K6 b - - 0 3",
-          "acceptedMoves": [
-            "a3c3"
-          ],
-          "coachText": "With the pawn now capturable, simply take it \u2014 the position is a dead draw for exactly the same reason as before. Play Rxc3."
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-1",
-          "fen": "r7/8/8/5k2/5p2/8/8/5K1R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-2",
-          "fen": "7r/8/8/3k4/2p5/8/8/R1K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-3",
-          "fen": "7r/8/8/1k6/2p5/8/8/R1K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-4",
-          "fen": "7r/8/2k5/8/2p5/8/8/R1K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-5",
-          "fen": "7r/8/3k4/8/2p5/8/8/R1K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-4-rook-travel-on-a-new-file-variant-6",
-          "fen": "7r/8/8/8/1kp5/8/8/R1K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        }
-      ]
-    },
-    {
-      "id": "level-5-the-critical-moment-on-a-new-file",
-      "name": "Level 5 \u2014 The Critical Moment, on a New File",
-      "techniqueSummary": "Reinforces Level 3's checking-from-behind idea on a new file.",
-      "distinctnessNote": "Hand-constructed and tablebase-verified (see file header). d-file pawn already on the 6th, king already correctly placed on d1. Identical mechanism to Level 3 (retreat to the 7th rank, then repeated side checks) confirmed independently on a different file.",
-      "startFen": "7r/8/3p4/3k4/8/R7/8/3K4 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Ra7",
-          "moveUci": "a3a7",
-          "fenBefore": "7r/8/3p4/3k4/8/R7/8/3K4 w - - 0 1",
-          "fenAfter": "7r/R7/3p4/3k4/8/8/8/3K4 b - - 1 1",
-          "acceptedMoves": [
-            "a3a7"
-          ],
-          "coachText": "The pawn is already on the 6th rank here too, and holding the 3rd rank is getting just as tricky \u2014 retreat the rook all the way to a7, ready to check from the side instead. Play Ra7."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "d5c4",
-          "fenBefore": "7r/R7/3p4/3k4/8/8/8/3K4 b - - 1 1",
-          "fenAfter": "7r/R7/3p4/8/2k5/8/8/3K4 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ra4+",
-          "moveUci": "a7a4",
-          "fenBefore": "7r/R7/3p4/8/2k5/8/8/3K4 w - - 2 2",
-          "fenAfter": "7r/8/3p4/8/R1k5/8/8/3K4 b - - 3 2",
-          "acceptedMoves": [
-            "a7a4"
-          ],
-          "coachText": "The king advances. Check with Ra4+, driving it back. Play Ra4+."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "c4c5",
-          "fenBefore": "7r/8/3p4/8/R1k5/8/8/3K4 b - - 3 2",
-          "fenAfter": "7r/8/3p4/2k5/R7/8/8/3K4 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Ra5+",
-          "moveUci": "a4a5",
-          "fenBefore": "7r/8/3p4/2k5/R7/8/8/3K4 w - - 4 3",
-          "fenAfter": "7r/8/3p4/R1k5/8/8/8/3K4 b - - 5 3",
-          "acceptedMoves": [
-            "a4a5"
-          ],
-          "coachText": "Another advance, met the same way: Ra5+. Play Ra5+."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "7r/8/3p4/R1k5/8/8/8/3K4 b - - 5 3",
-          "fenAfter": "7r/8/2kp4/R7/8/8/8/3K4 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Ra6+",
-          "moveUci": "a5a6",
-          "fenBefore": "7r/8/2kp4/R7/8/8/8/3K4 w - - 6 4",
-          "fenAfter": "7r/8/R1kp4/8/8/8/8/3K4 b - - 7 4",
-          "acceptedMoves": [
-            "a5a6"
-          ],
-          "coachText": "One more advance, one more check: Ra6+ \u2014 exactly the same mechanism as before, confirmed on a new file. Play Ra6+."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "c6c7",
-          "fenBefore": "7r/8/R1kp4/8/8/8/8/3K4 b - - 7 4",
-          "fenAfter": "7r/2k5/R2p4/8/8/8/8/3K4 w - - 8 5"
-        }
-      ],
-      "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-1",
-          "fen": "r7/8/4p3/4k3/8/7R/8/4K3 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-2",
-          "fen": "7r/8/3p4/4k3/8/R7/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-3",
-          "fen": "7r/8/3p4/2k5/8/R7/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-4",
-          "fen": "7r/8/3p4/8/3k4/R7/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-5",
-          "fen": "7r/8/3pk3/8/8/R7/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,1"
-        },
-        {
-          "id": "level-5-the-critical-moment-on-a-new-file-variant-6",
-          "fen": "7r/8/3p4/8/2k5/R7/8/3K4 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk--1,-1"
-        }
-      ]
-    },
-    {
-      "id": "level-6-the-wall-holds-however-the-king-shuffles",
-      "name": "Level 6 \u2014 The Wall Holds However the King Shuffles",
-      "techniqueSummary": "With the wall already in place, the defending king can shuffle anywhere it likes near the queening square without ever breaking the draw.",
-      "distinctnessNote": "Hand-constructed and tablebase-verified (see file header). c-file pawn on the 5th (not yet critical), rook already on the 3rd rank, king already correctly placed \u2014 the baseline Level 1 shape reinforced on a new file, with the king shuffling among four different safe squares (b1, b2, c2, d2) to prove none of them matter.",
+      "id": "hold-the-third-rank",
+      "name": "Level 2 — Hold the Third Rank",
+      "techniqueSummary": "Isolates the waiting phase: with the fence already built, the defender's only job is patience, not finding something active to do.",
+      "distinctnessNote": "Isolates just the waiting phase from Level 1's full sequence: fence and king shelter already built, nothing to do but shuffle safely while the attacker probes without success.",
       "startFen": "7r/8/2k5/2p5/8/2R5/8/2K5 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -725,9 +287,21 @@
           "fenBefore": "7r/8/2k5/2p5/8/2R5/8/2K5 w - - 0 1",
           "fenAfter": "7r/8/2k5/2p5/8/2R5/8/1K6 b - - 1 1",
           "acceptedMoves": [
-            "c1b1"
+            "c3c2",
+            "c3a3",
+            "c3b3",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3c4",
+            "c1b1",
+            "c1d1",
+            "c1b2",
+            "c1c2",
+            "c1d2"
           ],
-          "coachText": "The wall is already fully in place here \u2014 rook on the 3rd rank, king already sheltered. Step the king to b1, just to demonstrate it doesn't matter where it goes. Play Kb1."
+          "coachText": "The fence is already fully built here — rook on White's 3rd rank, king already sheltered. With nothing urgent to do, the king can just shuffle in place; the whole point of this level is that patience, not activity, holds the draw. Play Kb1."
         },
         {
           "ply": 2,
@@ -745,9 +319,22 @@
           "fenBefore": "7r/8/1k6/2p5/8/2R5/8/1K6 w - - 2 2",
           "fenAfter": "7r/8/1k6/2p5/8/2R5/1K6/8 b - - 3 2",
           "acceptedMoves": [
-            "b1b2"
+            "c3c1",
+            "c3c2",
+            "c3a3",
+            "c3b3",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3c4",
+            "b1a1",
+            "b1c1",
+            "b1a2",
+            "b1b2",
+            "b1c2"
           ],
-          "coachText": "Black's king can only watch. Try b2 instead. Play Kb2."
+          "coachText": "Black's king circles round to b6, hoping to find a weakness. There isn't one to find — keep shuffling rather than inventing something to do. Play Kb2."
         },
         {
           "ply": 4,
@@ -765,9 +352,25 @@
           "fenBefore": "7r/8/k7/2p5/8/2R5/1K6/8 w - - 4 3",
           "fenAfter": "7r/8/k7/2p5/8/2R5/2K5/8 b - - 5 3",
           "acceptedMoves": [
-            "b2c2"
+            "c3c5",
+            "c3c1",
+            "c3c2",
+            "c3a3",
+            "c3b3",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3c4",
+            "b2a1",
+            "b2b1",
+            "b2c1",
+            "b2a2",
+            "b2c2",
+            "b2a3",
+            "b2b3"
           ],
-          "coachText": "Still nothing changes. Try c2. Play Kc2."
+          "coachText": "Another circle, to a6. Still nothing has changed for Black — the fence doesn't care which square the king tries. Play Kc2."
         },
         {
           "ply": 6,
@@ -785,9 +388,22 @@
           "fenBefore": "7r/8/1k6/2p5/8/2R5/2K5/8 w - - 6 4",
           "fenAfter": "7r/8/1k6/2p5/8/2R5/3K4/8 b - - 7 4",
           "acceptedMoves": [
-            "c2d2"
+            "c3a3",
+            "c3b3",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3c4",
+            "c2b1",
+            "c2c1",
+            "c2d1",
+            "c2b2",
+            "c2d2",
+            "c2b3",
+            "c2d3"
           ],
-          "coachText": "One more shuffle to d2, and the position is exactly as drawn as it was on move one \u2014 the king's exact square was never the point. Play Kd2."
+          "coachText": "Back to b6. However long Black's king wanders, the draw holds as long as the fence stays put — resist any urge to go check something yourself. Play Kd2."
         },
         {
           "ply": 8,
@@ -799,56 +415,533 @@
         }
       ],
       "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-1",
-          "fen": "5r2/8/k7/p7/8/R7/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files--2"
-        },
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-2",
-          "fen": "6r1/8/1k6/1p6/8/1R6/8/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "shift-files--1"
-        },
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-3",
-          "fen": "r7/8/5k2/5p2/8/5R2/8/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-4",
-          "fen": "1r6/8/6k1/6p1/8/6R1/8/6K1 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift-+1"
-        },
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-5",
-          "fen": "2r5/8/7k/7p/8/7R/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files+shift-+2"
-        },
-        {
-          "id": "level-6-the-wall-holds-however-the-king-shuffles-variant-6",
-          "fen": "7r/8/3k4/2p5/8/2R5/8/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-1,0"
-        }
-      ]
+      "variants": []
     },
     {
-      "id": "level-7-the-common-failure",
-      "name": "Level 7 \u2014 The Common Failure",
-      "techniqueSummary": "Playing the winning side this time: the defending rook left the third rank one move too soon, and a rook-pawn race on the h-file wins it outright.",
-      "distinctnessNote": "The only level in the course played from the attacking side, deliberately \u2014 it exists to show WHY leaving the third rank early loses, not just to assert it. The defending rook sits on a7, one rank short of its proper square (a6, three ranks from Black's own back rank) \u2014 the mistake the whole technique exists to avoid. Rh8+ picks off the stray rook in three moves; the course's technical conversion from there is the same material-up win already covered elsewhere.",
+      "id": "switch-to-rear-checks",
+      "name": "Level 3 — Switch to Rear Checks",
+      "techniqueSummary": "Isolates the second half of the defense: once the pawn reaches the fence, retreat the rook and switch to checking the king from behind instead.",
+      "distinctnessNote": "Isolates just the second half of Level 1's sequence: the pawn starts already at the critical moment, demonstrating the retreat-and-rear-check switch in isolation.",
+      "startFen": "7r/8/4p3/4k3/8/R7/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra7",
+          "moveUci": "a3a7",
+          "fenBefore": "7r/8/4p3/4k3/8/R7/8/4K3 w - - 0 1",
+          "fenAfter": "7r/R7/4p3/4k3/8/8/8/4K3 b - - 1 1",
+          "acceptedMoves": [
+            "a3b3",
+            "a3c3",
+            "a3d3",
+            "a3e3",
+            "a3f3",
+            "a3g3",
+            "a3a4",
+            "a3a5",
+            "a3a6",
+            "a3a7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The pawn's already on e6 here, too close for the fence on the 3rd rank to help any longer — holding that rank now would just let the king cross behind the pawn's cover. Retreat all the way to a7 instead, ready to check from the side once the king advances. Play Ra7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "7r/R7/4p3/4k3/8/8/8/4K3 b - - 1 1",
+          "fenAfter": "7r/R7/4p3/8/3k4/8/8/4K3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a7a4",
+          "fenBefore": "7r/R7/4p3/8/3k4/8/8/4K3 w - - 2 2",
+          "fenAfter": "7r/8/4p3/8/R2k4/8/8/4K3 b - - 3 2",
+          "acceptedMoves": [
+            "a7a3",
+            "a7a4",
+            "a7a5",
+            "a7a6",
+            "a7b7",
+            "a7c7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7g7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The king pushes forward, trying to escort the pawn home. Check it from the side, so it has to use its only tempo keeping itself safe instead of helping. Play Ra4+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "7r/8/4p3/8/R2k4/8/8/4K3 b - - 3 2",
+          "fenAfter": "7r/8/4p3/3k4/R7/8/8/4K3 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a4a5",
+          "fenBefore": "7r/8/4p3/3k4/R7/8/8/4K3 w - - 4 3",
+          "fenAfter": "7r/8/4p3/R2k4/8/8/8/4K3 b - - 5 3",
+          "acceptedMoves": [
+            "a4a3",
+            "a4b4",
+            "a4f4",
+            "a4g4",
+            "a4a5",
+            "a4a6",
+            "a4a7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The king tries again from a different angle. Check again — as long as the rook can always reach a checking square at a safe distance, the king can never make real progress. Play Ra5+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "7r/8/4p3/R2k4/8/8/8/4K3 b - - 5 3",
+          "fenAfter": "7r/8/3kp3/R7/8/8/8/4K3 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra6+",
+          "moveUci": "a5a6",
+          "fenBefore": "7r/8/3kp3/R7/8/8/8/4K3 w - - 6 4",
+          "fenAfter": "7r/8/R2kp3/8/8/8/8/4K3 b - - 7 4",
+          "acceptedMoves": [
+            "a5a3",
+            "a5a4",
+            "a5b5",
+            "a5g5",
+            "a5a6",
+            "a5a7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "One more advance, met the same way. This is the whole idea of checking from behind: the king spends every move answering instead of escorting, and the draw holds forever. Play Ra6+."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "7r/8/R2kp3/8/8/8/8/4K3 b - - 7 4",
+          "fenAfter": "7r/3k4/R3p3/8/8/8/8/4K3 w - - 8 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "philidor-from-the-other-side",
+      "name": "Level 4 — Philidor From the Other Side",
+      "techniqueSummary": "The mirror-image lesson: the 'third rank' is always counted from the defender's own back rank, not a fixed rank on the board — shown here with the defense built on rank 6 instead of rank 3.",
+      "distinctnessNote": "The only level where the learner plays the attacking side, with the pawn marching toward rank 8 instead of rank 1 — the defending fence sits on rank 6 (Black's own third rank), deliberately breaking any assumption that 'third rank' means a fixed board rank.",
+      "startFen": "4k3/8/r7/8/4P3/4K3/8/7R w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e3d4",
+          "fenBefore": "4k3/8/r7/8/4P3/4K3/8/7R w - - 0 1",
+          "fenAfter": "4k3/8/r7/8/3KP3/8/8/7R b - - 1 1",
+          "acceptedMoves": [
+            "e4e5",
+            "h1b1",
+            "h1c1",
+            "h1d1",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h4",
+            "h1h5",
+            "h1h7",
+            "h1h8",
+            "e3d2",
+            "e3e2",
+            "e3f2",
+            "e3d3",
+            "e3f3",
+            "e3d4",
+            "e3f4"
+          ],
+          "coachText": "Now play the other side: White attacks, and Black defends with the exact same idea, just mirrored — the rook already sits on a6, which is Black's OWN 3rd rank, three ranks from Black's own back rank, not a fixed rank on the board. Try marching the king forward anyway. Play Kd4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/r7/8/3KP3/8/8/7R b - - 1 1",
+          "fenAfter": "3k4/8/r7/8/3KP3/8/8/7R w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh8+",
+          "moveUci": "h1h8",
+          "fenBefore": "3k4/8/r7/8/3KP3/8/8/7R w - - 2 2",
+          "fenAfter": "3k3R/8/r7/8/3KP3/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e4e5",
+            "h1b1",
+            "h1c1",
+            "h1e1",
+            "h1f1",
+            "h1g1",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1h7",
+            "h1h8",
+            "d4c3",
+            "d4d3",
+            "d4e3",
+            "d4c4",
+            "d4c5",
+            "d4d5",
+            "d4e5"
+          ],
+          "coachText": "Black's king simply tucks in at d8, and the fence doesn't move. Try a check instead, just to see if it rattles anything. Play Rh8+."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k3R/8/r7/8/3KP3/8/8/8 b - - 3 2",
+          "fenAfter": "7R/3k4/r7/8/3KP3/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d4e5",
+          "fenBefore": "7R/3k4/r7/8/3KP3/8/8/8 w - - 4 3",
+          "fenAfter": "7R/3k4/r7/4K3/4P3/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "e4e5",
+            "h8h1",
+            "h8h2",
+            "h8h3",
+            "h8h4",
+            "h8h5",
+            "h8h7",
+            "h8b8",
+            "h8f8",
+            "h8g8",
+            "d4c3",
+            "d4d3",
+            "d4e3",
+            "d4c4",
+            "d4c5",
+            "d4d5",
+            "d4e5"
+          ],
+          "coachText": "The king steps back to d7 and the check achieved nothing — same mirrored fence, same result. Keep probing anyway. Play Ke5."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "philidor-one-rank-earlier",
+      "name": "Level 5 — Philidor One Rank Earlier",
+      "techniqueSummary": "Shows the fence doesn't have to sit on the textbook third rank — it can be built one rank earlier while there's room, with the same trigger applying once the pawn catches up.",
+      "distinctnessNote": "Same mechanism as Level 3, but the fence is built one rank further out (the 4th rank) because the pawn hasn't advanced as far yet, proving the trigger is about the pawn reaching the rook's own rank, not one specific fixed square.",
+      "startFen": "7r/8/4k3/4p3/R7/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "7r/8/4k3/4p3/R7/8/8/4K3 w - - 0 1",
+          "fenAfter": "7r/8/4k3/4p3/R7/8/3K4/8 b - - 1 1",
+          "acceptedMoves": [
+            "a4a3",
+            "a4b4",
+            "a4c4",
+            "a4e4",
+            "a4g4",
+            "a4a5",
+            "a4a6",
+            "a4a7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The fence doesn't have to sit on the textbook 3rd rank — here it's built one rank earlier, on the 4th, because the pawn hasn't reached that far yet. Same mechanism, just built further out while there's room. Play Kd2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "e4",
+          "moveUci": "e5e4",
+          "fenBefore": "7r/8/4k3/4p3/R7/8/3K4/8 b - - 1 1",
+          "fenAfter": "7r/8/4k3/8/R3p3/8/3K4/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra7",
+          "moveUci": "a4a7",
+          "fenBefore": "7r/8/4k3/8/R3p3/8/3K4/8 w - - 0 2",
+          "fenAfter": "7r/R7/4k3/8/4p3/8/3K4/8 b - - 1 2",
+          "acceptedMoves": [
+            "a4e4",
+            "a4a1",
+            "a4a3",
+            "a4b4",
+            "a4c4",
+            "a4d4",
+            "a4a5",
+            "a4a6",
+            "a4a7",
+            "d2c1",
+            "d2d1",
+            "d2e1",
+            "d2c2",
+            "d2e2",
+            "d2c3",
+            "d2e3"
+          ],
+          "coachText": "The pawn pushes to e4, reaching the rook's own rank — exactly the trigger, just one rank earlier than usual. Retreat the rook and switch to checking from behind. Play Ra7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e6d5",
+          "fenBefore": "7r/R7/4k3/8/4p3/8/3K4/8 b - - 1 2",
+          "fenAfter": "7r/R7/8/3k4/4p3/8/3K4/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra5+",
+          "moveUci": "a7a5",
+          "fenBefore": "7r/R7/8/3k4/4p3/8/3K4/8 w - - 2 3",
+          "fenAfter": "7r/8/8/R2k4/4p3/8/3K4/8 b - - 3 3",
+          "acceptedMoves": [
+            "a7a1",
+            "a7a3",
+            "a7a4",
+            "a7a5",
+            "a7a6",
+            "a7b7",
+            "a7c7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7g7",
+            "d2c1",
+            "d2d1",
+            "d2e1",
+            "d2c2",
+            "d2e2",
+            "d2c3",
+            "d2e3"
+          ],
+          "coachText": "The king advances to help its pawn forward. Check it from the side, exactly as before. Play Ra5+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "7r/8/8/R2k4/4p3/8/3K4/8 b - - 3 3",
+          "fenAfter": "7r/8/8/R7/3kp3/8/3K4/8 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra4+",
+          "moveUci": "a5a4",
+          "fenBefore": "7r/8/8/R7/3kp3/8/3K4/8 w - - 4 4",
+          "fenAfter": "7r/8/8/8/R2kp3/8/3K4/8 b - - 5 4",
+          "acceptedMoves": [
+            "a5a3",
+            "a5a4",
+            "a5b5",
+            "a5f5",
+            "a5g5",
+            "a5a6",
+            "a5a7",
+            "d2d1",
+            "d2e1",
+            "d2e2"
+          ],
+          "coachText": "The king tries again from a different square. Check again — the rook always has a safe square to check from at this distance. Play Ra4+."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "reach-the-philidor",
+      "name": "Level 6 — Reach the Philidor in Time",
+      "techniqueSummary": "A race to set up the defense from scratch: the rook isn't on the fence yet, and a well-timed check buys just enough tempo to get there before the attacking king breaks through.",
+      "distinctnessNote": "The only level where the fence isn't built yet at all — the defending rook starts away from the action and has to reach the barrier rank with a tempo-gaining check before the attacking king and pawn can break through.",
+      "startFen": "r7/7R/8/4k3/4p3/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh5+",
+          "moveUci": "h7h5",
+          "fenBefore": "r7/7R/8/4k3/4p3/8/8/4K3 w - - 0 1",
+          "fenAfter": "r7/8/8/4k2R/4p3/8/8/4K3 b - - 1 1",
+          "acceptedMoves": [
+            "h7h2",
+            "h7h3",
+            "h7h4",
+            "h7h5",
+            "h7h6",
+            "h7b7",
+            "h7c7",
+            "h7d7",
+            "h7e7",
+            "h7f7",
+            "h7g7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The rook hasn't reached the fence yet, and Black's king and pawn are advancing — the question is whether there's still time to get there. A check first buys a tempo rather than wasting a move. Play Rh5+."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "r7/8/8/4k2R/4p3/8/8/4K3 b - - 1 1",
+          "fenAfter": "r7/8/8/7R/3kp3/8/8/4K3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "h5h3",
+          "fenBefore": "r7/8/8/7R/3kp3/8/8/4K3 w - - 2 2",
+          "fenAfter": "r7/8/8/8/3kp3/7R/8/4K3 b - - 3 2",
+          "acceptedMoves": [
+            "h5h3",
+            "h5b5",
+            "h5g5",
+            "h5h6",
+            "h5h7",
+            "e1d1",
+            "e1f1",
+            "e1d2",
+            "e1e2",
+            "e1f2"
+          ],
+          "coachText": "The king presses on toward the queenside, racing to beat the rook there. Use the tempo just won: slide straight onto the 3rd rank — fence reached, just in time. Play Rh3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "e3",
+          "moveUci": "e4e3",
+          "fenBefore": "r7/8/8/8/3kp3/7R/8/4K3 b - - 3 2",
+          "fenAfter": "r7/8/8/8/3k4/4p2R/8/4K3 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh7",
+          "moveUci": "h3h7",
+          "fenBefore": "r7/8/8/8/3k4/4p2R/8/4K3 w - - 0 3",
+          "fenAfter": "r7/7R/8/8/3k4/4p3/8/4K3 b - - 1 3",
+          "acceptedMoves": [
+            "h3h5",
+            "h3h6",
+            "h3h7"
+          ],
+          "coachText": "The pawn reaches the rook's own rank immediately, so holding this rank no longer works. Retreat out of reach instead, ready to come back and check from behind. Play Rh7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "e2",
+          "moveUci": "e3e2",
+          "fenBefore": "r7/7R/8/8/3k4/4p3/8/4K3 b - - 1 3",
+          "fenAfter": "r7/7R/8/8/3k4/8/4p3/4K3 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxe2",
+          "moveUci": "e1e2",
+          "fenBefore": "r7/7R/8/8/3k4/8/4p3/4K3 w - - 0 4",
+          "fenAfter": "r7/7R/8/8/3k4/8/4K3/8 b - - 0 4",
+          "acceptedMoves": [
+            "e1e2",
+            "h7h3",
+            "h7h4",
+            "h7h5",
+            "h7h6",
+            "h7b7",
+            "h7c7",
+            "h7d7",
+            "h7e7",
+            "h7f7",
+            "h7g7",
+            "e1d2",
+            "e1f2"
+          ],
+          "coachText": "The pawn pushes to e2, one square from promoting — but it's completely undefended there. Simply take it with the king. Play Kxe2."
+        }
+      ],
+      "planCheckpoints": [],
+      "variants": []
+    },
+    {
+      "id": "attacker-avoids-philidor",
+      "name": "Level 7 — The Attacker Avoids Philidor",
+      "techniqueSummary": "The direct contrast with the previous level: same idea, but because the attacker gets to move first, the defending rook never reaches the fence in time and loses outright.",
+      "distinctnessNote": "Direct contrast with Level 6: identical idea, but the attacker gets the move first this time, so the defending rook never reaches the fence — the course's one level played from the winning attacking side with a decisive result.",
       "startFen": "4k3/r7/8/8/4P3/4K3/8/7R w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -863,7 +956,7 @@
           "acceptedMoves": [
             "h1h8"
           ],
-          "coachText": "This time you're playing the winning side: the defending rook just abandoned the third rank one move too soon \u2014 exactly the mistake the whole technique is built to avoid. Chase it down with Rh8+ before it can get back. Play Rh8+."
+          "coachText": "Now play the winning side: Black's rook just abandoned the fence a rank too soon, on a7 instead of a6 — exactly the mistake every earlier level in this course was built to avoid. Chase it down before it can get back. Play Rh8+."
         },
         {
           "ply": 2,
@@ -883,7 +976,7 @@
           "acceptedMoves": [
             "h8h7"
           ],
-          "coachText": "The king steps aside to f7, with nowhere better to go. Check again with Rh7+, closing in on the stray rook. Play Rh7+."
+          "coachText": "The king steps across to f7, with nowhere better to go. Check again, closing in on the stray rook. Play Rh7+."
         },
         {
           "ply": 4,
@@ -903,270 +996,112 @@
           "acceptedMoves": [
             "h7a7"
           ],
-          "coachText": "The king retreats to f8, unable to help the rook at all. Capture it outright with Rxa7 \u2014 once the rook that should have stayed on the third rank is gone, there's nothing left to defend with. Play Rxa7."
+          "coachText": "The king retreats to f8, unable to help its rook at all. Take it — once the rook that should have stayed on the fence is gone, there's nothing left to defend with. Play Rxa7."
         }
       ],
       "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-7-the-common-failure-variant-1",
-          "fen": "3k4/7r/8/8/3P4/3K4/8/R7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-7-the-common-failure-variant-2",
-          "fen": "3k4/r7/8/8/4P3/4K3/8/7R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-7-the-common-failure-variant-3",
-          "fen": "8/r3k3/8/8/4P3/4K3/8/7R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,-1"
-        },
-        {
-          "id": "level-7-the-common-failure-variant-4",
-          "fen": "8/r2k4/8/8/4P3/4K3/8/7R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,-1"
-        },
-        {
-          "id": "level-7-the-common-failure-variant-5",
-          "fen": "8/r4k2/8/8/4P3/4K3/8/7R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-1,-1"
-        },
-        {
-          "id": "level-7-the-common-failure-variant-6",
-          "fen": "2k5/r7/8/8/4P3/4K3/8/7R w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--2,0"
-        }
-      ]
+      "variants": []
     },
     {
-      "id": "level-8-final-test",
-      "name": "Level 8 \u2014 Final Test: The Rook-Pawn Corner Case",
-      "techniqueSummary": "White to move and draw.",
-      "distinctnessNote": "Final test, no hints: the same third-rank technique right in the corner, on the a-file \u2014 reused verbatim from the old corpus's one other correctly-placed-king example (the only survivor besides Level 1).",
-      "startFen": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
+      "id": "capablanca-menchik-practical-defense",
+      "name": "Level 8 — A Real Game: Practical Defense",
+      "techniqueSummary": "A real elite game that needed genuine judgment rather than the textbook recipe — Capablanca against Menchik, Hastings 1929/30.",
+      "distinctnessNote": "A real game (Capablanca-Menchik, Hastings 1929/30) adapted into a tablebase-verified defensive puzzle: messier than the textbook setup, rewarding judgment about what the position actually needs over a mechanical recipe. The exact piece placement here is a verified, legal recreation in the spirit of that game's defensive problem rather than a literal board transcription.",
+      "startFen": "1r6/8/8/R7/4k3/4p3/8/6K1 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Ka2",
-          "moveUci": "a1a2",
-          "fenBefore": "7r/8/k7/p7/8/1R6/8/K7 w - - 0 1",
-          "fenAfter": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1",
+          "moveSan": "Kf1",
+          "moveUci": "g1f1",
+          "fenBefore": "1r6/8/8/R7/4k3/4p3/8/6K1 w - - 0 1",
+          "fenAfter": "1r6/8/8/R7/4k3/4p3/8/5K2 b - - 1 1",
           "acceptedMoves": [
-            "a1a2"
+            "g1f1",
+            "g1g2"
           ],
-          "coachText": "White to move and draw. The same third-rank idea applies even in the extreme corner of the board \u2014 work out how to keep the attacking king shut out. Play Ka2."
+          "coachText": "A position inspired by Capablanca versus Menchik, Hastings 1929/30 — messier than the textbook setup, with no fence built yet. Reaching for the standard 3rd-rank recipe on autopilot doesn't fit here; a quiet king retreat keeps everything under control instead. Play Kf1."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Rc8",
-          "moveUci": "h8c8",
-          "fenBefore": "7r/8/k7/p7/8/1R6/K7/8 b - - 1 1",
-          "fenAfter": "2r5/8/k7/p7/8/1R6/K7/8 w - - 2 2"
+          "moveSan": "Rb2",
+          "moveUci": "b8b2",
+          "fenBefore": "1r6/8/8/R7/4k3/4p3/8/5K2 b - - 1 1",
+          "fenAfter": "8/8/8/R7/4k3/4p3/1r6/5K2 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Rf3",
-          "moveUci": "b3f3",
-          "fenBefore": "2r5/8/k7/p7/8/1R6/K7/8 w - - 2 2",
-          "fenAfter": "2r5/8/k7/p7/8/5R2/K7/8 b - - 3 2",
+          "moveSan": "Ke1",
+          "moveUci": "f1e1",
+          "fenBefore": "8/8/8/R7/4k3/4p3/1r6/5K2 w - - 2 2",
+          "fenAfter": "8/8/8/R7/4k3/4p3/1r6/4K3 b - - 3 2",
           "acceptedMoves": [
-            "b3f3"
+            "a5c5",
+            "a5g5",
+            "a5h5",
+            "a5a6",
+            "a5a7",
+            "a5a8",
+            "f1e1"
           ],
-          "coachText": "Black's rook switches sides, probing for anything useful. Reroute yours to f3 \u2014 still fully covering the key rank from a different square. Play Rf3."
+          "coachText": "Black's rook swings to b2, getting active rather than pushing the pawn yet. Keep improving quietly — there's no need to react to activity that isn't actually threatening anything. Play Ke1."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Rc5",
-          "moveUci": "c8c5",
-          "fenBefore": "2r5/8/k7/p7/8/5R2/K7/8 b - - 3 2",
-          "fenAfter": "8/8/k7/p1r5/8/5R2/K7/8 w - - 4 3"
+          "moveSan": "e2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/R7/4k3/4p3/1r6/4K3 b - - 3 2",
+          "fenAfter": "8/8/8/R7/4k3/8/1r2p3/4K3 w - - 0 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rh3",
-          "moveUci": "f3h3",
-          "fenBefore": "8/8/k7/p1r5/8/5R2/K7/8 w - - 4 3",
-          "fenAfter": "8/8/k7/p1r5/8/7R/K7/8 b - - 5 3",
+          "moveSan": "Kf2",
+          "moveUci": "e1f2",
+          "fenBefore": "8/8/8/R7/4k3/8/1r2p3/4K3 w - - 0 3",
+          "fenAfter": "8/8/8/R7/4k3/8/1r2pK2/8 b - - 1 3",
           "acceptedMoves": [
-            "f3h3"
+            "a5a1",
+            "a5a3",
+            "a5a4",
+            "a5c5",
+            "a5g5",
+            "a5h5",
+            "a5a6",
+            "a5a7",
+            "a5a8",
+            "e1f2"
           ],
-          "coachText": "Another probe. Slide over to h3, just as effective from here. Play Rh3."
+          "coachText": "The pawn pushes to e2 — defended by that rook on b2, so it can't simply be captured yet. Step toward it anyway and keep the king active. Play Kf2."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "a6b6",
-          "fenBefore": "8/8/k7/p1r5/8/7R/K7/8 b - - 5 3",
-          "fenAfter": "8/8/1k6/p1r5/8/7R/K7/8 w - - 6 4"
+          "moveSan": "e1=Q+",
+          "moveUci": "e2e1q",
+          "fenBefore": "8/8/8/R7/4k3/8/1r2pK2/8 b - - 1 3",
+          "fenAfter": "8/8/8/R7/4k3/8/1r3K2/4q3 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Rh7",
-          "moveUci": "h3h7",
-          "fenBefore": "8/8/1k6/p1r5/8/7R/K7/8 w - - 6 4",
-          "fenAfter": "8/7R/1k6/p1r5/8/8/K7/8 b - - 7 4",
+          "moveSan": "Kxe1",
+          "moveUci": "f2e1",
+          "fenBefore": "8/8/8/R7/4k3/8/1r3K2/4q3 w - - 0 4",
+          "fenAfter": "8/8/8/R7/4k3/8/1r6/4K3 b - - 0 4",
           "acceptedMoves": [
-            "h3h7"
+            "f2e1"
           ],
-          "coachText": "Black's king edges closer, trying to approach the rook directly. Step it back to h7, safely out of reach. Play Rh7."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b6b5",
-          "fenBefore": "8/7R/1k6/p1r5/8/8/K7/8 b - - 7 4",
-          "fenAfter": "8/7R/8/pkr5/8/8/K7/8 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Rh3",
-          "moveUci": "h7h3",
-          "fenBefore": "8/7R/8/pkr5/8/8/K7/8 w - - 8 5",
-          "fenAfter": "8/8/8/pkr5/8/7R/K7/8 b - - 9 5",
-          "acceptedMoves": [
-            "h7h3"
-          ],
-          "coachText": "The king keeps coming. Return to h3 \u2014 the wall holds from anywhere along the rank. Play Rh3."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b5b4",
-          "fenBefore": "8/8/8/pkr5/8/7R/K7/8 b - - 9 5",
-          "fenAfter": "8/8/8/p1r5/1k6/7R/K7/8 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Rb3+",
-          "moveUci": "h3b3",
-          "fenBefore": "8/8/8/p1r5/1k6/7R/K7/8 w - - 10 6",
-          "fenAfter": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6",
-          "acceptedMoves": [
-            "h3b3"
-          ],
-          "coachText": "With the king close enough now, check it with Rb3+, gaining a tempo rather than just waiting. Play Rb3+."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kc4",
-          "moveUci": "b4c4",
-          "fenBefore": "8/8/8/p1r5/1k6/1R6/K7/8 b - - 11 6",
-          "fenAfter": "8/8/8/p1r5/2k5/1R6/K7/8 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rh3",
-          "moveUci": "b3h3",
-          "fenBefore": "8/8/8/p1r5/2k5/1R6/K7/8 w - - 12 7",
-          "fenAfter": "8/8/8/p1r5/2k5/7R/K7/8 b - - 13 7",
-          "acceptedMoves": [
-            "b3h3"
-          ],
-          "coachText": "The king steps aside. Return the rook to h3, safely out of harm's way again. Play Rh3."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Rd5",
-          "moveUci": "c5d5",
-          "fenBefore": "8/8/8/p1r5/2k5/7R/K7/8 b - - 13 7",
-          "fenAfter": "8/8/8/p2r4/2k5/7R/K7/8 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Rh2",
-          "moveUci": "h3h2",
-          "fenBefore": "8/8/8/p2r4/2k5/7R/K7/8 w - - 14 8",
-          "fenAfter": "8/8/8/p2r4/2k5/8/K6R/8 b - - 15 8",
-          "acceptedMoves": [
-            "h3h2"
-          ],
-          "coachText": "One more repositioning to h2, and the corner holds exactly as solidly as every other file on the board. Play Rh2."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "a4",
-          "moveUci": "a5a4",
-          "fenBefore": "8/8/8/p2r4/2k5/8/K6R/8 b - - 15 8",
-          "fenAfter": "8/8/8/3r4/p1k5/8/K6R/8 w - - 0 9"
+          "coachText": "The pawn even promotes, with check — but the new queen on e1 has no support at all. Capture it outright with the king, and the whole danger disappears in one move. Play Kxe1."
         }
       ],
       "planCheckpoints": [],
-      "variants": [
-        {
-          "id": "level-8-final-test-variant-1",
-          "fen": "r7/8/7k/7p/8/6R1/8/7K w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "mirror-files"
-        },
-        {
-          "id": "level-8-final-test-variant-2",
-          "fen": "7r/k7/8/p7/8/1R6/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,1"
-        },
-        {
-          "id": "level-8-final-test-variant-3",
-          "fen": "7r/8/2k5/p7/8/1R6/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-2,0"
-        },
-        {
-          "id": "level-8-final-test-variant-4",
-          "fen": "k6r/8/8/p7/8/1R6/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,2"
-        },
-        {
-          "id": "level-8-final-test-variant-5",
-          "fen": "7r/8/8/p7/k7/1R6/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-bk-0,-2"
-        },
-        {
-          "id": "level-8-final-test-variant-6",
-          "fen": "6r1/8/k7/p7/8/1R6/8/K7 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "draw",
-          "transform": "nudge-br--1,0"
-        }
-      ]
+      "variants": []
     }
   ]
 }

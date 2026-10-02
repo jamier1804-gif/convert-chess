@@ -149,18 +149,18 @@
         {
           "id": "philidor-position",
           "title": "The Philidor Position",
-          "description": "The third-rank defense: hold a rook on the 3rd rank to keep the attacking king out, then switch to checking from behind once the pawn gets too close.",
+          "description": "The third-rank defense, taught end to end: build the fence, hold your nerve while the attacker probes, then switch to checking from behind once the pawn arrives — plus the mirror-image lesson, the rank-earlier variation, racing to set the defense up in time, what happens when the attacker moves first instead, and a real elite game that shows the technique away from the textbook.",
           "available": true,
           "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
           "lineIds": [
-            "level-1-the-third-rank-rule",
-            "level-2-get-the-rook-to-the-third-rank-first",
-            "level-3-the-critical-moment",
-            "level-4-rook-travel-on-a-new-file",
-            "level-5-the-critical-moment-on-a-new-file",
-            "level-6-the-wall-holds-however-the-king-shuffles",
-            "level-7-the-common-failure",
-            "level-8-final-test"
+            "philidor-from-zero",
+            "hold-the-third-rank",
+            "switch-to-rear-checks",
+            "philidor-from-the-other-side",
+            "philidor-one-rank-earlier",
+            "reach-the-philidor",
+            "attacker-avoids-philidor",
+            "capablanca-menchik-practical-defense"
           ]
         },
         {
