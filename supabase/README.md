@@ -53,6 +53,7 @@ over time*, not as an authoritative apply order.
 | `delete_account_data.sql` | Atomic account-data wipe for `DELETE /api/account`. |
 | `lifecycle_emails.sql` | Send ledger for lifecycle/retention email. |
 | `drop_diagnosis_current.sql` | Drops the schema footprint of the old homepage username/diagnosis flow. |
+| `20261002_course_copy_overrides.sql` | Temporary live-site coach-text editor backing store — see file header for the removal plan. |
 
 ## Going forward
 

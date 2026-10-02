@@ -37,17 +37,15 @@
   const courseId = $page.params.courseId as string;
   const lineId = $page.params.lineId as string;
   // Temporary authoring mode while the coaching copy is rewritten across
-  // the full catalog. Opt-in only — it was briefly hardcoded on for
-  // everyone, which put the autosaving textarea panel and its extra
-  // reactivity in front of every visitor on every slide. ?editCopy=1 turns
-  // it on and remembers that in this browser (so the author doesn't have
-  // to retype the param on every direct visit); ?editCopy=0 turns it back
-  // off. Remove this editor and the sticky flag once the exported drafts
-  // have been applied to the course source files.
-  const copyEditModeStorageKey = 'convertchess:copy-edit-enabled';
-  const editCopyParam = $page.url.searchParams.get('editCopy');
-  let copyEditMode = editCopyParam === '1';
-  const copyDraftStorageKey = `convertchess:copy-draft:${courseId}`;
+  // the full catalog. Deliberately hardcoded ON for every visitor right
+  // now (a live, open, no-login coach-text editor) — a short-lived product
+  // decision, not an oversight. Edits autosave to Supabase via
+  // /api/course-copy-overrides (see supabase/20261002_course_copy_overrides.sql
+  // for the schema and the removal plan). When the wording pass is done:
+  // run `node scripts/courses/apply-copy-overrides.mjs <courseId>` to fold
+  // the edits into static/courses/<courseId>.json, then delete this editor
+  // block, the API route, and drop the table.
+  const copyEditMode = true;
 
   interface StepCopyDraft {
     coachText: string;
@@ -349,17 +347,54 @@
     showSignInModal();
   }
 
-  function loadCopyDraft() {
-    if (!copyEditMode) return;
+  // Live, cross-device autosave to Supabase (see onMount's doc comment on
+  // copyEditMode for the full removal plan). One debounce timer per
+  // (line, ply, field) so fast edits to two different boxes never clobber
+  // each other's pending save.
+  const COMPLETION_PLY = 0;
+  const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  async function loadCopyDraft() {
     try {
-      const saved = JSON.parse(localStorage.getItem(copyDraftStorageKey) ?? 'null') as CourseCopyDraft | null;
-      if (saved?.version === 1 && saved.courseId === courseId && saved.lines) copyDraft = saved;
-    } catch { /* Start with a clean draft if local storage is malformed. */ }
+      const res = await fetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}`);
+      if (!res.ok) return;
+      const body = await res.json() as { overrides: { lineId: string; ply: number; field: string; value: string }[] };
+      const lines: Record<string, LineCopyDraft> = {};
+      for (const row of body.overrides) {
+        const existingLine = lines[row.lineId] ?? { steps: {} };
+        if (row.field === 'completionText') {
+          lines[row.lineId] = { ...existingLine, completionText: row.value };
+        } else {
+          lines[row.lineId] = {
+            ...existingLine,
+            steps: {
+              ...existingLine.steps,
+              [String(row.ply)]: {
+                ...existingLine.steps[String(row.ply)],
+                [row.field]: row.value,
+              } as StepCopyDraft,
+            },
+          };
+        }
+      }
+      copyDraft = { version: 1, courseId, lines };
+    } catch { /* Offline or the editor API is unreachable — start blank. */ }
   }
 
-  function persistCopyDraft() {
-    if (!copyEditMode) return;
-    localStorage.setItem(copyDraftStorageKey, JSON.stringify(copyDraft));
+  function saveOverride(targetLineId: string, ply: number, field: string, value: string) {
+    const key = `${targetLineId}:${ply}:${field}`;
+    const existing = saveTimers.get(key);
+    if (existing) clearTimeout(existing);
+    saveTimers.set(key, setTimeout(async () => {
+      saveTimers.delete(key);
+      try {
+        await fetch('/api/course-copy-overrides', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ courseId, lineId: targetLineId, ply, field, value }),
+        });
+      } catch { /* Best-effort — the in-memory draft already holds the edit. */ }
+    }, 1200));
   }
 
   function updateStepCopy(field: keyof StepCopyDraft, value: string, targetStep: MainLineStep | null = step) {
@@ -382,7 +417,7 @@
         },
       },
     };
-    persistCopyDraft();
+    saveOverride(line.id, targetStep.ply, field, value);
   }
 
   function updateCompletionCopy(value: string) {
@@ -395,7 +430,7 @@
         [line.id]: { ...existingLine, completionText: value },
       },
     };
-    persistCopyDraft();
+    saveOverride(line.id, COMPLETION_PLY, 'completionText', value);
   }
 
   function downloadCopyDraft() {
@@ -415,10 +450,7 @@
 
   onMount(async () => {
     try {
-      if (editCopyParam === '1') localStorage.setItem(copyEditModeStorageKey, '1');
-      else if (editCopyParam === '0') localStorage.removeItem(copyEditModeStorageKey);
-      else if (localStorage.getItem(copyEditModeStorageKey) === '1') copyEditMode = true;
-      loadCopyDraft();
+      void loadCopyDraft();
       if (!isFreeCourse(courseId)) {
         await waitForAuth();
         const user = get(currentUser);
@@ -501,7 +533,7 @@
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === line!.id) : -1;
   $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
   $: nextHref = nextLine
-    ? `/courses/${courseId}/${nextLine.id}/learn${copyEditMode ? '?editCopy=1' : ''}`
+    ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
@@ -600,7 +632,7 @@
           </span>
         </div>
         {#if copyEditMode}
-          <span class="copy-mode-badge">Copy edit mode · autosaving in this browser</span>
+          <span class="copy-mode-badge">Copy edit mode · autosaving live for everyone</span>
         {/if}
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
