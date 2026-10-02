@@ -65,29 +65,29 @@ export interface DiagnosticConceptStat {
 
 export const COURSE_RECOMMENDATION: Record<EndgameCategory, CourseRecommendation> = {
   pawn: {
-    courseId: 'opposition-key-squares',
-    title: 'Opposition and Key Squares',
+    courseId: 'pawn-endgame-fundamentals',
+    title: 'Pawn Endgame Fundamentals',
     reason: 'Build the king positioning and promotion patterns that decide pawn endings.',
   },
   rook: {
-    courseId: 'lucena-position',
-    title: 'The Lucena Position',
+    courseId: 'rook-endgames',
+    title: 'Rook Endgames',
     reason: 'Learn the essential bridge-building technique for converting rook endings.',
   },
   minor: {
-    courseId: 'bishop-vs-pawns',
-    title: 'Bishop vs Pawns',
-    reason: 'Train promotion-square control and the races that decide minor-piece endings.',
+    courseId: 'minor-piece-pawn-endgames',
+    title: 'Minor Piece + Pawn Endgames',
+    reason: 'Train promotion-square control and the fortress patterns that decide bishop endings.',
   },
   queen: {
-    courseId: 'queen-vs-pawn-7th',
-    title: 'Queen vs Pawn on the 7th',
+    courseId: 'queen-vs-pawn-endgames',
+    title: 'Queen vs Pawn Endgames',
     reason: 'Practise the checking patterns and fortress exceptions in queen endings.',
   },
   other: {
-    courseId: 'bishop-knight-mate',
-    title: 'Bishop and Knight Mate',
-    reason: 'Sharpen piece coordination and the technique needed to finish unusual endings.',
+    courseId: 'basic-checkmates',
+    title: 'Basic Checkmating Techniques',
+    reason: 'Sharpen piece coordination and practise finishing won positions without stalemate.',
   },
 };
 

@@ -47,7 +47,7 @@ export const ENDGAME_PAGES: EndgamePage[] = [
       "Not recognising the position at all and instead trying to trade down, throwing away a win.",
     ],
     practiceCta: { label: 'Practice this in Convert It', href: '/convert-it' },
-    relatedCourse: { label: 'The Lucena Position course', href: '/courses/lucena-position' },
+    relatedCourse: { label: 'Rook Endgames course', href: '/courses/rook-endgames' },
     relatedTraining: { label: 'Convert It', href: '/convert-it' },
   },
   {
@@ -71,7 +71,7 @@ export const ENDGAME_PAGES: EndgamePage[] = [
       "Passive rook moves instead of committing to the third-rank blockade early enough.",
     ],
     practiceCta: { label: 'Practice this in Hold the Draw', href: '/hold-the-draw' },
-    relatedCourse: { label: 'The Philidor Position course', href: '/courses/philidor-position' },
+    relatedCourse: { label: 'Rook Endgames course', href: '/courses/rook-endgames' },
     relatedTraining: { label: 'Hold the Draw', href: '/hold-the-draw' },
   },
 ];

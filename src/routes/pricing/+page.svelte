@@ -77,7 +77,7 @@
   });
 
   const FEATURES = [
-    'The complete 19-course path from basic checkmates to defensive fortresses',
+    'A focused 7-course path from pawn fundamentals to advanced checkmates',
     'Guided lessons, unguided course tests, and engine-backed practice',
     'Personalised training packs built from your weakest endgame categories',
     'Unlimited runs across all five pressure-training modes',
@@ -87,7 +87,7 @@
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Guided course library', free: '5 starter courses', premium: 'All 19 courses' },
+    { feature: 'Guided course library', free: 'Basic Checkmates', premium: 'Every course as released' },
     { feature: 'Course tests', free: 'Starter courses', premium: 'Every course' },
     { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Technique-level, with training packs' },
     { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },
@@ -107,7 +107,7 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Master practical chess endgames with the complete 19-course learning path, engine tests, and technique-level progress. 7 days free." />
+  <meta name="description" content="Master practical chess endgames with a focused course path, engine tests, and technique-level progress. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
   <meta property="og:description" content="The complete guided path for mastering practical chess endgames." />
 </svelte:head>

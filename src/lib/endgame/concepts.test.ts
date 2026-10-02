@@ -23,7 +23,7 @@ describe('endgame technique diagnosis', () => {
     expect(CONVERT_CONCEPT['rook-pawn-vs-rook']).toBe('lucena');
     expect(HOLD_CONCEPT.philidor_rook_defence).toBe('philidor');
     expect(MATE_CONCEPT.KR).toBe('cutting-off-the-king');
-    expect(CONCEPT_INFO.triangulation.courseId).toBe('triangulation');
+    expect(CONCEPT_INFO.triangulation.courseId).toBe('advanced-pawn-endgames');
   });
 
   it('rejects unknown client-supplied concepts', () => {

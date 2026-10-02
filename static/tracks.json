@@ -1,333 +1,89 @@
 {
   "tracks": [
     {
-      "id": "pawn-endgame-foundations",
-      "title": "Pawn Endgame Foundations",
-      "description": "The core rules of king-and-pawn endings, building from opposition up to the rook-ending decisions that turn into them.",
+      "id": "pawn-endgames",
+      "title": "Pawn Endgames",
+      "description": "Build the essential king-and-pawn skills first, then progress to the deeper tempo, geometry, and passed-pawn ideas.",
       "courses": [
         {
-          "id": "opposition-key-squares",
-          "title": "Opposition and Key Squares",
-          "description": "The foundation of every pawn ending: reaching the right square with the right side to move.",
-          "available": true,
-          "startFen": "5k2/8/8/8/8/8/5P2/4K3 w - - 0 1",
-          "lineIds": [
-            "canonical-kp-vs-k-attacker-to-move",
-            "ideal-setup-sixth-rank-white-to-move",
-            "knight-pawn-choose-the-winning-route",
-            "drop-straight-back-to-hold-the-draw",
-            "diagonal-opposition-converts-to-direct",
-            "maroczy-marshall-1903"
+          "id": "pawn-endgame-fundamentals",
+          "title": "Pawn Endgame Fundamentals",
+          "description": "The core rules for judging pawn races, winning with the king, and promoting a passed pawn.",
+          "available": false,
+          "lessons": [
+            "Rule of the Square",
+            "Opposition",
+            "Distant Opposition",
+            "King on the 6th Rank",
+            "Pawn Race",
+            "Creating a Passed Pawn",
+            "Promoting a Passed Pawn"
           ]
         },
         {
-          "id": "square-of-the-pawn",
-          "title": "The Square of the Pawn",
-          "description": "Whether the defending king can catch a running pawn — without calculating every move.",
-          "available": true,
-          "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
-          "lineIds": [
-            "level-1-what-the-square-is",
-            "level-2-inside-or-outside",
-            "level-3-side-to-move-matters",
-            "level-4-build-the-square-quickly",
-            "level-5-the-double-step-exception",
-            "level-6-king-approaching-diagonally",
-            "level-7-square-rule-in-a-real-pawn-ending",
-            "level-8-final-test-can-the-king-catch-it"
-          ]
-        },
-        {
-          "id": "triangulation",
-          "title": "Triangulation",
-          "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
-          "available": true,
-          "startFen": "8/p3k3/2P5/3K4/P7/8/8/8 w - - 0 1",
-          "lineIds": [
-            "level-1-what-triangulation-is",
-            "level-2-why-the-direct-route-fails",
-            "level-3-create-zugzwang",
-            "level-4-find-the-three-square-route",
-            "level-5-triangulation-before-the-pawn-push",
-            "level-6-triangulation-vs-opposition",
-            "level-7-hidden-triangulation",
-            "level-8-final-test-white-to-move-and-win"
-          ]
-        },
-        {
-          "id": "rook-pawn-exception",
-          "title": "The Rook Pawn Exception",
-          "description": "Why a rook pawn breaks the normal opposition and key-square rules.",
-          "available": true,
-          "startFen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
-          "lineIds": [
-            "level-1-why-rook-pawns-are-different",
-            "level-2-king-in-front-of-the-pawn",
-            "level-3-the-wrong-corner",
-            "level-4-same-setup-non-rook-pawn",
-            "level-5-can-the-defending-king-reach-the-corner",
-            "level-6-when-the-rook-pawn-still-wins",
-            "level-7-final-practical-test"
-          ]
-        },
-        {
-          "id": "breakthrough",
-          "title": "Breakthrough",
-          "description": "Breaking through a locked pawn chain with captures and calculated sacrifices to create a passed pawn.",
-          "available": true,
-          "startFen": "7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1",
-          "lineIds": [
-            "level-1-what-a-breakthrough-is",
-            "level-2-the-classic-3-vs-3-breakthrough",
-            "level-3-which-pawn-should-sacrifice",
-            "level-4-calculate-the-recapture",
-            "level-5-dont-push-the-passed-pawn-too-early",
-            "level-6-breakthrough-on-the-other-wing",
-            "level-7-hidden-breakthrough-in-a-practical-ending",
-            "level-8-final-test-find-the-winning-breakthrough"
+          "id": "advanced-pawn-endgames",
+          "title": "Advanced Pawn Endgames",
+          "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
+          "available": false,
+          "lessons": [
+            "Pawn Endgame Draws",
+            "Draws Against Rook Pawns",
+            "Outflanking",
+            "Triangulation",
+            "Corresponding Squares",
+            "Shouldering",
+            "Pawn Breakthroughs",
+            "Connected Passed Pawns",
+            "Outside Passed Pawns",
+            "Réti Endgame Study"
           ]
         }
       ]
     },
     {
-      "id": "rook-endgames",
-      "title": "Rook Endgame Essentials",
-      "description": "Lucena, Philidor, and the other rook-endgame techniques every improving player needs.",
+      "id": "piece-and-pawn-endgames",
+      "title": "Piece and Pawn Endgames",
+      "description": "Learn how minor pieces, queens, and rooks change the race to stop or support a passed pawn.",
       "courses": [
         {
-          "id": "cutting-off-the-king",
-          "title": "Cutting Off the King",
-          "description": "Using a rook to build a wall the enemy king can never cross, so your own king and pawn can win the game undisturbed.",
-          "available": true,
-          "startFen": "8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1",
-          "lineIds": [
-            "level-1-the-rook-wall",
-            "level-2-improve-the-king-first",
-            "level-3-cutting-off-along-a-rank",
-            "level-4-switch-the-wall-to-win-the-rook",
-            "level-5-wider-gap-more-room",
-            "level-6-recognise-the-exception",
-            "level-7-final-test"
+          "id": "minor-piece-pawn-endgames",
+          "title": "Minor Piece + Pawn Endgames",
+          "description": "Recognise when a bishop or knight can force promotion—and when the defending king can hold the draw.",
+          "available": false,
+          "lessons": [
+            "King + Minor Piece + Pawn vs King — Draws",
+            "King + Minor Piece + Pawn vs King — Wins"
           ]
         },
         {
-          "id": "rook-behind-the-passed-pawn",
-          "title": "Rook Behind the Passed Pawn",
-          "description": "Tarrasch's Rule: put your rook behind a passed pawn — your own, to shield it from checks on the way to promotion, or the opponent's, to attack it at maximum range.",
-          "available": true,
-          "startFen": "8/1P6/1R6/2k5/8/8/8/K6r w - - 0 1",
-          "lineIds": [
-            "level-1-why-the-rook-belongs-behind",
-            "level-2-the-basic-march",
-            "level-3-get-behind-first",
-            "level-4-checks-from-behind",
-            "level-5-a-race-with-real-king-work",
-            "level-6-the-technique-holds-on-the-rook-file-too",
-            "level-7-the-pawn-is-not-always-the-point",
-            "level-8-rook-behind-the-enemy-pawn",
-            "level-9-final-test"
+          "id": "queen-vs-pawn-endgames",
+          "title": "Queen vs Pawn Endgames",
+          "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",
+          "available": false,
+          "lessons": [
+            "Queen vs Pawn",
+            "Queen vs Rook Pawn",
+            "Queen vs Bishop Pawn"
           ]
         },
         {
-          "id": "lucena-position",
-          "title": "The Lucena Position",
-          "description": "Rook and pawn vs rook, pawn one step from queening. Build a rook bridge so your king can escape checks and the pawn can promote — the single most important technique in rook endgames, including its side-check and rook-pawn exceptions and how to reach it from a real game.",
-          "available": true,
-          "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
-          "lineIds": [
-            "lucena-from-zero",
-            "why-the-bridge-is-needed",
-            "transfer-the-bridge",
-            "bridge-rank-controlled",
-            "side-checks-hold-the-draw",
-            "beat-short-side-checks",
-            "rook-pawn-drawing-trap",
-            "rook-pawn-far-king-wins",
-            "andersson-akesson-create-lucena"
-          ]
-        },
-        {
-          "id": "philidor-position",
-          "title": "The Philidor Position",
-          "description": "The third-rank defense, taught end to end: build the fence, hold your nerve while the attacker probes, then switch to checking from behind once the pawn arrives — plus the mirror-image lesson, the rank-earlier variation, racing to set the defense up in time, what happens when the attacker moves first instead, and a real elite game that shows the technique away from the textbook.",
-          "available": true,
-          "startFen": "7r/8/4k3/4p3/8/R7/8/4K3 w - - 0 1",
-          "lineIds": [
-            "philidor-from-zero",
-            "hold-the-third-rank",
-            "switch-to-rear-checks",
-            "philidor-from-the-other-side",
-            "philidor-one-rank-earlier",
-            "reach-the-philidor",
-            "attacker-avoids-philidor",
-            "capablanca-menchik-practical-defense"
-          ]
-        },
-        {
-          "id": "vancura-position",
-          "title": "The Vancura Position",
-          "description": "Attack the pawn from the side to pin the enemy rook in front of it, then check the attacking king from a safe distance while your own king comes over.",
-          "available": true,
-          "startFen": "8/4r3/1R2p3/4k3/8/8/8/7K w - - 0 1",
-          "lineIds": [
-            "level-1-the-side-check-defence",
-            "level-2-pawn-about-to-queen",
-            "level-3-checking-from-a-safe-distance",
-            "level-4-the-defence-works-even-earlier",
-            "level-5-the-same-idea-on-the-kingside",
-            "level-6-managing-distance-on-a-new-file",
-            "level-7-final-test"
-          ]
-        },
-        {
-          "id": "short-side-defense",
-          "title": "Short-Side Defence",
-          "description": "Defend rook endings by putting the king on the short side and checking with the rook from the long side — and learn to recognise the exact conditions where that defence holds, and where it quietly fails.",
-          "available": true,
-          "startFen": "1R6/8/8/8/5pk1/8/r7/5K2 b - - 0 1",
-          "lineIds": [
-            "choosing-your-side",
-            "the-textbook-position",
-            "whose-move-is-it",
-            "one-file-too-close",
-            "keres-one-square-exception",
-            "a-real-game-ward-arkell",
-            "the-near-miss",
-            "the-save"
+          "id": "rook-endgames",
+          "title": "Rook Endgames",
+          "description": "The essential winning and drawing setups for rook-and-pawn endings.",
+          "available": false,
+          "lessons": [
+            "Passive Defence",
+            "Lucena Position",
+            "Philidor Position",
+            "Pawn on the 7th Rank"
           ]
         }
       ]
     },
     {
-      "id": "minor-piece-endgames",
-      "title": "Minor Piece Endgames",
-      "description": "Bishops, knights, and the basic checkmate every player has to learn eventually.",
-      "courses": [
-        {
-          "id": "bishop-knight-mate",
-          "title": "Bishop and Knight Mate",
-          "description": "The hardest basic checkmate: drive the king to the corner your bishop controls, then deliver mate with king, bishop, and knight working together.",
-          "available": true,
-          "startFen": "8/8/4K3/8/2BN4/8/8/7k w - - 0 1",
-          "lineIds": [
-            "light-squared-bishop-king-h1",
-            "light-squared-bishop-king-g3",
-            "light-squared-bishop-king-h2",
-            "light-squared-bishop-king-e4",
-            "dark-squared-bishop-king-g8",
-            "dark-squared-bishop-king-g2",
-            "dark-squared-bishop-king-f3",
-            "dark-squared-bishop-king-f4"
-          ]
-        },
-        {
-          "id": "knight-vs-pawns",
-          "title": "Knight vs Pawns",
-          "description": "A lone knight can blockade a rook pawn into a dead draw, or even mate with it — but only if it isn't just hanging.",
-          "available": true,
-          "startFen": "8/8/8/8/8/k7/pNK5/8 w - - 0 1",
-          "lineIds": [
-            "level-1-the-basic-blockade",
-            "level-2-getting-the-knight-into-position",
-            "level-3-blockading-from-the-corner-itself",
-            "level-4-when-the-blockade-turns-into-mate",
-            "level-5-a-hanging-defender-isnt-a-fortress",
-            "level-6-connected-pawns-beat-the-knight",
-            "level-7-final-test"
-          ]
-        },
-        {
-          "id": "bishop-vs-pawns",
-          "title": "Bishop vs Pawns",
-          "description": "A bishop that controls the queening square holds a rook-pawn ending to a dead draw — but only if it is the right colour, and only if it is defended.",
-          "available": true,
-          "startFen": "8/8/8/8/8/k7/p1K5/B7 w - - 0 1",
-          "lineIds": [
-            "level-1-the-right-coloured-bishop-blockades",
-            "level-2-the-bishop-can-reposition-and-still-hold",
-            "level-3-the-wrong-coloured-bishop-can-never-help",
-            "level-4-right-colour-but-simply-captured",
-            "level-5-right-colour-captured-a-second-way",
-            "level-6-connected-pawns-beat-the-bishop",
-            "level-7-final-test"
-          ]
-        },
-        {
-          "id": "wrong-bishop",
-          "title": "The Wrong-Coloured Bishop",
-          "description": "A bishop that cannot control the pawn's queening square makes a rook-pawn ending a dead draw, however good the technique.",
-          "available": true,
-          "startFen": "k7/8/8/8/8/P7/8/K1B5 w - - 0 1",
-          "lineIds": [
-            "level-1-recognise-the-wrong-coloured-bishop",
-            "level-2-flip-the-bishops-colour-flip-the-result",
-            "level-3-the-fortress-holds-near-the-corner",
-            "level-4-the-same-king-squares-now-a-win",
-            "level-5-a-new-attacking-king-square",
-            "level-6-the-same-squares-again-a-win",
-            "level-7-final-test"
-          ]
-        },
-        {
-          "id": "opposite-bishops",
-          "title": "Opposite-Coloured Bishops",
-          "description": "A defended blockading bishop on the right colour can hold a fortress draw against an extra pawn — but only if the fortress ever actually gets to form.",
-          "available": true,
-          "startFen": "8/8/2k5/8/2P5/K7/8/bB6 w - - 0 1",
-          "lineIds": [
-            "level-1-the-fortress-draw",
-            "level-2-the-fortress-holds-however-deep",
-            "level-3-a-hanging-bishop-isnt-a-fortress",
-            "level-4-when-the-king-is-already-too-close",
-            "level-5-check-first-then-capture",
-            "level-6-final-test"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "queen-and-fortress-endgames",
-      "title": "Queen and Fortress Endgames",
-      "description": "Queen endings, the long defensive techniques, and the genuine draws hiding inside hopeless-looking positions.",
-      "courses": [
-        {
-          "id": "queen-vs-pawn-7th",
-          "title": "Queen vs Pawn on the 7th",
-          "description": "A queen usually wins against a pawn one step from queening — except for the rook-pawn and bishop-pawn corner fortresses, which draw by stalemate.",
-          "available": true,
-          "startFen": "8/4K3/8/8/6Q1/8/4p3/4k3 w - - 0 1",
-          "lineIds": [
-            "level-1-the-queen-wins-the-race",
-            "level-2-the-rook-pawn-draw",
-            "level-3-the-draw-holds-however-the-king-wanders",
-            "level-4-a-longer-race-the-same-idea",
-            "level-5-capturing-the-pawn-can-also-draw",
-            "level-6-the-bishop-pawn-exception",
-            "level-7-final-test"
-          ]
-        },
-        {
-          "id": "stalemate-perpetual",
-          "title": "Stalemate and Perpetual Resources",
-          "description": "Down material with no way to win, a defender can still draw — by trading down to nothing, checking forever, or forcing a real stalemate.",
-          "available": true,
-          "startFen": "8/8/8/8/8/2k5/R1q5/K7 w - - 0 1",
-          "lineIds": [
-            "level-1-the-exchange-sacrifice",
-            "level-2-a-different-way-to-offer-the-trade",
-            "level-3-the-perpetual-check",
-            "level-4-the-perpetual-works-from-any-corner",
-            "level-5-the-real-stalemate-trick",
-            "level-6-the-chase-can-cross-the-whole-board",
-            "level-7-final-test"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "basic-checkmates",
-      "title": "Basic Checkmates",
-      "description": "The essential mating patterns behind Mate Rush: restrict the king, bring support, and finish cleanly.",
+      "id": "checkmates",
+      "title": "Checkmates",
+      "description": "Start with reliable endgame mating techniques, then learn advanced material conversions and named mating patterns.",
       "courses": [
         {
           "id": "basic-checkmates",
@@ -340,6 +96,21 @@
             "two-rook-ladder",
             "queen-shrink-the-box",
             "rook-build-the-barrier"
+          ]
+        },
+        {
+          "id": "advanced-checkmates",
+          "title": "Advanced Checkmates",
+          "description": "Technical mates with unusual material and the attacking patterns that finish a boxed-in king.",
+          "available": false,
+          "lessons": [
+            "Checkmate with Two Bishops",
+            "Checkmate with Bishop and Knight",
+            "Queen + King vs King + Rook",
+            "Boden's Mate",
+            "Arabian Mate",
+            "Anastasia's Mate",
+            "Blackburne's Mate"
           ]
         }
       ]

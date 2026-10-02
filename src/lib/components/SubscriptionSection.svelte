@@ -98,7 +98,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Finish the complete 19-course path, test every technique without guidance, and see exactly what to learn next. Try Premium free for 7 days.
+        Follow the complete course path as new endgame courses are released, test every technique without guidance, and see exactly what to learn next. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

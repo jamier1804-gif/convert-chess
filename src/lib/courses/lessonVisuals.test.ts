@@ -271,31 +271,6 @@ describe('lessonVisuals', () => {
     });
   });
 
-  it('shows the verified mating corner and controlled king-neighbour squares throughout bishop-and-knight lessons', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/bishop-knight-mate.json'), 'utf8')) as { lines: Line[] };
-    for (const [lineIndex, lesson] of course.lines.entries()) {
-      for (const [stepIndex, step] of lesson.mainLine.entries()) {
-        if (step.mover !== 'white') continue;
-        const visual = lessonVisuals('bishop-knight-mate', lesson, stepIndex, lineIndex);
-        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
-          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
-        ]);
-        const target = visual?.squares.find((item) => item.brush === 'y');
-        expect(['a1', 'a8', 'h1', 'h8'], `${lesson.id} target corner`).toContain(target?.square);
-
-        const start = new Chess(lesson.startFen);
-        const bishop = start.board().flat().find((piece) => piece?.type === 'b' && piece.color === 'w');
-        const squareColour = (value: string) => ((value.charCodeAt(0) - 97) + Number(value[1])) % 2;
-        expect(squareColour(target!.square), `${lesson.id} bishop-coloured corner`).toBe(squareColour(bishop!.square));
-
-        const after = new Chess(step.fenAfter);
-        for (const highlighted of visual?.squares.filter((item) => item.brush === 'b') ?? []) {
-          expect(after.isAttacked(highlighted.square as Parameters<Chess['isAttacked']>[0], 'w'), `${lesson.id} ${highlighted.square}`).toBe(true);
-        }
-      }
-    }
-  });
-
   it('shows a move arrow, destination, supporting piece, and boxed king on every basic-checkmate move', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
@@ -322,97 +297,6 @@ describe('lessonVisuals', () => {
         expect(visual?.note, `${lesson.id} note`).toContain('Yellow');
       }
     }
-  });
-
-  it('shows the promotion square, bridge rank, and incoming checks throughout Lucena', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/lucena-position.json'), 'utf8')) as { lines: Line[] };
-    for (const [lineIndex, lesson] of course.lines.entries()) {
-      const start = new Chess(lesson.startFen);
-      // Normally White's pawn is the one promoting on the 8th rank. The one
-      // defensive line in this course (the learner holds a draw with just a
-      // rook) flips that: the pawn belongs to Black and promotes on the 1st.
-      const whitePawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w');
-      const blackPawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'b');
-      const pawn = whitePawn ?? blackPawn;
-      const promotionSquare = `${pawn!.square[0]}${whitePawn ? '8' : '1'}`;
-      for (const [stepIndex, step] of lesson.mainLine.entries()) {
-        if (step.mover !== 'white') continue;
-        const visual = lessonVisuals('lucena-position', lesson, stepIndex, lineIndex);
-        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toContainEqual({
-          orig: step.moveUci.slice(0, 2),
-          dest: step.moveUci.slice(2, 4),
-          brush: 'g',
-        });
-        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toContainEqual({
-          square: promotionSquare,
-          brush: 'y',
-          fill: true,
-        });
-
-        if (step.checkpointId === 'build-bridge') {
-          expect(visual?.squares.filter((item) => item.brush === 'b')).toHaveLength(8);
-        }
-
-        const before = new Chess(step.fenBefore);
-        if (before.inCheck()) {
-          const pieces = before.board().flat();
-          const rook = pieces.find((piece) => piece?.type === 'r' && piece.color === 'b');
-          const king = pieces.find((piece) => piece?.type === 'k' && piece.color === 'w');
-          expect(visual?.arrows, `${lesson.id} incoming check`).toContainEqual({
-            orig: rook?.square,
-            dest: king?.square,
-            brush: 'r',
-          });
-        }
-      }
-    }
-  });
-
-  it('marks the return square only on the ply that completes a real triangulation loop', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/triangulation.json'), 'utf8')) as { lines: Line[] };
-    let triangulateStepsSeen = 0;
-    for (const [lineIndex, lesson] of course.lines.entries()) {
-      for (const [stepIndex, step] of lesson.mainLine.entries()) {
-        if (step.mover !== 'white') continue;
-        const visual = lessonVisuals('triangulation', lesson, stepIndex, lineIndex);
-
-        if (step.checkpointId !== 'triangulate') {
-          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
-            { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
-          ]);
-          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([]);
-          continue;
-        }
-        triangulateStepsSeen += 1;
-
-        const to = step.moveUci.slice(2, 4);
-        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
-          { orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' },
-        ]);
-        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([
-          { square: to, brush: 'y', fill: true },
-        ]);
-
-        // Mechanically re-derive the claim instead of trusting checkpointId:
-        // five king plies repeat the entire placement, but with Black to move.
-        const kingSquare = (fen: string, color: 'w' | 'b') =>
-          new Chess(fen).board().flat().find((piece) => piece?.type === 'k' && piece.color === color)?.square;
-        const endIndex = lesson.mainLine.indexOf(step);
-        const sequence = lesson.mainLine.slice(endIndex - 4, endIndex + 1);
-        expect(sequence.map((candidate) => candidate.mover), lesson.id).toEqual(['white', 'black', 'white', 'black', 'white']);
-        expect(sequence[0].fenBefore.split(' ')[0], `${lesson.id} repeats the placement`).toBe(sequence[4].fenAfter.split(' ')[0]);
-        const route = [
-          kingSquare(sequence[0].fenBefore, 'w'),
-          kingSquare(sequence[0].fenAfter, 'w'),
-          kingSquare(sequence[2].fenAfter, 'w'),
-        ];
-        expect(new Set(route).size, `${lesson.id} uses three White king squares`).toBe(3);
-        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} returns home`).toBe(route[0]);
-      }
-    }
-    // Sanity check the fixture actually exercises the overlay at least once
-    // — a suite that only ever hit the null branch would prove nothing.
-    expect(triangulateStepsSeen).toBeGreaterThan(0);
   });
 
   it('draws the rook wall on the introductory cutting-off lesson', () => {

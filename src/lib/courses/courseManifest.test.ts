@@ -10,13 +10,25 @@ const tracks = JSON.parse(
 
 describe("homepage course summaries", () => {
   it("lists every shipped course exactly once", () => {
-    const listed = tracks.tracks.flatMap((track) => track.courses.map((course) => course.id)).sort();
+    const listed = tracks.tracks
+      .flatMap((track) => track.courses.filter((course) => course.available).map((course) => course.id))
+      .sort();
     const shipped = readdirSync(resolve(root, "static/courses"))
       .filter((filename) => filename.endsWith(".json"))
       .map((filename) => filename.replace(/\.json$/, ""))
       .sort();
 
     expect(listed).toEqual(shipped);
+  });
+
+  it("gives every planned course a syllabus without pretending it is shipped", () => {
+    const planned = tracks.tracks.flatMap((track) => track.courses.filter((course) => !course.available));
+    expect(planned.length).toBeGreaterThan(0);
+    for (const course of planned) {
+      expect(course.lessons?.length, `${course.id} has no planned lessons`).toBeGreaterThan(0);
+      expect(course.startFen, `${course.id} should not have a generated position`).toBeUndefined();
+      expect(course.lineIds, `${course.id} should not have generated lines`).toBeUndefined();
+    }
   });
 
   for (const track of tracks.tracks) {

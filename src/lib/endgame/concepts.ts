@@ -33,59 +33,59 @@ export interface ConceptInfo {
 
 export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
   opposition: {
-    label: 'Opposition', courseId: 'opposition-key-squares', courseTitle: 'Opposition and Key Squares',
+    label: 'Opposition', courseId: 'pawn-endgame-fundamentals', courseTitle: 'Pawn Endgame Fundamentals',
     reason: 'Train the king positioning and key-square patterns that decide pawn endings.',
   },
   'square-of-the-pawn': {
-    label: 'Pawn races', courseId: 'square-of-the-pawn', courseTitle: 'The Square of the Pawn',
+    label: 'Pawn races', courseId: 'pawn-endgame-fundamentals', courseTitle: 'Pawn Endgame Fundamentals',
     reason: 'Learn to judge whether a king can catch a passed pawn without calculating every move.',
   },
   triangulation: {
-    label: 'Triangulation', courseId: 'triangulation', courseTitle: 'Triangulation',
+    label: 'Triangulation', courseId: 'advanced-pawn-endgames', courseTitle: 'Advanced Pawn Endgames',
     reason: 'Learn how to lose a tempo and hand the opposition back to your opponent.',
   },
   'rook-behind-pawn': {
-    label: 'Rook placement behind passed pawns', courseId: 'rook-behind-the-passed-pawn', courseTitle: 'Rook Behind the Passed Pawn',
+    label: 'Rook placement behind passed pawns', courseId: 'rook-endgames', courseTitle: 'Rook Endgames',
     reason: 'Practise activating your rook behind passed pawns instead of defending passively.',
   },
   'cutting-off-the-king': {
-    label: 'Cutting off the king', courseId: 'cutting-off-the-king', courseTitle: 'Cutting Off the King',
+    label: 'Cutting off the king', courseId: 'rook-endgames', courseTitle: 'Rook Endgames',
     reason: 'Use the rook as a barrier so your king can take over the position.',
   },
   lucena: {
-    label: 'Lucena positions', courseId: 'lucena-position', courseTitle: 'The Lucena Position',
+    label: 'Lucena positions', courseId: 'rook-endgames', courseTitle: 'Rook Endgames',
     reason: 'Master bridge-building so you can convert winning rook-and-pawn endings.',
   },
   philidor: {
-    label: 'Philidor defence', courseId: 'philidor-position', courseTitle: 'The Philidor Position',
+    label: 'Philidor defence', courseId: 'rook-endgames', courseTitle: 'Rook Endgames',
     reason: 'Learn the third-rank defence and when to switch to checks from behind.',
   },
   'short-side-defense': {
-    label: 'Active rook defence', courseId: 'short-side-defense', courseTitle: 'Short-Side Defense',
+    label: 'Active rook defence', courseId: 'rook-endgames', courseTitle: 'Rook Endgames',
     reason: 'Keep checking distance and activate your rook from the correct side.',
   },
   'knight-vs-pawns': {
-    label: 'Knight versus pawns', courseId: 'knight-vs-pawns', courseTitle: 'Knight vs Pawns',
-    reason: 'Improve blockade placement and learn when the knight can stop connected pawns.',
+    label: 'Knight versus pawns', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    reason: 'Strengthen pawn-race calculation and recognise whether a passed pawn can be stopped.',
   },
   'bishop-vs-pawns': {
-    label: 'Bishop versus pawns', courseId: 'bishop-vs-pawns', courseTitle: 'Bishop vs Pawns',
-    reason: 'Train diagonal control and promotion-square defence in bishop endings.',
+    label: 'Bishop versus pawns', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    reason: 'Train promotion-square control and recognise the critical bishop-colour exception.',
   },
   'wrong-coloured-bishop': {
-    label: 'Wrong-coloured bishop endings', courseId: 'wrong-bishop', courseTitle: 'The Wrong-Coloured Bishop',
+    label: 'Wrong-coloured bishop endings', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
     reason: 'Recognise the rook-pawn fortress and get the defending king to the right corner.',
   },
   'opposite-coloured-bishops': {
-    label: 'Opposite-coloured bishop endings', courseId: 'opposite-bishops', courseTitle: 'Opposite-Coloured Bishops',
+    label: 'Opposite-coloured bishop endings', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
     reason: 'Learn the blockades and drawing setups that neutralise extra pawns.',
   },
   'queen-vs-pawn': {
-    label: 'Queen versus advanced pawns', courseId: 'queen-vs-pawn-7th', courseTitle: 'Queen vs Pawn on the 7th',
+    label: 'Queen versus advanced pawns', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen vs Pawn Endgames',
     reason: 'Practise checking patterns and the fortress exceptions near promotion.',
   },
   'queen-vs-rook': {
-    label: 'Queen versus rook', courseId: 'basic-checkmates', courseTitle: 'Basic Checkmates',
+    label: 'Queen versus rook', courseId: 'advanced-checkmates', courseTitle: 'Advanced Checkmates',
     reason: 'Reinforce queen-and-king coordination before returning to this conversion pattern.',
   },
   'queen-coordination': {
@@ -93,12 +93,12 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Sharpen queen-and-king coordination and practise finishing without stalemate.',
   },
   'rook-vs-knight': {
-    label: 'Rook versus knight', courseId: 'basic-checkmates', courseTitle: 'Basic Checkmates',
+    label: 'Rook versus knight', courseId: 'advanced-checkmates', courseTitle: 'Advanced Checkmates',
     reason: 'Reinforce rook-and-king coordination before returning to this conversion pattern.',
   },
   'stalemate-resources': {
-    label: 'Stalemate and fortress resources', courseId: 'stalemate-perpetual', courseTitle: 'Stalemate and Perpetual Resources',
-    reason: 'Spot the defensive resources that save positions despite a material deficit.',
+    label: 'Stalemate and fortress resources', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen vs Pawn Endgames',
+    reason: 'Recognise the corner fortresses and stalemate ideas that save advanced-pawn endings.',
   },
 };
 

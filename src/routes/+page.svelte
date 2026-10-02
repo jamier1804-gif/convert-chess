@@ -22,7 +22,7 @@
   interface TrackSection {
     id: string; title: string; description: string;
     courses: CourseCardData[];
-    comingSoon: { id: string; title: string; description: string }[];
+    comingSoon: { id: string; title: string; description: string; lessons?: string[] }[];
   }
   let trackSections: TrackSection[] = [];
   let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
@@ -213,11 +213,18 @@
                 />
               {/each}
               {#each t.comingSoon as c (c.id)}
-                <div class="course-card-soon">
+                <a class="course-card-soon" href={`/courses/${c.id}`}>
                   <span class="course-card-badge">Coming soon</span>
                   <h3 class="course-card-title">{c.title}</h3>
                   <p class="course-card-desc">{c.description}</p>
-                </div>
+                  {#if c.lessons?.length}
+                    <ol class="course-card-lessons" aria-label="Planned lessons">
+                      {#each c.lessons as lesson}
+                        <li>{lesson}</li>
+                      {/each}
+                    </ol>
+                  {/if}
+                </a>
               {/each}
             </div>
           {/if}
@@ -324,7 +331,9 @@
     border-radius: 18px; padding: 28px; opacity: 0.7;
     border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
     display: flex; flex-direction: column; gap: 10px;
+    color: inherit; text-decoration: none;
   }
+  .course-card-soon:hover { opacity: 0.9; border-color: rgba(67,199,106,0.38); }
   .course-card-badge {
     align-self: flex-start; font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
     color: #62db84; padding: 5px 12px; border-radius: 999px;
@@ -333,6 +342,11 @@
   }
   .course-card-title { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; color: #f2f0ec; }
   .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.95rem; line-height: 1.5; }
+  .course-card-lessons {
+    margin: 4px 0 0; padding-left: 20px; color: #aaa69e;
+    font-size: 0.84rem; line-height: 1.55;
+  }
+  .course-card-lessons li::marker { color: #5a5751; font-weight: 700; }
   .course-loading { min-height: 330px; }
   .skeleton {
     position: relative; overflow: hidden; background: #191816; border: 1px solid #24221f;

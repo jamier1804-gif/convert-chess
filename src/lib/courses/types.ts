@@ -35,6 +35,9 @@ export interface CourseListing {
   title: string;
   description: string;
   available: boolean;
+  // Planned lesson titles for an unavailable course. These let the homepage
+  // show the approved syllabus before any positions have been generated.
+  lessons?: string[];
   // Lightweight homepage metadata generated from the full course JSON.
   // Unavailable courses do not have either field yet.
   startFen?: string;
