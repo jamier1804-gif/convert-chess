@@ -22,7 +22,7 @@ const SETUPS = [
     note: 'The complete queen-mate method from an open board: box, shrink, freeze the queen, approach, and mate without stalemating.',
     moves: ['e1e4', 'd6c7', 'e4d5', 'c7b8', 'd5d7', 'b8a8', 'a1a2', 'a8b8', 'a2a3', 'b8a8', 'a3a4', 'a8b8', 'a4a5', 'b8a8', 'a5b6', 'a8b8', 'd7b7'],
     coaching: [
-      'Welcome to Basic Checkmating Techniques. First build the box: place the queen a knight’s move from the bare king so her lines fence it in. Play {move}.',
+      'First build the box: place the queen a knight’s move from the bare king so her lines fence it in. Play {move}.',
       'Copy the king’s diagonal step with your queen. Keeping that knight-move spacing makes the box smaller without exposing the queen. Play {move}.',
       'Shrink the box one final time. The king will be limited to two edge squares; after this, freeze the queen to avoid stalemate. Play {move}.',
       'The queen’s job is done for now. Leave the two-square box intact and start walking your king toward it. Play {move}.',
@@ -83,7 +83,7 @@ const SETUPS = [
     note: 'The fastest Mate Rush material set: queen-and-rook coordination without giving either piece away.',
     moves: ['b2f2', 'e5d5', 'a1e1', 'd5c4', 'f2d2', 'c4b3', 'e1c1', 'b3b4', 'd2b2', 'b4a3', 'c1a1'],
     coaching: [
-      'Queen and rook can form a protected ladder. Use the rook to make the first file wall while the queen guards the next step. Play {move}.',
+      'Welcome to Basic Checkmating Techniques. Queen and rook can form a protected ladder: use the rook for the first file wall while the queen guards the next step. Play {move}.',
       'Move the queen onto the parallel file; together the heavy pieces confine the king to the queenside. Play {move}.',
       'Slide the rook inward and make the box narrower again. Play {move}.',
       'The queen takes the next file, leaving only a tiny strip of board. Play {move}.',
@@ -256,10 +256,18 @@ async function main() {
     saveTbCache();
   }
 
-  // Keep the authored teaching order. Difficulty here is conceptual rather
-  // than just move count: learn the queen box, learn the rook box, then
-  // finish with the two-piece ladders.
-  const shipped = lineReports.filter((report) => report.line);
+  // Start with the easiest coordinated-piece mates, then move into the
+  // single-piece techniques where the king has to do more of the work.
+  const courseOrder = [
+    'queen-rook-ladder',
+    'two-rook-ladder',
+    'queen-shrink-the-box',
+    'rook-build-the-barrier',
+  ];
+  const orderedReports = courseOrder
+    .map((id) => lineReports.find((report) => report.id === id))
+    .filter(Boolean);
+  const shipped = orderedReports.filter((report) => report.line);
   const course = buildCourseJson({
     id: 'basic-checkmates',
     trackId: 'basic-checkmates',
@@ -270,10 +278,10 @@ async function main() {
   writeCourseJson('static/courses/basic-checkmates.json', course);
   writeCourseReviewReport('scripts/courses/reports/basic-checkmates-review.md', {
     title: 'Basic Checkmating Techniques',
-    lineReports,
+    lineReports: orderedReports,
   });
 
-  const dropped = lineReports.filter((report) => report.droppedReason);
+  const dropped = orderedReports.filter((report) => report.droppedReason);
   process.stderr.write(`\n=== Basic Checkmating Techniques: ${shipped.length} shipped, ${dropped.length} dropped ===\n`);
   for (const report of dropped) process.stderr.write(`DROPPED: ${report.name} — ${report.droppedReason}\n`);
   if (dropped.length) process.exitCode = 1;

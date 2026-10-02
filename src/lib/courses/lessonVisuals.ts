@@ -499,6 +499,48 @@ function skewerVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+function basicCheckmateVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  const pieces = piecesFromFen(step.fenBefore);
+  const from = step.moveUci.slice(0, 2);
+  const to = step.moveUci.slice(2, 4);
+  const movingPiece = pieces.find((piece) => piece.square === from)?.piece;
+  const defendingKing = pieces.find((piece) => piece.piece === 'k');
+  if (!movingPiece || !defendingKing) return null;
+
+  let supportPiece: BoardPiece | undefined;
+  let note: string;
+
+  if (line.id === 'queen-rook-ladder') {
+    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'Q' ? 'R' : 'Q'));
+    note = 'Yellow is the next wall square, blue is the other heavy piece protecting the ladder, and red is the boxed king.';
+  } else if (line.id === 'two-rook-ladder') {
+    supportPiece = pieces.find((piece) => piece.piece === 'R' && piece.square !== from);
+    note = 'Yellow is the next ladder step, blue is the rook holding the previous wall, and red is the boxed king.';
+  } else if (line.id === 'queen-shrink-the-box') {
+    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'Q' ? 'K' : 'Q'));
+    note = movingPiece === 'Q'
+      ? 'Yellow is the queen’s next box square, blue is your supporting king, and red is the boxed king.'
+      : 'Yellow is your king’s next step, blue is the queen holding the box, and red is the boxed king.';
+  } else if (line.id === 'rook-build-the-barrier') {
+    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'R' ? 'K' : 'R'));
+    note = movingPiece === 'R'
+      ? 'Yellow is the rook’s next wall square, blue is your supporting king, and red is the boxed king.'
+      : 'Yellow is your king’s next step, blue is the rook holding the wall, and red is the boxed king.';
+  } else {
+    return null;
+  }
+
+  return {
+    arrows: [{ orig: from, dest: to, brush: 'g' }],
+    squares: [
+      { square: to, brush: 'y', fill: true },
+      ...(supportPiece ? [{ square: supportPiece.square, brush: 'b' as const, fill: true }] : []),
+      { square: defendingKing.square, brush: 'r', fill: true },
+    ],
+    note,
+  };
+}
+
 /**
  * Selective teaching overlays. A diagram is returned only when a concrete,
  * mechanically verified board relationship explains the lesson text.
@@ -510,6 +552,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
 
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
   if (courseId === 'triangulation') return triangulationVisuals(step);
+  if (courseId === 'basic-checkmates') return basicCheckmateVisuals(line, step);
 
   // A tactical relationship can be worth drawing even outside Level 1.
   const skewer = skewerVisuals(step);

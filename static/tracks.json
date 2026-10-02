@@ -334,12 +334,12 @@
           "title": "Basic Checkmating Techniques",
           "description": "Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.",
           "available": true,
-          "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1",
+          "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
           "lineIds": [
-            "queen-shrink-the-box",
-            "rook-build-the-barrier",
+            "queen-rook-ladder",
             "two-rook-ladder",
-            "queen-rook-ladder"
+            "queen-shrink-the-box",
+            "rook-build-the-barrier"
           ]
         }
       ]

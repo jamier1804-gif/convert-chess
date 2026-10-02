@@ -74,10 +74,10 @@ describe('course coach text', () => {
     const moveCounts = course?.lines.map((line) => line.mainLine.filter((step) => step.mover === 'white').length) ?? [];
     expect(Math.min(...moveCounts)).toBeGreaterThanOrEqual(5);
     expect(course?.lines.map((line) => line.id)).toEqual([
+      'queen-rook-ladder',
+      'two-rook-ladder',
       'queen-shrink-the-box',
       'rook-build-the-barrier',
-      'two-rook-ladder',
-      'queen-rook-ladder',
     ]);
   });
 

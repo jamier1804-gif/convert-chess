@@ -296,6 +296,34 @@ describe('lessonVisuals', () => {
     }
   });
 
+  it('shows a move arrow, destination, supporting piece, and boxed king on every basic-checkmate move', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
+    for (const [lineIndex, lesson] of course.lines.entries()) {
+      for (const [stepIndex, step] of lesson.mainLine.entries()) {
+        if (step.mover !== 'white') continue;
+        const visual = lessonVisuals('basic-checkmates', lesson, stepIndex, lineIndex);
+        const defendingKing = new Chess(step.fenBefore).board().flat()
+          .find((piece) => piece?.type === 'k' && piece.color === 'b');
+
+        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+        ]);
+        expect(visual?.squares, `${lesson.id} destination`).toContainEqual({
+          square: step.moveUci.slice(2, 4),
+          brush: 'y',
+          fill: true,
+        });
+        expect(visual?.squares, `${lesson.id} support`).toContainEqual(expect.objectContaining({ brush: 'b', fill: true }));
+        expect(visual?.squares, `${lesson.id} boxed king`).toContainEqual({
+          square: defendingKing?.square,
+          brush: 'r',
+          fill: true,
+        });
+        expect(visual?.note, `${lesson.id} note`).toContain('Yellow');
+      }
+    }
+  });
+
   it('shows the promotion square, bridge rank, and incoming checks throughout Lucena', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/lucena-position.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
