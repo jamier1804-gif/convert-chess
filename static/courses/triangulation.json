@@ -202,7 +202,7 @@
     },
     {
       "id": "level-2-why-the-direct-route-fails",
-      "name": "Level 2 \u2014 Why the Direct Route Fails",
+      "name": "Level 2 \u2014 Change the Move Order",
       "techniqueSummary": "Delay the pawn push until the king circuit has handed the move to the defender.",
       "distinctnessNote": "White circles f2-f3-g3-f2 while Black returns d3-c2-d3. Pushing either pawn immediately draws; Kf3 is the only winning first move.",
       "startFen": "8/1p6/8/P7/8/3kP3/5K2/8 w - - 0 1",
@@ -220,7 +220,7 @@
             "f2f3"
           ],
           "checkpointId": "approach",
-          "coachText": "Pushing either pawn now only draws because Black\u2019s King can contain them.\n\nBegin with Kf3, keeping the pawns fixed while the King starts a three-square circuit.\n\nPlay Kf3."
+          "coachText": "Black\u2019s King is perfectly placed on d3. If you push a pawn immediately, Black has enough time to stop it.\n\nSo don\u2019t rush the pawns. First, use your King to change whose turn it is.\n\nPlay Kf3."
         },
         {
           "ply": 2,
@@ -241,7 +241,7 @@
             "f3g3"
           ],
           "checkpointId": "approach",
-          "coachText": "Black heads toward a5.\n\nStep to g3 instead of reacting to that pawn attack; the e-pawn will become the real passer.\n\nPlay Kg3."
+          "coachText": "Black heads toward the a-pawn with Kc2.\n\nKeep the triangle going. Kg3 looks like a detour, but the goal is to return to f2 after Black returns to d3.\n\nPlay Kg3."
         },
         {
           "ply": 4,
@@ -262,7 +262,7 @@
             "g3f2"
           ],
           "checkpointId": "triangulate",
-          "coachText": "Black returns to d3.\n\nReturn to f2 and the placement is unchanged, but Black now has the move and must leave its ideal square.\n\nPlay Kf2."
+          "coachText": "Black comes back to d3.\n\nNow complete the triangle by returning to f2. The pieces will be back on the same squares as at the start \u2014 but this time Black will have to move.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -283,7 +283,7 @@
             "e3e4"
           ],
           "checkpointId": "escort",
-          "coachText": "Black attacks the a-pawn from c4.\n\nNow push e4, creating the passer only after the King has been displaced.\n\nPlay e4."
+          "coachText": "The triangulation worked.\n\nWhite\u2019s King is back on f2, Black\u2019s King is back on d3, and the pawns haven\u2019t moved \u2014 but now it was Black\u2019s turn, and Black was forced away from its ideal square.\n\nNow the e-pawn can run.\n\nPlay e4."
         },
         {
           "ply": 8,
@@ -304,7 +304,7 @@
             "e4e5"
           ],
           "checkpointId": "escort",
-          "coachText": "Black continues toward a5, but the e-pawn is already moving.\n\nKeep the important race going with e5.\n\nPlay e5."
+          "coachText": "Black goes after the a-pawn, but that gives White the time it needed.\n\nThe a-pawn is only a distraction now. Keep pushing the real passer.\n\nPlay e5."
         },
         {
           "ply": 10,
@@ -325,7 +325,7 @@
             "e5e6"
           ],
           "checkpointId": "escort",
-          "coachText": "Black captures the a-pawn, but that pawn was only a distraction.\n\nAdvance e6; the defending King is too far from the promotion file.\n\nPlay e6."
+          "coachText": "Black takes the a-pawn, but it has been pulled too far away.\n\nWhile Black spent time collecting that pawn, the e-pawn has broken through.\n\nPlay e6."
         },
         {
           "ply": 12,
@@ -346,7 +346,7 @@
             "e6e7"
           ],
           "checkpointId": "escort",
-          "coachText": "The e-pawn is protected by its King and only two steps from promotion.\n\nPush to e7 before Black can approach the file.\n\nPlay e7."
+          "coachText": "The e-pawn is now protected by its King and only two moves from promotion.\n\nBlack is still too far away to stop it.\n\nPlay e7."
         },
         {
           "ply": 14,
@@ -367,7 +367,7 @@
             "e7e8q"
           ],
           "checkpointId": "promote",
-          "coachText": "Black reaches c7, but it cannot stop a pawn promoting on e8.\n\nFinish the race now.\n\nPlay e8=Q."
+          "coachText": "Black reaches c7, but it is one move too late.\n\nThe whole win came from changing the move order before pushing the pawn.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [
@@ -436,7 +436,7 @@
           "transform": "nudge-bk--1,0"
         }
       ],
-      "completionText": "The direct push had to wait.\n\nTriangulation forced the defending King away before the passer advanced.\n\nChange the move order, then push."
+      "completionText": "You recreated the same position with Black to move.\n\nTriangulate first. Push second."
     },
     {
       "id": "level-3-create-zugzwang",
@@ -458,7 +458,7 @@
             "h7g8"
           ],
           "checkpointId": "approach",
-          "coachText": "The h-pawn is close to promotion, but Black\u2019s King controls the route.\n\nStart with Kg8, preserving both pawns while beginning the King circuit.\n\nPlay Kg8."
+          "coachText": "Black\u2019s King is holding the h-pawn. Push it now and Black just stays put.\n\nInstead, lose a move with your King so Black has to move first.\n\nPlay Kg8."
         },
         {
           "ply": 2,
@@ -479,7 +479,7 @@
             "g8h8"
           ],
           "checkpointId": "approach",
-          "coachText": "Black stays near h6 and waits for the pawn to advance.\n\nMove to h8 instead, completing the second side of the triangle.\n\nPlay Kh8."
+          "coachText": "Keep the triangle going.\n\nYour goal is to get back to h7 right after Black\u2019s King returns to f6.\n\nPlay Kh8."
         },
         {
           "ply": 4,
@@ -500,7 +500,7 @@
             "h8h7"
           ],
           "checkpointId": "triangulate",
-          "coachText": "Black returns to f6.\n\nReturn to h7 and the same placement has become Black\u2019s turn: that is the zugzwang triangulation creates.\n\nPlay Kh7."
+          "coachText": "Black is back on f6. Now return to h7.\n\nThe pieces are back on the same squares as the start of this plan, but now Black has to move: that\u2019s triangulation. You spent three King moves while Black spent two, so Black is in zugzwang and must give ground.\n\nPlay Kh7."
         },
         {
           "ply": 6,
@@ -521,7 +521,7 @@
             "d2d3"
           ],
           "checkpointId": "escort",
-          "coachText": "Black must step away from the h-pawn.\n\nUse the spare d-pawn now, gaining space while Black can no longer hold the same defensive setup.\n\nPlay d3."
+          "coachText": "Black\u2019s King on f7 is now directly opposing yours \u2014 Kg6 would move right next to it, which isn\u2019t legal.\n\nUse the spare d-pawn as a waiting move instead. Black has to step aside, then your King can head to g6.\n\nPlay d3."
         },
         {
           "ply": 8,
@@ -657,7 +657,7 @@
     },
     {
       "id": "level-4-find-the-three-square-route",
-      "name": "Level 4 \u2014 Find the Three-Square Route",
+      "name": "Level 4 \u2014 Find the Triangle",
       "techniqueSummary": "Recognise the three distinct king squares that preserve the position and lose a tempo.",
       "distinctnessNote": "White circles g3-f3-g2-g3 while Black returns f5-g6-f5. The d-pawn must wait until the circuit is complete.",
       "startFen": "8/3p4/8/5k2/3P1P2/6K1/8/8 w - - 0 1",
@@ -675,7 +675,7 @@
             "g3f3"
           ],
           "checkpointId": "approach",
-          "coachText": "The Kings are close and an immediate d5 lets Black hold the centre.\n\nStart the circuit with Kf3, keeping both White pawns on their current squares.\n\nPlay Kf3."
+          "coachText": "Black\u2019s King on f5 is holding everything together. If White pushes too early, Black stays close enough to stop the pawns.\n\nInstead, use your King to lose a move without changing the position of the pawns.\n\nStart the triangle.\n\nPlay Kf3."
         },
         {
           "ply": 2,
@@ -696,7 +696,7 @@
             "f3g2"
           ],
           "checkpointId": "approach",
-          "coachText": "Black moves to g6 and keeps contact with f5.\n\nUse g2 as the second corner of the triangle rather than pushing a pawn.\n\nPlay Kg2."
+          "coachText": "Black follows with Kg6.\n\nDon\u2019t rush a pawn yet. Move to the second corner of the triangle.\n\nPlay Kg2."
         },
         {
           "ply": 4,
@@ -717,7 +717,7 @@
             "g2g3"
           ],
           "checkpointId": "triangulate",
-          "coachText": "Black returns to f5.\n\nReturn to g3; the board placement is the same, but Black must move and release its central hold.\n\nPlay Kg3."
+          "coachText": "Black returns to f5.\n\nNow go back to g3. White\u2019s King will return to where it started, but this time Black will be the one who has to move.\n\nThat is the whole point of triangulation.\n\nPlay Kg3."
         },
         {
           "ply": 6,
@@ -738,7 +738,7 @@
             "g3g4"
           ],
           "checkpointId": "escort",
-          "coachText": "Black gives way to e4.\n\nMeet it with Kg4, keeping the King active before deciding which pawn should advance.\n\nPlay Kg4."
+          "coachText": "It worked.\n\nBlack can no longer sit comfortably on f5 and is forced forward to e4.\n\nNow bring your King closer. Before pushing either pawn, make sure it\u2019s ready to support the breakthrough.\n\nPlay Kg4."
         },
         {
           "ply": 8,
@@ -759,7 +759,7 @@
             "d4d5"
           ],
           "checkpointId": "escort",
-          "coachText": "Black pushes d6 and challenges White\u2019s d-pawn.\n\nLock that side with d5 so the f-pawn can become the outside passer.\n\nPlay d5."
+          "coachText": "Black pushes d6, challenging your d-pawn.\n\nLock the pawns together with d5. That keeps Black occupied on the queenside and leaves the f-pawn free to become the real passer.\n\nPlay d5."
         },
         {
           "ply": 10,
@@ -780,7 +780,7 @@
             "f4f5"
           ],
           "checkpointId": "escort",
-          "coachText": "Black attacks the fixed d-pawn.\n\nPush f5 and create distance between the passer and the defending King.\n\nPlay f5."
+          "coachText": "Black goes after the d-pawn with Kd3.\n\nThat is exactly what White wanted: the defending King is being pulled away from the f-file. Now start the f-pawn.\n\nPlay f5."
         },
         {
           "ply": 12,
@@ -801,7 +801,7 @@
             "f5f6"
           ],
           "checkpointId": "escort",
-          "coachText": "Black heads toward the queenside pawn.\n\nAdvance f6; the King cannot catch both pawns from c2.\n\nPlay f6."
+          "coachText": "Black continues toward the d-pawn with Kc2.\n\nThe f-pawn is now too far away for the King to catch in time. Keep running.\n\nPlay f6."
         },
         {
           "ply": 14,
@@ -822,7 +822,7 @@
             "f6f7"
           ],
           "checkpointId": "escort",
-          "coachText": "The f-pawn is two steps from promotion and Black is still far away.\n\nContinue with f7.\n\nPlay f7."
+          "coachText": "Black is still chasing on the other side of the board.\n\nYour f-pawn is only two moves from promotion, and Black\u2019s King cannot get back in time.\n\nPlay f7."
         },
         {
           "ply": 16,
@@ -1557,7 +1557,7 @@
             "c3c4"
           ],
           "checkpointId": "escort",
-          "coachText": "Black retreats to d8.\n\nAdvance c4 first, gaining space before Black can blockade the connected pawns.\n\nPlay c4."
+          "coachText": "Black retreats to d8 \u2014 the triangulation did its job.\n\nNow just push the pawns home, starting with c4.\n\nPlay c4."
         },
         {
           "ply": 8,
@@ -1578,7 +1578,7 @@
             "e3e4"
           ],
           "checkpointId": "escort",
-          "coachText": "Black challenges the centre with d6.\n\nAnswer with e4, preparing to exchange Black\u2019s pawn and create connected passers.\n\nPlay e4."
+          "coachText": "Black challenges with d6.\n\nAnswer with e4 and keep both pawns moving.\n\nPlay e4."
         },
         {
           "ply": 10,
@@ -1599,7 +1599,7 @@
             "e4d5"
           ],
           "checkpointId": "escort",
-          "coachText": "Black pushes d5 and fixes the centre.\n\nCapture with exd5, removing the only pawn that can stop both White passers.\n\nPlay exd5."
+          "coachText": "Black pushes d5, trying to block.\n\nCapture with exd5 \u2014 that was the only pawn that could have stopped you.\n\nPlay exd5."
         },
         {
           "ply": 12,
@@ -1620,7 +1620,7 @@
             "c4c5"
           ],
           "checkpointId": "escort",
-          "coachText": "Black approaches the connected pawns.\n\nPush c5 before the King can establish a blockade on c6.\n\nPlay c5."
+          "coachText": "Black\u2019s King closes in.\n\nPush c5 before it can blockade on c6.\n\nPlay c5."
         },
         {
           "ply": 14,
@@ -1641,7 +1641,7 @@
             "c5c6"
           ],
           "checkpointId": "escort",
-          "coachText": "Black moves to e8 and attacks the advanced pawn from the side.\n\nContinue with c6, using the d5-pawn to control e6.\n\nPlay c6."
+          "coachText": "Black tries to catch the pawn from the side.\n\nContinue with c6.\n\nPlay c6."
         },
         {
           "ply": 16,
@@ -1662,7 +1662,7 @@
             "d5d6"
           ],
           "checkpointId": "escort",
-          "coachText": "Black returns to d8 and blocks the c-pawn\u2019s direct path.\n\nAdvance d6, using the second passer to drive the King back.\n\nPlay d6."
+          "coachText": "Black blocks the c-pawn\u2019s path.\n\nAdvance d6 \u2014 the second pawn does the work now.\n\nPlay d6."
         },
         {
           "ply": 18,
@@ -1683,7 +1683,7 @@
             "c6c7"
           ],
           "checkpointId": "escort",
-          "coachText": "Black must return to e8 to watch d7.\n\nPush c7, placing a pawn one step from promotion.\n\nPlay c7."
+          "coachText": "Black must watch d7.\n\nPush c7, one step from promotion.\n\nPlay c7."
         },
         {
           "ply": 20,
@@ -1773,7 +1773,7 @@
           "transform": "mirror-files+shift--2"
         }
       ],
-      "completionText": "The pattern still works in a busier ending.\n\nFind the King circuit before calculating every pawn exchange.\n\nFix the move order, then create the passers."
+      "completionText": "The pattern still works in a busier ending.\n\nFind the King circuit before calculating every pawn exchange."
     },
     {
       "id": "level-8-final-test-white-to-move-and-win",

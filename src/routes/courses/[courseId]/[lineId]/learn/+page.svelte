@@ -892,6 +892,12 @@
     /* The compact navbar already names the lesson. During play, reuse that
        duplicated title row for Hint + progress so the coach bubble gets the
        space instead, without changing the panel or board position. */
+    /* Non-active panels (currently just 'complete') show static, often
+       multi-paragraph copy with no board interaction to protect — let the
+       panel grow to fit it instead of squeezing it into the fixed in-play
+       panel height, which cramped longer completion text against the
+       bubble's bottom edge. */
+    .arena-panel:not(.arena-panel-active) { height: auto; min-height: var(--mobile-panel-height); }
     .arena-panel-active { overflow-y: hidden; }
     .arena-panel-active.copy-edit-panel { overflow-y: auto; }
     .arena-panel-active .lesson-head {

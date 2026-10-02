@@ -7,7 +7,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { GAMES } from '$lib/data/skills';
-  import { isPremium } from '$lib/stores/tier';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, hasCourseProgress, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
   import type { TracksFile } from '$lib/courses/types';
@@ -209,7 +209,7 @@
                   completed={c.completed}
                   href={c.href}
                   ctaLabel={c.ctaLabel}
-                  locked={!isFreeCourse(c.id) && !$isPremium}
+                  locked={!isFreeCourse(c.id) && $tierState.loaded && !$isPremium}
                 />
               {/each}
               {#each t.comingSoon as c (c.id)}

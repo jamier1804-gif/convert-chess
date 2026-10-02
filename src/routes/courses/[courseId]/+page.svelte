@@ -6,7 +6,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { COURSE_PRACTICE_LINE_ID, readLineProgress } from '$lib/courses/progress';
   import type { Course, Line } from '$lib/courses/types';
-  import { isPremium } from '$lib/stores/tier';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
   import { courseLearnLines } from '$lib/courses/learnLines';
@@ -31,7 +31,7 @@
     underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
   }));
   let practiceCompleted = false;
-  $: courseLocked = !isFreeCourse(courseId) && !$isPremium;
+  $: courseLocked = !isFreeCourse(courseId) && $tierState.loaded && !$isPremium;
 
   onMount(async () => {
     try {

@@ -81,7 +81,7 @@ const LEVEL_SPECS = [
   },
   {
     id: 'level-4-find-the-three-square-route',
-    name: 'Level 4 — Find the Three-Square Route',
+    name: 'Level 4 — Find the Triangle',
     techniqueSummary: 'Recognise the three distinct king squares that preserve the position and lose a tempo.',
     distinctnessNote: 'White circles g3-f3-g2-g3 while Black returns f5-g6-f5. The d-pawn must wait until the circuit is complete.',
     startFen: '8/3p4/8/5k2/3P1P2/6K1/8/8 w - - 0 1',
@@ -239,12 +239,12 @@ async function main() {
 
   const completionTexts = [
     ['That’s triangulation.', 'The King used three squares to repeat the position with Black to move.', 'Keep the position, change the turn.'],
-    ['The direct push had to wait.', 'Triangulation forced the defending King away before the passer advanced.', 'Change the move order, then push.'],
+    ['You recreated the same position with Black to move.', 'Triangulate first. Push second.'],
     ['Triangulation created zugzwang.', 'Black received the same position but could no longer pass the move back.', 'Same squares, wrong turn for the defender.'],
     ['You found the three-square route.', 'A real triangle uses three distinct King squares and returns to the starting point.', 'Leave, turn, return.'],
     ['Prepare before you break.', 'The King circuit improved the move order before White changed the pawn structure.', 'Triangulate first, push second.'],
     ['Triangulation transferred the opposition.', 'Repeating the placement with Black to move forced the defending King to give way.', 'When the setup is right, change whose turn it is.'],
-    ['The pattern still works in a busier ending.', 'Find the King circuit before calculating every pawn exchange.', 'Fix the move order, then create the passers.'],
+    ['The pattern still works in a busier ending.', 'Find the King circuit before calculating every pawn exchange.'],
     ['Triangulation complete.', 'Use a three-square King circuit when the position would work if only the opponent had the move.', 'Keep the position, hand over the turn, then convert.'],
   ];
   course.lines.forEach((line, index) => {
