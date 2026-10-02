@@ -135,16 +135,15 @@
           "available": true,
           "startFen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
           "lineIds": [
-            "understand-the-lucena-problem",
-            "prepare-the-bridge",
-            "walk-through-rear-checks",
-            "close-the-bridge",
-            "complete-lucena",
+            "lucena-from-zero",
+            "why-the-bridge-is-needed",
+            "transfer-the-bridge",
+            "bridge-rank-controlled",
             "side-checks-hold-the-draw",
-            "beat-side-checks",
-            "rook-pawn-draw",
-            "rook-pawn-can-win",
-            "convert-to-lucena"
+            "beat-short-side-checks",
+            "rook-pawn-drawing-trap",
+            "rook-pawn-far-king-wins",
+            "andersson-akesson-create-lucena"
           ]
         },
         {

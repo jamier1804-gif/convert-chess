@@ -13,18 +13,17 @@ function findPiece(game: Chess, type: string, color: string) {
 }
 
 describe('Lucena pedagogy', () => {
-  it('ships the ten-level structure in order', () => {
+  it('ships the nine-level structure in order', () => {
     expect(course.lines.map((line) => line.id)).toEqual([
-      'understand-the-lucena-problem',
-      'prepare-the-bridge',
-      'walk-through-rear-checks',
-      'close-the-bridge',
-      'complete-lucena',
+      'lucena-from-zero',
+      'why-the-bridge-is-needed',
+      'transfer-the-bridge',
+      'bridge-rank-controlled',
       'side-checks-hold-the-draw',
-      'beat-side-checks',
-      'rook-pawn-draw',
-      'rook-pawn-can-win',
-      'convert-to-lucena',
+      'beat-short-side-checks',
+      'rook-pawn-drawing-trap',
+      'rook-pawn-far-king-wins',
+      'andersson-akesson-create-lucena',
     ]);
   });
 
@@ -41,45 +40,68 @@ describe('Lucena pedagogy', () => {
     }
   });
 
-  it('opens on the blocked-promotion problem before any part of the solution', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'understand-the-lucena-problem');
-    expect(line?.mainLine).toHaveLength(2);
-    expect(line?.mainLine[0]?.moveSan).toBe('Rd1+');
-    expect(line?.mainLine[0]?.checkpointId).toBe('see-the-problem');
-  });
-
-  it('closes the bridge in a single isolated move', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'close-the-bridge');
-    const whiteSteps = line?.mainLine.filter((step) => step.mover === 'white') ?? [];
-    expect(whiteSteps).toHaveLength(1);
-    expect(whiteSteps[0]?.moveSan).toBe('Rb4');
-    expect(whiteSteps[0]?.checkpointId).toBe('build-bridge');
-  });
-
-  it('runs the full canonical sequence end to end in the capstone recap level', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'complete-lucena');
+  it('opens on the blocked-promotion problem and runs the full canonical sequence in one level', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'lucena-from-zero');
+    expect(line?.mainLine).toHaveLength(13);
     const coachedPlies = line?.mainLine.filter((step) => step.coachText).map((step) => step.moveSan);
     expect(coachedPlies).toEqual(['Rd1+', 'Rd4', 'Kc7', 'Kb6', 'Kc6', 'Kb5', 'Rb4']);
+    const lastStep = line?.mainLine.at(-1);
+    expect(lastStep?.checkpointId).toBe('build-bridge');
+  });
+
+  it('isolates the reason for the preparatory rook move in its own level', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'why-the-bridge-is-needed');
+    expect(line?.sideToMove).toBe('white');
+    expect(line?.expectedResult).toBe('win');
+    const firstStep = line?.mainLine[0];
+    expect(firstStep?.moveSan).toBe('Rd4');
+    expect(firstStep?.coachText).toMatch(/Kc7/);
+  });
+
+  it('transfers the bridge technique to a different file', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'transfer-the-bridge');
+    expect(line?.startFen).toBe('4K1k1/4P3/8/8/8/8/r7/5R2 w - - 0 1');
+    const lastStep = line?.mainLine.at(-1);
+    expect(lastStep?.moveSan).toBe('Re4');
+    expect(lastStep?.checkpointId).toBe('build-bridge');
+  });
+
+  it('handles a blocked shelter rank by approaching the checking rook before rebuilding the bridge', () => {
+    const line = course.lines.find((candidate) => candidate.id === 'bridge-rank-controlled');
+    const checkpointIds = new Set(line?.mainLine.map((step) => step.checkpointId).filter(Boolean));
+    expect(checkpointIds.has('approach-the-rook')).toBe(true);
+    const lastStep = line?.mainLine.at(-1);
+    expect(lastStep?.moveSan).toBe('Re5');
+    expect(lastStep?.checkpointId).toBe('build-bridge');
   });
 
   it('plays the only defensive line as the side with just a rook, holding a draw', () => {
     const line = course.lines.find((candidate) => candidate.id === 'side-checks-hold-the-draw');
-    expect(line?.sideToMove).toBe('white');
+    expect(line?.sideToMove).toBe('black');
     expect(line?.expectedResult).toBe('draw');
     const learnerSteps = line?.mainLine.filter((step) => step.coachText) ?? [];
     expect(learnerSteps.length).toBeGreaterThan(0);
+    expect(learnerSteps.every((step) => step.mover === 'black')).toBe(true);
+  });
+
+  it('contrasts the side-check levels on matching material, differing only in the defending rook distance', () => {
+    const draws = course.lines.find((candidate) => candidate.id === 'side-checks-hold-the-draw');
+    const wins = course.lines.find((candidate) => candidate.id === 'beat-short-side-checks');
+    expect(draws?.expectedResult).toBe('draw');
+    expect(wins?.expectedResult).toBe('win');
+    const learnerSteps = wins?.mainLine.filter((step) => step.coachText) ?? [];
     expect(learnerSteps.every((step) => step.mover === 'white')).toBe(true);
   });
 
   it('marks the rook-pawn exception as a draw despite White being the learner', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'rook-pawn-draw');
+    const line = course.lines.find((candidate) => candidate.id === 'rook-pawn-drawing-trap');
     expect(line?.sideToMove).toBe('white');
     expect(line?.expectedResult).toBe('draw');
   });
 
   it('pairs the rook-pawn draw and win levels on identical attacking-side material, differing only in the defending king', () => {
-    const draw = course.lines.find((candidate) => candidate.id === 'rook-pawn-draw');
-    const win = course.lines.find((candidate) => candidate.id === 'rook-pawn-can-win');
+    const draw = course.lines.find((candidate) => candidate.id === 'rook-pawn-drawing-trap');
+    const win = course.lines.find((candidate) => candidate.id === 'rook-pawn-far-king-wins');
     const drawGame = new Chess(draw!.startFen);
     const winGame = new Chess(win!.startFen);
     const piece = (g: Chess, type: string, color: string) => findPiece(g, type, color);
@@ -91,7 +113,7 @@ describe('Lucena pedagogy', () => {
   });
 
   it('ends the conversion capstone having built the bridge', () => {
-    const line = course.lines.find((candidate) => candidate.id === 'convert-to-lucena');
+    const line = course.lines.find((candidate) => candidate.id === 'andersson-akesson-create-lucena');
     const lastStep = line?.mainLine.at(-1);
     expect(lastStep?.moveSan).toBe('Rf4');
     expect(lastStep?.checkpointId).toBe('build-bridge');
@@ -106,7 +128,7 @@ describe('Lucena pedagogy', () => {
     }
   });
 
-  it('keeps the ten scenarios distinct in their opening summaries', () => {
+  it('keeps the scenarios distinct in their opening summaries', () => {
     expect(new Set(course.lines.map((line) => line.techniqueSummary)).size).toBe(course.lines.length);
   });
 
