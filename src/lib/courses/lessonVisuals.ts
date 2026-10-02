@@ -412,20 +412,28 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
 
 function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
   const startPieces = piecesFromFen(line.startFen);
-  const pawn = startPieces.find((piece) => piece.piece === 'P');
+  // Normally White's pawn is the one promoting. The one defensive line in
+  // this course (the learner holds a draw with just a rook) flips that:
+  // the pawn belongs to Black and promotes on the first rank instead.
+  const whitePawn = startPieces.find((piece) => piece.piece === 'P');
+  const blackPawn = startPieces.find((piece) => piece.piece === 'p');
+  const pawn = whitePawn ?? blackPawn;
   if (!pawn) return null;
-  const promotionSquare = `${pawn.square[0]}8`;
+  const promotionRank = whitePawn ? '8' : '1';
+  const promotionSquare = `${pawn.square[0]}${promotionRank}`;
   const before = new Chess(step.fenBefore);
   const beforePieces = piecesFromFen(step.fenBefore);
-  const defendingRook = beforePieces.find((piece) => piece.piece === 'r')?.square;
-  const whiteKing = beforePieces.find((piece) => piece.piece === 'K')?.square;
+  // Likewise, who's checking whom flips in that same defensive line: the
+  // learner's own rook (White) is the one giving check, not receiving it.
+  const defendingRook = beforePieces.find((piece) => piece.piece === (whitePawn ? 'r' : 'R'))?.square;
+  const checkedKing = beforePieces.find((piece) => piece.piece === (whitePawn ? 'K' : 'k'))?.square;
   const tactic = skewerVisuals(step);
   const arrows: Arrow[] = tactic?.arrows ?? [
     { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
   ];
 
-  if (before.inCheck() && defendingRook && whiteKing) {
-    arrows.push({ orig: defendingRook, dest: whiteKing, brush: 'r' });
+  if (before.inCheck() && defendingRook && checkedKing) {
+    arrows.push({ orig: defendingRook, dest: checkedKing, brush: 'r' });
   }
 
   const bridgeSquares = step.checkpointId === 'build-bridge'

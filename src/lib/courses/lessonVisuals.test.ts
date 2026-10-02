@@ -300,8 +300,13 @@ describe('lessonVisuals', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/lucena-position.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
       const start = new Chess(lesson.startFen);
-      const pawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w');
-      const promotionSquare = `${pawn!.square[0]}8`;
+      // Normally White's pawn is the one promoting on the 8th rank. The one
+      // defensive line in this course (the learner holds a draw with just a
+      // rook) flips that: the pawn belongs to Black and promotes on the 1st.
+      const whitePawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w');
+      const blackPawn = start.board().flat().find((piece) => piece?.type === 'p' && piece.color === 'b');
+      const pawn = whitePawn ?? blackPawn;
+      const promotionSquare = `${pawn!.square[0]}${whitePawn ? '8' : '1'}`;
       for (const [stepIndex, step] of lesson.mainLine.entries()) {
         if (step.mover !== 'white') continue;
         const visual = lessonVisuals('lucena-position', lesson, stepIndex, lineIndex);
