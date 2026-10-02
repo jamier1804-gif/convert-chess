@@ -63,7 +63,7 @@
           "acceptedMoves": [
             "a3a7"
           ],
-          "coachText": "Black's king tries advancing toward the rook itself. Retreat it to a7, staying safely out of reach while the wall along the 3rd rank holds exactly as before. Play Ra7."
+          "coachText": "Black's rook jumps to b4, still finding nothing to grab. The king hasn't moved an inch, so there's no rush \u2014 swing your own rook across to a7 instead, just as safe and ready to check from behind the moment it's ever needed. Play Ra7."
         },
         {
           "ply": 6,
@@ -83,7 +83,7 @@
           "acceptedMoves": [
             "f2e3"
           ],
-          "coachText": "With the rook safely repositioned, bring the king toward the centre with Ke3 \u2014 there's no danger while the 3rd rank is still covered. Play Ke3."
+          "coachText": "Black's king finally stirs, to f5 \u2014 but it's nowhere near crossing into your half of the board. Bring your own king toward the centre with Ke3. Play Ke3."
         },
         {
           "ply": 8,
@@ -143,7 +143,7 @@
           "acceptedMoves": [
             "f3e2"
           ],
-          "coachText": "One more check. Step back to e2 \u2014 Black's rook can check all it likes, but the wall itself was never actually threatened. Play Ke2."
+          "coachText": "One more check. Step back to e2 \u2014 none of these checks threaten anything; the king still hasn't come close to crossing over. Play Ke2."
         },
         {
           "ply": 14,
@@ -163,7 +163,7 @@
           "acceptedMoves": [
             "a7h7"
           ],
-          "coachText": "Black's king advances further. Reposition the rook to h7, still fully covering everything that matters \u2014 the position is exactly as drawn as it was on move one. Play Rh7."
+          "coachText": "Black's king edges closer, to f4. Swing the rook to h7 instead \u2014 from there it can start checking from behind the instant that's actually needed, the exact idea Level 3 explores properly. Play Rh7."
         },
         {
           "ply": 16,
@@ -347,7 +347,7 @@
           "acceptedMoves": [
             "a3a7"
           ],
-          "coachText": "The pawn is already on the 6th rank here \u2014 too far advanced for the rook to keep holding the 3rd rank, since Black's king is now close enough to attack it there directly. Retreat all the way to a7 instead, out of reach, ready to start checking from the side. Play Ra7."
+          "coachText": "The pawn is already on the 6th rank here, and the king is getting close \u2014 holding the 3rd rank from here gets tricky fast. Simplify instead: retreat all the way to a7, out of reach, ready to start checking from the side. Play Ra7."
         },
         {
           "ply": 2,
@@ -591,7 +591,7 @@
           "acceptedMoves": [
             "a3a7"
           ],
-          "coachText": "The pawn is already on the 6th rank here too \u2014 retreat the rook all the way to a7, ready to check from the side instead of holding the 3rd rank. Play Ra7."
+          "coachText": "The pawn is already on the 6th rank here too, and holding the 3rd rank is getting just as tricky \u2014 retreat the rook all the way to a7, ready to check from the side instead. Play Ra7."
         },
         {
           "ply": 2,
@@ -848,7 +848,7 @@
       "id": "level-7-the-common-failure",
       "name": "Level 7 \u2014 The Common Failure",
       "techniqueSummary": "Playing the winning side this time: the defending rook left the third rank one move too soon, and a rook-pawn race on the h-file wins it outright.",
-      "distinctnessNote": "The only level in the course played from the attacking side, deliberately \u2014 it exists to show WHY leaving the third rank early loses, not just to assert it. Position reached one ply after the defender's mistake (the mirror image of Level 1's exact setup with the defending rook one square off the third rank, at a2 instead of a3): verified directly against Level 1's own root position that dropping off the rank there (Ra2 or Ra1) flips the result from draw to loss, while every rank-3 shuffle and every king move still draws. Rh8+ picks off the stray rook in three moves; the course's technical conversion from there is the same material-up win already covered elsewhere.",
+      "distinctnessNote": "The only level in the course played from the attacking side, deliberately \u2014 it exists to show WHY leaving the third rank early loses, not just to assert it. The defending rook sits on a7, one rank short of its proper square (a6, three ranks from Black's own back rank) \u2014 the mistake the whole technique exists to avoid. Rh8+ picks off the stray rook in three moves; the course's technical conversion from there is the same material-up win already covered elsewhere.",
       "startFen": "4k3/r7/8/8/4P3/4K3/8/7R w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",

@@ -22,16 +22,16 @@ const LEVEL_TEXTS = [
     "The defending king just needs to stay near the queening square. Step it aside to f1.",
     "Black's rook switches to b8, probing for anything useful. There isn't anything — continue tucking the king safely " +
     "away with Kf2.",
-    "Black's king tries advancing toward the rook itself. Retreat it to a7, staying safely out of reach while the wall " +
-    "along the 3rd rank holds exactly as before.",
-    "With the rook safely repositioned, bring the king toward the centre with Ke3 — there's no danger while the 3rd " +
-    "rank is still covered.",
+    "Black's rook jumps to b4, still finding nothing to grab. The king hasn't moved an inch, so there's no rush — swing " +
+    "your own rook across to a7 instead, just as safe and ready to check from behind the moment it's ever needed.",
+    "Black's king finally stirs, to f5 — but it's nowhere near crossing into your half of the board. Bring your own " +
+    "king toward the centre with Ke3.",
     "Black gives a check, hoping for something. Simply step back to f2.",
     "Another check arrives. Step aside to f3, just as safely.",
-    "One more check. Step back to e2 — Black's rook can check all it likes, but the wall itself was never actually " +
-    "threatened.",
-    "Black's king advances further. Reposition the rook to h7, still fully covering everything that matters — the " +
-    "position is exactly as drawn as it was on move one.",
+    "One more check. Step back to e2 — none of these checks threaten anything; the king still hasn't come close to " +
+    "crossing over.",
+    "Black's king edges closer, to f4. Swing the rook to h7 instead — from there it can start checking from behind the " +
+    "instant that's actually needed, the exact idea Level 3 explores properly.",
   ],
   // Level 2 — Get the Rook to the Third Rank First
   [
@@ -43,9 +43,8 @@ const LEVEL_TEXTS = [
   ],
   // Level 3 — The Critical Moment: Check From Behind Instead
   [
-    "The pawn is already on the 6th rank here — too far advanced for the rook to keep holding the 3rd rank, since " +
-    "Black's king is now close enough to attack it there directly. Retreat all the way to a7 instead, out of reach, " +
-    "ready to start checking from the side.",
+    "The pawn is already on the 6th rank here, and the king is getting close — holding the 3rd rank from here gets " +
+    "tricky fast. Simplify instead: retreat all the way to a7, out of reach, ready to start checking from the side.",
     "Black's king advances, hoping to shepherd the pawn home. Check it with Ra4+, driving it back rather than letting " +
     "it approach freely.",
     "The king tries again from a different angle. Check again with Ra5+ — as long as the rook can always reach a checking " +
@@ -63,8 +62,8 @@ const LEVEL_TEXTS = [
   ],
   // Level 5 — The Critical Moment, on a New File
   [
-    "The pawn is already on the 6th rank here too — retreat the rook all the way to a7, ready to check from the side " +
-    "instead of holding the 3rd rank.",
+    "The pawn is already on the 6th rank here too, and holding the 3rd rank is getting just as tricky — retreat the " +
+    "rook all the way to a7, ready to check from the side instead.",
     "The king advances. Check with Ra4+, driving it back.",
     "Another advance, met the same way: Ra5+.",
     "One more advance, one more check: Ra6+ — exactly the same mechanism as before, confirmed on a new file.",

@@ -118,7 +118,7 @@ const LEVEL_SPECS = [
     id: 'level-7-the-common-failure',
     name: 'Level 7 — The Common Failure',
     techniqueSummary: 'Playing the winning side this time: the defending rook left the third rank one move too soon, and a rook-pawn race on the h-file wins it outright.',
-    distinctnessNote: 'The only level in the course played from the attacking side, deliberately — it exists to show WHY leaving the third rank early loses, not just to assert it. Position reached one ply after the defender\'s mistake (the mirror image of Level 1\'s exact setup with the defending rook one square off the third rank, at a2 instead of a3): verified directly against Level 1\'s own root position that dropping off the rank there (Ra2 or Ra1) flips the result from draw to loss, while every rank-3 shuffle and every king move still draws. Rh8+ picks off the stray rook in three moves; the course\'s technical conversion from there is the same material-up win already covered elsewhere.',
+    distinctnessNote: 'The only level in the course played from the attacking side, deliberately — it exists to show WHY leaving the third rank early loses, not just to assert it. The defending rook sits on a7, one rank short of its proper square (a6, three ranks from Black\'s own back rank) — the mistake the whole technique exists to avoid. Rh8+ picks off the stray rook in three moves; the course\'s technical conversion from there is the same material-up win already covered elsewhere.',
     startFen: '4k3/r7/8/8/4P3/4K3/8/7R w - - 0 1',
     expectedResult: 'win',
     sanMoves: ['Rh8+', 'Kf7', 'Rh7+', 'Kf8', 'Rxa7'],
