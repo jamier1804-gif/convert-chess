@@ -4,21 +4,18 @@
  *
  * Line-planning search for Triangulation. Unlike the other topics, this
  * isn't about finding positions with a target result — it's about
- * finding WIN positions whose actual best-play line requires the king
- * to revisit a square it already stood on (the real signature of
- * triangulation: burning a tempo in a 3-move loop to hand the move
- * obligation to the opponent). A position is only accepted if the
- * generated tablebase-best main line exhibits this — otherwise it's
- * just an ordinary direct win, not a triangulation lesson.
+ * finding WIN positions whose actual best-play line repeats the complete
+ * piece placement after a three-square White king circuit and a two-square
+ * Black king wait. The same placement must return with Black to move.
  */
 
-import { Chess } from 'chess.js';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { setTablebaseBackend, tablebase, saveTbCache, tbStats, quitTablebase } from './lib/tablebase.mjs';
 import { makeRanker } from './lib/stockfish.mjs';
 import { buildGenericLine } from './mainline.mjs';
 import { placementOf, mirrorPlacement } from './lib/lineSearch.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
+import { triangulationReturnPlies } from './lib/triangulationPedagogy.mjs';
 
 setTablebaseBackend('local');
 
@@ -70,26 +67,9 @@ function* candidates() {
   }
 }
 
-/** Does White's king revisit a square it already stood on earlier in the
- * line (excluding the trivial "didn't move" case)? That's the actual
- * triangulation signature. */
 function hasTriangulation(steps) {
-  const visited = new Set();
-  let firstWkSq = null;
-  for (const s of steps) {
-    if (s.mover !== 'white') continue;
-    const chess = new Chess(s.fenBefore);
-    const board = chess.board();
-    let wk = null;
-    for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
-      const sq = board[r][f];
-      if (sq && sq.color === 'w' && sq.type === 'k') wk = FILES[f] + (8 - r);
-    }
-    if (firstWkSq === null) firstWkSq = wk;
-    else if (wk === firstWkSq) return true; // king came back to its starting square later in the line
-    visited.add(wk);
-  }
-  return false;
+  const mainLine = steps.map((step) => ({ ...step, moveUci: step.moveUci ?? step.uci }));
+  return triangulationReturnPlies({ mainLine }).size > 0;
 }
 
 async function main() {
@@ -140,8 +120,8 @@ async function main() {
   lines.push('');
   lines.push(`Generated ${new Date().toISOString()}. Searched ${tried} candidates.`);
   lines.push('');
-  lines.push('Only WIN positions whose tablebase-best main line makes White\'s king revisit an');
-  lines.push('earlier square (the actual triangulation signature) were accepted — a plain direct');
+  lines.push('Only WIN positions whose tablebase-best main line repeats the full placement after');
+  lines.push('a genuine three-square king circuit were accepted — a plain direct');
   lines.push('win doesn\'t belong in this course even if it happens to be a real K+P vs K win.');
   lines.push('');
   lines.push('## Accepted candidates');

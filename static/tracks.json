@@ -42,7 +42,7 @@
           "title": "Triangulation",
           "description": "When the direct approach draws, losing a tempo on purpose is what wins.",
           "available": true,
-          "startFen": "1k6/8/2K5/1P6/8/8/8/8 w - - 0 1",
+          "startFen": "8/p3k3/2P5/3K4/P7/8/8/8 w - - 0 1",
           "lineIds": [
             "level-1-what-triangulation-is",
             "level-2-why-the-direct-route-fails",

@@ -395,18 +395,18 @@ function bishopKnightMateVisuals(line: Line, step: MainLineStep): LessonVisuals 
 }
 
 function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
-  // Fires only on the ply that actually completes a triangulation loop —
-  // checkpointId is set to 'triangulate' by scripts/courses/lib/
-  // triangulationPedagogy.mjs only when the king mechanically returns to a
-  // square it stood on two White moves earlier with the pawn unchanged in
-  // between. Every other move (including lines that never need the trick)
-  // gets no overlay, matching this file's rule against noise.
-  if (step.checkpointId !== 'triangulate') return null;
+  // Every learner move gets a green arrow. On the ply that mechanically
+  // completes the triangle, also mark the return square in gold so the
+  // tempo-switching loop remains visually distinct from the conversion.
+  const arrow = { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' as const };
+  if (step.checkpointId !== 'triangulate') {
+    return { arrows: [arrow], squares: [], note: '' };
+  }
   const to = step.moveUci.slice(2, 4);
   return {
-    arrows: [{ orig: step.moveUci.slice(0, 2), dest: to, brush: 'g' }],
+    arrows: [arrow],
     squares: [{ square: to, brush: 'y', fill: true }],
-    note: `Gold marks ${to}: the king returns to the exact square it left two moves ago, handing Black the move.`,
+    note: `Gold marks ${to}: the king completes its three-square circuit and hands Black the move.`,
   };
 }
 

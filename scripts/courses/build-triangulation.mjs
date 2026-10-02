@@ -14,8 +14,8 @@
  * longer work the same way. Otherwise it probably belongs in Opposition and
  * Key Squares instead." Concretely, verifySpecs()/verifyWrongTriesFail()
  * below prove, for every single level, that:
- *   (a) the position really does require the king to leave a square and
- *       return to it two White moves later (the mechanical definition in
+ *   (a) the position really does require a three-square king circuit that
+ *       repeats the piece placement with Black to move (the definition in
  *       lib/triangulationPedagogy.mjs, re-verified independently below via
  *       triangulationReturnPlies on the actual built line), and
  *   (b) at least one non-triangulating "obvious" alternative — a direct
@@ -23,28 +23,19 @@
  *       is a real tablebase probe that only draws (spec.wrongTries),
  *       never asserted from memory of pawn-endgame theory.
  *
- * All 8 positions are pure K+P vs K (3 men), well within the LOCAL Syzygy
- * set's coverage (see lib/tablebase.mjs) — backend = 'local' throughout,
- * no network dependency. Levels 7 and 8 add one frozen, mutually-blocked
- * pawn pair each (h2/h3, then a2/a3) to disguise the otherwise-clean
- * geometry per the curriculum brief's "hidden triangulation" requirement;
- * each addition is re-verified against the tablebase to confirm the extra
- * men (5 total — still within local coverage) change nothing about the
- * win/draw verdicts already proven for the bare position.
+ * All 8 positions contain five pieces, within the local Syzygy set's
+ * coverage (see lib/tablebase.mjs). They use different pawn structures and
+ * king geometries so later levels test recognition rather than translations
+ * of a single diagram.
  *
  * Lines are hand-written explicit SAN move lists via lib/outflankingLine.mjs's
  * buildExplicitLine (reused as-is, already reused by Rook Pawn Exception and
  * Breakthrough) — these are individually curated positions, not a mined
  * corpus, and every ply is still tablebase-checked exactly as
- * buildExplicitLine already does for the other courses. Six of the eight
- * start positions are the SAME verified king-and-pawn shape translated or
- * mirrored to a different file (the actual K+P vs K mechanics are
- * translation-invariant away from the a/h edges — confirmed empirically
- * below, not assumed) — the same "recognise the pattern on unfamiliar
- * squares, not a new mechanism" precedent Breakthrough's Level 6 used.
+ * buildExplicitLine already does for the other courses.
  */
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { setTablebaseBackend, tablebase, saveTbCache, quitTablebase } from './lib/tablebase.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 import { buildExplicitLine } from './lib/outflankingLine.mjs';
@@ -61,82 +52,82 @@ const LEVEL_SPECS = [
   {
     id: 'level-1-what-triangulation-is',
     name: 'Level 1 — What Triangulation Is',
-    techniqueSummary: 'Walk the king out and back to the same square two moves later, so the pawn is unchanged but the opponent is now the one who has to move.',
-    distinctnessNote: 'The course opener: a bare king-and-pawn triangle with nothing else on the board. Root position has exactly ONE winning first move (Kb6) — every other king move (d7, d6, d5, c5) and the immediate pawn push (b6) only draw, confirmed live against the tablebase in verifyWrongTriesFail. The third White move (Kb6 again) is independently re-detected as a genuine triangulation by lib/triangulationPedagogy.mjs\'s own mechanical definition, not asserted.',
-    startFen: '1k6/8/2K5/1P6/8/8/8/8 w - - 0 1',
+    techniqueSummary: 'Use three king moves to repeat the position with the opponent to move.',
+    distinctnessNote: 'A genuine three-square circuit: d5-e5-e4-d5, while Black returns e7-f8-e7. The placement repeats after five plies with Black to move. Immediate c7 and a5 both draw.',
+    startFen: '8/p3k3/2P5/3K4/P7/8/8/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kb6', 'Ka8', 'Ka6', 'Kb8', 'Kb6', 'Kc8', 'Ka7', 'Kc7', 'b6+', 'Kc6', 'b7', 'Kc7', 'b8=Q'],
-    wrongTries: ['Kd7', 'Kd6', 'Kd5', 'Kc5', 'b6'],
+    sanMoves: ['Ke5', 'Kf8', 'Ke4', 'Ke7', 'Kd5', 'Kf6', 'c7', 'a6', 'a5', 'Kf5', 'c8=Q+'],
+    wrongTries: ['c7', 'a5'],
   },
   {
     id: 'level-2-why-the-direct-route-fails',
     name: 'Level 2 — Why the Direct Route Fails',
-    techniqueSummary: 'The fastest-looking king walk toward the action draws; the move that actually wins looks slower because it heads toward the pawn\'s own file instead.',
-    distinctnessNote: 'Same shape as Level 1, translated to the d-file (king e6/pawn d5/king d8) so the geometry reads differently at a glance. verifyWrongTriesFail confirms the four "direct" king moves toward Black\'s king (e5, f5, f6, f7) AND the immediate pawn push (d6) all only draw against the tablebase — only the seemingly-indirect Kd6 preserves the win, letting this level state exactly what the direct try would have been and why it fails, per the brief.',
-    startFen: '3k4/8/4K3/3P4/8/8/8/8 w - - 0 1',
+    techniqueSummary: 'Delay the pawn push until the king circuit has handed the move to the defender.',
+    distinctnessNote: 'White circles f2-f3-g3-f2 while Black returns d3-c2-d3. Pushing either pawn immediately draws; Kf3 is the only winning first move.',
+    startFen: '8/1p6/8/P7/8/3kP3/5K2/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kd6', 'Kc8', 'Kc6', 'Kd8', 'Kd6', 'Ke8', 'Kc7', 'Ke7', 'd6+', 'Ke6', 'd7', 'Ke7', 'd8=Q'],
-    wrongTries: ['Kf7', 'Kf6', 'Kf5', 'Ke5', 'd6'],
+    sanMoves: ['Kf3', 'Kc2', 'Kg3', 'Kd3', 'Kf2', 'Kc4', 'e4', 'Kb5', 'e5', 'Kxa5', 'e6', 'Kb6', 'e7', 'Kc7', 'e8=Q'],
+    wrongTries: ['a6', 'e4'],
   },
   {
     id: 'level-3-create-zugzwang',
     name: 'Level 3 — Create Zugzwang',
-    techniqueSummary: 'The triangle is not the point by itself — it exists to force the defending king to move from the one square it wants to stay on.',
-    distinctnessNote: 'Same shape translated to the e-file (king d6/pawn e5/king e8), king approaching from the OTHER side (d, not f) so it is not a mirror of Level 2\'s exact path. verifyWrongTriesFail confirms c7, d5, c5, c6, and the immediate push e6 all only draw. The text names zugzwang explicitly at the triangulating move, matching the brief\'s requirement that this level connect the maneuver to that outcome in plain terms.',
-    startFen: '4k3/8/3K4/4P3/8/8/8/8 w - - 0 1',
+    techniqueSummary: 'Repeat the placement with Black to move, turning a stable defence into zugzwang.',
+    distinctnessNote: 'White circles h7-g8-h8-h7 while Black returns f6-f5-f6. The circuit forces Black to yield after d3 would only draw.',
+    startFen: '8/7K/5k1P/8/3p4/8/3P4/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Ke6', 'Kf8', 'Kf6', 'Ke8', 'Ke6', 'Kd8', 'Kf7', 'Kd7', 'e6+', 'Kd6', 'e7', 'Kd7', 'e8=Q'],
-    wrongTries: ['Kc7', 'Kd5', 'Kc5', 'Kc6', 'e6'],
+    sanMoves: ['Kg8', 'Kf5', 'Kh8', 'Kf6', 'Kh7', 'Kf7', 'd3', 'Ke6', 'Kg6', 'Kd5', 'h7', 'Ke6', 'h8=Q'],
+    wrongTries: ['d3'],
   },
   {
     id: 'level-4-find-the-three-square-route',
     name: 'Level 4 — Find the Three-Square Route',
-    techniqueSummary: 'Several king moves look like reasonable ways to improve the position, but only one of them actually starts the route that returns and wins.',
-    distinctnessNote: 'Same shape translated to the g-file (king f6/pawn g5/king g8), right up against the h-file edge so the board reads unfamiliar. verifyWrongTriesFail confirms FOUR superficially similar king moves (e7, f5, e5, e6) all only draw against the tablebase, wider than the other levels\' typical draw set — deliberately, since this level is specifically about picking the correct square out of several plausible-looking ones, per the brief.',
-    startFen: '6k1/8/5K2/6P1/8/8/8/8 w - - 0 1',
+    techniqueSummary: 'Recognise the three distinct king squares that preserve the position and lose a tempo.',
+    distinctnessNote: 'White circles g3-f3-g2-g3 while Black returns f5-g6-f5. The d-pawn must wait until the circuit is complete.',
+    startFen: '8/3p4/8/5k2/3P1P2/6K1/8/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kg6', 'Kh8', 'Kh6', 'Kg8', 'Kg6', 'Kf8', 'Kh7', 'Kf7', 'g6+', 'Kf6', 'g7', 'Kf7', 'g8=Q'],
-    wrongTries: ['Ke7', 'Kf5', 'Ke5', 'Ke6'],
+    sanMoves: ['Kf3', 'Kg6', 'Kg2', 'Kf5', 'Kg3', 'Ke4', 'Kg4', 'd6', 'd5', 'Kd3', 'f5', 'Kc2', 'f6', 'Kb1', 'f7', 'Kc2', 'f8=Q'],
+    wrongTries: ['d5'],
   },
   {
     id: 'level-5-triangulation-before-the-pawn-push',
-    name: 'Level 5 — Triangulation Before the Pawn Push',
-    techniqueSummary: 'Pushing the pawn the moment it looks free throws the win away — the king has to finish its maneuver first.',
-    distinctnessNote: 'Same shape translated to the c-file (king d6/pawn c5/king c8; this is the course\'s original canonical square set). verifyWrongTriesFail confirms pushing the pawn immediately (c6) only draws against the tablebase, live, the same pattern Breakthrough\'s Level 5 used for "don\'t push the passer too early" — Black\'s king simply meets the pawn head-on. Every direct king move (e7, e6, e5, d5) also only draws; only the king detour that completes the triangle first preserves the win.',
-    startFen: '2k5/8/3K4/2P5/8/8/8/8 w - - 0 1',
+    name: 'Level 5 — Triangulate Before the Pawn Push',
+    techniqueSummary: 'Keep the pawn fixed while the kings change whose turn it is, then begin the breakthrough.',
+    distinctnessNote: 'White circles f7-f6-g6-f7 while Black returns d7-e8-d7. Pushing c4 immediately draws; the king circuit preserves the win.',
+    startFen: '8/3k1K2/8/8/8/1pP5/1P6/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kc6', 'Kb8', 'Kb6', 'Kc8', 'Kc6', 'Kd8', 'Kb7', 'Kd7', 'c6+', 'Kd6', 'c7', 'Kd7', 'c8=Q'],
-    wrongTries: ['Ke7', 'Ke6', 'Ke5', 'Kd5', 'c6'],
+    sanMoves: ['Kf6', 'Ke8', 'Kg6', 'Kd7', 'Kf7', 'Kc7', 'Ke6', 'Kb6', 'Kd5', 'Ka5', 'c4', 'Kb6', 'c5+', 'Ka5', 'c6', 'Ka6', 'c7', 'Kb7', 'c8=Q+'],
+    wrongTries: ['c4'],
   },
   {
     id: 'level-6-triangulation-vs-opposition',
-    name: 'Level 6 — Triangulation vs Opposition',
-    techniqueSummary: 'Facing the defending king down (plain opposition) is not enough by itself here — only actively trading the move away with a detour wins.',
-    distinctnessNote: 'Same shape translated to the f-file (king e6/pawn f5/king f8). This is the course\'s deliberate contrast against Opposition and Key Squares, the same way Outflanking\'s Level 7 named its own distinction from this course: the first move puts the kings in textbook opposition (two apart, same file), but verifyWrongTriesFail confirms every non-triangulating try (d7, e5, d5, d6, and pushing f6) only draws — opposition alone never converts into the win without the active detour, which the text states in plain language.',
-    startFen: '5k2/8/4K3/5P2/8/8/8/8 w - - 0 1',
+    name: 'Level 6 — Triangulation and Opposition',
+    techniqueSummary: 'Use triangulation to reach the same king placement with the opposition transferred to the defender.',
+    distinctnessNote: 'White circles g5-g4-h5-g5 while Black returns e5-d6-e5. The circuit changes who must give way; d4+ immediately draws.',
+    startFen: '8/7p/7P/4k1K1/8/3P4/8/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kf6', 'Kg8', 'Kg6', 'Kf8', 'Kf6', 'Ke8', 'Kg7', 'Ke7', 'f6+', 'Ke6', 'f7', 'Ke7', 'f8=Q'],
-    wrongTries: ['Kd7', 'Ke5', 'Kd5', 'Kd6', 'f6'],
+    sanMoves: ['Kg4', 'Kd6', 'Kh5', 'Ke5', 'Kg5', 'Ke6', 'd4', 'Kd5', 'Kf6', 'Kc4', 'Kg7', 'Kb3', 'd5', 'Ka2', 'd6', 'Ka1', 'd7', 'Kb1', 'd8=Q'],
+    wrongTries: ['d4+'],
   },
   {
     id: 'level-7-hidden-triangulation',
     name: 'Level 7 — Hidden Triangulation',
-    techniqueSummary: 'The same tempo-losing idea still decides the result, even once the board looks like an ordinary, less symmetric ending.',
-    distinctnessNote: 'Level 2\'s exact king-and-pawn shape (d-file), but with one extra, permanently frozen pawn pair on h2/h3 (mutually blocked head-on — neither can ever push, and neither has a legal capture, so the extra men can never enter play) so the position no longer reads as an obviously bare triangulation diagram. verifySpecs confirms the tablebase still calls this a win with the identical wrongTries (Kf7, Kf6, Kf5, Ke5, d6) drawing exactly as in the bare version — the frozen pawns genuinely change nothing, proving the hidden geometry does not alter the underlying mechanism. No coachText anywhere in this level telegraphs "triangulation" before the return happens.',
-    startFen: '3k4/8/4K3/3P4/8/7p/7P/8 w - - 0 1',
+    techniqueSummary: 'Find the tempo circuit inside a busier pawn ending before calculating the pawn race.',
+    distinctnessNote: 'White circles f6-f7-g7-f6 while Black returns c7-c8-c7. Both immediate pawn pushes draw, making the quiet king circuit essential.',
+    startFen: '8/2kp4/5K2/8/8/2P1P3/8/8 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Kd6', 'Kc8', 'Kc6', 'Kd8', 'Kd6', 'Ke8', 'Kc7', 'Ke7', 'd6+', 'Ke6', 'd7', 'Ke7', 'd8=Q'],
-    wrongTries: ['Kf7', 'Kf6', 'Kf5', 'Ke5', 'd6'],
+    sanMoves: ['Kf7', 'Kc8', 'Kg7', 'Kc7', 'Kf6', 'Kd8', 'c4', 'd6', 'e4', 'd5', 'exd5', 'Kd7', 'c5', 'Ke8', 'c6', 'Kd8', 'd6', 'Ke8', 'c7', 'Kd7', 'c8=Q+'],
+    wrongTries: ['e4', 'c4'],
   },
   {
     id: 'level-8-final-test-white-to-move-and-win',
     name: 'Level 8 — Final Test: White to Move and Win',
-    techniqueSummary: 'White to move and win.',
-    distinctnessNote: 'The capstone: Level 3\'s exact king-and-pawn shape (e-file), with the same kind of frozen decoy pawn pair as Level 7 (a2/a3 this time, so it is not a literal repeat of Level 7\'s own board) and absolutely no hint anywhere in the coachText — before the triangulating move itself — that triangulation, a return square, or a plan are even in play, per the brief. verifySpecs confirms the tablebase verdict and every wrongTry (c7, d5, c5, c6, and pushing e6) are unchanged from Level 3\'s bare version.',
-    startFen: '4k3/8/3K4/4P3/8/p7/P7/8 w - - 0 1',
+    techniqueSummary: 'Identify the circuit, transfer the move, and convert the resulting pawn ending.',
+    distinctnessNote: 'White circles f2-e2-f1-e1 while Black returns c1-b1-c1. The final level hides the circuit in a distant king-and-pawn race; f4 immediately draws.',
+    startFen: '8/8/8/5p2/8/8/5P2/2k1K3 w - - 0 1',
     expectedResult: 'win',
-    sanMoves: ['Ke6', 'Kf8', 'Kf6', 'Ke8', 'Ke6', 'Kd8', 'Kf7', 'Kd7', 'e6+', 'Kd6', 'e7', 'Kd7', 'e8=Q'],
-    wrongTries: ['Kc7', 'Kd5', 'Kc5', 'Kc6', 'e6'],
+    sanMoves: ['Ke2', 'Kb1', 'Kf1', 'Kc1', 'Ke1', 'Kc2', 'Ke2', 'f4', 'Kf3', 'Kc3', 'Kxf4', 'Kb2', 'f3', 'Ka1', 'Kf5', 'Kb1', 'f4', 'Ka1', 'Ke4', 'Kb1', 'f5', 'Ka1', 'f6', 'Kb1', 'f7', 'Kc1', 'f8=Q'],
+    wrongTries: ['f4'],
   },
 ];
 
@@ -183,7 +174,7 @@ async function buildLine(spec, log) {
   // hand-picked SAN list.
   const returnPlies = triangulationReturnPlies({ mainLine: steps.map((s) => ({ ...s, mover: s.mover, moveUci: s.uci })) });
   if (returnPlies.size === 0) {
-    throw new Error(`${spec.id}: built line does not contain a genuine triangulation (king return to an exact earlier square, pawn unchanged) — this course only ships lines that need one`);
+    throw new Error(`${spec.id}: built line does not contain a genuine three-square triangulation that repeats the placement with Black to move`);
   }
   log(`  genuine triangulation confirmed at ply ${[...returnPlies].join(', ')}`);
 
@@ -245,6 +236,20 @@ async function main() {
   // triangulate-ply coachText below is required to name the return square.
   applyTriangulationPedagogy(course);
   generateTriangulationCoachText(course);
+
+  const completionTexts = [
+    ['That’s triangulation.', 'The King used three squares to repeat the position with Black to move.', 'Keep the position, change the turn.'],
+    ['The direct push had to wait.', 'Triangulation forced the defending King away before the passer advanced.', 'Change the move order, then push.'],
+    ['Triangulation created zugzwang.', 'Black received the same position but could no longer pass the move back.', 'Same squares, wrong turn for the defender.'],
+    ['You found the three-square route.', 'A real triangle uses three distinct King squares and returns to the starting point.', 'Leave, turn, return.'],
+    ['Prepare before you break.', 'The King circuit improved the move order before White changed the pawn structure.', 'Triangulate first, push second.'],
+    ['Triangulation transferred the opposition.', 'Repeating the placement with Black to move forced the defending King to give way.', 'When the setup is right, change whose turn it is.'],
+    ['The pattern still works in a busier ending.', 'Find the King circuit before calculating every pawn exchange.', 'Fix the move order, then create the passers.'],
+    ['Triangulation complete.', 'Use a three-square King circuit when the position would work if only the opponent had the move.', 'Keep the position, hand over the turn, then convert.'],
+  ];
+  course.lines.forEach((line, index) => {
+    line.completionText = completionTexts[index].join('\n\n');
+  });
 
   const outPath = 'static/courses/triangulation.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);

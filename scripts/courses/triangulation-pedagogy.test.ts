@@ -51,7 +51,7 @@ describe('Triangulation pedagogy', () => {
     }
   });
 
-  it('independently re-verifies every triangulate checkpoint against the board: the king returns to the exact square it stood on two White moves earlier, pawn unchanged throughout', () => {
+  it('independently re-verifies every checkpoint as a genuine three-square circuit that repeats the placement with Black to move', () => {
     let triangulateCount = 0;
     for (const line of course.lines) {
       const whiteSteps = line.mainLine.filter((step) => step.mover === 'white');
@@ -59,26 +59,23 @@ describe('Triangulation pedagogy', () => {
         if (step.checkpointId !== 'triangulate') return;
         triangulateCount += 1;
         expect(index, `${line.id} ply ${step.ply}`).toBeGreaterThanOrEqual(2);
+        const endIndex = line.mainLine.indexOf(step);
+        const sequence = line.mainLine.slice(endIndex - 4, endIndex + 1);
+        expect(sequence.map((candidate) => candidate.mover), line.id).toEqual(['white', 'black', 'white', 'black', 'white']);
+        expect(sequence[0].fenBefore.split(' ')[0], `${line.id} repeats its piece placement`)
+          .toBe(sequence[4].fenAfter.split(' ')[0]);
 
-        const twoAgo = whiteSteps[index - 2];
-        const oneAgo = whiteSteps[index - 1];
-
-        // The king actually moved on this ply and on the one before it.
-        const kingMovedThisPly = pieceSquare(step.fenBefore, 'k', 'w') !== pieceSquare(step.fenAfter, 'k', 'w');
-        const kingMovedPriorPly = pieceSquare(oneAgo.fenBefore, 'k', 'w') !== pieceSquare(oneAgo.fenAfter, 'k', 'w');
-        expect(kingMovedThisPly, `${line.id} ply ${step.ply} must be a king move`).toBe(true);
-        expect(kingMovedPriorPly, `${line.id} ply ${step.ply} previous learner move must be a king move`).toBe(true);
-
-        // Home square: where the king stood two White moves ago, i.e. before
-        // it set off on the two-move detour.
-        expect(pieceSquare(step.fenAfter, 'k', 'w'), `${line.id} ply ${step.ply} king returns home`)
-          .toBe(pieceSquare(twoAgo.fenAfter, 'k', 'w'));
-        // It genuinely left — the detour square differs from home.
-        expect(pieceSquare(oneAgo.fenAfter, 'k', 'w'), `${line.id} ply ${step.ply} detour square differs from home`)
-          .not.toBe(pieceSquare(twoAgo.fenAfter, 'k', 'w'));
-        // The pawn never moved during the two-move loop.
-        expect(pieceSquare(step.fenAfter, 'p', 'w'), `${line.id} ply ${step.ply} pawn unchanged`)
-          .toBe(pieceSquare(twoAgo.fenAfter, 'p', 'w'));
+        const whiteSquares = [
+          pieceSquare(sequence[0].fenBefore, 'k', 'w'),
+          pieceSquare(sequence[0].fenAfter, 'k', 'w'),
+          pieceSquare(sequence[2].fenAfter, 'k', 'w'),
+        ];
+        expect(new Set(whiteSquares).size, `${line.id} uses three distinct White king squares`).toBe(3);
+        expect(pieceSquare(sequence[4].fenAfter, 'k', 'w'), `${line.id} White king returns home`).toBe(whiteSquares[0]);
+        expect(pieceSquare(sequence[1].fenAfter, 'k', 'b'), `${line.id} Black king leaves its square`)
+          .not.toBe(pieceSquare(sequence[0].fenBefore, 'k', 'b'));
+        expect(pieceSquare(sequence[3].fenAfter, 'k', 'b'), `${line.id} Black king returns home`)
+          .toBe(pieceSquare(sequence[0].fenBefore, 'k', 'b'));
       });
     }
     // The course is supposed to actually teach this trick somewhere.
@@ -108,12 +105,9 @@ describe('Triangulation pedagogy', () => {
       whiteSteps.forEach((step, index) => {
         if (step.checkpointId !== 'triangulate') return;
         triangulateCount += 1;
-        // Independently recompute the home square the same way
-        // triangulationPedagogy.mjs's detector does, without trusting
-        // checkpointId's label or the prose itself.
-        const twoAgo = whiteSteps[index - 2];
         const home = pieceSquare(step.fenAfter, 'k', 'w');
-        const homeBefore = pieceSquare(twoAgo.fenAfter, 'k', 'w');
+        const endIndex = line.mainLine.indexOf(step);
+        const homeBefore = pieceSquare(line.mainLine[endIndex - 4].fenBefore, 'k', 'w');
         expect(home, `${line.id} ply ${step.ply} return square sanity`).toBe(homeBefore);
         expect(step.coachText ?? '', `${line.id} ply ${step.ply} coachText must name ${home}`).toContain(
           home as string,

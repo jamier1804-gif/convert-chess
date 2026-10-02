@@ -263,8 +263,12 @@ describe('lessonVisuals', () => {
     });
   });
 
-  it('does not add a generic arrow or enemy-king highlight without a verified concept', () => {
-    expect(lessonVisuals('triangulation', line(), 0, 0)).toBeNull();
+  it('shows the move arrow on ordinary triangulation-course moves without inventing a highlight', () => {
+    expect(lessonVisuals('triangulation', line(), 0, 0)).toEqual({
+      arrows: [{ orig: 'b5', dest: 'b6', brush: 'g' }],
+      squares: [],
+      note: '',
+    });
   });
 
   it('shows the verified mating corner and controlled king-neighbour squares throughout bishop-and-knight lessons', () => {
@@ -340,7 +344,10 @@ describe('lessonVisuals', () => {
         const visual = lessonVisuals('triangulation', lesson, stepIndex, lineIndex);
 
         if (step.checkpointId !== 'triangulate') {
-          expect(visual, `${lesson.id} ply ${step.ply}`).toBeNull();
+          expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
+            { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
+          ]);
+          expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([]);
           continue;
         }
         triangulateStepsSeen += 1;
@@ -354,20 +361,20 @@ describe('lessonVisuals', () => {
         ]);
 
         // Mechanically re-derive the claim instead of trusting checkpointId:
-        // the king must actually land back on a square it stood on two
-        // White moves earlier, with the pawn on the same square throughout.
-        const whiteSteps = lesson.mainLine.filter((candidate) => candidate.mover === 'white');
-        const index = whiteSteps.indexOf(step);
-        expect(index, `${lesson.id} ply ${step.ply}`).toBeGreaterThanOrEqual(2);
+        // five king plies repeat the entire placement, but with Black to move.
         const kingSquare = (fen: string, color: 'w' | 'b') =>
           new Chess(fen).board().flat().find((piece) => piece?.type === 'k' && piece.color === color)?.square;
-        const pawnSquare = (fen: string) =>
-          new Chess(fen).board().flat().find((piece) => piece?.type === 'p' && piece.color === 'w')?.square;
-        const twoAgo = whiteSteps[index - 2];
-        const oneAgo = whiteSteps[index - 1];
-        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} returns home`).toBe(kingSquare(twoAgo.fenAfter, 'w'));
-        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} ply ${step.ply} actually left`).not.toBe(kingSquare(oneAgo.fenAfter, 'w'));
-        expect(pawnSquare(step.fenAfter), `${lesson.id} ply ${step.ply} pawn unchanged`).toBe(pawnSquare(twoAgo.fenAfter));
+        const endIndex = lesson.mainLine.indexOf(step);
+        const sequence = lesson.mainLine.slice(endIndex - 4, endIndex + 1);
+        expect(sequence.map((candidate) => candidate.mover), lesson.id).toEqual(['white', 'black', 'white', 'black', 'white']);
+        expect(sequence[0].fenBefore.split(' ')[0], `${lesson.id} repeats the placement`).toBe(sequence[4].fenAfter.split(' ')[0]);
+        const route = [
+          kingSquare(sequence[0].fenBefore, 'w'),
+          kingSquare(sequence[0].fenAfter, 'w'),
+          kingSquare(sequence[2].fenAfter, 'w'),
+        ];
+        expect(new Set(route).size, `${lesson.id} uses three White king squares`).toBe(3);
+        expect(kingSquare(step.fenAfter, 'w'), `${lesson.id} returns home`).toBe(route[0]);
       }
     }
     // Sanity check the fixture actually exercises the overlay at least once

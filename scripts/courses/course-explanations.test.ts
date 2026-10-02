@@ -94,10 +94,9 @@ describe('course explanation facts', () => {
   }, 15_000);
 
   it('introduces every course in its first level', () => {
-    // opposition-key-squares intentionally drops the "Welcome to..." framing
-    // in its rewritten opening line — a deliberate content choice, not an
-    // oversight.
-    const exempt = new Set(['opposition-key-squares', 'square-of-the-pawn']);
+    // These rewritten courses intentionally open on the position and concept
+    // instead of using a generic "Welcome to..." sentence.
+    const exempt = new Set(['opposition-key-squares', 'square-of-the-pawn', 'triangulation']);
     for (const course of courses) {
       if (exempt.has(course.id)) continue;
       const opening = course.lines[0]?.mainLine.find((step) => step.mover === 'white');

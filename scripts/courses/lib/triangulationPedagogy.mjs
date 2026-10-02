@@ -1,14 +1,10 @@
 import { Chess } from 'chess.js';
 
-// Triangulation is K+P vs K: every line's real technique is one of two
-// shapes. Some lines genuinely need the king to burn a tempo (walk away
-// from a square and return to it two king-moves later, pawn unchanged,
-// handing Black the move in a position that was previously White's to
-// move in). Others resolve without ever needing that trick — the king
-// just improves and the pawn walks in. Which shape a given line is is NOT
-// assumed here; it is detected per-ply from the actual played moves, the
-// same way lucenaPedagogy.mjs derives its phases from board state rather
-// than a hardcoded per-line lookup.
+// A genuine triangulation is a three-move king circuit. White's king visits
+// two other squares and returns home while Black's king leaves its own square
+// and returns. The piece placement is therefore identical after five plies,
+// but the move has passed from White to Black. Detect that exact board-state
+// change rather than treating a two-square out-and-back as triangulation.
 export const TRIANGULATION_CHECKPOINTS = [
   { id: 'approach', label: '1 · Improve the king', order: 1 },
   { id: 'triangulate', label: '2 · Lose the tempo', order: 2 },
@@ -36,32 +32,30 @@ function playedMove(step) {
   return move;
 }
 
-// Returns the ply of every White move that completes a real triangulation:
-// the king returns to the exact square it stood on two White moves earlier
-// (i.e. it left that square on the immediately preceding White move, took
-// one detour square, and came straight back), with White's pawn on the
-// same square throughout the whole three-ply loop. This is the mechanical,
-// checkable definition of "losing a tempo on purpose" — not a guess, and
-// not read from the prose.
 export function triangulationReturnPlies(line) {
-  const whiteSteps = line.mainLine.filter((step) => step.mover === 'white');
-  const kingAfter = [];
-  const pawnAfter = [];
-  const pieceMoved = [];
-  for (const step of whiteSteps) {
-    const move = playedMove(step);
-    const after = new Chess(step.fenAfter);
-    kingAfter.push(findPiece(after, 'k', 'w'));
-    pawnAfter.push(findPiece(after, 'p', 'w'));
-    pieceMoved.push(move.piece);
-  }
   const returns = new Set();
-  for (let i = 2; i < whiteSteps.length; i += 1) {
-    const isKingLoop = pieceMoved[i] === 'k' && pieceMoved[i - 1] === 'k';
-    const returnsHome = kingAfter[i] === kingAfter[i - 2] && kingAfter[i] !== kingAfter[i - 1];
-    const pawnUnchanged = pawnAfter[i] === pawnAfter[i - 2] && pawnAfter[i - 1] === pawnAfter[i - 2];
-    if (isKingLoop && returnsHome && pawnUnchanged) {
-      returns.add(whiteSteps[i].ply);
+  for (let i = 0; i + 4 < line.mainLine.length; i += 1) {
+    const sequence = line.mainLine.slice(i, i + 5);
+    if (sequence.map((step) => step.mover).join(',') !== 'white,black,white,black,white') continue;
+    if (!sequence.every((step) => playedMove(step).piece === 'k')) continue;
+
+    const start = new Chess(sequence[0].fenBefore);
+    const afterFirst = new Chess(sequence[0].fenAfter);
+    const afterSecond = new Chess(sequence[2].fenAfter);
+    const finish = new Chess(sequence[4].fenAfter);
+    const whiteRoute = [
+      findPiece(start, 'k', 'w'),
+      findPiece(afterFirst, 'k', 'w'),
+      findPiece(afterSecond, 'k', 'w'),
+    ];
+    const blackStart = findPiece(start, 'k', 'b');
+    const blackDetour = findPiece(new Chess(sequence[1].fenAfter), 'k', 'b');
+    const samePlacement = sequence[0].fenBefore.split(' ')[0] === sequence[4].fenAfter.split(' ')[0];
+    const threeWhiteSquares = new Set(whiteRoute).size === 3;
+    const blackActuallyWaited = blackStart !== blackDetour;
+
+    if (samePlacement && threeWhiteSquares && blackActuallyWaited) {
+      returns.add(sequence[4].ply);
     }
   }
   return returns;

@@ -19,11 +19,9 @@ import { Chess } from 'chess.js';
 // regardless of context), and the word "tablebase" never appears anywhere a
 // learner can read it.
 //
-// Level 1's opening move defines "triangulation" (leaving a square and
-// walking back to it, on purpose, to hand the opponent the move) from
-// scratch for a first-time learner, per the house style rule that Level 1
-// must introduce new vocabulary, not just use it. Level 3 additionally
-// names "zugzwang" in plain terms, per the curriculum brief. Level 6 states
+// Level 1 lets the learner see the detour before naming what it achieved:
+// leave the useful square, return to it, and hand the opponent the move.
+// Level 3 additionally names "zugzwang" in plain terms. Level 6 states
 // the opposition-vs-triangulation distinction explicitly, the same way
 // Outflanking's Level 7 named its own distinction from this course. Level 8
 // (the final test) never mentions triangulation, a return square, or a
@@ -39,119 +37,109 @@ function playedMove(step) {
   return move;
 }
 
-// One entry per level, one string per White decision (7 per level), in
+// One entry per level, one string per White decision, in
 // order. No "Play <SAN>." suffix here — that's appended automatically from
 // the actual played move, so the text can never drift out of sync with the
 // real SAN.
 const LEVEL_TEXTS = [
   // Level 1 — What Triangulation Is
   [
-    'Welcome to Triangulation. Here White\'s king and pawn face a lone king with nothing else on the board. The trick ' +
-    'this course teaches: sometimes your king has to step away from a good square and walk right back to it, just to ' +
-    'hand your opponent the move instead of taking it yourself. Watch for that on move three. For now, step closer.',
-    'Black\'s king inches to a8, guarding its corner. Step further to a6 — a strange-looking detour, but necessary ' +
-    'preparation.',
-    'Black shuffled back to b8, so return to b6 — the exact square the king stood on two moves ago. Nothing on the ' +
-    'board has changed except one thing: it\'s now Black who must move first.',
-    'With the king denied a safe waiting move, Black\'s king slid to c8. Slip around to a7, keeping the pawn\'s path ' +
-    'clear while the king box tightens.',
-    'Black\'s king came to c7 to watch the pawn. Push it to b6 — a check that gains a tempo while clearing the way ' +
-    'forward.',
-    'Black\'s king chases to c6, but it\'s too late to catch this pawn. March it on to b7.',
-    'The queening square stands empty and Black\'s king is two moves too slow.',
+    'Black’s King can hold the c-pawn if White pushes immediately.\n\nMove the King to e5 instead, starting a three-square route while both pawns stay fixed.',
+    'Black steps away from the pawns but can return to e7.\n\nContinue to e4, using a second King square without changing the pawn position.',
+    'Black has returned to e7.\n\nCome back to d5: the pieces occupy their original squares, but now Black must move.',
+    'Black is forced away from e7, so the c-pawn finally has a clear race.\n\nAdvance it now while the defending King is out of position.',
+    'Black starts a counter-race with the a-pawn.\n\nFix it on a6 with a5, leaving the c-pawn free to promote first.',
+    'Black’s King cannot reach c8 in time.\n\nPromote with check and finish the conversion.',
   ],
   // Level 2 — Why the Direct Route Fails
   [
-    'The fastest-looking plan is to march the king straight toward Black\'s king — but e5, f5, f6, and f7 all draw ' +
-    'here. So does pushing the pawn to d6 immediately. The only move that keeps the win looks slower: step toward ' +
-    'the pawn\'s own file instead.',
-    'Black\'s king slid to c8 to shadow the pawn. Detour further, to c6 — it looks like giving ground, but it sets ' +
-    'up the return that actually wins.',
-    'Black came back to d8, repeating its earlier move. Return to d6 — the exact square from two moves ago — and ' +
-    'now it is Black, not White, who has run out of useful waiting moves.',
-    'Black slides to e8, giving up on the queenside. Step to c7 and start shepherding the pawn home.',
-    'Black\'s king edges back to e7. Push to d6 with check — the pawn is finally free to run.',
-    'Black\'s king steps to e6, hoping to catch the pawn from behind. It can\'t — advance to d7.',
-    'Black\'s king reaches e7 a full move too late.',
+    'Pushing either pawn now only draws because Black’s King can contain them.\n\nBegin with Kf3, keeping the pawns fixed while the King starts a three-square circuit.',
+    'Black heads toward a5.\n\nStep to g3 instead of reacting to that pawn attack; the e-pawn will become the real passer.',
+    'Black returns to d3.\n\nReturn to f2 and the placement is unchanged, but Black now has the move and must leave its ideal square.',
+    'Black attacks the a-pawn from c4.\n\nNow push e4, creating the passer only after the King has been displaced.',
+    'Black continues toward a5, but the e-pawn is already moving.\n\nKeep the important race going with e5.',
+    'Black captures the a-pawn, but that pawn was only a distraction.\n\nAdvance e6; the defending King is too far from the promotion file.',
+    'The e-pawn is protected by its King and only two steps from promotion.\n\nPush to e7 before Black can approach the file.',
+    'Black reaches c7, but it cannot stop a pawn promoting on e8.\n\nFinish the race now.',
   ],
   // Level 3 — Create Zugzwang
   [
-    'Black\'s king already blocks every direct path, and simply marching toward it — say to c7, d5, c5, or c6 — only ' +
-    'draws, and so does pushing the pawn to e6 right away. The winning idea is to force Black into what\'s called ' +
-    'zugzwang: a spot where being forced to move is actually bad for you. Step to e6 to begin.',
-    'Black slides to f8. Continue the detour to f6 — not yet the return, just clearing the way for it.',
-    'Black comes back to e8. Return to e6, the square from two moves back — this is the zugzwang moment: Black must ' +
-    'move, and every reply gives ground.',
-    'Black tries the other side, d8. Slip around to f7 and start walking the pawn home.',
-    'Black\'s king reaches d7 to watch the pawn. Push to e6 with check, freeing the pawn\'s path.',
-    'Black\'s king comes to d6, too far away to help now. Advance to e7.',
-    'Black\'s king arrives at d7 one move short.',
+    'The h-pawn is close to promotion, but Black’s King controls the route.\n\nStart with Kg8, preserving both pawns while beginning the King circuit.',
+    'Black stays near h6 and waits for the pawn to advance.\n\nMove to h8 instead, completing the second side of the triangle.',
+    'Black returns to f6.\n\nReturn to h7 and the same placement has become Black’s turn: that is the zugzwang triangulation creates.',
+    'Black must step away from the h-pawn.\n\nUse the spare d-pawn now, gaining space while Black can no longer hold the same defensive setup.',
+    'Black approaches the centre, so the King must support the h-pawn directly.\n\nMove to g6 and keep control of h7.',
+    'Black chases from d5, but it is outside the h-pawn’s square.\n\nPush h7 with the promotion square protected.',
+    'Black cannot reach h8 or capture the pawn.\n\nPromote and complete the win.',
   ],
   // Level 4 — Find the Three-Square Route
   [
-    'Several king moves look similar here — e7, f5, e5, and e6 all seem like reasonable ways to improve the king, ' +
-    'but each one only draws. Only one square actually starts the three-square route that wins: g6.',
-    'Black tucked into the corner at h8. Of the king moves available, h5 and f5 both look plausible but only draw — ' +
-    'continue the route with h6 instead.',
-    'Black comes back to g8. Complete the route by returning to g6 — the same square as two moves ago, but now with ' +
-    'Black to move.',
-    'Black tries the other side, f8. Slip to h7 and begin escorting the pawn up the board.',
-    'Black\'s king reaches f7 to watch the pawn closely. Push to g6 with check, and the path opens.',
-    'Black\'s king lands on f6, a full file away from where it needs to be. Advance to g7.',
-    'Black\'s king reaches f7 too late to matter.',
+    'The Kings are close and an immediate d5 lets Black hold the centre.\n\nStart the circuit with Kf3, keeping both White pawns on their current squares.',
+    'Black moves to g6 and keeps contact with f5.\n\nUse g2 as the second corner of the triangle rather than pushing a pawn.',
+    'Black returns to f5.\n\nReturn to g3; the board placement is the same, but Black must move and release its central hold.',
+    'Black gives way to e4.\n\nMeet it with Kg4, keeping the King active before deciding which pawn should advance.',
+    'Black pushes d6 and challenges White’s d-pawn.\n\nLock that side with d5 so the f-pawn can become the outside passer.',
+    'Black attacks the fixed d-pawn.\n\nPush f5 and create distance between the passer and the defending King.',
+    'Black heads toward the queenside pawn.\n\nAdvance f6; the King cannot catch both pawns from c2.',
+    'The f-pawn is two steps from promotion and Black is still far away.\n\nContinue with f7.',
+    'Black has no route back to the promotion square.\n\nQueen the pawn on f8.',
   ],
   // Level 5 — Triangulation Before the Pawn Push
   [
-    'It\'s tempting to just push the pawn forward right away — but that only draws; Black\'s king would simply meet ' +
-    'it head-on. The king needs to reposition first.',
-    'Black slides to b8. Detour to b6 — this looks like wasted time, but it sets up the return that actually forces ' +
-    'the win.',
-    'Black returns to c8, repeating its earlier move. Return to c6 as well — the exact square from two moves back — ' +
-    'and now Black has no useful waiting move left.',
-    'Black tries d8 instead. Step to b7 and start walking the pawn forward safely.',
-    'Black\'s king reaches d7 to keep watch. Now push the pawn — to c6, with check. This is the moment the earlier ' +
-    'patience pays off.',
-    'Black\'s king lands on d6, too far to interfere. Advance to c7.',
-    'Black\'s king reaches d7 one move too slow.',
+    'The queenside pawns are blocked, and c4 immediately allows Black to hold them.\n\nBegin with Kf6, using the King to change the move order first.',
+    'Black waits on e8 and keeps the same route toward the queenside.\n\nContinue the triangle with Kg6 while the pawns remain fixed.',
+    'Black returns to d7.\n\nCome back to f7, repeating the placement with Black to move and forcing the defending King toward the pawns.',
+    'Black approaches from c7.\n\nCentralise with Ke6 so the King can support the coming pawn break.',
+    'Black continues to b6 and attacks the pawn chain.\n\nMove to d5, taking the opposition and protecting c4.',
+    'Black is driven to a5.\n\nOnly now play c4, creating a passed pawn after the King has reached its supporting square.',
+    'Black stays in front of the passer.\n\nPush c5 with check, forcing another King move and gaining a rank.',
+    'Black retreats to a5 and can no longer reach the c-file.\n\nAdvance to c6 with the King still supporting the pawn.',
+    'The pawn is one step from the seventh rank and Black remains cut off.\n\nPush c7.',
+    'Black reaches b7, but c8 is protected and cannot be occupied.\n\nPromote with check.',
   ],
   // Level 6 — Triangulation vs Opposition
   [
-    'Stepping to f6 puts the kings in plain opposition — facing off, two squares apart. But opposition alone isn\'t ' +
-    'enough here: Black just sidesteps, and merely returning to f6 later would still leave White to move. Winning ' +
-    'this needs an active detour that changes whose move it is.',
-    'Black slides to g8, breaking the face-off. Step away to g6 — this gives up the direct opposition on purpose, ' +
-    'which is exactly the point.',
-    'Black comes back to f8, re-forming the same opposition as before. Return to f6 — but this time it is Black who ' +
-    'must move next. That\'s triangulation succeeding where plain opposition couldn\'t.',
-    'Black tries e8 instead. Step to g7 and begin escorting the pawn.',
-    'Black\'s king reaches e7 to watch closely. Push to f6 with check.',
-    'Black\'s king lands on e6, a file away from where it\'s needed. Advance to f7.',
-    'Black\'s king reaches e7 too late.',
+    'Black’s King blocks the centre, and an immediate pawn push gives away the win.\n\nStart with Kg4, beginning a King circuit before changing the pawn structure.',
+    'Black moves to d6 and keeps the opposition route available.\n\nStep to h5, using the edge square as the second corner of the triangle.',
+    'Black returns to e5.\n\nReturn to g5 and the opposition has changed hands: the same placement now leaves Black to move.',
+    'Black must give ground to e6.\n\nAdvance d4 now that the defending King has been pushed away from its best square.',
+    'Black attacks the d-pawn from d5.\n\nMove to f6, keeping the h-pawn protected while the King crosses toward it.',
+    'Black heads for the queenside.\n\nStep to g7, staying beside the h-pawn and leaving Black unable to cover both wings.',
+    'Black continues toward d3, so the central pawn can run.\n\nPush d5 and create a second promotion threat.',
+    'Black reaches a2 but is far outside the d-pawn’s square.\n\nAdvance to d6.',
+    'The defending King is trapped on the back rank.\n\nPush d7, leaving promotion unavoidable.',
+    'Black reaches b1 but cannot approach d8 in one move.\n\nPromote the d-pawn.',
   ],
   // Level 7 — Hidden Triangulation
   [
-    'The pawns on h2 and h3 are locked solid and will never move — the real action is on the other side of the ' +
-    'board, and it looks like an ordinary king-and-pawn race at first glance. Start by heading toward the pawn\'s ' +
-    'file.',
-    'Black\'s king meets the advance at c8. Keep going — step to c6.',
-    'Black slides back to d8. Return to d6, the square from two moves ago — and suddenly Black is the one with no ' +
-    'good waiting move.',
-    'Black gives up the file and tries e8. Step to c7 and start escorting the pawn.',
-    'Black\'s king reaches e7. Push to d6 with check.',
-    'Black\'s king lands on e6, too far away now. Advance to d7.',
-    'The frozen pawns on h2 and h3 never mattered — this queen does.',
+    'Both White pawns look ready to advance, but either immediate push only draws.\n\nStart with Kf7, keeping the pawn structure unchanged while the King begins its circuit.',
+    'Black stays near the queenside pawns from c8.\n\nMove to g7 and complete the second side of the triangle.',
+    'Black returns to c7.\n\nCome back to f6, repeating the placement with Black to move and forcing its King away.',
+    'Black retreats to d8.\n\nAdvance c4 first, gaining space before Black can blockade the connected pawns.',
+    'Black challenges the centre with d6.\n\nAnswer with e4, preparing to exchange Black’s pawn and create connected passers.',
+    'Black pushes d5 and fixes the centre.\n\nCapture with exd5, removing the only pawn that can stop both White passers.',
+    'Black approaches the connected pawns.\n\nPush c5 before the King can establish a blockade on c6.',
+    'Black moves to e8 and attacks the advanced pawn from the side.\n\nContinue with c6, using the d5-pawn to control e6.',
+    'Black returns to d8 and blocks the c-pawn’s direct path.\n\nAdvance d6, using the second passer to drive the King back.',
+    'Black must return to e8 to watch d7.\n\nPush c7, placing a pawn one step from promotion.',
+    'Black reaches d7 but cannot capture c7 because the pawn is protected.\n\nPromote on c8 with check.',
   ],
   // Level 8 — Final Test: White to Move and Win
   [
-    'White to move. Nothing in this position is labelled for you — work out the plan yourself, starting with a king ' +
-    'move.',
-    'Black answers with f8. Keep going — step to f6.',
-    'Black returns to e8. Come back to e6 as well — the same square as two moves ago, and now it\'s Black who has ' +
-    'run out of moves that don\'t give ground.',
-    'Black tries d8 instead. Step to f7.',
-    'Black\'s king reaches d7. Push to e6 with check.',
-    'Black\'s king lands on d6, out of range. Advance to e7.',
-    'Black\'s king arrives at d7 a move too late.',
+    'The Kings are far from the pawns, but pushing f4 immediately only draws.\n\nBegin with Ke2, keeping the pawn on f2 while changing which King must move first.',
+    'Black waits on b1.\n\nContinue to f1, the second corner of the King circuit.',
+    'Black returns to c1.\n\nCome back to e1 and the piece placement is unchanged, but Black must move away first.',
+    'Black gives ground to c2.\n\nFollow with Ke2, keeping the King close enough to meet the coming pawn push.',
+    'Black advances f4 and tries to fix White’s pawn.\n\nMove to f3, attacking the pawn before it can be supported.',
+    'Black approaches from c3, but the f4-pawn is undefended.\n\nCapture it and leave White with the only passer.',
+    'Black heads toward the remaining pawn.\n\nPush f3 while the White King blocks access from the fourth rank.',
+    'Black reaches the edge, so the King can improve before the pawn advances again.\n\nMove to f5 and keep control of e4 and e5.',
+    'Black returns to b1 but remains outside the pawn’s square.\n\nAdvance f4.',
+    'Black waits on a1.\n\nStep to e4, keeping the pawn protected and preventing the King from approaching through the centre.',
+    'Black returns to b1.\n\nPush f5 now that the King supports the pawn’s next two steps.',
+    'Black has no useful route from a1.\n\nAdvance f6 and keep the promotion race simple.',
+    'The pawn is two steps from promotion and Black is still cut off.\n\nPush f7.',
+    'Black reaches c1, but f8 is far beyond its reach.\n\nPromote and finish the final test.',
   ],
 ];
 
@@ -171,7 +159,7 @@ export function generateTriangulationCoachText(course) {
     }
     whiteSteps.forEach((step, index) => {
       const move = playedMove(step);
-      step.coachText = `${texts[index]} Play ${move.san}.`;
+      step.coachText = `${texts[index]}\n\nPlay ${move.san}.`;
     });
   });
 
