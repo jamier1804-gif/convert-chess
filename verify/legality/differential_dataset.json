@@ -147,6 +147,14 @@
 "reasons": [],
 "valid": true
 },
+"1k6/2R5/1K6/8/8/8/8/8 w - - 22 12": {
+"reasons": [],
+"valid": true
+},
+"1k6/2R5/2K5/8/8/8/8/8 b - - 19 10": {
+"reasons": [],
+"valid": true
+},
 "1k6/3Q4/1K6/8/8/8/8/8 w - - 16 9": {
 "reasons": [],
 "valid": true
@@ -171,6 +179,14 @@
 "reasons": [],
 "valid": true
 },
+"1k6/3R4/2K5/8/8/8/8/8 w - - 18 10": {
+"reasons": [],
+"valid": true
+},
+"1k6/3R4/8/3K4/8/8/8/8 b - - 15 8": {
+"reasons": [],
+"valid": true
+},
 "1k6/4B3/8/8/8/P7/8/K7 b - - 3 2": {
 "reasons": [],
 "valid": true
@@ -191,6 +207,10 @@
 "reasons": [],
 "valid": true
 },
+"1k6/8/1KR5/8/8/8/8/8 b - - 23 12": {
+"reasons": [],
+"valid": true
+},
 "1k6/8/2K5/P7/8/8/8/8 b - - 3 2": {
 "reasons": [],
 "valid": true
@@ -204,6 +224,10 @@
 "valid": true
 },
 "1k6/8/3K4/2P5/8/8/8/bB6 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
+"1k6/8/3R4/3K4/8/8/8/8 w - - 14 8": {
 "reasons": [],
 "valid": true
 },
@@ -484,6 +508,14 @@
 "valid": true
 },
 "2k5/2b5/2K5/8/2P1B3/8/8/8 b - - 9 5": {
+"reasons": [],
+"valid": true
+},
+"2k5/3R4/2K5/8/8/8/8/8 b - - 17 9": {
+"reasons": [],
+"valid": true
+},
+"2k5/3R4/8/3K4/8/8/8/8 w - - 16 9": {
 "reasons": [],
 "valid": true
 },
@@ -2902,15 +2934,11 @@
 "reasons": [],
 "valid": true
 },
+"8/1k6/3R4/2K5/8/8/8/8 b - - 11 6": {
+"reasons": [],
+"valid": true
+},
 "8/1k6/7P/8/8/8/8/K7 w - - 1 2": {
-"reasons": [],
-"valid": true
-},
-"8/1k6/7R/2K5/8/8/8/8 b - - 7 4": {
-"reasons": [],
-"valid": true
-},
-"8/1k6/7R/3K4/8/8/8/8 w - - 6 4": {
 "reasons": [],
 "valid": true
 },
@@ -2919,6 +2947,10 @@
 "valid": true
 },
 "8/1k6/8/2K5/P7/8/8/8 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
+"8/1k6/8/2KR4/8/8/8/8 w - - 10 6": {
 "reasons": [],
 "valid": true
 },
@@ -3384,6 +3416,14 @@
 "reasons": [],
 "valid": true
 },
+"8/2k5/3R4/2K5/8/8/8/8 w - - 12 7": {
+"reasons": [],
+"valid": true
+},
+"8/2k5/3R4/3K4/8/8/8/8 b - - 13 7": {
+"reasons": [],
+"valid": true
+},
 "8/2k5/4B3/P7/8/8/3K4/8 w - - 7 11": {
 "reasons": [],
 "valid": true
@@ -3400,10 +3440,6 @@
 "reasons": [],
 "valid": true
 },
-"8/2k5/7R/3K4/8/8/8/8 b - - 5 3": {
-"reasons": [],
-"valid": true
-},
 "8/2k5/8/1K6/1P6/8/8/8 b - - 4 3": {
 "reasons": [],
 "valid": true
@@ -3416,11 +3452,19 @@
 "reasons": [],
 "valid": true
 },
+"8/2k5/8/2KR4/8/8/8/8 b - - 9 5": {
+"reasons": [],
+"valid": true
+},
 "8/2k5/8/3K4/3P4/8/8/8 w - - 5 4": {
 "reasons": [],
 "valid": true
 },
 "8/2k5/8/3Q4/8/8/8/K7 b - - 3 2": {
+"reasons": [],
+"valid": true
+},
+"8/2k5/8/3R4/2K5/8/8/8 w - - 8 5": {
 "reasons": [],
 "valid": true
 },
@@ -3513,10 +3557,6 @@
 "valid": true
 },
 "8/2k5/P7/1Pp5/P7/2K5/8/8 w - - 1 5": {
-"reasons": [],
-"valid": true
-},
-"8/2k5/R7/3K4/8/8/8/8 w - - 4 3": {
 "reasons": [],
 "valid": true
 },
@@ -3877,14 +3917,6 @@
 "valid": true
 },
 "8/3k4/R7/1R6/8/8/8/7K w - - 6 4": {
-"reasons": [],
-"valid": true
-},
-"8/3k4/R7/3K4/8/8/8/8 b - - 3 2": {
-"reasons": [],
-"valid": true
-},
-"8/3k4/R7/8/3K4/8/8/8 w - - 2 2": {
 "reasons": [],
 "valid": true
 },
@@ -4636,14 +4668,6 @@
 "reasons": [],
 "valid": true
 },
-"8/6R1/8/k1K5/8/8/8/8 w - - 12 7": {
-"reasons": [],
-"valid": true
-},
-"8/6R1/k7/2K5/8/8/8/8 b - - 11 6": {
-"reasons": [],
-"valid": true
-},
 "8/6k1/1P6/2p5/1P6/3K4/8/8 b - - 0 2": {
 "reasons": [],
 "valid": true
@@ -4809,10 +4833,6 @@
 "valid": true
 },
 "8/7R/8/4p3/5k2/8/1r2K3/8 w - - 16 9": {
-"reasons": [],
-"valid": true
-},
-"8/7R/k7/2K5/8/8/8/8 w - - 10 6": {
 "reasons": [],
 "valid": true
 },
@@ -5180,6 +5200,14 @@
 "reasons": [],
 "valid": true
 },
+"8/8/1k6/3R4/3K4/8/8/8 b - - 5 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/1k6/3R4/4K3/8/8/8 w - - 4 3": {
+"reasons": [],
+"valid": true
+},
 "8/8/1k6/4P3/8/8/P6K/8 w - - 0 1": {
 "reasons": [],
 "valid": true
@@ -5428,7 +5456,23 @@
 "reasons": [],
 "valid": true
 },
+"8/8/2k5/3R4/2K5/8/8/8 b - - 7 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/2k5/3R4/3K4/8/8/8 w - - 6 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/2k5/3R4/4K3/8/8/8 b - - 3 2": {
+"reasons": [],
+"valid": true
+},
 "8/8/2k5/4K3/3P4/8/8/8 b - - 2 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/2k5/4R3/4K3/8/8/8 w - - 2 2": {
 "reasons": [],
 "valid": true
 },
@@ -5704,7 +5748,15 @@
 "reasons": [],
 "valid": true
 },
+"8/8/3k4/4R3/4K3/8/8/8 b - - 1 1": {
+"reasons": [],
+"valid": true
+},
 "8/8/3k4/5K2/8/4P3/8/8 b - - 2 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/3k4/5R2/4K3/8/8/8 w - - 0 1": {
 "reasons": [],
 "valid": true
 },
@@ -5733,10 +5785,6 @@
 "valid": true
 },
 "8/8/3k4/8/4K3/4P3/8/8 w - - 1 2": {
-"reasons": [],
-"valid": true
-},
-"8/8/3k4/8/4K3/8/8/7R w - - 0 1": {
 "reasons": [],
 "valid": true
 },
@@ -6192,6 +6240,10 @@
 "reasons": [],
 "valid": true
 },
+"8/8/4k3/2R5/3K4/8/8/8 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
 "8/8/4k3/2pp4/1PPP4/8/8/7K w - - 0 1": {
 "reasons": [],
 "valid": true
@@ -6217,10 +6269,6 @@
 "valid": true
 },
 "8/8/4k3/8/2PK4/8/8/8 w - - 0 1": {
-"reasons": [],
-"valid": true
-},
-"8/8/4k3/8/3K4/8/8/R7 w - - 0 1": {
 "reasons": [],
 "valid": true
 },
@@ -9755,10 +9803,6 @@
 "reasons": [],
 "valid": true
 },
-"8/8/R3k3/8/3K4/8/8/8 b - - 1 1": {
-"reasons": [],
-"valid": true
-},
 "8/8/R7/8/1k6/8/2q5/K7 w - - 6 4": {
 "reasons": [],
 "valid": true
@@ -10007,10 +10051,6 @@
 "reasons": [],
 "valid": true
 },
-"8/R7/8/k1K5/8/8/8/8 b - - 13 7": {
-"reasons": [],
-"valid": true
-},
 "8/k1K5/2P5/8/8/8/5r2/3R4 b - - 0 1": {
 "reasons": [],
 "valid": true
@@ -10031,19 +10071,11 @@
 "reasons": [],
 "valid": true
 },
-"8/k6R/8/2K5/8/8/8/8 b - - 9 5": {
-"reasons": [],
-"valid": true
-},
 "8/k7/2P5/8/8/8/8/4K3 w - - 0 1": {
 "reasons": [],
 "valid": true
 },
 "8/k7/4P3/8/8/8/P6K/8 b - - 0 1": {
-"reasons": [],
-"valid": true
-},
-"8/k7/7R/2K5/8/8/8/8 w - - 8 5": {
 "reasons": [],
 "valid": true
 },
@@ -10535,6 +10567,10 @@
 "reasons": [],
 "valid": true
 },
+"k1R5/8/1K6/8/8/8/8/8 b - - 25 13": {
+"reasons": [],
+"valid": true
+},
 "k2B4/8/8/8/8/P7/1K6/8 b - - 15 8": {
 "reasons": [],
 "valid": true
@@ -10548,6 +10584,14 @@
 "valid": true
 },
 "k7/2K5/P7/8/8/8/8/8 w - - 1 3": {
+"reasons": [],
+"valid": true
+},
+"k7/2R5/1K6/8/8/8/8/8 b - - 21 11": {
+"reasons": [],
+"valid": true
+},
+"k7/2R5/2K5/8/8/8/8/8 w - - 20 11": {
 "reasons": [],
 "valid": true
 },
@@ -10584,6 +10628,10 @@
 "valid": true
 },
 "k7/8/1K6/P7/8/8/8/8 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
+"k7/8/1KR5/8/8/8/8/8 w - - 24 13": {
 "reasons": [],
 "valid": true
 },
