@@ -181,7 +181,6 @@
         <span class="arcade-label">Courses</span>
         <span class="arcade-sub">Guided lessons on the techniques that win and hold endgames.</span>
       </div>
-      <a class="builder-link" href="/course-builder">Build a level <span aria-hidden="true">→</span></a>
     </div>
     {#if trackSections.length}
       {#each trackSections as t (t.id)}
@@ -382,8 +381,6 @@
   .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }
   .arcade-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
   .arcade-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .builder-link { color: #74dc74; border: 1px solid #315b32; background: rgba(68,204,68,.06); border-radius: 9px; padding: 9px 12px; text-decoration: none; font-size: .82rem; font-weight: 850; white-space: nowrap; }
-  .builder-link:hover { color: #9aee9a; border-color: #44cc44; }
   .arcade-label {
     font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #77746d;
   }
