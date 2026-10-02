@@ -18,11 +18,8 @@ function sentences(text: string): string[] {
     .filter(Boolean);
 }
 
-/**
- * Keep routine move prompts quick to scan while preserving extra context at
- * the opening of a line and at genuine technique checkpoints. The stored copy
- * remains intact; this only controls what the Learn bubble presents.
- */
+/** Present all authored copy as one sentence per paragraph, followed by the
+ * verified move instruction when the lesson has not supplied its own action. */
 export function displayCoachText(
   text: string,
   moveSan: string,
@@ -32,18 +29,15 @@ export function displayCoachText(
     .trim()
     .replace(/\s*Play\s+[^.]+\.\s*$/i, '')
     .trim();
-  if (options.includeMovePrompt === false) return body;
-
   const parts = sentences(body);
 
-  if (parts.length === 0) return `Play ${moveSan}.`;
+  if (parts.length === 0) return options.includeMovePrompt === false ? '' : `Play ${moveSan}.`;
 
-  // Opening prompts now describe the actual material, target result, complete
-  // plan, and first move. Routine prompts describe the opponent's reply and
-  // the position-specific purpose of the response. Preserve that compact
-  // structure instead of stripping it back to a generic final sentence.
-  const sentenceLimit = options.isOpeningMove ? 4 : options.isCheckpoint ? 3 : 2;
-  const explanation = parts.slice(0, sentenceLimit).join(' ');
+  // Keep all authored explanation copy visible, with one sentence per
+  // paragraph so each idea is easy to scan in the lesson panel.
+  const explanation = parts.join('\n\n');
+
+  if (options.includeMovePrompt === false) return explanation;
 
   return `${explanation}\n\nPlay ${moveSan}.`;
 }

@@ -64,8 +64,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your King needs to lead the pawn forward.  \n\nThe three highlighted squares — e4, f4 and g4 — are this pawn’s key squares. If your King reaches one of them, the pawn can be promoted no matter whose turn it is.  \n\nStart bringing your King closer with Ke2.",
-          "coachPrompt": "Move your King forward."
+          "coachText": "Your King needs to lead the pawn forward.  \n\nThe three highlighted squares — e4, f4 and g4 — are this pawn’s key squares. If your King reaches one of them, the pawn can be promoted no matter whose turn it is.  \n\nStart bringing your King closer with Ke2.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -137,8 +136,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black is bringing their King closer, but you’re still in time.  \n\nKeep heading for the key squares. Kf3 moves your King directly toward f4 while staying in front of the pawn.",
-          "coachPrompt": "Step your King diagonally forward toward the gold squares."
+          "coachText": "Black is bringing their King closer, but you’re still in time.  \n\nKeep heading for the key squares. Kf3 moves your King directly toward f4 while staying in front of the pawn.\n\nPlay Kf3."
         },
         {
           "ply": 4,
@@ -198,8 +196,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries to block the pawn, but now you can reach a key square.  \n\nPlay Kf4. Once your King reaches f4, the position is winning — Black can no longer stop the pawn from eventually promoting.",
-          "coachPrompt": "Move your King straight ahead onto the gold square."
+          "coachText": "Black tries to block the pawn, but now you can reach a key square.  \n\nPlay Kf4. Once your King reaches f4, the position is winning — Black can no longer stop the pawn from eventually promoting.\n\nPlay Kf4."
         }
       ],
       "planCheckpoints": [],
@@ -275,8 +272,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Same board, completely different story! Black moved first, and that tiny head start is enough to reach your Key Squares in time. You can still lead with your King, but now Black can mirror the march and hold the draw.",
-          "coachPrompt": "Lead with your King and begin the chase."
+          "coachText": "Same board, completely different story! Black moved first, and that tiny head start is enough to reach your Key Squares in time. You can still lead with your King, but now Black can mirror the march and hold the draw.\n\nPlay Ke2."
         },
         {
           "ply": 3,
@@ -354,8 +350,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black matches you step for step and plants their King in the road. Keep approaching, but notice the lesson: one lost tempo was all the defender needed to shut the door.",
-          "coachPrompt": "Step diagonally forward and test the blockade."
+          "coachText": "Black matches you step for step and plants their King in the road. Keep approaching, but notice the lesson: one lost tempo was all the defender needed to shut the door.\n\nPlay Kf3."
         },
         {
           "ply": 5,
@@ -429,8 +424,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black is forced to step aside, and that is your invitation to advance. Move closer to the promotion square while staying in front of your pawn—the safest place for its bodyguard.",
-          "coachPrompt": "Advance your King toward the promotion square."
+          "coachText": "Black is forced to step aside, and that is your invitation to advance. Move closer to the promotion square while staying in front of your pawn—the safest place for its bodyguard.\n\nPlay Kd6."
         },
         {
           "ply": 3,
@@ -483,8 +477,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black tries to slide back into the blockade, but your King controls the path. Now the pawn can advance with check, gaining ground without giving Black a free move.",
-          "coachPrompt": "Push the pawn forward with check."
+          "coachText": "Black tries to slide back into the blockade, but your King controls the path. Now the pawn can advance with check, gaining ground without giving Black a free move.\n\nPlay e5+."
         },
         {
           "ply": 5,
@@ -537,8 +530,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black races back toward the promotion square, but your King arrives first. Step in front once more and clear the final stretch for your pawn.",
-          "coachPrompt": "Step in front of your pawn again."
+          "coachText": "Black races back toward the promotion square, but your King arrives first. Step in front once more and clear the final stretch for your pawn.\n\nPlay Kd7."
         }
       ],
       "planCheckpoints": [],
@@ -599,8 +591,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black guards the left side, so take the open lane on the right. Do not rush the pawn! Your King still needs to get ahead before the escort can begin.",
-          "coachPrompt": "Take the open route with your King."
+          "coachText": "Black guards the left side, so take the open lane on the right. Do not rush the pawn! Your King still needs to get ahead before the escort can begin.\n\nPlay Kf5."
         },
         {
           "ply": 3,
@@ -667,8 +658,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black keeps shadowing from the other side, but your King can climb again. The pawn stays put while its bodyguard takes the most important ground.",
-          "coachPrompt": "Move your King forward again."
+          "coachText": "Black keeps shadowing from the other side, but your King can climb again. The pawn stays put while its bodyguard takes the most important ground.\n\nPlay Kf6."
         },
         {
           "ply": 5,
@@ -738,8 +728,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Perfect—Black has been pushed all the way back, and your King is safely in front. Only now is it time to bring the pawn forward.",
-          "coachPrompt": "Now bring your pawn forward."
+          "coachText": "Perfect—Black has been pushed all the way back, and your King is safely in front. Only now is it time to bring the pawn forward.\n\nPlay e4."
         }
       ],
       "planCheckpoints": [],
@@ -785,8 +774,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your King has already reached a key square, so this position is winning.  \n\nNow we use the King to make space for the pawn. Kd6 steps out of the way for the pawn and forces Black’s King back.",
-          "coachPrompt": "Move your King toward the promotion square."
+          "coachText": "Your King has already reached a key square, so this position is winning.  \n\nNow we use the King to make space for the pawn. Kd6 steps out of the way for the pawn and forces Black’s King back.\n\nPlay Kd6."
         },
         {
           "ply": 2,
@@ -833,8 +821,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your King has done its job and pushed Black back. Now it’s time for the pawn to catch up.\n  \nPlay c6. The King stays near, protecting the pawn and clearing its path to promotion.",
-          "coachPrompt": "Advance the pawn behind your King."
+          "coachText": "Your King has done its job and pushed Black back. Now it’s time for the pawn to catch up.\n  \nPlay c6. The King stays near, protecting the pawn and clearing its path to promotion.\n\nPlay c6."
         },
         {
           "ply": 4,
@@ -886,8 +873,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black comes back toward the pawn, but your King controls the important squares.  \n\nPush c7. The pawn is now one step from promotion, and Black’s King can’t stop it.",
-          "coachPrompt": "Push the pawn to the seventh rank."
+          "coachText": "Black comes back toward the pawn, but your King controls the important squares.  \n\nPush c7. The pawn is now one step from promotion, and Black’s King can’t stop it.\n\nPlay c7."
         }
       ],
       "planCheckpoints": [],
@@ -954,8 +940,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black moved first, but it changes nothing in this ideal setup. Your King is already far enough ahead, so step beside the promotion square and open the runway for your pawn.",
-          "coachPrompt": "Step beside the promotion square."
+          "coachText": "Black moved first, but it changes nothing in this ideal setup. Your King is already far enough ahead, so step beside the promotion square and open the runway for your pawn.\n\nPlay Kb7."
         }
       ],
       "planCheckpoints": [],
@@ -1012,8 +997,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your pawn has already reached the sixth rank, so the usual rule changes: push now! This is the only winning move because every King move gives Black time to seize the promotion square.",
-          "coachPrompt": "Push the pawn to the seventh rank."
+          "coachText": "Your pawn has already reached the sixth rank, so the usual rule changes: push now! This is the only winning move because every King move gives Black time to seize the promotion square.\n\nPlay d7."
         },
         {
           "ply": 2,
@@ -1089,8 +1073,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black rushes across to build a blockade, but your King can shut the door. Step alongside the pawn and escort it through the final square.",
-          "coachPrompt": "Move your King alongside the pawn."
+          "coachText": "Black rushes across to build a blockade, but your King can shut the door. Step alongside the pawn and escort it through the final square.\n\nPlay Kc7."
         }
       ],
       "planCheckpoints": [],
@@ -1155,8 +1138,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats onto the promotion square, hoping to freeze the pawn. Keep advancing while your King is close enough to protect every step—this push is the only move that preserves the win.",
-          "coachPrompt": "Advance the pawn one square."
+          "coachText": "Black retreats onto the promotion square, hoping to freeze the pawn. Keep advancing while your King is close enough to protect every step—this push is the only move that preserves the win.\n\nPlay e7."
         },
         {
           "ply": 3,
@@ -1232,8 +1214,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black sidesteps and looks ready to pounce, but your King can take command of the last rank. Move in front and the promotion path belongs to you.",
-          "coachPrompt": "Move your King in front of the pawn."
+          "coachText": "Black sidesteps and looks ready to pounce, but your King can take command of the last rank. Move in front and the promotion path belongs to you.\n\nPlay Kd7."
         }
       ],
       "planCheckpoints": [],
@@ -1290,8 +1271,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Opposition is a tool, not the goal. Before facing the Kings off, look for an open Key Square! The left-hand route is the only winning path; taking opposition immediately would throw the win away.",
-          "coachPrompt": "Take the open route toward the left Key Square."
+          "coachText": "Opposition is a tool, not the goal. Before facing the Kings off, look for an open Key Square! The left-hand route is the only winning path; taking opposition immediately would throw the win away.\n\nPlay Kc5."
         },
         {
           "ply": 2,
@@ -1339,8 +1319,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black guards the centre, but that leaves the far Key Square wide open. Swing around the outside and claim it—one King cannot cover every entrance.",
-          "coachPrompt": "Swing around and claim the far Key Square."
+          "coachText": "Black guards the centre, but that leaves the far Key Square wide open. Swing around the outside and claim it—one King cannot cover every entrance.\n\nPlay Kb6."
         }
       ],
       "planCheckpoints": [],
@@ -1398,8 +1377,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Here is the same trap in its purest form. You could take the opposition, but why wrestle for it when a winning square is already open? Step straight through and take the ground Black surrendered.",
-          "coachPrompt": "Step straight through toward the promotion square."
+          "coachText": "Here is the same trap in its purest form. You could take the opposition, but why wrestle for it when a winning square is already open? Step straight through and take the ground Black surrendered.\n\nPlay Kc7."
         }
       ],
       "planCheckpoints": [],
@@ -1473,8 +1451,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "You need to get your King onto one of the three key squares: f6, g6 or h6.  \n\nKf5 looks natural, but Black can meet it with Kf7 and hold you back. Instead, go around the outside with Kh5, aiming for h6.",
-          "coachPrompt": "Head toward the outside Key Square."
+          "coachText": "You need to get your King onto one of the three key squares: f6, g6 or h6.  \n\nKf5 looks natural, but Black can meet it with Kf7 and hold you back. Instead, go around the outside with Kh5, aiming for h6.\n\nPlay Kh5."
         },
         {
           "ply": 2,
@@ -1514,8 +1491,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black moves toward the pawn and covers the inner key squares, f6 and g6.  \n\nBut h6 is still available. \n\nPlay Kh6 and your King reaches the key square Black can’t defend",
-          "coachPrompt": "Step onto the Key Square by the edge."
+          "coachText": "Black moves toward the pawn and covers the inner key squares, f6 and g6.  \n\nBut h6 is still available. \n\nPlay Kh6 and your King reaches the key square Black can’t defend\n\nPlay Kh6."
         },
         {
           "ply": 4,
@@ -1557,8 +1533,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your King has reached h6, so the hard part is done. \n\nIt controls the squares your pawn needs to advance.  \n\nNow play g6 and bring the pawn up behind your King",
-          "coachPrompt": "Advance the pawn behind your King."
+          "coachText": "Your King has reached h6, so the hard part is done. \n\nIt controls the squares your pawn needs to advance.  \n\nNow play g6 and bring the pawn up behind your King\n\nPlay g6."
         }
       ],
       "planCheckpoints": [],
@@ -1618,8 +1593,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "This is another winning formation: King in front, pawn close behind, and plenty of room away from the corner. Move toward the promotion square and keep Black boxed in.",
-          "coachPrompt": "Move your King toward the corner."
+          "coachText": "This is another winning formation: King in front, pawn close behind, and plenty of room away from the corner. Move toward the promotion square and keep Black boxed in.\n\nPlay Kh6."
         },
         {
           "ply": 3,
@@ -1654,8 +1628,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black hides in the corner, but your King already controls the escape route. Advance the pawn and tighten the net.",
-          "coachPrompt": "Advance the pawn one square."
+          "coachText": "Black hides in the corner, but your King already controls the escape route. Advance the pawn and tighten the net.\n\nPlay g6."
         },
         {
           "ply": 5,
@@ -1689,8 +1662,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black returns to the promotion file for one final blockade. Push the pawn to the seventh rank—the only move that keeps the win—and trust your King to guard the finish line.",
-          "coachPrompt": "Push the pawn to the seventh rank."
+          "coachText": "Black returns to the promotion file for one final blockade. Push the pawn to the seventh rank—the only move that keeps the win—and trust your King to guard the finish line.\n\nPlay g7."
         }
       ],
       "planCheckpoints": [],
@@ -1736,8 +1708,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Your King already owns a Key Square, so the position is won. Step toward the promotion square while keeping the pawn safely under your protection.",
-          "coachPrompt": "Step toward the promotion square."
+          "coachText": "Your King already owns a Key Square, so the position is won. Step toward the promotion square while keeping the pawn safely under your protection.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -1784,8 +1755,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats, but there is no way back into the position. Advance the pawn behind your King and keep the winning formation intact.",
-          "coachPrompt": "Advance the pawn behind your King."
+          "coachText": "Black retreats, but there is no way back into the position. Advance the pawn behind your King and keep the winning formation intact.\n\nPlay e6."
         },
         {
           "ply": 4,
@@ -1837,8 +1807,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black plants their King on the file for one last stand. Push to the seventh rank—the only move that keeps the win—before the blockade can settle in.",
-          "coachPrompt": "Push the pawn to the seventh rank."
+          "coachText": "Black plants their King on the file for one last stand. Push to the seventh rank—the only move that keeps the win—before the blockade can settle in.\n\nPlay e7."
         }
       ],
       "planCheckpoints": [],
@@ -1904,8 +1873,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black had the first move, but your King is already too well placed for that tempo to matter. Move toward the promotion square and keep the pawn covered.",
-          "coachPrompt": "Move your King toward the promotion square."
+          "coachText": "Black had the first move, but your King is already too well placed for that tempo to matter. Move toward the promotion square and keep the pawn covered.\n\nPlay Kd7."
         },
         {
           "ply": 3,
@@ -1983,8 +1951,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black drifts toward the kingside, leaving the centre completely yours. Advance the pawn while your King controls the road ahead.",
-          "coachPrompt": "Advance the pawn one square."
+          "coachText": "Black drifts toward the kingside, leaving the centre completely yours. Advance the pawn while your King controls the road ahead.\n\nPlay e6."
         },
         {
           "ply": 5,
@@ -2055,8 +2022,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black reaches the corner, far from the action. Push to the seventh rank and place the pawn one protected step from promotion.",
-          "coachPrompt": "Push the pawn to the seventh rank."
+          "coachText": "Black reaches the corner, far from the action. Push to the seventh rank and place the pawn one protected step from promotion.\n\nPlay e7."
         }
       ],
       "planCheckpoints": [],
@@ -2112,8 +2078,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black’s King is with the pawn, ready to escort it toward promotion.  \n\nAs the defender, your first job is to get directly in front of the pawn. \n\nPlay Kd2 and block its path",
-          "coachPrompt": "Drop your King straight back."
+          "coachText": "Black’s King is with the pawn, ready to escort it toward promotion.  \n\nAs the defender, your first job is to get directly in front of the pawn. \n\nPlay Kd2 and block its path\n\nPlay Kd2."
         },
         {
           "ply": 2,
@@ -2153,8 +2118,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black pushes the pawn, so give up one rank but stay directly in front of it. \n \nPlay Kd1. \n\nAs long as your King keeps blocking the pawn, Black can’t simply march it through.",
-          "coachPrompt": "Retreat straight back again."
+          "coachText": "Black pushes the pawn, so give up one rank but stay directly in front of it. \n \nPlay Kd1. \n\nAs long as your King keeps blocking the pawn, Black can’t simply march it through.\n\nPlay Kd1."
         },
         {
           "ply": 4,
@@ -2182,8 +2146,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black’s King moves across to force you away from the pawn.  \n\nFollow it with Ke1. \n\nKeeping the Kings opposite each other prevents Black’s King from stepping forward and clearing the way.",
-          "coachPrompt": "Slide across and block the King."
+          "coachText": "Black’s King moves across to force you away from the pawn.  \n\nFollow it with Ke1. \n\nKeeping the Kings opposite each other prevents Black’s King from stepping forward and clearing the way.\n\nPlay Ke1."
         },
         {
           "ply": 6,
@@ -2211,8 +2174,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black pushes with check, but the pawn still can’t get past your King.  \n\nPlay Kd1 and step directly in front of it again. \n\nBlack has made progress, but there’s no way to force your King away.",
-          "coachPrompt": "Step back in front of the pawn."
+          "coachText": "Black pushes with check, but the pawn still can’t get past your King.  \n\nPlay Kd1 and step directly in front of it again. \n\nBlack has made progress, but there’s no way to force your King away.\n\nPlay Kd1."
         }
       ],
       "planCheckpoints": [],
@@ -2264,8 +2226,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's King and pawn are marching together, and you have only one drawing path. Move toward the promotion corner immediately; one slow step lets the escort break through.",
-          "coachPrompt": "Move your King toward the promotion corner."
+          "coachText": "Black's King and pawn are marching together, and you have only one drawing path. Move toward the promotion corner immediately; one slow step lets the escort break through.\n\nPlay Kb2."
         },
         {
           "ply": 2,
@@ -2317,8 +2278,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black's King moves ahead of the pawn and threatens to seal you out. Step across to stay connected to the corner—again, there is only one square that holds.",
-          "coachPrompt": "Step across and stay close to the corner."
+          "coachText": "Black's King moves ahead of the pawn and threatens to seal you out. Step across to stay connected to the corner—again, there is only one square that holds.\n\nPlay Kc2."
         },
         {
           "ply": 4,
@@ -2364,8 +2324,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "The pawn gains ground, so return to its file and block the direct route. This is the only move that keeps the draw alive.",
-          "coachPrompt": "Return to the pawn's file."
+          "coachText": "The pawn gains ground, so return to its file and block the direct route. This is the only move that keeps the draw alive.\n\nPlay Kb2."
         },
         {
           "ply": 6,
@@ -2405,8 +2364,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "The pawn has reached the third rank, and the race is almost over. Reach the corner now! Arriving one move later would be too late.",
-          "coachPrompt": "Reach the corner before the pawn arrives."
+          "coachText": "The pawn has reached the third rank, and the race is almost over. Reach the corner now! Arriving one move later would be too late.\n\nPlay Kb1."
         },
         {
           "ply": 8,
@@ -2455,8 +2413,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "A pawn on the sixth rank looks terrifying, but rank alone does not win. The check forces you onto the perfect blocking square, where the defending King holds the draw.",
-          "coachPrompt": "Step onto the blocking square."
+          "coachText": "A pawn on the sixth rank looks terrifying, but rank alone does not win. The check forces you onto the perfect blocking square, where the defending King holds the draw.\n\nPlay Kd1."
         }
       ],
       "planCheckpoints": [],
@@ -2527,8 +2484,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Careful: Key Squares belong to the attacking pawn, not to whichever King reaches them! Black has stepped onto one, but your job is to drive that King away. Move forward—the only winning route.",
-          "coachPrompt": "Drive forward with your King."
+          "coachText": "Careful: Key Squares belong to the attacking pawn, not to whichever King reaches them! Black has stepped onto one, but your job is to drive that King away. Move forward—the only winning route.\n\nPlay Ke5."
         },
         {
           "ply": 3,
@@ -2580,8 +2536,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black circles back and searches for a new blockade. Follow closely and keep squeezing; only the central step preserves the win.",
-          "coachPrompt": "Follow the retreating King toward the centre."
+          "coachText": "Black circles back and searches for a new blockade. Follow closely and keep squeezing; only the central step preserves the win.\n\nPlay Kd5."
         },
         {
           "ply": 5,
@@ -2629,8 +2584,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats again, and the blockade finally cracks. Advance your King into the space they surrendered and clear the promotion path.",
-          "coachPrompt": "Advance into the space Black surrendered."
+          "coachText": "Black retreats again, and the blockade finally cracks. Advance your King into the space they surrendered and clear the promotion path.\n\nPlay Ke6."
         }
       ],
       "planCheckpoints": [],
@@ -2711,8 +2665,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "You can’t just walk straight at the pawns as Black’s King is ready to hold you back.  \n\nPlay Kd6. \n\nThis takes diagonal opposition: the Kings are on the same diagonal with one square between them, forcing Black to give ground.",
-          "coachPrompt": "Step toward the Key Square."
+          "coachText": "You can’t just walk straight at the pawns as Black’s King is ready to hold you back.  \n\nPlay Kd6. \n\nThis takes diagonal opposition: the Kings are on the same diagonal with one square between them, forcing Black to give ground.\n\nPlay Kd6."
         },
         {
           "ply": 3,
@@ -2774,8 +2727,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black steps toward the centre, so change the type of opposition.  \n\nPlay Ke6.\n\n Now the Kings face each other directly with one square between them. Black has to move aside again.",
-          "coachPrompt": "Reconnect the diagonal opposition."
+          "coachText": "Black steps toward the centre, so change the type of opposition.  \n\nPlay Ke6.\n\n Now the Kings face each other directly with one square between them. Black has to move aside again.\n\nPlay Ke6."
         },
         {
           "ply": 5,
@@ -2824,8 +2776,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black moves sideways, which is exactly what the opposition was meant to force.  \n\nNow use the space you’ve gained with Kd7.\n\nYour King reaches the seventh rank while keeping Black from coming back through the centre.",
-          "coachPrompt": "Move toward the promotion side."
+          "coachText": "Black moves sideways, which is exactly what the opposition was meant to force.  \n\nNow use the space you’ve gained with Kd7.\n\nYour King reaches the seventh rank while keeping Black from coming back through the centre.\n\nPlay Kd7."
         },
         {
           "ply": 7,
@@ -2902,8 +2853,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats again, so keep moving in.  \n\nPlay Ke7. \n\nYour King cuts Black off from f8 and is now close enough to help the pawns advance.",
-          "coachPrompt": "Step closer and prepare the escort."
+          "coachText": "Black retreats again, so keep moving in.  \n\nPlay Ke7. \n\nYour King cuts Black off from f8 and is now close enough to help the pawns advance.\n\nPlay Ke7."
         }
       ],
       "planCheckpoints": [],
@@ -2974,8 +2924,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Distant opposition uses the same rule from farther away: count the gap between the Kings and protect the move order. Step forward and keep the spacing balanced.",
-          "coachPrompt": "Step forward and preserve the spacing."
+          "coachText": "Distant opposition uses the same rule from farther away: count the gap between the Kings and protect the move order. Step forward and keep the spacing balanced.\n\nPlay Kd2."
         },
         {
           "ply": 3,
@@ -3053,8 +3002,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black closes the distance on the same file. Shift diagonally and mirror the approach, preserving the odd gap as the Kings move closer.",
-          "coachPrompt": "Shift diagonally and mirror Black's approach."
+          "coachText": "Black closes the distance on the same file. Shift diagonally and mirror the approach, preserving the odd gap as the Kings move closer.\n\nPlay Ke3."
         },
         {
           "ply": 5,
@@ -3097,8 +3045,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black shadows you again, and neither King can break through. Mirror once more; the locked move order confirms the draw.",
-          "coachPrompt": "Mirror the King one more time."
+          "coachText": "Black shadows you again, and neither King can break through. Mirror once more; the locked move order confirms the draw.\n\nPlay Kd3."
         },
         {
           "ply": 7,
@@ -3145,8 +3092,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Now the same ideas appear in a real game. Your King needs to get in front of the pawn before Black can blockade it.  \n\nPlay Kg5. The Kings face each other with one square between them, giving you the opposition.",
-          "coachPrompt": "Move in front of the pawn and take the opposition."
+          "coachText": "Now the same ideas appear in a real game. Your King needs to get in front of the pawn before Black can blockade it.  \n\nPlay Kg5. The Kings face each other with one square between them, giving you the opposition.\n\nPlay Kg5."
         },
         {
           "ply": 2,
@@ -3194,8 +3140,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black steps aside, so use the chance to move forward. \n \nPlay Kf6. Your King reaches a key square for the g-pawn, which means Black can no longer hold the pawn back.",
-          "coachPrompt": "Close in while keeping your King in front."
+          "coachText": "Black steps aside, so use the chance to move forward. \n \nPlay Kf6. Your King reaches a key square for the g-pawn, which means Black can no longer hold the pawn back.\n\nPlay Kf6."
         },
         {
           "ply": 4,
@@ -3248,8 +3193,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black comes closer, but now the pawn can move with tempo.  \n\nPlay g5+. The check forces Black’s King back while your King stays in front of the pawn.",
-          "coachPrompt": "Push the pawn forward with check."
+          "coachText": "Black comes closer, but now the pawn can move with tempo.  \n\nPlay g5+. The check forces Black’s King back while your King stays in front of the pawn.\n\nPlay g5+."
         },
         {
           "ply": 6,
@@ -3301,8 +3245,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black retreats to h7. \n\nNow step across with Kf7.  \n\nThe Kings are separated by one square on the same rank, giving you horizontal opposition.\n\n Black must give way again, and the pawn is ready to advance.",
-          "coachPrompt": "Step toward the promotion square and hold the opposition."
+          "coachText": "Black retreats to h7. \n\nNow step across with Kf7.  \n\nThe Kings are separated by one square on the same rank, giving you horizontal opposition.\n\n Black must give way again, and the pawn is ready to advance.\n\nPlay Kf7."
         }
       ],
       "planCheckpoints": [],
@@ -3387,8 +3330,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Here is opposition working in a real grandmaster defence. Black has chosen the perfect square, so whichever side White approaches from, the Kings can be met face to face. Begin by testing the right side.",
-          "coachPrompt": "Approach Black's King from the right."
+          "coachText": "Here is opposition working in a real grandmaster defence. Black has chosen the perfect square, so whichever side White approaches from, the Kings can be met face to face. Begin by testing the right side.\n\nPlay Kc5."
         },
         {
           "ply": 3,
@@ -3438,8 +3380,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black answers with direct opposition and blocks the first route. Switch sides and ask the same question from the left.",
-          "coachPrompt": "Switch sides and try the left route."
+          "coachText": "Black answers with direct opposition and blocks the first route. Switch sides and ask the same question from the left.\n\nPlay Kb5."
         },
         {
           "ply": 5,
@@ -3482,8 +3423,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black mirrors the setup perfectly again. Make one final attempt toward the edge, but notice how the defender's King always arrives in time.",
-          "coachPrompt": "Make one final approach toward the edge."
+          "coachText": "Black mirrors the setup perfectly again. Make one final attempt toward the edge, but notice how the defender's King always arrives in time.\n\nPlay Ka5."
         },
         {
           "ply": 7,
@@ -3561,8 +3501,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Our final position hides a beautiful drawing resource from modern grandmaster play. White appears ready to march in, so start by bringing the King closer from the queenside.",
-          "coachPrompt": "Bring your King closer from the queenside."
+          "coachText": "Our final position hides a beautiful drawing resource from modern grandmaster play. White appears ready to march in, so start by bringing the King closer from the queenside.\n\nPlay Kd5."
         },
         {
           "ply": 3,
@@ -3633,8 +3572,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black returns to guard the promotion square. Press forward with your King, even though the tablebase confirms that the defender can still hold.",
-          "coachPrompt": "Press forward with your King."
+          "coachText": "Black returns to guard the promotion square. Press forward with your King, even though the tablebase confirms that the defender can still hold.\n\nPlay Kd6."
         },
         {
           "ply": 5,
@@ -3684,8 +3622,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Black is running out of room, so push the pawn with check and force the King back onto the last rank.",
-          "coachPrompt": "Push the pawn to the seventh rank with check."
+          "coachText": "Black is running out of room, so push the pawn with check and force the King back onto the last rank.\n\nPlay e7+."
         },
         {
           "ply": 7,
@@ -3742,8 +3679,7 @@
               "checkmate": false
             }
           ],
-          "coachText": "Now comes the twist: stepping forward does not make progress—it triggers the stalemate resource that saves Black. Enter the position and see why no winning move remains.",
-          "coachPrompt": "Step forward into the stalemate resource."
+          "coachText": "Now comes the twist: stepping forward does not make progress—it triggers the stalemate resource that saves Black. Enter the position and see why no winning move remains.\n\nPlay Ke6."
         }
       ],
       "planCheckpoints": [],

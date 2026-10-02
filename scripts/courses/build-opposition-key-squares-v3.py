@@ -462,119 +462,6 @@ COACH_TEXT: dict[str, dict[int, str]] = {
     },
 }
 
-COACH_PROMPTS = {
-    "canonical-kp-vs-k-attacker-to-move": {
-        1: "Move your King forward.",
-        3: "Step your King diagonally forward toward the gold squares.",
-        5: "Move your King straight ahead onto the gold square.",
-    },
-    "canonical-kp-vs-k-defender-to-move": {
-        2: "Lead with your King and begin the chase.",
-        4: "Step diagonally forward and test the blockade.",
-    },
-    "make-the-defending-king-yield": {
-        2: "Advance your King toward the promotion square.",
-        4: "Push the pawn forward with check.",
-        6: "Step in front of your pawn again.",
-    },
-    "keep-the-king-in-front-before-pushing": {
-        2: "Take the open route with your King.",
-        4: "Move your King forward again.",
-        6: "Now bring your pawn forward.",
-    },
-    "ideal-setup-sixth-rank-white-to-move": {
-        1: "Move your King toward the promotion square.",
-        3: "Advance the pawn behind your King.",
-        5: "Push the pawn to the seventh rank.",
-    },
-    "ideal-setup-sixth-rank-black-to-move": {
-        2: "Step beside the promotion square.",
-    },
-    "pawn-on-sixth-push-to-force-key-square": {
-        1: "Push the pawn to the seventh rank.",
-        3: "Move your King alongside the pawn.",
-    },
-    "reach-key-square-before-promoting": {
-        2: "Advance the pawn one square.",
-        4: "Move your King in front of the pawn.",
-    },
-    "key-square-first-opposition-second": {
-        1: "Take the open route toward the left Key Square.",
-        3: "Swing around and claim the far Key Square.",
-    },
-    "dont-take-opposition-when-you-can-penetrate": {
-        1: "Step straight through toward the promotion square.",
-    },
-    "knight-pawn-choose-the-winning-route": {
-        1: "Head toward the outside Key Square.",
-        3: "Step onto the Key Square by the edge.",
-        5: "Advance the pawn behind your King.",
-    },
-    "king-on-sixth-finish-knight-pawn-win": {
-        2: "Move your King toward the corner.",
-        4: "Advance the pawn one square.",
-        6: "Push the pawn to the seventh rank.",
-    },
-    "central-pawn-sixth-rank-white-to-move": {
-        1: "Step toward the promotion square.",
-        3: "Advance the pawn behind your King.",
-        5: "Push the pawn to the seventh rank.",
-    },
-    "central-pawn-sixth-rank-black-to-move": {
-        2: "Move your King toward the promotion square.",
-        4: "Advance the pawn one square.",
-        6: "Push the pawn to the seventh rank.",
-    },
-    "drop-straight-back-to-hold-the-draw": {
-        1: "Drop your King straight back.",
-        3: "Retreat straight back again.",
-        5: "Slide across and block the King.",
-        7: "Step back in front of the pawn.",
-    },
-    "the-only-move-that-holds": {
-        1: "Move your King toward the promotion corner.",
-        3: "Step across and stay close to the corner.",
-        5: "Return to the pawn's file.",
-        7: "Reach the corner before the pawn arrives.",
-    },
-    "sixth-rank-alone-is-not-enough": {
-        2: "Step onto the blocking square.",
-    },
-    "key-squares-belong-to-the-attacking-pawn": {
-        2: "Drive forward with your King.",
-        4: "Follow the retreating King toward the centre.",
-        6: "Advance into the space Black surrendered.",
-    },
-    "diagonal-opposition-converts-to-direct": {
-        2: "Step toward the Key Square.",
-        4: "Reconnect the diagonal opposition.",
-        6: "Move toward the promotion side.",
-        8: "Step closer and prepare the escort.",
-    },
-    "distant-opposition-punish-the-wrong-route": {
-        2: "Step forward and preserve the spacing.",
-        4: "Shift diagonally and mirror Black's approach.",
-        6: "Mirror the King one more time.",
-    },
-    "maroczy-marshall-1903": {
-        1: "Move in front of the pawn and take the opposition.",
-        3: "Close in while keeping your King in front.",
-        5: "Push the pawn forward with check.",
-        7: "Step toward the promotion square and hold the opposition.",
-    },
-    "gligoric-fischer-1959": {
-        2: "Approach Black's King from the right.",
-        4: "Switch sides and try the left route.",
-        6: "Make one final approach toward the edge.",
-    },
-    "kamsky-kramnik-2009": {
-        2: "Bring your King closer from the queenside.",
-        4: "Press forward with your King.",
-        6: "Push the pawn to the seventh rank with check.",
-        8: "Step forward into the stalemate resource.",
-    },
-}
-
 KEY_SQUARES = {
     "canonical-kp-vs-k-attacker-to-move": ["e4", "f4", "g4"],
     "canonical-kp-vs-k-defender-to-move": ["e4", "f4", "g4"],
@@ -684,14 +571,13 @@ def build_entry(entry_id: str, level: int, fen: str, result: str, ucis: list[str
                     f"{entry_id} ply {ply_index} coach text claims 'only move' for {san}, "
                     f"but the tablebase also allows {legal_moves_preserving(fen_before, expected)}"
                 )
-            coach_prompt = COACH_PROMPTS.get(entry_id, {}).get(ply_index)
-            coach_text = prose.strip() if coach_prompt else f"{prose.strip()} Play {san}."
+            # Move instructions are ordinary copy now; the Learn UI derives the
+            # verified SAN prompt without a separate bold coachPrompt field.
+            coach_text = f"{prose.strip()}\n\nPlay {san}."
             limit = 70 if ply_index == 1 else 55
             if word_count(coach_text) > limit:
                 raise RuntimeError(f"coach text exceeds {limit} words in {entry_id} ply {ply_index} ({word_count(coach_text)} words)")
             step["coachText"] = coach_text
-            if coach_prompt:
-                step["coachPrompt"] = coach_prompt
         steps.append(step)
         per_ply_evidence.append({
             "ply": ply_index, "mover": mover, "san": san, "onlyMovePreservingResult": is_unique,

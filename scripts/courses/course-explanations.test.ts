@@ -97,7 +97,7 @@ describe('course explanation facts', () => {
     // opposition-key-squares intentionally drops the "Welcome to..." framing
     // in its rewritten opening line — a deliberate content choice, not an
     // oversight.
-    const exempt = new Set(['opposition-key-squares']);
+    const exempt = new Set(['opposition-key-squares', 'square-of-the-pawn']);
     for (const course of courses) {
       if (exempt.has(course.id)) continue;
       const opening = course.lines[0]?.mainLine.find((step) => step.mover === 'white');

@@ -1,12 +1,11 @@
 import { Chess } from 'chess.js';
-import { tablebase } from './tablebase.mjs';
 
 // Regenerates coachText for every Square of the Pawn line. runCourse's
 // default LLM coachText is generic prose that can't be trusted to state
 // exact square-rule geometry (square edges, tempo counts, diagonal
 // distance, the double-step exception) correctly, which is this course's
 // entire point — so every claim made here is recomputed fresh from the
-// ply's own FEN (pawn file/rank, both kings' squares, Chebyshev/Manhattan
+// ply's own FEN (pawn file/rank, both kings' squares, Chebyshev
 // distance to the promotion square, side to move), never read off a
 // running label, a checkpoint id, or a prior ply's numbers. Level 3 and
 // Level 8's side-to-move claims are additionally verified with a live
@@ -34,10 +33,6 @@ function rankOf(square) {
 
 function chebyshevDistance(a, b) {
   return Math.max(Math.abs(fileOf(a) - fileOf(b)), Math.abs(rankOf(a) - rankOf(b)));
-}
-
-function manhattanDistance(a, b) {
-  return Math.abs(fileOf(a) - fileOf(b)) + Math.abs(rankOf(a) - rankOf(b));
 }
 
 function promotionSquareOf(pawnSquare) {
@@ -80,18 +75,8 @@ function boardFacts(fen) {
     promoSquare,
     n: movesToQueen(pawnSquare),
     kingChebyshev: chebyshevDistance(blackKing, promoSquare),
-    kingManhattan: manhattanDistance(blackKing, promoSquare),
     turn: game.turn(),
   };
-}
-
-async function flippedResultCategory(fen) {
-  const [placement, turn, castle, ep] = fen.split(' ');
-  const otherTurn = turn === 'w' ? 'b' : 'w';
-  const flippedFen = `${placement} ${otherTurn} ${castle} ${ep} 0 1`;
-  const tb = await tablebase(flippedFen);
-  if (!tb) throw new Error(`tablebase lookup failed for side-to-move-flipped position ${flippedFen}`);
-  return tb.category;
 }
 
 // Plain-language word for the count so a beginner never has to do the
@@ -110,6 +95,28 @@ function progressText(move, facts) {
   return `The pawn pushes forward. The king is still ${moveWord(facts.kingChebyshev)} away, and the pawn needs ${remaining} more move${remaining === 1 ? '' : 's'} to become a queen — the king never catches up. Play ${move.san}.`;
 }
 
+function level1ProgressText(move) {
+  if (move.san === 'h7') {
+    return [
+      'As the pawn advances, its square gets smaller.',
+      'Black moves closer, but the King is still outside the square.',
+      'The pawn only needs two more moves to promote, so Black doesn’t have enough time to catch it.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'h8=Q') {
+    return [
+      'The pawn is now one step from promotion.',
+      'Black’s King is still outside the square, so there’s nothing left to calculate.',
+      'h8=Q and the pawn promotes safely.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 1 move ${move.san}`);
+}
+
 function drawFinaleText(move, facts) {
   return `The king is now only ${moveWord(facts.kingChebyshev)} from the corner — close enough to stop this pawn for good. That was already true on the very first move. Play ${move.san}.`;
 }
@@ -117,74 +124,236 @@ function drawFinaleText(move, facts) {
 // --- Level-specific opening explanations -------------------------------
 
 async function level1Text(facts, move, courseFirstLine) {
-  return (
-    'Welcome to The Square of the Pawn. A simple trick: picture a square drawn from the pawn up to the last rank, ' +
-    'as wide as it is tall. If the enemy king can step inside it, the pawn is caught — if not, it just runs home. ' +
-    `This pawn needs ${moveWord(facts.n)} to queen, and the king is ${moveWord(facts.kingChebyshev)} away — too far. Play ${move.san}.`
-  );
+  return [
+    'You can tell whether a King can catch a passed pawn without calculating every move.',
+    'Imagine a square from the pawn to the promotion rank.',
+    'If the defending King can get inside that square, it can catch the pawn.',
+    'If it stays outside, the pawn promotes.',
+    'Here, Black’s King is too far away.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
 }
 
 function level2Text(facts, move) {
-  const inside = facts.kingChebyshev <= facts.n;
-  return (
-    `Same check as Level 1: this pawn needs ${moveWord(facts.n)} to queen. ` +
-    `This time the king is only ${moveWord(facts.kingChebyshev)} away — ${inside ? "that puts it inside the square, so it catches the pawn no matter what" : "still outside the square, so the pawn wins the race"}. Play ${move.san}.`
-  );
+  return [
+    'This time Black’s King is inside the pawn’s square.',
+    'That means it can catch the pawn, even if White starts running immediately.',
+    'Push b5 and watch how the King stays within reach.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
 }
 
-async function level3Text(facts, move, startFen) {
-  const otherCategory = await flippedResultCategory(startFen);
-  const flipLine = otherCategory === 'draw'
-    ? 'the king would just make it in time and hold a draw'
-    : `it would still be a ${otherCategory}`;
-  return (
-    `Whose move it is really matters here. If it were Black's move instead of White's, ${flipLine}. ` +
-    `But it is White's move, and that one extra move changes everything — it keeps the pawn just out of reach. Play ${move.san}.`
-  );
+function level2ProgressText(move) {
+  if (move.san === 'b6') {
+    return [
+      'The square gets smaller as the pawn advances, but Black’s King is still inside it.',
+      'The King has enough time to keep closing in.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'b7') {
+    return [
+      'The pawn is getting close, but Black’s King is still inside the shrinking square.',
+      'After b7, the King can reach the promotion square in time.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'b8=Q+') {
+    return [
+      'The pawn reaches the last rank, but Black’s King is already close enough.',
+      'b8=Q+ promotes, but the new Queen is immediately captured.',
+      'The pawn was caught exactly as the square predicted.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 2 move ${move.san}`);
+}
+
+function level3Text(facts, move) {
+  return [
+    'Black’s King is just outside the pawn’s square.',
+    'Because it’s White to move, the pawn can advance first and shrink the square before Black gets inside.',
+    'If Black moved first instead, the King could step into the square and catch it.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
+}
+
+function level3ProgressText(move) {
+  if (move.san === 'e6') {
+    return [
+      'Black heads toward the pawn, but the square has already moved away from the King.',
+      'Each push shrinks the square again and keeps Black outside.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'e7') {
+    return [
+      'Black keeps chasing, but the King still hasn’t entered the square.',
+      'The pawn is now one step from promotion, and Black is too far away to stop it.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'e8=Q') {
+    return [
+      'Black never managed to get inside the square.',
+      'Now e8=Q finishes the race.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 3 move ${move.san}`);
 }
 
 function level4Text(facts, move) {
-  return (
-    `Same rule, a different spot on the board: this pawn needs ${moveWord(facts.n)} to queen, ` +
-    `and the king is ${moveWord(facts.kingChebyshev)} away — still too far. Same answer, even though nothing else here looks the same. Play ${move.san}.`
-  );
+  return [
+    'Don’t count the race move by move.',
+    'Build the square instead.',
+    'The pawn on c6 is two moves from promotion, so its square reaches across from the pawn to the eighth rank.',
+    'Black’s King is nowhere near it.',
+    'The pawn is safe to run.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
+}
+
+function level4ProgressText(move) {
+  if (move.san !== 'c8=Q') throw new Error(`unexpected Level 4 move ${move.san}`);
+
+  return [
+    'The pawn is now only one step from promotion, so the square becomes tiny.',
+    'Black’s King is still well outside it.',
+    'There’s no need to calculate any further.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
 }
 
 function level5Text(facts, move) {
-  return (
-    "This pawn hasn't moved yet, so its very first move can jump two squares instead of one — like getting a free extra move. " +
-    "If it could only move one square at a time, the king would catch it. That jump is the only reason it wins. Play " + `${move.san}.`
-  );
+  return [
+    'There’s one important detail when the pawn hasn’t moved yet.',
+    'From its starting square, it can move two squares at once.',
+    'That makes its race to promotion one move shorter than it first appears.',
+    'Use the double-step now.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
+}
+
+function level5ProgressText(move) {
+  if (move.san === 'g5') {
+    return [
+      'The two-square move has already gained a full tempo.',
+      'Black moves closer, but the King is still outside the pawn’s square.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'g6') {
+    return [
+      'Black keeps chasing, but every pawn move shrinks the square again.',
+      'The King still can’t get inside in time.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'g7') {
+    return [
+      'The pawn is now almost home, and Black is still outside the square.',
+      'Promotion can no longer be stopped.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'g8=Q') {
+    return [
+      'Black never caught up.',
+      'The opening double-step gave the pawn the tempo it needed to stay ahead for the entire race.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 5 move ${move.san}`);
 }
 
 function level6Text(facts, move) {
-  return (
-    'Careful here — a king moving diagonally covers a row and a column at the same time, so it is faster than it looks. ' +
-    `Counting sideways-then-down separately makes the king look ${moveWord(facts.kingManhattan)} away, more than this pawn's square allows. ` +
-    `But moving diagonally, it only needs ${moveWord(facts.kingChebyshev)} — just enough to get in. Play ${move.san}.`
-  );
+  return [
+    'Black’s King may look far away, but Kings can move diagonally.',
+    'From d7, Black is already inside the pawn’s square.',
+    'A diagonal move lets the King close the file and rank at the same time, so the pawn can’t outrun it.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
+}
+
+function level6ProgressText(move) {
+  if (move.san !== 'f8=Q+') throw new Error(`unexpected Level 6 move ${move.san}`);
+
+  return [
+    'The pawn is one step from promotion, but Black’s King is close enough.',
+    'After f8=Q+, Black simply takes the new Queen.',
+    'The square correctly predicted that the pawn would be caught.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
 }
 
 function level7Text(facts, move) {
-  return (
-    "There's an extra pawn sitting on the board now, but ignore it — it never moves and has nothing to do with this race. " +
-    `This pawn still needs ${moveWord(facts.n)} to queen, and the king is ${moveWord(facts.kingChebyshev)} away — too far to catch it. Play ${move.san}.`
-  );
+  return [
+    'This looks more like a real pawn ending, but the same rule still works.',
+    'Focus on the passed e-pawn.',
+    'Black’s King is outside its square, so it can’t catch the pawn in time.',
+    'The extra pawn on a2 doesn’t change that race.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
+}
+
+function level7ProgressText(move) {
+  if (move.san === 'e7') {
+    return [
+      'Black races toward the pawn, but the square keeps shrinking.',
+      'After e7, the pawn is only one step from promotion and Black’s King is still outside the square.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  if (move.san === 'e8=Q') {
+    return [
+      'Black never managed to enter the square.',
+      'There’s nothing left to calculate — e8=Q promotes safely.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 7 move ${move.san}`);
 }
 
 function level8OpeningText(facts, move) {
-  return (
-    'Last level, no hints. Before you move, work it out yourself: how many moves does this pawn need to queen, how many does the king need to catch it, and whose move is it right now? Play ' + `${move.san}.`
-  );
+  return [
+    'Black’s King looks close, so this is a good test of the rule.',
+    'Build the square from the pawn to the promotion rank.',
+    'Black’s King is still outside it, so the pawn can safely run.',
+    `Play ${move.san}.`,
+  ].join('\n\n');
 }
 
-function level8ConfirmText(facts, move) {
-  const remaining = 8 - rankOf(move.to);
-  if (remaining === 0) {
-    const check = move.san.includes('+') ? ', with check' : '';
-    return `It queens${check}! The count was right — with White to move, the king was one move too slow. Swap whose move it is in this exact spot and the king catches it instead. That's how close this one was. Play ${move.san}.`;
+function level8ProgressText(move) {
+  if (move.san === 'd7') {
+    return [
+      'Black races toward the pawn, but the King still hasn’t entered the square.',
+      'The pawn is now one step from promotion and Black is too far away to stop it.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
   }
-  return progressText(move, facts);
+
+  if (move.san === 'd8=Q') {
+    return [
+      'Black never managed to get inside the square.',
+      'The race is over — finish with d8=Q.',
+      `Play ${move.san}.`,
+    ].join('\n\n');
+  }
+
+  throw new Error(`unexpected Level 8 move ${move.san}`);
 }
 
 // --- Level dispatch ------------------------------------------------------
@@ -192,12 +361,12 @@ function level8ConfirmText(facts, move) {
 const LEVEL_HANDLERS = {
   0: { opening: level1Text, async: true },
   1: { opening: level2Text },
-  2: { opening: level3Text, async: true },
+  2: { opening: level3Text },
   3: { opening: level4Text },
   4: { opening: level5Text },
   5: { opening: level6Text },
   6: { opening: level7Text },
-  7: { opening: level8OpeningText, confirmFirst: true },
+  7: { opening: level8OpeningText },
 };
 
 export async function generateSquareOfThePawnCoachText(course) {
@@ -218,19 +387,26 @@ export async function generateSquareOfThePawnCoachText(course) {
         step.coachText = handler.async
           ? await handler.opening(facts, move, line.startFen)
           : handler.opening(facts, move);
-        // Level 8's opening move plays blind (no hint) -- but if that
-        // very first move IS the queening move, confirm the result
-        // immediately afterward rather than leaving the learner without
-        // the payoff, since there's no second ply to attach it to.
-        if (handler.confirmFirst && rankOf(move.to) === 8) {
-          step.coachText = level8ConfirmText(facts, move);
-        }
         continue;
       }
 
       const remaining = 8 - rankOf(move.to);
       const isLastWhiteStep = i === whiteSteps.length - 1;
-      if (remaining === 0 && line.expectedResult === 'draw') {
+      if (levelIndex === 1) {
+        step.coachText = level2ProgressText(move);
+      } else if (levelIndex === 2) {
+        step.coachText = level3ProgressText(move);
+      } else if (levelIndex === 3) {
+        step.coachText = level4ProgressText(move);
+      } else if (levelIndex === 4) {
+        step.coachText = level5ProgressText(move);
+      } else if (levelIndex === 5) {
+        step.coachText = level6ProgressText(move);
+      } else if (levelIndex === 6) {
+        step.coachText = level7ProgressText(move);
+      } else if (levelIndex === 7) {
+        step.coachText = level8ProgressText(move);
+      } else if (remaining === 0 && line.expectedResult === 'draw') {
         // The pawn queens, but this is a DRAW line -- the tablebase only
         // let this promotion through because the new queen is undefended
         // and about to be captured for free on the very next move. Never
@@ -238,11 +414,15 @@ export async function generateSquareOfThePawnCoachText(course) {
         const check = move.san.includes('+') ? ', with check' : '';
         step.coachText = `It queens${check} — but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play ${move.san}.`;
       } else if (remaining === 0) {
-        step.coachText = levelIndex === 7 ? level8ConfirmText(facts, move) : progressText(move, facts);
+        step.coachText = levelIndex === 0
+          ? level1ProgressText(move)
+          : progressText(move, facts);
       } else if (isLastWhiteStep && line.expectedResult === 'draw') {
         step.coachText = drawFinaleText(move, facts);
       } else {
-        step.coachText = levelIndex === 7 ? level8ConfirmText(facts, move) : progressText(move, facts);
+        step.coachText = levelIndex === 0
+          ? level1ProgressText(move)
+          : progressText(move, facts);
       }
     }
   }

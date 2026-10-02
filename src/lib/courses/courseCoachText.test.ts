@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LEARN_MOVES_PER_STAGE, lessonStageBreakMoves } from './lessonStages';
+import { displayCoachText } from './coachCopy';
 import type { Course } from './types';
 
 const courseDir = resolve(process.cwd(), 'static/courses');
@@ -114,7 +115,7 @@ function expectMoveInstruction(
     expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} coach prompt is not a complete sentence`).toMatch(/\.$/);
     return;
   }
-  expect(copy, `${courseId}/${lineId} ply ${ply} does not finish with the move instruction`).toMatch(
+  expect(displayCoachText(copy, moveSan), `${courseId}/${lineId} ply ${ply} does not display the move instruction`).toMatch(
     new RegExp(`Play ${escapeRegex(moveSan)}\\.$`),
   );
 }

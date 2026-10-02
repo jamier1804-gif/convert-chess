@@ -23,7 +23,7 @@
           "acceptedMoves": [
             "h5h6"
           ],
-          "coachText": "Welcome to The Square of the Pawn. A simple trick: picture a square drawn from the pawn up to the last rank, as wide as it is tall. If the enemy king can step inside it, the pawn is caught \u2014 if not, it just runs home. This pawn needs 3 moves to queen, and the king is 7 moves away \u2014 too far. Play h6."
+          "coachText": "You can tell whether a King can catch a passed pawn without calculating every move.\n\nImagine a square from the pawn to the promotion rank.\n\nIf the defending King can get inside that square, it can catch the pawn.\n\nIf it stays outside, the pawn promotes.\n\nHere, Black\u2019s King is too far away.\n\nPlay h6."
         },
         {
           "ply": 2,
@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "h6h7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 6 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play h7."
+          "coachText": "As the pawn advances, its square gets smaller.\n\nBlack moves closer, but the King is still outside the square.\n\nThe pawn only needs two more moves to promote, so Black doesn\u2019t have enough time to catch it.\n\nPlay h7."
         },
         {
           "ply": 4,
@@ -63,10 +63,11 @@
           "acceptedMoves": [
             "h7h8q"
           ],
-          "coachText": "It queens \u2014 this was decided from the very first move. Play h8=Q."
+          "coachText": "The pawn is now one step from promotion.\n\nBlack\u2019s King is still outside the square, so there\u2019s nothing left to calculate.\n\nh8=Q and the pawn promotes safely.\n\nPlay h8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "That\u2019s the Square of the Pawn.\n\nDraw an imaginary square from the pawn to the promotion rank.\n\nIf the defending King can get inside, it can catch the pawn.\n\nIf it can\u2019t, the pawn wins the race.\n\nInside the square: caught.\n\nOutside the square: promote.",
       "variants": [
         {
           "id": "level-1-what-the-square-is-variant-1",
@@ -131,7 +132,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "Same check as Level 1: this pawn needs 4 moves to queen. This time the king is only 2 moves away \u2014 that puts it inside the square, so it catches the pawn no matter what. Play b5."
+          "coachText": "This time Black\u2019s King is inside the pawn\u2019s square.\n\nThat means it can catch the pawn, even if White starts running immediately.\n\nPush b5 and watch how the King stays within reach.\n\nPlay b5."
         },
         {
           "ply": 2,
@@ -151,7 +152,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play b6."
+          "coachText": "The square gets smaller as the pawn advances, but Black\u2019s King is still inside it.\n\nThe King has enough time to keep closing in.\n\nPlay b6."
         },
         {
           "ply": 4,
@@ -171,7 +172,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 2 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play b7."
+          "coachText": "The pawn is getting close, but Black\u2019s King is still inside the shrinking square.\n\nAfter b7, the King can reach the promotion square in time.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -191,7 +192,7 @@
           "acceptedMoves": [
             "b7b8q"
           ],
-          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play b8=Q+."
+          "coachText": "The pawn reaches the last rank, but Black\u2019s King is already close enough.\n\nb8=Q+ promotes, but the new Queen is immediately captured.\n\nThe pawn was caught exactly as the square predicted.\n\nPlay b8=Q+."
         },
         {
           "ply": 8,
@@ -203,6 +204,7 @@
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Inside means caught.\n\nIf the defending King is inside the pawn\u2019s square \u2014 even on its edge \u2014 it can catch the pawn before it escapes.\n\nOutside the square: promote.\n\nInside the square: caught.",
       "variants": [
         {
           "id": "level-2-inside-or-outside-variant-1",
@@ -281,7 +283,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Whose move it is really matters here. If it were Black's move instead of White's, the king would just make it in time and hold a draw. But it is White's move, and that one extra move changes everything \u2014 it keeps the pawn just out of reach. Play e5."
+          "coachText": "Black\u2019s King is just outside the pawn\u2019s square.\n\nBecause it\u2019s White to move, the pawn can advance first and shrink the square before Black gets inside.\n\nIf Black moved first instead, the King could step into the square and catch it.\n\nPlay e5."
         },
         {
           "ply": 2,
@@ -301,7 +303,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play e6."
+          "coachText": "Black heads toward the pawn, but the square has already moved away from the King.\n\nEach push shrinks the square again and keeps Black outside.\n\nPlay e6."
         },
         {
           "ply": 4,
@@ -321,7 +323,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
+          "coachText": "Black keeps chasing, but the King still hasn\u2019t entered the square.\n\nThe pawn is now one step from promotion, and Black is too far away to stop it.\n\nPlay e7."
         },
         {
           "ply": 6,
@@ -341,10 +343,11 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
+          "coachText": "Black never managed to get inside the square.\n\nNow e8=Q finishes the race.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Whose move can change the result.\n\nIf the defending King is just outside the square, check whose turn it is.\n\nA pawn move can shrink the square before the King has time to enter.\n\nPawn moves first: the square shrinks.\n\nKing moves first: it may get inside.",
       "variants": [
         {
           "id": "level-3-side-to-move-matters-variant-1",
@@ -423,7 +426,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Same rule, a different spot on the board: this pawn needs 2 moves to queen, and the king is 7 moves away \u2014 still too far. Same answer, even though nothing else here looks the same. Play c7."
+          "coachText": "Don\u2019t count the race move by move.\n\nBuild the square instead.\n\nThe pawn on c6 is two moves from promotion, so its square reaches across from the pawn to the eighth rank.\n\nBlack\u2019s King is nowhere near it.\n\nThe pawn is safe to run.\n\nPlay c7."
         },
         {
           "ply": 2,
@@ -443,10 +446,11 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "It queens \u2014 this was decided from the very first move. Play c8=Q."
+          "coachText": "The pawn is now only one step from promotion, so the square becomes tiny.\n\nBlack\u2019s King is still well outside it.\n\nThere\u2019s no need to calculate any further.\n\nPlay c8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Build the square, then decide.\n\nYou don\u2019t need to count every move in a pawn race.\n\nPicture the pawn\u2019s square and check where the defending King is.\n\nOutside the square?\n\nRun.\n\nInside the square?\n\nIt gets caught.",
       "variants": [
         {
           "id": "level-4-build-the-square-quickly-variant-1",
@@ -525,7 +529,7 @@
           "acceptedMoves": [
             "g2g4"
           ],
-          "coachText": "This pawn hasn't moved yet, so its very first move can jump two squares instead of one \u2014 like getting a free extra move. If it could only move one square at a time, the king would catch it. That jump is the only reason it wins. Play g4."
+          "coachText": "There\u2019s one important detail when the pawn hasn\u2019t moved yet.\n\nFrom its starting square, it can move two squares at once.\n\nThat makes its race to promotion one move shorter than it first appears.\n\nUse the double-step now.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -545,7 +549,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 3 more moves to become a queen \u2014 the king never catches up. Play g5."
+          "coachText": "The two-square move has already gained a full tempo.\n\nBlack moves closer, but the King is still outside the pawn\u2019s square.\n\nPlay g5."
         },
         {
           "ply": 4,
@@ -565,7 +569,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 2 more moves to become a queen \u2014 the king never catches up. Play g6."
+          "coachText": "Black keeps chasing, but every pawn move shrinks the square again.\n\nThe King still can\u2019t get inside in time.\n\nPlay g6."
         },
         {
           "ply": 6,
@@ -585,7 +589,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 4 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play g7."
+          "coachText": "The pawn is now almost home, and Black is still outside the square.\n\nPromotion can no longer be stopped.\n\nPlay g7."
         },
         {
           "ply": 8,
@@ -605,10 +609,11 @@
           "acceptedMoves": [
             "g7g8q"
           ],
-          "coachText": "It queens \u2014 this was decided from the very first move. Play g8=Q."
+          "coachText": "Black never caught up.\n\nThe opening double-step gave the pawn the tempo it needed to stay ahead for the entire race.\n\nPlay g8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Remember the starting-rank exception.\n\nIf a pawn can still move two squares on its first move, account for that extra tempo when you build the square.\n\nIt may escape a King that would otherwise catch it.\n\nDouble-step available?\n\nThe pawn may be one move faster than it looks.",
       "variants": [
         {
           "id": "level-5-the-double-step-exception-variant-1",
@@ -687,7 +692,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "Careful here \u2014 a king moving diagonally covers a row and a column at the same time, so it is faster than it looks. Counting sideways-then-down separately makes the king look 3 moves away, more than this pawn's square allows. But moving diagonally, it only needs 2 moves \u2014 just enough to get in. Play f7."
+          "coachText": "Black\u2019s King may look far away, but Kings can move diagonally.\n\nFrom d7, Black is already inside the pawn\u2019s square.\n\nA diagonal move lets the King close the file and rank at the same time, so the pawn can\u2019t outrun it.\n\nPlay f7."
         },
         {
           "ply": 2,
@@ -707,7 +712,7 @@
           "acceptedMoves": [
             "f7f8q"
           ],
-          "coachText": "It queens, with check \u2014 but nothing defends the new queen, and the king simply takes it back next move. The square rule already said this could only be a draw. Play f8=Q+."
+          "coachText": "The pawn is one step from promotion, but Black\u2019s King is close enough.\n\nAfter f8=Q+, Black simply takes the new Queen.\n\nThe square correctly predicted that the pawn would be caught.\n\nPlay f8=Q+."
         },
         {
           "ply": 4,
@@ -719,6 +724,7 @@
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Kings take diagonals.\n\nWhen judging whether a King can catch a pawn, don\u2019t count sideways and forward moves separately.\n\nA diagonal King move does both at once.\n\nThat\u2019s why the rule is a square, not a path.",
       "variants": [
         {
           "id": "level-6-king-approaching-diagonally-variant-1",
@@ -797,7 +803,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "There's an extra pawn sitting on the board now, but ignore it \u2014 it never moves and has nothing to do with this race. This pawn still needs 3 moves to queen, and the king is 4 moves away \u2014 too far to catch it. Play e6."
+          "coachText": "This looks more like a real pawn ending, but the same rule still works.\n\nFocus on the passed e-pawn.\n\nBlack\u2019s King is outside its square, so it can\u2019t catch the pawn in time.\n\nThe extra pawn on a2 doesn\u2019t change that race.\n\nPlay e6."
         },
         {
           "ply": 2,
@@ -817,7 +823,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 3 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play e7."
+          "coachText": "Black races toward the pawn, but the square keeps shrinking.\n\nAfter e7, the pawn is only one step from promotion and Black\u2019s King is still outside the square.\n\nPlay e7."
         },
         {
           "ply": 4,
@@ -837,10 +843,11 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "It queens \u2014 this was decided from the very first move. Play e8=Q."
+          "coachText": "Black never managed to enter the square.\n\nThere\u2019s nothing left to calculate \u2014 e8=Q promotes safely.\n\nPlay e8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Use the rule in real positions.\n\nWhen you see a passed pawn and a distant King, check the square before calculating a long variation.\n\nOther pieces may be on the board, but the basic race works the same way.\n\nFind the pawn.\n\nBuild the square.\n\nCheck the King.",
       "variants": [
         {
           "id": "level-7-square-rule-in-a-real-pawn-ending-variant-1",
@@ -919,7 +926,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Last level, no hints. Before you move, work it out yourself: how many moves does this pawn need to queen, how many does the king need to catch it, and whose move is it right now? Play d6."
+          "coachText": "Black\u2019s King looks close, so this is a good test of the rule.\n\nBuild the square from the pawn to the promotion rank.\n\nBlack\u2019s King is still outside it, so the pawn can safely run.\n\nPlay d6."
         },
         {
           "ply": 2,
@@ -939,7 +946,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "The pawn pushes forward. The king is still 5 moves away, and the pawn needs 1 more move to become a queen \u2014 the king never catches up. Play d7."
+          "coachText": "Black races toward the pawn, but the King still hasn\u2019t entered the square.\n\nThe pawn is now one step from promotion and Black is too far away to stop it.\n\nPlay d7."
         },
         {
           "ply": 4,
@@ -959,10 +966,11 @@
           "acceptedMoves": [
             "d7d8q"
           ],
-          "coachText": "It queens! The count was right \u2014 with White to move, the king was one move too slow. Swap whose move it is in this exact spot and the king catches it instead. That's how close this one was. Play d8=Q."
+          "coachText": "Black never managed to get inside the square.\n\nThe race is over \u2014 finish with d8=Q.\n\nPlay d8=Q."
         }
       ],
       "planCheckpoints": [],
+      "completionText": "Square of the Pawn complete.\n\nWhen a pawn is racing a King, build the square and check where the King stands.\n\nRemember to consider whose move it is, diagonal King moves, and the pawn\u2019s opening double-step.\n\nBuild the square.\n\nCheck the King.\n\nKnow the result.",
       "variants": [
         {
           "id": "level-8-final-test-can-the-king-catch-it-variant-flip",

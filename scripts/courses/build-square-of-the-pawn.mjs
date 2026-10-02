@@ -234,6 +234,89 @@ async function main() {
 
   await generateSquareOfThePawnCoachText(course);
 
+  const level1 = course.lines.find((line) => line.id === 'level-1-what-the-square-is');
+  if (!level1) throw new Error('level-1 line missing after build');
+  level1.completionText = [
+    'That’s the Square of the Pawn.',
+    'Draw an imaginary square from the pawn to the promotion rank.',
+    'If the defending King can get inside, it can catch the pawn.',
+    'If it can’t, the pawn wins the race.',
+    'Inside the square: caught.',
+    'Outside the square: promote.',
+  ].join('\n\n');
+
+  const level2 = course.lines.find((line) => line.id === 'level-2-inside-or-outside');
+  if (!level2) throw new Error('level-2 line missing after build');
+  level2.completionText = [
+    'Inside means caught.',
+    'If the defending King is inside the pawn’s square — even on its edge — it can catch the pawn before it escapes.',
+    'Outside the square: promote.',
+    'Inside the square: caught.',
+  ].join('\n\n');
+
+  const level3 = course.lines.find((line) => line.id === 'level-3-side-to-move-matters');
+  if (!level3) throw new Error('level-3 line missing after build');
+  level3.completionText = [
+    'Whose move can change the result.',
+    'If the defending King is just outside the square, check whose turn it is.',
+    'A pawn move can shrink the square before the King has time to enter.',
+    'Pawn moves first: the square shrinks.',
+    'King moves first: it may get inside.',
+  ].join('\n\n');
+
+  const level4 = course.lines.find((line) => line.id === 'level-4-build-the-square-quickly');
+  if (!level4) throw new Error('level-4 line missing after build');
+  level4.completionText = [
+    'Build the square, then decide.',
+    'You don’t need to count every move in a pawn race.',
+    'Picture the pawn’s square and check where the defending King is.',
+    'Outside the square?',
+    'Run.',
+    'Inside the square?',
+    'It gets caught.',
+  ].join('\n\n');
+
+  const level5 = course.lines.find((line) => line.id === 'level-5-the-double-step-exception');
+  if (!level5) throw new Error('level-5 line missing after build');
+  level5.completionText = [
+    'Remember the starting-rank exception.',
+    'If a pawn can still move two squares on its first move, account for that extra tempo when you build the square.',
+    'It may escape a King that would otherwise catch it.',
+    'Double-step available?',
+    'The pawn may be one move faster than it looks.',
+  ].join('\n\n');
+
+  const level6 = course.lines.find((line) => line.id === 'level-6-king-approaching-diagonally');
+  if (!level6) throw new Error('level-6 line missing after build');
+  level6.completionText = [
+    'Kings take diagonals.',
+    'When judging whether a King can catch a pawn, don’t count sideways and forward moves separately.',
+    'A diagonal King move does both at once.',
+    'That’s why the rule is a square, not a path.',
+  ].join('\n\n');
+
+  const level7 = course.lines.find((line) => line.id === 'level-7-square-rule-in-a-real-pawn-ending');
+  if (!level7) throw new Error('level-7 line missing after build');
+  level7.completionText = [
+    'Use the rule in real positions.',
+    'When you see a passed pawn and a distant King, check the square before calculating a long variation.',
+    'Other pieces may be on the board, but the basic race works the same way.',
+    'Find the pawn.',
+    'Build the square.',
+    'Check the King.',
+  ].join('\n\n');
+
+  const level8 = course.lines.find((line) => line.id === 'level-8-final-test-can-the-king-catch-it');
+  if (!level8) throw new Error('level-8 line missing after build');
+  level8.completionText = [
+    'Square of the Pawn complete.',
+    'When a pawn is racing a King, build the square and check where the King stands.',
+    'Remember to consider whose move it is, diagonal King moves, and the pawn’s opening double-step.',
+    'Build the square.',
+    'Check the King.',
+    'Know the result.',
+  ].join('\n\n');
+
   const outPath = 'static/courses/square-of-the-pawn.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated lines.\n`);
