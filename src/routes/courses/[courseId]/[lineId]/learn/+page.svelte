@@ -277,12 +277,19 @@
     reviewIndex = bounded;
     const fen = bounded === 0 ? line.startFen : line.mainLine[bounded - 1].fenAfter;
     engine.cancelPremove();
-    engine.disableUserMoves();
     engine.loadFen(fen);
     const reviewedMove = bounded > 0 ? line.mainLine[bounded - 1].moveUci : null;
     const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
     const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
     engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
+    // syncBoard turns dragging back on whenever it's White's turn in
+    // whatever FEN was just loaded — true for every reviewed slide, since
+    // each one is a position where White is about to move. Reviewing a
+    // past slide must NOT leave the board draggable: the underlying
+    // chess.js game is now sitting at that stale position while stepIndex
+    // still points at the live one, so completing a move there gets
+    // classified against the live expected step and corrupts the lesson.
+    // enableUserMoves()/disableUserMoves() below always has the final say.
     engine.syncBoard(reviewedMove
       ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
       : undefined);
@@ -299,6 +306,8 @@
         engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
       }
       engine.enableUserMoves();
+    } else {
+      engine.disableUserMoves();
     }
   }
 
