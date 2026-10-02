@@ -13,6 +13,7 @@
 import { runCourse } from './generate-course.mjs';
 import { writeCourseJson } from './output.mjs';
 import { applyLucenaPedagogy } from './lib/lucenaPedagogy.mjs';
+import { applyLucenaCoachText } from './lib/lucenaCoachText.mjs';
 
 const lineSpecs = [
   {
@@ -134,6 +135,7 @@ const courseSpec = {
 
 runCourse(courseSpec).then(({ courseJson, shipped, dropped, outPath }) => {
   applyLucenaPedagogy(courseJson);
+  applyLucenaCoachText(courseJson);
   writeCourseJson(outPath, courseJson);
   process.stderr.write(`\n=== ${courseSpec.title}: ${shipped.length} shipped, ${dropped.length} dropped ===\n`);
   for (const d of dropped) process.stderr.write(`  DROPPED: ${d.name} — ${d.droppedReason}\n`);

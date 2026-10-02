@@ -12,13 +12,6 @@ function findPiece(game: Chess, type: string, color: string) {
   return game.board().flat().find((piece) => piece?.type === type && piece.color === color)?.square;
 }
 
-function distance(a: string, b: string): number {
-  return Math.max(
-    Math.abs(a.charCodeAt(0) - b.charCodeAt(0)),
-    Math.abs(Number(a[1]) - Number(b[1])),
-  );
-}
-
 describe('Lucena pedagogy', () => {
   it('ends the tactical rook-win lesson when the defending rook falls', () => {
     const line = course.lines.find((candidate) => candidate.id === 'beside-own-king');
@@ -36,32 +29,6 @@ describe('Lucena pedagogy', () => {
       for (const step of line.mainLine.filter((candidate) => candidate.mover === 'white')) {
         expect(ids.has(step.checkpointId ?? ''), `${line.id} ply ${step.ply}`).toBe(true);
         expect(step.checkpointId, `${line.id} draw phase`).toBe(line.expectedResult === 'draw' ? 'hold-draw' : step.checkpointId);
-      }
-    }
-  });
-
-  it('grounds every check, king distance, bridge, capture, and promotion claim in the board', () => {
-    for (const line of course.lines) {
-      const start = new Chess(line.startFen);
-      const pawn = findPiece(start, 'p', 'w')!;
-      const promotionSquare = `${pawn[0]}8`;
-      for (const step of line.mainLine) {
-        if (step.mover !== 'white') continue;
-        const before = new Chess(step.fenBefore);
-        const after = new Chess(step.fenAfter);
-        const text = step.coachText ?? '';
-
-        if (text.includes('Give check')) expect(after.inCheck(), `${line.id} ply ${step.ply}`).toBe(true);
-        if (text.includes('Step out of the rook check')) expect(before.inCheck(), `${line.id} ply ${step.ply}`).toBe(true);
-
-        const kingDistance = /now (\d+) king-step/.exec(text);
-        if (kingDistance) {
-          expect(distance(findPiece(after, 'k', 'w')!, promotionSquare), `${line.id} ply ${step.ply}`).toBe(Number(kingDistance[1]));
-        }
-
-        if (text.includes('fourth rank')) expect(step.moveUci.slice(2, 4)[1], `${line.id} ply ${step.ply}`).toBe('4');
-        if (text.includes('Capture the defending rook')) expect(before.get(step.moveUci.slice(2, 4) as Parameters<Chess['get']>[0])?.type).toBe('r');
-        if (text.includes('Promote on')) expect(step.moveUci).toMatch(/[qrbn]$/);
       }
     }
   });

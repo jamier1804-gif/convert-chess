@@ -23,7 +23,7 @@
           "acceptedMoves": [
             "b6b1"
           ],
-          "coachText": "Welcome to Rook Behind the Passed Pawn. This is Tarrasch's Rule: a rook belongs behind its own passed pawn, on the same file, because from there it shields the pawn from checks along that file \u2014 nothing coming from behind can ever land. Slide the rook to b1, directly behind the pawn, and Black's checking rook becomes completely harmless. Play Rb1."
+          "coachText": "Welcome to Rook Behind the Passed Pawn. Black's rook is already checking along the back rank, but White's rook can simply block it by sliding down to b1 \u2014 and that square isn't random: it's also directly behind White's own pawn, on the same file. That's Tarrasch's Rule: keep the rook there, and no check down this file can ever land again. Play Rb1."
         },
         {
           "ply": 2,
@@ -43,7 +43,7 @@
           "acceptedMoves": [
             "b7b8q"
           ],
-          "coachText": "Black's rook switched to h8, hoping for one more check once the pawn queens. It still can't reach the pawn's own file from there \u2014 nothing has changed. Promote. Play b8=Q."
+          "coachText": "Black's rook switches to h8, hoping for one more check once the pawn queens. It still can't reach the pawn's own file from there \u2014 the rule holds. Promote. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -223,7 +223,7 @@
       "id": "level-3-get-behind-first",
       "name": "Level 3 \u2014 Get Behind First",
       "techniqueSummary": "Before pushing at all, get the rook onto the pawn's own file, behind it \u2014 spending several moves on this first is still faster than pushing early and getting the rook stuck in front.",
-      "distinctnessNote": "The rook starts on the wrong file entirely (a1, not g-file) and needs four full moves (Re1, Rh1, Re1, Re2) shuffling into position \u2014 including a king move first to free the rook \u2014 before a single pawn push happens. The only level where the rook is not already behind at the start.",
+      "distinctnessNote": "The rook starts on the wrong file entirely (a1, not g-file) and its own king is standing on b1, blocking the only path there \u2014 the king has to step aside before the rook can reach g1, directly behind the pawn, and only then does the pawn start moving. The only level where the rook is not already behind at the start.",
       "startFen": "8/8/8/8/1k4P1/8/8/RK6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -238,7 +238,7 @@
           "acceptedMoves": [
             "b1c2"
           ],
-          "coachText": "The rook starts on the completely wrong file here, with the king in the way of moving it. Step the king aside first \u2014 getting the rook behind the pawn is worth spending several moves on before a single push, because a rook stuck in FRONT of its own pawn only gets in the way. Play Kc2."
+          "coachText": "The rook starts on the completely wrong file here \u2014 and worse, White's own king is standing on b1, blocking the only path across to it. Step the king aside first; the rook can't go anywhere until it does. Play Kc2."
         },
         {
           "ply": 2,
@@ -251,142 +251,94 @@
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Re1",
-          "moveUci": "a1e1",
+          "moveSan": "Rg1",
+          "moveUci": "a1g1",
           "fenBefore": "8/8/8/8/2k3P1/8/2K5/R7 w - - 2 2",
-          "fenAfter": "8/8/8/8/2k3P1/8/2K5/4R3 b - - 3 2",
+          "fenAfter": "8/8/8/8/2k3P1/8/2K5/6R1 b - - 3 2",
           "acceptedMoves": [
-            "a1e1"
+            "a1g1"
           ],
-          "coachText": "Black's king edges toward the pawn, but there's no rush \u2014 the rook still isn't in position. Swing it over to e1, on its way to the pawn's file. Play Re1."
+          "coachText": "With the king out of the way, swing the rook over to g1 \u2014 directly behind the pawn, on its own file. That's worth doing before pushing, since a rook stuck in FRONT of its own pawn only gets in the way. Play Rg1."
         },
         {
           "ply": 4,
           "mover": "black",
           "moveSan": "Kb4",
           "moveUci": "c4b4",
-          "fenBefore": "8/8/8/8/2k3P1/8/2K5/4R3 b - - 3 2",
-          "fenAfter": "8/8/8/8/1k4P1/8/2K5/4R3 w - - 4 3"
+          "fenBefore": "8/8/8/8/2k3P1/8/2K5/6R1 b - - 3 2",
+          "fenAfter": "8/8/8/8/1k4P1/8/2K5/6R1 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Rh1",
-          "moveUci": "e1h1",
-          "fenBefore": "8/8/8/8/1k4P1/8/2K5/4R3 w - - 4 3",
-          "fenAfter": "8/8/8/8/1k4P1/8/2K5/7R b - - 5 3",
+          "moveSan": "g5",
+          "moveUci": "g4g5",
+          "fenBefore": "8/8/8/8/1k4P1/8/2K5/6R1 w - - 4 3",
+          "fenAfter": "8/8/8/6P1/1k6/8/2K5/6R1 b - - 0 3",
           "acceptedMoves": [
-            "e1h1"
+            "g4g5"
           ],
-          "coachText": "The king keeps coming, unable to actually threaten anything yet. Continue the rook's journey to h1. Play Rh1."
+          "coachText": "Black's king shuffles back and forth, unable to threaten the rook or the pawn from over there. Start marching. Play g5."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "b4c5",
-          "fenBefore": "8/8/8/8/1k4P1/8/2K5/7R b - - 5 3",
-          "fenAfter": "8/8/8/2k5/6P1/8/2K5/7R w - - 6 4"
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/8/6P1/1k6/8/2K5/6R1 b - - 0 3",
+          "fenAfter": "8/8/8/6P1/2k5/8/2K5/6R1 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Re1",
-          "moveUci": "h1e1",
-          "fenBefore": "8/8/8/2k5/6P1/8/2K5/7R w - - 6 4",
-          "fenAfter": "8/8/8/2k5/6P1/8/2K5/4R3 b - - 7 4",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/8/8/6P1/2k5/8/2K5/6R1 w - - 1 4",
+          "fenAfter": "8/8/6P1/8/2k5/8/2K5/6R1 b - - 0 4",
           "acceptedMoves": [
-            "h1e1"
+            "g5g6"
           ],
-          "coachText": "One more slide, back to e1 \u2014 almost in position now. Play Re1."
+          "coachText": "Keep pushing \u2014 nothing on this file can interfere. Play g6."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/8/2k5/6P1/8/2K5/4R3 b - - 7 4",
-          "fenAfter": "8/8/2k5/8/6P1/8/2K5/4R3 w - - 8 5"
+          "moveSan": "Kb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/6P1/8/2k5/8/2K5/6R1 b - - 0 4",
+          "fenAfter": "8/8/6P1/8/1k6/8/2K5/6R1 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Re2",
-          "moveUci": "e1e2",
-          "fenBefore": "8/8/2k5/8/6P1/8/2K5/4R3 w - - 8 5",
-          "fenAfter": "8/8/2k5/8/6P1/8/2K1R3/8 b - - 9 5",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/6P1/8/1k6/8/2K5/6R1 w - - 1 5",
+          "fenAfter": "8/6P1/8/8/1k6/8/2K5/6R1 b - - 0 5",
           "acceptedMoves": [
-            "e1e2"
+            "g6g7"
           ],
-          "coachText": "Finally, e2: directly behind the pawn, on its file, exactly where Tarrasch's Rule says it belongs. Everything from here on is safe. Play Re2."
+          "coachText": "One more step toward promotion. Play g7."
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "8/8/2k5/8/6P1/8/2K1R3/8 b - - 9 5",
-          "fenAfter": "8/8/8/3k4/6P1/8/2K1R3/8 w - - 10 6"
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/6P1/8/8/1k6/8/2K5/6R1 b - - 0 5",
+          "fenAfter": "8/6P1/8/8/2k5/8/2K5/6R1 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "g5",
-          "moveUci": "g4g5",
-          "fenBefore": "8/8/8/3k4/6P1/8/2K1R3/8 w - - 10 6",
-          "fenAfter": "8/8/8/3k2P1/8/8/2K1R3/8 b - - 0 6",
+          "moveSan": "g8=Q+",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/6P1/8/8/2k5/8/2K5/6R1 w - - 1 6",
+          "fenAfter": "6Q1/8/8/8/2k5/8/2K5/6R1 b - - 0 6",
           "acceptedMoves": [
-            "g4g5"
+            "g7g8q"
           ],
-          "coachText": "Now that the rook is properly placed, start the pawn marching. Play g5."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/8/8/3k2P1/8/8/2K1R3/8 b - - 0 6",
-          "fenAfter": "8/8/3k4/6P1/8/8/2K1R3/8 w - - 1 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "g6",
-          "moveUci": "g5g6",
-          "fenBefore": "8/8/3k4/6P1/8/8/2K1R3/8 w - - 1 7",
-          "fenAfter": "8/8/3k2P1/8/8/8/2K1R3/8 b - - 0 7",
-          "acceptedMoves": [
-            "g5g6"
-          ],
-          "coachText": "Keep pushing \u2014 there is nothing left that can interfere with this file. Play g6."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/8/3k2P1/8/8/8/2K1R3/8 b - - 0 7",
-          "fenAfter": "8/3k4/6P1/8/8/8/2K1R3/8 w - - 1 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "g7",
-          "moveUci": "g6g7",
-          "fenBefore": "8/3k4/6P1/8/8/8/2K1R3/8 w - - 1 8",
-          "fenAfter": "8/3k2P1/8/8/8/8/2K1R3/8 b - - 0 8",
-          "acceptedMoves": [
-            "g6g7"
-          ],
-          "coachText": "One more step toward promotion, with the rook still shielding everything from behind. Play g7."
-        },
-        {
-          "ply": 16,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "d7d6",
-          "fenBefore": "8/3k2P1/8/8/8/8/2K1R3/8 b - - 0 8",
-          "fenAfter": "8/6P1/3k4/8/8/8/2K1R3/8 w - - 1 9"
+          "coachText": "Queen the pawn. The rook never had to move again once it reached the right file. Play g8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -653,209 +605,169 @@
     },
     {
       "id": "level-5-a-race-with-real-king-work",
-      "name": "Level 5 \u2014 A Race With Real King Work",
-      "techniqueSummary": "Sometimes the defending king gets close enough to the queening square that pushing alone is not enough \u2014 bring your own king over to physically block its path.",
-      "distinctnessNote": "h-file pawn (the most extreme corner case, since the queening square itself is a corner) with the defending king starting closer than in Levels 2-3. Needs two real king moves (Kc1, Kd1) inserted into the march to head off the king before it can reach the queening corner \u2014 the only level where the king's own path matters as much as the pawn's.",
-      "startFen": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
+      "name": "Level 5 \u2014 The Blockade That Can't Hold",
+      "techniqueSummary": "A lone king can plant itself right in front of the pawn, but it has no other piece to shuffle \u2014 any quiet waiting move forces it to step aside again next turn, so the blockade only ever buys one move.",
+      "distinctnessNote": "The defending king actually reaches the queening square (g8) and blockades it directly, unlike every earlier level where it never gets close enough to matter. Rather than needing anything clever, this shows why that blockade is empty: with no other piece to move, the king is automatically in zugzwang, so any safe king move of White's own forces it off again and the pawn queens next.",
+      "startFen": "8/8/8/3k4/6P1/8/6R1/1K6 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rc2",
-          "moveUci": "h2c2",
-          "fenBefore": "8/8/8/8/1k5P/8/7R/1K6 w - - 0 1",
-          "fenAfter": "8/8/8/8/1k5P/8/2R5/1K6 b - - 1 1",
+          "moveSan": "g5",
+          "moveUci": "g4g5",
+          "fenBefore": "8/8/8/3k4/6P1/8/6R1/1K6 w - - 0 1",
+          "fenAfter": "8/8/8/3k2P1/8/8/6R1/1K6 b - - 0 1",
           "acceptedMoves": [
-            "h2c2"
+            "g4g5"
           ],
-          "coachText": "The rook is already behind this h-pawn, but Black's king starts close enough to the queening corner that pushing alone won't be enough \u2014 first tuck the rook to c2, out of the king's path, and get ready to bring your own king into the race too. Play Rc2."
+          "coachText": "This time Black's king is close enough to actually get involved. Push on regardless \u2014 there's no need to change plan just because it's racing over. Play g5."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "b4b3",
-          "fenBefore": "8/8/8/8/1k5P/8/2R5/1K6 b - - 1 1",
-          "fenAfter": "8/8/8/8/7P/1k6/2R5/1K6 w - - 2 2"
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/8/8/3k2P1/8/8/6R1/1K6 b - - 0 1",
+          "fenAfter": "8/8/4k3/6P1/8/8/6R1/1K6 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "h5",
-          "moveUci": "h4h5",
-          "fenBefore": "8/8/8/8/7P/1k6/2R5/1K6 w - - 2 2",
-          "fenAfter": "8/8/8/7P/8/1k6/2R5/1K6 b - - 0 2",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/8/4k3/6P1/8/8/6R1/1K6 w - - 1 2",
+          "fenAfter": "8/8/4k1P1/8/8/8/6R1/1K6 b - - 0 2",
           "acceptedMoves": [
-            "h4h5"
+            "g5g6"
           ],
-          "coachText": "The king keeps edging toward the corner. Start the pawn marching regardless \u2014 every step brings it closer to safety. Play h5."
+          "coachText": "The king keeps coming. Keep advancing. Play g6."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/8/7P/8/1k6/2R5/1K6 b - - 0 2",
-          "fenAfter": "8/8/8/7P/1k6/8/2R5/1K6 w - - 1 3"
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "8/8/4k1P1/8/8/8/6R1/1K6 b - - 0 2",
+          "fenAfter": "8/8/5kP1/8/8/8/6R1/1K6 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "h6",
-          "moveUci": "h5h6",
-          "fenBefore": "8/8/8/7P/1k6/8/2R5/1K6 w - - 1 3",
-          "fenAfter": "8/8/7P/8/1k6/8/2R5/1K6 b - - 0 3",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/5kP1/8/8/8/6R1/1K6 w - - 1 3",
+          "fenAfter": "8/6P1/5k2/8/8/8/6R1/1K6 b - - 0 3",
           "acceptedMoves": [
-            "h5h6"
+            "g6g7"
           ],
-          "coachText": "Still no way to actually stop the pawn from this side. Keep advancing. Play h6."
+          "coachText": "One more push, and the pawn is one square from home \u2014 Black's king is about to reach the only square that can physically stand in its way. Play g7."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b4b5",
-          "fenBefore": "8/8/7P/8/1k6/8/2R5/1K6 b - - 0 3",
-          "fenAfter": "8/8/7P/1k6/8/8/2R5/1K6 w - - 1 4"
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/6P1/5k2/8/8/8/6R1/1K6 b - - 0 3",
+          "fenAfter": "8/5kP1/8/8/8/8/6R1/1K6 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "h7",
-          "moveUci": "h6h7",
-          "fenBefore": "8/8/7P/1k6/8/8/2R5/1K6 w - - 1 4",
-          "fenAfter": "8/7P/8/1k6/8/8/2R5/1K6 b - - 0 4",
+          "moveSan": "Kc2",
+          "moveUci": "b1c2",
+          "fenBefore": "8/5kP1/8/8/8/8/6R1/1K6 w - - 1 4",
+          "fenAfter": "8/5kP1/8/8/8/8/2K3R1/8 b - - 2 4",
           "acceptedMoves": [
-            "h6h7"
+            "b1c2"
           ],
-          "coachText": "One more push, with the king now dangerously close to the queening square. Play h7."
+          "coachText": "While the king scrambles to get in front of the pawn, there's no rush on your end \u2014 bring your own king up with Kc2. Play Kc2."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kb6",
-          "moveUci": "b5b6",
-          "fenBefore": "8/7P/8/1k6/8/8/2R5/1K6 b - - 0 4",
-          "fenAfter": "8/7P/1k6/8/8/8/2R5/1K6 w - - 1 5"
+          "moveSan": "Kg8",
+          "moveUci": "f7g8",
+          "fenBefore": "8/5kP1/8/8/8/8/2K3R1/8 b - - 2 4",
+          "fenAfter": "6k1/6P1/8/8/8/8/2K3R1/8 w - - 3 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kc1",
-          "moveUci": "b1c1",
-          "fenBefore": "8/7P/1k6/8/8/8/2R5/1K6 w - - 1 5",
-          "fenAfter": "8/7P/1k6/8/8/8/2R5/2K5 b - - 2 5",
+          "moveSan": "Kd3",
+          "moveUci": "c2d3",
+          "fenBefore": "6k1/6P1/8/8/8/8/2K3R1/8 w - - 3 5",
+          "fenAfter": "6k1/6P1/8/8/8/3K4/6R1/8 b - - 4 5",
           "acceptedMoves": [
-            "b1c1"
+            "c2d3"
           ],
-          "coachText": "This is the critical moment: rather than just pushing again, bring your own king over with Kc1 \u2014 it needs to physically stand in the way of Black's king reaching the corner. Play Kc1."
+          "coachText": "Sure enough, the king plants itself right on g8, directly blocking promotion. It looks like a problem, but it isn't one: a lone king has no other piece to move, so it can't just sit there forever. Continue improving your own king with Kd3 \u2014 any safe waiting move does the job. Play Kd3."
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "b6b5",
-          "fenBefore": "8/7P/1k6/8/8/8/2R5/2K5 b - - 2 5",
-          "fenAfter": "8/7P/8/1k6/8/8/2R5/2K5 w - - 3 6"
+          "moveSan": "Kh7",
+          "moveUci": "g8h7",
+          "fenBefore": "6k1/6P1/8/8/8/3K4/6R1/8 b - - 4 5",
+          "fenAfter": "8/6Pk/8/8/8/3K4/6R1/8 w - - 5 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kd1",
-          "moveUci": "c1d1",
-          "fenBefore": "8/7P/8/1k6/8/8/2R5/2K5 w - - 3 6",
-          "fenAfter": "8/7P/8/1k6/8/8/2R5/3K4 b - - 4 6",
+          "moveSan": "g8=Q+",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/6Pk/8/8/8/3K4/6R1/8 w - - 5 6",
+          "fenAfter": "6Q1/7k/8/8/8/3K4/6R1/8 b - - 0 6",
           "acceptedMoves": [
-            "c1d1"
+            "g7g8q"
           ],
-          "coachText": "The king tries to slip past anyway, but your own king is already in position to cut off exactly the square that mattered. Continue with Kd1, closing the net completely. Play Kd1."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "b5a4",
-          "fenBefore": "8/7P/8/1k6/8/8/2R5/3K4 b - - 4 6",
-          "fenAfter": "8/7P/8/8/k7/8/2R5/3K4 w - - 5 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Rb2",
-          "moveUci": "c2b2",
-          "fenBefore": "8/7P/8/8/k7/8/2R5/3K4 w - - 5 7",
-          "fenAfter": "8/7P/8/8/k7/8/1R6/3K4 b - - 6 7",
-          "acceptedMoves": [
-            "c2b2"
-          ],
-          "coachText": "With the defending king now sealed away from the corner for good, slide the rook to b2 \u2014 a final safety check before queening. Play Rb2."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ka3",
-          "moveUci": "a4a3",
-          "fenBefore": "8/7P/8/8/k7/8/1R6/3K4 b - - 6 7",
-          "fenAfter": "8/7P/8/8/8/k7/1R6/3K4 w - - 7 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "h8=Q",
-          "moveUci": "h7h8q",
-          "fenBefore": "8/7P/8/8/8/k7/1R6/3K4 w - - 7 8",
-          "fenAfter": "7Q/8/8/8/8/k7/1R6/3K4 b - - 0 8",
-          "acceptedMoves": [
-            "h7h8q"
-          ],
-          "coachText": "Nothing is left that can reach the corner in time. Queen the pawn. Play h8=Q."
+          "coachText": "With nothing else to push around, the king is forced to step aside again. The blockade only ever bought it one move. Queen the pawn. Play g8=Q+."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "level-5-a-race-with-real-king-work-variant-1",
-          "fen": "8/8/8/8/k5P1/8/6R1/K7 w - - 0 1",
+          "fen": "8/8/8/2k5/5P2/8/5R2/K7 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
           "id": "level-5-a-race-with-real-king-work-variant-2",
-          "fen": "8/8/8/8/P5k1/8/R7/6K1 w - - 0 1",
+          "fen": "8/8/8/4k3/7P/8/7R/2K5 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "shift-files-+1"
+        },
+        {
+          "id": "level-5-a-race-with-real-king-work-variant-3",
+          "fen": "8/8/8/4k3/1P6/8/1R6/6K1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-5-a-race-with-real-king-work-variant-3",
-          "fen": "8/8/8/8/1P5k/8/1R6/7K w - - 0 1",
+          "id": "level-5-a-race-with-real-king-work-variant-4",
+          "fen": "8/8/8/3k4/P7/8/R7/5K2 w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "mirror-files+shift--1"
+        },
+        {
+          "id": "level-5-a-race-with-real-king-work-variant-5",
+          "fen": "8/8/8/5k2/2P5/8/2R5/7K w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "level-5-a-race-with-real-king-work-variant-4",
-          "fen": "8/8/8/8/2k4P/8/7R/1K6 w - - 0 1",
+          "id": "level-5-a-race-with-real-king-work-variant-6",
+          "fen": "8/8/8/4k3/6P1/8/6R1/1K6 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,0"
-        },
-        {
-          "id": "level-5-a-race-with-real-king-work-variant-5",
-          "fen": "8/8/8/8/k6P/8/7R/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk--1,0"
-        },
-        {
-          "id": "level-5-a-race-with-real-king-work-variant-6",
-          "fen": "8/8/8/1k6/7P/8/7R/1K6 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "nudge-bk-0,1"
         }
       ]
     },
@@ -1226,8 +1138,8 @@
     {
       "id": "level-8-rook-behind-the-enemy-pawn",
       "name": "Level 8 \u2014 Rook Behind the Enemy Pawn",
-      "techniqueSummary": "Tarrasch's Rule works for the opponent's passed pawn too: a rook on the far side of it, behind where it came from, attacks it at maximum range and can't be driven off by the pawn's own advance.",
-      "distinctnessNote": "Unlike every earlier level, White has no pawn of its own here \u2014 the passed pawn belongs to Black, and White's rook is already behind it (on the side it promoted FROM, not toward) rather than escorting one forward. Confirms the rule is symmetric: capturing the rook for the pawn is a bad trade for Black here for the same reason it was for White earlier, so the king has to be brought in to finish the job, and the rook pivots to cut the defending king off once it strays rather than staying glued to the file.",
+      "techniqueSummary": "Tarrasch's Rule works for the opponent's passed pawn too: a rook on the far side of it, behind where it came from, attacks it at maximum range \u2014 but grabbing it outright loses the rook to the adjacent defending king, so the technique is to bring your own king up first and win without ever needing to capture.",
+      "distinctnessNote": "Unlike every earlier level, White has no pawn of its own here \u2014 the passed pawn belongs to Black, and White's rook is already behind it (on the side it promoted FROM, not toward) rather than escorting one forward. The pawn looks free to grab with Rxe3, but Black's king stands right next to e3 and simply recaptures the rook \u2014 a genuine blunder, confirmed by the tablebase (Rxe3 is the only candidate move that throws the win away). So the king has to be brought in to finish the job instead, and the rook pivots to cut the defending king off once it strays rather than staying glued to the file.",
       "startFen": "8/4R3/8/8/3k4/4p3/6K1/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -1242,7 +1154,7 @@
           "acceptedMoves": [
             "g2f3"
           ],
-          "coachText": "Welcome to this new wrinkle on Tarrasch's Rule: this time Black has the passed pawn, and White's rook is already behind it \u2014 on e7, the side it promoted FROM \u2014 attacking it at full length along the file. The king can't capture it without losing the rook for nothing, so there's no rush: bring your own king into the game first with Kf3. Play Kf3."
+          "coachText": "This new wrinkle on Tarrasch's Rule: Black has the passed pawn, and White's rook is already behind it, attacking it at full length. Grabbing it now looks tempting, but Black's king stands right next to it and would simply recapture for free \u2014 so bring your own king into the game first with Kf3. Play Kf3."
         },
         {
           "ply": 2,
@@ -1455,167 +1367,187 @@
       "id": "level-9-final-test",
       "name": "Level 9 \u2014 Final Test",
       "techniqueSummary": "White to move and win.",
-      "distinctnessNote": "Final test, no hints: the Level 2 pattern (steady march, dodge the rook once when the king gets close) on a new file, to check it generalised rather than being memorised for one exact position.",
-      "startFen": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
+      "distinctnessNote": "Final test, no hints: the rook starts on the wrong file again, just like Level 3, but this time nothing points that out \u2014 the whole point is noticing it needs repositioning without being told. Combines that with Level 2's dodge (Rc1+) once the king closes in, on a new file, to check both pieces of the rule generalised rather than being memorised for one exact position.",
+      "startFen": "8/8/8/8/1P3k2/8/8/4K2R w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Rc2",
-          "moveUci": "g2c2",
-          "fenBefore": "8/8/8/1k6/6P1/8/6R1/1K6 w - - 0 1",
-          "fenAfter": "8/8/8/1k6/6P1/8/2R5/1K6 b - - 1 1",
+          "moveSan": "Ke2",
+          "moveUci": "e1e2",
+          "fenBefore": "8/8/8/8/1P3k2/8/8/4K2R w - - 0 1",
+          "fenAfter": "8/8/8/8/1P3k2/8/4K3/7R b - - 1 1",
           "acceptedMoves": [
-            "g2c2"
+            "e1e2"
           ],
-          "coachText": "White to move and win. The king is already edging toward the rook \u2014 deal with that before advancing anything. Play Rc2."
+          "coachText": "White to move and win. Nothing stops the rook from crossing the back rank except your own king \u2014 move it out of the way first. Play Ke2."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b5b4",
-          "fenBefore": "8/8/8/1k6/6P1/8/2R5/1K6 b - - 1 1",
-          "fenAfter": "8/8/8/8/1k4P1/8/2R5/1K6 w - - 2 2"
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/8/8/1P3k2/8/4K3/7R b - - 1 1",
+          "fenAfter": "8/8/8/8/1P2k3/8/4K3/7R w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "g5",
-          "moveUci": "g4g5",
-          "fenBefore": "8/8/8/8/1k4P1/8/2R5/1K6 w - - 2 2",
-          "fenAfter": "8/8/8/6P1/1k6/8/2R5/1K6 b - - 0 2",
+          "moveSan": "Rb1",
+          "moveUci": "h1b1",
+          "fenBefore": "8/8/8/8/1P2k3/8/4K3/7R w - - 2 2",
+          "fenAfter": "8/8/8/8/1P2k3/8/4K3/1R6 b - - 3 2",
           "acceptedMoves": [
-            "g4g5"
+            "h1b1"
           ],
-          "coachText": "Push the pawn \u2014 there is nothing on this file that can interfere. Play g5."
+          "coachText": "With the rank clear, swing the rook all the way over before doing anything else. Play Rb1."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kb3",
-          "moveUci": "b4b3",
-          "fenBefore": "8/8/8/6P1/1k6/8/2R5/1K6 b - - 0 2",
-          "fenAfter": "8/8/8/6P1/8/1k6/2R5/1K6 w - - 1 3"
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/8/8/1P2k3/8/4K3/1R6 b - - 3 2",
+          "fenAfter": "8/8/8/8/1P1k4/8/4K3/1R6 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "g6",
-          "moveUci": "g5g6",
-          "fenBefore": "8/8/8/6P1/8/1k6/2R5/1K6 w - - 1 3",
-          "fenAfter": "8/8/6P1/8/8/1k6/2R5/1K6 b - - 0 3",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/8/1P1k4/8/4K3/1R6 w - - 4 3",
+          "fenAfter": "8/8/8/1P6/3k4/8/4K3/1R6 b - - 0 3",
           "acceptedMoves": [
-            "g5g6"
+            "b4b5"
           ],
-          "coachText": "Keep advancing. Play g6."
+          "coachText": "Now start the pawn marching. Play b5."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kb4",
-          "moveUci": "b3b4",
-          "fenBefore": "8/8/6P1/8/8/1k6/2R5/1K6 b - - 0 3",
-          "fenAfter": "8/8/6P1/8/1k6/8/2R5/1K6 w - - 1 4"
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/8/1P6/3k4/8/4K3/1R6 b - - 0 3",
+          "fenAfter": "8/8/8/1P6/2k5/8/4K3/1R6 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "g7",
-          "moveUci": "g6g7",
-          "fenBefore": "8/8/6P1/8/1k6/8/2R5/1K6 w - - 1 4",
-          "fenAfter": "8/6P1/8/8/1k6/8/2R5/1K6 b - - 0 4",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/8/1P6/2k5/8/4K3/1R6 w - - 1 4",
+          "fenAfter": "8/8/1P6/8/2k5/8/4K3/1R6 b - - 0 4",
           "acceptedMoves": [
-            "g6g7"
+            "b5b6"
           ],
-          "coachText": "One more step forward. Play g7."
+          "coachText": "Keep advancing. Play b6."
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Ka3",
-          "moveUci": "b4a3",
-          "fenBefore": "8/6P1/8/8/1k6/8/2R5/1K6 b - - 0 4",
-          "fenAfter": "8/6P1/8/8/8/k7/2R5/1K6 w - - 1 5"
+          "moveSan": "Kc3",
+          "moveUci": "c4c3",
+          "fenBefore": "8/8/1P6/8/2k5/8/4K3/1R6 b - - 0 4",
+          "fenAfter": "8/8/1P6/8/8/2k5/4K3/1R6 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Rb2",
-          "moveUci": "c2b2",
-          "fenBefore": "8/6P1/8/8/8/k7/2R5/1K6 w - - 1 5",
-          "fenAfter": "8/6P1/8/8/8/k7/1R6/1K6 b - - 2 5",
+          "moveSan": "Rc1+",
+          "moveUci": "b1c1",
+          "fenBefore": "8/8/1P6/8/8/2k5/4K3/1R6 w - - 1 5",
+          "fenAfter": "8/8/1P6/8/8/2k5/4K3/2R5 b - - 2 5",
           "acceptedMoves": [
-            "c2b2"
+            "b1c1"
           ],
-          "coachText": "The king closes in on the rook again \u2014 slide it clear, without ever leaving the pawn's file undefended. Play Rb2."
+          "coachText": "The king gets close enough to threaten the rook \u2014 step it aside, with check. Play Rc1+."
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Ka4",
-          "moveUci": "a3a4",
-          "fenBefore": "8/6P1/8/8/8/k7/1R6/1K6 b - - 2 5",
-          "fenAfter": "8/6P1/8/8/k7/8/1R6/1K6 w - - 3 6"
+          "moveSan": "Kb3",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/1P6/8/8/2k5/4K3/2R5 b - - 2 5",
+          "fenAfter": "8/8/1P6/8/8/1k6/4K3/2R5 w - - 3 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "g8=Q",
-          "moveUci": "g7g8q",
-          "fenBefore": "8/6P1/8/8/k7/8/1R6/1K6 w - - 3 6",
-          "fenAfter": "6Q1/8/8/8/k7/8/1R6/1K6 b - - 0 6",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1P6/8/8/1k6/4K3/2R5 w - - 3 6",
+          "fenAfter": "8/1P6/8/8/8/1k6/4K3/2R5 b - - 0 6",
           "acceptedMoves": [
-            "g7g8q"
+            "b6b7"
           ],
-          "coachText": "Nothing was ever close enough. Queen the pawn. Play g8=Q."
+          "coachText": "One more push. Play b7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b3a3",
+          "fenBefore": "8/1P6/8/8/8/1k6/4K3/2R5 b - - 0 6",
+          "fenAfter": "8/1P6/8/8/8/k7/4K3/2R5 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/8/8/8/k7/4K3/2R5 w - - 1 7",
+          "fenAfter": "1Q6/8/8/8/8/k7/4K3/2R5 b - - 0 7",
+          "acceptedMoves": [
+            "b7b8q"
+          ],
+          "coachText": "Queen it. Play b8=Q."
         }
       ],
       "planCheckpoints": [],
       "variants": [
         {
           "id": "level-9-final-test-variant-1",
-          "fen": "8/8/8/k7/5P2/8/5R2/K7 w - - 0 1",
+          "fen": "8/8/8/8/P3k3/8/8/3K2R1 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "shift-files--1"
         },
         {
           "id": "level-9-final-test-variant-2",
-          "fen": "8/8/8/2k5/7P/8/7R/2K5 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "shift-files-+1"
-        },
-        {
-          "id": "level-9-final-test-variant-3",
-          "fen": "8/8/8/6k1/1P6/8/1R6/6K1 w - - 0 1",
+          "fen": "8/8/8/8/2k3P1/8/8/R2K4 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files"
         },
         {
-          "id": "level-9-final-test-variant-4",
-          "fen": "8/8/8/5k2/P7/8/R7/5K2 w - - 0 1",
-          "sideToMove": "white",
-          "expectedResult": "win",
-          "transform": "mirror-files+shift--1"
-        },
-        {
-          "id": "level-9-final-test-variant-5",
-          "fen": "8/8/8/7k/2P5/8/2R5/7K w - - 0 1",
+          "id": "level-9-final-test-variant-3",
+          "fen": "8/8/8/8/3k3P/8/8/1R2K3 w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "mirror-files+shift-+1"
         },
         {
-          "id": "level-9-final-test-variant-6",
-          "fen": "8/8/8/2k5/6P1/8/6R1/1K6 w - - 0 1",
+          "id": "level-9-final-test-variant-4",
+          "fen": "8/8/8/8/1P4k1/8/8/4K2R w - - 0 1",
           "sideToMove": "white",
           "expectedResult": "win",
           "transform": "nudge-bk-1,0"
+        },
+        {
+          "id": "level-9-final-test-variant-5",
+          "fen": "8/8/8/8/1P2k3/8/8/4K2R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk--1,0"
+        },
+        {
+          "id": "level-9-final-test-variant-6",
+          "fen": "8/8/8/5k2/1P6/8/8/4K2R w - - 0 1",
+          "sideToMove": "white",
+          "expectedResult": "win",
+          "transform": "nudge-bk-0,1"
         }
       ]
     }

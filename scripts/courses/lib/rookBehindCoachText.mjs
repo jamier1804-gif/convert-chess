@@ -17,12 +17,12 @@ function playedMove(step) {
 const LEVEL_TEXTS = [
   // Level 1 — Why the Rook Belongs Behind
   [
-    'Welcome to Rook Behind the Passed Pawn. This is Tarrasch\'s Rule: a rook belongs behind its own passed pawn, on ' +
-    'the same file, because from there it shields the pawn from checks along that file — nothing coming from behind ' +
-    'can ever land. Slide the rook to b1, directly behind the pawn, and Black\'s checking rook becomes completely ' +
-    'harmless.',
-    'Black\'s rook switched to h8, hoping for one more check once the pawn queens. It still can\'t reach the pawn\'s ' +
-    'own file from there — nothing has changed. Promote.',
+    'Welcome to Rook Behind the Passed Pawn. Black\'s rook is already checking along the back rank, but White\'s rook ' +
+    'can simply block it by sliding down to b1 — and that square isn\'t random: it\'s also directly behind White\'s ' +
+    'own pawn, on the same file. That\'s Tarrasch\'s Rule: keep the rook there, and no check down this file can ever ' +
+    'land again.',
+    'Black\'s rook switches to h8, hoping for one more check once the pawn queens. It still can\'t reach the pawn\'s ' +
+    'own file from there — the rule holds. Promote.',
   ],
   // Level 2 — The Basic March
   [
@@ -36,18 +36,14 @@ const LEVEL_TEXTS = [
   ],
   // Level 3 — Get Behind First
   [
-    'The rook starts on the completely wrong file here, with the king in the way of moving it. Step the king aside ' +
-    'first — getting the rook behind the pawn is worth spending several moves on before a single push, because a ' +
-    'rook stuck in FRONT of its own pawn only gets in the way.',
-    'Black\'s king edges toward the pawn, but there\'s no rush — the rook still isn\'t in position. Swing it over to ' +
-    'e1, on its way to the pawn\'s file.',
-    'The king keeps coming, unable to actually threaten anything yet. Continue the rook\'s journey to h1.',
-    'One more slide, back to e1 — almost in position now.',
-    'Finally, e2: directly behind the pawn, on its file, exactly where Tarrasch\'s Rule says it belongs. Everything ' +
-    'from here on is safe.',
-    'Now that the rook is properly placed, start the pawn marching.',
-    'Keep pushing — there is nothing left that can interfere with this file.',
-    'One more step toward promotion, with the rook still shielding everything from behind.',
+    'The rook starts on the completely wrong file here — and worse, White\'s own king is standing on b1, blocking ' +
+    'the only path across to it. Step the king aside first; the rook can\'t go anywhere until it does.',
+    'With the king out of the way, swing the rook over to g1 — directly behind the pawn, on its own file. That\'s ' +
+    'worth doing before pushing, since a rook stuck in FRONT of its own pawn only gets in the way.',
+    'Black\'s king shuffles back and forth, unable to threaten the rook or the pawn from over there. Start marching.',
+    'Keep pushing — nothing on this file can interfere.',
+    'One more step toward promotion.',
+    'Queen the pawn. The rook never had to move again once it reached the right file.',
   ],
   // Level 4 — Checks From Behind
   [
@@ -65,22 +61,20 @@ const LEVEL_TEXTS = [
     'queening.',
     'The final check changes nothing. The king and pawn are both completely safe, and the promotion is unstoppable.',
   ],
-  // Level 5 — A Race With Real King Work
+  // Level 5 — The Blockade That Can't Hold
   [
-    'The rook is already behind this h-pawn, but Black\'s king starts close enough to the queening corner that ' +
-    'pushing alone won\'t be enough — first tuck the rook to c2, out of the king\'s path, and get ready to bring your ' +
-    'own king into the race too.',
-    'The king keeps edging toward the corner. Start the pawn marching regardless — every step brings it closer to ' +
-    'safety.',
-    'Still no way to actually stop the pawn from this side. Keep advancing.',
-    'One more push, with the king now dangerously close to the queening square.',
-    'This is the critical moment: rather than just pushing again, bring your own king over with Kc1 — it needs to ' +
-    'physically stand in the way of Black\'s king reaching the corner.',
-    'The king tries to slip past anyway, but your own king is already in position to cut off exactly the square that ' +
-    'mattered. Continue with Kd1, closing the net completely.',
-    'With the defending king now sealed away from the corner for good, slide the rook to b2 — a final safety check ' +
-    'before queening.',
-    'Nothing is left that can reach the corner in time. Queen the pawn.',
+    'This time Black\'s king is close enough to actually get involved. Push on regardless — there\'s no need to ' +
+    'change plan just because it\'s racing over.',
+    'The king keeps coming. Keep advancing.',
+    'One more push, and the pawn is one square from home — Black\'s king is about to reach the only square that can ' +
+    'physically stand in its way.',
+    'While the king scrambles to get in front of the pawn, there\'s no rush on your end — bring your own king up ' +
+    'with Kc2.',
+    'Sure enough, the king plants itself right on g8, directly blocking promotion. It looks like a problem, but it ' +
+    'isn\'t one: a lone king has no other piece to move, so it can\'t just sit there forever. Continue improving your ' +
+    'own king with Kd3 — any safe waiting move does the job.',
+    'With nothing else to push around, the king is forced to step aside again. The blockade only ever bought it one ' +
+    'move. Queen the pawn.',
   ],
   // Level 6 — The Technique Holds on the Rook File Too
   [
@@ -106,10 +100,9 @@ const LEVEL_TEXTS = [
   ],
   // Level 8 — Rook Behind the Enemy Pawn
   [
-    'Welcome to this new wrinkle on Tarrasch\'s Rule: this time Black has the passed pawn, and White\'s rook is ' +
-    'already behind it — on e7, the side it promoted FROM — attacking it at full length along the file. The king ' +
-    'can\'t capture it without losing the rook for nothing, so there\'s no rush: bring your own king into the game ' +
-    'first with Kf3.',
+    'This new wrinkle on Tarrasch\'s Rule: Black has the passed pawn, and White\'s rook is already behind it, ' +
+    'attacking it at full length. Grabbing it now looks tempting, but Black\'s king stands right next to it and ' +
+    'would simply recapture for free — so bring your own king into the game first with Kf3.',
     'Black\'s king abandons the pawn\'s file entirely and heads for the queenside instead. The rook\'s job changes ' +
     'with it — slide over to d7, now cutting off the king\'s path back rather than watching the pawn.',
     'Black\'s king keeps running. Drop the rook back to d3, still blocking the king\'s route back toward its own pawn.',
@@ -126,12 +119,14 @@ const LEVEL_TEXTS = [
   ],
   // Level 9 — Final Test
   [
-    'White to move and win. The king is already edging toward the rook — deal with that before advancing anything.',
-    'Push the pawn — there is nothing on this file that can interfere.',
+    'White to move and win. Nothing stops the rook from crossing the back rank except your own king — move it out ' +
+    'of the way first.',
+    'With the rank clear, swing the rook all the way over before doing anything else.',
+    'Now start the pawn marching.',
     'Keep advancing.',
-    'One more step forward.',
-    'The king closes in on the rook again — slide it clear, without ever leaving the pawn\'s file undefended.',
-    'Nothing was ever close enough. Queen the pawn.',
+    'The king gets close enough to threaten the rook — step it aside, with check.',
+    'One more push.',
+    'Queen it.',
   ],
 ];
 
