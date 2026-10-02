@@ -73,11 +73,11 @@ describe('course coach text', () => {
     expect(course).toBeDefined();
     const moveCounts = course?.lines.map((line) => line.mainLine.filter((step) => step.mover === 'white').length) ?? [];
     expect(Math.min(...moveCounts)).toBeGreaterThanOrEqual(5);
-    expect(course?.lines.slice(0, 4).map((line) => line.id)).toEqual([
+    expect(course?.lines.map((line) => line.id)).toEqual([
       'queen-shrink-the-box',
-      'queen-corner-and-wait',
       'rook-build-the-barrier',
-      'rook-long-box',
+      'two-rook-ladder',
+      'queen-rook-ladder',
     ]);
   });
 
@@ -92,6 +92,8 @@ describe('course coach text', () => {
     expect(copy).toMatch(/freeze the queen/i);
     expect(copy).toMatch(/stalemate/i);
     expect(copy).toMatch(/opposition/i);
+    expect(copy).toMatch(/rook wall/i);
+    expect(copy).toMatch(/board edge/i);
     expect(copy).toMatch(/waiting (?:rook )?move/i);
     expect(copy).toMatch(/ladder/i);
   });

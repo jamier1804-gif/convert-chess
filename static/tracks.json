@@ -337,9 +337,7 @@
           "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1",
           "lineIds": [
             "queen-shrink-the-box",
-            "queen-corner-and-wait",
             "rook-build-the-barrier",
-            "rook-long-box",
             "two-rook-ladder",
             "queen-rook-ladder"
           ]
