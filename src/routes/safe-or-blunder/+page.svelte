@@ -1812,8 +1812,7 @@
     }
     .result-phase > .panel-top,
     .reviewing-phase > .panel-top,
-    .result-phase .stats-footer,
-    .result-phase .btn-lichess { display: none; }
+    .result-phase .stats-footer { display: none; }
     .result-phase .run-hud { padding: 2px 0; gap: 5px; }
     .result-phase .hud-val { font-size: 1.12rem; }
     .result-phase .hud-lives { height: 18px; }
