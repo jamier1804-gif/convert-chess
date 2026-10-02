@@ -30,7 +30,7 @@ const SPECIAL = {
     'two-rook-ladder': "March the rooks up the board one rank at a time — the king can't escape the ladder.",
     'queen-rook-ladder': 'Queen and rook together finish it in a fraction of the moves.',
     'queen-shrink-the-box': "Build the queen's box, shrink it, then stop and bring your king.",
-    'rook-build-the-barrier': 'Build the rook box, bring up your king, and squeeze whenever you take opposition.',
+    'rook-build-the-barrier': 'Build the rook wall, herd the king to the edge, then rotate the rook into mate.',
   },
   'lucena-position': {
     'checks-from-behind': 'The defending rook checks from behind — build the bridge to shelter your king.',
