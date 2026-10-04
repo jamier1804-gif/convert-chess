@@ -273,6 +273,7 @@
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/support">Support</a>
+      <a href="/courses/add-level">Add custom level</a>
     </div>
     <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
   </footer>

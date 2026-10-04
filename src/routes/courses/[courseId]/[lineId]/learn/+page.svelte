@@ -111,6 +111,27 @@
   let visualNote: string | null = null;
   let copyDraft: CourseCopyDraft = { version: 1, courseId, lines: {} };
 
+  // Most courses never write coachText on a Black (opponent) step, so the
+  // defender's replies just auto-play on a short timer with a generic
+  // "Watching the defense…" line. A custom level (see
+  // src/routes/courses/[courseId]/add-level) can attach explanations to
+  // Black's moves too — when one is present, pause for an explicit
+  // "Continue" instead of guessing a reading time.
+  let autoCoachText: string | null = null;
+  let autoCoachPrompt: string | null = null;
+  let resolveAutoContinue: (() => void) | null = null;
+
+  function continueAuto() {
+    autoCoachText = null;
+    autoCoachPrompt = null;
+    resolveAutoContinue?.();
+    resolveAutoContinue = null;
+  }
+
+  function waitForAutoContinue(): Promise<void> {
+    return new Promise((resolve) => { resolveAutoContinue = resolve; });
+  }
+
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
   async function resetPanelScroll() {
@@ -145,7 +166,14 @@
       const step = currentStep();
       if (!step || step.mover === 'white') break;
       phase = 'auto';
-      await delay(500);
+      if (step.coachText) {
+        autoCoachText = step.coachText;
+        autoCoachPrompt = step.coachPrompt ?? null;
+        void resetPanelScroll();
+        await waitForAutoContinue();
+      } else {
+        await delay(500);
+      }
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
       if (!guardOrFail(engine.getFen())) return;
@@ -734,7 +762,14 @@
               {:else if phase === 'alternative'}
                 <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}
-                <p>Watching the defense…</p>
+                {#if autoCoachText}
+                  {#each coachParagraphs(autoCoachText) as paragraph}
+                    <p>{paragraph}</p>
+                  {/each}
+                  {#if autoCoachPrompt}<p class="coach-prompt"><strong>{autoCoachPrompt}</strong></p>{/if}
+                {:else}
+                  <p>Watching the defense…</p>
+                {/if}
               {:else if coachText}
                 {#each coachParagraphs(coachText) as paragraph}
                   <p>{paragraph}</p>
@@ -749,6 +784,10 @@
               {/if}
             </div>
           </div>
+
+          {#if phase === 'auto' && autoCoachText}
+            <button class="btn btn-primary" on:click={continueAuto}>Continue →</button>
+          {/if}
 
           {#if copyEditMode && phase === 'prompt' && step}
             <div class="copy-editor">
