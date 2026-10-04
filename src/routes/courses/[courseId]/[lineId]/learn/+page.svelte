@@ -88,16 +88,6 @@
   let stepIndex = 0; // index into line.mainLine (both colors)
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
   let lastStageBreakAt = 0;
-  // Sequence mode: a course whose `sequenceLineIds` chains several distinct
-  // starting positions into one seamless lesson (see types.ts). `line` above
-  // still points at whichever scene is currently live; sequence tracking
-  // just layers a combined progress count and a "Continue" transition
-  // in place of each scene's own "Level N Complete!" stop.
-  let sequence: Line[] | null = null;
-  let sequenceIndex = 0;
-  let sequenceStepsBefore = 0;
-  let sequenceTotalSteps = 0;
-  $: midSequence = !!sequence && sequenceIndex < sequence.length - 1;
   // Number of plies currently shown on the board. Normally this follows
   // stepIndex (the live lesson position); it can trail it while the learner
   // reviews moves they have already played.
@@ -168,7 +158,6 @@
     if (!next) {
       phase = 'complete';
       void resetPanelScroll();
-      if (midSequence) return; // "Continue" button (template) calls advanceSequence()
       celebrateLessonComplete();
       if (line) {
         markLearnComplete(courseId, lineId);
@@ -205,41 +194,6 @@
     engine.enableUserMoves();
     phase = 'prompt';
     void resetPanelScroll();
-  }
-
-  // Swaps the live scene in place (no navigation) — used both for the
-  // initial mount and for advancing a sequence course from one scene to
-  // the next. `stepsBefore` is the combined-progress offset contributed by
-  // every earlier scene in the sequence; 0 outside sequence mode.
-  function loadLine(targetLine: Line, stepsBefore: number) {
-    line = targetLine;
-    userSteps = targetLine.mainLine.filter((s) => s.mover === 'white');
-    sequenceStepsBefore = stepsBefore;
-    stepIndex = 0;
-    reviewIndex = 0;
-    userStepNumber = 0;
-    lastStageBreakAt = 0;
-    hintLevel = 0;
-    wrongAttempts = 0;
-    correctAlternativeSan = null;
-    visualNote = null;
-    engine.loadFen(targetLine.startFen);
-    engine.setOrientation('white');
-    engine.syncBoard();
-  }
-
-  async function advanceSequence() {
-    if (!sequence || sequenceIndex >= sequence.length - 1) return;
-    sequenceIndex += 1;
-    const stepsBefore = sequence
-      .slice(0, sequenceIndex)
-      .reduce((sum, l) => sum + l.mainLine.filter((s) => s.mover === 'white').length, 0);
-    const target = sequence[sequenceIndex];
-    if (!guardOrFail(target.startFen)) return;
-    loadLine(target, stepsBefore);
-    phase = 'auto';
-    await tick();
-    await playAutoSteps();
   }
 
   // A wrong move resets the whole level back to its start position rather
@@ -529,27 +483,8 @@
         return;
       }
 
-      // Sequence mode only engages from the entry line (sequenceLineIds[0]
-      // — the only id ever linked to from the course page). Every scene's
-      // startFen is checked up front so a mid-sequence scene can never
-      // reach the board unvalidated.
-      if (course?.sequenceLineIds?.length && course.sequenceLineIds[0] === lineId) {
-        const seq = course.sequenceLineIds
-          .map((id) => course!.lines.find((l) => l.id === id))
-          .filter((l): l is Line => l !== undefined);
-        if (seq.length === course.sequenceLineIds.length) {
-          for (const seqLine of seq) {
-            if (!validatePosition(seqLine.startFen).valid) {
-              phase = 'guard-failed';
-              return;
-            }
-          }
-          sequence = seq;
-          sequenceTotalSteps = seq.reduce((sum, l) => sum + l.mainLine.filter((s) => s.mover === 'white').length, 0);
-        }
-      }
-
       rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
+      userSteps = line.mainLine.filter((s) => s.mover === 'white');
 
       // Board only exists in the DOM once phase leaves 'loading' — flip
       // first, then tick, so boardEl is actually bound before we mount.
@@ -557,7 +492,9 @@
       await tick();
       if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
       engine.setPremoveEnabled(false);
-      loadLine(sequence ? sequence[0] : line, 0);
+      engine.loadFen(line.startFen);
+      engine.setOrientation('white');
+      engine.syncBoard();
       // Count a real activation only after entitlement, content loading and
       // board mounting have all succeeded. Page hits and locked previews are
       // deliberately excluded.
@@ -599,9 +536,6 @@
     ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
-  $: displayStepNumber = sequence ? sequenceStepsBefore + userStepNumber : userStepNumber;
-  $: displayTotalSteps = sequence ? sequenceTotalSteps : userSteps.length;
-  $: completionTitle = sequence ? (course?.completionTitle ?? `${course?.title} Complete!`) : `Level ${currentLineIndex + 1} Complete!`;
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === 'white'
@@ -692,15 +626,15 @@
         bind:this={panelEl}
       >
         <div class="lesson-head">
-          <span class="lesson-name">{sequence ? course?.title : line?.name}</span>
+          <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">
-            {#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{displayStepNumber} / {displayTotalSteps}
+            {#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
           </span>
         </div>
         {#if copyEditMode}
           <span class="copy-mode-badge">Copy edit mode · autosaving live for everyone</span>
         {/if}
-        <div class="lesson-track"><span class="lesson-fill" style="width: {displayTotalSteps ? Math.round((displayStepNumber / displayTotalSteps) * 100) : 0}%"></span></div>
+        <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
           <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
           <span class="move-nav-label">{isReviewing ? `Slide ${reviewedSlideNumber} of ${userSteps.length}` : 'Current position'}</span>
@@ -743,37 +677,11 @@
               </label>
             </div>
           {/if}
-        {:else if phase === 'complete' && midSequence}
-          <div class="bubble bubble-complete">
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
-            <div class="bubble-text">
-              {#each coachParagraphs(completionCopy) as paragraph}
-                <p>{paragraph}</p>
-              {/each}
-            </div>
-          </div>
-          {#if copyEditMode}
-            <div class="copy-editor">
-              <div class="copy-editor-head">
-                <strong>Edit transition message</strong>
-                <span>Autosaved</span>
-              </div>
-              <label>
-                <span>Completion text</span>
-                <textarea
-                  rows="5"
-                  value={completionCopy}
-                  on:input={(event) => updateCompletionCopy(event.currentTarget.value)}
-                ></textarea>
-              </label>
-            </div>
-          {/if}
-          <button class="btn btn-primary" on:click={advanceSequence}>Continue →</button>
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
-              <strong>{completionTitle}</strong>
+              <strong>Level {currentLineIndex + 1} Complete!</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
