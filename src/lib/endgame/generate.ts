@@ -81,8 +81,13 @@ export function buildRoundPlan(totalRounds: number): RoundPlanEntry[] {
     (a, b) => a === b,
   ).map((type) => ({ type, defenderPiece: null }));
 
+  // KQ + defending rook is excluded: queen vs king-and-rook is the one combo
+  // here that's a genuinely hard technical win (box/triangulation method),
+  // not just "harder" — same reasoning that already excludes bare KR above.
   const defendedCombos: RoundPlanEntry[] = DEFENDED_ATTACKER_TYPES.flatMap((type) =>
-    DEFENDER_PIECES.map((defenderPiece) => ({ type, defenderPiece })),
+    DEFENDER_PIECES
+      .filter((defenderPiece) => !(type === 'KQ' && defenderPiece === 'r'))
+      .map((defenderPiece) => ({ type, defenderPiece })),
   );
   const defendedPlan = noRepeatSequence(
     defendedCombos,
