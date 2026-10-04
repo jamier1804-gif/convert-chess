@@ -256,6 +256,17 @@ export function generateEndgamePosition(
     // to be the aggressor in. Reject and retry.
     if (game.isCheckmate() || game.isStalemate() || game.inCheck()) continue;
 
+    // A defender piece that spawns capturable for free on move one isn't
+    // defending anything — it just hands White a free trade and makes the
+    // round strictly easier than the undefended version. Reject and retry.
+    if (defenderPiece) {
+      const defenderSquare = pieces[pieces.length - 1].square;
+      const handsFreeCapture = game
+        .moves({ verbose: true })
+        .some((m) => m.to === defenderSquare && m.captured);
+      if (handsFreeCapture) continue;
+    }
+
     return { fen, playerColor: 'white' };
   }
 
